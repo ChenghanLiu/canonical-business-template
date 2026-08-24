@@ -1,0 +1,16 @@
+moduleId: MEDIA
+category: FIXED_INFRASTRUCTURE
+enabledByDefault: true
+dependencies: [IDENTITY]
+entities: [MediaAsset]
+statuses: []
+actions: [UPLOAD, LIST, PREVIEW, UPDATE_METADATA, DELETE, REORDER, SET_COVER, REPLACE]
+permissions: [MEDIA_MANAGE]
+adminNavigation: [Media Library]
+customerSurfaces: [Owned Uploads Where Enabled]
+staffSurfaces: [Business Entity Media Editors]
+mediaSlots: []
+dashboardHooks: [recentUploads]
+extensionPoints: [ownerAuthorizationPolicy, mediaSlots]
+acceptanceTests: [upload, bind, read, delete, reorder, setCover, renderOnBusinessPage, persistenceAfterDockerRestart]
+

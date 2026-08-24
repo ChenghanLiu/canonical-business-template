@@ -1,0 +1,16 @@
+moduleId: IDENTITY
+category: FIXED_INFRASTRUCTURE
+enabledByDefault: true
+dependencies: []
+entities: [User, Role, Permission]
+statuses: []
+actions: [LOGIN, REGISTER, VIEW_PROFILE, UPDATE_PROFILE, ASSIGN_ROLE, ASSIGN_PERMISSION]
+permissions: [USER_READ, USER_MANAGE]
+adminNavigation: [Users, Roles & Permissions]
+customerSurfaces: [Login, Profile, Account Center]
+staffSurfaces: [Profile]
+mediaSlots: [USER.AVATAR]
+dashboardHooks: [userCount, roleCoverage]
+extensionPoints: [customRolePresets]
+acceptanceTests: [passwordLogin, jwtAuth, rolePermissionAssignment, capabilityAuthorization]
+

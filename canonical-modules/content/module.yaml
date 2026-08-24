@@ -1,0 +1,16 @@
+moduleId: CONTENT
+category: FIXED_BUSINESS_CORE
+enabledByDefault: true
+dependencies: [MEDIA]
+entities: [Announcement, Banner]
+statuses: [DRAFT, PUBLISHED, DISABLED]
+actions: [CREATE, VIEW, UPDATE, DELETE, PUBLISH, UPLOAD, SET_COVER, REORDER]
+permissions: [CONTENT_MANAGE, ANNOUNCEMENT_MANAGE, BANNER_MANAGE]
+adminNavigation: [Announcements, Banners]
+customerSurfaces: [Homepage Banners, Public Announcements]
+staffSurfaces: []
+mediaSlots: [ANNOUNCEMENT.COVER, BANNER.IMAGE]
+dashboardHooks: [publishedAnnouncements, enabledBanners]
+extensionPoints: [placementStrategy]
+acceptanceTests: [bannerMediaBinding, announcementCoverBinding, publicReadDto, customerRender]
+

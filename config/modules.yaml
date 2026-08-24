@@ -1,0 +1,25 @@
+modules:
+  identity: true
+  media: true
+  content: true
+  category: true
+  catalog: true
+  reservation: true
+  order: true
+  task: true
+  review: true
+  feedback: true
+  forum: true
+  walletDemo: true
+  notificationInApp: true
+  dashboard: true
+disableRules:
+  removeFrom:
+    - navigation
+    - routes
+    - customerCtas
+    - roleSurfaces
+    - dashboardHooks
+    - permissionAssignment
+  backendCodeRemovalRequired: false
+

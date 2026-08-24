@@ -1,0 +1,16 @@
+moduleId: FEEDBACK
+category: FIXED_BUSINESS_CORE
+enabledByDefault: true
+dependencies: [IDENTITY, MEDIA, NOTIFICATION_IN_APP]
+entities: [Feedback]
+statuses: [OPEN, IN_PROGRESS, RESOLVED, CLOSED]
+actions: [CREATE, VIEW, REPLY, UPDATE, CLOSE, ATTACH_MEDIA]
+permissions: [FEEDBACK_CREATE, FEEDBACK_MANAGE]
+adminNavigation: [Feedback]
+customerSurfaces: [Submit Feedback, My Feedback]
+staffSurfaces: [Feedback Queue, Reply Surface]
+mediaSlots: [FEEDBACK.ATTACHMENT]
+dashboardHooks: [openFeedbackCount]
+extensionPoints: [categorySet]
+acceptanceTests: [customerSubmit, staffReply, customerReadback, statusTransition, attachment]
+

@@ -1,0 +1,15 @@
+moduleId: REVIEW
+category: FIXED_BUSINESS_CORE
+enabledByDefault: true
+dependencies: [IDENTITY, MEDIA]
+entities: [Review]
+statuses: [PENDING, VISIBLE, HIDDEN, REJECTED]
+actions: [CREATE_OWN, VIEW_PUBLIC, VIEW_OWN, UPDATE_OWN, DELETE_OWN, MODERATE, HIDE, SHOW, ATTACH_MEDIA]
+permissions: [REVIEW_CREATE_OWN, REVIEW_MODERATE]
+adminNavigation: [Reviews]
+customerSurfaces: [Eligible Target Picker, Public Reviews, My Reviews, Review Media]
+staffSurfaces: [Moderation Queue, Media Inspection]
+mediaSlots: [REVIEW.ATTACHMENT]
+dashboardHooks: [reviewQueue, ratingDistribution]
+extensionPoints: [eligibilityPolicy, targetResolver]
+acceptanceTests: [eligibility, eligibleTargets, ownership, publicRead, moderate, hideShow, mediaBinding]

@@ -1,0 +1,33 @@
+# Conversion Validator v1 optional manifest.
+# Keep this small: it provides validation hints where static inference is weak.
+
+features:
+  banner:
+    required: true
+    customerVisible: true
+    write:
+      endpoint: /api/content/banners
+    media:
+      ownerType: BANNER
+      slot: IMAGE
+    read:
+      endpoint: /api/public/banners
+    render:
+      route: /
+      componentHint: Banner
+
+  venue:
+    required: true
+    customerVisible: true
+    write:
+      endpoint: /api/admin/venues
+    media:
+      ownerType: VENUE
+      slots:
+        - COVER
+        - GALLERY
+    read:
+      endpoint: /api/public/venues
+    render:
+      route: /venues
+      componentHint: Venue

@@ -1,0 +1,34 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: canonical-business-template
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3317/canonical_business_template?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${SPRING_DATASOURCE_USERNAME:canonical_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:canonical_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+app:
+  jwt-secret: ${JWT_SECRET:ChangeMeToAtLeast32CharactersForLocalTemplate}
+  jwt-expiration-minutes: ${JWT_EXPIRATION_MINUTES:1440}
+  registration-enabled: ${REGISTRATION_ENABLED:true}
+  upload-dir: ${UPLOAD_DIR:/app/uploads}
+  public-base-url: ${PUBLIC_BASE_URL:}
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5184,http://localhost:8094}
+  max-upload-bytes: ${MAX_UPLOAD_BYTES:5242880}
+  disabled-modules: ${DISABLED_MODULES:}
+  demo-media-enabled: ${DEMO_MEDIA_ENABLED:true}
+  demo-media-manifest: ${DEMO_MEDIA_MANIFEST:../config/demo-media.yaml}
+  demo-assets-dir: ${DEMO_ASSETS_DIR:..}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

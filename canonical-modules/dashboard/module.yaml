@@ -1,0 +1,16 @@
+moduleId: DASHBOARD
+category: FIXED_BUSINESS_CORE
+enabledByDefault: true
+dependencies: [IDENTITY]
+entities: []
+statuses: []
+actions: [VIEW]
+permissions: [DASHBOARD_READ]
+adminNavigation: [Dashboard]
+customerSurfaces: [Account Center]
+staffSurfaces: [Personal Workspace]
+mediaSlots: []
+dashboardHooks: [MetricCard, TrendCard, ActionQueue, RecentActivity, StatusDistribution, QuickActions, TaskQueue, ReservationQueue]
+extensionPoints: [customerMetricsProvider]
+acceptanceTests: [executiveDashboard, operationalDashboard, personalWorkspace, moduleDisableHidesHooks]
+

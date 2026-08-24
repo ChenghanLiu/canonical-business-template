@@ -1,0 +1,16 @@
+moduleId: CATEGORY
+category: FIXED_BUSINESS_CORE
+enabledByDefault: true
+dependencies: []
+entities: [Category]
+statuses: [ACTIVE, INACTIVE]
+actions: [CREATE, VIEW, UPDATE, DELETE, REORDER]
+permissions: [CATEGORY_READ, CATEGORY_MANAGE]
+adminNavigation: [Categories]
+customerSurfaces: [Catalog Filters]
+staffSurfaces: []
+mediaSlots: []
+dashboardHooks: [categoryDistribution]
+extensionPoints: [simpleParentHierarchy]
+acceptanceTests: [createCategory, filterCatalogByCategory, disableCategory]
+

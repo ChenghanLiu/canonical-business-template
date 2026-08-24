@@ -1,0 +1,15 @@
+moduleId: TASK
+category: FIXED_BUSINESS_CORE
+enabledByDefault: true
+dependencies: [IDENTITY, MEDIA, NOTIFICATION_IN_APP]
+entities: [Task, TaskNote]
+statuses: [PENDING, IN_PROGRESS, COMPLETED, CANCELLED, ISSUE_REPORTED]
+actions: [CREATE, ASSIGN, REASSIGN, START, ADD_NOTE, ATTACH_MEDIA, REPORT_ISSUE, COMPLETE, CANCEL]
+permissions: [TASK_CREATE, TASK_ASSIGN, TASK_READ_ASSIGNED, TASK_READ_ALL, TASK_START_ASSIGNED, TASK_COMPLETE_ASSIGNED, TASK_CANCEL, TASK_MANAGE]
+adminNavigation: [Tasks]
+customerSurfaces: []
+staffSurfaces: [My Tasks, Task Detail]
+mediaSlots: [TASK.ATTACHMENT]
+dashboardHooks: [taskQueue, assignedTasks, taskStatusDistribution]
+extensionPoints: [onTaskCreated, onTaskStarted, onTaskCompleted, onIssueReported, typedTaskDetail]
+acceptanceTests: [create, assign, start, note, attachMedia, complete, cancel, reportIssue, unauthorizedActor, invalidTransition, sideEffectHook]

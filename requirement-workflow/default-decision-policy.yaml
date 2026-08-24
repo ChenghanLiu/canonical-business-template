@@ -1,0 +1,43 @@
+systemMode: DEMO_SHOWCASE
+
+precedence:
+  - Explicit Customer Requirement
+  - Explicit Project Override
+  - Default Decision Policy
+  - Golden Master Existing Capability
+  - Simple Safe Assumption
+  - Human Decision Required
+
+defaults:
+  paymentMode: DEMO_INTERNAL_WALLET
+  credentialMode: DISPLAY_ONLY_CREDENTIAL
+  storageMode: LOCAL_DOCKER_PERSISTENT_UPLOAD
+  notificationMode: IN_APP_NOTIFICATION_OR_STATUS
+  authMode: GOLDEN_MASTER_AUTH
+  deploymentMode: LOCAL_DOCKER_COMPOSE
+  refundMode: FULL_DEMO_REFUND
+
+statusVocabulary:
+  - REQUIRED
+  - ASSUMED
+  - ASSUMED_BY_POLICY
+  - OPTIONAL
+  - UNRESOLVED
+  - HUMAN_DECISION_REQUIRED
+  - CONFLICT
+  - IMPLEMENTATION_DEVIATION_BY_POLICY
+
+humanDecisionBudget:
+  target: "0-3"
+  escalateOnlyWhen:
+    - fundamental domain model ambiguity
+    - incompatible role ownership
+    - mutually exclusive workflow behavior
+    - major database architecture conflict
+    - explicitly mandatory technology conflict
+    - customer-visible functionality cannot safely be inferred
+    - contradictory requirements with materially different implementation outcomes
+
+technicalStackPolicy:
+  hardTechnicalConstraint: HUMAN_DECISION_REQUIRED
+  softTechnicalPreference: IMPLEMENTATION_DEVIATION_BY_POLICY

@@ -1,0 +1,16 @@
+moduleId: FORUM
+category: FIXED_BUSINESS_CORE
+enabledByDefault: true
+dependencies: [IDENTITY, MEDIA]
+entities: [ForumPost, ForumComment]
+statuses: [VISIBLE, HIDDEN, DELETED]
+actions: [CREATE, VIEW, COMMENT, DELETE_OWN, MODERATE, ATTACH_MEDIA]
+permissions: [FORUM_POST, FORUM_MODERATE]
+adminNavigation: [Forum]
+customerSurfaces: [Post List, Post Detail, Create Post]
+staffSurfaces: [Forum Moderation]
+mediaSlots: [FORUM_POST.ATTACHMENT]
+dashboardHooks: [recentPosts]
+extensionPoints: [memberVisibilityPolicy]
+acceptanceTests: [postList, postDetail, createPost, comment, attachmentAuthorization, moderation]
+

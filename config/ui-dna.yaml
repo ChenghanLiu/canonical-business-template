@@ -1,0 +1,66 @@
+preset: SCIENTIFIC_INSTITUTIONAL
+
+product:
+  personality:
+    - scientific
+    - institutional
+    - precise
+
+color:
+  palette: SCIENTIFIC_BLUE
+  mode: light
+  contrast: medium
+  saturation: restrained
+
+layout:
+  density: medium
+  whitespace: medium
+  radius: medium
+  elevation: subtle
+
+homepage:
+  archetype: INSTITUTIONAL
+  hero: SPLIT_MEDIA
+  sections:
+    - QUICK_ACTIONS
+    - FEATURED_CATALOG
+    - CAPABILITY_GRID
+    - ANNOUNCEMENT_STRIP
+    - TRUST_SIGNALS
+
+catalog:
+  archetype: SEARCH_DIRECTORY
+  cardStyle: TECHNICAL
+  mediaIntensity: medium
+  mediaRatio: 3 / 2
+
+detail:
+  archetype: TECHNICAL_DETAIL
+  mediaLayout: SIDE_GALLERY
+
+dashboard:
+  admin: EXECUTIVE
+  operator: OPERATIONAL
+  worker: PERSONAL_WORKSPACE
+  user: ACCOUNT_CENTER
+
+auth:
+  archetype: MINIMAL
+  mediaIntensity: none
+  mediaUrl: ""
+
+navigation:
+  style: STANDARD_HEADER
+  tone: dark
+
+media:
+  homepage: medium
+  catalog: medium
+  detail: high
+  dashboard: low
+
+variation:
+  foundationFreedom: low
+  archetypeFreedom: medium
+  compositionFreedom: high
+  brandFreedom: high

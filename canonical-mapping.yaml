@@ -1,0 +1,41 @@
+system:
+  name: Canonical Business Demo
+  mode: DEMO_SHOWCASE
+modules:
+  catalog:
+    enabled: true
+    displayName: Catalog
+    labels:
+      ACTIVE: Available
+      MAINTENANCE: Paused
+  reservation:
+    enabled: true
+    displayName: Reservations
+    labels:
+      PENDING: Pending Review
+      APPROVED: Approved
+      ACTIVE: Active
+      COMPLETED: Completed
+      REJECTED: Rejected
+      CANCELLED: Cancelled
+  task:
+    enabled: true
+    displayName: Tasks
+    taskTypes: [GENERAL, SERVICE, INSPECTION]
+  order:
+    enabled: true
+    displayName: Orders
+  review:
+    enabled: true
+    displayName: Reviews
+  feedback:
+    enabled: true
+    displayName: Feedback
+  forum:
+    enabled: true
+    displayName: Forum
+  walletDemo:
+    enabled: true
+    displayName: Wallet
+domainExtensions: []
+
