@@ -1,0 +1,16 @@
+moduleId: WALLET_DEMO
+category: FIXED_BUSINESS_CORE
+enabledByDefault: true
+dependencies: [IDENTITY]
+entities: [Wallet, WalletTransaction]
+statuses: []
+actions: [RECHARGE_DEMO, DEBIT, REFUND_DEMO, VIEW_LEDGER]
+permissions: [WALLET_USE]
+adminNavigation: [Wallet]
+customerSurfaces: [Wallet Balance, Ledger, Demo Recharge]
+staffSurfaces: []
+mediaSlots: []
+dashboardHooks: [walletTransactionVolume]
+extensionPoints: [businessReferencePolicy]
+acceptanceTests: [recharge, debit, refund, ledger, persistence]
+

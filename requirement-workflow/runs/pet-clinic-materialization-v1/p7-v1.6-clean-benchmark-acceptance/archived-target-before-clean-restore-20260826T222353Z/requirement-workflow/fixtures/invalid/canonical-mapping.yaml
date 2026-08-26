@@ -1,0 +1,13 @@
+schemaVersion: 1
+requirementSource:
+  artifact: customer-requirements.yaml
+modules:
+  - id: reservation-generic
+    canonicalModule: reservation
+    status: DISABLED
+requirementMappings:
+  - requirementId: REQ-RENTAL-001
+    classification: DIRECT_REUSE
+    implementationOwner: reservation-generic
+roleMatrixRef: role-capability-matrix.yaml
+

@@ -1,0 +1,65 @@
+schema:
+  id: product-plan
+  version: 1
+  phase: P3
+  purpose: "Product presentation contract: locale, terminology, UI DNA, navigation, media, demo data, analytics, and role landings."
+  requiredTopLevel:
+    - schemaVersion
+    - productIdentity
+    - locale
+    - terminology
+    - uiDna
+    - navigation
+    - roleLandingPages
+    - supportingEntities
+    - domainExtensions
+    - mediaPlan
+    - analyticsPlan
+  fields:
+    productIdentity:
+      required:
+        - name
+        - positioning
+    locale:
+      required:
+        - primary
+        - customerVisibleLanguages
+    terminology: list
+    uiDna:
+      required:
+        - preset
+        - palette
+        - heroArchetype
+        - homepageArchetype
+        - listingArchetype
+        - listingMediaRatio
+        - detailArchetype
+        - authArchetype
+        - dashboardArchetypes
+        - mediaIntensity
+    navigation: list
+    homepage: map
+    listing: map
+    detail: map
+    auth: map
+    dashboards: list
+    roleLandingPages:
+      itemRequired:
+        - role
+        - route
+    supportingEntities: list
+    domainExtensions: list
+    semanticInventory: map
+    mediaPlan:
+      required:
+        - generatedSyntheticImages
+        - semanticRelevanceGate
+        - opportunities
+    analyticsPlan:
+      required:
+        - executiveDashboardRequired
+        - charts
+    demoData: map
+    contentPlan: map
+    statusPresentation: list
+    actionPresentation: list

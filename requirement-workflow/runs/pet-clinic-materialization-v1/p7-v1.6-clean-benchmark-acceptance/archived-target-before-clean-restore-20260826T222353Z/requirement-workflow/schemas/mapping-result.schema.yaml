@@ -1,0 +1,30 @@
+schema:
+  id: mapping-result
+  version: 1
+  phase: P2
+  purpose: "Canonical Mapper V1 validation and phase-gate result."
+  requiredTopLevel:
+    - schemaVersion
+    - status
+    - schemaValidation
+    - coverage
+    - directReuseCount
+    - configurationRelabelCount
+    - domainExtensionCount
+    - supportingEntityCount
+    - escapeCount
+    - blockingEscapeCount
+    - conflictCount
+    - explicitRoleCoverage
+    - moduleMappingConflictCount
+    - repairAttempts
+    - fit
+    - nextPhaseAllowed
+  statusVocabulary:
+    - PASS
+    - MANUAL_REVIEW_REQUIRED
+    - FAIL
+  fitVocabulary:
+    - HIGH_FIT
+    - MEDIUM_FIT
+    - LOW_FIT

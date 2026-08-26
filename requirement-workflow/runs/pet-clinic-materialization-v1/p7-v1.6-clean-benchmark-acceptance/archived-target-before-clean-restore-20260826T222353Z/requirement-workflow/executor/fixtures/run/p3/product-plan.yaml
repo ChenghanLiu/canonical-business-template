@@ -1,0 +1,55 @@
+schemaVersion: 1
+productIdentity:
+  name: 实验室设备管理系统
+  positioning: Lab equipment catalog and operational dashboard.
+locale:
+  primary: zh-CN
+  customerVisibleLanguages: [zh-CN]
+terminology:
+  - canonical: Resource
+    customerTerm: 设备
+  - canonical: Booking
+    customerTerm: 借用单
+entry:
+  publicEntryBehavior: public_catalog_allowed
+uiDna:
+  preset: SCIENTIFIC_INSTITUTIONAL
+  palette: SCIENTIFIC_BLUE
+  homepageArchetype: INSTITUTIONAL
+  heroArchetype: FULL_BLEED_MEDIA
+  listingArchetype: SEARCH_DIRECTORY
+  detailArchetype: TECHNICAL_DETAIL
+  authArchetype: SPLIT_MEDIA
+  mediaIntensity: HIGH
+navigation:
+  - label: 设备目录
+    route: /catalog
+    roles: [VISITOR, MEMBER]
+    module: CATALOG
+  - label: 预约
+    route: /reservations
+    roles: [MEMBER]
+    module: RESERVATION
+roleLandingPages:
+  - role: MEMBER
+    landingRoute: /catalog
+  - role: ADMIN
+    landingRoute: /admin/dashboard
+mediaPlan:
+  generatedSyntheticImages: 0
+  semanticRelevanceGate: MEDIA_SEMANTIC_RELEVANCE
+  realSourceOnly: true
+  opportunities:
+    - ownerType: LAB_EQUIPMENT
+      slots: [COVER]
+      fixtureFile: cover.txt
+      expectedCoverage: required
+      semanticRelevance: required
+analyticsPlan:
+  executiveDashboardRequired: true
+  charts:
+    - id: utilization
+      role: ADMIN
+      sourceModule: DASHBOARD
+      metricSource: equipment utilization aggregation
+      chartType: TREND_CHART

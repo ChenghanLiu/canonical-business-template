@@ -1,0 +1,39 @@
+schema:
+  id: delivery-manifest
+  version: 1
+  phase: P8
+  purpose: "Classify source-project artifacts for sanitized customer delivery staging."
+  requiredTopLevel:
+    - schemaVersion
+    - delivery
+    - artifacts
+  classificationVocabulary:
+    - INTERNAL_BUILD_ARTIFACT
+    - INTERNAL_VALIDATION_ARTIFACT
+    - INTERNAL_FRAMEWORK_ARTIFACT
+    - RUNTIME_REQUIRED
+    - DELIVERY_DOCUMENTATION
+    - DELIVERY_SOURCE
+    - DELIVERY_OPTIONAL
+  deliveryModes:
+    - DEMO_SHOWCASE
+    - CUSTOMER_SOURCE
+    - PUBLIC_REPOSITORY
+  fields:
+    delivery:
+      required:
+        - mode
+        - outputStrategy
+    artifacts:
+      itemRequired:
+        - path
+        - classification
+        - include
+        - reason
+    path: string
+    pattern: string
+    runtimeDependency: boolean
+    required: boolean
+    customerVisible: boolean
+    classificationProvenance: string
+

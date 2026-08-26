@@ -1,0 +1,22 @@
+productPlan:
+  schemaVersion: 1
+  productIdentity: {name: Bad UI, positioning: Bad UI}
+  locale: {primary: en-US, customerVisibleLanguages: [en-US]}
+  terminology: []
+  uiDna: {preset: MAGIC_SUPER_UI, palette: MAGIC, homepageArchetype: MAGIC_SUPER_UI, heroArchetype: MINIMAL_HERO, listingArchetype: VISUAL_GRID, listingMediaRatio: "3 / 2", detailArchetype: PRODUCT_DETAIL, authArchetype: MINIMAL, dashboardArchetypes: {ADMIN: EXECUTIVE}, mediaIntensity: LOW}
+  navigation: []
+  roleLandingPages: []
+  mediaPlan: {generatedSyntheticImages: 0, semanticRelevanceGate: MEDIA_SEMANTIC_RELEVANCE, opportunities: []}
+  analyticsPlan: {executiveDashboardRequired: false, charts: []}
+customerBuildSpec:
+  schemaVersion: 1
+  sources: {customerRequirements: customer-requirements.yaml, canonicalMapping: canonical-mapping.yaml, roleCapabilityMatrix: role-capability-matrix.yaml, productPlan: product-plan.yaml}
+  executableDecisions: []
+  modules: []
+  roles: []
+  routes: []
+  demoData: {}
+  media: {generatedSyntheticImages: 0, semanticRelevanceGate: MEDIA_SEMANTIC_RELEVANCE}
+  validationPlan: {}
+  delivery: {manifest: delivery-manifest.yaml, mode: DEMO_SHOWCASE}
+

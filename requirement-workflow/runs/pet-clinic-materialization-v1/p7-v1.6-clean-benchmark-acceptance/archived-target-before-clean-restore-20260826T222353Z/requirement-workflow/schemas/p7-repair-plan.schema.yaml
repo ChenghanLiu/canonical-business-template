@@ -1,0 +1,33 @@
+schemaVersion: 1
+phase: P7
+description: Canonical P7 V1.5 bounded root-cause-guided repair plan with full-fidelity P6 BrowserSample replay.
+required:
+  - p7Version
+  - groups
+groupRequired:
+  - repairGroupId
+  - sourcePhase
+  - repairScope
+  - repairClass
+  - priority
+  - findingIds
+  - targetFiles
+  - allowedPaths
+  - plannedActions
+  - validationCommands
+  - riskLevel
+  - impactAnalysis
+  - successCriteria
+  - regressionGuardPlan
+  - repairStrategy
+  - rootCauseHypotheses
+  - strategyConfidence
+  - attemptBudget
+  - validatorCheckContexts
+  - validationFidelityPlan
+  - requiredReplayChecks
+  - freshEvidenceCapturePlan
+  - runtimeRefreshPlan
+  - assetFreshnessPlan
+  - snapshot
+  - status

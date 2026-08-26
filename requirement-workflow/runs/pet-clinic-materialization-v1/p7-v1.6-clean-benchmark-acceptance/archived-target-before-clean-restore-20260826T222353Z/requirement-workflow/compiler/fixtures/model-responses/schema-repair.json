@@ -1,0 +1,20 @@
+{
+  "responses": [
+    {
+      "system": {"id": "broken", "name": "Broken", "domain": "test", "businessPurpose": "Missing required actor fields."},
+      "locale": {"primary": "zh-CN", "customerVisibleLanguages": ["zh-CN"]},
+      "actors": ["CUSTOMER"],
+      "capabilities": ["create order"],
+      "entities": [{"id": "Order", "name": "Order", "purpose": "Order."}],
+      "workflows": [{"id": "WF-001", "name": "Order", "actors": ["CUSTOMER"], "states": ["submitted"], "requirementIds": ["REQ-WF-001"]}]
+    },
+    {
+      "system": {"id": "repaired", "name": "Repaired", "domain": "test", "businessPurpose": "Valid repaired output."},
+      "locale": {"primary": "zh-CN", "customerVisibleLanguages": ["zh-CN"]},
+      "actors": [{"id": "CUSTOMER", "name": "Customer", "goals": ["Create orders."]}],
+      "capabilities": [{"id": "CAP-FUNC-001", "actor": "CUSTOMER", "action": "create order", "object": "order", "requirementIds": ["REQ-FUNC-001"]}],
+      "entities": [{"id": "Order", "name": "Order", "purpose": "Customer order."}],
+      "workflows": [{"id": "WF-001", "name": "Order workflow", "actors": ["CUSTOMER"], "states": ["submitted"], "requirementIds": ["REQ-WF-001"]}]
+    }
+  ]
+}

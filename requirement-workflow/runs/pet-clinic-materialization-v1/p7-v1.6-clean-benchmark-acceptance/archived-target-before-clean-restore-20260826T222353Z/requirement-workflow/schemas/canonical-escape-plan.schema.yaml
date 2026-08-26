@@ -1,0 +1,18 @@
+schema:
+  id: canonical-escape-plan
+  version: 1
+  phase: P2
+  purpose: "Explicit escape hatch plan for requirements that do not fit Canonical V1."
+  requiredTopLevel:
+    - schemaVersion
+    - escapes
+  fields:
+    escapes:
+      itemRequired:
+        - requirementId
+        - reason
+        - missingCanonicalCapability
+        - businessImpact
+        - blocking
+        - recommendedHumanReview
+

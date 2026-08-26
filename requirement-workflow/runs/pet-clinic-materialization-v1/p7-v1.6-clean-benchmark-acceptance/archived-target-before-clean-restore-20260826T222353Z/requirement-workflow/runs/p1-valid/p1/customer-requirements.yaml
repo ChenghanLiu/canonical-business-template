@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "system": {
+    "id": "community-inventory-service",
+    "name": "Community Inventory Service",
+    "domain": "inventory service",
+    "businessPurpose": "Chinese service ordering with stock control and administrator statistics."
+  },
+  "locale": {
+    "primary": "zh-CN",
+    "customerVisibleLanguages": [
+      "zh-CN"
+    ]
+  },
+  "actors": [
+    {
+      "id": "CUSTOMER",
+      "name": "Customer",
+      "goals": [
+        "Create service orders."
+      ]
+    },
+    {
+      "id": "OPERATOR",
+      "name": "Operator",
+      "goals": [
+        "Confirm customer orders."
+      ]
+    },
+    {
+      "id": "ADMIN",
+      "name": "Administrator",
+      "goals": [
+        "View sales statistics."
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-FUNC-001",
+      "actor": "CUSTOMER",
+      "action": "create service order",
+      "object": "inventory item",
+      "dataScope": "OWN",
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ]
+    },
+    {
+      "id": "CAP-FUNC-002",
+      "actor": "OPERATOR",
+      "action": "confirm customer orders",
+      "object": "order",
+      "dataScope": "ALL",
+      "requirementIds": [
+        "REQ-FUNC-002"
+      ]
+    }
+  ],
+  "negativeCapabilities": [],
+  "entities": [
+    {
+      "id": "InventoryItem",
+      "name": "Inventory item",
+      "purpose": "Orderable stock item."
+    },
+    {
+      "id": "ServiceOrder",
+      "name": "Service order",
+      "purpose": "Customer-created order."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "Service order confirmation",
+      "actors": [
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "submitted",
+        "confirmed"
+      ],
+      "requirementIds": [
+        "REQ-WF-001"
+      ]
+    }
+  ],
+  "lifecycleExpectations": [],
+  "businessInvariants": [
+    {
+      "id": "REQ-INV-001",
+      "statement": "Stock cannot become negative."
+    }
+  ],
+  "nonFunctionalRequirements": [],
+  "technicalConstraints": [],
+  "presentationRequirements": [],
+  "integrations": [],
+  "mediaNeeds": [
+    {
+      "id": "REQ-MEDIA-001",
+      "statement": "Each product needs a cover image."
+    }
+  ],
+  "reportingAnalytics": [
+    {
+      "id": "REQ-ANALYTICS-001",
+      "statement": "Administrator needs sales statistics."
+    }
+  ],
+  "explicitExclusions": [],
+  "traceability": [
+    {
+      "sourceId": "SRC-001",
+      "excerpt": "Customer can create a service order for an inventory item."
+    }
+  ],
+  "unresolvedItems": [],
+  "conflicts": [],
+  "assumptions": []
+}

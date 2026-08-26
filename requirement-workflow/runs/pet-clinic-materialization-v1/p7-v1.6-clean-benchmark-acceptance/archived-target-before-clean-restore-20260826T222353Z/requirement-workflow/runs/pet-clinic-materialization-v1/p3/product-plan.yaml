@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "productIdentity": {
+    "name": "宠康家宠物医院预约与就诊管理系统",
+    "shortName": "宠康家宠物医院预约与就诊管理系统",
+    "positioning": "宠康家宠物医院预约与就诊管理系统",
+    "taglineDirection": "precise operations workspace"
+  },
+  "locale": {
+    "primary": "zh-CN",
+    "customerVisibleLanguages": [
+      "zh-CN"
+    ],
+    "elementPlusLocale": "zh-CN",
+    "statusLabelsRequired": true,
+    "dateNumberCurrencyFormatting": "locale-aware"
+  },
+  "terminology": [
+    {
+      "canonical": "CATALOG",
+      "customerTerm": "商品"
+    },
+    {
+      "canonical": "CATEGORY",
+      "customerTerm": "商品分类"
+    },
+    {
+      "canonical": "ORDER",
+      "customerTerm": "订单"
+    },
+    {
+      "canonical": "TASK",
+      "customerTerm": "任务"
+    },
+    {
+      "canonical": "FEEDBACK",
+      "customerTerm": "售后与反馈"
+    },
+    {
+      "canonical": "REVIEW",
+      "customerTerm": "评价"
+    },
+    {
+      "canonical": "DASHBOARD",
+      "customerTerm": "经营看板"
+    },
+    {
+      "canonical": "RESERVATION",
+      "customerTerm": "预约"
+    },
+    {
+      "canonical": "User",
+      "customerTerm": "User"
+    }
+  ],
+  "entry": {
+    "rootBehavior": "LOGIN_FIRST",
+    "anonymousAccess": "LOGIN",
+    "postLogin": [
+      {
+        "role": "OWNER",
+        "landing": "ACCOUNT_CENTER"
+      },
+      {
+        "role": "VET",
+        "landing": "ACCOUNT_CENTER"
+      },
+      {
+        "role": "RECEPTION",
+        "landing": "ACCOUNT_CENTER"
+      },
+      {
+        "role": "ADMIN",
+        "landing": "EXECUTIVE"
+      }
+    ]
+  },
+  "uiDna": {
+    "preset": "SCIENTIFIC_INSTITUTIONAL",
+    "personality": [
+      "scientific",
+      "institutional"
+    ],
+    "palette": "SCIENTIFIC_BLUE",
+    "density": "medium",
+    "whitespace": "medium",
+    "radius": "medium",
+    "elevation": "subtle",
+    "navigationVariant": "STANDARD_HEADER",
+    "homepageArchetype": "INSTITUTIONAL",
+    "heroArchetype": "SPLIT_MEDIA",
+    "listingArchetype": "SEARCH_DIRECTORY",
+    "listingMediaRatio": "3 / 2",
+    "detailArchetype": "TECHNICAL_DETAIL",
+    "authArchetype": "MINIMAL",
+    "dashboardArchetypes": {
+      "OWNER": "ACCOUNT_CENTER",
+      "VET": "ACCOUNT_CENTER",
+      "RECEPTION": "ACCOUNT_CENTER",
+      "ADMIN": "EXECUTIVE"
+    },
+    "mediaIntensity": "MEDIUM",
+    "lowVisualVariationRisk": false
+  },
+  "navigation": [
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "OWNER",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "OWNER",
+      "module": "IDENTITY",
+      "label": "IDENTITY",
+      "intent": "Identity Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "OWNER",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "OWNER",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "MEDIA",
+      "label": "MEDIA",
+      "intent": "Media Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "MEDIA",
+      "label": "MEDIA",
+      "intent": "Media Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "MEDIA",
+      "label": "MEDIA",
+      "intent": "Media Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    }
+  ],
+  "mobileNavigation": [
+    {
+      "role": "OWNER",
+      "intent": "same-critical-surfaces"
+    },
+    {
+      "role": "VET",
+      "intent": "same-critical-surfaces"
+    },
+    {
+      "role": "RECEPTION",
+      "intent": "same-critical-surfaces"
+    },
+    {
+      "role": "ADMIN",
+      "intent": "same-critical-surfaces"
+    }
+  ],
+  "homepage": {
+    "archetype": "INSTITUTIONAL",
+    "hero": "SPLIT_MEDIA",
+    "sections": [
+      "QUICK_ACTIONS",
+      "FEATURED_CATALOG",
+      "CATEGORY_EXPLORER"
+    ]
+  },
+  "listing": {
+    "archetype": "SEARCH_DIRECTORY",
+    "mediaRatio": "3 / 2"
+  },
+  "detail": {
+    "archetype": "TECHNICAL_DETAIL"
+  },
+  "auth": {
+    "archetype": "MINIMAL",
+    "requiresLocalMedia": false
+  },
+  "dashboards": [
+    {
+      "role": "OWNER",
+      "archetype": "ACCOUNT_CENTER"
+    },
+    {
+      "role": "VET",
+      "archetype": "ACCOUNT_CENTER"
+    },
+    {
+      "role": "RECEPTION",
+      "archetype": "ACCOUNT_CENTER"
+    },
+    {
+      "role": "ADMIN",
+      "archetype": "EXECUTIVE"
+    }
+  ],
+  "roleLandingPages": [
+    {
+      "role": "OWNER",
+      "route": "ACCOUNT_CENTER",
+      "landingType": "ACCOUNT_CENTER",
+      "rationale": "Derived from P2 persona and scope."
+    },
+    {
+      "role": "VET",
+      "route": "ACCOUNT_CENTER",
+      "landingType": "ACCOUNT_CENTER",
+      "rationale": "Derived from P2 persona and scope."
+    },
+    {
+      "role": "RECEPTION",
+      "route": "ACCOUNT_CENTER",
+      "landingType": "ACCOUNT_CENTER",
+      "rationale": "Derived from P2 persona and scope."
+    },
+    {
+      "role": "ADMIN",
+      "route": "EXECUTIVE",
+      "landingType": "EXECUTIVE",
+      "rationale": "Derived from P2 persona and scope."
+    }
+  ],
+  "mediaPlan": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": [
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "User",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "User",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      }
+    ]
+  },
+  "demoData": {
+    "entities": [
+      {
+        "entityType": "User",
+        "targetCount": 6,
+        "variation": "status and category diversity"
+      }
+    ],
+    "accounts": [
+      {
+        "role": "OWNER",
+        "usernameConvention": "owner1",
+        "intendedLanding": "OWNER"
+      },
+      {
+        "role": "VET",
+        "usernameConvention": "vet1",
+        "intendedLanding": "VET"
+      },
+      {
+        "role": "RECEPTION",
+        "usernameConvention": "reception1",
+        "intendedLanding": "RECEPTION"
+      },
+      {
+        "role": "ADMIN",
+        "usernameConvention": "admin1",
+        "intendedLanding": "ADMIN"
+      }
+    ],
+    "analyticsHistoryRequired": true
+  },
+  "analyticsPlan": {
+    "executiveDashboardRequired": true,
+    "kpis": [],
+    "charts": [
+      {
+        "id": "CHART-CATEGORY",
+        "sectionType": "COMPARISON_CHART",
+        "metric": "CATEGORY_COMPARISON",
+        "sourceModule": "CATALOG",
+        "semantic": "catalog category comparison"
+      }
+    ],
+    "noFakeDatasets": true
+  },
+  "contentPlan": {
+    "banners": [],
+    "announcements": []
+  },
+  "statusPresentation": [
+    {
+      "canonicalStatus": "兽医登录后应该进入自己的工作台。兽医可以查看分配给自己的预约，查看预约对应宠物的必要资料，开始一次就诊，添加诊疗记录，记录主诉、初步诊断、处理建议、备注，完成就诊，查看自己的近期就诊记录，查看通知，查看医院公告。兽医只能处理分配给自己的预约/就诊。兽医不能以宠物主人身份给自己预约，不能查看所有客户的全部私人数据，不能管理系统用户权限，不能管理所有兽医账号。",
+      "customerLabel": "兽医登录后应该进入自己的工作台。兽医可以查看分配给自己的预约，查看预约对应宠物的必要资料，开始一次就诊，添加诊疗记录，记录主诉、初步诊断、处理建议、备注，完成就诊，查看自己的近期就诊记录，查看通知，查看医院公告。兽医只能处理分配给自己的预约/就诊。兽医不能以宠物主人身份给自己预约，不能查看所有客户的全部私人数据，不能管理系统用户权限，不能管理所有兽医账号。"
+    },
+    {
+      "canonicalStatus": "系统管理员可以查看系统管理统计，管理用户，管理角色/权限，管理兽医资料，管理基础医院信息，管理公告，查看所有预约，审计就诊记录，管理反馈，管理媒体，查看通知，查看统计图表。管理员不是所有业务角色的合集。管理员不能因为自己是管理员就自动以宠物主人身份创建自己的预约、以兽医身份完成诊疗、进入宠物主人的个人账户中心。",
+      "customerLabel": "系统管理员可以查看系统管理统计，管理用户，管理角色/权限，管理兽医资料，管理基础医院信息，管理公告，查看所有预约，审计就诊记录，管理反馈，管理媒体，查看通知，查看统计图表。管理员不是所有业务角色的合集。管理员不能因为自己是管理员就自动以宠物主人身份创建自己的预约、以兽医身份完成诊疗、进入宠物主人的个人账户中心。"
+    },
+    {
+      "canonicalStatus": "预约需要包含宠物、兽医、日期、时间、就诊原因、联系人、联系电话、备注。预约至少支持待确认、已确认、就诊中、已完成、已取消。同一个兽医在冲突时间段内不能被重复预约。已经取消/完成的预约不能继续开始就诊。",
+      "customerLabel": "预约需要包含宠物、兽医、日期、时间、就诊原因、联系人、联系电话、备注。预约至少支持待确认、已确认、就诊中、已完成、已取消。同一个兽医在冲突时间段内不能被重复预约。已经取消/完成的预约不能继续开始就诊。"
+    },
+    {
+      "canonicalStatus": "每次实际完成的就诊应产生一条宠物就诊记录。就诊记录属于某个宠物、某次预约、某个兽医，至少包含就诊时间、主诉、初步诊断、处理建议、备注、兽医。宠物主人只能查看自己宠物的记录。兽医可以查看自己参与的就诊。前台可以查看业务所需的就诊状态和必要摘要。管理员可以审计。",
+      "customerLabel": "每次实际完成的就诊应产生一条宠物就诊记录。就诊记录属于某个宠物、某次预约、某个兽医，至少包含就诊时间、主诉、初步诊断、处理建议、备注、兽医。宠物主人只能查看自己宠物的记录。兽医可以查看自己参与的就诊。前台可以查看业务所需的就诊状态和必要摘要。管理员可以审计。"
+    },
+    {
+      "canonicalStatus": "至少需要站内通知，例如预约已提交、预约已确认、预约已取消、就诊已完成。",
+      "customerLabel": "至少需要站内通知，例如预约已提交、预约已确认、预约已取消、就诊已完成。"
+    }
+  ],
+  "actionPresentation": [
+    {
+      "canonicalAction": "RESERVATION_CREATE",
+      "customerLabel": "RESERVATION_CREATE"
+    },
+    {
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "customerLabel": "RESERVATION_READ_OWN"
+    },
+    {
+      "canonicalAction": "RESERVATION_CREATE",
+      "customerLabel": "RESERVATION_CREATE"
+    },
+    {
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "customerLabel": "RESERVATION_READ_OWN"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "RESERVATION_CREATE",
+      "customerLabel": "RESERVATION_CREATE"
+    },
+    {
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "customerLabel": "RESERVATION_READ_OWN"
+    },
+    {
+      "canonicalAction": "IDENTITY_USE",
+      "customerLabel": "IDENTITY_USE"
+    },
+    {
+      "canonicalAction": "RESERVATION_CREATE",
+      "customerLabel": "RESERVATION_CREATE"
+    },
+    {
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "customerLabel": "RESERVATION_READ_OWN"
+    },
+    {
+      "canonicalAction": "RESERVATION_CREATE",
+      "customerLabel": "RESERVATION_CREATE"
+    },
+    {
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "customerLabel": "RESERVATION_READ_OWN"
+    },
+    {
+      "canonicalAction": "RESERVATION_CREATE",
+      "customerLabel": "RESERVATION_CREATE"
+    },
+    {
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "customerLabel": "RESERVATION_READ_OWN"
+    },
+    {
+      "canonicalAction": "RESERVATION_CREATE",
+      "customerLabel": "RESERVATION_CREATE"
+    },
+    {
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "customerLabel": "RESERVATION_READ_OWN"
+    },
+    {
+      "canonicalAction": "RESERVATION_CREATE",
+      "customerLabel": "RESERVATION_CREATE"
+    },
+    {
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "customerLabel": "RESERVATION_READ_OWN"
+    },
+    {
+      "canonicalAction": "RESERVATION_CREATE",
+      "customerLabel": "RESERVATION_CREATE"
+    },
+    {
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "customerLabel": "RESERVATION_READ_OWN"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "RESERVATION_CREATE",
+      "customerLabel": "RESERVATION_CREATE"
+    },
+    {
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "customerLabel": "RESERVATION_READ_OWN"
+    },
+    {
+      "canonicalAction": "MEDIA_MANAGE",
+      "customerLabel": "MEDIA_MANAGE"
+    },
+    {
+      "canonicalAction": "MEDIA_MANAGE",
+      "customerLabel": "MEDIA_MANAGE"
+    },
+    {
+      "canonicalAction": "MEDIA_MANAGE",
+      "customerLabel": "MEDIA_MANAGE"
+    }
+  ],
+  "deliveryDocumentationIntent": "P3 artifacts are internal build artifacts; P4 may materialize customer delivery docs."
+}

@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.1",
+  "supportingEntities": [
+    {
+      "id": "SUP-REQ-FUNC-001",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "宠物",
+      "technicalName": "Pet",
+      "tableName": "pet",
+      "sourceRequirementIds": [
+        "REQ-FUNC-001"
+      ],
+      "referencedByCanonicalModule": "RESERVATION",
+      "ownershipModel": "SCOPED",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [
+        {
+          "target": "RESERVATION",
+          "style": "N:1"
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    },
+    {
+      "id": "SUP-REQ-FUNC-002",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "宠物",
+      "technicalName": "Pet",
+      "tableName": "pet",
+      "sourceRequirementIds": [
+        "REQ-FUNC-002"
+      ],
+      "referencedByCanonicalModule": "RESERVATION",
+      "ownershipModel": "SCOPED",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [
+        {
+          "target": "RESERVATION",
+          "style": "N:1"
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    },
+    {
+      "id": "SUP-REQ-FUNC-003",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "宠物",
+      "technicalName": "Pet",
+      "tableName": "pet",
+      "sourceRequirementIds": [
+        "REQ-FUNC-003"
+      ],
+      "referencedByCanonicalModule": "CATALOG",
+      "ownershipModel": "SCOPED",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [
+        {
+          "target": "CATALOG",
+          "style": "N:1"
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    },
+    {
+      "id": "SUP-REQ-FUNC-004",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "宠物",
+      "technicalName": "Pet",
+      "tableName": "pet",
+      "sourceRequirementIds": [
+        "REQ-FUNC-004"
+      ],
+      "referencedByCanonicalModule": "RESERVATION",
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [
+        {
+          "target": "RESERVATION",
+          "style": "N:1"
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    },
+    {
+      "id": "SUP-REQ-FUNC-005",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "宠物",
+      "technicalName": "Pet",
+      "tableName": "pet",
+      "sourceRequirementIds": [
+        "REQ-FUNC-005"
+      ],
+      "referencedByCanonicalModule": "IDENTITY",
+      "ownershipModel": "ASSIGNED",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [
+        {
+          "target": "IDENTITY",
+          "style": "N:1"
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    },
+    {
+      "id": "SUP-REQ-FUNC-006",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "宠物",
+      "technicalName": "Pet",
+      "tableName": "pet",
+      "sourceRequirementIds": [
+        "REQ-FUNC-006"
+      ],
+      "referencedByCanonicalModule": "RESERVATION",
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [
+        {
+          "target": "RESERVATION",
+          "style": "N:1"
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    },
+    {
+      "id": "SUP-REQ-FUNC-007",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "宠物",
+      "technicalName": "Pet",
+      "tableName": "pet",
+      "sourceRequirementIds": [
+        "REQ-FUNC-007"
+      ],
+      "referencedByCanonicalModule": "RESERVATION",
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [
+        {
+          "target": "RESERVATION",
+          "style": "N:1"
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    },
+    {
+      "id": "SUP-REQ-FUNC-008",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "宠物",
+      "technicalName": "Pet",
+      "tableName": "pet",
+      "sourceRequirementIds": [
+        "REQ-FUNC-008"
+      ],
+      "referencedByCanonicalModule": "RESERVATION",
+      "ownershipModel": "SCOPED",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [
+        {
+          "target": "RESERVATION",
+          "style": "N:1"
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    },
+    {
+      "id": "SUP-REQ-FUNC-009",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "宠物",
+      "technicalName": "Pet",
+      "tableName": "pet",
+      "sourceRequirementIds": [
+        "REQ-FUNC-009"
+      ],
+      "referencedByCanonicalModule": "RESERVATION",
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [
+        {
+          "target": "RESERVATION",
+          "style": "N:1"
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    },
+    {
+      "id": "SUP-REQ-FUNC-010",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "宠物",
+      "technicalName": "Pet",
+      "tableName": "pet",
+      "sourceRequirementIds": [
+        "REQ-FUNC-010"
+      ],
+      "referencedByCanonicalModule": "RESERVATION",
+      "ownershipModel": "SCOPED",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [
+        {
+          "target": "RESERVATION",
+          "style": "N:1"
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    },
+    {
+      "id": "SUP-REQ-FUNC-012",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "宠物",
+      "technicalName": "Pet",
+      "tableName": "pet",
+      "sourceRequirementIds": [
+        "REQ-FUNC-012"
+      ],
+      "referencedByCanonicalModule": "CATALOG",
+      "ownershipModel": "SCOPED",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [
+        {
+          "target": "CATALOG",
+          "style": "N:1"
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    },
+    {
+      "id": "SUP-REQ-FUNC-014",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "宠物",
+      "technicalName": "Pet",
+      "tableName": "pet",
+      "sourceRequirementIds": [
+        "REQ-FUNC-014"
+      ],
+      "referencedByCanonicalModule": "MEDIA",
+      "ownershipModel": "SCOPED",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [
+        {
+          "target": "MEDIA",
+          "style": "N:1"
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    }
+  ],
+  "domainExtensions": [
+    {
+      "id": "EXT-REQ-INV-001",
+      "kind": "DOMAIN_EXTENSION",
+      "displayName": "CustomerRequirementsReservationDetail",
+      "technicalName": "CustomerRequirementsReservationDetail",
+      "tableName": "customer_requirements_reservation_detail",
+      "sourceRequirementIds": [
+        "REQ-INV-001"
+      ],
+      "parentCanonicalModule": "RESERVATION",
+      "parentCanonicalEntity": "Reservation",
+      "relationshipStyle": "ONE_TO_ONE_TYPED_EXTENSION",
+      "lifecycleOwnership": "RESERVATION",
+      "fields": [
+        {
+          "name": "typed_customer_domain_attributes",
+          "logicalType": "STRING",
+          "required": false,
+          "relationTarget": null
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "PARENT_EXTENSION",
+        "DEMO_SEED",
+        "TESTS"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true
+    }
+  ],
+  "ownershipPatterns": [
+    "OWN",
+    "ASSIGNED",
+    "ALL",
+    "SCOPED"
+  ]
+}

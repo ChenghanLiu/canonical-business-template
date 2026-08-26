@@ -1,0 +1,16 @@
+schemaVersion: 1
+roles:
+  - id: MEMBER
+    persona: customer
+    dataScope: OWN
+    p1RoleId: MEMBER
+    displayName: Member
+capabilities:
+  - id: BAD-RCM-001
+    role: UNKNOWN_ROLE
+    capability: CAP-RENTAL-CREATE
+    dataScope: OWN
+    visibleSurfaces: [bad-surface]
+    routes: ["/bad"]
+    actions: [bad-action]
+    apiOperations: ["POST /api/bad"]

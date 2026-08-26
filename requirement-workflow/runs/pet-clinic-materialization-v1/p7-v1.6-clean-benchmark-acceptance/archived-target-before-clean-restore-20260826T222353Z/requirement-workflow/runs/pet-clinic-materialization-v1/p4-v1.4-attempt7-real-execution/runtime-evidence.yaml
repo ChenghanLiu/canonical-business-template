@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.4",
+  "runtimeRequired": true,
+  "runtimeDatabaseDialect": "MYSQL",
+  "testDatabaseDialect": "H2",
+  "backendBuildVerified": true,
+  "frontendBuildVerified": true,
+  "runtimeDatabaseMigrationVerified": true,
+  "dockerBuildVerified": true,
+  "databaseHealthy": true,
+  "backendHealthy": true,
+  "frontendReachable": false,
+  "minimalRuntimeSmokeVerified": false,
+  "runtimeVerified": false,
+  "seedDependenciesPlanned": 6,
+  "seedDependenciesResolved": 6,
+  "seedDependencyFailures": 0,
+  "requiredSeedRelations": 6,
+  "resolvedSeedRelations": 6,
+  "seedValidationPassed": true,
+  "runtimeOperationsPlanned": 8,
+  "runtimeOperationsPassed": 6,
+  "runtimeOperationsFailed": 1,
+  "runtimeOperationsSkippedDependency": 1,
+  "runtimeOperationsEnvironmentBlocked": 0,
+  "findings": [
+    {
+      "code": "P4_RUNTIME_HEALTH_FAILED",
+      "severity": "BLOCKING",
+      "message": "P4_RUNTIME_HEALTH_FAILED: HTTP check failed for http://localhost:8094/: <urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "code": "P4_RUNTIME_DEPENDENCY_SKIPPED",
+      "severity": "BLOCKING",
+      "message": "Skipped because a dependency failed."
+    }
+  ]
+}

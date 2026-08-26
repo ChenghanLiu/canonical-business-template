@@ -1,0 +1,32 @@
+schema:
+  id: domain-extension-plan
+  version: 1
+  phase: P2
+  purpose: "Typed domain extension plan without implementation files."
+  requiredTopLevel:
+    - schemaVersion
+    - extensions
+  relationshipVocabulary:
+    - ONE_TO_ONE_TYPED_EXTENSION
+    - ONE_TO_MANY_SUPPORTING_ENTITY
+    - CUSTOMER_SUPPORTING_ENTITY
+  fields:
+    extensions:
+      itemRequired:
+        - id
+        - requirementIds
+        - parentCanonicalModule
+        - extensionConcept
+        - purpose
+        - relationshipStyle
+        - lifecycleOwnership
+        - configurationInsufficientReason
+    supportingEntities:
+      itemRequired:
+        - id
+        - requirementIds
+        - entityConcept
+        - referencedByCanonicalModule
+        - purpose
+        - ownershipScope
+        - lifecycleOwnership

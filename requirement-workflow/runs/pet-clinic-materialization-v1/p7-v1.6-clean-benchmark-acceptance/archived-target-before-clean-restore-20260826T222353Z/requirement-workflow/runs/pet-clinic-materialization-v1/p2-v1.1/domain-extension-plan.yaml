@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "extensions": [
+    {
+      "id": "EXT-REQ-INV-001",
+      "requirementIds": [
+        "REQ-INV-001"
+      ],
+      "parentCanonicalModule": "RESERVATION",
+      "parentCanonicalEntity": "Reservation",
+      "extensionConcept": "CustomerRequirementsReservationDetail",
+      "purpose": "Capture customer-specific typed fields without duplicating Canonical lifecycle.",
+      "fieldsOrConcepts": [
+        "typed customer domain attributes"
+      ],
+      "relationshipStyle": "ONE_TO_ONE_TYPED_EXTENSION",
+      "lifecycleOwnership": "RESERVATION",
+      "configurationInsufficientReason": "Customer domain data is more specific than terminology/configuration."
+    }
+  ],
+  "supportingEntities": [
+    {
+      "id": "SUP-REQ-FUNC-001",
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-002",
+      "requirementIds": [
+        "REQ-FUNC-002"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-003",
+      "requirementIds": [
+        "REQ-FUNC-003"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "CATALOG",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-004",
+      "requirementIds": [
+        "REQ-FUNC-004"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "OWN",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-005",
+      "requirementIds": [
+        "REQ-FUNC-005"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "IDENTITY",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "ASSIGNED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-006",
+      "requirementIds": [
+        "REQ-FUNC-006"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "OWN",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-007",
+      "requirementIds": [
+        "REQ-FUNC-007"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "OWN",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-008",
+      "requirementIds": [
+        "REQ-FUNC-008"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-009",
+      "requirementIds": [
+        "REQ-FUNC-009"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "OWN",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-010",
+      "requirementIds": [
+        "REQ-FUNC-010"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-012",
+      "requirementIds": [
+        "REQ-FUNC-012"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "CATALOG",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-014",
+      "requirementIds": [
+        "REQ-FUNC-014"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "MEDIA",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    }
+  ]
+}

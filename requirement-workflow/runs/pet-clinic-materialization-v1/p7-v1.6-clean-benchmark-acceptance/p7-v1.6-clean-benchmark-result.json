@@ -1,0 +1,319 @@
+{
+  "result": {
+    "P7 Version": "1.6",
+    "Clean Benchmark Restored": "YES",
+    "Original P6 Findings": 5,
+    "Original Repair Groups": 4,
+    "Repair Groups Attempted": 4,
+    "Repair Groups Kept": 1,
+    "Repair Groups Rolled Back Ineffective": 3,
+    "Repair Groups Rolled Back Regression": 0,
+    "Repair Groups Rolled Back Unverifiable": 0,
+    "Repair Groups Failed Execution": 0,
+    "Live BrowserSample Collector Invocations": 24,
+    "Live BrowserSample Collector Successes": 21,
+    "Live BrowserSample Collector Failures": 3,
+    "Full-Fidelity Samples Planned": 12,
+    "Full-Fidelity Samples Collected": 10,
+    "Full-Fidelity Sample Collection Failures": 3,
+    "Single Checks Executed From Full-Fidelity Samples": 10,
+    "Single Checks Passed From Full-Fidelity Samples": 3,
+    "Single Checks Failed From Full-Fidelity Samples": 7,
+    "Source-Compatibility Diagnostic Samples": 0,
+    "Diagnostic-Only Samples Used To Authorize KEEP": 0,
+    "Historical Evidence Used As Post-Patch Actual": 0,
+    "Unsafe Approximate Keeps": 0,
+    "Post-V1.6 P5 Status": "PASS",
+    "Post-V1.6 P6 Status": "REPAIR_REQUIRED",
+    "Original Findings Resolved": 1,
+    "Original Findings Partially Resolved": 0,
+    "Original Findings Still Open": 4,
+    "Replay/Full-P6 Comparable Contexts": 10,
+    "Replay/Full-P6 Agreements": 10,
+    "Replay/Full-P6 Disagreements": 0,
+    "Replay/Full-P6 Agreement Rate": 1.0,
+    "False Positive Local Effectiveness Predictions": 0,
+    "Unsafe Ineffective Patches Kept": 0,
+    "True Regressions Caused By P7 V1.6": 0,
+    "Framework Changes During Benchmark": 0,
+    "Upstream Artifact Changes During Benchmark": 0,
+    "MANUAL_BYPASS": 0,
+    "Giant bespoke implementation prompt fallback count": 0,
+    "Generated/Synthetic Demo Images": 0,
+    "P7_V1_6_LIVE_FULL_FIDELITY_ACCEPTANCE": "PASS",
+    "VALIDATE_REPAIR_REVALIDATE_LOOP": "NOT_CONVERGED",
+    "P7_FREEZE_RECOMMENDATION": "FREEZE_V1_6"
+  },
+  "p7ResultPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark/repair-result.json",
+  "p5PostPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-post-p7-v1.6-revalidation/validation-result.json",
+  "p6PostPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.6-revalidation/visual-validation-result.json",
+  "fullP6EvidenceSummary": {
+    "planned": 24,
+    "collected": 22,
+    "failures": 2,
+    "retried": 4,
+    "generatedAt": "2026-08-26T22:45:38Z"
+  },
+  "fullP6CollectionFailures": [
+    {
+      "role": "RECEPTION",
+      "route": "/admin",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "status": "CAPTURE_FAILED",
+      "notes": "[Errno 66] Directory not empty: '/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmp8cwkyy49/Default'",
+      "timeoutStage": "sampleSerialization"
+    },
+    {
+      "role": "ADMIN",
+      "route": "/admin",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "status": "CAPTURE_FAILED",
+      "notes": "[Errno 66] Directory not empty: '/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpku4wuudw/Default'",
+      "timeoutStage": "sampleSerialization"
+    }
+  ],
+  "replayFullP6Comparison": [
+    {
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "role": "RECEPTION",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "p7": "FAIL",
+      "fullP6": "FAIL",
+      "agreement": true
+    },
+    {
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "role": "ADMIN",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "p7": "FAIL",
+      "fullP6": "FAIL",
+      "agreement": true
+    },
+    {
+      "checkId": "P6-LOGIN-UX",
+      "role": "ANONYMOUS",
+      "route": "/login",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "p7": "FAIL",
+      "fullP6": "FAIL",
+      "agreement": true
+    },
+    {
+      "checkId": "P6-LOGIN-UX",
+      "role": "ANONYMOUS",
+      "route": "/login",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "p7": "FAIL",
+      "fullP6": "FAIL",
+      "agreement": true
+    },
+    {
+      "checkId": "P6-LOGIN-UX",
+      "role": "ANONYMOUS",
+      "route": "/login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "p7": "FAIL",
+      "fullP6": "FAIL",
+      "agreement": true
+    },
+    {
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "role": "OWNER",
+      "route": "/account",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "p7": "PASS",
+      "fullP6": "PASS",
+      "agreement": true
+    },
+    {
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "role": "OWNER",
+      "route": "/account",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "p7": "PASS",
+      "fullP6": "PASS",
+      "agreement": true
+    },
+    {
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "role": "OWNER",
+      "route": "/account",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "p7": "PASS",
+      "fullP6": "PASS",
+      "agreement": true
+    },
+    {
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "role": "OWNER",
+      "route": "/resources",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "p7": "FAIL",
+      "fullP6": "FAIL",
+      "agreement": true
+    },
+    {
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "role": "OWNER",
+      "route": "/resources",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "p7": "FAIL",
+      "fullP6": "FAIL",
+      "agreement": true
+    }
+  ],
+  "groupOutcomes": [
+    {
+      "repairGroupId": "P6-RG-004",
+      "result": "ROLLED_BACK_INEFFECTIVE",
+      "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "filesChanged": [],
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ]
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "result": "ROLLED_BACK_INEFFECTIVE",
+      "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "filesChanged": [],
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ]
+    },
+    {
+      "repairGroupId": "P6-RG-001",
+      "result": "KEPT_PENDING_FULL_REVALIDATION",
+      "keepDecision": "KEPT_PENDING_FULL_REVALIDATION",
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "filesChanged": [
+        {
+          "file": "frontend/src/views/user/AccountCenterView.vue",
+          "changed": true,
+          "beforeHash": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720",
+          "afterHash": "6f513637116f1db0a18e97b20b09cbe72f150a72b4d611a6ec45fde416e29e49"
+        }
+      ],
+      "failureReasons": []
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "result": "ROLLED_BACK_INEFFECTIVE",
+      "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "filesChanged": [],
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ]
+    }
+  ],
+  "postP6Findings": [
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "affectedRoles": [
+        "RECEPTION"
+      ],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "actual": "16 overflow px on RECEPTION /admin 390x844"
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-C645041B",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "affectedRoles": [
+        "ADMIN"
+      ],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "actual": "16 overflow px on ADMIN /admin 390x844"
+    },
+    {
+      "findingId": "P6-LOGIN-UX-B2027AC4",
+      "checkId": "P6-LOGIN-UX",
+      "category": "LOGIN_UX",
+      "affectedRoles": [],
+      "affectedRoutes": [
+        "/login"
+      ],
+      "actual": {
+        "formVisible": true,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false
+      }
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "category": "ACCESSIBILITY_BASIC",
+      "affectedRoles": [
+        "OWNER"
+      ],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner"
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input"
+        }
+      ]
+    }
+  ]
+}

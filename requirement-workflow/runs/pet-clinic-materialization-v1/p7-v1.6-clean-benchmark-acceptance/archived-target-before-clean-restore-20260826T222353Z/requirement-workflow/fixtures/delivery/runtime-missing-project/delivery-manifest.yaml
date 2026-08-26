@@ -1,0 +1,15 @@
+schemaVersion: 1
+delivery:
+  mode: DEMO_SHOWCASE
+  outputStrategy: COPY_STAGING
+artifacts:
+  - path: README.md
+    classification: DELIVERY_DOCUMENTATION
+    include: true
+    reason: README ships.
+  - path: config/app.yaml
+    classification: RUNTIME_REQUIRED
+    include: false
+    runtimeDependency: true
+    reason: Intentional invalid runtime exclusion.
+

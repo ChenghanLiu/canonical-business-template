@@ -1,0 +1,74 @@
+schema:
+  id: customer-build-spec
+  version: 1
+  phase: P4
+  purpose: "Consolidated executable build contract produced from P1-P3 without blindly duplicating every upstream artifact."
+  requiredTopLevel:
+    - schemaVersion
+    - sources
+    - executableDecisions
+    - modules
+    - roles
+    - routes
+    - supportingEntities
+    - domainExtensions
+    - roleRuntimeIntent
+    - rolePolicies
+    - workflows
+    - demoData
+    - media
+    - validationPlan
+  fields:
+    sources:
+      required:
+        - customerRequirements
+        - canonicalMapping
+        - roleCapabilityMatrix
+        - moduleSelection
+        - domainExtensionPlan
+        - canonicalEscapePlan
+        - productPlan
+    executableDecisions:
+      itemRequired:
+        - id
+        - sourceRequirementIds
+        - decision
+        - ownerPhase
+    modules:
+      itemRequired:
+        - id
+        - status
+    roles:
+      itemRequired:
+        - id
+        - landingRoute
+    roleRuntimeIntent:
+      itemRequired:
+        - id
+        - landingType
+        - semanticCategory
+    rolePolicies: map
+    routes:
+      itemRequired:
+        - path
+        - module
+        - visibleToRoles
+    supportingEntities:
+      itemRequired:
+        - id
+        - entityConcept
+    domainExtensions:
+      itemRequired:
+        - id
+        - extensionConcept
+    workflows: list
+    demoData: map
+    media:
+      required:
+        - generatedSyntheticImages
+        - semanticRelevanceGate
+    validationPlan: map
+    delivery:
+      required:
+        - manifest
+        - mode

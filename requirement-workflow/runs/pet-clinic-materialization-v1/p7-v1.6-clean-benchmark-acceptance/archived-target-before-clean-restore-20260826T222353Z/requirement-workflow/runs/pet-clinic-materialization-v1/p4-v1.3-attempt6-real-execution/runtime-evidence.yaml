@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.3",
+  "runtimeRequired": true,
+  "runtimeDatabaseDialect": "MYSQL",
+  "testDatabaseDialect": "H2",
+  "backendBuildVerified": true,
+  "frontendBuildVerified": true,
+  "runtimeDatabaseMigrationVerified": false,
+  "dockerBuildVerified": false,
+  "databaseHealthy": false,
+  "backendHealthy": false,
+  "frontendReachable": false,
+  "minimalRuntimeSmokeVerified": false,
+  "runtimeVerified": false,
+  "findings": [
+    {
+      "code": "P4_MATERIALIZATION_EVIDENCE_INCOMPLETE",
+      "severity": "BLOCKING",
+      "message": "Docker runtime materialization requires runtimeVerified=true before P5 handoff."
+    },
+    {
+      "code": "MATERIALIZATION_COVERAGE_INCOMPLETE",
+      "severity": "BLOCKING",
+      "message": "Real P4 PASS requires materializationLevel TRUE_MATERIALIZER."
+    }
+  ]
+}

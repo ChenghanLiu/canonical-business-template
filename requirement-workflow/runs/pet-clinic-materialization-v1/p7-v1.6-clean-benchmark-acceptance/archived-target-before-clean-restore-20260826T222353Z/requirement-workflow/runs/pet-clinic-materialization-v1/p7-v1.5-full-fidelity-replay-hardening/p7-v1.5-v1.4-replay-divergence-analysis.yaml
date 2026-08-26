@@ -1,0 +1,107 @@
+schemaVersion: 1
+artifact: p7-v1.5-v1.4-replay-divergence-analysis
+generatedAt: "2026-08-26T20:50:00Z"
+scope: P7_P6_INTERFACE_HARDENING
+benchmark:
+  frameworkSource: /Users/liuchenghan/Desktop/canonical-business-template
+  customerBenchmark: /Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1
+  controllingAcceptanceArtifact: requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.4-clean-benchmark-acceptance/p7-v1.4-clean-benchmark-result.json
+summary:
+  v14Verdict: FAIL
+  v14PrimaryBlocker: Local V1.4 fresh replay used CURRENT_RUNTIME_SOURCE_COMPATIBILITY evidence and passed P6-RG-004, but full fresh-browser P6 showed the same original overflow findings still open.
+  v15Change: P7 exact single-check replay keep eligibility now requires P6_BROWSER_SAMPLE_PIPELINE evidence; source compatibility samples are rejected as diagnostic-only.
+globalComparisonDimensions:
+  browserContext:
+    v14LocalReplay: Not a browser context; source text was converted to a compatibility page.
+    fullP6: Fresh headless browser context against the served customer frontend.
+    v15Requirement: Replay evidence must be P6 BrowserSample-normalized.
+  launchArgs:
+    v14LocalReplay: None.
+    fullP6: Browser collector launch/navigation settings from the P6 evidence capture.
+    v15Requirement: Reuse/accept the P6 BrowserSample output rather than recreate a parallel local proxy.
+  viewport:
+    v14LocalReplay: Copied from finding context.
+    fullP6: Captured browser viewport, including mobile 390x844 samples.
+    v15Requirement: Match role, route, and viewport against normalized BrowserSample metadata.
+  auth:
+    v14LocalReplay: Copied from finding role.
+    fullP6: Runtime role session state captured by P6.
+    v15Requirement: Preserve authState in sampleMetadata.
+  readiness:
+    v14LocalReplay: Assumed from source compatibility.
+    fullP6: Page readiness/render status measured in browser evidence.
+    v15Requirement: Preserve pageReady/readiness in sampleMetadata.
+  geometry:
+    v14LocalReplay: Synthesized documentScrollWidth from source patch markers.
+    fullP6: Measured documentElement scroll/client widths in browser evidence.
+    v15Requirement: Replay P6 geometry checks over BrowserSample geometry.
+  cacheAndAssets:
+    v14LocalReplay: Source hash only.
+    fullP6: Served script/style asset identity from fresh browser navigation.
+    v15Requirement: Preserve assetIdentity in normalized sample metadata.
+repairGroups:
+  P6-RG-004:
+    repairScope: CUSTOMER_CODE
+    repairClass: RESPONSIVE_REPAIR
+    findings:
+      - P6-HORIZONTAL-OVERFLOW-724AAF9B
+      - P6-HORIZONTAL-OVERFLOW-C645041B
+    localReplayPipeline:
+      p7Version: "1.4"
+      evidenceMode: CURRENT_RUNTIME_SOURCE_COMPATIBILITY
+      implementation:
+        file: requirement-workflow/repair/repair_agent.py
+        function: synthesize_fresh_page
+      sampleSource: Source markers and customer file hashes.
+      measuredByBrowser: false
+      replayInput:
+        route: /admin
+        roles:
+          - RECEPTION
+          - ADMIN
+        viewport:
+          width: 390
+          height: 844
+      localVerdict: PASS
+      keepImpact: KEPT_PENDING_FULL_REVALIDATION
+    fullP6Pipeline:
+      evidenceMode: P6_BROWSER_SAMPLE_PIPELINE
+      implementation:
+        file: requirement-workflow/visual-validator/visual_qa_agent.py
+        functions:
+          - collect_browser_samples
+          - check_overflow
+          - single_check_replay
+      sampleSource: Fresh browser evidence from served frontend.
+      measuredByBrowser: true
+      replayInput:
+        route: /admin
+        roles:
+          - RECEPTION
+          - ADMIN
+        viewport:
+          width: 390
+          height: 844
+      observedGeometry:
+        clientWidth: 390
+        documentScrollWidth: 406
+      fullP6Verdict: FAIL
+      postP6FindingsStillOpen:
+        - P6-HORIZONTAL-OVERFLOW-724AAF9B
+        - P6-HORIZONTAL-OVERFLOW-C645041B
+    differences:
+      - dimension: evidenceSource
+        v14LocalReplay: Source-derived compatibility page.
+        fullP6: Browser-captured page sample.
+      - dimension: geometryAuthority
+        v14LocalReplay: Patch marker predicted documentScrollWidth <= clientWidth.
+        fullP6: Browser measured documentScrollWidth 406 > clientWidth 390.
+      - dimension: assetFreshness
+        v14LocalReplay: Source hash identity.
+        fullP6: Served bundled script/style identity.
+      - dimension: keepEligibility
+        v14LocalReplay: Source compatibility PASS allowed KEEP.
+        v15: Source compatibility is FULL_FIDELITY_SAMPLE_REQUIRED and blocks KEEP.
+    firstMaterialDifference: Geometry authority diverged; V1.4 trusted source-derived width synthesis while full P6 measured real browser overflow.
+    likelyVerdictImpact: V1.5 would roll back or mark P6-RG-004 unverifiable without a matching P6 BrowserSample PASS, preventing the V1.4 false-positive KEEP.
+    confidence: HIGH

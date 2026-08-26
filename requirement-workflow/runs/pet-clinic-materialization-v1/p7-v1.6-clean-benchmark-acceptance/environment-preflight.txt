@@ -1,0 +1,23 @@
+# Environment preflight
+2026-08-26T22:25:33Z
+## disk
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   228Gi   171Gi    31Gi    85%    3.0M  326M    1%   /System/Volumes/Data
+/dev/disk3s5   228Gi   171Gi    31Gi    85%    3.0M  326M    1%   /System/Volumes/Data
+/dev/disk3s5   228Gi   171Gi    31Gi    85%    3.0M  326M    1%   /System/Volumes/Data
+## docker version
+28.3.3
+## docker compose ps
+NAME                                     IMAGE                                  COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+canonical_business_template-backend-1    canonical_business_template-backend    "java -jar /app/app.…"   backend    48 seconds ago   Up 36 seconds (healthy)   0.0.0.0:8093->8080/tcp, [::]:8093->8080/tcp
+canonical_business_template-frontend-1   canonical_business_template-frontend   "/docker-entrypoint.…"   frontend   47 seconds ago   Up 20 seconds             0.0.0.0:8094->80/tcp, [::]:8094->80/tcp
+canonical_business_template-mysql-1      mysql:8.4                              "docker-entrypoint.s…"   mysql      48 seconds ago   Up 47 seconds (healthy)   3306/tcp, 33060/tcp
+## frontend
+frontend_http=200
+     432 /tmp/p7_front.html
+## backend
+backend_health_http=200
+{"status":"UP"}
+## chrome
+Google Chrome 151.0.7922.174 
+## source-control

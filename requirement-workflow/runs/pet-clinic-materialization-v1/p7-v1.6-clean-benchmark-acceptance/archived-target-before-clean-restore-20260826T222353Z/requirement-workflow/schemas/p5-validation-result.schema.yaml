@@ -1,0 +1,38 @@
+schema:
+  id: p5-validation-result
+  version: 1.1
+  phase: P5
+  requiredTopLevel:
+    - schemaVersion
+    - phase
+    - validatorVersion
+    - status
+    - project
+    - lineage
+    - summary
+    - coverage
+    - checks
+    - findings
+    - repairHandoff
+    - environment
+    - schemaValidation
+  statusVocabulary:
+    - PASS
+    - REPAIR_REQUIRED
+    - BLOCKED
+  checkStatusVocabulary:
+    - PASS
+    - FAIL
+    - SKIPPED_NOT_APPLICABLE
+    - BLOCKED_ENVIRONMENT
+  summaryCounters:
+    - findingCount
+    - blockerCount
+    - highCount
+    - mediumCount
+    - lowCount
+    - infoCount
+    - actionableFindingCount
+    - upstreamEscalationCount
+    - customerRepairFindingCount
+    - environmentBlockerCount

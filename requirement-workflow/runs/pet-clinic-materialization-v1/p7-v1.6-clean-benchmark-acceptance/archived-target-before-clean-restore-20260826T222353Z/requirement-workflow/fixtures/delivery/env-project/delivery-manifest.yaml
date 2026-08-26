@@ -1,0 +1,18 @@
+schemaVersion: 1
+delivery:
+  mode: DEMO_SHOWCASE
+  outputStrategy: COPY_STAGING
+artifacts:
+  - path: README.md
+    classification: DELIVERY_DOCUMENTATION
+    include: true
+    reason: README ships.
+  - path: .env.example
+    classification: DELIVERY_DOCUMENTATION
+    include: true
+    reason: Safe env example ships.
+  - path: .env
+    classification: INTERNAL_BUILD_ARTIFACT
+    include: false
+    reason: Secret/local env excluded.
+

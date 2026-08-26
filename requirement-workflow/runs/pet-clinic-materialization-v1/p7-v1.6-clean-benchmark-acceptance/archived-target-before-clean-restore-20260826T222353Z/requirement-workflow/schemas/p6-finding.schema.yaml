@@ -1,0 +1,64 @@
+schemaVersion: 1
+phase: P6
+description: Canonical P6 visual/browser QA finding contract.
+required:
+  - findingId
+  - checkId
+  - category
+  - severity
+  - title
+  - description
+  - expected
+  - actual
+  - evidence
+  - blocking
+  - repairScope
+  - suggestedRepairClass
+  - detectedBy
+  - confidence
+  - status
+  - fingerprint
+  - priority
+controlledVocabulary:
+  status:
+    - OPEN
+    - ACKNOWLEDGED
+    - NOT_APPLICABLE
+    - BLOCKED_BY_ENVIRONMENT
+  severity:
+    - BLOCKER
+    - HIGH
+    - MEDIUM
+    - LOW
+    - INFO
+  detectedBy:
+    - DETERMINISTIC
+    - BOUNDED_AI_ASSISTED
+  confidence:
+    - HIGH
+    - MEDIUM
+    - LOW
+  repairScope:
+    - CUSTOMER_CODE
+    - P4_FRAMEWORK
+    - P3_PLAN
+    - P2_MAPPING
+    - P1_REQUIREMENT
+    - ENVIRONMENT
+    - UNKNOWN
+  category:
+    - VISUAL_LAYOUT
+    - RESPONSIVE_LAYOUT
+    - SURFACE_UX
+    - CUSTOMER_COPY
+    - MEDIA_PRESENTATION
+    - MEDIA_SEMANTICS
+    - BROWSER_CONSOLE
+    - BROWSER_NETWORK
+    - CHART_RENDERING
+    - LOGIN_UX
+    - CUSTOMER_IDENTITY
+    - DEAD_SURFACE
+    - ROUTE_RENDERING
+    - ACCESSIBILITY_BASIC
+    - RUNTIME

@@ -1,0 +1,31 @@
+schemaVersion: 1
+system:
+  id: enterprise-payments
+  name: Enterprise Payments
+  domain: payments
+  businessPurpose: Run real payment gateway settlement.
+locale:
+  primary: en-US
+  customerVisibleLanguages: [en-US]
+actors:
+  - id: ADMIN
+    name: Admin
+    goals: [Operate settlement]
+capabilities:
+  - id: CAP-REAL-PAYMENT
+    actor: ADMIN
+    action: run production payment gateway settlement
+    object: distributed transaction payment gateway
+    dataScope: ALL
+    requirementIds: [REQ-ESC-001]
+entities:
+  - id: Settlement
+    name: Settlement
+    purpose: Real external financial settlement.
+workflows:
+  - id: WF-SETTLEMENT
+    name: Settlement Workflow
+    actors: [ADMIN]
+    states: [authorized, captured, settled]
+    requirementIds: [REQ-ESC-001]
+

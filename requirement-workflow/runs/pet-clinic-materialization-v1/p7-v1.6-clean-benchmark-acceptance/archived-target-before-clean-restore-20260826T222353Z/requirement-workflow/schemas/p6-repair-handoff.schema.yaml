@@ -1,0 +1,27 @@
+schemaVersion: 1
+phase: P6
+description: Canonical P6 repair handoff for future P7 consumption.
+required:
+  - p6Version
+  - validationRunId
+  - projectIdentity
+  - overallStatus
+  - generatedAt
+  - repairRequired
+  - blockingFindingCount
+  - actionableFindingCount
+  - repairGroupCount
+  - findings
+  - repairGroups
+  - upstreamEscalations
+  - environmentBlockers
+repairGroup:
+  required:
+    - repairGroupId
+    - repairScope
+    - suggestedRepairClass
+    - priority
+    - findingIds
+    - affectedFiles
+    - affectedRoutes
+    - summary

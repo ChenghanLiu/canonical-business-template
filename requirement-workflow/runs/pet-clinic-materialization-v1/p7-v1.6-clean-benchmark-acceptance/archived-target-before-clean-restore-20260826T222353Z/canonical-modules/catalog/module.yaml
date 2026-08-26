@@ -1,0 +1,16 @@
+moduleId: CATALOG
+category: FIXED_BUSINESS_CORE
+enabledByDefault: true
+dependencies: [CATEGORY, MEDIA]
+entities: [CatalogItem]
+statuses: [ACTIVE, INACTIVE, MAINTENANCE]
+actions: [CREATE, VIEW, UPDATE, DELETE, UPLOAD, SET_COVER, REORDER]
+permissions: [CATALOG_READ, CATALOG_MANAGE, RESOURCE_READ, RESOURCE_MANAGE]
+adminNavigation: [Catalog]
+customerSurfaces: [Catalog Listing, Catalog Detail]
+staffSurfaces: [Catalog Reference Picker]
+mediaSlots: [CATALOG_ITEM.COVER, CATALOG_ITEM.GALLERY]
+dashboardHooks: [activeCatalogItems]
+extensionPoints: [typedDetailTable]
+acceptanceTests: [publicListing, detailMediaRender, adminEditor, categoryFilter, mediaEditor]
+

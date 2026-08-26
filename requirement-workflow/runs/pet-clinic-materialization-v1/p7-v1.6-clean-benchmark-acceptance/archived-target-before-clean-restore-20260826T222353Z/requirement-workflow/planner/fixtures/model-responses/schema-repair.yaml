@@ -1,0 +1,25 @@
+responses:
+  - productPlan:
+      schemaVersion: 1
+  - productPlan:
+      schemaVersion: 1
+      productIdentity: {name: Community Grocery Delivery, positioning: Grocery delivery marketplace}
+      locale: {primary: zh-CN, customerVisibleLanguages: [zh-CN]}
+      terminology: [{canonical: CATALOG, customerTerm: 商品}]
+      uiDna: {preset: WARM_MARKETPLACE, palette: WARM_LIFESTYLE, homepageArchetype: MARKETPLACE, heroArchetype: SEARCH_HERO, listingArchetype: VISUAL_GRID, listingMediaRatio: "3 / 2", detailArchetype: PRODUCT_DETAIL, authArchetype: SPLIT_MEDIA, dashboardArchetypes: {ADMIN: EXECUTIVE}, mediaIntensity: HIGH}
+      navigation: [{role: CUSTOMER, module: ORDER, label: 订单, intent: My Orders, routePolicy: CAPABILITY_GUARDED}]
+      roleLandingPages: [{role: CUSTOMER, route: ACCOUNT_CENTER, landingType: ACCOUNT_CENTER}, {role: ADMIN, route: EXECUTIVE, landingType: EXECUTIVE}]
+      mediaPlan: {intensity: HIGH, generatedSyntheticImages: 0, semanticRelevanceGate: MEDIA_SEMANTIC_RELEVANCE, opportunities: [{entityType: AUTH, semanticEntityIdentity: login, slot: AUTH_LOGIN_HERO, required: true, expectedCoverage: "100%", semanticSubject: grocery storefront, generatedImageForbidden: true}, {entityType: CATALOG, semanticEntityIdentity: Blueberries, slot: COVER, required: true, expectedCoverage: "100%", semanticSubject: blueberries, generatedImageForbidden: true}]}
+      analyticsPlan: {executiveDashboardRequired: true, charts: [{id: CHART-ORDER, sectionType: TREND_CHART, metric: AMOUNT_OVER_TIME, sourceModule: ORDER, semantic: order amount trend}]}
+    customerBuildSpec:
+      schemaVersion: 1
+      sources: {customerRequirements: customer-requirements.yaml, canonicalMapping: canonical-mapping.yaml, roleCapabilityMatrix: role-capability-matrix.yaml, productPlan: product-plan.yaml}
+      executableDecisions: [{id: DEC-UI, sourceRequirementIds: [], decision: WARM_MARKETPLACE, ownerPhase: P3}]
+      modules: [{id: ORDER, status: ENABLED}]
+      roles: [{id: CUSTOMER, landingRoute: ACCOUNT_CENTER}]
+      routes: [{path: My Orders, module: ORDER, visibleToRoles: [CUSTOMER]}]
+      demoData: {}
+      media: {generatedSyntheticImages: 0, semanticRelevanceGate: MEDIA_SEMANTIC_RELEVANCE}
+      validationPlan: {}
+      delivery: {manifest: delivery-manifest.yaml, mode: DEMO_SHOWCASE}
+

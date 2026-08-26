@@ -1,0 +1,134 @@
+system:
+  name: ""
+  category: ""
+  businessPurpose: ""
+  deploymentModel: "Docker local deployment"
+  status: ""
+
+executionPolicy:
+  systemMode: "DEMO_SHOWCASE"
+  paymentMode: "DEMO_INTERNAL_WALLET"
+  credentialMode: "DISPLAY_ONLY_CREDENTIAL"
+  storageMode: "LOCAL_DOCKER_PERSISTENT_UPLOAD"
+  notificationMode: "IN_APP_NOTIFICATION_OR_STATUS"
+  authMode: "GOLDEN_MASTER_AUTH"
+  deploymentMode: "LOCAL_DOCKER_COMPOSE"
+  refundMode: "FULL_DEMO_REFUND"
+  status: "ASSUMED_BY_POLICY"
+
+terminology:
+  - canonical: ""
+    aliases: []
+    meaning: ""
+    status: ""
+
+requirements:
+  - id: ""
+    statement: ""
+    status: ""
+    evidence: ""
+    sourceRefs: []
+
+roles:
+  - code: "ADMIN"
+    displayName: ""
+    purpose: ""
+    accountCreationModel: ""
+    capabilities: []
+    dataScope: "ALL"
+    status: ""
+
+modules:
+  - name: ""
+    selectionStatus: "KEEP_UNCHANGED | KEEP_AS_INFRASTRUCTURE_ONLY | DOMAIN_ADAPT | DISABLE_CUSTOMER_SURFACE | REMOVE_IF_SAFE | NEW_CUSTOMER_MODULE"
+    required: true
+    roles: []
+    dependencies: []
+    surfaces:
+      backendRoutes: "retained | adapted | disabled | internal_only | removed"
+      frontendRoutes: "retained | adapted | disabled | removed"
+      navigation: "retained | adapted | hidden"
+      seedData: "retained | replaced | removed | hidden"
+      permissions: "retained | adapted | removed"
+      customerCopy: "retained | translated | removed"
+    status: ""
+
+entities:
+  - name: ""
+    classification: "CUSTOMER_DOMAIN"
+    purpose: ""
+    fields: []
+    relationships: []
+    mediaSlots: []
+    status: ""
+
+workflows:
+  - name: ""
+    initiator: ""
+    entities: []
+    states: []
+    transitions: []
+    invariants: []
+    status: ""
+
+permissions:
+  - capability: ""
+    description: ""
+    roles: {}
+    dataScope: ""
+    workflowAction: false
+    requirementIds: []
+    status: ""
+
+ui:
+  basePreset: ""
+  brandPreset: ""
+  navigationVariant: "mega_overlay"
+  homeVariant: ""
+  listingVariant: ""
+  detailVariant: ""
+  userCenterVariant: ""
+  dashboardVariant: ""
+  adminDensity: ""
+  visualPersonality: []
+  mediaIntensity: "low | medium | high"
+  informationDensity: "low | medium | high"
+  cardDensity: "low | medium | high"
+  typographyPersonality: ""
+  hero: ""
+  variation:
+    preserveDesignSystem: true
+    compositionFreedom: "low | medium | medium_high | high"
+    brandFreedom: "low | medium | high"
+    variationBudget: []
+  status: ""
+
+pages:
+  - group: ""
+    routeConcept: ""
+    title: ""
+    allowedRoles: []
+    backendModules: []
+    uiArchetype: ""
+    actions: []
+    mediaNeeds: []
+    requirementIds: []
+    status: ""
+
+acceptance:
+  - id: ""
+    requirementIds: []
+    type: ""
+    given: []
+    when: []
+    then: []
+    status: ""
+
+fit:
+  - requirementId: ""
+    classification: ""
+    risk: ""
+    notes: ""
+
+unresolved: []
+conflicts: []

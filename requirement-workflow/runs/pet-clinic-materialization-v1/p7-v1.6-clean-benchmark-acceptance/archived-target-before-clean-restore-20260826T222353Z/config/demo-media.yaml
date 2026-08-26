@@ -1,0 +1,107 @@
+version: 1
+generatedSyntheticCount: 0
+assets:
+  - assetKey: resource-shared-equipment-kit-cover
+    entityType: RESOURCE
+    entityKey: shared-equipment-kit
+    lookupName: Shared Equipment Kit
+    slotName: COVER
+    sortOrder: 0
+    cover: true
+    file: demo-assets/catalog/shared-equipment-kit-cover.jpg
+    altText: Shared laboratory equipment kit on a work surface
+    caption: Seeded demo cover for Shared Equipment Kit
+    source:
+      provider: Wikimedia Commons
+      sourceUrl: https://commons.wikimedia.org/wiki/File:Laboratory_equipment.jpg
+      acquisitionMethod: download
+      licenseNote: CC BY 4.0, Belikov Maxim, resized local derivative
+      acquiredAt: "2026-08-24"
+      productionStatus: real-demo-reference
+  - assetKey: resource-shared-equipment-kit-gallery-1
+    entityType: RESOURCE
+    entityKey: shared-equipment-kit
+    lookupName: Shared Equipment Kit
+    slotName: GALLERY
+    sortOrder: 10
+    cover: false
+    file: demo-assets/catalog/shared-equipment-kit-gallery-1.jpg
+    altText: Modern chemistry classroom equipment arranged for demonstration
+    caption: Seeded demo gallery image for Shared Equipment Kit
+    source:
+      provider: Wikimedia Commons
+      sourceUrl: https://commons.wikimedia.org/wiki/File:Laboratory_equipment_of_modern_chemistry_classroom.jpg
+      acquisitionMethod: download
+      licenseNote: CC BY 4.0, Belikov Maxim, resized local derivative
+      acquiredAt: "2026-08-24"
+      productionStatus: real-demo-reference
+  - assetKey: resource-guided-service-session-cover
+    entityType: RESOURCE
+    entityKey: guided-service-session
+    lookupName: Guided Service Session
+    slotName: COVER
+    sortOrder: 0
+    cover: true
+    file: demo-assets/catalog/guided-service-session-cover.jpg
+    altText: Archival laboratory equipment used as a service-session reference image
+    caption: Seeded demo cover for Guided Service Session
+    source:
+      provider: Wikimedia Commons
+      sourceUrl: https://commons.wikimedia.org/wiki/File:Laboratory_Equipment_-_unidentified_equipment(GN03534).jpg
+      acquisitionMethod: download
+      licenseNote: CC0, State Government Photographer, resized local derivative
+      acquiredAt: "2026-08-24"
+      productionStatus: real-demo-reference
+  - assetKey: banner-canonical-business-platform-image
+    entityType: BANNER
+    entityKey: canonical-business-platform
+    lookupName: Canonical Business Platform
+    slotName: IMAGE
+    sortOrder: 0
+    cover: true
+    file: demo-assets/banners/canonical-business-platform.jpg
+    altText: Bright operations lobby suitable for a reusable business platform banner
+    caption: Seeded demo banner image for Canonical Business Platform
+    source:
+      provider: Wikimedia Commons
+      sourceUrl: https://commons.wikimedia.org/wiki/File:Lobby,_Moana_Hotel,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI.jpg
+      acquisitionMethod: download
+      licenseNote: CC BY-SA 2.0, w_lemay, resized local derivative
+      acquiredAt: "2026-08-24"
+      productionStatus: real-demo-reference
+  - assetKey: announcement-welcome-canonical-template-cover
+    entityType: ANNOUNCEMENT
+    entityKey: welcome-to-the-canonical-business-template
+    lookupName: Welcome to the Canonical Business Template
+    slotName: COVER
+    sortOrder: 0
+    cover: true
+    file: demo-assets/announcements/welcome-canonical-business-template.jpg
+    altText: Public grant announcement table used as a canonical announcement reference
+    caption: Seeded demo cover for the welcome announcement
+    source:
+      provider: Wikimedia Commons
+      sourceUrl: https://commons.wikimedia.org/wiki/File:Freedom-house-grant-announcement_5710131247_o.jpg
+      acquisitionMethod: download
+      licenseNote: Public domain, Office of the Attorney General of Massachusetts, resized local derivative
+      acquiredAt: "2026-08-24"
+      productionStatus: real-demo-reference
+coverage:
+  opportunities:
+    - entityType: RESOURCE
+      entityKey: shared-equipment-kit
+      requiredSlots:
+        COVER: 1
+        GALLERY: 1
+    - entityType: RESOURCE
+      entityKey: guided-service-session
+      requiredSlots:
+        COVER: 1
+    - entityType: BANNER
+      entityKey: canonical-business-platform
+      requiredSlots:
+        IMAGE: 1
+    - entityType: ANNOUNCEMENT
+      entityKey: welcome-to-the-canonical-business-template
+      requiredSlots:
+        COVER: 1

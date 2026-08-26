@@ -1,0 +1,34 @@
+schema:
+  id: p5-repair-handoff
+  version: 1.1
+  phase: P5
+  purpose: "Machine-readable repair routing package for future P7."
+  requiredTopLevel:
+    - p5Version
+    - validationRunId
+    - projectIdentity
+    - overallStatus
+    - generatedAt
+    - repairRequired
+    - blockingFindingCount
+    - actionableFindingCount
+    - findings
+    - repairGroups
+    - upstreamEscalations
+    - environmentBlockers
+  repairGroupRequired:
+    - repairGroupId
+    - repairScope
+    - suggestedRepairClass
+    - findingIds
+    - affectedAreas
+    - priority
+  overallStatusVocabulary:
+    - PASS
+    - REPAIR_REQUIRED
+    - BLOCKED
+  priorityVocabulary:
+    - P0
+    - P1
+    - P2
+    - P3

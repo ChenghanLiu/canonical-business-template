@@ -1,0 +1,15 @@
+moduleId: RESERVATION
+category: FIXED_BUSINESS_CORE
+enabledByDefault: true
+dependencies: [IDENTITY, CATALOG, NOTIFICATION_IN_APP]
+entities: [Reservation, ReservationStatusHistory]
+statuses: [PENDING, APPROVED, ACTIVE, COMPLETED, REJECTED, CANCELLED]
+actions: [CREATE, APPROVE, REJECT, ACTIVATE, COMPLETE, CANCEL]
+permissions: [RESERVATION_CREATE, RESERVATION_READ_OWN, RESERVATION_READ_ALL, RESERVATION_APPROVE, RESERVATION_ACTIVATE, RESERVATION_COMPLETE, RESERVATION_CANCEL_OWN, RESERVATION_CANCEL_ALL, BOOKING_CREATE, BOOKING_READ_OWN, BOOKING_READ_ALL, BOOKING_APPROVE]
+adminNavigation: [Reservations]
+customerSurfaces: [Create Reservation, My Reservations, Reservation Detail]
+staffSurfaces: [Reservation Queue]
+mediaSlots: []
+dashboardHooks: [reservationQueue, reservationStatusDistribution]
+extensionPoints: [targetResolver, eligibilityPolicy, statusSideEffects]
+acceptanceTests: [create, approve, reject, activate, complete, cancel, invalidTransition, unauthorizedActor, history]

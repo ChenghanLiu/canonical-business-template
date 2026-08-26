@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "system": {
+    "id": "conflicting-account-policy",
+    "name": "Conflicting Account Policy",
+    "domain": "customer requirements",
+    "businessPurpose": "Conflicting Account Policy"
+  },
+  "locale": {
+    "primary": "en-US",
+    "customerVisibleLanguages": [
+      "en-US"
+    ]
+  },
+  "actors": [
+    {
+      "id": "ADMIN",
+      "name": "管理员",
+      "goals": [
+        "Perform customer-stated responsibilities."
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-FUNC-001",
+      "actor": "ADMIN",
+      "action": "Only administrators may create accounts",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ],
+      "source": {
+        "excerpt": "Only administrators may create accounts."
+      }
+    }
+  ],
+  "negativeCapabilities": [],
+  "entities": [
+    {
+      "id": "Order",
+      "name": "Order",
+      "purpose": "Customer-stated business concept."
+    },
+    {
+      "id": "User",
+      "name": "User",
+      "purpose": "Customer-stated business concept."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "Primary workflow",
+      "actors": [
+        "ADMIN"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "requirementIds": [
+        "REQ-WF-001"
+      ]
+    }
+  ],
+  "lifecycleExpectations": [],
+  "businessInvariants": [
+    {
+      "id": "REQ-INV-001",
+      "statement": "Only administrators may create accounts.",
+      "source": {
+        "excerpt": "Only administrators may create accounts."
+      }
+    }
+  ],
+  "nonFunctionalRequirements": [],
+  "technicalConstraints": [],
+  "presentationRequirements": [],
+  "integrations": [],
+  "mediaNeeds": [],
+  "reportingAnalytics": [],
+  "explicitExclusions": [],
+  "traceability": [
+    {
+      "sourceId": "SRC-001",
+      "excerpt": "# Conflicting Account Policy",
+      "line": 1
+    },
+    {
+      "sourceId": "SRC-002",
+      "excerpt": "All users may register their own account.",
+      "line": 2
+    },
+    {
+      "sourceId": "SRC-003",
+      "excerpt": "Only administrators may create accounts.",
+      "line": 3
+    },
+    {
+      "sourceId": "SRC-004",
+      "excerpt": "Paid orders are not refundable.",
+      "line": 4
+    },
+    {
+      "sourceId": "SRC-005",
+      "excerpt": "Canceled paid orders receive a full refund.",
+      "line": 5
+    }
+  ],
+  "unresolvedItems": [],
+  "conflicts": [
+    {
+      "id": "CON-001",
+      "statementA": "Customer text says all users may register.",
+      "statementB": "Customer text also says only administrators may create accounts.",
+      "severity": "HUMAN_REQUIRED"
+    },
+    {
+      "id": "CON-001",
+      "statementA": "Customer text contains mutually exclusive access or lifecycle wording.",
+      "statementB": "Conflicting requirement must be clarified.",
+      "severity": "HUMAN_REQUIRED"
+    }
+  ],
+  "assumptions": []
+}

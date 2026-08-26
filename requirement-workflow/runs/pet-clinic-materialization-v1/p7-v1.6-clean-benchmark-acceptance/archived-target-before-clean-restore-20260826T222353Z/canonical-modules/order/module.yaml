@@ -1,0 +1,15 @@
+moduleId: ORDER
+category: FIXED_BUSINESS_CORE
+enabledByDefault: true
+dependencies: [IDENTITY, WALLET_DEMO]
+entities: [Order, OrderItem]
+statuses: [CREATED, PAID, FULFILLED, COMPLETED, CANCELLED, REFUNDED]
+actions: [CREATE, PAY_DEMO, FULFILL, COMPLETE, CANCEL, REFUND_DEMO]
+permissions: [ORDER_CREATE, ORDER_MANAGE]
+adminNavigation: [Orders]
+customerSurfaces: [My Orders, Order Detail]
+staffSurfaces: [Order Queue]
+mediaSlots: []
+dashboardHooks: [orderRevenue, orderStatusDistribution]
+extensionPoints: [orderReferencePolicy, walletPaymentPolicy]
+acceptanceTests: [create, payDemo, fulfill, complete, cancel, refundDemo, invalidTransition, dashboardStatusDistribution]

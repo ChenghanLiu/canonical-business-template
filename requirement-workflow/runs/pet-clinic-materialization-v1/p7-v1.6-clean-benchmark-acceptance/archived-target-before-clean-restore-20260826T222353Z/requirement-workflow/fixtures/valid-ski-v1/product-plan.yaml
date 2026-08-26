@@ -1,0 +1,73 @@
+schemaVersion: 1
+productIdentity:
+  name: Ski Resort Equipment Rental Management System
+  positioning: Outdoor resort operations and member self-service.
+locale:
+  primary: zh-CN
+  customerVisibleLanguages: [zh-CN]
+terminology:
+  - canonical: Resource
+    customerTerm: Ski equipment
+  - canonical: Booking
+    customerTerm: Rental order
+uiDna:
+  preset: outdoor
+  homepageArchetype: destination_marketplace
+  listingArchetype: marketplace_grid
+  detailArchetype: commerce_detail
+  authArchetype: scenic_login
+  dashboardArchetypes:
+    ADMIN: EXECUTIVE
+    CUSTOMER_SERVICE: OPERATIONAL
+    COACH: PERSONAL_WORKSPACE
+    MEMBER: ACCOUNT_CENTER
+  mediaIntensity: HIGH
+navigation:
+  - label: Equipment Rental
+    route: /equipment
+    roles: [VISITOR, MEMBER]
+    module: equipment
+  - label: Rental Orders
+    route: /service/rental-orders
+    roles: [CUSTOMER_SERVICE]
+    module: rental
+homepage:
+  route: /
+  purpose: Venue discovery and equipment/ticket entry.
+listing:
+  primaryRoute: /equipment
+detail:
+  primaryRoute: /equipment/:id
+auth:
+  publicEntryBehavior: public_home_allowed
+dashboards:
+  - role: ADMIN
+    route: /admin/dashboard
+    archetype: EXECUTIVE
+roleLandingPages:
+  - role: MEMBER
+    route: /account
+  - role: CUSTOMER_SERVICE
+    route: /service/rental-orders
+  - role: COACH
+    route: /coach/workspace
+  - role: ADMIN
+    route: /admin/dashboard
+mediaPlan:
+  generatedSyntheticImages: 0
+  semanticRelevanceGate: MEDIA_SEMANTIC_RELEVANCE
+  realSourceOnly: true
+  opportunities:
+    - ownerType: SKI_EQUIPMENT
+      slots: [COVER, GALLERY]
+      expectedCoverage: required
+      semanticRelevance: required
+analyticsPlan:
+  executiveDashboardRequired: true
+  charts:
+    - id: rental-trend
+      role: ADMIN
+      sourceModule: dashboard
+      metricSource: RentalOrder aggregation
+      chartType: TREND_CHART
+

@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "phase": "P5",
+  "validatorVersion": "1.1",
+  "status": "PASS",
+  "project": {
+    "path": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1",
+    "identity": {
+      "name": "宠康家宠物医院预约与就诊管理系统",
+      "shortName": "宠康家宠物医院预约与就诊管理系统",
+      "positioning": "宠康家宠物医院预约与就诊管理系统",
+      "taglineDirection": "trusted care operations"
+    }
+  },
+  "lineage": {
+    "p1Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p1",
+    "p2Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1",
+    "p3Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p3-v1.1",
+    "p4Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p4-v1.7-clean-benchmark-restore",
+    "p4ExecutorVersion": "1.7",
+    "p4Status": "PASS",
+    "p4NextPhaseAllowed": "P5"
+  },
+  "summary": {
+    "checksRun": 14,
+    "checksSkipped": 1,
+    "findingCount": 0,
+    "blockerCount": 0,
+    "highCount": 0,
+    "mediumCount": 0,
+    "lowCount": 0,
+    "infoCount": 0,
+    "actionableFindingCount": 0,
+    "upstreamEscalationCount": 0,
+    "customerRepairFindingCount": 0,
+    "environmentBlockerCount": 0
+  },
+  "coverage": {
+    "requirementsPlanned": 16,
+    "requirementsValidated": 16,
+    "requirementsPassed": 16,
+    "requirementsFailed": 0,
+    "requirementValidationCoverage": 1.0,
+    "enabledModules": 7,
+    "enabledModulesValidated": 7,
+    "explicitRoles": 4,
+    "generatedDemoAccounts": 4
+  },
+  "environment": {
+    "workspaceFreeBytes": 31820173312,
+    "workspaceTotalBytes": 245107195904,
+    "workspaceFreePercent": 12.9821,
+    "dockerAvailable": true,
+    "dockerVersion": "28.3.3",
+    "dockerError": "",
+    "minFreeBytesRequired": 67108864,
+    "backendHealthPrefightStatus": 200,
+    "frontendUrl": "http://localhost:8094",
+    "backendUrl": "http://localhost:8093",
+    "customerFunctionalChangesByP5": 0
+  },
+  "metrics": {
+    "requirementsPlanned": 16,
+    "requirementsValidated": 16,
+    "requirementsPassed": 16,
+    "requirementsFailed": 0,
+    "requirementValidationCoverage": 1.0,
+    "negativeRequirements": 8,
+    "businessInvariants": 9,
+    "enabledModules": 7,
+    "enabledModulesValidated": 7,
+    "disabledModules": 0,
+    "notApplicableModules": 7,
+    "disabledModuleLeaks": 0,
+    "explicitRoles": 4,
+    "runtimeRoles": 4,
+    "generatedDemoAccounts": 4,
+    "roleCoverage": 1.0,
+    "defaultTemplateIdentityLeakCount": 0,
+    "demoAccountsValidated": 4,
+    "authProbeFailures": 0,
+    "authorizationProbeFailures": 0,
+    "deadSurfaceCount": 0,
+    "localizationFindings": 0,
+    "generatedSyntheticImages": 0,
+    "runtimeHotlinks": 0,
+    "mediaFailures": 0,
+    "hardcodedChartDatasets": 0,
+    "analyticsFailures": 0,
+    "deliveryDryRunExecuted": 0,
+    "deliveryManifestOwner": "DELIVERY_PHASE",
+    "deliveryFindingActionable": false,
+    "deliveryCheckApplicability": "SKIPPED_NOT_APPLICABLE",
+    "customerFunctionalChangesByP5": 0
+  },
+  "checks": [
+    {
+      "checkId": "P5-ENVIRONMENT",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "failureSeverity": "BLOCKER",
+      "summary": "Environment preflight complete",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "RUNTIME",
+          "source": "disk",
+          "expected": "free >= 67108864",
+          "actual": {
+            "workspaceFreeBytes": 31820173312,
+            "workspaceTotalBytes": 245107195904,
+            "workspaceFreePercent": 12.9821
+          }
+        },
+        {
+          "type": "RUNTIME",
+          "source": "docker",
+          "expected": "Docker daemon available",
+          "actual": {
+            "dockerAvailable": true,
+            "dockerVersion": "28.3.3",
+            "dockerError": ""
+          }
+        },
+        {
+          "type": "API",
+          "request": "GET http://localhost:8093/actuator/health",
+          "response": {
+            "status": 200
+          }
+        }
+      ],
+      "metrics": {
+        "workspaceFreeBytes": 31820173312,
+        "workspaceTotalBytes": 245107195904,
+        "workspaceFreePercent": 12.9821,
+        "dockerAvailable": true,
+        "dockerVersion": "28.3.3",
+        "dockerError": "",
+        "minFreeBytesRequired": 67108864,
+        "backendHealthPrefightStatus": 200,
+        "frontendUrl": "http://localhost:8094",
+        "backendUrl": "http://localhost:8093"
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P5-INPUTS",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "failureSeverity": "BLOCKER",
+      "summary": "All required inputs are present",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p1/customer-requirements.yaml"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p1/compilation-result.yaml"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/module-selection.yaml"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/role-capability-matrix.yaml"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/domain-extension-plan.yaml"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/mapping-result.yaml"
+        }
+      ],
+      "metrics": {
+        "missingInputs": 0
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P5-REQ-INVENTORY",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "status": "PASS",
+      "failureSeverity": "BLOCKER",
+      "summary": "P1 requirement inventory loaded",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p1/customer-requirements.yaml"
+        }
+      ],
+      "metrics": {
+        "requirementsPlanned": 16,
+        "requirementsValidated": 16,
+        "requirementsPassed": 16,
+        "requirementsFailed": 0,
+        "requirementValidationCoverage": 1.0,
+        "negativeRequirements": 8,
+        "businessInvariants": 9
+      },
+      "repairScopeHint": "P1_REQUIREMENT",
+      "repairClassHint": "UPSTREAM_REPLAN_REQUIRED"
+    },
+    {
+      "checkId": "P5-MODULES",
+      "category": "MODULE_COMPLETENESS",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Module completeness checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [],
+      "metrics": {
+        "enabledModules": 7,
+        "enabledModulesValidated": 7,
+        "disabledModules": 0,
+        "notApplicableModules": 7,
+        "disabledModuleLeaks": 0
+      },
+      "repairScopeHint": "UNKNOWN",
+      "repairClassHint": "UI_WIRING_REPAIR"
+    },
+    {
+      "checkId": "P5-ROLES",
+      "category": "ROLE_IDENTITY",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Role identity checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "OWNER"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "VET"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "RECEPTION"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ADMIN"
+        }
+      ],
+      "metrics": {
+        "explicitRoles": 4,
+        "runtimeRoles": 4,
+        "generatedDemoAccounts": 4,
+        "roleCoverage": 1.0
+      },
+      "repairScopeHint": "P4_FRAMEWORK",
+      "repairClassHint": "ROLE_POLICY_REPAIR"
+    },
+    {
+      "checkId": "P5-IDENTITY",
+      "category": "CUSTOMER_IDENTITY",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Customer identity checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "frontend/src/appMeta.ts contains expected=True"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "frontend/index.html contains expected=True"
+        }
+      ],
+      "metrics": {
+        "defaultTemplateIdentityLeakCount": 0
+      },
+      "repairScopeHint": "P4_FRAMEWORK",
+      "repairClassHint": "FRAMEWORK_HARDENING_REQUIRED"
+    },
+    {
+      "checkId": "P5-ROUTES",
+      "category": "ROUTE_WIRING",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Route wiring checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1/frontend/src/router/index.ts"
+        }
+      ],
+      "metrics": {
+        "requiredRoutes": 4,
+        "missingRoutes": 0
+      },
+      "repairScopeHint": "UNKNOWN",
+      "repairClassHint": "ROUTE_REPAIR"
+    },
+    {
+      "checkId": "P5-RUNTIME-HEALTH",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "failureSeverity": "BLOCKER",
+      "summary": "Runtime health endpoints reachable",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "backend health status=200 body={\"status\":\"UP\"}"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "frontend status=200"
+        }
+      ],
+      "metrics": {
+        "backendStatus": 200,
+        "frontendStatus": 200
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P5-AUTH",
+      "category": "AUTHORIZATION",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Authentication probes complete",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "OWNER login=200 me=200 route=/account"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "VET login=200 me=200 route=/tasks"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "RECEPTION login=200 me=200 route=/admin"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ADMIN login=200 me=200 route=/admin"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "wrong credentials status=401"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "invalid token status=401"
+        }
+      ],
+      "metrics": {
+        "demoAccountsValidated": 4,
+        "authProbeFailures": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "AUTHORIZATION_REPAIR"
+    },
+    {
+      "checkId": "P5-AUTHZ",
+      "category": "AUTHORIZATION",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Representative authorization probes complete",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "OWNER GET /api/admin/users -> 403"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "OWNER /api/auth/me after forbidden -> 200"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ADMIN GET /api/admin/dashboard -> 200"
+        }
+      ],
+      "metrics": {
+        "authorizationProbeFailures": 0,
+        "deadSurfaceCount": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "AUTHORIZATION_REPAIR"
+    },
+    {
+      "checkId": "P5-LOCALIZATION",
+      "category": "LOCALIZATION",
+      "status": "PASS",
+      "failureSeverity": "MEDIUM",
+      "summary": "Localization scan complete",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "primaryLocale=zh-CN"
+        }
+      ],
+      "metrics": {
+        "localizationFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LOCALIZATION_REPAIR"
+    },
+    {
+      "checkId": "P5-MEDIA",
+      "category": "MEDIA_WIRING",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Media wiring checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "generatedSyntheticImages=0 runtimeHotlinks=0"
+        }
+      ],
+      "metrics": {
+        "generatedSyntheticImages": 0,
+        "runtimeHotlinks": 0,
+        "mediaFailures": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "MEDIA_REPAIR"
+    },
+    {
+      "checkId": "P5-ANALYTICS",
+      "category": "ANALYTICS",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Analytics checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "hardcodedChartDatasets=0"
+        }
+      ],
+      "metrics": {
+        "hardcodedChartDatasets": 0,
+        "analyticsFailures": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "ANALYTICS_REPAIR"
+    },
+    {
+      "checkId": "P5-BUILDS",
+      "category": "BUILD",
+      "status": "PASS",
+      "failureSeverity": "BLOCKER",
+      "summary": "Build commands skipped by read-only default; enable with --run-builds",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [],
+      "metrics": {
+        "buildsExecuted": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "DELIVERY_REPAIR"
+    },
+    {
+      "checkId": "P5-DELIVERY",
+      "category": "DELIVERY",
+      "status": "SKIPPED_NOT_APPLICABLE",
+      "failureSeverity": "MEDIUM",
+      "summary": "Delivery sanitizer skipped: manifest is P8/delivery-phase owned",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "CONFIG",
+          "source": "P3 customer-build-spec delivery",
+          "location": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p3-v1.1/customer-build-spec.yaml",
+          "actual": {
+            "manifest": "delivery-manifest.yaml",
+            "mode": "DEMO_SHOWCASE"
+          }
+        },
+        {
+          "type": "ARTIFACT",
+          "source": "delivery manifest schema",
+          "location": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/schemas/delivery-manifest.schema.yaml",
+          "actual": {
+            "phase": "P8"
+          }
+        },
+        {
+          "type": "ARTIFACT",
+          "source": "P4 documented outputs",
+          "location": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/executor/README.md",
+          "actual": "P4 README outputs do not list delivery-manifest.yaml"
+        },
+        {
+          "type": "SOURCE",
+          "source": "customer project",
+          "location": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1/delivery-manifest.yaml",
+          "expected": "Required when entering delivery sanitizer/P8",
+          "actual": "missing"
+        }
+      ],
+      "metrics": {
+        "deliveryDryRunExecuted": 0,
+        "deliveryManifestOwner": "DELIVERY_PHASE",
+        "deliveryFindingActionable": false,
+        "deliveryCheckApplicability": "SKIPPED_NOT_APPLICABLE"
+      },
+      "repairScopeHint": "UNKNOWN",
+      "repairClassHint": "DELIVERY_REPAIR"
+    }
+  ],
+  "findings": [],
+  "repairHandoff": {
+    "pathYaml": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-post-p7-v1.6-revalidation/repair-handoff.yaml",
+    "pathJson": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-post-p7-v1.6-revalidation/repair-handoff.json"
+  },
+  "highSeverityEvidenceComplete": true,
+  "nextRecommendedPhase": "P6",
+  "schemaValidation": {
+    "findingSchemaValidation": "PASS",
+    "validationResultSchemaValidation": "PASS",
+    "validationResultSchemaMessage": "PASS",
+    "repairHandoffSchemaValidation": "PASS",
+    "repairHandoffSchemaMessage": "PASS"
+  }
+}

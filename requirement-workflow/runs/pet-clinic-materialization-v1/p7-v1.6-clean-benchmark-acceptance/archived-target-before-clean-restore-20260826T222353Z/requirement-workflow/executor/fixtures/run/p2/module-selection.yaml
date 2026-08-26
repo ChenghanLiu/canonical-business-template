@@ -1,0 +1,14 @@
+schemaVersion: 1
+modules:
+  - module: CATALOG
+    status: ENABLED
+    rationale: "Customer catalog is required."
+    requirementIds: [REQ-CAT-001]
+  - module: RESERVATION
+    status: DISABLED
+    rationale: "Reservations are out of scope."
+    requirementIds: [REQ-RES-001]
+  - module: DASHBOARD
+    status: ENABLED
+    rationale: "Executive dashboard is required."
+    requirementIds: [REQ-ANA-001]

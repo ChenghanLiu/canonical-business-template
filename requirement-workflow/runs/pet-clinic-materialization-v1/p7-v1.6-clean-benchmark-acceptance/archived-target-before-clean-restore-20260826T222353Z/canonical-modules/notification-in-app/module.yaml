@@ -1,0 +1,15 @@
+moduleId: NOTIFICATION_IN_APP
+category: FIXED_INFRASTRUCTURE
+enabledByDefault: true
+dependencies: [IDENTITY]
+entities: [InAppNotification]
+statuses: [UNREAD, READ]
+actions: [CREATE_ADMIN, LIST_OWN, MARK_READ, MARK_ALL_READ]
+permissions: [NOTIFICATION_READ_OWN, USER_MANAGE]
+adminNavigation: [Notifications]
+customerSurfaces: [Notification Menu]
+staffSurfaces: [Notification Menu]
+mediaSlots: []
+dashboardHooks: [unreadNotifications]
+extensionPoints: [notificationProducer]
+acceptanceTests: [listOwn, markRead, markAllRead, relatedEntityLink]

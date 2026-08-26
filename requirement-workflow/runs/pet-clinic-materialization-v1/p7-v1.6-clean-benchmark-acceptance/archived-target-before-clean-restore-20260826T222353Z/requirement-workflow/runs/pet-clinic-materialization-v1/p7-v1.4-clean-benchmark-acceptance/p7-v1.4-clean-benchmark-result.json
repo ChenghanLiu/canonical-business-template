@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "phase": "P7_V1_4_CLEAN_BENCHMARK_ACCEPTANCE",
+  "generatedAt": "2026-08-26T20:38:18Z",
+  "p7Version": "1.4",
+  "cleanBenchmarkRestored": true,
+  "p4Restore": {
+    "status": "PASS",
+    "materializationLevel": "TRUE_MATERIALIZER",
+    "semanticMaterializationVerified": true,
+    "runtimeVerified": true,
+    "runtimePolicyVerified": true,
+    "materializationEvidenceComplete": true,
+    "backendBuildVerified": true,
+    "frontendBuildVerified": true,
+    "nextPhaseAllowed": "P5",
+    "databaseHealthy": true,
+    "backendHealthy": true,
+    "frontendReachable": true
+  },
+  "cleanStateProof": {
+    "capturedAt": "2026-08-26T20:27:38Z",
+    "target": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1",
+    "files": {
+      "frontend/src/styles.css": {
+        "exists": true,
+        "sha256": "68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694",
+        "forbiddenPatchMarkersPresent": []
+      },
+      "frontend/src/views/LoginView.vue": {
+        "exists": true,
+        "sha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+        "forbiddenPatchMarkersPresent": []
+      },
+      "frontend/src/views/user/AccountCenterView.vue": {
+        "exists": true,
+        "sha256": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720",
+        "forbiddenPatchMarkersPresent": []
+      },
+      "frontend/src/views/user/ResourcesView.vue": {
+        "exists": true,
+        "sha256": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+        "forbiddenPatchMarkersPresent": []
+      }
+    },
+    "previousP7PatchesAbsent": true
+  },
+  "originalP6Findings": 5,
+  "originalRepairGroups": 4,
+  "p7": {
+    "status": "PARTIAL",
+    "groupsAttempted": 4,
+    "groupsKept": 2,
+    "groupsRolledBackIneffective": 2,
+    "groupsRolledBackRegression": 0,
+    "groupsRolledBackUnverifiable": 0,
+    "groupsFailedExecution": 0,
+    "repairAttemptsTotal": 7,
+    "hypothesesRevised": 3,
+    "freshEvidenceCapturesPlanned": 12,
+    "freshEvidenceCapturesAttempted": 21,
+    "freshEvidenceCapturesPassed": 21,
+    "freshEvidenceCapturesFailed": 0,
+    "freshValidatorReplays": 12,
+    "freshValidatorReplayPassed": 6,
+    "freshValidatorReplayFailed": 6,
+    "staleRuntimeBundleDetections": 0,
+    "staleReplayEvidenceRejected": 0,
+    "historicalEvidenceUsedAsPostPatchActual": 0,
+    "unsafeApproximateKeeps": 0,
+    "frameworkChangesByP7": 0,
+    "upstreamArtifactChangesByP7": 0,
+    "manualBypassCount": 0,
+    "giantFallbackCount": 0,
+    "generatedSyntheticDemoImages": 0
+  },
+  "postP5": {
+    "status": "PASS",
+    "findingCount": 0,
+    "repairGroupCount": 0
+  },
+  "postP6": {
+    "status": "REPAIR_REQUIRED",
+    "findingCount": 3,
+    "repairGroupCount": 2,
+    "metrics": {
+      "p5InputStatus": "PASS",
+      "horizontalOverflowFindings": 2,
+      "visualLayoutFindings": 0,
+      "mediaPresentationFindings": 0,
+      "customerCopyFindings": 0,
+      "customerIdentityFindings": 0,
+      "deadSurfaceFindings": 0,
+      "mediaSemanticMismatchFindings": 0,
+      "chartRenderingFindings": 0,
+      "browserConsoleFindings": 0,
+      "browserNetworkFindings": 0,
+      "accessibilityFindings": 1,
+      "viewportsChecked": 3,
+      "rolesChecked": 4,
+      "screenshotsGenerated": 0,
+      "customerFunctionalChangesByP6": 0,
+      "responsiveFindings": 2
+    },
+    "browser": {
+      "baseUrl": "http://localhost:8094",
+      "cacheStrategy": "TEMP_PROFILE_CACHE_DISABLED_CACHE_BUSTED_NAVIGATION",
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-B2HxLvvV.js"
+        ],
+        "styles": [
+          "http://localhost:8094/assets/index-Dk1b1Oad.css"
+        ],
+        "title": "宠康家宠物医院预约与就诊管理系统"
+      },
+      "pagesChecked": 24,
+      "viewportsChecked": [
+        [
+          390,
+          844
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1440,
+          900
+        ]
+      ],
+      "rolesChecked": [
+        "ADMIN",
+        "OWNER",
+        "RECEPTION",
+        "VET"
+      ]
+    }
+  },
+  "originalFindingClosure": {
+    "P6-HORIZONTAL-OVERFLOW-724AAF9B": "STILL_OPEN",
+    "P6-HORIZONTAL-OVERFLOW-C645041B": "STILL_OPEN",
+    "P6-LOGIN-UX-8E26DE44": "RESOLVED",
+    "P6-ACCESSIBILITY-BASIC-DD05C9AE": "RESOLVED",
+    "P6-ACCESSIBILITY-BASIC-95168D12": "STILL_OPEN_SAME_ROOT_REEXPRESSED_AS_P6-ACCESSIBILITY-BASIC-D2D7CF1F"
+  },
+  "closureCounters": {
+    "resolved": 2,
+    "partiallyResolved": 0,
+    "stillOpen": 3,
+    "rolledBackUnrepaired": 0,
+    "blocked": 0
+  },
+  "groupClassification": {
+    "P6-RG-004": "INEFFECTIVE_KEPT_FALSE_POSITIVE_LOCAL_REPLAY",
+    "P6-RG-003": "EFFECTIVE",
+    "P6-RG-001": "SAFELY_ROLLED_BACK_INEFFECTIVE_FULL_P6_DID_NOT_REPRODUCE_ORIGINAL_ACCOUNT_FINDING",
+    "P6-RG-002": "SAFELY_ROLLED_BACK_INEFFECTIVE_STILL_OPEN_SAME_ROOT"
+  },
+  "keptGroupCounters": {
+    "keptGroups": 2,
+    "effectiveKeptGroups": 1,
+    "partiallyEffectiveKeptGroups": 0,
+    "ineffectiveKeptGroups": 1
+  },
+  "localReplayAccuracy": {
+    "falsePositiveLocalEffectivenessPredictions": 1,
+    "falseNegativeLocalEffectivenessPredictions": 0,
+    "unsafeIneffectivePatchesKept": 1,
+    "details": [
+      "P6-RG-004 local fresh replay PASS for admin overflow, but full post-P7 P6 still reports P6-HORIZONTAL-OVERFLOW-724AAF9B and P6-HORIZONTAL-OVERFLOW-C645041B under equivalent mobile /admin contexts."
+    ]
+  },
+  "newP6Findings": [
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+      "classification": "SAME_ROOT_REEXPRESSED",
+      "reason": "Same OWNER /resources P6-ACCESSIBILITY-BASIC issue as original P6-ACCESSIBILITY-BASIC-95168D12, with current evidence including el-select__input plus el-input__inner."
+    }
+  ],
+  "trueRegressionsCausedByP7V14": 0,
+  "frameworkChangesDuringBenchmark": 0,
+  "upstreamArtifactChangesDuringBenchmark": 0,
+  "manualBypass": 0,
+  "giantFallbackCount": 0,
+  "generatedSyntheticDemoImages": 0,
+  "versionComparison": {
+    "v1.1": {
+      "kept": 1,
+      "rolledBackIneffective": 3,
+      "unsafeIneffectivePatchesKept": 0
+    },
+    "v1.2": {
+      "kept": 3,
+      "resolvedOriginalFindings": 2,
+      "unsafeIneffectivePatchesKept": 1,
+      "trueRegressions": 0
+    },
+    "v1.3": {
+      "kept": 0,
+      "rolledBackIneffective": 4,
+      "unsafeIneffectivePatchesKept": 0,
+      "reason": "historical evidence used as current replay observation"
+    },
+    "v1.4": {
+      "kept": 2,
+      "effectiveKeptGroups": 1,
+      "resolvedOriginalFindings": 2,
+      "unsafeIneffectivePatchesKept": 1,
+      "falsePositiveLocalEffectivenessPredictions": 1,
+      "trueRegressions": 0,
+      "freshValidatorReplays": 12,
+      "historicalEvidenceMisuse": 0
+    }
+  },
+  "P7_V1_4_FRESH_REPLAY_ACCEPTANCE": "FAIL",
+  "VALIDATE_REPAIR_REVALIDATE_LOOP": "NOT_CONVERGED",
+  "P7_FREEZE_RECOMMENDATION": "HARDEN_FRESH_REPLAY",
+  "freezeDecision": "DO_NOT_FREEZE_V1_4_AS_SINGLE_ROUND_REPAIR_ENGINE",
+  "primaryBlocker": "Local V1.4 fresh replay used CURRENT_RUNTIME_SOURCE_COMPATIBILITY evidence and passed P6-RG-004, but full fresh-browser P6 showed the same original overflow findings still open."
+}

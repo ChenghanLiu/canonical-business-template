@@ -1,0 +1,9 @@
+# 宠康家宠物医院预约与就诊管理系统
+
+宠康家宠物医院预约与就诊管理系统
+
+## Roles
+- OWNER: ACCOUNT_CENTER
+- VET: PERSONAL_WORKSPACE
+- RECEPTION: OPERATIONAL
+- ADMIN: EXECUTIVE

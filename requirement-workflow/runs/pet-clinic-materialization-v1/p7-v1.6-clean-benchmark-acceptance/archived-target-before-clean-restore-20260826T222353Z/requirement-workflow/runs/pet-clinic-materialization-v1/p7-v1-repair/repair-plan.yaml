@@ -1,0 +1,122 @@
+{
+  "p7Version": "1.0",
+  "groups": [
+    {
+      "repairGroupId": "P6-RG-004",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "RESPONSIVE_REPAIR",
+      "priority": "P1",
+      "findingIds": [
+        "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+        "P6-HORIZONTAL-OVERFLOW-C645041B"
+      ],
+      "targetFiles": [
+        "frontend/src/styles.css"
+      ],
+      "allowedPaths": [
+        "frontend/src/styles.css"
+      ],
+      "plannedActions": [
+        "Apply scoped responsive overflow containment to customer frontend CSS."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "status": "AUTHORIZED",
+      "routeReason": ""
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LOGIN_UX_REPAIR",
+      "priority": "P2",
+      "findingIds": [
+        "P6-LOGIN-UX-8E26DE44"
+      ],
+      "targetFiles": [
+        "frontend/src/views/LoginView.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/views/LoginView.vue"
+      ],
+      "plannedActions": [
+        "Ensure bad credential feedback is visible in normal login DOM."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "status": "AUTHORIZED",
+      "routeReason": ""
+    },
+    {
+      "repairGroupId": "P6-RG-001",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-DD05C9AE"
+      ],
+      "targetFiles": [
+        "frontend/src/views/user/AccountCenterView.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/views/user/AccountCenterView.vue"
+      ],
+      "plannedActions": [
+        "Improve target page control accessibility without changing workflow semantics."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "status": "AUTHORIZED",
+      "routeReason": ""
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-95168D12"
+      ],
+      "targetFiles": [
+        "frontend/src/views/user/ResourcesView.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/views/user/ResourcesView.vue"
+      ],
+      "plannedActions": [
+        "Improve target page control accessibility without changing workflow semantics."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "status": "AUTHORIZED",
+      "routeReason": ""
+    }
+  ]
+}

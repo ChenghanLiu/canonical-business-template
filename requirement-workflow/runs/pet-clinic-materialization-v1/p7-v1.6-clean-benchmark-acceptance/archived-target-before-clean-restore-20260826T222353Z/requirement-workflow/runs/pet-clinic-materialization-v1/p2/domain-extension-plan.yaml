@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "extensions": [
+    {
+      "id": "EXT-REQ-INV-001",
+      "requirementIds": [
+        "REQ-INV-001"
+      ],
+      "parentCanonicalModule": "RESERVATION",
+      "parentCanonicalEntity": "Reservation",
+      "extensionConcept": "CustomerRequirementsReservationDetail",
+      "purpose": "Capture customer-specific typed fields without duplicating Canonical lifecycle.",
+      "fieldsOrConcepts": [
+        "typed customer domain attributes"
+      ],
+      "relationshipStyle": "ONE_TO_ONE_TYPED_EXTENSION",
+      "lifecycleOwnership": "RESERVATION",
+      "configurationInsufficientReason": "Customer domain data is more specific than terminology/configuration."
+    }
+  ]
+}

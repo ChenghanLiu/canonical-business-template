@@ -1,0 +1,8 @@
+{
+  "system": {"id": "leak", "name": "Leak", "domain": "test", "businessPurpose": "Contains implementation leakage."},
+  "locale": {"primary": "zh-CN", "customerVisibleLanguages": ["zh-CN"]},
+  "actors": [{"id": "CUSTOMER", "name": "Customer", "goals": ["Order."]}],
+  "capabilities": [{"id": "CAP-FUNC-001", "actor": "CUSTOMER", "action": "use Canonical ORDER with DIRECT_REUSE", "object": "order", "requirementIds": ["REQ-FUNC-001"]}],
+  "entities": [{"id": "Order", "name": "Order", "purpose": "Order."}],
+  "workflows": [{"id": "WF-001", "name": "WARM_MARKETPLACE plan", "actors": ["CUSTOMER"], "states": ["submitted"], "requirementIds": ["REQ-WF-001"]}]
+}

@@ -1,0 +1,68 @@
+schemaVersion: 1
+requirementSource:
+  artifact: customer-requirements.yaml
+modules:
+  - id: auth
+    canonicalModule: identity
+    status: ENABLED
+  - id: equipment
+    canonicalModule: catalog
+    status: DOMAIN_ADAPTED
+  - id: rental
+    canonicalModule: reservation
+    status: DOMAIN_ADAPTED
+  - id: wallet
+    canonicalModule: wallet-demo
+    status: ENABLED
+  - id: forum
+    canonicalModule: forum
+    status: ENABLED
+  - id: dashboard
+    canonicalModule: dashboard
+    status: ENABLED
+  - id: reservation-generic
+    canonicalModule: reservation
+    status: DISABLED
+requirementMappings:
+  - requirementId: REQ-RENTAL-001
+    classification: DOMAIN_EXTENSION
+    implementationOwner: equipment
+  - requirementId: REQ-RENTAL-004
+    classification: DOMAIN_EXTENSION
+    implementationOwner: rental
+  - requirementId: REQ-COACH-007
+    classification: DOMAIN_EXTENSION
+    implementationOwner: coach
+  - requirementId: REQ-COACH-003
+    classification: DOMAIN_EXTENSION
+    implementationOwner: coach
+  - requirementId: REQ-ADMIN-004
+    classification: CONFIGURATION_RELABEL
+    implementationOwner: dashboard
+roleMatrixRef: role-capability-matrix.yaml
+actionMappings:
+  - capabilityId: CAP-RENTAL-CREATE
+    canonicalAction: order.create
+    dataScope: OWN
+  - capabilityId: CAP-RENTAL-MANAGE
+    canonicalAction: rental.manage
+    dataScope: ALL
+statusMappings:
+  - requirementId: REQ-RENTAL-001
+    canonicalStates: [created, paid, picked_up, returned, closed, canceled]
+dataOwnership:
+  - entity: RentalOrder
+    ownerRole: MEMBER
+    staffRoles: [CUSTOMER_SERVICE, ADMIN]
+mediaOwnership:
+  - ownerType: SKI_EQUIPMENT
+    module: media
+    slots: [COVER, GALLERY]
+dashboardOwnership:
+  - dashboard: executive
+    module: dashboard
+    roles: [ADMIN]
+domainExtensions:
+  - id: coach
+    reason: Coach-specific schedule and completion workflow.
+escapeHatches: []

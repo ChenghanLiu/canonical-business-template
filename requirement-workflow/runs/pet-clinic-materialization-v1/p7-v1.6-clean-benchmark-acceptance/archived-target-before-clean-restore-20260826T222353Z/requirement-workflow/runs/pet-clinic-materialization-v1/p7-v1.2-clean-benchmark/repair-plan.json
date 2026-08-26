@@ -1,0 +1,1091 @@
+{
+  "p7Version": "1.2",
+  "groups": [
+    {
+      "repairGroupId": "P6-RG-004",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "RESPONSIVE_REPAIR",
+      "priority": "P1",
+      "findingIds": [
+        "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+        "P6-HORIZONTAL-OVERFLOW-C645041B"
+      ],
+      "targetFiles": [
+        "frontend/src/styles.css"
+      ],
+      "allowedPaths": [
+        "frontend/src/styles.css"
+      ],
+      "plannedActions": [
+        "Apply scoped responsive overflow containment to customer frontend CSS."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "HIGH",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/styles.css"
+        ],
+        "targetComponents": [
+          "styles"
+        ],
+        "targetRoutes": [
+          "/admin"
+        ],
+        "targetRoles": [
+          "RECEPTION",
+          "ADMIN"
+        ],
+        "targetViewports": [
+          {
+            "height": 844,
+            "width": 390
+          }
+        ],
+        "sharedComponentImpact": true,
+        "globalStyleImpact": true,
+        "riskLevel": "HIGH"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-HORIZONTAL-OVERFLOW-724AAF9B-C1",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+          "checkType": "OVERFLOW",
+          "route": "/admin",
+          "role": "RECEPTION",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actualBefore": {
+            "bodyScrollWidth": 406,
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "mainContainer": {
+              "bottom": 4903,
+              "height": 4777,
+              "left": 0,
+              "leftGutter": 0,
+              "right": 390,
+              "rightGutter": 0,
+              "top": 126,
+              "width": 390
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-HORIZONTAL-OVERFLOW-C645041B-C1",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-C645041B",
+          "checkType": "OVERFLOW",
+          "route": "/admin",
+          "role": "ADMIN",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actualBefore": {
+            "bodyScrollWidth": 406,
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "mainContainer": {
+              "bottom": 4903,
+              "height": 4777,
+              "left": 0,
+              "leftGutter": 0,
+              "right": 390,
+              "rightGutter": 0,
+              "top": 126,
+              "width": 390
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-HORIZONTAL-OVERFLOW-C645041B-C2",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-C645041B",
+          "checkType": "OVERFLOW",
+          "route": "/admin",
+          "role": "ADMIN",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actualBefore": {
+            "bodyScrollWidth": 406,
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "mainContainer": {
+              "bottom": 4903,
+              "height": 4777,
+              "left": 0,
+              "leftGutter": 0,
+              "right": 390,
+              "rightGutter": 0,
+              "top": 126,
+              "width": 390
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-004-GUARD-account",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/account",
+            "roles": [
+              "ADMIN",
+              "OWNER",
+              "RECEPTION",
+              "VET"
+            ],
+            "viewports": [
+              {
+                "height": 844,
+                "width": 390
+              }
+            ]
+          },
+          {
+            "checkId": "P6-RG-004-GUARD-admin",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/admin",
+            "roles": [
+              "ADMIN",
+              "OWNER",
+              "RECEPTION",
+              "VET"
+            ],
+            "viewports": [
+              {
+                "height": 844,
+                "width": 390
+              }
+            ]
+          },
+          {
+            "checkId": "P6-RG-004-GUARD-tasks",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/tasks",
+            "roles": [
+              "ADMIN",
+              "OWNER",
+              "RECEPTION",
+              "VET"
+            ],
+            "viewports": [
+              {
+                "height": 844,
+                "width": 390
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": true
+      },
+      "repairStrategy": {
+        "repairClass": "RESPONSIVE_REPAIR",
+        "requiredEvidence": [
+          "viewport",
+          "overflowing selector",
+          "computed width",
+          "route",
+          "role",
+          "stylesheet rule"
+        ],
+        "rootCauseProcedure": "Identify the overflowing child or table wrapper; avoid global body clipping as a success substitute.",
+        "preferredRepairTargets": [
+          "overflowing child selector",
+          "table wrapper",
+          "responsive grid/container rule"
+        ],
+        "forbiddenShortcutPatterns": [
+          "body overflow-x:hidden only",
+          "global max-width clamp",
+          "transform scale",
+          "!important proliferation"
+        ],
+        "validationProcedure": "Confirm scrollWidth <= viewport width at the failing viewport and spot-check guard routes.",
+        "retryAdaptationRules": [
+          "move from broad container to child selector",
+          "refresh stale bundle before retry",
+          "reject identical CSS diff"
+        ]
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-004-H1",
+          "findingIds": [
+            "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+            "P6-HORIZONTAL-OVERFLOW-C645041B"
+          ],
+          "suspectedFiles": [
+            "frontend/src/layouts/AdminLayout.vue",
+            "frontend/src/styles.css"
+          ],
+          "suspectedComponents": [
+            "AdminLayout",
+            "Dashboard"
+          ],
+          "suspectedSelectors": [
+            ".admin-main",
+            ".dashboard-page",
+            ".el-table",
+            ".actual-overflow-source"
+          ],
+          "suspectedRuntimePath": "/admin",
+          "evidence": {
+            "routes": [
+              "/admin"
+            ],
+            "roles": [
+              "RECEPTION",
+              "ADMIN"
+            ],
+            "viewports": [
+              {
+                "height": 844,
+                "width": 390
+              }
+            ],
+            "domSelectors": [
+              ".admin-main",
+              ".dashboard-page",
+              ".el-table",
+              ".actual-overflow-source"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "AdminLayout",
+                "Dashboard"
+              ],
+              "files": [
+                "frontend/src/styles.css",
+                "frontend/src/layouts/AdminLayout.vue"
+              ],
+              "selectors": [
+                ".admin-main",
+                ".dashboard-page",
+                ".el-table",
+                ".actual-overflow-source"
+              ],
+              "runtimePath": "/admin"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .admin-main, .dashboard-page on /admin, so the first repair should target the rendered source path rather than unrelated global markup."
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 3,
+      "snapshot": {
+        "frontend/src/styles.css": {
+          "exists": true,
+          "hash": "68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694",
+          "content": ":root {\n  --ui-canvas: #f5f8fc;\n  --ui-surface: #ffffff;\n  --ui-surface-muted: #e9f0f8;\n  --ui-header: #10243f;\n  --ui-header-text: #f8fbff;\n  --ui-primary: #2454a6;\n  --ui-primary-hover: #1d4385;\n  --ui-accent: #2b8fb8;\n  --ui-accent-muted: #d7edf6;\n  --ui-text: #172033;\n  --ui-text-muted: #526071;\n  --ui-border: #d6e0ec;\n  --ui-border-strong: #8fa3bc;\n  --ui-hero-bg: #dfeaf6;\n  --ui-hero-text: #10243f;\n  --ui-selected: #cfe1f6;\n  --ui-success: #16805c;\n  --ui-warning: #a76416;\n  --ui-danger: #b63c3c;\n  --ui-info: #2454a6;\n  --ui-radius-card: 14px;\n  --ui-radius-control: 10px;\n  --ui-shadow-card: 0 18px 50px rgba(15, 23, 42, .06);\n  --ui-section-gap: clamp(24px, 5vw, 64px);\n  --ui-content-width: 1180px;\n  --color-primary: var(--ui-primary);\n  --color-secondary: var(--ui-header);\n  --color-accent: var(--ui-accent);\n  --color-page: var(--ui-canvas);\n  --color-surface: var(--ui-surface);\n  --color-subtle: var(--ui-surface-muted);\n  --color-text: var(--ui-text);\n  --color-text-secondary: var(--ui-text-muted);\n  --color-muted: color-mix(in srgb, var(--ui-text-muted), transparent 10%);\n  --color-border: var(--ui-border);\n  --color-success: var(--ui-success);\n  --color-warning: var(--ui-warning);\n  --color-danger: var(--ui-danger);\n  --color-info: var(--ui-info);\n  --radius-sm: 6px;\n  --radius-md: 10px;\n  --radius-lg: 18px;\n  --radius-card: var(--ui-radius-card);\n  --radius-modal: 18px;\n  --public-max-width: var(--ui-content-width);\n  --management-max-width: 1440px;\n  --page-padding: clamp(18px, 4vw, 44px);\n  --section-spacing: var(--ui-section-gap);\n  --nav-height: 74px;\n  --menu-panel-padding: clamp(20px, 4vw, 42px);\n  --listing-media-ratio: 3 / 2;\n  --font-display: 700 clamp(38px, 6vw, 74px)/1.02 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-hero: 700 clamp(32px, 5vw, 58px)/1.05 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-page-title: 700 clamp(26px, 3vw, 40px)/1.12 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-section-title: 700 24px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-card-title: 700 18px/1.25 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-body: 400 16px/1.6 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-secondary: 400 14px/1.55 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-caption: 600 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;\n  color: var(--color-text);\n  background: var(--color-page);\n  font: var(--font-body);\n}\n\n:root[data-palette=\"INDUSTRIAL_DARK\"] {\n  --ui-canvas: #111416; --ui-surface: #1b2024; --ui-surface-muted: #252b30; --ui-header: #080a0c; --ui-header-text: #f4f6f7; --ui-primary: #d56b2c; --ui-primary-hover: #b95724; --ui-accent: #c6a15b; --ui-accent-muted: #3c3325; --ui-text: #f2f4f5; --ui-text-muted: #aeb7bd; --ui-border: #343c43; --ui-border-strong: #65717a; --ui-hero-bg: #1f252a; --ui-hero-text: #ffffff; --ui-selected: #3b2b20; --ui-success: #39a875; --ui-warning: #d4a245; --ui-danger: #e0574f; --ui-info: #5fa8d3;\n}\n:root[data-palette=\"OUTDOOR_ICE\"] {\n  --ui-canvas: #eef7f8; --ui-surface: #ffffff; --ui-surface-muted: #dcecee; --ui-header: #12353d; --ui-header-text: #f4fdff; --ui-primary: #0e6f7f; --ui-primary-hover: #0b5966; --ui-accent: #e4a629; --ui-accent-muted: #f6e8bf; --ui-text: #143038; --ui-text-muted: #557079; --ui-border: #c8dcdf; --ui-border-strong: #7ba3aa; --ui-hero-bg: #cfe7ec; --ui-hero-text: #0e2d34; --ui-selected: #b9dce3; --ui-success: #218865; --ui-warning: #b88213; --ui-danger: #c84b4b; --ui-info: #0e6f7f;\n}\n:root[data-palette=\"WARM_LIFESTYLE\"] {\n  --ui-canvas: #fff7f1; --ui-surface: #ffffff; --ui-surface-muted: #fee9dc; --ui-header: #543528; --ui-header-text: #fff9f4; --ui-primary: #cf6b3d; --ui-primary-hover: #a95631; --ui-accent: #bf4f75; --ui-accent-muted: #f9d9e4; --ui-text: #39251d; --ui-text-muted: #72584c; --ui-border: #efd5c5; --ui-border-strong: #c99d83; --ui-hero-bg: #f9dfcd; --ui-hero-text: #3d271e; --ui-selected: #f6d7c3; --ui-success: #337d5b; --ui-warning: #b97c25; --ui-danger: #ba4b45; --ui-info: #9a5cc0;\n}\n:root[data-palette=\"PREMIUM_NEUTRAL\"] {\n  --ui-canvas: #f5f2ee; --ui-surface: #fffdf9; --ui-surface-muted: #e9e2d9; --ui-header: #171514; --ui-header-text: #faf7f1; --ui-primary: #7a243f; --ui-primary-hover: #621d33; --ui-accent: #a9854f; --ui-accent-muted: #eadfc9; --ui-text: #26211d; --ui-text-muted: #645c53; --ui-border: #ddd2c4; --ui-border-strong: #a8957f; --ui-hero-bg: #e7ded1; --ui-hero-text: #201b18; --ui-selected: #ead8bd; --ui-success: #3d7c58; --ui-warning: #a06f22; --ui-danger: #a94442; --ui-info: #556b8e;\n}\n:root[data-palette=\"HEALTHCARE_CLEAN\"] {\n  --ui-canvas: #f7fbfb; --ui-surface: #ffffff; --ui-surface-muted: #e8f5f3; --ui-header: #0f3d46; --ui-header-text: #f6ffff; --ui-primary: #167c80; --ui-primary-hover: #116568; --ui-accent: #6bbf9d; --ui-accent-muted: #d8f2e8; --ui-text: #183134; --ui-text-muted: #597175; --ui-border: #d3e6e4; --ui-border-strong: #86aaa7; --ui-hero-bg: #dff3f0; --ui-hero-text: #14363c; --ui-selected: #c8ebe5; --ui-success: #20835f; --ui-warning: #b88720; --ui-danger: #bd4b4f; --ui-info: #167c80;\n}\n\n:root[data-density=\"compact\"] {\n  --page-padding: clamp(14px, 3vw, 30px);\n  --section-spacing: clamp(18px, 4vw, 44px);\n  --nav-height: 64px;\n  --radius-card: 10px;\n}\n:root[data-density=\"relaxed\"] { --font-body: 400 17px/1.68 Inter, ui-sans-serif, system-ui, sans-serif; }\n:root[data-whitespace=\"compact\"] { --ui-section-gap: clamp(18px, 3vw, 42px); --page-padding: clamp(14px, 3vw, 34px); }\n:root[data-whitespace=\"generous\"] { --ui-section-gap: clamp(42px, 7vw, 92px); --ui-content-width: 1240px; }\n:root[data-radius=\"small\"] { --ui-radius-card: 8px; --ui-radius-control: 6px; --radius-lg: 12px; --radius-md: 8px; }\n:root[data-radius=\"large\"] { --ui-radius-card: 22px; --ui-radius-control: 14px; --radius-lg: 30px; --radius-md: 16px; }\n:root[data-elevation=\"flat\"] { --ui-shadow-card: none; }\n:root[data-elevation=\"elevated\"] { --ui-shadow-card: 0 26px 70px rgba(15, 23, 42, .16); }\n\n:root[data-brand=\"professional\"] { --color-primary: #2454a6; --color-secondary: #1d2939; --color-accent: #64748b; --color-page: #f5f7fa; --color-subtle: #eef2f7; --radius-card: 8px; }\n:root[data-brand=\"outdoor\"] { --color-primary: #0f766e; --color-secondary: #1f3a2e; --color-accent: #f59e0b; --color-page: #f3f7f4; --color-subtle: #e2efe8; --radius-card: 16px; }\n:root[data-brand=\"warm\"] { --color-primary: #d97746; --color-secondary: #5c4033; --color-accent: #db6d8f; --color-page: #fff7f1; --color-subtle: #fee8d6; --radius-card: 20px; }\n:root[data-brand=\"natural\"] { --color-primary: #52734d; --color-secondary: #314128; --color-accent: #9a7b4f; --color-page: #f6f7ef; --color-subtle: #e9ecd9; --radius-card: 12px; }\n:root[data-brand=\"premium\"] { --color-primary: #7f1d3a; --color-secondary: #191315; --color-accent: #b08d57; --color-page: #f7f3ee; --color-subtle: #e8ded2; --radius-card: 6px; }\n:root[data-brand=\"minimal\"] { --color-primary: #111827; --color-secondary: #374151; --color-accent: #06b6d4; --color-page: #f8fafc; --color-subtle: #eef2f7; --radius-card: 10px; }\n\n* { box-sizing: border-box; }\nbody { margin: 0; min-width: 320px; background: var(--color-page); }\nbody.menu-open { overflow: hidden; }\na { color: inherit; text-decoration: none; }\nbutton { font: inherit; }\n.app-shell, .admin-shell-v2, .showcase-shell { min-height: 100vh; background: var(--color-page); }\n.canvas { width: min(100%, var(--public-max-width)); margin: 0 auto; padding: var(--page-padding); }\n.canvas--admin { width: min(100%, var(--management-max-width)); }\n\n.app-header {\n  position: sticky; top: 0; z-index: 30; min-height: var(--nav-height); padding: 12px var(--page-padding);\n  display: flex; align-items: center; gap: 16px; border-bottom: 1px solid color-mix(in srgb, var(--color-border), transparent 18%);\n  background: color-mix(in srgb, var(--color-surface), transparent 8%); backdrop-filter: blur(18px);\n}\n:root[data-nav=\"DARK_HEADER\"] .app-header, :root[data-nav-tone=\"dark\"] .app-header {\n  background: color-mix(in srgb, var(--ui-header), transparent 4%);\n  color: var(--ui-header-text);\n  border-bottom-color: color-mix(in srgb, var(--ui-header-text), transparent 82%);\n}\n:root[data-nav=\"TRANSPARENT_HERO_HEADER\"] .app-header {\n  position: sticky;\n  background: color-mix(in srgb, var(--ui-header), transparent 28%);\n  color: var(--ui-header-text);\n}\n:root[data-nav=\"COMPACT_APP_HEADER\"] .app-header { min-height: 58px; padding-block: 8px; }\n:root[data-nav-tone=\"dark\"] .app-identity small, :root[data-nav=\"DARK_HEADER\"] .app-identity small, :root[data-nav=\"TRANSPARENT_HERO_HEADER\"] .app-identity small { color: color-mix(in srgb, var(--ui-header-text), transparent 26%); }\n:root[data-nav-tone=\"dark\"] .menu-trigger, :root[data-nav-tone=\"dark\"] .icon-button, :root[data-nav-tone=\"dark\"] .account-chip {\n  background: color-mix(in srgb, var(--ui-header-text), transparent 90%);\n  color: var(--ui-header-text);\n  border-color: color-mix(in srgb, var(--ui-header-text), transparent 76%);\n}\n.app-identity { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }\n.identity-mark { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: white; background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); font-weight: 800; }\n.app-identity strong { display: block; font: var(--font-card-title); }\n.app-identity small { display: block; color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }\n.header-actions { display: flex; align-items: center; gap: 8px; }\n.menu-trigger, .icon-button, .account-chip, .text-button {\n  border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); border-radius: 999px; min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;\n}\n.icon-button { width: 40px; padding: 0; justify-content: center; }\n.text-button { border-color: transparent; color: var(--color-primary); }\n\n.mega-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, .22); padding: calc(var(--nav-height) + 10px) var(--page-padding) 24px; overflow: hidden; }\n.mega-panel { max-width: 1120px; max-height: calc(100vh - var(--nav-height) - 34px); margin: 0 auto; border-radius: var(--radius-modal); background: var(--color-surface); box-shadow: 0 30px 90px rgba(15, 23, 42, .22); padding: var(--menu-panel-padding); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }\n.mega-panel__head { position: sticky; top: calc(var(--menu-panel-padding) * -1); z-index: 2; display: flex; align-items: center; justify-content: space-between; margin: calc(var(--menu-panel-padding) * -1) calc(var(--menu-panel-padding) * -1) 22px; padding: var(--menu-panel-padding); color: var(--color-muted); text-transform: uppercase; letter-spacing: .08em; font: var(--font-caption); background: color-mix(in srgb, var(--color-surface), transparent 4%); backdrop-filter: blur(12px); border-bottom: 1px solid color-mix(in srgb, var(--color-border), transparent 35%); }\n.mega-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; padding-bottom: 4px; }\n.mega-group { padding: 16px; border-radius: var(--radius-card); background: var(--color-subtle); }\n.mega-group h3 { margin: 0 0 12px; font: var(--font-card-title); }\n.mega-link { width: 100%; border: 0; background: transparent; padding: 11px 0; text-align: left; display: block; cursor: pointer; border-top: 1px solid color-mix(in srgb, var(--color-border), transparent 20%); }\n.mega-link strong, .mega-link span { display: block; }\n.mega-link span { color: var(--color-text-secondary); font: var(--font-secondary); }\n.menu-fade-enter-active, .menu-fade-leave-active { transition: opacity .16s ease; }\n.menu-fade-enter-from, .menu-fade-leave-to { opacity: 0; }\n\n.page-header, .section-head, .section-header, .row-between { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }\n.page-header { margin-bottom: 28px; }\n.page-header h1 { margin: 4px 0 8px; font: var(--font-page-title); }\n.page-header p, .section-header p { margin: 0; color: var(--color-text-secondary); max-width: 760px; }\n.section-header { margin: 0 0 18px; }\n.section-header h2 { margin: 0; font: var(--font-section-title); }\n.eyebrow { color: var(--color-primary); text-transform: uppercase; letter-spacing: .08em; font: var(--font-caption); }\n\n.hero-section { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(20px, 4vw, 44px); align-items: center; padding: clamp(26px, 5vw, 62px); border-radius: var(--radius-lg); background: var(--color-surface); overflow: hidden; }\n.hero-section--visual { background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary), white 80%), var(--color-surface)); }\n.hero-section--portal { grid-template-columns: 1fr; }\n.hero-copy h1 { margin: 8px 0 14px; font: var(--font-hero); }\n.hero-copy p { color: var(--color-text-secondary); max-width: 720px; }\n\n.placeholder { min-height: 160px; width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-card); display: grid; place-items: center; color: var(--color-text-secondary); background:\n  radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--color-accent), transparent 70%), transparent 28%),\n  linear-gradient(135deg, color-mix(in srgb, var(--color-primary), white 86%), var(--color-subtle)); overflow: hidden; }\n.placeholder--hero { aspect-ratio: 16 / 7; min-height: 260px; }\n.placeholder--banner { aspect-ratio: 16 / 5; }\n.placeholder--card { aspect-ratio: 4 / 3; min-height: 150px; }\n.placeholder--avatar { aspect-ratio: 1; min-height: 96px; border-radius: 50%; }\n.placeholder--gallery { aspect-ratio: 16 / 9; }\n.placeholder--venue { aspect-ratio: 16 / 6; }\n\n.home-grid, .showcase, .variant-block, .listing-demo, .dashboard-demo, .activity-list { display: grid; gap: 18px; }\n.showcase { width: min(100%, 1360px); margin: 0 auto; padding: var(--page-padding); }\n.showcase-panel, .thin-card, .resource-card, .chart-panel, .form-card, .tool-card {\n  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 20px; box-shadow: var(--ui-shadow-card);\n}\n.preset-grid, .token-grid, .quick-grid, .entity-grid, .detail-grid, .user-center-grid, .metric-grid, .placeholder-grid, .state-grid, .content-grid {\n  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;\n}\n.preset-chip, .quick-action { text-align: left; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--radius-card); padding: 16px; cursor: pointer; }\n.preset-chip.active { outline: 3px solid color-mix(in srgb, var(--color-primary), transparent 65%); }\n.preset-chip span, .quick-action span, .quick-action em { display: block; color: var(--color-text-secondary); margin-top: 6px; }\n.quick-action em { color: var(--color-primary); font-style: normal; font-weight: 700; }\n.token-swatch { min-height: 84px; border-radius: var(--radius-card); color: white; padding: 12px; display: flex; align-items: end; font-weight: 800; }\n.token-primary { background: var(--color-primary); } .token-secondary { background: var(--color-secondary); } .token-accent { background: var(--color-accent); }\n.token-success { background: var(--color-success); } .token-warning { background: var(--color-warning); } .token-danger { background: var(--color-danger); } .token-info { background: var(--color-info); } .token-surface { background: var(--color-text-secondary); }\n\n.filter-bar { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(160px, 220px) auto auto; gap: 10px; align-items: center; margin-bottom: 14px; }\n.entity-card { overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); display: flex; flex-direction: column; min-width: 0; }\n.entity-card__media { padding: 12px 12px 0; min-height: 0; }\n.entity-card__media > img, .entity-card__media > .placeholder { width: 100%; aspect-ratio: var(--listing-media-ratio); object-fit: cover; }\n.entity-card__body { padding: 16px; display: grid; gap: 12px; flex: 1; min-width: 0; }\n.entity-card__body h3 { margin: 0; font: var(--font-card-title); }\n.entity-card__body p { margin: 0; color: var(--color-text-secondary); }\n.entity-meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--color-muted); font: var(--font-caption); }\n.entity-card--data_list { display: grid; grid-template-columns: 180px 1fr; }\n.ui-dna-page { display: grid; gap: var(--section-spacing); }\n.ui-dna-home { margin-top: calc(var(--page-padding) * -0.35); }\n.ui-dna-home--PREMIUM_VISUAL { width: 100%; margin-inline: auto; }\n.ui-dna-home--EDITORIAL .content-grid { grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); }\n.ui-dna-section { display: grid; gap: 16px; }\n.ui-dna-section--band { margin-inline: calc(var(--page-padding) * -1); padding: clamp(22px, 5vw, 58px) var(--page-padding); background: color-mix(in srgb, var(--ui-surface-muted), transparent 18%); border-block: 1px solid color-mix(in srgb, var(--ui-border), transparent 35%); }\n.ui-dna-section--accent { background: var(--ui-hero-bg); color: var(--ui-hero-text); border-radius: var(--radius-lg); padding: clamp(22px, 4vw, 48px); }\n.hero-section { color: var(--ui-hero-text); background: var(--ui-hero-bg); box-shadow: var(--ui-shadow-card); }\n.hero-section--FULL_BLEED_MEDIA { grid-template-columns: 1fr; min-height: clamp(390px, 72vh, 680px); align-items: end; color: var(--ui-header-text); background:\n  linear-gradient(0deg, color-mix(in srgb, var(--ui-header), transparent 10%), transparent 70%),\n  radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--ui-accent), transparent 55%), transparent 32%),\n  var(--ui-header); }\n.hero-section--FULL_BLEED_MEDIA .placeholder, .hero-section--FULL_BLEED_MEDIA img { min-height: 320px; }\n.hero-section--SEARCH_HERO { grid-template-columns: 1fr; text-align: center; }\n.hero-section--SERVICE_HERO { grid-template-columns: .82fr 1.18fr; border-left: 8px solid var(--ui-primary); }\n.hero-section--EDITORIAL_HERO { grid-template-columns: .9fr 1.1fr; background: linear-gradient(90deg, var(--ui-surface), var(--ui-hero-bg)); }\n.hero-section--MINIMAL_HERO { grid-template-columns: 1fr; padding-block: clamp(24px, 4vw, 42px); box-shadow: none; border: 1px solid var(--ui-border); }\n.hero-section--SPLIT_MEDIA { grid-template-columns: 1.05fr .95fr; }\n.search-discovery { display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 10px; max-width: 760px; }\n.capability-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }\n.capability-tile { border: 1px solid var(--ui-border); background: var(--ui-surface); border-radius: var(--radius-card); padding: 16px; }\n.capability-tile strong { display: block; margin-bottom: 6px; }\n.stats-band { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }\n.ui-dna-listing { display: grid; gap: 16px; }\n.listing-shell--VISUAL_GRID .entity-grid { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }\n.listing-shell--VISUAL_GRID .entity-card .placeholder, .listing-shell--VISUAL_GRID .entity-card img { aspect-ratio: var(--listing-media-ratio); }\n.listing-shell--SEARCH_DIRECTORY .entity-grid { grid-template-columns: 1fr; }\n.listing-shell--SEARCH_DIRECTORY .entity-card { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; }\n.listing-shell--DENSE_LIST .entity-grid { grid-template-columns: 1fr; gap: 8px; }\n.listing-shell--DENSE_LIST .entity-card { display: grid; grid-template-columns: 120px 1fr; border-radius: var(--radius-md); }\n.listing-shell--DENSE_LIST .entity-card__body { padding: 12px; gap: 6px; }\n.listing-shell--CATEGORY_EXPLORER { grid-template-columns: minmax(190px, 260px) 1fr; align-items: start; }\n.category-rail { position: sticky; top: calc(var(--nav-height) + 14px); display: grid; gap: 8px; padding: 14px; border: 1px solid var(--ui-border); border-radius: var(--radius-card); background: var(--ui-surface); }\n.category-rail button { border: 1px solid var(--ui-border); border-radius: var(--ui-radius-control); background: var(--ui-surface-muted); padding: 10px; text-align: left; cursor: pointer; }\n.listing-shell--SPLIT_LIST_DETAIL { grid-template-columns: minmax(280px, 430px) 1fr; align-items: start; }\n.split-preview { position: sticky; top: calc(var(--nav-height) + 14px); border: 1px solid var(--ui-border); border-radius: var(--radius-card); background: var(--ui-surface); padding: 20px; box-shadow: var(--ui-shadow-card); }\n.detail-shell { display: grid; gap: 18px; }\n.detail-shell--TECHNICAL_DETAIL .detail-grid { grid-template-columns: minmax(260px, 440px) 1fr; }\n.detail-shell--PRODUCT_DETAIL .detail-grid { grid-template-columns: minmax(340px, .95fr) 1.05fr; }\n.detail-shell--SERVICE_DETAIL .detail-grid { grid-template-columns: 1fr minmax(280px, 380px); }\n.detail-shell--SERVICE_DETAIL .form-section { border-style: solid; border-left: 6px solid var(--ui-primary); }\n.detail-shell--GALLERY_FIRST .detail-grid { grid-template-columns: 1fr; }\n.detail-shell--GALLERY_FIRST .detail-image, .detail-shell--GALLERY_FIRST .placeholder--venue { max-height: 560px; object-fit: cover; }\n.dashboard-shell { display: grid; gap: 18px; }\n.dashboard-shell--EXECUTIVE .metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }\n.dashboard-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }\n.dashboard-chart--wide { grid-column: 1 / -1; }\n.dashboard-shell--OPERATIONAL { grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); align-items: start; }\n.dashboard-shell--PERSONAL_WORKSPACE .dashboard-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }\n.dashboard-shell--ACCOUNT_CENTER .dashboard-grid { grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr); }\n.dashboard-board { display: grid; gap: 14px; }\n.dashboard-lane { display: grid; gap: 10px; padding: 16px; border-radius: var(--radius-card); background: var(--ui-surface-muted); border: 1px solid var(--ui-border); }\n.dna-report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }\n.dna-report-grid code { display: block; padding: 10px; border-radius: var(--radius-md); background: var(--ui-surface-muted); color: var(--ui-text); white-space: normal; }\n.status-badge { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; font: var(--font-caption); background: var(--color-subtle); color: var(--color-text-secondary); }\n.status-badge--success, .status-badge--active { background: color-mix(in srgb, var(--color-success), white 84%); color: var(--color-success); }\n.status-badge--warning, .status-badge--pending { background: color-mix(in srgb, var(--color-warning), white 82%); color: var(--color-warning); }\n.status-badge--danger, .status-badge--error { background: color-mix(in srgb, var(--color-danger), white 84%); color: var(--color-danger); }\n.status-badge--info { background: color-mix(in srgb, var(--color-info), white 84%); color: var(--color-info); }\n\n.stat-card, .metric-card-v2 { padding: 18px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }\n.stat-card span, .metric-card-v2 span { color: var(--color-muted); display: block; }\n.stat-card strong, .metric-card-v2 strong { display: block; font-size: 30px; margin: 8px 0; color: var(--color-primary); }\n.metric-card-v2 em { color: var(--color-text-secondary); font-style: normal; }\n.chart-placeholder { min-height: 240px; border-radius: var(--radius-card); display: grid; place-items: center; background: var(--color-subtle); color: var(--color-text-secondary); padding: 20px; text-align: center; }\n.detail-section h3 { margin-top: 0; font: var(--font-card-title); }\n.workflow-detail { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 20px; }\n.workflow-timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }\n.workflow-timeline li { border-left: 4px solid var(--color-border); padding: 8px 0 8px 14px; }\n.workflow-timeline .timeline-done { border-color: var(--color-success); }\n.workflow-timeline .timeline-current { border-color: var(--color-primary); }\n.workflow-timeline span { color: var(--color-muted); font: var(--font-caption); }\n.workflow-timeline strong, .workflow-timeline p { display: block; margin: 0; }\n\n.form-section { border: 1px dashed var(--color-border); border-radius: var(--radius-card); padding: 16px; margin-top: 14px; }\n.demo-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }\n.state-box { min-height: 140px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); display: grid; place-items: center; text-align: center; padding: 18px; }\n.state-box strong, .state-box span { display: block; }\n.state-box span { color: var(--color-text-secondary); }\n.state-box--error { border-color: color-mix(in srgb, var(--color-danger), white 50%); }\n.image-uploader { display: block; margin: 18px 0; }\n.image-uploader strong { margin-right: 4px; }\n.media-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }\n.media-tile { border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 12px; display: grid; gap: 10px; }\n.media-tile img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); }\n.hero-image, .detail-image { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-card); display: block; }\n.content-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 12px; }\n.dashboard-tabs { margin-top: 12px; }\n.dashboard-grid, .admin-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }\n.admin-split { grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); }\n.toolbar-panel { display: grid; grid-template-columns: repeat(3, minmax(160px, 220px)) auto auto; gap: 10px; align-items: center; margin-bottom: 14px; }\n.queue-list { display: grid; gap: 12px; }\n.detail-panel { position: sticky; top: calc(var(--nav-height) + 18px); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 20px; box-shadow: 0 18px 50px rgba(15, 23, 42, .06); }\n.review-row { cursor: pointer; }\n.review-row:hover { border-color: color-mix(in srgb, var(--color-primary), white 45%); }\n.row-actions, .status-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }\n.row-actions { margin-top: 12px; }\n.status-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }\n.status-row { justify-content: space-between; padding: 8px 0; border-top: 1px solid color-mix(in srgb, var(--color-border), transparent 30%); }\n.entity-media-editor { margin: 18px 0; padding: 16px; border: 1px dashed var(--color-border); border-radius: var(--radius-card); background: color-mix(in srgb, var(--color-surface), var(--color-subtle) 35%); }\n.profile-avatar { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 14px; overflow: hidden; color: white; background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); font-size: 34px; font-weight: 800; }\n.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }\n.media-tile span { display: block; color: var(--color-muted); }\n.tile-actions { display: flex; gap: 8px; }\n.sortable-list { display: grid; gap: 8px; margin-top: 14px; }\n.sortable-row { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: grab; background: var(--color-surface); }\n.sortable-row--dragging { opacity: .58; outline: 2px solid color-mix(in srgb, var(--color-primary), transparent 45%); }\n.pagination-bar { display: flex; justify-content: flex-end; margin-top: 14px; }\n\n.login-page { min-height: 100vh; display: grid; place-items: center; background: var(--color-page); padding: 20px; }\n.login-page--split { grid-template-columns: minmax(0, 1fr) minmax(360px, 500px); gap: clamp(18px, 4vw, 48px); align-items: stretch; place-items: stretch; padding: clamp(20px, 5vw, 64px); }\n.login-media-panel { position: relative; min-height: min(78vh, 720px); overflow: hidden; border-radius: var(--radius-card); background: var(--ui-hero-bg); color: var(--ui-hero-text); box-shadow: var(--ui-shadow-card); }\n.login-media-panel img, .login-media-panel .placeholder { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }\n.login-media-panel::after { content: \"\"; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--ui-header), transparent 18%), transparent 62%); pointer-events: none; }\n.login-media-panel__copy { position: absolute; inset-inline: clamp(22px, 4vw, 44px); bottom: clamp(22px, 4vw, 44px); display: grid; gap: 8px; color: var(--ui-header-text); z-index: 1; }\n.login-media-panel__copy span { font: var(--font-caption); text-transform: uppercase; }\n.login-media-panel__copy strong { font: var(--font-page-title); max-width: 760px; }\n.login-panel { width: min(440px, 100%); background: var(--color-surface); border-radius: var(--radius-card); padding: 32px; box-shadow: 0 18px 50px rgba(15, 23, 42, .12); }\n.login-page--split .login-panel { align-self: center; justify-self: center; }\n.login-panel h1 { margin: 0 0 8px; }\n.login-panel p, .card-meta { color: var(--color-text-secondary); }\n.split { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 16px; align-items: start; }\n.split--single { grid-template-columns: 1fr; }\n.site-footer { color: var(--color-muted); border-top: 1px solid var(--color-border); padding: 18px 0; }\n.demo-accounts { display: grid; gap: 4px; padding: 12px; margin-bottom: 14px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-subtle); color: var(--color-text-secondary); }\n.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }\n.comment-list { margin: 12px 0; padding: 12px; border-radius: var(--radius-md); background: var(--color-subtle); }\n.ops-tabs { margin-top: 18px; }\n.data-table-v2 { width: 100%; }\n\n@media (max-width: 860px) {\n  .app-header { flex-wrap: wrap; }\n  .app-identity small, .hide-sm, .icon-button { display: none; }\n  .header-actions { margin-left: auto; }\n  .mega-backdrop { padding: 0; z-index: 1000; background: var(--color-surface); }\n  .mega-panel { width: 100%; min-height: 100vh; max-height: 100vh; border-radius: 0; background: var(--color-surface); box-shadow: none; }\n  .mega-grid, .hero-section, .workflow-detail, .entity-card--data_list, .demo-form, .dashboard-grid, .dashboard-chart-grid, .admin-split, .toolbar-panel, .capability-grid, .stats-band, .login-page--split, .listing-shell--CATEGORY_EXPLORER, .listing-shell--SPLIT_LIST_DETAIL, .listing-shell--SEARCH_DIRECTORY .entity-card, .listing-shell--DENSE_LIST .entity-card, .detail-shell--TECHNICAL_DETAIL .detail-grid, .detail-shell--PRODUCT_DETAIL .detail-grid, .detail-shell--SERVICE_DETAIL .detail-grid, .dashboard-shell--OPERATIONAL, .dashboard-shell--PERSONAL_WORKSPACE .dashboard-grid, .dashboard-shell--ACCOUNT_CENTER .dashboard-grid { grid-template-columns: 1fr; }\n  .filter-bar { grid-template-columns: 1fr; }\n  .login-media-panel { min-height: 240px; }\n  .detail-panel, .category-rail, .split-preview { position: static; }\n  .page-header, .section-header { display: block; }\n  .hero-section--FULL_BLEED_MEDIA { min-height: 520px; }\n}\n@media (max-width: 520px) {\n  .app-identity { order: 3; flex-basis: 100%; }\n  .header-actions { order: 2; }\n  .account-chip { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n}\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": ""
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LOGIN_UX_REPAIR",
+      "priority": "P2",
+      "findingIds": [
+        "P6-LOGIN-UX-8E26DE44"
+      ],
+      "targetFiles": [
+        "frontend/src/views/LoginView.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/views/LoginView.vue"
+      ],
+      "plannedActions": [
+        "Ensure bad credential feedback is visible in normal login DOM."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/views/LoginView.vue"
+        ],
+        "targetComponents": [
+          "LoginView"
+        ],
+        "targetRoutes": [
+          "/login"
+        ],
+        "targetRoles": [],
+        "targetViewports": [
+          {
+            "height": 900,
+            "width": 1440
+          },
+          {
+            "height": 720,
+            "width": 1280
+          },
+          {
+            "height": 844,
+            "width": 390
+          }
+        ],
+        "sharedComponentImpact": false,
+        "globalStyleImpact": false,
+        "riskLevel": "LOW"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-LOGIN-UX-8E26DE44-C1",
+          "findingId": "P6-LOGIN-UX-8E26DE44",
+          "checkType": "VISIBILITY",
+          "route": "/login",
+          "role": null,
+          "viewport": {
+            "height": 900,
+            "width": 1440
+          },
+          "expected": "visible bad-credential feedback",
+          "actualBefore": {
+            "badCredentialFeedbackVisible": false,
+            "formClipped": false,
+            "formVisible": true
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-LOGIN-UX-8E26DE44-C2",
+          "findingId": "P6-LOGIN-UX-8E26DE44",
+          "checkType": "VISIBILITY",
+          "route": "/login",
+          "role": null,
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "expected": "visible bad-credential feedback",
+          "actualBefore": {
+            "badCredentialFeedbackVisible": false,
+            "formClipped": false,
+            "formVisible": true
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-LOGIN-UX-8E26DE44-C3",
+          "findingId": "P6-LOGIN-UX-8E26DE44",
+          "checkType": "VISIBILITY",
+          "route": "/login",
+          "role": null,
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "expected": "visible bad-credential feedback",
+          "actualBefore": {
+            "badCredentialFeedbackVisible": false,
+            "formClipped": false,
+            "formVisible": true
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-003-GUARD-login",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/login",
+            "roles": [
+              "ANONYMOUS"
+            ],
+            "viewports": [
+              {
+                "height": 900,
+                "width": 1440
+              },
+              {
+                "height": 720,
+                "width": 1280
+              },
+              {
+                "height": 844,
+                "width": 390
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": false
+      },
+      "repairStrategy": {
+        "repairClass": "LOGIN_UX_REPAIR",
+        "requiredEvidence": [
+          "failed auth class",
+          "DOM alert selector",
+          "route",
+          "role"
+        ],
+        "rootCauseProcedure": "Persist login error state in the rendered form instead of relying only on transient toast.",
+        "preferredRepairTargets": [
+          "LoginView.vue"
+        ],
+        "forbiddenShortcutPatterns": [
+          "hard-coded successful login",
+          "disabling auth",
+          "toast-only message"
+        ],
+        "validationProcedure": "Bad credentials render role=alert without changing auth flow.",
+        "retryAdaptationRules": [
+          "move alert inside active form",
+          "ensure state resets before login"
+        ]
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-003-H1",
+          "findingIds": [
+            "P6-LOGIN-UX-8E26DE44"
+          ],
+          "suspectedFiles": [
+            "frontend/src/views/LoginView.vue"
+          ],
+          "suspectedComponents": [
+            "LoginView"
+          ],
+          "suspectedSelectors": [
+            ".login-page",
+            ".login-panel",
+            "[role=alert]"
+          ],
+          "suspectedRuntimePath": "/login",
+          "evidence": {
+            "routes": [
+              "/login"
+            ],
+            "roles": [],
+            "viewports": [
+              {
+                "height": 900,
+                "width": 1440
+              },
+              {
+                "height": 720,
+                "width": 1280
+              },
+              {
+                "height": 844,
+                "width": 390
+              }
+            ],
+            "domSelectors": [
+              ".login-page",
+              ".login-panel",
+              "[role=alert]"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "LoginView"
+              ],
+              "files": [
+                "frontend/src/views/LoginView.vue"
+              ],
+              "selectors": [
+                ".login-page",
+                ".login-panel",
+                "[role=alert]"
+              ],
+              "runtimePath": "/login"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .login-page, .login-panel on /login, so the first repair should target the rendered source path rather than unrelated global markup."
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 3,
+      "snapshot": {
+        "frontend/src/views/LoginView.vue": {
+          "exists": true,
+          "hash": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+          "content": "<script setup lang=\"ts\">\nimport { computed, reactive, ref } from 'vue'\nimport { useRouter } from 'vue-router'\nimport { ElMessage } from 'element-plus'\nimport { useAuthStore } from '../stores/auth'\nimport { classifyAuthError, http } from '../api/http'\nimport { appMeta } from '../appMeta'\nimport { t } from '../locales'\nimport { apiMessage } from '../utils/presentation'\nimport { activeUiDna, mediaEnabled } from '../config/uiDna'\nimport { defaultRouteFor } from '../config/surfacePolicy'\nimport { generatedDemoAccounts } from '../config/generatedRolePolicy'\nconst auth = useAuthStore()\nconst router = useRouter()\nconst dna = activeUiDna\nconst splitAuth = computed(() => dna.auth.archetype === 'SPLIT_MEDIA')\nconst authMediaUrl = import.meta.env.VITE_AUTH_LOGIN_MEDIA_URL || dna.auth.mediaUrl || ''\nconst form = reactive({ username: 'admin', password: 'admin123' })\nconst registerMode = ref(false)\nconst register = reactive({ username: '', email: '', password: '', displayName: '' })\nasync function submit() {\n  try { await auth.login(form.username, form.password); router.push(defaultRouteFor(auth)) }\n  catch (e: any) {\n    const authClass = e?.authErrorClass || classifyAuthError(e, 'LOGIN')\n    ElMessage.error(authClass === 'BAD_CREDENTIALS' ? t('auth.badCredentials') : (apiMessage(e) || t('auth.loginFailed')))\n  }\n}\nasync function submitRegister() {\n  if (!register.username || !register.email || register.password.length < 6 || !register.displayName) return ElMessage.error(t('auth.registrationRequired'))\n  try {\n    await http.post('/api/auth/register', register)\n    ElMessage.success(t('auth.accountCreated'))\n    form.username = register.username\n    form.password = register.password\n    registerMode.value = false\n  } catch (e: any) { ElMessage.error(apiMessage(e) || t('auth.registrationFailed')) }\n}\n</script>\n<template>\n  <main class=\"login-page\" :class=\"{ 'login-page--split': splitAuth }\">\n    <section v-if=\"splitAuth\" class=\"login-media-panel\">\n      <img v-if=\"authMediaUrl && mediaEnabled(dna.auth.mediaIntensity)\" :src=\"authMediaUrl\" :alt=\"t('auth.mediaAlt')\" />\n      <div v-else class=\"placeholder placeholder--hero\">{{ t('auth.mediaAlt') }}</div>\n      <div class=\"login-media-panel__copy\">\n        <span>{{ t('auth.mediaEyebrow') }}</span>\n        <strong>{{ t('auth.mediaStatement') }}</strong>\n      </div>\n    </section>\n    <section class=\"login-panel\">\n      <h1>{{ appMeta.name }}</h1>\n      <p>{{ appMeta.subtitle }}</p>\n      <el-form v-if=\"!registerMode\" label-position=\"top\" @submit.prevent=\"submit\">\n        <el-form-item :label=\"t('auth.username')\"><el-input v-model=\"form.username\" /></el-form-item>\n        <el-form-item :label=\"t('auth.password')\"><el-input v-model=\"form.password\" type=\"password\" show-password /></el-form-item>\n        <div class=\"demo-accounts\">\n          <strong>{{ t('auth.localDemoAccounts') }}</strong>\n          <template v-if=\"generatedDemoAccounts.length\">\n            <span v-for=\"account in generatedDemoAccounts\" :key=\"account.role\">{{ account.displayName }}: {{ account.username }} / {{ account.password }}</span>\n          </template>\n          <template v-else>\n            <span>admin / admin123</span>\n            <span>staff / staff123</span>\n            <span>user / user123</span>\n          </template>\n        </div>\n        <el-button type=\"primary\" size=\"large\" @click=\"submit\">{{ t('auth.login') }}</el-button>\n        <el-button text @click=\"registerMode = true\">{{ t('auth.createLocalAccount') }}</el-button>\n      </el-form>\n      <el-form v-else label-position=\"top\" @submit.prevent=\"submitRegister\">\n        <el-form-item :label=\"t('auth.username')\"><el-input v-model=\"register.username\" /></el-form-item>\n        <el-form-item :label=\"t('auth.email')\"><el-input v-model=\"register.email\" /></el-form-item>\n        <el-form-item :label=\"t('auth.displayName')\"><el-input v-model=\"register.displayName\" /></el-form-item>\n        <el-form-item :label=\"t('auth.password')\"><el-input v-model=\"register.password\" type=\"password\" show-password /></el-form-item>\n        <el-button type=\"primary\" size=\"large\" @click=\"submitRegister\">{{ t('auth.register') }}</el-button>\n        <el-button text @click=\"registerMode = false\">{{ t('auth.backToLogin') }}</el-button>\n      </el-form>\n    </section>\n  </main>\n</template>\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": ""
+    },
+    {
+      "repairGroupId": "P6-RG-001",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-DD05C9AE"
+      ],
+      "targetFiles": [
+        "frontend/src/views/user/AccountCenterView.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/views/user/AccountCenterView.vue"
+      ],
+      "plannedActions": [
+        "Improve target page control accessibility without changing workflow semantics."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/views/user/AccountCenterView.vue"
+        ],
+        "targetComponents": [
+          "AccountCenterView"
+        ],
+        "targetRoutes": [
+          "/account"
+        ],
+        "targetRoles": [
+          "OWNER"
+        ],
+        "targetViewports": [
+          {
+            "height": 900,
+            "width": 1440
+          },
+          {
+            "height": 720,
+            "width": 1280
+          },
+          {
+            "height": 844,
+            "width": 390
+          }
+        ],
+        "sharedComponentImpact": false,
+        "globalStyleImpact": false,
+        "riskLevel": "LOW"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-DD05C9AE-C1",
+          "findingId": "P6-ACCESSIBILITY-BASIC-DD05C9AE",
+          "checkType": "ACCESSIBILITY",
+          "route": "/account",
+          "role": "OWNER",
+          "viewport": {
+            "height": 900,
+            "width": 1440
+          },
+          "expected": "visible controls have text, aria-label, title, or input label",
+          "actualBefore": {
+            "missingControlNames": [
+              {
+                "className": "el-upload__input",
+                "tag": "input",
+                "type": "file"
+              }
+            ]
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-DD05C9AE-C2",
+          "findingId": "P6-ACCESSIBILITY-BASIC-DD05C9AE",
+          "checkType": "ACCESSIBILITY",
+          "route": "/account",
+          "role": "OWNER",
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "expected": "visible controls have text, aria-label, title, or input label",
+          "actualBefore": {
+            "missingControlNames": [
+              {
+                "className": "el-upload__input",
+                "tag": "input",
+                "type": "file"
+              }
+            ]
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-DD05C9AE-C3",
+          "findingId": "P6-ACCESSIBILITY-BASIC-DD05C9AE",
+          "checkType": "ACCESSIBILITY",
+          "route": "/account",
+          "role": "OWNER",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "expected": "visible controls have text, aria-label, title, or input label",
+          "actualBefore": {
+            "missingControlNames": [
+              {
+                "className": "el-upload__input",
+                "tag": "input",
+                "type": "file"
+              }
+            ]
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-001-GUARD-account",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/account",
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "height": 900,
+                "width": 1440
+              },
+              {
+                "height": 720,
+                "width": 1280
+              },
+              {
+                "height": 844,
+                "width": 390
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": false
+      },
+      "repairStrategy": {
+        "repairClass": "LAYOUT_REPAIR",
+        "requiredEvidence": [
+          "DOM selector",
+          "computed geometry",
+          "rendered element ancestry",
+          "route",
+          "viewport"
+        ],
+        "rootCauseProcedure": "Map the failing rendered element to the Vue source or scoped CSS rule before changing layout.",
+        "preferredRepairTargets": [
+          "page component",
+          "scoped component class",
+          "small CSS rule"
+        ],
+        "forbiddenShortcutPatterns": [
+          "display:none",
+          "visibility:hidden",
+          "overflow:hidden masking",
+          "large fixed height",
+          "transform hack",
+          "!important proliferation"
+        ],
+        "validationProcedure": "Re-check target geometry and impacted sibling surfaces.",
+        "retryAdaptationRules": [
+          "switch selector after a rendered-path miss",
+          "switch file after wrong target evidence"
+        ]
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-001-H1",
+          "findingIds": [
+            "P6-ACCESSIBILITY-BASIC-DD05C9AE"
+          ],
+          "suspectedFiles": [
+            "frontend/src/views/user/AccountCenterView.vue"
+          ],
+          "suspectedComponents": [
+            "AccountCenterView",
+            "EntityMediaEditor"
+          ],
+          "suspectedSelectors": [
+            ".profile-avatar",
+            ".entity-media-editor",
+            ".el-upload__input",
+            "button"
+          ],
+          "suspectedRuntimePath": "/account",
+          "evidence": {
+            "routes": [
+              "/account"
+            ],
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "height": 900,
+                "width": 1440
+              },
+              {
+                "height": 720,
+                "width": 1280
+              },
+              {
+                "height": 844,
+                "width": 390
+              }
+            ],
+            "domSelectors": [
+              ".profile-avatar",
+              ".entity-media-editor",
+              ".el-upload__input",
+              "button"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "AccountCenterView",
+                "EntityMediaEditor"
+              ],
+              "files": [
+                "frontend/src/views/user/AccountCenterView.vue"
+              ],
+              "selectors": [
+                ".profile-avatar",
+                ".entity-media-editor",
+                ".el-upload__input",
+                "button"
+              ],
+              "runtimePath": "/account"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .profile-avatar, .entity-media-editor on /account, so the first repair should target the rendered source path rather than unrelated global markup."
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 3,
+      "snapshot": {
+        "frontend/src/views/user/AccountCenterView.vue": {
+          "exists": true,
+          "hash": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720",
+          "content": "<script setup lang=\"ts\">\nimport { onMounted, reactive, ref } from 'vue'\nimport { ElMessage } from 'element-plus'\nimport { http } from '../../api/http'\nimport { useAuthStore } from '../../stores/auth'\nimport PageHeader from '../../components/ui/PageHeader.vue'\nimport MetricCard from '../../components/ui/MetricCard.vue'\nimport StatusBadge from '../../components/ui/StatusBadge.vue'\nimport EmptyState from '../../components/ui/EmptyState.vue'\nimport LoadingState from '../../components/ui/LoadingState.vue'\nimport ErrorState from '../../components/ui/ErrorState.vue'\nimport WorkflowTimeline from '../../components/ui/WorkflowTimeline.vue'\nimport FormSection from '../../components/ui/FormSection.vue'\nimport { apiMessage, money, pageContent, shortDate } from '../../utils/presentation'\nimport EntityMediaEditor from '../../components/ui/EntityMediaEditor.vue'\nimport { firstImage, listOwnedMedia, type MediaAsset } from '../../utils/media'\nimport { statusLabel, t } from '../../locales'\nimport { term } from '../../config/terminology'\nconst auth = useAuthStore()\nconst loading = ref(true)\nconst error = ref('')\nconst wallet = ref<any>(null)\nconst bookings = ref<any[]>([])\nconst orders = ref<any[]>([])\nconst rentals = ref<any[]>([])\nconst transactions = ref<any[]>([])\nconst feedback = ref<any[]>([])\nconst avatar = ref<MediaAsset[]>([])\nconst walletForm = reactive({ amount: 25, note: '' })\nconst passwordForm = reactive({ oldPassword: '', newPassword: '' })\nfunction timeline(status: string) {\n  const current = status || 'CREATED'\n  return ['CREATED', 'PENDING', 'APPROVED', 'PROCESSING', 'COMPLETED'].map((label) => ({\n    label,\n    time: label === current ? t('common.recent') : '',\n    detail: statusLabel(label),\n    state: label === current ? 'current' : 'done'\n  }))\n}\nasync function load() {\n  loading.value = true\n  error.value = ''\n  try {\n    const [walletRes, txRes, bookingRes, orderRes, rentalRes, feedbackRes] = await Promise.all([\n      http.get<any, any>('/api/wallet'),\n      http.get<any, any>('/api/wallet/transactions'),\n      http.get<any, any>('/api/bookings/mine'),\n      http.get<any, any>('/api/orders/mine'),\n      http.get<any, any>('/api/rentals/mine'),\n      http.get<any, any>('/api/feedback/mine')\n    ])\n    wallet.value = walletRes.data\n    transactions.value = pageContent(txRes.data)\n    bookings.value = pageContent(bookingRes.data)\n    orders.value = pageContent(orderRes.data)\n    rentals.value = pageContent(rentalRes.data)\n    feedback.value = pageContent(feedbackRes.data)\n    if (auth.user?.id) avatar.value = await listOwnedMedia('USER', auth.user.id, 'AVATAR').catch(() => [])\n  } catch (e) {\n    error.value = apiMessage(e)\n  } finally {\n    loading.value = false\n  }\n}\nfunction avatarImage() { return firstImage(avatar.value) }\nasync function mutateWallet(type: 'recharge' | 'debit' | 'refund') {\n  if (walletForm.amount <= 0) return ElMessage.error(t('errors.badRequest'))\n  try {\n    await http.post(`/api/wallet/${type}`, walletForm)\n    ElMessage.success(t('actions.update'))\n    await load()\n  } catch (e) { ElMessage.error(apiMessage(e)) }\n}\nasync function cancelBooking(id: number) {\n  try { await http.post(`/api/bookings/${id}/cancel`); ElMessage.success(t('actions.cancel')); await load() }\n  catch (e) { ElMessage.error(apiMessage(e)) }\n}\nasync function payOrder(id: number) {\n  try { await http.post(`/api/orders/${id}/pay-demo`); ElMessage.success(statusLabel('PAID')); await load() }\n  catch (e) { ElMessage.error(apiMessage(e)) }\n}\nasync function changePassword() {\n  if (!passwordForm.oldPassword || passwordForm.newPassword.length < 6) return ElMessage.error(t('auth.registrationRequired'))\n  try {\n    await http.put('/api/auth/password', passwordForm)\n    passwordForm.oldPassword = ''\n    passwordForm.newPassword = ''\n    ElMessage.success(t('actions.update'))\n  } catch (e) { ElMessage.error(apiMessage(e)) }\n}\nonMounted(load)\n</script>\n<template>\n  <section>\n    <PageHeader :title=\"t('account.title')\" :description=\"t('account.description')\" />\n    <LoadingState v-if=\"loading\" />\n    <ErrorState v-else-if=\"error\" :message=\"error\" />\n    <template v-else>\n      <div class=\"metric-grid\">\n        <MetricCard :label=\"t('admin.wallet')\" :value=\"money(wallet?.balance || 0)\" />\n        <MetricCard :label=\"term('reservation', 'plural')\" :value=\"bookings.length\" />\n        <MetricCard :label=\"term('order', 'plural')\" :value=\"orders.length\" />\n        <MetricCard :label=\"term('task', 'plural')\" :value=\"rentals.length\" />\n      </div>\n      <div class=\"detail-grid\">\n        <FormSection :title=\"t('account.profile')\">\n          <div class=\"profile-avatar\">\n            <img v-if=\"avatarImage()\" :src=\"avatarImage()?.publicUrl\" :alt=\"avatarImage()?.altText || auth.user?.displayName\" />\n            <span v-else>{{ auth.user?.displayName?.slice(0, 1) || auth.user?.username?.slice(0, 1) }}</span>\n          </div>\n          <p><strong>{{ t('auth.displayName') }}:</strong> {{ auth.user?.displayName }}</p>\n          <p><strong>{{ t('auth.username') }}:</strong> {{ auth.user?.username }}</p>\n          <p><strong>{{ t('auth.email') }}:</strong> {{ auth.user?.email }}</p>\n          <p><strong>{{ t('admin.rolesColumn') }}:</strong> {{ auth.user?.roles.join(', ') }}</p>\n          <EntityMediaEditor v-if=\"auth.user?.id\" owner-type=\"USER\" :owner-id=\"auth.user.id\" slot-name=\"AVATAR\" :title=\"t('account.avatar')\" :description=\"t('media.boundToRecord')\" @changed=\"avatar = $event\" />\n        </FormSection>\n        <FormSection :title=\"t('admin.wallet')\">\n          <el-form label-position=\"top\">\n            <el-form-item :label=\"t('admin.amount')\"><el-input-number v-model=\"walletForm.amount\" :min=\"0.01\" :precision=\"2\" /></el-form-item>\n            <el-form-item :label=\"t('admin.note')\"><el-input v-model=\"walletForm.note\" /></el-form-item>\n            <el-button type=\"primary\" @click=\"mutateWallet('recharge')\">{{ t('actions.recharge') }}</el-button>\n            <el-button @click=\"mutateWallet('debit')\">{{ t('admin.debit') }}</el-button>\n            <el-button @click=\"mutateWallet('refund')\">{{ t('actions.refund') }}</el-button>\n          </el-form>\n        </FormSection>\n        <FormSection :title=\"t('account.security')\">\n          <el-form label-position=\"top\">\n            <el-form-item :label=\"t('admin.currentPassword')\"><el-input v-model=\"passwordForm.oldPassword\" type=\"password\" show-password /></el-form-item>\n            <el-form-item :label=\"t('admin.newPassword')\"><el-input v-model=\"passwordForm.newPassword\" type=\"password\" show-password /></el-form-item>\n            <el-button type=\"primary\" @click=\"changePassword\">{{ t('account.changePassword') }}</el-button>\n          </el-form>\n        </FormSection>\n      </div>\n      <el-tabs class=\"ops-tabs\">\n        <el-tab-pane :label=\"term('reservation', 'plural')\">\n          <article v-for=\"b in bookings\" :key=\"b.id\" class=\"thin-card\">\n            <div class=\"row-between\"><strong>{{ b.resource?.name }}</strong><StatusBadge :status=\"b.status\" /></div>\n            <p>{{ shortDate(b.startTime) }} - {{ shortDate(b.endTime) }} · {{ money(b.amount) }}</p>\n            <WorkflowTimeline :items=\"timeline(b.status)\" />\n            <el-button v-if=\"!['COMPLETED','CANCELLED'].includes(b.status)\" @click=\"cancelBooking(b.id)\">{{ t('actions.cancel') }}</el-button>\n          </article>\n          <EmptyState v-if=\"!bookings.length\" :title=\"t('states.noData')\" :description=\"t('states.emptyDescription')\" />\n        </el-tab-pane>\n        <el-tab-pane :label=\"term('order', 'plural')\">\n          <article v-for=\"o in orders\" :key=\"o.id\" class=\"thin-card\">\n            <div class=\"row-between\"><strong>{{ o.orderNumber }}</strong><StatusBadge :status=\"o.paymentStatus\" /></div>\n            <p>{{ money(o.totalAmount) }} · {{ o.businessStatus }}</p>\n            <p v-for=\"item in o.items\" :key=\"item.id\">{{ item.itemName }} × {{ item.quantity }}</p>\n            <el-button v-if=\"o.paymentStatus === 'UNPAID'\" @click=\"payOrder(o.id)\">{{ statusLabel('PAID') }}</el-button>\n          </article>\n          <EmptyState v-if=\"!orders.length\" :title=\"t('states.noData')\" :description=\"t('states.emptyDescription')\" />\n        </el-tab-pane>\n        <el-tab-pane :label=\"term('task', 'plural')\">\n          <article v-for=\"r in rentals\" :key=\"r.id\" class=\"thin-card\">\n            <div class=\"row-between\"><strong>{{ r.resource?.name }}</strong><StatusBadge :status=\"r.status\" /></div>\n            <p>{{ shortDate(r.rentalStart) }} - {{ shortDate(r.expectedEnd) }} · {{ money(r.rentalPrice) }}</p>\n          </article>\n          <EmptyState v-if=\"!rentals.length\" :title=\"t('states.noData')\" :description=\"t('states.emptyDescription')\" />\n        </el-tab-pane>\n        <el-tab-pane :label=\"t('dashboard.walletLedger')\">\n          <article v-for=\"tx in transactions\" :key=\"tx.id\" class=\"thin-card\">\n            <div class=\"row-between\"><strong>{{ tx.type }}</strong><span>{{ money(tx.amount) }}</span></div>\n            <p>{{ tx.note || t('common.notSet') }} · {{ shortDate(tx.createdAt) }}</p>\n          </article>\n          <EmptyState v-if=\"!transactions.length\" :title=\"t('dashboard.noLedgerActivity')\" :description=\"t('dashboard.noLedgerActivityDescription')\" />\n        </el-tab-pane>\n        <el-tab-pane :label=\"term('feedback')\">\n          <article v-for=\"item in feedback\" :key=\"item.id\" class=\"thin-card\">\n            <div class=\"row-between\"><strong>{{ item.subject }}</strong><StatusBadge :status=\"item.status\" /></div>\n            <p>{{ item.message }}</p>\n            <p v-if=\"item.reply\"><strong>{{ t('actions.reply') }}:</strong> {{ item.reply }}</p>\n          </article>\n          <EmptyState v-if=\"!feedback.length\" :title=\"t('states.noData')\" :description=\"t('states.emptyDescription')\" />\n        </el-tab-pane>\n      </el-tabs>\n    </template>\n  </section>\n</template>\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": ""
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-95168D12"
+      ],
+      "targetFiles": [
+        "frontend/src/views/user/ResourcesView.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/views/user/ResourcesView.vue"
+      ],
+      "plannedActions": [
+        "Improve target page control accessibility without changing workflow semantics."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/views/user/ResourcesView.vue"
+        ],
+        "targetComponents": [
+          "ResourcesView"
+        ],
+        "targetRoutes": [
+          "/resources"
+        ],
+        "targetRoles": [
+          "OWNER"
+        ],
+        "targetViewports": [
+          {
+            "height": 900,
+            "width": 1440
+          },
+          {
+            "height": 720,
+            "width": 1280
+          },
+          {
+            "height": 844,
+            "width": 390
+          }
+        ],
+        "sharedComponentImpact": false,
+        "globalStyleImpact": false,
+        "riskLevel": "LOW"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-95168D12-C1",
+          "findingId": "P6-ACCESSIBILITY-BASIC-95168D12",
+          "checkType": "ACCESSIBILITY",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "height": 900,
+            "width": 1440
+          },
+          "expected": "visible controls have text, aria-label, title, or input label",
+          "actualBefore": {
+            "missingControlNames": [
+              {
+                "className": "el-select__input",
+                "tag": "input",
+                "type": "text"
+              }
+            ]
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-95168D12-C2",
+          "findingId": "P6-ACCESSIBILITY-BASIC-95168D12",
+          "checkType": "ACCESSIBILITY",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "expected": "visible controls have text, aria-label, title, or input label",
+          "actualBefore": {
+            "missingControlNames": [
+              {
+                "className": "el-select__input",
+                "tag": "input",
+                "type": "text"
+              }
+            ]
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-95168D12-C3",
+          "findingId": "P6-ACCESSIBILITY-BASIC-95168D12",
+          "checkType": "ACCESSIBILITY",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "expected": "visible controls have text, aria-label, title, or input label",
+          "actualBefore": {
+            "missingControlNames": [
+              {
+                "className": "el-select__input",
+                "tag": "input",
+                "type": "text"
+              }
+            ]
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-002-GUARD-resources",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/resources",
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "height": 900,
+                "width": 1440
+              },
+              {
+                "height": 720,
+                "width": 1280
+              },
+              {
+                "height": 844,
+                "width": 390
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": false
+      },
+      "repairStrategy": {
+        "repairClass": "LAYOUT_REPAIR",
+        "requiredEvidence": [
+          "DOM selector",
+          "computed geometry",
+          "rendered element ancestry",
+          "route",
+          "viewport"
+        ],
+        "rootCauseProcedure": "Map the failing rendered element to the Vue source or scoped CSS rule before changing layout.",
+        "preferredRepairTargets": [
+          "page component",
+          "scoped component class",
+          "small CSS rule"
+        ],
+        "forbiddenShortcutPatterns": [
+          "display:none",
+          "visibility:hidden",
+          "overflow:hidden masking",
+          "large fixed height",
+          "transform hack",
+          "!important proliferation"
+        ],
+        "validationProcedure": "Re-check target geometry and impacted sibling surfaces.",
+        "retryAdaptationRules": [
+          "switch selector after a rendered-path miss",
+          "switch file after wrong target evidence"
+        ]
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-002-H1",
+          "findingIds": [
+            "P6-ACCESSIBILITY-BASIC-95168D12"
+          ],
+          "suspectedFiles": [
+            "frontend/src/views/user/ResourcesView.vue"
+          ],
+          "suspectedComponents": [
+            "ResourcesView",
+            "ResourceCard"
+          ],
+          "suspectedSelectors": [
+            ".resource-grid",
+            ".resource-card",
+            ".el-select__input",
+            ".media-box"
+          ],
+          "suspectedRuntimePath": "/resources",
+          "evidence": {
+            "routes": [
+              "/resources"
+            ],
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "height": 900,
+                "width": 1440
+              },
+              {
+                "height": 720,
+                "width": 1280
+              },
+              {
+                "height": 844,
+                "width": 390
+              }
+            ],
+            "domSelectors": [
+              ".resource-grid",
+              ".resource-card",
+              ".el-select__input",
+              ".media-box"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "ResourcesView",
+                "ResourceCard"
+              ],
+              "files": [
+                "frontend/src/views/user/ResourcesView.vue"
+              ],
+              "selectors": [
+                ".resource-grid",
+                ".resource-card",
+                ".el-select__input",
+                ".media-box"
+              ],
+              "runtimePath": "/resources"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .resource-grid, .resource-card on /resources, so the first repair should target the rendered source path rather than unrelated global markup."
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 3,
+      "snapshot": {
+        "frontend/src/views/user/ResourcesView.vue": {
+          "exists": true,
+          "hash": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+          "content": "<script setup lang=\"ts\">\nimport { computed, onMounted, reactive, ref } from 'vue'\nimport { useRouter } from 'vue-router'\nimport { http } from '../../api/http'\nimport PageHeader from '../../components/ui/PageHeader.vue'\nimport FilterBar from '../../components/ui/FilterBar.vue'\nimport EntityCard from '../../components/ui/EntityCard.vue'\nimport EmptyState from '../../components/ui/EmptyState.vue'\nimport LoadingState from '../../components/ui/LoadingState.vue'\nimport ErrorState from '../../components/ui/ErrorState.vue'\nimport PaginationBar from '../../components/ui/PaginationBar.vue'\nimport MediaPlaceholder from '../../components/ui/MediaPlaceholder.vue'\nimport { pageContent, pageTotal, apiMessage } from '../../utils/presentation'\nimport { firstImage, listPublicMedia, type MediaAsset } from '../../utils/media'\nimport { t } from '../../locales'\nimport { term } from '../../config/terminology'\nimport { activeUiDna, mediaEnabled } from '../../config/uiDna'\nconst router = useRouter()\nconst dna = activeUiDna\nconst rows = ref<any[]>([])\nconst loading = ref(false)\nconst error = ref('')\nconst page = ref(1)\nconst total = ref(0)\nconst media = ref<Record<number, MediaAsset[]>>({})\nconst query = reactive({ q: '', category: '' })\nconst pageSize = computed(() => dna.catalog.archetype === 'DENSE_LIST' ? 12 : dna.catalog.archetype === 'SPLIT_LIST_DETAIL' ? 8 : 9)\nconst categories = computed(() => Array.from(new Set(rows.value.map((row) => row.category).filter(Boolean))))\nconst preview = computed(() => rows.value[0])\nasync function load() {\n  loading.value = true\n  error.value = ''\n  try {\n    const res = await http.get<any, any>('/api/public/resources', { params: { ...query, page: page.value - 1, size: pageSize.value } })\n    rows.value = pageContent(res.data)\n    total.value = pageTotal(res.data)\n    const pairs = mediaEnabled(dna.media.catalog) ? await Promise.all(rows.value.map(async (row) => {\n      const [cover, gallery] = await Promise.all([\n        listPublicMedia('RESOURCE', row.id, 'COVER').catch(() => []),\n        ['high', 'very-high'].includes(dna.media.catalog) ? listPublicMedia('RESOURCE', row.id, 'GALLERY').catch(() => []) : Promise.resolve([])\n      ])\n      return [row.id, [...cover, ...gallery]] as const\n    })) : []\n    media.value = Object.fromEntries(pairs)\n  } catch (e) {\n    error.value = apiMessage(e)\n  } finally {\n    loading.value = false\n  }\n}\nfunction reset() { query.q = ''; query.category = ''; load() }\nfunction resourceImage(resource: any) { return firstImage(media.value[resource.id] || []) }\nonMounted(load)\n</script>\n<template>\n  <section class=\"ui-dna-listing\">\n    <PageHeader :title=\"term('catalog', 'plural')\" :description=\"t('home.catalogListDescription')\" />\n    <FilterBar :search=\"query.q\" :category=\"query.category\" @update:search=\"query.q = $event\" @update:category=\"query.category = $event\" @apply=\"load\" @reset=\"reset\" />\n    <LoadingState v-if=\"loading\" />\n    <ErrorState v-else-if=\"error\" :message=\"error\" />\n    <div v-else-if=\"rows.length\" class=\"listing-shell\" :class=\"`listing-shell--${dna.catalog.archetype}`\">\n      <aside v-if=\"dna.catalog.archetype === 'CATEGORY_EXPLORER'\" class=\"category-rail\">\n        <strong>{{ term('category', 'plural') }}</strong>\n        <button v-for=\"category in categories\" :key=\"category\" @click=\"query.category = category; load()\">{{ category }}</button>\n      </aside>\n      <div class=\"entity-grid\">\n        <EntityCard v-for=\"r in rows\" :key=\"r.id\" :entity=\"{ ...r, rate: t('home.configuredRate'), availability: `${r.availableQuantity} / ${r.totalQuantity}` }\" :variant=\"dna.catalog.archetype\" @action=\"router.push(`/resources/${r.id}`)\">\n          <template #media>\n            <img v-if=\"resourceImage(r) && mediaEnabled(dna.media.catalog)\" class=\"hero-image\" :src=\"resourceImage(r)?.publicUrl\" :alt=\"resourceImage(r)?.altText || r.name\" />\n            <MediaPlaceholder v-else-if=\"mediaEnabled(dna.media.catalog)\" type=\"card\" :label=\"t('media.mediaSlot')\" />\n          </template>\n        </EntityCard>\n      </div>\n      <aside v-if=\"dna.catalog.archetype === 'SPLIT_LIST_DETAIL' && preview\" class=\"split-preview\">\n        <h2>{{ preview.name }}</h2>\n        <p>{{ preview.description || preview.summary }}</p>\n        <div class=\"entity-meta\"><span>{{ preview.category }}</span><span>{{ preview.availableQuantity }} / {{ preview.totalQuantity }}</span></div>\n        <el-button type=\"primary\" @click=\"router.push(`/resources/${preview.id}`)\">{{ t('actions.details') }}</el-button>\n      </aside>\n    </div>\n    <EmptyState v-else :title=\"t('states.noData')\" :description=\"t('states.emptyDescription')\" />\n    <PaginationBar v-if=\"total > pageSize\" :page=\"page\" :total=\"total\" :size=\"pageSize\" @change=\"page = $event; load()\" />\n  </section>\n</template>\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": ""
+    }
+  ]
+}

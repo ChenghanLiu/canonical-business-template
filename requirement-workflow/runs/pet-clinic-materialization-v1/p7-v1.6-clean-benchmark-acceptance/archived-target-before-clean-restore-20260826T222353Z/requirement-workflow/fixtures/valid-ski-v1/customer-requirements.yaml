@@ -1,0 +1,104 @@
+schemaVersion: 1
+system:
+  id: ski-resort-ops
+  name: Ski Resort Equipment Rental Management System
+  domain: ski resort operations
+  businessPurpose: Digitize venue content, ticketing, ski equipment rental, coach booking, wallet, forum, feedback, and analytics.
+locale:
+  primary: zh-CN
+  customerVisibleLanguages: [zh-CN]
+actors:
+  - id: MEMBER
+    name: 会员
+    goals:
+      - Browse ski equipment and create rental orders.
+      - Buy venue tickets and book coaches.
+  - id: CUSTOMER_SERVICE
+    name: 客服
+    goals:
+      - Manage equipment, rental pickup, return, and feedback replies.
+  - id: COACH
+    name: 教练
+    goals:
+      - View assigned schedule and complete coaching sessions.
+  - id: ADMIN
+    name: 管理员
+    goals:
+      - Manage users and view executive operating analytics.
+capabilities:
+  - id: CAP-RENTAL-CREATE
+    actor: MEMBER
+    action: create rental order
+    object: ski equipment
+    requirementIds: [REQ-RENTAL-001]
+  - id: CAP-RENTAL-MANAGE
+    actor: CUSTOMER_SERVICE
+    action: manage rental pickup return and deposit refund
+    object: rental order
+    requirementIds: [REQ-RENTAL-004]
+  - id: CAP-COACH-COMPLETE
+    actor: COACH
+    action: mark assigned course complete
+    object: coach booking
+    requirementIds: [REQ-COACH-007]
+  - id: CAP-DASHBOARD-READ
+    actor: ADMIN
+    action: view executive analytics
+    object: operations dashboard
+    requirementIds: [REQ-ADMIN-004]
+entities:
+  - id: SkiEquipment
+    name: Ski equipment
+    purpose: Rentable equipment catalog item with stock, price, deposit, status, and media.
+  - id: RentalOrder
+    name: Rental order
+    purpose: Member rental lifecycle including payment, pickup, return, and deposit refund.
+  - id: CoachBooking
+    name: Coach booking
+    purpose: Paid appointment between member and coach.
+  - id: TicketOrder
+    name: Ticket order
+    purpose: Venue ticket purchase with display-only voucher credential.
+workflows:
+  - id: WF-RENTAL
+    name: Member Equipment Rental
+    actors: [MEMBER, CUSTOMER_SERVICE]
+    states: [created, paid, picked_up, returned, closed, canceled]
+    requirementIds: [REQ-RENTAL-001, REQ-RENTAL-004]
+  - id: WF-COACH
+    name: Coach Booking
+    actors: [MEMBER, COACH]
+    states: [available, paid, completed, canceled, refunded]
+    requirementIds: [REQ-COACH-003, REQ-COACH-007]
+lifecycleExpectations:
+  - Rental inventory cannot become negative.
+businessInvariants:
+  - Ticket capacity cannot be oversold.
+  - Coach slot cannot be double booked.
+nonFunctionalRequirements:
+  - id: REQ-NFR-001
+    statement: Response time should be within 2 seconds for normal demo use.
+integrations:
+  - id: INT-PAYMENT
+    statement: Real payment provider is not specified.
+mediaNeeds:
+  - ownerType: SKI_EQUIPMENT
+    slots: [COVER, GALLERY]
+    semanticRelevance: required
+reportingAnalytics:
+  - id: REQ-ADMIN-004
+    statement: Admin needs operating statistics and charts.
+explicitExclusions:
+  - id: EXC-SCANNER
+    statement: QR scanner/check-in integration is not required unless clarified.
+unresolvedItems:
+  - id: UNR-001
+    question: Production payment provider remains unspecified.
+conflicts:
+  - id: CON-001
+    statementA: Raw requirement names MyBatis-Plus.
+    statementB: Canonical uses JPA/Flyway.
+assumptions:
+  - id: ASM-001
+    statement: Use demo wallet and display-only ticket credential per default decision policy.
+

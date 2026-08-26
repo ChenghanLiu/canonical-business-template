@@ -1,0 +1,88 @@
+schemaVersion: 1
+phase: P7
+p7Version: "1.4"
+previewOnly: true
+customerBenchmarkMutations: 0
+fullCleanBenchmarkPerformed: false
+frameworkSource: /Users/liuchenghan/Desktop/canonical-business-template
+customerBenchmarkPath: /Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1
+baselineEvidence:
+  source: requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/browser-evidence.json
+  capturedAt: "2026-08-26T08:01:42.764Z"
+  cacheStrategy: LOCAL_STORAGE_CLEARED_CACHE_BUSTED_NAVIGATION
+  useInV14: CONTEXT_ONLY_NOT_POST_PATCH_ACTUAL
+groups:
+  - repairGroupId: P6-RG-004
+    checkId: P6-HORIZONTAL-OVERFLOW
+    originalContext:
+      route: /admin
+      roles:
+        - RECEPTION
+        - ADMIN
+      viewport:
+        width: 390
+        height: 844
+      actualBefore: documentScrollWidth 406, clientWidth 390
+    baselineEvidenceRef: requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/browser-evidence.json#/pages[role=RECEPTION|ADMIN,route=/admin,viewport=390x844]
+    freshEvidenceCaptureRecipe: refresh current frontend runtime, authenticate as RECEPTION and ADMIN, navigate /admin, capture current DOM geometry and documentScrollWidth/clientWidth at 390x844, run P6-HORIZONTAL-OVERFLOW
+    runtimeRefreshRequirement: rebuilt or refreshed served assets must reflect the current P7 patch hash before replay
+    assetFreshnessStrategy: compare current source patch hash and served asset identity; reject stale runtime bundle
+    freshReplayRequirement: P6-HORIZONTAL-OVERFLOW must PASS on fresh current-attempt evidence for every original role/route/viewport context
+    keepRule: KEEP only if build/local checks, bounded regression guard, and exact fresh replay pass
+  - repairGroupId: P6-RG-003
+    checkId: P6-LOGIN-UX
+    originalContext:
+      route: /login
+      role: ANONYMOUS
+      viewports:
+        - {width: 1440, height: 900}
+        - {width: 1280, height: 720}
+        - {width: 390, height: 844}
+      actualBefore:
+        formVisible: true
+        formClipped: false
+        badCredentialFeedbackVisible: false
+    baselineEvidenceRef: requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/browser-evidence.json#/pages[route=/login]
+    freshEvidenceCaptureRecipe: open /login in current runtime, submit invalid credentials, capture visible persistent bad-credential alert state for original viewports, run P6-LOGIN-UX
+    runtimeRefreshRequirement: current LoginView bundle must include the attempted patch before invalid credential replay
+    assetFreshnessStrategy: current attempt id and source patch hash must match fresh login evidence
+    freshReplayRequirement: P6-LOGIN-UX must PASS with badCredentialFeedbackVisible true and usable form state
+    keepRule: KEEP only if exact fresh replay passes; historical login evidence cannot be used as post-patch actual
+  - repairGroupId: P6-RG-001
+    checkId: P6-ACCESSIBILITY-BASIC
+    originalContext:
+      route: /account
+      role: OWNER
+      viewports:
+        - {width: 1440, height: 900}
+        - {width: 1280, height: 720}
+        - {width: 390, height: 844}
+      selector: input.el-upload__input[type=file]
+      actualBefore:
+        missingControlNames:
+          - {tag: input, type: file, className: el-upload__input}
+    baselineEvidenceRef: requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/browser-evidence.json#/pages[role=OWNER,route=/account]
+    freshEvidenceCaptureRecipe: OWNER login, navigate /account, capture current Element Plus upload DOM and accessible-name evidence for input.el-upload__input[type=file], run P6-ACCESSIBILITY-BASIC
+    runtimeRefreshRequirement: account page assets must be refreshed after patch before accessibility replay
+    assetFreshnessStrategy: reject supplied evidence unless repairGroupId, attemptId, and sourcePatchHash match current attempt
+    freshReplayRequirement: P6-ACCESSIBILITY-BASIC must PASS with no missingControlNames for the upload control
+    keepRule: KEEP only if exact fresh replay passes; source-only generic aria-label evidence is not enough for selector-specific replay
+  - repairGroupId: P6-RG-002
+    checkId: P6-ACCESSIBILITY-BASIC-95168D12
+    originalContext:
+      route: /resources
+      role: OWNER
+      viewports:
+        - {width: 1440, height: 900}
+        - {width: 1280, height: 720}
+        - {width: 390, height: 844}
+      selector: input.el-select__input[type=text]
+      actualBefore:
+        missingControlNames:
+          - {tag: input, type: text, className: el-select__input}
+    baselineEvidenceRef: requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/browser-evidence.json#/pages[role=OWNER,route=/resources]
+    freshEvidenceCaptureRecipe: OWNER login -> /resources -> original viewport -> current Element Plus select DOM -> accessible-name evidence -> P6-ACCESSIBILITY-BASIC -> PASS/FAIL
+    runtimeRefreshRequirement: resources page assets must be refreshed after patch before accessibility replay
+    assetFreshnessStrategy: reject historical baseline evidence as post-patch actual; reject supplied fresh evidence from another attempt or patch hash
+    freshReplayRequirement: baseline input.el-select__input[type=text] missing accessible name is not reusable as post-patch actual; fresh evidence must show no missingControlNames for the current Element Plus select DOM
+    keepRule: KEEP only if exact fresh replay passes for OWNER /resources original contexts

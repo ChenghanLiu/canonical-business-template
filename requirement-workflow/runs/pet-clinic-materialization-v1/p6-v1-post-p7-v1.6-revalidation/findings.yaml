@@ -1,0 +1,316 @@
+[
+  {
+    "findingId": "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+    "checkId": "P6-HORIZONTAL-OVERFLOW",
+    "category": "RESPONSIVE_LAYOUT",
+    "severity": "HIGH",
+    "title": "Unexpected horizontal page overflow",
+    "description": "The page document is wider than the viewport during normal rendering.",
+    "expected": "document scrollWidth <= clientWidth + tolerance",
+    "actual": "16 overflow px on RECEPTION /admin 390x844",
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "RECEPTION",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "RESPONSIVE_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "RECEPTION"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "724aaf9b51d5c18f",
+    "priority": "P1"
+  },
+  {
+    "findingId": "P6-HORIZONTAL-OVERFLOW-C645041B",
+    "checkId": "P6-HORIZONTAL-OVERFLOW",
+    "category": "RESPONSIVE_LAYOUT",
+    "severity": "HIGH",
+    "title": "Unexpected horizontal page overflow",
+    "description": "The page document is wider than the viewport during normal rendering.",
+    "expected": "document scrollWidth <= clientWidth + tolerance",
+    "actual": "16 overflow px on ADMIN /admin 390x844",
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        }
+      },
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "RESPONSIVE_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ADMIN"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "c645041bf429043f",
+    "priority": "P1"
+  },
+  {
+    "findingId": "P6-LOGIN-UX-B2027AC4",
+    "checkId": "P6-LOGIN-UX",
+    "category": "LOGIN_UX",
+    "severity": "MEDIUM",
+    "title": "Bad credential feedback is not visible",
+    "description": "The login page did not show visible feedback for wrong credentials.",
+    "expected": "visible bad-credential feedback",
+    "actual": {
+      "formVisible": true,
+      "formClipped": false,
+      "badCredentialFeedbackVisible": false
+    },
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/login",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "formVisible": true,
+          "formClipped": false,
+          "badCredentialFeedbackVisible": false
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/login",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "formVisible": true,
+          "formClipped": false,
+          "badCredentialFeedbackVisible": false
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/login",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "formVisible": true,
+          "formClipped": false,
+          "badCredentialFeedbackVisible": false
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LOGIN_UX_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/login"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "b2027ac48632b909",
+    "priority": "P2"
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Major controls are missing accessible names",
+    "description": "A primary page includes visible controls without a label or accessible name.",
+    "expected": "visible controls have text, aria-label, title, or input label",
+    "actual": [
+      {
+        "tag": "input",
+        "type": "text",
+        "className": "el-input__inner"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "className": "el-select__input"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner"
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input"
+            }
+          ]
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner"
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input"
+            }
+          ]
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner"
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input"
+            }
+          ]
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/resources"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "d2d7cf1f59c37183",
+    "priority": "P3"
+  }
+]

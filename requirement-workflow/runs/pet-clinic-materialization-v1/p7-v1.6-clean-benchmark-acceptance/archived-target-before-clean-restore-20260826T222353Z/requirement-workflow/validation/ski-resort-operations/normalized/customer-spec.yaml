@@ -1,0 +1,335 @@
+system:
+  name: "Ski Resort Equipment Rental Management System"
+  category: "ski resort operations"
+  businessPurpose: "Digitize venue content, ticketing, ski equipment rental, coach booking, wallet, forum, feedback, and analytics."
+  deploymentModel: "Docker local deployment assumed for Golden Master conversion"
+  status: "REQUIRED"
+
+executionPolicy:
+  systemMode: "DEMO_SHOWCASE"
+  paymentMode: "DEMO_INTERNAL_WALLET"
+  credentialMode: "DISPLAY_ONLY_CREDENTIAL"
+  storageMode: "LOCAL_DOCKER_PERSISTENT_UPLOAD"
+  notificationMode: "IN_APP_NOTIFICATION_OR_STATUS"
+  authMode: "GOLDEN_MASTER_AUTH"
+  deploymentMode: "LOCAL_DOCKER_COMPOSE"
+  refundMode: "FULL_DEMO_REFUND"
+  rentalOverdueMode: "SERVICE_MANUAL_DEPOSIT_REFUND"
+  returnMode: "MEMBER_MAY_INITIATE_SERVICE_CONFIRMS"
+  technicalStackMode: "GOLDEN_MASTER_WITH_DOCUMENTED_DEVIATION"
+  status: "ASSUMED_BY_POLICY"
+
+technicalConstraints:
+  - id: "REQ-TECH-001"
+    statement: "Backend based on Spring Boot REST API, Spring MVC, MySQL."
+    status: "REQUIRED"
+  - id: "REQ-TECH-002"
+    statement: "Raw requirement names MyBatis-Plus, but Golden Master uses JPA/Flyway."
+    status: "IMPLEMENTATION_DEVIATION_BY_POLICY"
+  - id: "REQ-NFR-001"
+    statement: "Response time <= 2 seconds."
+    status: "REQUIRED"
+  - id: "REQ-NFR-002"
+    statement: "Support 100+ concurrent online users."
+    status: "REQUIRED"
+
+terminology:
+  - canonical: "MEMBER"
+    aliases: ["user", "customer", "consumer", "会员", "用户", "滑雪场消费用户"]
+    meaning: "Registered ski resort customer"
+    status: "REQUIRED"
+  - canonical: "CUSTOMER_SERVICE"
+    aliases: ["customer service", "service staff", "客服", "服务支持人员"]
+    meaning: "Operational support staff"
+    status: "REQUIRED"
+  - canonical: "COACH"
+    aliases: ["instructor", "教练", "教学服务人员"]
+    meaning: "Ski instructor"
+    status: "REQUIRED"
+  - canonical: "SKI_EQUIPMENT"
+    aliases: ["equipment", "rental equipment", "雪具", "装备", "滑雪装备"]
+    meaning: "Rentable ski equipment"
+    status: "REQUIRED"
+
+roles:
+  - code: "ADMIN"
+    displayName: "管理员"
+    purpose: "System operations and people/analytics management"
+    accountCreationModel: "admin account/password"
+    capabilities: ["USER_MANAGE_MEMBER", "USER_MANAGE_CUSTOMER_SERVICE", "USER_MANAGE_COACH", "DASHBOARD_READ"]
+    dataScope: "ALL"
+    status: "REQUIRED"
+  - code: "CUSTOMER_SERVICE"
+    displayName: "客服"
+    purpose: "Service support and operational management"
+    accountCreationModel: "admin-assigned employee number and password"
+    capabilities: ["VENUE_INFO_MANAGE", "TICKET_PRODUCT_MANAGE", "EQUIPMENT_MANAGE", "COACH_PROFILE_MANAGE", "RENTAL_ORDER_MANAGE", "FEEDBACK_REPLY"]
+    dataScope: "ALL"
+    status: "REQUIRED"
+  - code: "COACH"
+    displayName: "教练"
+    purpose: "Teaching service provider"
+    accountCreationModel: "admin-assigned employee number and password"
+    capabilities: ["COACH_SCHEDULE_READ_ASSIGNED", "COACH_COURSE_COMPLETE", "COACH_WORKLOAD_READ", "VENUE_INFO_READ"]
+    dataScope: "ASSIGNED"
+    status: "REQUIRED"
+  - code: "MEMBER"
+    displayName: "会员"
+    purpose: "Consumer user"
+    accountCreationModel: "self-register with username/password/name/phone"
+    capabilities: ["TICKET_PURCHASE", "COACH_BOOKING_CREATE", "RENTAL_ORDER_CREATE", "WALLET_USE", "FORUM_POST", "FEEDBACK_CREATE"]
+    dataScope: "OWN"
+    status: "REQUIRED"
+
+modules:
+  - name: "Auth/RBAC"
+    selectionStatus: "ENABLED_CONFIGURED"
+    required: true
+    roles: ["ADMIN", "CUSTOMER_SERVICE", "COACH", "MEMBER"]
+    dependencies: []
+    status: "REQUIRED"
+  - name: "Equipment Rental"
+    selectionStatus: "DOMAIN_ADAPTED"
+    required: true
+    roles: ["MEMBER", "CUSTOMER_SERVICE", "ADMIN"]
+    dependencies: ["Media", "Wallet", "VenueInfo"]
+    status: "REQUIRED"
+  - name: "Coach Scheduling"
+    selectionStatus: "NEW_CUSTOMER_MODULE"
+    required: true
+    roles: ["MEMBER", "CUSTOMER_SERVICE", "COACH"]
+    dependencies: ["Wallet", "Media"]
+    status: "REQUIRED"
+  - name: "Ticketing"
+    selectionStatus: "NEW_CUSTOMER_MODULE"
+    required: true
+    roles: ["MEMBER", "CUSTOMER_SERVICE", "ADMIN"]
+    dependencies: ["Wallet"]
+    status: "REQUIRED"
+  - name: "Forum"
+    selectionStatus: "ENABLED_CONFIGURED"
+    required: true
+    roles: ["MEMBER"]
+    dependencies: ["Media"]
+    status: "REQUIRED"
+
+entities:
+  - name: "SkiEquipment"
+    classification: "CUSTOMER_DOMAIN"
+    purpose: "Rentable ski equipment catalog item"
+    fields: ["name", "categoryId", "brand", "specification", "hourlyPrice", "stockQuantity", "totalQuantity", "depositAmount", "status"]
+    relationships: ["EquipmentCategory", "RentalOrder", "MediaAsset"]
+    mediaSlots: ["SKI_EQUIPMENT/COVER", "SKI_EQUIPMENT/GALLERY"]
+    status: "REQUIRED"
+  - name: "RentalOrder"
+    classification: "REUSABLE_MODULE"
+    purpose: "Equipment rental lifecycle"
+    fields: ["orderNo", "memberId", "equipmentId", "plannedStartAt", "plannedEndAt", "pickupAt", "returnedAt", "rentalAmount", "depositAmount", "depositRefundAmount", "depositRefundRemark", "status"]
+    relationships: ["MemberProfile", "SkiEquipment", "WalletTransaction"]
+    mediaSlots: []
+    status: "REQUIRED"
+  - name: "CoachScheduleSlot"
+    classification: "CUSTOMER_DOMAIN"
+    purpose: "Bookable coach work time slot"
+    fields: ["coachId", "startAt", "endAt", "status"]
+    relationships: ["CoachProfile", "CoachBooking"]
+    mediaSlots: []
+    status: "REQUIRED"
+  - name: "CoachBooking"
+    classification: "REUSABLE_MODULE"
+    purpose: "Coach appointment order"
+    fields: ["bookingNo", "memberId", "coachId", "slotId", "contactName", "contactPhone", "appointmentAmount", "completionStatus", "status"]
+    relationships: ["MemberProfile", "CoachProfile", "CoachScheduleSlot", "WalletTransaction"]
+    mediaSlots: []
+    status: "REQUIRED"
+  - name: "TicketProduct"
+    classification: "CUSTOMER_DOMAIN"
+    purpose: "Sellable venue ticket with capacity"
+    fields: ["venueNo", "ticketDate", "price", "capacity", "soldCount", "openStartTime", "openEndTime", "status"]
+    relationships: ["TicketOrder"]
+    mediaSlots: []
+    status: "REQUIRED"
+  - name: "TicketOrder"
+    classification: "CUSTOMER_DOMAIN"
+    purpose: "Member ticket order with QR/barcode voucher"
+    fields: ["orderNo", "memberId", "ticketProductId", "quantity", "amount", "voucherCode", "status"]
+    relationships: ["MemberProfile", "TicketProduct", "WalletTransaction"]
+    mediaSlots: []
+    status: "REQUIRED"
+  - name: "MediaAsset"
+    classification: "INFRASTRUCTURE"
+    purpose: "Uploaded business media"
+    fields: ["ownerType", "ownerId", "slotName", "publicUrl", "sortOrder", "altText", "caption"]
+    relationships: ["business owners by ownerType/ownerId"]
+    mediaSlots: []
+    status: "REQUIRED"
+
+workflows:
+  - name: "Member Equipment Rental"
+    initiator: "MEMBER"
+    entities: ["SkiEquipment", "RentalOrder", "WalletTransaction"]
+    states: ["created", "paid", "picked_up", "returned", "closed", "canceled"]
+    transitions:
+      - from: "created"
+        action: "pay rental and deposit"
+        to: "paid"
+      - from: "paid"
+        action: "customer service marks picked up"
+        to: "picked_up"
+      - from: "picked_up"
+        action: "customer service records return"
+        to: "returned"
+      - from: "returned"
+        action: "refund deposit and close"
+        to: "closed"
+    invariants: ["Rental period inside venue hours", "Inventory cannot become negative", "No double refund"]
+    status: "REQUIRED"
+  - name: "Coach Booking"
+    initiator: "MEMBER"
+    entities: ["CoachScheduleSlot", "CoachBooking", "WalletTransaction"]
+    states: ["created", "paid", "canceled", "completed", "refunded"]
+    transitions:
+      - from: "available slot"
+        action: "book and pay"
+        to: "paid"
+      - from: "paid"
+        action: "cancel"
+        to: "canceled/refunded"
+      - from: "paid"
+        action: "coach marks complete"
+        to: "completed"
+    invariants: ["No double booking per coach slot", "Canceled slot becomes available", "No double refund"]
+    status: "REQUIRED"
+  - name: "Ticket Purchase"
+    initiator: "MEMBER"
+    entities: ["TicketProduct", "TicketOrder", "WalletTransaction"]
+    states: ["created", "paid", "used", "refunded", "canceled"]
+    transitions:
+      - from: "created"
+        action: "pay"
+        to: "paid"
+      - from: "paid"
+        action: "display QR/barcode"
+        to: "paid"
+    invariants: ["Ticket capacity cannot be oversold", "Voucher code unique"]
+    status: "REQUIRED"
+
+permissions:
+  - capability: "RENTAL_ORDER_MANAGE"
+    description: "Manage pickup, extension, return, deposit refund"
+    roles:
+      ADMIN: true
+      CUSTOMER_SERVICE: true
+      COACH: false
+      MEMBER: false
+    dataScope: "ALL"
+    workflowAction: true
+    requirementIds: ["REQ-RENTAL-004"]
+    status: "REQUIRED"
+  - capability: "COACH_COURSE_COMPLETE"
+    description: "Mark own assigned course complete"
+    roles:
+      ADMIN: false
+      CUSTOMER_SERVICE: false
+      COACH: true
+      MEMBER: false
+    dataScope: "ASSIGNED"
+    workflowAction: true
+    requirementIds: ["REQ-COACH-007"]
+    status: "REQUIRED"
+
+ui:
+  brandPreset: "outdoor"
+  navigationVariant: "mega_overlay"
+  homeVariant: "hero_marketplace"
+  listingVariant: "marketplace_grid"
+  detailVariant: "commerce_detail"
+  userCenterVariant: "account_hub"
+  dashboardVariant: "operations"
+  adminDensity: "compact"
+  status: "REQUIRED"
+
+pages:
+  - group: "EXPLORE"
+    routeConcept: "/equipment"
+    title: "Equipment Rental"
+    allowedRoles: ["VISITOR", "MEMBER"]
+    backendModules: ["SkiEquipment", "Media"]
+    uiArchetype: "marketplace_grid"
+    actions: ["filter", "view detail", "rent"]
+    mediaNeeds: ["SKI_EQUIPMENT/COVER"]
+    requirementIds: ["REQ-EQUIPMENT-002"]
+    status: "REQUIRED"
+  - group: "OPERATIONS"
+    routeConcept: "/service/rental-orders"
+    title: "Rental Orders"
+    allowedRoles: ["CUSTOMER_SERVICE"]
+    backendModules: ["RentalOrder", "Wallet"]
+    uiArchetype: "operations table"
+    actions: ["mark picked up", "process return", "refund deposit"]
+    mediaNeeds: []
+    requirementIds: ["REQ-RENTAL-004"]
+    status: "REQUIRED"
+
+acceptance:
+  - id: "AT-RENTAL-005"
+    requirementIds: ["REQ-RENTAL-004"]
+    type: "negative"
+    given: ["active rentals consume all equipment stock"]
+    when: ["another member attempts to rent the same equipment for the same period"]
+    then: ["request is rejected", "stock remains non-negative"]
+    status: "REQUIRED"
+  - id: "AT-COACH-002"
+    requirementIds: ["REQ-COACH-003"]
+    type: "negative"
+    given: ["a coach schedule slot already has an active paid booking"]
+    when: ["another member attempts to book the same slot"]
+    then: ["request is rejected", "no second active booking is created"]
+    status: "REQUIRED"
+
+fit:
+  - requirementId: "REQ-RENTAL-004"
+    classification: "REQUIRES_NEW_CUSTOMER_LOGIC"
+    risk: "HIGH"
+    notes: "Pickup-based duration, overtime, and deposit refunds require custom rules."
+  - requirementId: "REQ-TECH-002"
+    classification: "OUT_OF_SCOPE"
+    risk: "HIGH"
+    notes: "MyBatis-Plus conflicts with Golden Master JPA stack."
+
+unresolved:
+  - id: "UNR-001"
+    question: "If production billing is later requested, is coach booking payment a full fee or deposit?"
+  - id: "UNR-002"
+    question: "If production billing is later requested, what is the coach booking cancellation deadline?"
+  - id: "UNR-003"
+    question: "If automatic production billing is later requested, how is rental overtime charge calculated from deposit?"
+  - id: "UNR-005"
+    question: "If access-control integration is later requested, how is QR/barcode scanned/validated?"
+  - id: "UNR-009"
+    question: "Which real payment/recharge provider, if any, is required?"
+
+conflicts:
+  - id: "CON-001"
+    statementA: "Raw requirement specifies MyBatis-Plus."
+    statementB: "Golden Master uses JPA/Flyway."
+    status: "IMPLEMENTATION_DEVIATION_BY_POLICY"
+
+humanDecisionsRequired: []
+
+decisions:
+  - id: "DEC-001"
+    sourceAmbiguity: "Payment/recharge provider unspecified."
+    policyRule: "Default payment -> DEMO_INTERNAL_WALLET."
+    chosenBehavior: "Use persistent demo wallet for recharge, debit, refund, deposit, and ledger."
+    status: "ASSUMED_BY_POLICY"
+  - id: "DEC-002"
+    sourceAmbiguity: "QR/barcode requested but no scanner/check-in workflow specified."
+    policyRule: "Unspecified QR validation -> DISPLAY_ONLY_CREDENTIAL."
+    chosenBehavior: "Generate and display safe demo credential only."
+    status: "ASSUMED_BY_POLICY"
+  - id: "DEC-003"
+    sourceAmbiguity: "MyBatis-Plus mentioned while Golden Master uses JPA/Flyway."
+    policyRule: "Soft technical preference -> prefer Golden Master."
+    chosenBehavior: "Use JPA/Flyway and document deviation."
+    status: "IMPLEMENTATION_DEVIATION_BY_POLICY"

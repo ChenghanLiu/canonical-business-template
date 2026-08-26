@@ -1,0 +1,119 @@
+system:
+  name: "Community Equipment Rental"
+  category: "equipment rental"
+  businessPurpose: "Members browse, book, pay for, pick up, and return shared equipment."
+  deploymentModel: "Docker local deployment"
+  status: "REQUIRED"
+
+terminology:
+  - canonical: "MEMBER"
+    aliases: ["user", "customer"]
+    meaning: "Registered customer who books equipment"
+    status: "REQUIRED"
+
+requirements:
+  - id: "REQ-EQUIPMENT-001"
+    statement: "Visitors and members can browse equipment."
+    status: "REQUIRED"
+    evidence: "Customer Fact"
+    sourceRefs: ["source/raw-requirements.md"]
+  - id: "REQ-BOOKING-003"
+    statement: "The system prevents double booking and keeps inventory non-negative."
+    status: "REQUIRED"
+    evidence: "Customer Fact"
+    sourceRefs: ["source/raw-requirements.md"]
+
+roles:
+  - code: "ADMIN"
+    displayName: "Admin"
+    purpose: "Manage system data and access"
+    accountCreationModel: "seeded or admin-created"
+    capabilities: ["EQUIPMENT_MANAGE", "MEDIA_MANAGE", "USER_MANAGE"]
+    dataScope: "ALL"
+    status: "REQUIRED"
+  - code: "MEMBER"
+    displayName: "Member"
+    purpose: "Book and manage own rentals"
+    accountCreationModel: "self-register"
+    capabilities: ["EQUIPMENT_READ", "BOOKING_CREATE", "BOOKING_CANCEL_OWN"]
+    dataScope: "OWN"
+    status: "REQUIRED"
+
+modules:
+  - name: "Resources"
+    selectionStatus: "modified"
+    required: true
+    roles: ["ADMIN", "MEMBER", "VISITOR"]
+    dependencies: ["Media", "Booking"]
+    status: "REQUIRED"
+
+entities:
+  - name: "Equipment"
+    classification: "CUSTOMER_DOMAIN"
+    purpose: "Rentable equipment type with stock and media"
+    fields: ["name", "categoryId", "description", "dailyPrice", "depositAmount", "stockCount", "status"]
+    relationships: ["EquipmentCategory", "Booking", "MediaAsset"]
+    mediaSlots: ["cover", "gallery"]
+    status: "REQUIRED"
+
+workflows:
+  - name: "Equipment Booking"
+    initiator: "MEMBER"
+    entities: ["Equipment", "Booking", "WalletTransaction"]
+    states: ["pending_payment", "paid", "approved", "completed", "canceled"]
+    transitions:
+      - from: "pending_payment"
+        action: "pay"
+        to: "paid"
+      - from: "paid"
+        action: "confirm pickup"
+        to: "approved"
+      - from: "approved"
+        action: "confirm return"
+        to: "completed"
+    invariants: ["No double booking", "Inventory cannot become negative", "No double refund"]
+    status: "REQUIRED"
+
+ui:
+  brandPreset: "warm"
+  navigationVariant: "mega_overlay"
+  homeVariant: "hero_marketplace"
+  listingVariant: "marketplace_grid"
+  detailVariant: "commerce_detail"
+  userCenterVariant: "account_hub"
+  dashboardVariant: "operations"
+  adminDensity: "comfortable"
+  status: "ASSUMED"
+
+pages:
+  - group: "EXPLORE"
+    routeConcept: "/resources/:id"
+    title: "Equipment Detail"
+    allowedRoles: ["VISITOR", "MEMBER"]
+    backendModules: ["Equipment", "Booking", "Media"]
+    uiArchetype: "commerce_detail"
+    actions: ["view gallery", "book"]
+    mediaNeeds: ["cover", "gallery"]
+    requirementIds: ["REQ-EQUIPMENT-001"]
+    status: "REQUIRED"
+
+acceptance:
+  - id: "AT-BOOKING-002"
+    requirementIds: ["REQ-BOOKING-003"]
+    type: "negative"
+    given: ["active bookings already consume all available stock"]
+    when: ["another member attempts to book the same equipment for the same period"]
+    then: ["request is rejected", "no duplicate booking is created", "inventory remains non-negative"]
+    status: "REQUIRED"
+
+fit:
+  - requirementId: "REQ-BOOKING-003"
+    classification: "REQUIRES_NEW_CUSTOMER_LOGIC"
+    risk: "HIGH"
+    notes: "Needs concurrency validation."
+
+unresolved:
+  - id: "UNR-001"
+    question: "What exact refund rule applies after payment but before pickup?"
+
+conflicts: []

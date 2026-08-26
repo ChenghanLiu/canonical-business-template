@@ -1,0 +1,101 @@
+schemaVersion: 1
+sources:
+  customerRequirements: customer-requirements.yaml
+  canonicalMapping: canonical-mapping.yaml
+  roleCapabilityMatrix: role-capability-matrix.yaml
+  moduleSelection: module-selection.yaml
+  domainExtensionPlan: domain-extension-plan.yaml
+  canonicalEscapePlan: canonical-escape-plan.yaml
+  productPlan: product-plan.yaml
+executableDecisions:
+  - id: DEC-BUILD-001
+    sourceRequirementIds: [REQ-RENTAL-001]
+    decision: Implement ski equipment rental as domain-adapted catalog/order flow.
+    ownerPhase: P2
+modules:
+  - id: equipment
+    status: DOMAIN_ADAPTED
+  - id: dashboard
+    status: ENABLED
+  - id: reservation-generic
+    status: DISABLED
+roles:
+  - id: MEMBER
+    landingRoute: /account
+    landingType: ACCOUNT_CENTER
+  - id: CUSTOMER_SERVICE
+    landingRoute: /service/rental-orders
+    landingType: OPERATIONAL
+  - id: COACH
+    landingRoute: /coach/workspace
+    landingType: PERSONAL_WORKSPACE
+  - id: ADMIN
+    landingRoute: /admin/dashboard
+    landingType: EXECUTIVE
+roleRuntimeIntent:
+  - id: MEMBER
+    landingRoute: /account
+    landingType: ACCOUNT_CENTER
+    semanticCategory: CUSTOMER_SELF_SERVICE
+    capabilityIds: [CATALOG_BROWSE, ORDER_CREATE_SELF]
+    dataScopes: [OWN]
+    visibleSurfaceGroups: [equipment catalog, rental checkout]
+    negativeCapabilityIds: []
+    prohibitedSurfaceIntents: []
+  - id: CUSTOMER_SERVICE
+    landingRoute: /service/rental-orders
+    landingType: OPERATIONAL
+    semanticCategory: OPERATIONS_STAFF
+    capabilityIds: [ORDER_MANAGE]
+    dataScopes: [SCOPED]
+    visibleSurfaceGroups: [rental order queue]
+    negativeCapabilityIds: []
+    prohibitedSurfaceIntents: []
+  - id: COACH
+    landingRoute: /coach/workspace
+    landingType: PERSONAL_WORKSPACE
+    semanticCategory: WORKER_ASSIGNED_EXECUTION
+    capabilityIds: [TASK_EXECUTE_ASSIGNED]
+    dataScopes: [ASSIGNED]
+    visibleSurfaceGroups: [coach workspace]
+    negativeCapabilityIds: []
+    prohibitedSurfaceIntents: []
+  - id: ADMIN
+    landingRoute: /admin/dashboard
+    landingType: EXECUTIVE
+    semanticCategory: MANAGEMENT
+    capabilityIds: [DASHBOARD_VIEW]
+    dataScopes: [ALL]
+    visibleSurfaceGroups: [admin dashboard]
+    negativeCapabilityIds: []
+    prohibitedSurfaceIntents: []
+rolePolicies:
+  invariant: NO CAPABILITY -> NO SURFACE
+  negativeCapabilities: []
+routes:
+  - path: /equipment
+    module: equipment
+    visibleToRoles: [VISITOR, MEMBER]
+  - path: /admin/dashboard
+    module: dashboard
+    visibleToRoles: [ADMIN]
+supportingEntities: []
+domainExtensions: []
+workflows:
+  - id: WF-RENTAL
+    name: Ski Equipment Rental Lifecycle
+    actors: [MEMBER, CUSTOMER_SERVICE, ADMIN]
+    states: [requested, approved, fulfilled]
+    requirementIds: [REQ-RENTAL-001]
+demoData:
+  accountsRequired: true
+  entities: [SkiEquipment, RentalOrder, CoachBooking]
+media:
+  generatedSyntheticImages: 0
+  semanticRelevanceGate: MEDIA_SEMANTIC_RELEVANCE
+validationPlan:
+  static: [schema, localization, demo-media, conversion-validator]
+  runtime: [backend-tests, package, frontend-build, docker, role-login, browser-qa]
+delivery:
+  manifest: delivery-manifest.yaml
+  mode: DEMO_SHOWCASE

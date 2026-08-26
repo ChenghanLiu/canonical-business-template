@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.7",
+  "policies": [
+    {
+      "policyId": "AUTH_ENTRY_POLICY",
+      "policyType": "AUTH_ENTRY_POLICY",
+      "runtimeProbe": "frontend bundle/router root policy inspection plus frontend reachability",
+      "runtimeExpected": "/login",
+      "runtimeObserved": "AUTH_FIRST_WIRED",
+      "status": "PASS",
+      "failureCode": null,
+      "frontendUrl": "http://localhost:8094/"
+    },
+    {
+      "policyId": "BAD_CREDENTIALS_POLICY",
+      "policyType": "AUTH_ERROR_CLASSIFICATION",
+      "runtimeProbe": "POST /api/auth/login with valid demo username and wrong password",
+      "runtimeExpected": "BAD_CREDENTIALS",
+      "runtimeObserved": "BAD_CREDENTIALS",
+      "wrongCredentialClassification": "BAD_CREDENTIALS",
+      "wrongCredentialLocaleKey": "auth.badCredentials",
+      "wrongCredentialVisibleCopyFound": true,
+      "statusCode": 401,
+      "bodyTail": "",
+      "status": "PASS",
+      "failureCode": null
+    },
+    {
+      "policyId": "SESSION_EXPIRED_POLICY",
+      "policyType": "AUTH_ERROR_CLASSIFICATION",
+      "runtimeProbe": "GET /api/auth/me with invalid bearer token",
+      "runtimeExpected": "SESSION_EXPIRED",
+      "runtimeObserved": "SESSION_EXPIRED",
+      "sessionExpiredRuntimeVerified": true,
+      "statusCode": 401,
+      "bodyTail": "",
+      "status": "PASS",
+      "failureCode": null
+    },
+    {
+      "policyId": "CUSTOMER_PRODUCT_IDENTITY",
+      "policyType": "CUSTOMER_PRODUCT_IDENTITY",
+      "runtimeProbe": "static runtime artifact scan of appMeta, index.html, and built frontend bundle",
+      "runtimeExpected": "defaultTemplateIdentityLeakCount=0",
+      "runtimeObserved": "defaultTemplateIdentityLeakCount=0",
+      "defaultTemplateIdentityLeakCount": 0,
+      "leakSamples": [],
+      "status": "PASS",
+      "failureCode": null
+    }
+  ],
+  "runtimePolicyVerified": true,
+  "authEntryRuntimeVerified": true,
+  "wrongCredentialRuntimeVerified": true,
+  "wrongCredentialClassification": "BAD_CREDENTIALS",
+  "wrongCredentialLocaleKey": "auth.badCredentials",
+  "sessionExpiredRuntimeVerified": true,
+  "customerIdentityRuntimeVerified": true,
+  "defaultTemplateIdentityLeakCount": 0
+}

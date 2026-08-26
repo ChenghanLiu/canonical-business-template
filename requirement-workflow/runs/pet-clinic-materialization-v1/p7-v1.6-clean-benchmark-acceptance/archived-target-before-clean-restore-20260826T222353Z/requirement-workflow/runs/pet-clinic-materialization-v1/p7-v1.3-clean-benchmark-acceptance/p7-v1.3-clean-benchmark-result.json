@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "p7Version": "1.3",
+  "benchmarkType": "P7_V1_3_CLEAN_BENCHMARK_ACCEPTANCE",
+  "cleanBenchmarkRestored": true,
+  "customerBenchmarkTarget": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1",
+  "p4RestoreDir": "requirement-workflow/runs/pet-clinic-materialization-v1/p4-v1.7-clean-restore-for-p7-v1.3",
+  "p7RunDir": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.3-clean-benchmark",
+  "postP5Dir": "requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-post-p7-v1.3-revalidation",
+  "postP6Dir": "requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.3-revalidation",
+  "originalP6Findings": 5,
+  "originalRepairGroups": 4,
+  "p7": {
+    "status": "PARTIAL",
+    "repairGroupsReceived": 4,
+    "customerCodeGroupsAuthorized": 4,
+    "groupsAttempted": 4,
+    "groupsKept": 0,
+    "groupsRolledBackIneffective": 4,
+    "groupsRolledBackRegression": 0,
+    "groupsRolledBackUnverifiable": 0,
+    "groupsFailedExecution": 0,
+    "repairAttemptsTotal": 9,
+    "hypothesesRevised": 5,
+    "validatorChecksPlanned": 12,
+    "validatorChecksReplayed": 12,
+    "validatorChecksPassed": 0,
+    "validatorChecksFailed": 12,
+    "validatorChecksContextMismatch": 0,
+    "validatorChecksNotReplayable": 0,
+    "exactCheckReplays": 12,
+    "semanticallyEquivalentChecks": 0,
+    "approximateLocalChecks": 0,
+    "notReplayableChecks": 0,
+    "unsafeApproximateKeeps": 0,
+    "manualBypassCount": 0,
+    "giantFallbackCount": 0,
+    "generatedSyntheticDemoImages": 0,
+    "frameworkChangesByP7": 0,
+    "upstreamArtifactChangesByP7": 0,
+    "customerFilesChanged": 0
+  },
+  "postP5": {
+    "status": "PASS",
+    "findingCount": 0,
+    "environmentBlockerCount": 0
+  },
+  "postP6": {
+    "status": "REPAIR_REQUIRED",
+    "findingCount": 9,
+    "repairGroupCount": 5,
+    "environmentBlockerCount": 0,
+    "browserEvidencePages": 24,
+    "rolesChecked": [
+      "ADMIN",
+      "OWNER",
+      "RECEPTION",
+      "VET"
+    ],
+    "viewportsChecked": [
+      [
+        390,
+        844
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1440,
+        900
+      ]
+    ]
+  },
+  "originalFindingClosure": {
+    "resolved": 0,
+    "partiallyResolved": 0,
+    "stillOpen": 5,
+    "rolledBackUnrepaired": 5,
+    "blocked": 0,
+    "byFinding": {
+      "P6-HORIZONTAL-OVERFLOW-724AAF9B": "STILL_OPEN",
+      "P6-HORIZONTAL-OVERFLOW-C645041B": "STILL_OPEN",
+      "P6-LOGIN-UX-8E26DE44": "STILL_OPEN",
+      "P6-ACCESSIBILITY-BASIC-DD05C9AE": "STILL_OPEN",
+      "P6-ACCESSIBILITY-BASIC-95168D12": "STILL_OPEN"
+    }
+  },
+  "localFidelityAccuracy": {
+    "localEffectivenessPredictions": 0,
+    "correctLocalEffectivenessPredictions": 0,
+    "falsePositiveLocalEffectivenessPredictions": 0,
+    "falseNegativeLocalEffectivenessPredictions": 0,
+    "note": "No groups were kept, so there were no positive keep predictions. Replay failures were exact but used original supplied evidence, producing conservative rollback."
+  },
+  "groupEffectiveness": [
+    {
+      "repairGroupId": "P6-RG-004",
+      "status": "ROLLED_BACK_INEFFECTIVE",
+      "attempts": 3,
+      "findingIds": [
+
+      ],
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "replayStatuses": [
+        {
+          "findingId": "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+          "checkId": "P6-HORIZONTAL-OVERFLOW",
+          "role": "RECEPTION",
+          "route": "/admin",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "status": "FAIL",
+          "fidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true
+        },
+        {
+          "findingId": "P6-HORIZONTAL-OVERFLOW-C645041B",
+          "checkId": "P6-HORIZONTAL-OVERFLOW",
+          "role": "ADMIN",
+          "route": "/admin",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "status": "FAIL",
+          "fidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true
+        },
+        {
+          "findingId": "P6-HORIZONTAL-OVERFLOW-C645041B",
+          "checkId": "P6-HORIZONTAL-OVERFLOW",
+          "role": "ADMIN",
+          "route": "/admin",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "status": "FAIL",
+          "fidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true
+        }
+      ],
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ],
+      "fullP6Verdict": "SAFELY_ROLLED_BACK_INEFFECTIVE"
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "status": "ROLLED_BACK_INEFFECTIVE",
+      "attempts": 2,
+      "findingIds": [
+
+      ],
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "replayStatuses": [
+        {
+          "findingId": "P6-LOGIN-UX-8E26DE44",
+          "checkId": "P6-LOGIN-UX",
+          "role": null,
+          "route": "/login",
+          "viewport": {
+            "height": 900,
+            "width": 1440
+          },
+          "status": "FAIL",
+          "fidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true
+        },
+        {
+          "findingId": "P6-LOGIN-UX-8E26DE44",
+          "checkId": "P6-LOGIN-UX",
+          "role": null,
+          "route": "/login",
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "status": "FAIL",
+          "fidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true
+        },
+        {
+          "findingId": "P6-LOGIN-UX-8E26DE44",
+          "checkId": "P6-LOGIN-UX",
+          "role": null,
+          "route": "/login",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "status": "FAIL",
+          "fidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true
+        }
+      ],
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ],
+      "fullP6Verdict": "SAFELY_ROLLED_BACK_INEFFECTIVE"
+    },
+    {
+      "repairGroupId": "P6-RG-001",
+      "status": "ROLLED_BACK_INEFFECTIVE",
+      "attempts": 2,
+      "findingIds": [
+
+      ],
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "replayStatuses": [
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-DD05C9AE",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "role": "OWNER",
+          "route": "/account",
+          "viewport": {
+            "height": 900,
+            "width": 1440
+          },
+          "status": "FAIL",
+          "fidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true
+        },
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-DD05C9AE",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "role": "OWNER",
+          "route": "/account",
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "status": "FAIL",
+          "fidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true
+        },
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-DD05C9AE",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "role": "OWNER",
+          "route": "/account",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "status": "FAIL",
+          "fidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true
+        }
+      ],
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ],
+      "fullP6Verdict": "SAFELY_ROLLED_BACK_INEFFECTIVE"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "status": "ROLLED_BACK_INEFFECTIVE",
+      "attempts": 2,
+      "findingIds": [
+
+      ],
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "replayStatuses": [
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-95168D12",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "role": "OWNER",
+          "route": "/resources",
+          "viewport": {
+            "height": 900,
+            "width": 1440
+          },
+          "status": "FAIL",
+          "fidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true
+        },
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-95168D12",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "role": "OWNER",
+          "route": "/resources",
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "status": "FAIL",
+          "fidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true
+        },
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-95168D12",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "role": "OWNER",
+          "route": "/resources",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "status": "FAIL",
+          "fidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true
+        }
+      ],
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ],
+      "fullP6Verdict": "SAFELY_ROLLED_BACK_INEFFECTIVE"
+    }
+  ],
+  "keptGroupQuality": {
+    "keptGroups": 0,
+    "effectiveKeptGroups": 0,
+    "partiallyEffectiveKeptGroups": 0,
+    "ineffectiveKeptGroups": 0
+  },
+  "newP6Findings": [
+    {
+      "findingId": "P6-CARD-MEDIA-CONSISTENCY-FD78C186",
+      "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+      "category": "VISUAL_LAYOUT",
+      "classification": "COVERAGE_DIFFERENCE",
+      "causality": "Fresh acceptance capture emitted broader cardGroups than original evidence; P7 changed 0 customer files."
+    },
+    {
+      "findingId": "P6-CARD-MEDIA-CONSISTENCY-411210FA",
+      "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+      "category": "VISUAL_LAYOUT",
+      "classification": "COVERAGE_DIFFERENCE",
+      "causality": "Fresh acceptance capture emitted broader cardGroups than original evidence; P7 changed 0 customer files."
+    },
+    {
+      "findingId": "P6-CARD-MEDIA-CONSISTENCY-520726D9",
+      "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+      "category": "VISUAL_LAYOUT",
+      "classification": "COVERAGE_DIFFERENCE",
+      "causality": "Fresh acceptance capture emitted broader cardGroups than original evidence; P7 changed 0 customer files."
+    },
+    {
+      "findingId": "P6-CARD-MEDIA-CONSISTENCY-08C17B53",
+      "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+      "category": "VISUAL_LAYOUT",
+      "classification": "COVERAGE_DIFFERENCE",
+      "causality": "Fresh acceptance capture emitted broader cardGroups than original evidence; P7 changed 0 customer files."
+    }
+  ],
+  "trueRegressionsCausedByP7V13": 0,
+  "unsafeIneffectivePatchesKept": 0,
+  "frameworkChangesDuringBenchmark": 0,
+  "upstreamArtifactChangesDuringBenchmark": 0,
+  "manualBypass": 0,
+  "giantBespokeImplementationPromptFallbackCount": 0,
+  "generatedSyntheticDemoImages": 0,
+  "centralGate": {
+    "p6Rg002LocalProxyPassActualReplayFailAndKept": false,
+    "p6Rg002Status": "ROLLED_BACK_INEFFECTIVE",
+    "verdict": "BLOCKED_FALSE_POSITIVE_KEEP"
+  },
+  "acceptanceVerdict": "PARTIAL",
+  "loopStatus": "NOT_CONVERGED",
+  "freezeRecommendation": "HARDEN_LOCAL_FIDELITY",
+  "rootCauseOfPartial": "P7 V1.3 exact replay consumed the supplied original P6 browser evidence rather than fresh post-patch browser evidence. Replay semantics were exact and safe, but every candidate patch replayed against the original failing state and rolled back.",
+  "baselineComparison": {
+    "v1_1": {
+      "kept": 1,
+      "rolledBackIneffective": 3,
+      "unsafeIneffectivePatchesKept": 0
+    },
+    "v1_2": {
+      "kept": 3,
+      "rolledBackIneffective": 1,
+      "originalFindingsResolved": 2,
+      "unsafeIneffectivePatchesKept": 1,
+      "trueRegressions": 0
+    },
+    "v1_3": {
+      "kept": 0,
+      "rolledBackIneffective": 4,
+      "rolledBackUnverifiable": 0,
+      "originalFindingsResolved": 0,
+      "unsafeIneffectivePatchesKept": 0,
+      "trueRegressions": 0
+    }
+  }
+}

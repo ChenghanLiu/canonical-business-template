@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "status": "MANUAL_REVIEW_REQUIRED",
+  "schemaValidation": "PASS",
+  "semanticGate": "MANUAL_REVIEW_REQUIRED",
+  "assumptionCount": 0,
+  "conflictCount": 2,
+  "unresolvedCount": 0,
+  "blockingCount": 2,
+  "repairAttempts": 0,
+  "nextPhaseAllowed": null,
+  "findings": [
+    {
+      "code": "REQUIREMENT_CONFLICT",
+      "severity": "HUMAN_REQUIRED",
+      "message": "Customer text says all users may register."
+    },
+    {
+      "code": "REQUIREMENT_CONFLICT",
+      "severity": "HUMAN_REQUIRED",
+      "message": "Customer text contains mutually exclusive access or lifecycle wording."
+    }
+  ]
+}

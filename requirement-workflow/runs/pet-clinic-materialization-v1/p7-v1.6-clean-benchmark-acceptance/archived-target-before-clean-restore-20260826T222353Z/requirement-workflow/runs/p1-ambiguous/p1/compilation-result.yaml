@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "MANUAL_REVIEW_REQUIRED",
+  "schemaValidation": "PASS",
+  "semanticGate": "MANUAL_REVIEW_REQUIRED",
+  "assumptionCount": 0,
+  "conflictCount": 0,
+  "unresolvedCount": 1,
+  "blockingCount": 1,
+  "repairAttempts": 0,
+  "nextPhaseAllowed": null,
+  "findings": [
+    {
+      "code": "REQUIREMENT_AMBIGUOUS",
+      "severity": "HUMAN_REQUIRED",
+      "message": "Which actor owns the referenced critical action?"
+    }
+  ]
+}

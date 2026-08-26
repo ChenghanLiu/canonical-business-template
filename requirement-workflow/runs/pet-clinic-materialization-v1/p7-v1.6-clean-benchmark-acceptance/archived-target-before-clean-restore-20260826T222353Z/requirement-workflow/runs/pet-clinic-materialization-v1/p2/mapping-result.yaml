@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "status": "FAIL",
+  "schemaValidation": "PASS",
+  "coverage": {
+    "requiredCount": 25,
+    "mappedCount": 25,
+    "ratio": 1.0
+  },
+  "directReuseCount": 27,
+  "configurationRelabelCount": 0,
+  "domainExtensionCount": 1,
+  "escapeCount": 3,
+  "blockingEscapeCount": 3,
+  "conflictCount": 11,
+  "repairAttempts": 0,
+  "fit": "LOW_FIT",
+  "nextPhaseAllowed": null,
+  "findings": [
+    {
+      "code": "MODULE_MAPPING_CONFLICT",
+      "severity": "BLOCKING",
+      "message": "Disabled module MEDIA is used by REQ-MEDIA-001"
+    },
+    {
+      "code": "MODULE_MAPPING_CONFLICT",
+      "severity": "BLOCKING",
+      "message": "Disabled module MEDIA is used by REQ-MEDIA-002"
+    },
+    {
+      "code": "MODULE_MAPPING_CONFLICT",
+      "severity": "BLOCKING",
+      "message": "Disabled module MEDIA is used by REQ-MEDIA-003"
+    },
+    {
+      "code": "MODULE_MAPPING_CONFLICT",
+      "severity": "BLOCKING",
+      "message": "Disabled module MEDIA is used by REQ-MEDIA-004"
+    },
+    {
+      "code": "MODULE_MAPPING_CONFLICT",
+      "severity": "BLOCKING",
+      "message": "Disabled module MEDIA is used by REQ-MEDIA-005"
+    },
+    {
+      "code": "MODULE_MAPPING_CONFLICT",
+      "severity": "BLOCKING",
+      "message": "Disabled module MEDIA is used by REQ-MEDIA-006"
+    },
+    {
+      "code": "MODULE_MAPPING_CONFLICT",
+      "severity": "BLOCKING",
+      "message": "Disabled module MEDIA is used by role capability RCM-CAP-FUNC-014"
+    },
+    {
+      "code": "MODULE_MAPPING_CONFLICT",
+      "severity": "BLOCKING",
+      "message": "Disabled module MEDIA is used by role capability RCM-CAP-FUNC-015"
+    },
+    {
+      "code": "MODULE_MAPPING_CONFLICT",
+      "severity": "BLOCKING",
+      "message": "Disabled module MEDIA is used by role capability RCM-CAP-FUNC-016"
+    },
+    {
+      "code": "MODULE_MAPPING_CONFLICT",
+      "severity": "BLOCKING",
+      "message": "Disabled module MEDIA is used by role capability RCM-DENY-REQ-NEG-008"
+    },
+    {
+      "code": "MODULE_MAPPING_CONFLICT",
+      "severity": "BLOCKING",
+      "message": "Disabled module MEDIA is used by role capability RCM-DENY-REQ-NEG-009"
+    }
+  ]
+}

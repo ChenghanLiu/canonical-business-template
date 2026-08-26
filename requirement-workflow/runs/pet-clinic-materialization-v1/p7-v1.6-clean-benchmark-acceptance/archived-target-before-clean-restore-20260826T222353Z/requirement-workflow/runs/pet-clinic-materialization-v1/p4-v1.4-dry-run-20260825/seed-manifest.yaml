@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.4",
+  "rows": [
+    {
+      "seedId": "SEED-SUP-REQ-FUNC-001",
+      "conceptId": "SUP-REQ-FUNC-001",
+      "table": "pet",
+      "seedKey": "pet-demo",
+      "values": {
+        "id": 1001,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [],
+      "dependencies": [],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-SUP-REQ-FUNC-002",
+      "conceptId": "SUP-REQ-FUNC-002",
+      "table": "pet_sup_req_func002",
+      "seedKey": "pet_sup_req_func002-demo",
+      "values": {
+        "id": 1001,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [],
+      "dependencies": [],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-SUP-REQ-FUNC-003",
+      "conceptId": "SUP-REQ-FUNC-003",
+      "table": "pet_sup_req_func003",
+      "seedKey": "pet_sup_req_func003-demo",
+      "values": {
+        "id": 1001,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [],
+      "dependencies": [],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-SUP-REQ-FUNC-004",
+      "conceptId": "SUP-REQ-FUNC-004",
+      "table": "pet_sup_req_func004",
+      "seedKey": "pet_sup_req_func004-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [
+        {
+          "column": "owner_id",
+          "source": "DEMO_PRINCIPAL",
+          "referenceKey": "owner1",
+          "resolvedValue": 1
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-SUP-REQ-FUNC-005",
+      "conceptId": "SUP-REQ-FUNC-005",
+      "table": "pet_sup_req_func005",
+      "seedKey": "pet_sup_req_func005-demo",
+      "values": {
+        "id": 1001,
+        "assignee_id": 2,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [
+        {
+          "column": "assignee_id",
+          "source": "DEMO_PRINCIPAL",
+          "referenceKey": "assignee1",
+          "resolvedValue": 2
+        }
+      ],
+      "dependencies": [
+        "demo_user_assignee1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-SUP-REQ-FUNC-006",
+      "conceptId": "SUP-REQ-FUNC-006",
+      "table": "pet_sup_req_func006",
+      "seedKey": "pet_sup_req_func006-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [
+        {
+          "column": "owner_id",
+          "source": "DEMO_PRINCIPAL",
+          "referenceKey": "owner1",
+          "resolvedValue": 1
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-SUP-REQ-FUNC-007",
+      "conceptId": "SUP-REQ-FUNC-007",
+      "table": "pet_sup_req_func007",
+      "seedKey": "pet_sup_req_func007-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [
+        {
+          "column": "owner_id",
+          "source": "DEMO_PRINCIPAL",
+          "referenceKey": "owner1",
+          "resolvedValue": 1
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-SUP-REQ-FUNC-008",
+      "conceptId": "SUP-REQ-FUNC-008",
+      "table": "pet_sup_req_func008",
+      "seedKey": "pet_sup_req_func008-demo",
+      "values": {
+        "id": 1001,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [],
+      "dependencies": [],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-SUP-REQ-FUNC-009",
+      "conceptId": "SUP-REQ-FUNC-009",
+      "table": "pet_sup_req_func009",
+      "seedKey": "pet_sup_req_func009-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [
+        {
+          "column": "owner_id",
+          "source": "DEMO_PRINCIPAL",
+          "referenceKey": "owner1",
+          "resolvedValue": 1
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-SUP-REQ-FUNC-010",
+      "conceptId": "SUP-REQ-FUNC-010",
+      "table": "pet_sup_req_func010",
+      "seedKey": "pet_sup_req_func010-demo",
+      "values": {
+        "id": 1001,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [],
+      "dependencies": [],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-SUP-REQ-FUNC-012",
+      "conceptId": "SUP-REQ-FUNC-012",
+      "table": "pet_sup_req_func012",
+      "seedKey": "pet_sup_req_func012-demo",
+      "values": {
+        "id": 1001,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [],
+      "dependencies": [],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-SUP-REQ-FUNC-014",
+      "conceptId": "SUP-REQ-FUNC-014",
+      "table": "pet_sup_req_func014",
+      "seedKey": "pet_sup_req_func014-demo",
+      "values": {
+        "id": 1001,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [],
+      "dependencies": [],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-EXT-REQ-INV-001",
+      "conceptId": "EXT-REQ-INV-001",
+      "table": "customer_requirements_reservation_detail",
+      "seedKey": "customer_requirements_reservation_detail-demo",
+      "values": {
+        "id": 1001,
+        "reservation_id": 1,
+        "typed_customer_domain_attributes": "demo-typed_customer_domain_attributes"
+      },
+      "requiredRelations": [
+        {
+          "column": "reservation_id",
+          "source": "CANONICAL_PARENT_SEED",
+          "parentConcept": "Reservation",
+          "parentTable": "reservation",
+          "resolvedValue": 1,
+          "referenceKey": "reservation-demo",
+          "unique": true
+        }
+      ],
+      "dependencies": [
+        "reservation"
+      ],
+      "validationStatus": "PASS"
+    }
+  ],
+  "dependencyCount": 6,
+  "requiredRelationCount": 6,
+  "resolvedRelationCount": 6,
+  "unresolvedRelations": [],
+  "validationStatus": "PASS"
+}

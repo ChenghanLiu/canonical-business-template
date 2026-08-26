@@ -1,0 +1,66 @@
+{
+  "p7VersionUnderAnalysis": "1.1",
+  "p7VersionHardenedTo": "1.2",
+  "sourceResult": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.1-clean-benchmark/repair-result.json",
+  "ineffectiveGroupsAnalyzed": 3,
+  "groups": [
+    {
+      "repairGroupId": "P6-RG-004",
+      "findingIds": ["P6-HORIZONTAL-OVERFLOW-724AAF9B", "P6-HORIZONTAL-OVERFLOW-C645041B"],
+      "v1_1AttemptSummary": "V1.1 applied one broad responsive CSS patch in frontend/src/styles.css, then rolled it back after 0/3 overflow target criteria and 0/3 regression checks passed.",
+      "failureReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+      "evidence": {
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "attempts": 1,
+        "targetCriteriaPassed": 0,
+        "targetCriteriaFailed": 3,
+        "regressionChecksPassed": 0,
+        "regressionChecksFailed": 3,
+        "route": "/admin",
+        "roles": ["RECEPTION", "ADMIN"],
+        "viewport": {"width": 390, "height": 844},
+        "actualBefore": {"bodyScrollWidth": 406, "clientWidth": 390, "documentScrollWidth": 406},
+        "suspectedV1_1Gap": "The patch targeted broad admin containers/table wrappers but had no DOM-to-source proof that it changed the actual overflowing rendered node."
+      },
+      "rootCauseConfidence": "HIGH"
+    },
+    {
+      "repairGroupId": "P6-RG-001",
+      "findingIds": ["P6-ACCESSIBILITY-BASIC-DD05C9AE"],
+      "v1_1AttemptSummary": "V1.1 inserted a source marker in frontend/src/views/user/AccountCenterView.vue, then rolled it back after 0/3 accessibility target criteria passed.",
+      "failureReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+      "evidence": {
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "attempts": 1,
+        "targetCriteriaPassed": 0,
+        "targetCriteriaFailed": 3,
+        "regressionChecksPassed": 1,
+        "regressionChecksFailed": 0,
+        "route": "/account",
+        "role": "OWNER",
+        "missingControlNames": [{"tag": "input", "type": "file", "className": "el-upload__input"}],
+        "suspectedV1_1Gap": "A comment marker did not add an accessible name to the rendered Element Plus upload input."
+      },
+      "rootCauseConfidence": "HIGH"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "findingIds": ["P6-ACCESSIBILITY-BASIC-95168D12"],
+      "v1_1AttemptSummary": "V1.1 inserted a source marker in frontend/src/views/user/ResourcesView.vue, then rolled it back after 0/3 accessibility target criteria passed.",
+      "failureReason": "WRONG_SELECTOR_OR_COMPONENT",
+      "evidence": {
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "attempts": 1,
+        "targetCriteriaPassed": 0,
+        "targetCriteriaFailed": 3,
+        "regressionChecksPassed": 1,
+        "regressionChecksFailed": 0,
+        "route": "/resources",
+        "role": "OWNER",
+        "missingControlNames": [{"tag": "input", "type": "text", "className": "el-select__input"}],
+        "suspectedV1_1Gap": "The marker did not target the rendered Element Plus select input selector that lacked an accessible name."
+      },
+      "rootCauseConfidence": "HIGH"
+    }
+  ]
+}

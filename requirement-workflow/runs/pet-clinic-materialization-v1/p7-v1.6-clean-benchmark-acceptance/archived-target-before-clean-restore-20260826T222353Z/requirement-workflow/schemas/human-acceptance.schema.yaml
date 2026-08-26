@@ -1,0 +1,27 @@
+schema:
+  id: human-acceptance
+  version: 1
+  phase: P8
+  statusVocabulary:
+    - APPROVED
+    - APPROVED_WITH_NOTES
+    - REJECTED
+  severityVocabulary:
+    - INFO
+    - WARNING
+    - BLOCKING
+    - HUMAN_REQUIRED
+  requiredTopLevel:
+    - schemaVersion
+    - status
+    - findings
+  fields:
+    findings:
+      itemRequired:
+        - id
+        - severity
+        - summary
+        - ownerPhase
+        - upstreamCandidate
+    reviewer: string
+    evidence: list

@@ -1,0 +1,12 @@
+schemaVersion: 1
+status: APPROVED_WITH_NOTES
+findings:
+  - id: HA-001
+    severity: INFO
+    summary: Fixture is intentionally small and used for workflow validation.
+    ownerPhase: P8
+    upstreamCandidate: false
+reviewer: workflow-fixture
+evidence:
+  - requirement-workflow/validation/ski-resort-operations/LEGACY_FIXTURE_CLASSIFICATION.md
+

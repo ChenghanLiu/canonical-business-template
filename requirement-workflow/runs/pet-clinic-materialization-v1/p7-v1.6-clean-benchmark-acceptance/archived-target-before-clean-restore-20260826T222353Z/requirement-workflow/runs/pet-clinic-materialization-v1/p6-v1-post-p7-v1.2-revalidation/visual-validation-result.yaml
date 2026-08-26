@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "phase": "P6",
+  "validatorVersion": "1.0",
+  "status": "REPAIR_REQUIRED",
+  "project": {
+    "path": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1",
+    "identity": {
+      "name": "宠康家宠物医院预约与就诊管理系统",
+      "shortName": "宠康家宠物医院预约与就诊管理系统",
+      "positioning": "宠康家宠物医院预约与就诊管理系统",
+      "taglineDirection": "trusted care operations"
+    }
+  },
+  "lineage": {
+    "p1Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p1",
+    "p2Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1",
+    "p3Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p3-v1.1",
+    "p4Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p4-v1.7-clean-benchmark-restore-for-p7-v1.2",
+    "p5Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-post-p7-v1.2-revalidation"
+  },
+  "environment": {
+    "workspaceFreeBytes": 3263447040,
+    "workspaceTotalBytes": 245107195904,
+    "workspaceFreePercent": 1.3314,
+    "dockerAvailable": true,
+    "dockerVersion": "28.3.3",
+    "dockerError": "",
+    "dockerProbeSeconds": 0.028,
+    "frontendReachable": true,
+    "frontendStatus": 200,
+    "backendHealthStatus": 200,
+    "browserCacheStrategy": "CDP_HEADLESS_CLEAN_PROFILE_CACHE_BUSTED",
+    "browserEvidencePages": 24,
+    "minFreeBytesRequired": 67108864
+  },
+  "browser": {
+    "baseUrl": "http://localhost:8094",
+    "cacheStrategy": "CDP_HEADLESS_CLEAN_PROFILE_CACHE_BUSTED",
+    "assetIdentity": {
+      "frontendUrl": "http://localhost:8094",
+      "capture": "fresh-post-p7-v1.2"
+    },
+    "pagesChecked": 24,
+    "viewportsChecked": [
+      [
+        390,
+        844
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "rolesChecked": [
+      "ADMIN",
+      "OWNER",
+      "RECEPTION",
+      "VET"
+    ]
+  },
+  "summary": {
+    "checksRun": 14,
+    "checksSkipped": 0,
+    "findingCount": 3,
+    "actionableFindingCount": 3,
+    "repairGroupCount": 2,
+    "environmentBlockerCount": 0,
+    "lowCount": 1,
+    "infoCount": 0,
+    "blockerCount": 0,
+    "mediumCount": 0,
+    "highCount": 2
+  },
+  "metrics": {
+    "p5InputStatus": "PASS",
+    "horizontalOverflowFindings": 2,
+    "visualLayoutFindings": 0,
+    "mediaPresentationFindings": 0,
+    "customerCopyFindings": 0,
+    "customerIdentityFindings": 0,
+    "deadSurfaceFindings": 0,
+    "mediaSemanticMismatchFindings": 0,
+    "chartRenderingFindings": 0,
+    "browserConsoleFindings": 0,
+    "browserNetworkFindings": 0,
+    "accessibilityFindings": 1,
+    "viewportsChecked": 3,
+    "rolesChecked": 4,
+    "screenshotsGenerated": 18,
+    "customerFunctionalChangesByP6": 0,
+    "responsiveFindings": 2
+  },
+  "checks": [
+    {
+      "checkId": "P6-ENVIRONMENT",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "summary": "Environment preflight complete",
+      "executionMode": "STATIC",
+      "severityOnFailure": "BLOCKER",
+      "evidence": [
+        {
+          "type": "RUNTIME",
+          "source": "environment",
+          "actual": {
+            "workspaceFreeBytes": 3263447040,
+            "workspaceTotalBytes": 245107195904,
+            "workspaceFreePercent": 1.3314,
+            "dockerAvailable": true,
+            "dockerVersion": "28.3.3",
+            "dockerError": "",
+            "dockerProbeSeconds": 0.028,
+            "frontendReachable": true,
+            "frontendStatus": 200,
+            "backendHealthStatus": 200,
+            "browserCacheStrategy": "CDP_HEADLESS_CLEAN_PROFILE_CACHE_BUSTED",
+            "browserEvidencePages": 24,
+            "minFreeBytesRequired": 67108864
+          }
+        }
+      ],
+      "metrics": {
+        "workspaceFreeBytes": 3263447040,
+        "workspaceTotalBytes": 245107195904,
+        "workspaceFreePercent": 1.3314,
+        "dockerAvailable": true,
+        "dockerVersion": "28.3.3",
+        "dockerError": "",
+        "dockerProbeSeconds": 0.028,
+        "frontendReachable": true,
+        "frontendStatus": 200,
+        "backendHealthStatus": 200,
+        "browserCacheStrategy": "CDP_HEADLESS_CLEAN_PROFILE_CACHE_BUSTED",
+        "browserEvidencePages": 24,
+        "minFreeBytesRequired": 67108864
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P6-P5-INPUT",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "summary": "P5 input status loaded",
+      "executionMode": "STATIC",
+      "severityOnFailure": "BLOCKER",
+      "evidence": [
+        {
+          "type": "ARTIFACT",
+          "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-post-p7-v1.2-revalidation/validation-result.json",
+          "actual": "PASS"
+        }
+      ],
+      "metrics": {
+        "p5InputStatus": "PASS"
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P6-ROUTE-RENDERING",
+      "category": "ROUTE_RENDERING",
+      "status": "PASS",
+      "summary": "Route rendering checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "routeRenderingFailures": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "ROUTE_REPAIR"
+    },
+    {
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "status": "FAIL",
+      "summary": "Horizontal overflow checked",
+      "executionMode": "GEOMETRY",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "horizontalOverflowFindings": 3
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "RESPONSIVE_REPAIR"
+    },
+    {
+      "checkId": "P6-GUTTER-CENTERING",
+      "category": "VISUAL_LAYOUT",
+      "status": "PASS",
+      "summary": "Gutter/centering checked",
+      "executionMode": "GEOMETRY",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "visualLayoutFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LAYOUT_REPAIR"
+    },
+    {
+      "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+      "category": "MEDIA_PRESENTATION",
+      "status": "PASS",
+      "summary": "Card/media consistency checked",
+      "executionMode": "GEOMETRY",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "cardMediaFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "MEDIA_PRESENTATION_REPAIR"
+    },
+    {
+      "checkId": "P6-LOGIN-UX",
+      "category": "LOGIN_UX",
+      "status": "PASS",
+      "summary": "Login UX checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "loginUxFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LOGIN_UX_REPAIR"
+    },
+    {
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "status": "PASS",
+      "summary": "Customer identity/copy checked",
+      "executionMode": "DOM",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "customerCopyFindings": 0,
+        "customerIdentityFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "CUSTOMER_COPY_REPAIR"
+    },
+    {
+      "checkId": "P6-ROLE-SURFACE",
+      "category": "SURFACE_UX",
+      "status": "PASS",
+      "summary": "Role surface UX checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "roleSurfaceFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "SURFACE_POLICY_REPAIR"
+    },
+    {
+      "checkId": "P6-MEDIA-PRESENTATION",
+      "category": "MEDIA_PRESENTATION",
+      "status": "PASS",
+      "summary": "Media presentation checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "brokenImageCount": 0,
+        "mediaSemanticMismatchFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "MEDIA_PRESENTATION_REPAIR"
+    },
+    {
+      "checkId": "P6-CHART-RENDERING",
+      "category": "CHART_RENDERING",
+      "status": "PASS",
+      "summary": "Chart rendering checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "chartRenderingFindings": 0,
+        "chartRequired": true
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "CHART_RENDERING_REPAIR"
+    },
+    {
+      "checkId": "P6-CONSOLE",
+      "category": "BROWSER_CONSOLE",
+      "status": "PASS",
+      "summary": "Console errors checked",
+      "executionMode": "CONSOLE",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "browserConsoleFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "UNKNOWN_REPAIR"
+    },
+    {
+      "checkId": "P6-NETWORK",
+      "category": "BROWSER_NETWORK",
+      "status": "PASS",
+      "summary": "Network failures checked",
+      "executionMode": "NETWORK",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "browserNetworkFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "UNKNOWN_REPAIR"
+    },
+    {
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "category": "ACCESSIBILITY_BASIC",
+      "status": "FAIL",
+      "summary": "Basic accessibility checked",
+      "executionMode": "DOM",
+      "severityOnFailure": "LOW",
+      "evidence": [],
+      "metrics": {
+        "accessibilityFindings": 3
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LAYOUT_REPAIR"
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "title": "Unexpected horizontal page overflow",
+      "description": "The page document is wider than the viewport during normal rendering.",
+      "expected": "document scrollWidth <= clientWidth + tolerance",
+      "actual": "16 overflow px on RECEPTION /admin 390x844",
+      "evidence": [
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "RECEPTION",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "clientWidth": 390,
+            "mainContainer": {
+              "left": 0,
+              "top": 0,
+              "right": 390,
+              "bottom": 4903,
+              "width": 390,
+              "height": 4903,
+              "leftGutter": 0,
+              "rightGutter": 16
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "RECEPTION"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "724aaf9b51d5c18f",
+      "priority": "P1"
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-C645041B",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "title": "Unexpected horizontal page overflow",
+      "description": "The page document is wider than the viewport during normal rendering.",
+      "expected": "document scrollWidth <= clientWidth + tolerance",
+      "actual": "16 overflow px on ADMIN /admin 390x844",
+      "evidence": [
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "ADMIN",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "clientWidth": 390,
+            "mainContainer": {
+              "left": 0,
+              "top": 0,
+              "right": 390,
+              "bottom": 4903,
+              "width": 390,
+              "height": 4903,
+              "leftGutter": 0,
+              "rightGutter": 16
+            }
+          }
+        },
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "ADMIN",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "clientWidth": 390,
+            "mainContainer": {
+              "left": 0,
+              "top": 0,
+              "right": 390,
+              "bottom": 4903,
+              "width": 390,
+              "height": 4903,
+              "leftGutter": 0,
+              "rightGutter": 16
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ADMIN"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "c645041bf429043f",
+      "priority": "P1"
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-91CC4BE3",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "category": "ACCESSIBILITY_BASIC",
+      "severity": "LOW",
+      "title": "Major controls are missing accessible names",
+      "description": "A primary page includes visible controls without a label or accessible name.",
+      "expected": "visible controls have text, aria-label, title, or input label",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input"
+              }
+            ]
+          }
+        },
+        {
+          "type": "DOM",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input"
+              }
+            ]
+          }
+        },
+        {
+          "type": "DOM",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input"
+              }
+            ]
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "OWNER"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "91cc4be384855a35",
+      "priority": "P3"
+    }
+  ],
+  "screenshots": [
+    "screenshots/anonymous-login-1440x900.png",
+    "screenshots/owner-account-1440x900.png",
+    "screenshots/owner-resources-1440x900.png",
+    "screenshots/vet-tasks-1440x900.png",
+    "screenshots/reception-admin-1440x900.png",
+    "screenshots/admin-admin-1440x900.png",
+    "screenshots/anonymous-login-1280x720.png",
+    "screenshots/owner-account-1280x720.png",
+    "screenshots/owner-resources-1280x720.png",
+    "screenshots/vet-tasks-1280x720.png",
+    "screenshots/reception-admin-1280x720.png",
+    "screenshots/admin-admin-1280x720.png",
+    "screenshots/anonymous-login-390x844.png",
+    "screenshots/owner-account-390x844.png",
+    "screenshots/owner-resources-390x844.png",
+    "screenshots/vet-tasks-390x844.png",
+    "screenshots/reception-admin-390x844.png",
+    "screenshots/admin-admin-390x844.png"
+  ],
+  "customerFunctionalChangesByP6": 0,
+  "schemaValidation": {
+    "findingSchemaValidation": "PASS",
+    "visualValidationResultSchemaValidation": "PASS",
+    "repairHandoffSchemaValidation": "PASS"
+  }
+}

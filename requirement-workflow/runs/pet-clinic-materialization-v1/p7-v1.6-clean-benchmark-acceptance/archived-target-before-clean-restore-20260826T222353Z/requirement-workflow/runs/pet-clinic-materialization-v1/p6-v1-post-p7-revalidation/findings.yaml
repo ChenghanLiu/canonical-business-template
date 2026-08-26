@@ -1,0 +1,3782 @@
+[
+  {
+    "findingId": "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+    "checkId": "P6-HORIZONTAL-OVERFLOW",
+    "category": "RESPONSIVE_LAYOUT",
+    "severity": "HIGH",
+    "title": "Unexpected horizontal page overflow",
+    "description": "The page document is wider than the viewport during normal rendering.",
+    "expected": "document scrollWidth <= clientWidth + tolerance",
+    "actual": "16 overflow px on RECEPTION /admin 390x844",
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "RECEPTION",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "bodyScrollWidth": 406,
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "horizontalOverflow": true,
+          "mainContainer": {
+            "bottom": 4903,
+            "height": 4777,
+            "left": 0,
+            "leftGutter": 0,
+            "right": 390,
+            "rightGutter": 0,
+            "top": 126,
+            "width": 390
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "RESPONSIVE_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "RECEPTION"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "724aaf9b51d5c18f",
+    "priority": "P1"
+  },
+  {
+    "findingId": "P6-HORIZONTAL-OVERFLOW-C645041B",
+    "checkId": "P6-HORIZONTAL-OVERFLOW",
+    "category": "RESPONSIVE_LAYOUT",
+    "severity": "HIGH",
+    "title": "Unexpected horizontal page overflow",
+    "description": "The page document is wider than the viewport during normal rendering.",
+    "expected": "document scrollWidth <= clientWidth + tolerance",
+    "actual": "16 overflow px on ADMIN /admin 390x844",
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "bodyScrollWidth": 406,
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "horizontalOverflow": true,
+          "mainContainer": {
+            "bottom": 4903,
+            "height": 4777,
+            "left": 0,
+            "leftGutter": 0,
+            "right": 390,
+            "rightGutter": 0,
+            "top": 126,
+            "width": 390
+          }
+        }
+      },
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "bodyScrollWidth": 406,
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "horizontalOverflow": true,
+          "mainContainer": {
+            "bottom": 4903,
+            "height": 4777,
+            "left": 0,
+            "leftGutter": 0,
+            "right": 390,
+            "rightGutter": 0,
+            "top": 126,
+            "width": 390
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "RESPONSIVE_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ADMIN"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "c645041bf429043f",
+    "priority": "P1"
+  },
+  {
+    "findingId": "P6-CARD-MEDIA-CONSISTENCY-E9937685",
+    "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+    "category": "MEDIA_PRESENTATION",
+    "severity": "MEDIUM",
+    "title": "Repeated media boxes have inconsistent aspect ratios",
+    "description": "A listing/card group renders media boxes at visibly inconsistent ratios.",
+    "expected": "stable media boxes within repeated card group",
+    "actual": {
+      "ratios": [
+        1.0,
+        0.62,
+        1.81
+      ],
+      "group": "detected-cards"
+    },
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 128,
+              "left": 174,
+              "text": "WalletUS$0.00",
+              "top": 228,
+              "width": 263
+            },
+            {
+              "height": 128,
+              "left": 451,
+              "text": "Reservations0",
+              "top": 228,
+              "width": 263
+            },
+            {
+              "height": 128,
+              "left": 727,
+              "text": "Orders0",
+              "top": 228,
+              "width": 263
+            },
+            {
+              "height": 128,
+              "left": 1004,
+              "text": "Tasks0",
+              "top": 228,
+              "width": 263
+            }
+          ],
+          "mediaBoxes": [
+            {
+              "className": "profile-avatar",
+              "height": 88,
+              "tag": "div",
+              "width": 88
+            },
+            {
+              "className": "entity-media-editor",
+              "height": 521,
+              "tag": "section",
+              "width": 321
+            },
+            {
+              "className": "image-uploader",
+              "height": 159,
+              "tag": "div",
+              "width": 287
+            }
+          ],
+          "selector": "detected-cards"
+        }
+      },
+      {
+        "type": "GEOMETRY",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 128,
+              "left": 94,
+              "text": "WalletUS$0.00",
+              "top": 227,
+              "width": 263
+            },
+            {
+              "height": 128,
+              "left": 371,
+              "text": "Reservations0",
+              "top": 227,
+              "width": 263
+            },
+            {
+              "height": 128,
+              "left": 647,
+              "text": "Orders0",
+              "top": 227,
+              "width": 263
+            },
+            {
+              "height": 128,
+              "left": 924,
+              "text": "Tasks0",
+              "top": 227,
+              "width": 263
+            }
+          ],
+          "mediaBoxes": [
+            {
+              "className": "profile-avatar",
+              "height": 88,
+              "tag": "div",
+              "width": 88
+            },
+            {
+              "className": "entity-media-editor",
+              "height": 521,
+              "tag": "section",
+              "width": 321
+            },
+            {
+              "className": "image-uploader",
+              "height": 159,
+              "tag": "div",
+              "width": 287
+            }
+          ],
+          "selector": "detected-cards"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "MEDIA_PRESENTATION_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/account"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "e99376859512c654",
+    "priority": "P2"
+  },
+  {
+    "findingId": "P6-CARD-MEDIA-CONSISTENCY-244121EA",
+    "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+    "category": "VISUAL_LAYOUT",
+    "severity": "LOW",
+    "title": "Repeated card heights are inconsistent",
+    "description": "A repeated card group has extreme rendered height variance.",
+    "expected": "similar cards remain visually stable",
+    "actual": {
+      "minHeight": 26,
+      "maxHeight": 128,
+      "group": "detected-cards"
+    },
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "RECEPTION",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Users7",
+              "top": 228,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 386,
+              "text": "Total Catalog Items3",
+              "top": 228,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 727,
+              "text": "Total Categories3",
+              "top": 228,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 1069,
+              "text": "Total Reservations0",
+              "top": 228,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Orders0",
+              "top": 370,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 386,
+              "text": "Paid RevenueUS$0.00",
+              "top": 370,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 727,
+              "text": "Open Tasks0",
+              "top": 370,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 1069,
+              "text": "Open Feedback0",
+              "top": 370,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Visible Reviews0",
+              "top": 512,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 386,
+              "text": "Forum Posts1",
+              "top": 512,
+              "width": 328
+            },
+            {
+              "height": 26,
+              "left": 65,
+              "text": "Current catalog records grouped by business category.",
+              "top": 762,
+              "width": 399
+            },
+            {
+              "height": 26,
+              "left": 749,
+              "text": "Current catalog records grouped by status.",
+              "top": 762,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reservations",
+              "top": 1291,
+              "width": 201
+            },
+            {
+              "height": 68,
+              "left": 278,
+              "text": "Orders",
+              "top": 1291,
+              "width": 201
+            },
+            {
+              "height": 68,
+              "left": 490,
+              "text": "Tasks",
+              "top": 1291,
+              "width": 201
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reviews",
+              "top": 1371,
+              "width": 201
+            },
+            {
+              "height": 68,
+              "left": 749,
+              "text": "Pending Reservations0",
+              "top": 1291,
+              "width": 626
+            },
+            {
+              "height": 68,
+              "left": 749,
+              "text": "Pending Reviews0",
+              "top": 1359,
+              "width": 626
+            },
+            {
+              "height": 68,
+              "left": 749,
+              "text": "Issue Tasks0",
+              "top": 1427,
+              "width": 626
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Users7",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 317,
+              "text": "Total Catalog Items3",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 590,
+              "text": "Total Categories3",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 864,
+              "text": "Total Reservations0",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 1137,
+              "text": "Total Orders0",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Paid RevenueUS$0.00",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 317,
+              "text": "Open Tasks0",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 590,
+              "text": "Open Feedback0",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 864,
+              "text": "Visible Reviews0",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 1137,
+              "text": "Forum Posts1",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reservations",
+              "top": 1951,
+              "width": 201
+            }
+          ],
+          "mediaBoxes": [],
+          "selector": "detected-cards"
+        }
+      },
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "RECEPTION",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Users7",
+              "top": 227,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 346,
+              "text": "Total Catalog Items3",
+              "top": 227,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 647,
+              "text": "Total Categories3",
+              "top": 227,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 949,
+              "text": "Total Reservations0",
+              "top": 227,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Orders0",
+              "top": 368,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 346,
+              "text": "Paid RevenueUS$0.00",
+              "top": 368,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 647,
+              "text": "Open Tasks0",
+              "top": 368,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 949,
+              "text": "Open Feedback0",
+              "top": 368,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Visible Reviews0",
+              "top": 510,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 346,
+              "text": "Forum Posts1",
+              "top": 510,
+              "width": 288
+            },
+            {
+              "height": 26,
+              "left": 65,
+              "text": "Current catalog records grouped by business category.",
+              "top": 760,
+              "width": 399
+            },
+            {
+              "height": 26,
+              "left": 669,
+              "text": "Current catalog records grouped by status.",
+              "top": 760,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reservations",
+              "top": 1289,
+              "width": 267
+            },
+            {
+              "height": 68,
+              "left": 344,
+              "text": "Orders",
+              "top": 1289,
+              "width": 267
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Tasks",
+              "top": 1369,
+              "width": 267
+            },
+            {
+              "height": 68,
+              "left": 344,
+              "text": "Reviews",
+              "top": 1369,
+              "width": 267
+            },
+            {
+              "height": 68,
+              "left": 669,
+              "text": "Pending Reservations0",
+              "top": 1289,
+              "width": 546
+            },
+            {
+              "height": 68,
+              "left": 669,
+              "text": "Pending Reviews0",
+              "top": 1357,
+              "width": 546
+            },
+            {
+              "height": 68,
+              "left": 669,
+              "text": "Issue Tasks0",
+              "top": 1425,
+              "width": 546
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Users7",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 285,
+              "text": "Total Catalog Items3",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 526,
+              "text": "Total Categories3",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 768,
+              "text": "Total Reservations0",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 1009,
+              "text": "Total Orders0",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Paid RevenueUS$0.00",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 285,
+              "text": "Open Tasks0",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 526,
+              "text": "Open Feedback0",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 768,
+              "text": "Visible Reviews0",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 1009,
+              "text": "Forum Posts1",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reservations",
+              "top": 1949,
+              "width": 267
+            }
+          ],
+          "mediaBoxes": [],
+          "selector": "detected-cards"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "RECEPTION"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "244121ea54aa6c33",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-CARD-MEDIA-CONSISTENCY-3D0789D1",
+    "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+    "category": "VISUAL_LAYOUT",
+    "severity": "LOW",
+    "title": "Repeated card heights are inconsistent",
+    "description": "A repeated card group has extreme rendered height variance.",
+    "expected": "similar cards remain visually stable",
+    "actual": {
+      "minHeight": 26,
+      "maxHeight": 128,
+      "group": "detected-cards"
+    },
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Users7",
+              "top": 228,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 386,
+              "text": "Total Catalog Items3",
+              "top": 228,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 727,
+              "text": "Total Categories3",
+              "top": 228,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 1069,
+              "text": "Total Reservations0",
+              "top": 228,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Orders0",
+              "top": 370,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 386,
+              "text": "Paid RevenueUS$0.00",
+              "top": 370,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 727,
+              "text": "Open Tasks0",
+              "top": 370,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 1069,
+              "text": "Open Feedback0",
+              "top": 370,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Visible Reviews0",
+              "top": 512,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 386,
+              "text": "Forum Posts1",
+              "top": 512,
+              "width": 328
+            },
+            {
+              "height": 26,
+              "left": 65,
+              "text": "Current catalog records grouped by business category.",
+              "top": 762,
+              "width": 399
+            },
+            {
+              "height": 26,
+              "left": 749,
+              "text": "Current catalog records grouped by status.",
+              "top": 762,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reservations",
+              "top": 1291,
+              "width": 201
+            },
+            {
+              "height": 68,
+              "left": 278,
+              "text": "Orders",
+              "top": 1291,
+              "width": 201
+            },
+            {
+              "height": 68,
+              "left": 490,
+              "text": "Tasks",
+              "top": 1291,
+              "width": 201
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reviews",
+              "top": 1371,
+              "width": 201
+            },
+            {
+              "height": 68,
+              "left": 749,
+              "text": "Pending Reservations0",
+              "top": 1291,
+              "width": 626
+            },
+            {
+              "height": 68,
+              "left": 749,
+              "text": "Pending Reviews0",
+              "top": 1359,
+              "width": 626
+            },
+            {
+              "height": 68,
+              "left": 749,
+              "text": "Issue Tasks0",
+              "top": 1427,
+              "width": 626
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Users7",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 317,
+              "text": "Total Catalog Items3",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 590,
+              "text": "Total Categories3",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 864,
+              "text": "Total Reservations0",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 1137,
+              "text": "Total Orders0",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Paid RevenueUS$0.00",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 317,
+              "text": "Open Tasks0",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 590,
+              "text": "Open Feedback0",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 864,
+              "text": "Visible Reviews0",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 1137,
+              "text": "Forum Posts1",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reservations",
+              "top": 1951,
+              "width": 201
+            }
+          ],
+          "mediaBoxes": [],
+          "selector": "detected-cards"
+        }
+      },
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Users7",
+              "top": 228,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 386,
+              "text": "Total Catalog Items3",
+              "top": 228,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 727,
+              "text": "Total Categories3",
+              "top": 228,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 1069,
+              "text": "Total Reservations0",
+              "top": 228,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Orders0",
+              "top": 370,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 386,
+              "text": "Paid RevenueUS$0.00",
+              "top": 370,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 727,
+              "text": "Open Tasks0",
+              "top": 370,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 1069,
+              "text": "Open Feedback0",
+              "top": 370,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Visible Reviews0",
+              "top": 512,
+              "width": 328
+            },
+            {
+              "height": 128,
+              "left": 386,
+              "text": "Forum Posts1",
+              "top": 512,
+              "width": 328
+            },
+            {
+              "height": 26,
+              "left": 65,
+              "text": "Current catalog records grouped by business category.",
+              "top": 762,
+              "width": 399
+            },
+            {
+              "height": 26,
+              "left": 749,
+              "text": "Current catalog records grouped by status.",
+              "top": 762,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reservations",
+              "top": 1291,
+              "width": 201
+            },
+            {
+              "height": 68,
+              "left": 278,
+              "text": "Orders",
+              "top": 1291,
+              "width": 201
+            },
+            {
+              "height": 68,
+              "left": 490,
+              "text": "Tasks",
+              "top": 1291,
+              "width": 201
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reviews",
+              "top": 1371,
+              "width": 201
+            },
+            {
+              "height": 68,
+              "left": 749,
+              "text": "Pending Reservations0",
+              "top": 1291,
+              "width": 626
+            },
+            {
+              "height": 68,
+              "left": 749,
+              "text": "Pending Reviews0",
+              "top": 1359,
+              "width": 626
+            },
+            {
+              "height": 68,
+              "left": 749,
+              "text": "Issue Tasks0",
+              "top": 1427,
+              "width": 626
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Users7",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 317,
+              "text": "Total Catalog Items3",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 590,
+              "text": "Total Categories3",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 864,
+              "text": "Total Reservations0",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 1137,
+              "text": "Total Orders0",
+              "top": 1582,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Paid RevenueUS$0.00",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 317,
+              "text": "Open Tasks0",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 590,
+              "text": "Open Feedback0",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 864,
+              "text": "Visible Reviews0",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 128,
+              "left": 1137,
+              "text": "Forum Posts1",
+              "top": 1724,
+              "width": 259
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reservations",
+              "top": 1951,
+              "width": 201
+            }
+          ],
+          "mediaBoxes": [],
+          "selector": "detected-cards"
+        }
+      },
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Users7",
+              "top": 227,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 346,
+              "text": "Total Catalog Items3",
+              "top": 227,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 647,
+              "text": "Total Categories3",
+              "top": 227,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 949,
+              "text": "Total Reservations0",
+              "top": 227,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Orders0",
+              "top": 368,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 346,
+              "text": "Paid RevenueUS$0.00",
+              "top": 368,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 647,
+              "text": "Open Tasks0",
+              "top": 368,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 949,
+              "text": "Open Feedback0",
+              "top": 368,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Visible Reviews0",
+              "top": 510,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 346,
+              "text": "Forum Posts1",
+              "top": 510,
+              "width": 288
+            },
+            {
+              "height": 26,
+              "left": 65,
+              "text": "Current catalog records grouped by business category.",
+              "top": 760,
+              "width": 399
+            },
+            {
+              "height": 26,
+              "left": 669,
+              "text": "Current catalog records grouped by status.",
+              "top": 760,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reservations",
+              "top": 1289,
+              "width": 267
+            },
+            {
+              "height": 68,
+              "left": 344,
+              "text": "Orders",
+              "top": 1289,
+              "width": 267
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Tasks",
+              "top": 1369,
+              "width": 267
+            },
+            {
+              "height": 68,
+              "left": 344,
+              "text": "Reviews",
+              "top": 1369,
+              "width": 267
+            },
+            {
+              "height": 68,
+              "left": 669,
+              "text": "Pending Reservations0",
+              "top": 1289,
+              "width": 546
+            },
+            {
+              "height": 68,
+              "left": 669,
+              "text": "Pending Reviews0",
+              "top": 1357,
+              "width": 546
+            },
+            {
+              "height": 68,
+              "left": 669,
+              "text": "Issue Tasks0",
+              "top": 1425,
+              "width": 546
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Users7",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 285,
+              "text": "Total Catalog Items3",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 526,
+              "text": "Total Categories3",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 768,
+              "text": "Total Reservations0",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 1009,
+              "text": "Total Orders0",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Paid RevenueUS$0.00",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 285,
+              "text": "Open Tasks0",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 526,
+              "text": "Open Feedback0",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 768,
+              "text": "Visible Reviews0",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 1009,
+              "text": "Forum Posts1",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reservations",
+              "top": 1949,
+              "width": 267
+            }
+          ],
+          "mediaBoxes": [],
+          "selector": "detected-cards"
+        }
+      },
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Users7",
+              "top": 227,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 346,
+              "text": "Total Catalog Items3",
+              "top": 227,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 647,
+              "text": "Total Categories3",
+              "top": 227,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 949,
+              "text": "Total Reservations0",
+              "top": 227,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Orders0",
+              "top": 368,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 346,
+              "text": "Paid RevenueUS$0.00",
+              "top": 368,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 647,
+              "text": "Open Tasks0",
+              "top": 368,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 949,
+              "text": "Open Feedback0",
+              "top": 368,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Visible Reviews0",
+              "top": 510,
+              "width": 288
+            },
+            {
+              "height": 128,
+              "left": 346,
+              "text": "Forum Posts1",
+              "top": 510,
+              "width": 288
+            },
+            {
+              "height": 26,
+              "left": 65,
+              "text": "Current catalog records grouped by business category.",
+              "top": 760,
+              "width": 399
+            },
+            {
+              "height": 26,
+              "left": 669,
+              "text": "Current catalog records grouped by status.",
+              "top": 760,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reservations",
+              "top": 1289,
+              "width": 267
+            },
+            {
+              "height": 68,
+              "left": 344,
+              "text": "Orders",
+              "top": 1289,
+              "width": 267
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Tasks",
+              "top": 1369,
+              "width": 267
+            },
+            {
+              "height": 68,
+              "left": 344,
+              "text": "Reviews",
+              "top": 1369,
+              "width": 267
+            },
+            {
+              "height": 68,
+              "left": 669,
+              "text": "Pending Reservations0",
+              "top": 1289,
+              "width": 546
+            },
+            {
+              "height": 68,
+              "left": 669,
+              "text": "Pending Reviews0",
+              "top": 1357,
+              "width": 546
+            },
+            {
+              "height": 68,
+              "left": 669,
+              "text": "Issue Tasks0",
+              "top": 1425,
+              "width": 546
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Total Users7",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 285,
+              "text": "Total Catalog Items3",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 526,
+              "text": "Total Categories3",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 768,
+              "text": "Total Reservations0",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 1009,
+              "text": "Total Orders0",
+              "top": 1580,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 44,
+              "text": "Paid RevenueUS$0.00",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 285,
+              "text": "Open Tasks0",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 526,
+              "text": "Open Feedback0",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 768,
+              "text": "Visible Reviews0",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 128,
+              "left": 1009,
+              "text": "Forum Posts1",
+              "top": 1722,
+              "width": 227
+            },
+            {
+              "height": 68,
+              "left": 65,
+              "text": "Reservations",
+              "top": 1949,
+              "width": 267
+            }
+          ],
+          "mediaBoxes": [],
+          "selector": "detected-cards"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ADMIN"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "3d0789d18a27d804",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-CARD-MEDIA-CONSISTENCY-564E5220",
+    "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+    "category": "MEDIA_PRESENTATION",
+    "severity": "MEDIUM",
+    "title": "Repeated media boxes have inconsistent aspect ratios",
+    "description": "A listing/card group renders media boxes at visibly inconsistent ratios.",
+    "expected": "stable media boxes within repeated card group",
+    "actual": {
+      "ratios": [
+        1.0,
+        0.52,
+        1.8
+      ],
+      "group": "detected-cards"
+    },
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 128,
+              "left": 18,
+              "text": "WalletUS$0.00",
+              "top": 261,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Reservations0",
+              "top": 403,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Orders0",
+              "top": 544,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Tasks0",
+              "top": 686,
+              "width": 354
+            }
+          ],
+          "mediaBoxes": [
+            {
+              "className": "profile-avatar",
+              "height": 88,
+              "tag": "div",
+              "width": 88
+            },
+            {
+              "className": "entity-media-editor",
+              "height": 613,
+              "tag": "section",
+              "width": 320
+            },
+            {
+              "className": "image-uploader",
+              "height": 159,
+              "tag": "div",
+              "width": 286
+            }
+          ],
+          "selector": "detected-cards"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "MEDIA_PRESENTATION_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/account"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "564e522084967712",
+    "priority": "P2"
+  },
+  {
+    "findingId": "P6-CARD-MEDIA-CONSISTENCY-DE56F418",
+    "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+    "category": "VISUAL_LAYOUT",
+    "severity": "LOW",
+    "title": "Repeated card heights are inconsistent",
+    "description": "A repeated card group has extreme rendered height variance.",
+    "expected": "similar cards remain visually stable",
+    "actual": {
+      "minHeight": 219,
+      "maxHeight": 452,
+      "group": "detected-cards"
+    },
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 452,
+              "left": 18,
+              "text": "Shared Equipment KitActiveA reservable catalog item that demonstrates availability, reservation, tas",
+              "top": 465,
+              "width": 354
+            },
+            {
+              "height": 231,
+              "left": 19,
+              "text": "",
+              "top": 466,
+              "width": 352
+            },
+            {
+              "height": 220,
+              "left": 19,
+              "text": "Shared Equipment KitActiveA reservable catalog item that demonstrates availability, reservation, tas",
+              "top": 697,
+              "width": 352
+            },
+            {
+              "height": 452,
+              "left": 18,
+              "text": "Media slotFlexible Service SpaceActiveA managed space-like catalog item suitable for future room, ve",
+              "top": 932,
+              "width": 354
+            },
+            {
+              "height": 231,
+              "left": 19,
+              "text": "Media slot",
+              "top": 933,
+              "width": 352
+            },
+            {
+              "height": 219,
+              "left": 31,
+              "text": "Media slot",
+              "top": 945,
+              "width": 328
+            },
+            {
+              "height": 220,
+              "left": 19,
+              "text": "Flexible Service SpaceActiveA managed space-like catalog item suitable for future room, venue, servi",
+              "top": 1163,
+              "width": 352
+            },
+            {
+              "height": 452,
+              "left": 18,
+              "text": "Guided Service SessionActiveA service-oriented catalog item for testing orders, tasks, reservation q",
+              "top": 1398,
+              "width": 354
+            },
+            {
+              "height": 231,
+              "left": 19,
+              "text": "",
+              "top": 1399,
+              "width": 352
+            },
+            {
+              "height": 220,
+              "left": 19,
+              "text": "Guided Service SessionActiveA service-oriented catalog item for testing orders, tasks, reservation q",
+              "top": 1629,
+              "width": 352
+            }
+          ],
+          "mediaBoxes": [
+            {
+              "className": "entity-card__media",
+              "height": 231,
+              "tag": "div",
+              "width": 352
+            },
+            {
+              "className": "hero-image",
+              "height": 219,
+              "tag": "img",
+              "width": 328
+            },
+            {
+              "className": "entity-card__media",
+              "height": 231,
+              "tag": "div",
+              "width": 352
+            },
+            {
+              "className": "entity-card__media",
+              "height": 231,
+              "tag": "div",
+              "width": 352
+            },
+            {
+              "className": "hero-image",
+              "height": 219,
+              "tag": "img",
+              "width": 328
+            }
+          ],
+          "selector": "detected-cards"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/resources"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "de56f418b67b565c",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-CARD-MEDIA-CONSISTENCY-E3B93B2A",
+    "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+    "category": "VISUAL_LAYOUT",
+    "severity": "LOW",
+    "title": "Repeated card heights are inconsistent",
+    "description": "A repeated card group has extreme rendered height variance.",
+    "expected": "similar cards remain visually stable",
+    "actual": {
+      "minHeight": 26,
+      "maxHeight": 179,
+      "group": "detected-cards"
+    },
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "RECEPTION",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 179,
+              "left": 18,
+              "text": "Total Users7",
+              "top": 290,
+              "width": 78
+            },
+            {
+              "height": 179,
+              "left": 110,
+              "text": "Total Catalog Items3",
+              "top": 290,
+              "width": 78
+            },
+            {
+              "height": 179,
+              "left": 202,
+              "text": "Total Categories3",
+              "top": 290,
+              "width": 78
+            },
+            {
+              "height": 179,
+              "left": 294,
+              "text": "Total Reservations0",
+              "top": 290,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 18,
+              "text": "Total Orders0",
+              "top": 483,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 110,
+              "text": "Paid RevenueUS$0.00",
+              "top": 483,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 202,
+              "text": "Open Tasks0",
+              "top": 483,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 294,
+              "text": "Open Feedback0",
+              "top": 483,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 18,
+              "text": "Visible Reviews0",
+              "top": 650,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 110,
+              "text": "Forum Posts1",
+              "top": 650,
+              "width": 78
+            },
+            {
+              "height": 51,
+              "left": 35,
+              "text": "Current catalog records grouped by business category.",
+              "top": 922,
+              "width": 320
+            },
+            {
+              "height": 26,
+              "left": 35,
+              "text": "Current catalog records grouped by status.",
+              "top": 1498,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Reservations",
+              "top": 1983,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Orders",
+              "top": 2063,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Tasks",
+              "top": 2142,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Reviews",
+              "top": 2222,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Pending Reservations0",
+              "top": 2426,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Pending Reviews0",
+              "top": 2494,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Issue Tasks0",
+              "top": 2562,
+              "width": 312
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Users7",
+              "top": 2717,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Catalog Items3",
+              "top": 2858,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Categories3",
+              "top": 3000,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Reservations0",
+              "top": 3141,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Orders0",
+              "top": 3283,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Paid RevenueUS$0.00",
+              "top": 3425,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Open Tasks0",
+              "top": 3566,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Open Feedback0",
+              "top": 3708,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Visible Reviews0",
+              "top": 3849,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Forum Posts1",
+              "top": 3991,
+              "width": 354
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Reservations",
+              "top": 4218,
+              "width": 312
+            }
+          ],
+          "mediaBoxes": [],
+          "selector": "detected-cards"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "RECEPTION"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "e3b93b2a7b57cb6d",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-CARD-MEDIA-CONSISTENCY-5F3317EC",
+    "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+    "category": "VISUAL_LAYOUT",
+    "severity": "LOW",
+    "title": "Repeated card heights are inconsistent",
+    "description": "A repeated card group has extreme rendered height variance.",
+    "expected": "similar cards remain visually stable",
+    "actual": {
+      "minHeight": 26,
+      "maxHeight": 179,
+      "group": "detected-cards"
+    },
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 179,
+              "left": 18,
+              "text": "Total Users7",
+              "top": 290,
+              "width": 78
+            },
+            {
+              "height": 179,
+              "left": 110,
+              "text": "Total Catalog Items3",
+              "top": 290,
+              "width": 78
+            },
+            {
+              "height": 179,
+              "left": 202,
+              "text": "Total Categories3",
+              "top": 290,
+              "width": 78
+            },
+            {
+              "height": 179,
+              "left": 294,
+              "text": "Total Reservations0",
+              "top": 290,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 18,
+              "text": "Total Orders0",
+              "top": 483,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 110,
+              "text": "Paid RevenueUS$0.00",
+              "top": 483,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 202,
+              "text": "Open Tasks0",
+              "top": 483,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 294,
+              "text": "Open Feedback0",
+              "top": 483,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 18,
+              "text": "Visible Reviews0",
+              "top": 650,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 110,
+              "text": "Forum Posts1",
+              "top": 650,
+              "width": 78
+            },
+            {
+              "height": 51,
+              "left": 35,
+              "text": "Current catalog records grouped by business category.",
+              "top": 922,
+              "width": 320
+            },
+            {
+              "height": 26,
+              "left": 35,
+              "text": "Current catalog records grouped by status.",
+              "top": 1498,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Reservations",
+              "top": 1983,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Orders",
+              "top": 2063,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Tasks",
+              "top": 2142,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Reviews",
+              "top": 2222,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Pending Reservations0",
+              "top": 2426,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Pending Reviews0",
+              "top": 2494,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Issue Tasks0",
+              "top": 2562,
+              "width": 312
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Users7",
+              "top": 2717,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Catalog Items3",
+              "top": 2858,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Categories3",
+              "top": 3000,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Reservations0",
+              "top": 3141,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Orders0",
+              "top": 3283,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Paid RevenueUS$0.00",
+              "top": 3425,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Open Tasks0",
+              "top": 3566,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Open Feedback0",
+              "top": 3708,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Visible Reviews0",
+              "top": 3849,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Forum Posts1",
+              "top": 3991,
+              "width": 354
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Reservations",
+              "top": 4218,
+              "width": 312
+            }
+          ],
+          "mediaBoxes": [],
+          "selector": "detected-cards"
+        }
+      },
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "cards": [
+            {
+              "height": 179,
+              "left": 18,
+              "text": "Total Users7",
+              "top": 290,
+              "width": 78
+            },
+            {
+              "height": 179,
+              "left": 110,
+              "text": "Total Catalog Items3",
+              "top": 290,
+              "width": 78
+            },
+            {
+              "height": 179,
+              "left": 202,
+              "text": "Total Categories3",
+              "top": 290,
+              "width": 78
+            },
+            {
+              "height": 179,
+              "left": 294,
+              "text": "Total Reservations0",
+              "top": 290,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 18,
+              "text": "Total Orders0",
+              "top": 483,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 110,
+              "text": "Paid RevenueUS$0.00",
+              "top": 483,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 202,
+              "text": "Open Tasks0",
+              "top": 483,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 294,
+              "text": "Open Feedback0",
+              "top": 483,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 18,
+              "text": "Visible Reviews0",
+              "top": 650,
+              "width": 78
+            },
+            {
+              "height": 153,
+              "left": 110,
+              "text": "Forum Posts1",
+              "top": 650,
+              "width": 78
+            },
+            {
+              "height": 51,
+              "left": 35,
+              "text": "Current catalog records grouped by business category.",
+              "top": 922,
+              "width": 320
+            },
+            {
+              "height": 26,
+              "left": 35,
+              "text": "Current catalog records grouped by status.",
+              "top": 1498,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Reservations",
+              "top": 1983,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Orders",
+              "top": 2063,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Tasks",
+              "top": 2142,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Reviews",
+              "top": 2222,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Pending Reservations0",
+              "top": 2426,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Pending Reviews0",
+              "top": 2494,
+              "width": 312
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Issue Tasks0",
+              "top": 2562,
+              "width": 312
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Users7",
+              "top": 2717,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Catalog Items3",
+              "top": 2858,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Categories3",
+              "top": 3000,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Reservations0",
+              "top": 3141,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Total Orders0",
+              "top": 3283,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Paid RevenueUS$0.00",
+              "top": 3425,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Open Tasks0",
+              "top": 3566,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Open Feedback0",
+              "top": 3708,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Visible Reviews0",
+              "top": 3849,
+              "width": 354
+            },
+            {
+              "height": 128,
+              "left": 18,
+              "text": "Forum Posts1",
+              "top": 3991,
+              "width": 354
+            },
+            {
+              "height": 68,
+              "left": 39,
+              "text": "Reservations",
+              "top": 4218,
+              "width": 312
+            }
+          ],
+          "mediaBoxes": [],
+          "selector": "detected-cards"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ADMIN"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "5f3317ec427b11bd",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-ROLE-SURFACE-99726390",
+    "checkId": "P6-ROLE-SURFACE",
+    "category": "SURFACE_UX",
+    "severity": "MEDIUM",
+    "title": "Role landing surface does not match persona",
+    "description": "The role landing page visibly resembles a different workspace type.",
+    "expected": "account",
+    "actual": {
+      "navText": [
+        "宠宠康家宠物医院预约与就诊管理系统宠康家宠物医院预约与就诊管理系统"
+      ],
+      "workspace": "Account Center Profile, reservations, orders, reviews, wallet activity, and notifications. Wallet US$0.00 Reservations 0 Orders 0 Tasks 0 Profile 宠 Display name: 宠物主人 Username: owner1 Email: owner1@example.local Roles: OWNER Avatar Files are bound to this business record. Alt text Caption Drop media here or click to uploadFiles are bound to this business record. No media attached Upload media when this record needs imagery. Wallet Amount Note Recharge Debit Refund Security Current password New password Change Password Reservations Orders Tasks Wallet Ledger Feedback No data Records will appear once data is available."
+    },
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "navText": [
+            "宠宠康家宠物医院预约与就诊管理系统宠康家宠物医院预约与就诊管理系统"
+          ],
+          "workspace": "Account Center Profile, reservations, orders, reviews, wallet activity, and notifications. Wallet US$0.00 Reservations 0 Orders 0 Tasks 0 Profile 宠 Display name: 宠物主人 Username: owner1 Email: owner1@example.local Roles: OWNER Avatar Files are bound to this business record. Alt text Caption Drop media here or click to uploadFiles are bound to this business record. No media attached Upload media when this record needs imagery. Wallet Amount Note Recharge Debit Refund Security Current password New password Change Password Reservations Orders Tasks Wallet Ledger Feedback No data Records will appear once data is available."
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "navText": [
+            "宠宠康家宠物医院预约与就诊管理系统宠康家宠物医院预约与就诊管理系统"
+          ],
+          "workspace": "Account Center Profile, reservations, orders, reviews, wallet activity, and notifications. Wallet US$0.00 Reservations 0 Orders 0 Tasks 0 Profile 宠 Display name: 宠物主人 Username: owner1 Email: owner1@example.local Roles: OWNER Avatar Files are bound to this business record. Alt text Caption Drop media here or click to uploadFiles are bound to this business record. No media attached Upload media when this record needs imagery. Wallet Amount Note Recharge Debit Refund Security Current password New password Change Password Reservations Orders Tasks Wallet Ledger Feedback No data Records will appear once data is available."
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "navText": [
+            "宠宠康家宠物医院预约与就诊管理系统宠康家宠物医院预约与就诊管理系统"
+          ],
+          "workspace": "Account Center Profile, reservations, orders, reviews, wallet activity, and notifications. Wallet US$0.00 Reservations 0 Orders 0 Tasks 0 Profile 宠 Display name: 宠物主人 Username: owner1 Email: owner1@example.local Roles: OWNER Avatar Files are bound to this business record. Alt text Caption Drop media here or click to uploadFiles are bound to this business record. No media attached Upload media when this record needs imagery. Wallet Amount Note Recharge Debit Refund Security Current password New password Change Password Reservations Orders Tasks Wallet Ledger Feedback No data Records will appear once data is available."
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "SURFACE_POLICY_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/account"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "997263904d2a8221",
+    "priority": "P2"
+  },
+  {
+    "findingId": "P6-ROLE-SURFACE-EA676E29",
+    "checkId": "P6-ROLE-SURFACE",
+    "category": "SURFACE_UX",
+    "severity": "MEDIUM",
+    "title": "Role landing surface does not match persona",
+    "description": "The role landing page visibly resembles a different workspace type.",
+    "expected": "worker",
+    "actual": {
+      "navText": [
+        "宠宠康家宠物医院预约与就诊管理系统宠康家宠物医院预约与就诊管理系统"
+      ],
+      "workspace": "My Tasks Operational workspace for assigned work, notes, issues, media, and lifecycle actions. No data Records will appear once data is available."
+    },
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/tasks",
+        "role": "VET",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "navText": [
+            "宠宠康家宠物医院预约与就诊管理系统宠康家宠物医院预约与就诊管理系统"
+          ],
+          "workspace": "My Tasks Operational workspace for assigned work, notes, issues, media, and lifecycle actions. No data Records will appear once data is available."
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/tasks",
+        "role": "VET",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "navText": [
+            "宠宠康家宠物医院预约与就诊管理系统宠康家宠物医院预约与就诊管理系统"
+          ],
+          "workspace": "My Tasks Operational workspace for assigned work, notes, issues, media, and lifecycle actions. No data Records will appear once data is available."
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/tasks",
+        "role": "VET",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "navText": [
+            "宠宠康家宠物医院预约与就诊管理系统宠康家宠物医院预约与就诊管理系统"
+          ],
+          "workspace": "My Tasks Operational workspace for assigned work, notes, issues, media, and lifecycle actions. No data Records will appear once data is available."
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "SURFACE_POLICY_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/tasks"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "VET"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "ea676e295117bc1a",
+    "priority": "P2"
+  },
+  {
+    "findingId": "P6-ROLE-SURFACE-BB1FF544",
+    "checkId": "P6-ROLE-SURFACE",
+    "category": "SURFACE_UX",
+    "severity": "MEDIUM",
+    "title": "Role landing surface does not match persona",
+    "description": "The role landing page visibly resembles a different workspace type.",
+    "expected": "operations",
+    "actual": {
+      "navText": [
+        "宠宠康家宠物医院预约与就诊管理系统 管理端宠康家宠物医院预约与就诊管理系统"
+      ],
+      "workspace": "Dashboard Reusable overview, operations, personal workspace, and account-center dashboard composition. Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 CATALOG Catalog by category Current catalog records grouped by business category. Equipment 1 Facility 1 Service 1 CATALOG Catalog status mix Current catalog records grouped by status. Active 3 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0 Overview Operational Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0"
+    },
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/admin",
+        "role": "RECEPTION",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "navText": [
+            "宠宠康家宠物医院预约与就诊管理系统 管理端宠康家宠物医院预约与就诊管理系统"
+          ],
+          "workspace": "Dashboard Reusable overview, operations, personal workspace, and account-center dashboard composition. Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 CATALOG Catalog by category Current catalog records grouped by business category. Equipment 1 Facility 1 Service 1 CATALOG Catalog status mix Current catalog records grouped by status. Active 3 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0 Overview Operational Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0"
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/admin",
+        "role": "RECEPTION",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "navText": [
+            "宠宠康家宠物医院预约与就诊管理系统 管理端宠康家宠物医院预约与就诊管理系统"
+          ],
+          "workspace": "Dashboard Reusable overview, operations, personal workspace, and account-center dashboard composition. Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 CATALOG Catalog by category Current catalog records grouped by business category. Equipment 1 Facility 1 Service 1 CATALOG Catalog status mix Current catalog records grouped by status. Active 3 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0 Overview Operational Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0"
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/admin",
+        "role": "RECEPTION",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "navText": [
+            "宠宠康家宠物医院预约与就诊管理系统 管理端宠康家宠物医院预约与就诊管理系统"
+          ],
+          "workspace": "Dashboard Reusable overview, operations, personal workspace, and account-center dashboard composition. Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 CATALOG Catalog by category Current catalog records grouped by business category. Equipment 1 Facility 1 Service 1 CATALOG Catalog status mix Current catalog records grouped by status. Active 3 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0 Overview Operational Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "SURFACE_POLICY_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "RECEPTION"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "bb1ff54410108be4",
+    "priority": "P2"
+  },
+  {
+    "findingId": "P6-ROLE-SURFACE-0B868745",
+    "checkId": "P6-ROLE-SURFACE",
+    "category": "SURFACE_UX",
+    "severity": "MEDIUM",
+    "title": "Role landing surface does not match persona",
+    "description": "The role landing page visibly resembles a different workspace type.",
+    "expected": "admin",
+    "actual": {
+      "navText": [
+        "宠宠康家宠物医院预约与就诊管理系统 管理端宠康家宠物医院预约与就诊管理系统"
+      ],
+      "workspace": "Dashboard Reusable overview, operations, personal workspace, and account-center dashboard composition. Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 CATALOG Catalog by category Current catalog records grouped by business category. Equipment 1 Facility 1 Service 1 CATALOG Catalog status mix Current catalog records grouped by status. Active 3 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0 Overview Operational Account Center Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0"
+    },
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "navText": [
+            "宠宠康家宠物医院预约与就诊管理系统 管理端宠康家宠物医院预约与就诊管理系统"
+          ],
+          "workspace": "Dashboard Reusable overview, operations, personal workspace, and account-center dashboard composition. Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 CATALOG Catalog by category Current catalog records grouped by business category. Equipment 1 Facility 1 Service 1 CATALOG Catalog status mix Current catalog records grouped by status. Active 3 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0 Overview Operational Account Center Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0"
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "navText": [
+            "宠宠康家宠物医院预约与就诊管理系统 管理端宠康家宠物医院预约与就诊管理系统"
+          ],
+          "workspace": "Dashboard Reusable overview, operations, personal workspace, and account-center dashboard composition. Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 CATALOG Catalog by category Current catalog records grouped by business category. Equipment 1 Facility 1 Service 1 CATALOG Catalog status mix Current catalog records grouped by status. Active 3 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0 Overview Operational Account Center Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0"
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "navText": [
+            "宠宠康家宠物医院预约与就诊管理系统 管理端宠康家宠物医院预约与就诊管理系统"
+          ],
+          "workspace": "Dashboard Reusable overview, operations, personal workspace, and account-center dashboard composition. Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 CATALOG Catalog by category Current catalog records grouped by business category. Equipment 1 Facility 1 Service 1 CATALOG Catalog status mix Current catalog records grouped by status. Active 3 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0 Overview Operational Account Center Total Users 7 Total Catalog Items 3 Total Categories 3 Total Reservations 0 Total Orders 0 Paid Revenue US$0.00 Open Tasks 0 Open Feedback 0 Visible Reviews 0 Forum Posts 1 Status Distribution Live Reservations Orders Tasks Reviews Alerts Review Pending Reservations 0 Pending Reviews 0 Issue Tasks 0"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "SURFACE_POLICY_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ADMIN"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "0b8687453da3b8b1",
+    "priority": "P2"
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-4783E9C6",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Major controls are missing accessible names",
+    "description": "A primary page includes visible controls without a label or accessible name.",
+    "expected": "visible controls have text, aria-label, title, or input label",
+    "actual": [
+      {
+        "className": "el-input__inner",
+        "id": "el-id-8617-2",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-8617-3",
+        "tag": "input"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/login",
+        "role": "ANONYMOUS",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "className": "el-input__inner",
+              "id": "el-id-8617-2",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-8617-3",
+              "tag": "input"
+            }
+          ]
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/login"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ANONYMOUS"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "4783e9c6880aae9d",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-C024B524",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Major controls are missing accessible names",
+    "description": "A primary page includes visible controls without a label or accessible name.",
+    "expected": "visible controls have text, aria-label, title, or input label",
+    "actual": [
+      {
+        "className": "el-input__inner",
+        "id": "el-id-9324-11",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-9324-12",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-9324-13",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-9324-14",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-9324-15",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-9324-16",
+        "tag": "input"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "className": "el-input__inner",
+              "id": "el-id-9324-11",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-9324-12",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-9324-13",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-9324-14",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-9324-15",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-9324-16",
+              "tag": "input"
+            }
+          ]
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/account"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "c024b52462ce79fd",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-96B89339",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Major controls are missing accessible names",
+    "description": "A primary page includes visible controls without a label or accessible name.",
+    "expected": "visible controls have text, aria-label, title, or input label",
+    "actual": [
+      {
+        "className": "el-select__input",
+        "id": "el-id-7758-11",
+        "tag": "input"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "className": "el-select__input",
+              "id": "el-id-7758-11",
+              "tag": "input"
+            }
+          ]
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/resources"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "96b89339c703fe72",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-A07F5CBF",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Major controls are missing accessible names",
+    "description": "A primary page includes visible controls without a label or accessible name.",
+    "expected": "visible controls have text, aria-label, title, or input label",
+    "actual": [
+      {
+        "className": "el-input__inner",
+        "id": "el-id-4984-2",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-4984-3",
+        "tag": "input"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/login",
+        "role": "ANONYMOUS",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "className": "el-input__inner",
+              "id": "el-id-4984-2",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-4984-3",
+              "tag": "input"
+            }
+          ]
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/login"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ANONYMOUS"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "a07f5cbf605f9c2c",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-46206950",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Major controls are missing accessible names",
+    "description": "A primary page includes visible controls without a label or accessible name.",
+    "expected": "visible controls have text, aria-label, title, or input label",
+    "actual": [
+      {
+        "className": "el-input__inner",
+        "id": "el-id-3081-11",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-3081-12",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-3081-13",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-3081-14",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-3081-15",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-3081-16",
+        "tag": "input"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "className": "el-input__inner",
+              "id": "el-id-3081-11",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-3081-12",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-3081-13",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-3081-14",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-3081-15",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-3081-16",
+              "tag": "input"
+            }
+          ]
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/account"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "4620695057b2493d",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-C1FB9855",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Major controls are missing accessible names",
+    "description": "A primary page includes visible controls without a label or accessible name.",
+    "expected": "visible controls have text, aria-label, title, or input label",
+    "actual": [
+      {
+        "className": "el-select__input",
+        "id": "el-id-3939-11",
+        "tag": "input"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "className": "el-select__input",
+              "id": "el-id-3939-11",
+              "tag": "input"
+            }
+          ]
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/resources"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "c1fb9855ab3a5820",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-71047856",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Major controls are missing accessible names",
+    "description": "A primary page includes visible controls without a label or accessible name.",
+    "expected": "visible controls have text, aria-label, title, or input label",
+    "actual": [
+      {
+        "className": "el-input__inner",
+        "id": "el-id-7683-2",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-7683-3",
+        "tag": "input"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/login",
+        "role": "ANONYMOUS",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "className": "el-input__inner",
+              "id": "el-id-7683-2",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-7683-3",
+              "tag": "input"
+            }
+          ]
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/login"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ANONYMOUS"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "7104785644e598c8",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-F9EAE082",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Major controls are missing accessible names",
+    "description": "A primary page includes visible controls without a label or accessible name.",
+    "expected": "visible controls have text, aria-label, title, or input label",
+    "actual": [
+      {
+        "className": "el-input__inner",
+        "id": "el-id-1519-11",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-1519-12",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-1519-13",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-1519-14",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-1519-15",
+        "tag": "input"
+      },
+      {
+        "className": "el-input__inner",
+        "id": "el-id-1519-16",
+        "tag": "input"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "className": "el-input__inner",
+              "id": "el-id-1519-11",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-1519-12",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-1519-13",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-1519-14",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-1519-15",
+              "tag": "input"
+            },
+            {
+              "className": "el-input__inner",
+              "id": "el-id-1519-16",
+              "tag": "input"
+            }
+          ]
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/account"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "f9eae0822728e6e7",
+    "priority": "P3"
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-AFE59438",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Major controls are missing accessible names",
+    "description": "A primary page includes visible controls without a label or accessible name.",
+    "expected": "visible controls have text, aria-label, title, or input label",
+    "actual": [
+      {
+        "className": "el-select__input",
+        "id": "el-id-8247-11",
+        "tag": "input"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "className": "el-select__input",
+              "id": "el-id-8247-11",
+              "tag": "input"
+            }
+          ]
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/resources"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "afe59438ee5640e6",
+    "priority": "P3"
+  }
+]
