@@ -1,0 +1,29 @@
+{
+  "context": {
+    "contextId": "P7-V1.6-LIVE-SMOKE-login",
+    "checkId": "P6-LOGIN-UX",
+    "role": "ANONYMOUS",
+    "route": "/login",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "expected": "login page browser sample"
+  },
+  "capture": {
+    "status": "BROWSER_UNAVAILABLE",
+    "mode": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR",
+    "notes": "Command '['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '--headless=new', '--disable-gpu', '--disable-background-networking', '--disable-extensions', '--disable-sync', '--disable-default-apps', '--no-first-run', '--no-default-browser-check', '--disable-dev-shm-usage', '--run-all-compositor-stages-before-draw', '--user-data-dir=/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmp8qgrkgbe', '--window-size=390,844', '--virtual-time-budget=1000', '--dump-dom', 'http://localhost:8094/login']' timed out after 45 seconds",
+    "resolvedBaseUrl": "http://localhost:8094",
+    "resolvedAccountSource": "anonymous context"
+  },
+  "replay": {
+    "status": "NOT_RUN"
+  },
+  "liveBrowserSampleCollectorInvocations": 1,
+  "liveBrowserSampleCollectorSuccesses": 0,
+  "liveBrowserSampleCollectorFailures": 1,
+  "fullFidelitySamplesCollected": 0,
+  "singleChecksExecutedFromFullFidelitySamples": 0,
+  "customerBenchmarkMutationsDuringHardening": 0
+}

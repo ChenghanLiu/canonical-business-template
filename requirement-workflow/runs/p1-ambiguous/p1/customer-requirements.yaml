@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "system": {
+    "id": "ambiguous-approval",
+    "name": "Ambiguous Approval",
+    "domain": "customer requirements",
+    "businessPurpose": "Ambiguous Approval"
+  },
+  "locale": {
+    "primary": "en-US",
+    "customerVisibleLanguages": [
+      "en-US"
+    ]
+  },
+  "actors": [
+    {
+      "id": "CUSTOMER",
+      "name": "客户",
+      "goals": [
+        "Perform customer-stated responsibilities."
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-FUNC-001",
+      "actor": "CUSTOMER",
+      "action": "The related staff member approves the financial refund",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ],
+      "source": {
+        "excerpt": "The related staff member approves the financial refund."
+      }
+    }
+  ],
+  "negativeCapabilities": [],
+  "entities": [
+    {
+      "id": "Order",
+      "name": "Order",
+      "purpose": "Customer-stated business concept."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "Primary workflow",
+      "actors": [
+        "CUSTOMER"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "requirementIds": [
+        "REQ-WF-001"
+      ]
+    }
+  ],
+  "lifecycleExpectations": [],
+  "businessInvariants": [],
+  "nonFunctionalRequirements": [],
+  "technicalConstraints": [],
+  "presentationRequirements": [],
+  "integrations": [],
+  "mediaNeeds": [],
+  "reportingAnalytics": [],
+  "explicitExclusions": [],
+  "traceability": [
+    {
+      "sourceId": "SRC-001",
+      "excerpt": "# Ambiguous Approval",
+      "line": 1
+    },
+    {
+      "sourceId": "SRC-002",
+      "excerpt": "Customer can submit an order.",
+      "line": 2
+    },
+    {
+      "sourceId": "SRC-003",
+      "excerpt": "The related staff member approves the financial refund.",
+      "line": 3
+    },
+    {
+      "sourceId": "SRC-004",
+      "excerpt": "It is unclear who owns refund approval.",
+      "line": 4
+    }
+  ],
+  "unresolvedItems": [
+    {
+      "id": "UNR-001",
+      "question": "Which actor owns the referenced critical action?",
+      "severity": "HUMAN_REQUIRED"
+    }
+  ],
+  "conflicts": [],
+  "assumptions": []
+}

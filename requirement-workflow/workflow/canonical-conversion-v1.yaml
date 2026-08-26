@@ -1,0 +1,567 @@
+workflow:
+  id: canonical-conversion-v1
+  version: 1
+  description: "Machine-readable V1 contract for converting customer requirements into a Canonical customer build without relying on one giant prompt."
+  phaseStatusVocabulary:
+    - NOT_STARTED
+    - READY
+    - IN_PROGRESS
+    - PASS
+    - FAIL
+    - MANUAL_REVIEW_REQUIRED
+    - BLOCKED
+  failureSeverityVocabulary:
+    - INFO
+    - WARNING
+    - BLOCKING
+    - HUMAN_REQUIRED
+  repairLevels:
+    - SAFE_AUTO_FIX
+    - CONDITIONAL_AUTO_FIX
+    - HUMAN_REQUIRED
+  retryPolicy:
+    maxAutomaticRepairIterations: 3
+    onExceeded: MANUAL_REVIEW_REQUIRED
+  requiredInputs:
+    - customer-requirements-source
+  terminalArtifacts:
+    - customer-build-spec.yaml
+    - validation-static.yaml
+    - validation-runtime.yaml
+    - human-acceptance.yaml
+    - delivery-manifest.yaml
+    - delivery-report.yaml
+    - mapping-result.yaml
+    - planning-result.yaml
+
+phases:
+  - id: P1
+    name: REQUIREMENT_COMPILATION
+    purpose: "Normalize WHAT THE CUSTOMER REQUIRES without choosing Canonical implementation details."
+    inputs:
+      - customer-requirements-source
+      - optional-customer-clarifications
+      - optional-non-negotiable-constraints
+    outputs:
+      - customer-requirements.yaml
+      - requirement-assumptions.md
+      - requirement-conflicts.md
+      - requirement-unresolved.md
+    schema: requirement-workflow/schemas/customer-requirements.schema.yaml
+    requiredPolicies:
+      - DEFAULT_DECISION_POLICY
+      - CANONICAL_REQUIREMENT_MAPPING_POLICY
+    entryConditions:
+      - raw_customer_input_available
+    exitGates:
+      - schema_valid
+      - ambiguities_recorded
+      - conflicts_recorded
+      - implementation_decisions_absent
+      - required_locale_or_deployment_constraints_known_or_recorded
+    failureClasses:
+      - MISSING_REQUIREMENT
+      - REQUIREMENT_CONFLICT
+      - REQUIREMENT_AMBIGUOUS
+      - WORKFLOW_STATE_CONFLICT
+      - LOCALE_CONSTRAINT_UNKNOWN
+    repairOwner: P1
+    humanReviewConditions:
+      - fundamental_domain_model_ambiguity
+      - contradictory_customer_requirements
+      - mandatory_locale_or_deployment_unknown
+    allowedNextPhases:
+      - P2
+    blockingFailures:
+      - MISSING_REQUIREMENT
+      - REQUIREMENT_CONFLICT
+      - WORKFLOW_STATE_CONFLICT
+    nonBlockingFailures:
+      - RECORDED_ASSUMPTION
+
+  - id: P2
+    name: CANONICAL_MAPPING
+    purpose: "Map normalized requirements to Canonical modules, configuration, extensions, roles, data scope, and surfaces."
+    inputs:
+      - customer-requirements.yaml
+    outputs:
+      - canonical-mapping.yaml
+      - role-capability-matrix.yaml
+      - module-selection.yaml
+      - domain-extension-plan.yaml
+      - canonical-escape-plan.yaml
+      - mapping-result.yaml
+      - optional-mapping-review-questions.md
+    schema: requirement-workflow/schemas/canonical-mapping.schema.yaml
+    companionSchemas:
+      - requirement-workflow/schemas/role-capability-matrix.schema.yaml
+      - requirement-workflow/schemas/module-selection.schema.yaml
+      - requirement-workflow/schemas/domain-extension-plan.schema.yaml
+      - requirement-workflow/schemas/canonical-escape-plan.schema.yaml
+      - requirement-workflow/schemas/mapping-result.schema.yaml
+    requiredPolicies:
+      - CANONICAL_REQUIREMENT_MAPPING_POLICY
+      - GOLDEN_MASTER_FEATURE_MATRIX
+      - GOLDEN_MASTER_ROLE_JOURNEYS
+    entryConditions:
+      - P1_PASS
+    exitGates:
+      - every_required_capability_mapped
+      - every_relevant_module_enabled_or_disabled
+      - every_role_capability_has_owner
+      - every_workflow_action_mapped
+      - every_escape_hatch_documented
+      - no_unsupported_requirement_silently_ignored
+      - no_unintended_persona_inheritance
+      - no_capability_no_surface_enforced
+      - no_product_planning_leakage
+      - no_implementation_leakage
+      - mapping_result_valid
+    failureClasses:
+      - UNMAPPED_REQUIREMENT
+      - CANONICAL_ESCAPE_REQUIRED
+      - ROLE_CAPABILITY_AMBIGUOUS
+      - MODULE_MAPPING_CONFLICT
+      - STATUS_MAPPING_CONFLICT
+      - DATA_SCOPE_UNRESOLVED
+      - DEAD_SURFACE
+      - PRODUCT_PLANNING_LEAK
+      - IMPLEMENTATION_LEAK
+      - P1_NOT_PASS
+    repairOwner: P2
+    humanReviewConditions:
+      - canonical_escape_has_business_meaning
+      - role_scope_or_data_scope_conflict
+      - unsupported_requirement_not_allowed_by_policy
+    allowedNextPhases:
+      - P3
+    repairTargets:
+      DEAD_SURFACE:
+        - P2
+        - P4
+      PRODUCT_PLANNING_LEAK:
+        - P2
+      IMPLEMENTATION_LEAK:
+        - P2
+      P1_NOT_PASS:
+        - P1
+        - P2
+
+  - id: P3
+    name: PRODUCT_PLANNING
+    purpose: "Plan HOW THE PRODUCT PRESENTS ITSELF: locale, terminology, UI DNA, media, demo data, charts, navigation, and role landings."
+    inputs:
+      - customer-requirements.yaml
+      - canonical-mapping.yaml
+      - role-capability-matrix.yaml
+    outputs:
+      - product-plan.yaml
+      - customer-build-spec.yaml
+      - planning-result.yaml
+      - optional-planning-review-questions.md
+    schema: requirement-workflow/schemas/product-plan.schema.yaml
+    companionSchemas:
+      - requirement-workflow/schemas/customer-build-spec.schema.yaml
+      - requirement-workflow/schemas/planning-result.schema.yaml
+    requiredPolicies:
+      - UI_DNA
+      - UI_DNA_ACCEPTANCE
+      - UI_CONVERSION_RULES
+      - DEMO_MEDIA
+      - LOCALIZATION_ACCEPTANCE
+      - EXECUTIVE_DASHBOARD_CHARTS
+    entryConditions:
+      - P2_PASS
+    exitGates:
+      - locale_defined
+      - terminology_complete_enough
+      - ui_dna_valid
+      - role_landing_pages_valid
+      - media_plan_matches_intensity
+      - high_media_surfaces_have_media
+      - media_semantic_relevance_review_planned
+      - generated_synthetic_images_zero
+      - chart_required_source_planned
+      - disabled_modules_have_no_surfaces_media_or_analytics
+      - low_visual_variation_risk_assessed
+      - customer_build_spec_valid
+      - no_implementation_leakage
+    failureClasses:
+      - LOW_VISUAL_VARIATION
+      - MEDIA_PLAN_INSUFFICIENT
+      - MEDIA_UNRESOLVED
+      - MEDIA_SEMANTIC_MISMATCH
+      - LOCALIZATION_LEAK
+      - EXECUTIVE_CHART_MISSING
+      - PRODUCT_PLAN_SCHEMA_INVALID
+      - TERMINOLOGY_UNRESOLVED
+      - UI_DNA_INVALID
+      - UI_DNA_GAP
+      - ROLE_LANDING_CONFLICT
+      - DEAD_SURFACE_PLAN
+      - DISABLED_MODULE_SURFACE
+      - MEDIA_SEMANTIC_REQUIREMENT_MISSING
+      - GENERATED_MEDIA_PLANNED
+      - EXECUTIVE_ANALYTICS_PLAN_MISSING
+      - BUILD_SPEC_INCOMPLETE
+    repairOwner: P3
+    humanReviewConditions:
+      - visual_direction_unclear
+      - media_semantic_relevance_needs_judgment
+      - customer_copy_tone_unclear
+    allowedNextPhases:
+      - P4
+
+  - id: P4
+    name: CONVERSION_IMPLEMENTATION
+    purpose: "Produce a runnable customer source tree from validated P1/P2/P3 artifacts and the Canonical Template source."
+    inputs:
+      - customer-requirements.yaml
+      - canonical-mapping.yaml
+      - role-capability-matrix.yaml
+      - product-plan.yaml
+      - canonical-template-source
+    outputs:
+      - customer-project-source-tree
+      - execution-plan.yaml
+      - execution-journal.yaml
+      - execution-result.yaml
+      - customer-build-spec.yaml
+      - delivery-manifest.yaml
+    schema: requirement-workflow/schemas/customer-build-spec.schema.yaml
+    companionSchemas:
+      - requirement-workflow/schemas/execution-plan.schema.yaml
+      - requirement-workflow/schemas/execution-journal.schema.yaml
+      - requirement-workflow/schemas/execution-result.schema.yaml
+    requiredPolicies:
+      - ARCHITECTURE_PRESERVATION_RULES
+      - TEMPLATE_GUIDE
+      - MEDIA_GUIDE
+    entryConditions:
+      - P3_PASS
+    exitGates:
+      - execution_result_pass
+      - execution_journal_complete
+      - no_unowned_requirement_reinterpretation
+      - modules_enabled_disabled_match_mapping
+      - direct_reuse_and_extensions_recorded
+      - customer_build_spec_valid
+      - generated_artifacts_classified_for_delivery
+    failureClasses:
+      - EXECUTION_INPUT_INVALID
+      - EXECUTION_UPSTREAM_NOT_PASS
+      - EXECUTION_SPEC_CONFLICT
+      - EXECUTION_OUTPUT_UNSAFE
+      - EXECUTION_OPERATION_FAILED
+      - EXECUTION_DOMAIN_EXTENSION_FAILED
+      - EXECUTION_ROLE_POLICY_FAILED
+      - EXECUTION_UI_DNA_UNSUPPORTED
+      - EXECUTION_LOCALIZATION_FAILED
+      - EXECUTION_DEMO_DATA_FAILED
+      - EXECUTION_MEDIA_UNRESOLVED
+      - EXECUTION_MEDIA_SEMANTIC_MISMATCH
+      - EXECUTION_ANALYTICS_FAILED
+      - EXECUTION_BUILD_FAILED
+      - EXECUTION_SMOKE_FAILED
+      - EXECUTION_SOURCE_MUTATED
+      - BUILD_FAILURE
+      - BROKEN_MEDIA_BINDING
+      - AUTH_LOGIN_FAILURE
+      - IMPLEMENTATION_DEVIATION_UNRECORDED
+      - ARCHITECTURE_LAYER_COLLAPSE
+      - INVALID_DELIVERY_MANIFEST
+    repairOwner: P4
+    humanReviewConditions:
+      - implementation_discovers_upstream_contract_gap
+      - implementation_requires_customer_business_decision
+    allowedNextPhases:
+      - P5
+
+  - id: P5
+    name: STATIC_VALIDATION
+    purpose: "Validate source, configuration, and workflow artifacts without requiring runtime interaction."
+    inputs:
+      - customer-project-source-tree
+      - customer-build-spec.yaml
+      - workflow-artifacts
+    outputs:
+      - validation-static.yaml
+    schema: requirement-workflow/schemas/validation-result.schema.yaml
+    requiredPolicies:
+      - LOCALIZATION_ACCEPTANCE
+      - DEMO_MEDIA
+      - CANONICAL_REQUIREMENT_MAPPING_POLICY
+      - EXECUTIVE_DASHBOARD_CHARTS
+      - VISUAL_QA_CHECKLIST
+    entryConditions:
+      - P4_PASS
+    exitGates:
+      - schema_validation_passes
+      - localization_scan_complete
+      - demo_media_scan_complete
+      - conversion_validator_complete
+      - no_generated_demo_images
+      - no_known_dead_surface_evidence
+      - no_required_chart_missing
+      - delivery_manifest_valid
+      - runtime_dependency_exclusion_reviewed
+    failureClasses:
+      - SCHEMA_INVALID
+      - LOCALIZATION_LEAK
+      - GENERATED_DEMO_IMAGE
+      - MEDIA_PLAN_INSUFFICIENT
+      - EXECUTIVE_CHART_MISSING
+      - DEAD_SURFACE
+      - ARCHITECTURE_LAYER_COLLAPSE
+      - DELIVERY_RUNTIME_DEPENDENCY_MISSING
+      - INVALID_DELIVERY_MANIFEST
+    repairOwner: P5
+    allowedNextPhases:
+      - P6
+
+  - id: P6
+    name: RUNTIME_VALIDATION
+    purpose: "Verify that the built system actually works through tests, Docker, API smoke, role/browser QA, media, auth, persistence, and charts."
+    inputs:
+      - customer-project-source-tree
+      - validation-static.yaml
+    outputs:
+      - validation-runtime.yaml
+    schema: requirement-workflow/schemas/validation-result.schema.yaml
+    requiredPolicies:
+      - GOLDEN_MASTER_ROLE_JOURNEYS
+      - DEMO_MEDIA
+      - EXECUTIVE_DASHBOARD_CHARTS
+      - VISUAL_QA_CHECKLIST
+    entryConditions:
+      - P5_PASS_OR_MANUAL_REVIEW_ACCEPTED
+    exitGates:
+      - backend_tests_pass
+      - backend_package_pass
+      - frontend_build_pass
+      - docker_fresh_boot_pass
+      - demo_accounts_authenticate
+      - role_surface_matrix_pass
+      - DEAD_SURFACE_COUNT_equals_zero
+      - media_runtime_gate_pass
+      - chart_runtime_gate_pass
+      - mobile_browser_qa_complete
+      - delivery_runtime_required_files_verified
+    failureClasses:
+      - DOCKER_RUNTIME_FAILURE
+      - AUTH_LOGIN_FAILURE
+      - DEAD_SURFACE
+      - BROKEN_MEDIA_BINDING
+      - EXECUTIVE_CHART_MISSING
+      - MODULE_RUNTIME_LEAK
+      - DELIVERY_RUNTIME_DEPENDENCY_MISSING
+    repairOwner: P6
+    allowedNextPhases:
+      - P7
+      - P8
+
+  - id: P7
+    name: AUTO_FIX_REPAIR_LOOP
+    purpose: "Route validation failures to the phase that owns the cause with bounded retries and explicit human-required conditions."
+    inputs:
+      - validation-static.yaml
+      - validation-runtime.yaml
+      - failure-report
+    outputs:
+      - repair-plan.yaml
+      - repair-result.yaml
+    schema: requirement-workflow/schemas/validation-result.schema.yaml
+    requiredPolicies:
+      - AUTOMATION_PREPARATION
+    entryConditions:
+      - validation_failure_or_manual_review
+    exitGates:
+      - repair_owner_identified
+      - repair_level_identified
+      - retry_count_within_limit
+      - human_required_escalated
+    failureClasses:
+      - REPAIR_OWNER_UNRESOLVED
+      - RETRY_LIMIT_EXCEEDED
+      - HUMAN_REQUIRED
+    repairOwner: P7
+    humanReviewConditions:
+      - retry_limit_exceeded
+      - business_meaning_changes
+      - requirement_conflict
+    allowedNextPhases:
+      - P1
+      - P2
+      - P3
+      - P4
+      - P5
+      - P6
+      - P8
+
+  - id: P8
+    name: HUMAN_ACCEPTANCE
+    purpose: "Human review of product correctness, realism, usability, visual quality, media relevance, copy quality, and remaining warnings after machine gates."
+    inputs:
+      - customer-build-spec.yaml
+      - validation-static.yaml
+      - validation-runtime.yaml
+      - browser-qa-evidence
+      - delivery-manifest.yaml
+    outputs:
+      - human-acceptance.yaml
+      - sanitized-customer-delivery
+      - delivery-report.yaml
+    schema: requirement-workflow/schemas/human-acceptance.schema.yaml
+    requiredPolicies:
+      - VISUAL_QA_CHECKLIST
+      - CANONICAL_TEMPLATE_ACCEPTANCE
+    entryConditions:
+      - P6_PASS_OR_MANUAL_REVIEW_REQUIRED
+    exitGates:
+      - acceptance_status_recorded
+      - findings_have_owner_phase
+      - upstream_candidates_recorded
+      - CUSTOMER_DELIVERY_READY
+      - internal_artifact_leak_check_passed
+      - delivery_build_runtime_verified
+    failureClasses:
+      - HUMAN_ACCEPTANCE_REJECTED
+      - PRODUCT_REALISM_GAP
+      - MEDIA_SEMANTIC_MISMATCH
+      - COPY_QUALITY_GAP
+      - USABILITY_GAP
+      - DELIVERY_INTERNAL_ARTIFACT_LEAK
+      - DELIVERY_SECRET_FILE_PRESENT
+      - DELIVERY_CANONICAL_TERMINOLOGY_LEAK
+      - DELIVERY_RUNTIME_DEPENDENCY_MISSING
+      - INVALID_DELIVERY_MANIFEST
+    repairOwner: P8
+    humanReviewConditions:
+      - always
+    allowedNextPhases:
+      - COMPLETE
+      - P7
+
+failureClassRegistry:
+  MISSING_REQUIREMENT: {severity: BLOCKING, defaultOwner: P1, repairLevel: HUMAN_REQUIRED}
+  REQUIREMENT_CONFLICT: {severity: HUMAN_REQUIRED, defaultOwner: P1, repairLevel: HUMAN_REQUIRED}
+  REQUIREMENT_AMBIGUOUS: {severity: WARNING, defaultOwner: P1, repairLevel: CONDITIONAL_AUTO_FIX}
+  WORKFLOW_STATE_CONFLICT: {severity: BLOCKING, defaultOwner: P1, repairLevel: HUMAN_REQUIRED}
+  LOCALE_CONSTRAINT_UNKNOWN: {severity: BLOCKING, defaultOwner: P1, repairLevel: HUMAN_REQUIRED}
+  UNMAPPED_REQUIREMENT: {severity: BLOCKING, defaultOwner: P2, repairLevel: CONDITIONAL_AUTO_FIX}
+  CANONICAL_ESCAPE_REQUIRED: {severity: HUMAN_REQUIRED, defaultOwner: P2, repairLevel: HUMAN_REQUIRED}
+  ROLE_CAPABILITY_AMBIGUOUS: {severity: BLOCKING, defaultOwner: P2, repairLevel: HUMAN_REQUIRED}
+  MODULE_MAPPING_CONFLICT: {severity: BLOCKING, defaultOwner: P2, repairLevel: CONDITIONAL_AUTO_FIX}
+  MAPPED_REQUIREMENT_USES_DISABLED_MODULE: {severity: BLOCKING, defaultOwner: P2, repairLevel: SAFE_AUTO_FIX}
+  EXPLICIT_EXCLUSION_CONFLICT: {severity: HUMAN_REQUIRED, defaultOwner: P2, repairLevel: HUMAN_REQUIRED}
+  ROLE_COVERAGE_INCOMPLETE: {severity: BLOCKING, defaultOwner: P2, repairLevel: CONDITIONAL_AUTO_FIX}
+  SUPPORTING_ENTITY_PARENT_INVALID: {severity: BLOCKING, defaultOwner: P2, repairLevel: SAFE_AUTO_FIX}
+  SUPPORTING_ENTITY_UNOWNED: {severity: BLOCKING, defaultOwner: P2, repairLevel: SAFE_AUTO_FIX}
+  ESCAPE_RATIONALE_INCOMPLETE: {severity: BLOCKING, defaultOwner: P2, repairLevel: CONDITIONAL_AUTO_FIX}
+  STATUS_MAPPING_CONFLICT: {severity: BLOCKING, defaultOwner: P2, repairLevel: HUMAN_REQUIRED}
+  DATA_SCOPE_UNRESOLVED: {severity: BLOCKING, defaultOwner: P2, repairLevel: HUMAN_REQUIRED}
+  PRODUCT_PLANNING_LEAK: {severity: BLOCKING, defaultOwner: P2, repairLevel: SAFE_AUTO_FIX}
+  IMPLEMENTATION_LEAK: {severity: BLOCKING, defaultOwner: P2, repairLevel: SAFE_AUTO_FIX}
+  P1_NOT_PASS: {severity: BLOCKING, defaultOwner: P1, repairLevel: HUMAN_REQUIRED}
+  LOW_VISUAL_VARIATION: {severity: WARNING, defaultOwner: P3, repairLevel: CONDITIONAL_AUTO_FIX}
+  PRODUCT_PLAN_SCHEMA_INVALID: {severity: BLOCKING, defaultOwner: P3, repairLevel: SAFE_AUTO_FIX}
+  TERMINOLOGY_UNRESOLVED: {severity: BLOCKING, defaultOwner: P3, repairLevel: HUMAN_REQUIRED}
+  UI_DNA_INVALID: {severity: BLOCKING, defaultOwner: P3, repairLevel: SAFE_AUTO_FIX}
+  UI_DNA_GAP: {severity: HUMAN_REQUIRED, defaultOwner: P3, repairLevel: HUMAN_REQUIRED}
+  ROLE_LANDING_CONFLICT: {severity: BLOCKING, defaultOwner: P3, repairLevel: CONDITIONAL_AUTO_FIX}
+  DEAD_SURFACE_PLAN: {severity: BLOCKING, defaultOwner: P3, repairLevel: CONDITIONAL_AUTO_FIX}
+  DISABLED_MODULE_SURFACE: {severity: BLOCKING, defaultOwner: P3, repairLevel: SAFE_AUTO_FIX}
+  MEDIA_PLAN_INSUFFICIENT: {severity: BLOCKING, defaultOwner: P3, repairLevel: CONDITIONAL_AUTO_FIX}
+  MEDIA_SEMANTIC_REQUIREMENT_MISSING: {severity: BLOCKING, defaultOwner: P3, repairLevel: HUMAN_REQUIRED}
+  GENERATED_MEDIA_PLANNED: {severity: BLOCKING, defaultOwner: P3, repairLevel: SAFE_AUTO_FIX}
+  EXECUTIVE_ANALYTICS_PLAN_MISSING: {severity: BLOCKING, defaultOwner: P3, repairLevel: CONDITIONAL_AUTO_FIX}
+  BUILD_SPEC_INCOMPLETE: {severity: BLOCKING, defaultOwner: P3, repairLevel: SAFE_AUTO_FIX}
+  MEDIA_UNRESOLVED: {severity: WARNING, defaultOwner: P3, repairLevel: HUMAN_REQUIRED}
+  MEDIA_SEMANTIC_MISMATCH: {severity: BLOCKING, defaultOwner: P3, repairLevel: CONDITIONAL_AUTO_FIX}
+  EXECUTION_INPUT_INVALID: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  EXECUTION_UPSTREAM_NOT_PASS: {severity: BLOCKING, defaultOwner: P4, repairLevel: HUMAN_REQUIRED}
+  EXECUTION_SPEC_CONFLICT: {severity: BLOCKING, defaultOwner: P4, repairLevel: HUMAN_REQUIRED}
+  EXECUTION_OUTPUT_UNSAFE: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  EXECUTION_OPERATION_FAILED: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  EXECUTION_DOMAIN_EXTENSION_FAILED: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  EXECUTION_ROLE_POLICY_FAILED: {severity: BLOCKING, defaultOwner: P4, repairLevel: HUMAN_REQUIRED}
+  EXECUTION_UI_DNA_UNSUPPORTED: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  EXECUTION_LOCALIZATION_FAILED: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  EXECUTION_DEMO_DATA_FAILED: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  EXECUTION_MEDIA_UNRESOLVED: {severity: BLOCKING, defaultOwner: P4, repairLevel: HUMAN_REQUIRED}
+  EXECUTION_MEDIA_SEMANTIC_MISMATCH: {severity: BLOCKING, defaultOwner: P4, repairLevel: CONDITIONAL_AUTO_FIX}
+  EXECUTION_ANALYTICS_FAILED: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  EXECUTION_BUILD_FAILED: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  EXECUTION_SMOKE_FAILED: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  EXECUTION_SOURCE_MUTATED: {severity: BLOCKING, defaultOwner: P4, repairLevel: HUMAN_REQUIRED}
+  LOCALIZATION_LEAK: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  EXECUTIVE_CHART_MISSING: {severity: BLOCKING, defaultOwner: P3, repairLevel: CONDITIONAL_AUTO_FIX}
+  BUILD_FAILURE: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  BROKEN_MEDIA_BINDING: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  AUTH_LOGIN_FAILURE: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  IMPLEMENTATION_DEVIATION_UNRECORDED: {severity: WARNING, defaultOwner: P4, repairLevel: CONDITIONAL_AUTO_FIX}
+  ARCHITECTURE_LAYER_COLLAPSE: {severity: BLOCKING, defaultOwner: P4, repairLevel: CONDITIONAL_AUTO_FIX}
+  SCHEMA_INVALID: {severity: BLOCKING, defaultOwner: P5, repairLevel: SAFE_AUTO_FIX}
+  GENERATED_DEMO_IMAGE: {severity: BLOCKING, defaultOwner: P3, repairLevel: SAFE_AUTO_FIX}
+  DOCKER_RUNTIME_FAILURE: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  DEAD_SURFACE: {severity: BLOCKING, defaultOwner: P2, repairLevel: CONDITIONAL_AUTO_FIX}
+  MODULE_RUNTIME_LEAK: {severity: BLOCKING, defaultOwner: P4, repairLevel: SAFE_AUTO_FIX}
+  REPAIR_OWNER_UNRESOLVED: {severity: BLOCKING, defaultOwner: P7, repairLevel: HUMAN_REQUIRED}
+  RETRY_LIMIT_EXCEEDED: {severity: HUMAN_REQUIRED, defaultOwner: P7, repairLevel: HUMAN_REQUIRED}
+  HUMAN_REQUIRED: {severity: HUMAN_REQUIRED, defaultOwner: P8, repairLevel: HUMAN_REQUIRED}
+  HUMAN_ACCEPTANCE_REJECTED: {severity: HUMAN_REQUIRED, defaultOwner: P8, repairLevel: HUMAN_REQUIRED}
+  PRODUCT_REALISM_GAP: {severity: HUMAN_REQUIRED, defaultOwner: P8, repairLevel: HUMAN_REQUIRED}
+  COPY_QUALITY_GAP: {severity: HUMAN_REQUIRED, defaultOwner: P8, repairLevel: HUMAN_REQUIRED}
+  USABILITY_GAP: {severity: HUMAN_REQUIRED, defaultOwner: P8, repairLevel: HUMAN_REQUIRED}
+  DELIVERY_INTERNAL_ARTIFACT_LEAK: {severity: BLOCKING, defaultOwner: P8, repairLevel: SAFE_AUTO_FIX}
+  DELIVERY_RUNTIME_DEPENDENCY_MISSING: {severity: BLOCKING, defaultOwner: P4, repairLevel: CONDITIONAL_AUTO_FIX}
+  DELIVERY_SECRET_FILE_PRESENT: {severity: BLOCKING, defaultOwner: P8, repairLevel: SAFE_AUTO_FIX}
+  DELIVERY_CANONICAL_TERMINOLOGY_LEAK: {severity: BLOCKING, defaultOwner: P8, repairLevel: CONDITIONAL_AUTO_FIX}
+  INVALID_DELIVERY_MANIFEST: {severity: BLOCKING, defaultOwner: P8, repairLevel: SAFE_AUTO_FIX}
+
+repairRouting:
+  MISSING_REQUIREMENT: [P1]
+  REQUIREMENT_CONFLICT: [P1]
+  UNMAPPED_REQUIREMENT: [P2]
+  ROLE_CAPABILITY_AMBIGUOUS: [P2]
+  DEAD_SURFACE: [P2, P4]
+  PRODUCT_PLANNING_LEAK: [P2]
+  IMPLEMENTATION_LEAK: [P2]
+  P1_NOT_PASS: [P1, P2]
+  LOW_VISUAL_VARIATION: [P3]
+  PRODUCT_PLAN_SCHEMA_INVALID: [P3]
+  UI_DNA_INVALID: [P3]
+  UI_DNA_GAP: [P3]
+  ROLE_LANDING_CONFLICT: [P3]
+  DEAD_SURFACE_PLAN: [P3]
+  DISABLED_MODULE_SURFACE: [P3]
+  MEDIA_PLAN_INSUFFICIENT: [P3]
+  MEDIA_SEMANTIC_REQUIREMENT_MISSING: [P3]
+  GENERATED_MEDIA_PLANNED: [P3]
+  EXECUTIVE_ANALYTICS_PLAN_MISSING: [P3]
+  BUILD_SPEC_INCOMPLETE: [P3]
+  MEDIA_SEMANTIC_MISMATCH: [P3, P4]
+  LOCALIZATION_LEAK: [P3, P4]
+  BUILD_FAILURE: [P4]
+  DOCKER_RUNTIME_FAILURE: [P4, P6]
+  AUTH_LOGIN_FAILURE: [P4]
+  BROKEN_MEDIA_BINDING: [P4]
+  EXECUTIVE_CHART_MISSING: [P3, P4]
+  DELIVERY_INTERNAL_ARTIFACT_LEAK: [P8]
+  DELIVERY_RUNTIME_DEPENDENCY_MISSING: [P4, P8]
+  DELIVERY_SECRET_FILE_PRESENT: [P8]
+  DELIVERY_CANONICAL_TERMINOLOGY_LEAK: [P4, P8]
+  INVALID_DELIVERY_MANIFEST: [P4, P8]
+
+deliveryGate:
+  id: CUSTOMER_DELIVERY_READY
+  ownerPhase: P8
+  requiredConditions:
+    - delivery_manifest_valid
+    - prohibited_internal_artifacts_absent
+    - obvious_secret_local_files_absent
+    - runtime_required_files_retained
+    - customer_readme_appropriate
+    - canonical_and_golden_master_leaks_absent
+    - sanitized_project_builds
+    - sanitized_docker_runtime_works_where_applicable

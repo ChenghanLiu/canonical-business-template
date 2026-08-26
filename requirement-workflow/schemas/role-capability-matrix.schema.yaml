@@ -1,0 +1,49 @@
+schema:
+  id: role-capability-matrix
+  version: 1
+  phase: P2
+  invariant: "NO CAPABILITY -> NO SURFACE; ADMIN is not an automatic universal business persona."
+  requiredTopLevel:
+    - schemaVersion
+    - roles
+    - capabilities
+  fields:
+    roles:
+      itemRequired:
+        - id
+        - persona
+        - dataScope
+        - p1RoleId
+        - displayName
+    capabilities:
+      itemRequired:
+        - id
+        - role
+        - capability
+        - polarity
+        - dataScope
+        - canonicalModule
+        - businessOperationIntent
+        - surfaceIntent
+        - routePolicy
+        - visibleSurfaces
+        - routes
+        - actions
+        - apiOperations
+  polarityVocabulary:
+    - ALLOW
+    - DENY
+  dataScopeVocabulary:
+    - OWN
+    - ASSIGNED
+    - ALL
+    - PUBLIC
+    - SCOPED
+  routePolicyVocabulary:
+    - PUBLIC
+    - AUTHENTICATED
+    - ROLE_GUARDED
+    - CAPABILITY_GUARDED
+  disallow:
+    - visibleSurfaceWithoutCapability
+    - automaticAdminBusinessPersonaInheritance

@@ -1,0 +1,76 @@
+schemaVersion: 1
+source: canonical-modules/*/module.yaml
+syncResponsibility: "Keep concise semantics aligned with module manifests when Canonical modules change."
+modules:
+  - id: IDENTITY
+    businessPurpose: "Authentication, users, roles, permissions, profiles."
+    lifecycleSemantics: "Account and access-control lifecycle."
+    typicalActions: [LOGIN, REGISTER, VIEW_PROFILE, UPDATE_PROFILE, ASSIGN_ROLE, ASSIGN_PERMISSION]
+    supportedScopes: [OWN, ALL]
+    dependencies: []
+    extensionSuitability: "custom role presets and profile attributes"
+    incompatibleUseCases: "business workflow execution by itself"
+  - id: CATALOG
+    businessPurpose: "Public/admin managed catalog items and categories."
+    lifecycleSemantics: "List/detail/manage customer-facing resources."
+    typicalActions: [CREATE, VIEW, UPDATE, DELETE, UPLOAD, SET_COVER]
+    supportedScopes: [PUBLIC, SCOPED, ALL]
+    dependencies: [CATEGORY, MEDIA]
+    extensionSuitability: "typed detail tables and domain-specific catalog data"
+    incompatibleUseCases: "stateful appointment/order/task lifecycle"
+  - id: RESERVATION
+    businessPurpose: "Booking, approval, activation, completion, cancellation."
+    lifecycleSemantics: "Request/booking lifecycle with status transitions."
+    typicalActions: [CREATE, APPROVE, REJECT, ACTIVATE, COMPLETE, CANCEL]
+    supportedScopes: [OWN, ASSIGNED, ALL, SCOPED]
+    dependencies: [IDENTITY, CATALOG, NOTIFICATION_IN_APP]
+    extensionSuitability: "appointment details, selected supporting entity, result record links"
+    incompatibleUseCases: "payment settlement or unrelated long-running job queues"
+  - id: TASK
+    businessPurpose: "Assigned operational work."
+    lifecycleSemantics: "Create, assign, start, note, complete, cancel assigned work."
+    typicalActions: [CREATE, ASSIGN, START, ADD_NOTE, COMPLETE, CANCEL]
+    supportedScopes: [ASSIGNED, ALL]
+    dependencies: [IDENTITY, MEDIA, NOTIFICATION_IN_APP]
+    extensionSuitability: "typed task detail/result fields"
+    incompatibleUseCases: "simple customer booking when reservation lifecycle is enough"
+  - id: CONTENT
+    businessPurpose: "Announcements and banners."
+    lifecycleSemantics: "Draft/publish/disable public content."
+    typicalActions: [CREATE, VIEW, UPDATE, DELETE, PUBLISH]
+    supportedScopes: [PUBLIC, ALL]
+    dependencies: [MEDIA]
+    extensionSuitability: "content placement and category strategy"
+    incompatibleUseCases: "private transactional notifications"
+  - id: FEEDBACK
+    businessPurpose: "Customer feedback and staff/admin replies."
+    lifecycleSemantics: "Submit, reply, resolve, close feedback."
+    typicalActions: [CREATE, VIEW, REPLY, UPDATE, CLOSE]
+    supportedScopes: [OWN, ALL, SCOPED]
+    dependencies: [IDENTITY, MEDIA, NOTIFICATION_IN_APP]
+    extensionSuitability: "customer-specific feedback categories"
+    incompatibleUseCases: "forum-style community discussion"
+  - id: NOTIFICATION_IN_APP
+    businessPurpose: "In-app notifications."
+    lifecycleSemantics: "Create/list/read notification messages."
+    typicalActions: [CREATE_ADMIN, LIST_OWN, MARK_READ, MARK_ALL_READ]
+    supportedScopes: [OWN, ALL]
+    dependencies: [IDENTITY]
+    extensionSuitability: "notification producer hooks"
+    incompatibleUseCases: "SMS/email/external notification guarantees"
+  - id: MEDIA
+    businessPurpose: "Upload, bind, preview, replace, and render media assets."
+    lifecycleSemantics: "Media asset lifecycle and owner binding."
+    typicalActions: [UPLOAD, LIST, PREVIEW, DELETE, REPLACE, SET_COVER]
+    supportedScopes: [OWN, SCOPED, ALL]
+    dependencies: [IDENTITY]
+    extensionSuitability: "owner authorization and media slots"
+    incompatibleUseCases: "AI generation policy decisions"
+  - id: DASHBOARD
+    businessPurpose: "Role dashboards, KPI cards, and backend-driven charts."
+    lifecycleSemantics: "Read-only analytics presentation over existing data."
+    typicalActions: [VIEW]
+    supportedScopes: [ALL, ASSIGNED, OWN]
+    dependencies: [IDENTITY]
+    extensionSuitability: "customer metrics provider"
+    incompatibleUseCases: "hard-coded frontend datasets"

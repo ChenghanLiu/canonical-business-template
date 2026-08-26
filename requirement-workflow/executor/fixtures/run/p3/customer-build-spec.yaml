@@ -1,0 +1,65 @@
+schemaVersion: 1
+sources:
+  customerRequirements: ../p1/customer-requirements.yaml
+  canonicalMapping: ../p2/canonical-mapping.yaml
+  roleCapabilityMatrix: ../p2/role-capability-matrix.yaml
+  productPlan: product-plan.yaml
+  moduleSelection: ../p2/module-selection.yaml
+  domainExtensionPlan: ../p2/domain-extension-plan.yaml
+executableDecisions:
+  - id: DEC-LOCALE
+    sourceRequirementIds: [REQ-LOC-001]
+    decision: Use zh-CN customer-facing language.
+    ownerPhase: P3
+  - id: DEC-UI-DNA
+    sourceRequirementIds: [REQ-UI-001]
+    decision: Use scientific institutional UI DNA.
+    ownerPhase: P3
+modules:
+  - id: CATALOG
+    status: ENABLED
+  - id: RESERVATION
+    status: DISABLED
+  - id: DASHBOARD
+    status: ENABLED
+roles:
+  - id: MEMBER
+    landingRoute: /catalog
+  - id: ADMIN
+    landingRoute: /admin/dashboard
+routes:
+  - path: /catalog
+    module: CATALOG
+    visibleToRoles: [VISITOR, MEMBER]
+  - path: /reservations
+    module: RESERVATION
+    visibleToRoles: [MEMBER]
+  - path: /admin/dashboard
+    module: DASHBOARD
+    visibleToRoles: [ADMIN]
+terminology:
+  - canonical: Resource
+    customerTerm: 设备
+uiDna:
+  preset: SCIENTIFIC_INSTITUTIONAL
+  palette: SCIENTIFIC_BLUE
+  homepageArchetype: INSTITUTIONAL
+  heroArchetype: FULL_BLEED_MEDIA
+  listingArchetype: SEARCH_DIRECTORY
+  detailArchetype: TECHNICAL_DETAIL
+  authArchetype: SPLIT_MEDIA
+  mediaIntensity: HIGH
+demoData:
+  accountsRequired: true
+  entities: [CalibrationAsset]
+media:
+  generatedSyntheticImages: 0
+  semanticRelevanceGate: MEDIA_SEMANTIC_RELEVANCE
+analytics:
+  executiveDashboardRequired: true
+validationPlan:
+  static: [schema, localization, demo-media, conversion-validator]
+  runtime: [backend-tests, package, frontend-build, docker, smoke]
+delivery:
+  manifest: delivery-manifest.yaml
+  mode: DEMO_SHOWCASE

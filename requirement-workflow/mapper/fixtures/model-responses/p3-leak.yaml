@@ -1,0 +1,21 @@
+canonicalMapping:
+  schemaVersion: 1
+  requirementSource: {artifact: customer-requirements.yaml, p1StatusRequired: PASS}
+  modules:
+    - {id: order, canonicalModule: ORDER, status: ENABLED}
+  requirementMappings:
+    - {mappingId: MAP-REQ-ORDER-001, requirementId: REQ-ORDER-001, classification: DIRECT_REUSE, canonicalModule: ORDER, implementationOwner: ORDER, rationale: Use WARM_MARKETPLACE with VISUAL_GRID and SPLIT_MEDIA, actions: [ORDER_CREATE_SELF], dataScope: OWN}
+  roleMatrixRef: role-capability-matrix.yaml
+roleCapabilityMatrix:
+  schemaVersion: 1
+  roles:
+    - {id: CUSTOMER, persona: customer, dataScope: OWN}
+  capabilities:
+    - {id: RCM-001, role: CUSTOMER, capability: CAP-ORDER-CREATE, polarity: ALLOW, dataScope: OWN, canonicalModule: ORDER, businessOperationIntent: create, surfaceIntent: [My Orders], visibleSurfaces: [My Orders], routePolicy: CAPABILITY_GUARDED, routes: [], actions: [ORDER_CREATE_SELF], apiOperations: []}
+moduleSelection:
+  schemaVersion: 1
+  modules:
+    - {module: ORDER, status: ENABLED, reason: order}
+domainExtensionPlan: {schemaVersion: 1, extensions: []}
+canonicalEscapePlan: {schemaVersion: 1, escapes: []}
+

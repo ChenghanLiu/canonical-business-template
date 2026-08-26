@@ -1,0 +1,45 @@
+plannedFullFidelityFlow:
+  - P7 applies bounded customer-code repair attempt.
+  - P7 refreshes or verifies the current customer runtime for the patch.
+  - P7 invokes the authoritative P6 BrowserSample collector for each original role/route/viewport/check context.
+  - P6 returns a normalized BrowserSample with sampleCollector=P6_BROWSER_SAMPLE_PIPELINE.
+  - P7 runs the requested P6 CheckDefinition through single_check_replay against that sample.
+  - KEEP is allowed only when build safety, target checks, regression guard, and all required full-fidelity checks pass.
+actualV15Flow:
+  - P7 applied bounded customer-code repair attempts.
+  - P7 planned 12 full-fidelity fresh evidence contexts.
+  - P7 did not invoke a live P6 BrowserSample collector.
+  - P7 synthesized CURRENT_RUNTIME_SOURCE_COMPATIBILITY diagnostic pages from source text.
+  - P7 rejected those diagnostics with FULL_FIDELITY_SAMPLE_REQUIRED.
+  - Full-Fidelity Samples Collected remained 0.
+  - Single Checks Executed From Full-Fidelity Samples remained 0.
+missingInvocationEdge:
+  from: requirement-workflow/repair/repair_agent.py::capture_fresh_evidence_for_context
+  to: requirement-workflow/visual-validator/visual_qa_agent.py::collect_live_browser_sample
+  description: V1.5 had P6 sample normalization and single_check_replay, but P7 never crossed into a callable live collector before replay.
+requiredInputs:
+  - base_url
+  - backend_url
+  - role
+  - route
+  - viewport
+  - auth_context for non-anonymous roles
+  - checkId and original check context
+  - output_dir
+  - repairGroupId
+  - attemptId
+  - sourcePatchHash
+  - current asset identity
+availableInputs:
+  - role/route/viewport/checkId from P6 finding evidence and repair handoff
+  - demo accounts from P4 role-materialization evidence
+  - frontendUrl from P4 runtime policy evidence
+  - backend URL derivable from runtime evidence or frontend URL
+  - repairGroupId/attemptId/sourcePatchHash from P7 attempt state
+  - source asset hash identity from customer allowed paths
+missingInputs:
+  - no callable collector was exposed to P7 in V1.5
+  - no P7 base-url/account/collector plumbing existed in V1.5
+  - no collector invocation counters existed in V1.5
+rootCause: P7 V1.5 hardened evidence acceptance but stopped at source-compatibility diagnostic capture. The authoritative P6 BrowserSample path existed only as evidence normalization plus single-check replay, not as a P7-callable live sample collection edge.
+confidence: HIGH

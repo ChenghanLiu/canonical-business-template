@@ -1,0 +1,9 @@
+schemaVersion: 1
+delivery:
+  mode: UNKNOWN_MODE
+  outputStrategy: COPY_STAGING
+artifacts:
+  - path: README.md
+    classification: NOT_A_CLASS
+    include: maybe
+    reason: Invalid fixture.

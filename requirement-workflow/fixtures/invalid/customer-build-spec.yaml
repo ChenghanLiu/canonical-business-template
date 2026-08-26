@@ -1,0 +1,27 @@
+schemaVersion: 1
+sources:
+  customerRequirements: customer-requirements.yaml
+  canonicalMapping: canonical-mapping.yaml
+  roleCapabilityMatrix: role-capability-matrix.yaml
+  productPlan: product-plan.yaml
+executableDecisions:
+  - id: BAD-DEC-001
+    sourceRequirementIds: [REQ-RENTAL-001]
+    decision: Invalid fixture decision.
+    ownerPhase: P2
+modules:
+  - id: reservation-generic
+    status: DISABLED
+roles:
+  - id: MEMBER
+    landingRoute: /reservations
+routes:
+  - path: /reservations
+    module: reservation-generic
+    visibleToRoles: [MEMBER]
+demoData: {}
+media:
+  generatedSyntheticImages: 0
+  semanticRelevanceGate: MEDIA_SEMANTIC_RELEVANCE
+validationPlan: {}
+

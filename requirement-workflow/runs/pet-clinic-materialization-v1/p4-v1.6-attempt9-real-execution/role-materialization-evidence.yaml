@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.6",
+  "authEntryPolicy": "AUTH_FIRST",
+  "authEntryMaterialized": true,
+  "roleSeedMigrationVersion": 37,
+  "roleSeedMigrationPath": "backend/src/main/resources/db/migration/V37__customer_role_identity.sql",
+  "frontendPolicyPath": "frontend/src/config/generatedRolePolicy.ts",
+  "roles": [
+    {
+      "plannedRoleId": "OWNER",
+      "p1RoleId": "P1ROLE-ITEM",
+      "p2RoleId": "OWNER",
+      "displayName": "宠物主人",
+      "technicalRoleId": "OWNER",
+      "runtimeRoleId": "OWNER",
+      "personaType": "customer",
+      "dataScope": "OWN",
+      "dataScopes": [
+        "ASSIGNED",
+        "OWN",
+        "SCOPED"
+      ],
+      "capabilities": [
+        "CAP-FUNC-004",
+        "CAP-FUNC-005",
+        "CAP-FUNC-006",
+        "CAP-FUNC-010"
+      ],
+      "negativeCapabilities": [
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY"
+      ],
+      "runtimePermissions": [
+        "BOOKING_CREATE",
+        "BOOKING_READ_OWN",
+        "FEEDBACK_CREATE",
+        "FORUM_POST",
+        "NOTIFICATION_READ_OWN",
+        "ORDER_CREATE",
+        "RENTAL_CREATE",
+        "RESOURCE_READ",
+        "REVIEW_CREATE_OWN",
+        "WALLET_USE"
+      ],
+      "landingArchetype": "ACCOUNT_CENTER",
+      "landing": "ACCOUNT_CENTER",
+      "landingRoute": "/account",
+      "landingRouteExists": true,
+      "workspace": "account",
+      "surfaceGroups": [
+        "Identity Surface",
+        "Reservation Surface"
+      ],
+      "authorizationBindings": [
+        {
+          "authority": "ROLE_OWNER"
+        }
+      ],
+      "demoAccountRequired": true,
+      "demoAccount": {
+        "username": "owner1",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "宠物主人",
+        "role": "OWNER"
+      },
+      "loginVerified": "PROJECTED_STATIC",
+      "collapseStatus": "PRESERVED",
+      "materializationStatus": "COMPLETE_EVIDENCE"
+    },
+    {
+      "plannedRoleId": "VET",
+      "p1RoleId": "P1ROLE-ITEM",
+      "p2RoleId": "VET",
+      "displayName": "兽医",
+      "technicalRoleId": "VET",
+      "runtimeRoleId": "VET",
+      "personaType": "customer",
+      "dataScope": "OWN",
+      "dataScopes": [],
+      "capabilities": [],
+      "negativeCapabilities": [],
+      "runtimePermissions": [
+        "CATEGORY_READ",
+        "NOTIFICATION_READ_OWN",
+        "RESOURCE_READ",
+        "TASK_COMPLETE_ASSIGNED",
+        "TASK_READ_ASSIGNED",
+        "TASK_START_ASSIGNED"
+      ],
+      "landingArchetype": "PERSONAL_WORKSPACE",
+      "landing": "PERSONAL_WORKSPACE",
+      "landingRoute": "/tasks",
+      "landingRouteExists": true,
+      "workspace": "worker",
+      "surfaceGroups": [],
+      "authorizationBindings": [
+        {
+          "authority": "ROLE_VET"
+        }
+      ],
+      "demoAccountRequired": true,
+      "demoAccount": {
+        "username": "vet1",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "兽医",
+        "role": "VET"
+      },
+      "loginVerified": "PROJECTED_STATIC",
+      "collapseStatus": "PRESERVED",
+      "materializationStatus": "COMPLETE_EVIDENCE"
+    },
+    {
+      "plannedRoleId": "RECEPTION",
+      "p1RoleId": "P1ROLE-ITEM",
+      "p2RoleId": "RECEPTION",
+      "displayName": "前台",
+      "technicalRoleId": "RECEPTION",
+      "runtimeRoleId": "RECEPTION",
+      "personaType": "customer",
+      "dataScope": "OWN",
+      "dataScopes": [],
+      "capabilities": [],
+      "negativeCapabilities": [],
+      "runtimePermissions": [
+        "ANNOUNCEMENT_MANAGE",
+        "BANNER_MANAGE",
+        "BOOKING_APPROVE",
+        "BOOKING_READ_ALL",
+        "CATEGORY_READ",
+        "DASHBOARD_READ",
+        "FEEDBACK_MANAGE",
+        "MEDIA_MANAGE",
+        "ORDER_MANAGE",
+        "RENTAL_MANAGE",
+        "RESOURCE_READ",
+        "REVIEW_MODERATE",
+        "TASK_MANAGE",
+        "TASK_READ_ALL",
+        "USER_READ"
+      ],
+      "landingArchetype": "OPERATIONAL",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/admin",
+      "landingRouteExists": true,
+      "workspace": "operations",
+      "surfaceGroups": [],
+      "authorizationBindings": [
+        {
+          "authority": "ROLE_RECEPTION"
+        }
+      ],
+      "demoAccountRequired": true,
+      "demoAccount": {
+        "username": "reception1",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "前台",
+        "role": "RECEPTION"
+      },
+      "loginVerified": "PROJECTED_STATIC",
+      "collapseStatus": "PRESERVED",
+      "materializationStatus": "COMPLETE_EVIDENCE"
+    },
+    {
+      "plannedRoleId": "ADMIN",
+      "p1RoleId": "P1ROLE-ITEM",
+      "p2RoleId": "ADMIN",
+      "displayName": "系统管理员",
+      "technicalRoleId": "ADMIN",
+      "runtimeRoleId": "ADMIN",
+      "personaType": "admin",
+      "dataScope": "ALL",
+      "dataScopes": [
+        "OWN",
+        "SCOPED"
+      ],
+      "capabilities": [
+        "CAP-FUNC-001",
+        "CAP-FUNC-002",
+        "CAP-FUNC-003",
+        "CAP-FUNC-007",
+        "CAP-FUNC-008",
+        "CAP-FUNC-009",
+        "CAP-FUNC-011",
+        "CAP-FUNC-012",
+        "CAP-FUNC-013",
+        "CAP-FUNC-014",
+        "CAP-FUNC-015",
+        "CAP-FUNC-016"
+      ],
+      "negativeCapabilities": [
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY"
+      ],
+      "runtimePermissions": [
+        "ANNOUNCEMENT_MANAGE",
+        "BANNER_MANAGE",
+        "BOOKING_APPROVE",
+        "BOOKING_CREATE",
+        "BOOKING_READ_ALL",
+        "BOOKING_READ_OWN",
+        "CATEGORY_MANAGE",
+        "CATEGORY_READ",
+        "DASHBOARD_READ",
+        "FEEDBACK_MANAGE",
+        "FORUM_MODERATE",
+        "MEDIA_MANAGE",
+        "ORDER_MANAGE",
+        "RENTAL_MANAGE",
+        "RESOURCE_MANAGE",
+        "RESOURCE_READ",
+        "REVIEW_MODERATE",
+        "TASK_ASSIGN",
+        "TASK_CANCEL",
+        "TASK_CREATE",
+        "TASK_MANAGE",
+        "TASK_READ_ALL",
+        "USER_MANAGE",
+        "USER_READ"
+      ],
+      "landingArchetype": "EXECUTIVE",
+      "landing": "EXECUTIVE",
+      "landingRoute": "/admin",
+      "landingRouteExists": true,
+      "workspace": "admin",
+      "surfaceGroups": [
+        "Catalog Detail",
+        "Catalog Listing",
+        "Media Surface",
+        "Reservation Surface"
+      ],
+      "authorizationBindings": [
+        {
+          "authority": "ROLE_ADMIN"
+        }
+      ],
+      "demoAccountRequired": true,
+      "demoAccount": {
+        "username": "admin1",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "系统管理员",
+        "role": "ADMIN"
+      },
+      "loginVerified": "PROJECTED_STATIC",
+      "collapseStatus": "PRESERVED",
+      "materializationStatus": "COMPLETE_EVIDENCE"
+    }
+  ],
+  "metrics": {
+    "explicitRolesPlanned": 4,
+    "explicitRolesMaterialized": 4,
+    "explicitRuntimeRoleCoverage": 1.0,
+    "runtimeRoleCollapses": 0,
+    "unapprovedRuntimeRoleCollapseCount": 0,
+    "demoRolesRequired": 4,
+    "demoRolesWithWorkingAccounts": 4,
+    "demoRoleAccountCoverage": 1.0,
+    "rolesWithPlannedLanding": 4,
+    "rolesWithMaterializedLanding": 4,
+    "roleLandingMaterializationCoverage": 1.0,
+    "roleSurfacesPlanned": 6,
+    "roleSurfacesMaterialized": 6,
+    "roleSurfaceCoverage": 1.0,
+    "deadSurfacePlanCount": 0
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "roles": [
+    {
+      "id": "VISITOR",
+      "label": "Visitor",
+      "source": "fixture"
+    },
+    {
+      "id": "MEMBER",
+      "label": "Member",
+      "source": "fixture"
+    },
+    {
+      "id": "ADMIN",
+      "label": "Admin",
+      "source": "fixture"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-CATALOG-VIEW",
+      "role": "VISITOR",
+      "capability": "CATALOG_VIEW",
+      "entity": "CatalogItem",
+      "polarity": "ALLOW",
+      "dataScope": "PUBLIC",
+      "visibleSurfaces": [
+        "/catalog"
+      ],
+      "sourceRequirementIds": [
+        "REQ-CAT-001"
+      ]
+    },
+    {
+      "id": "CAP-MEMBER-CATALOG",
+      "role": "MEMBER",
+      "capability": "CATALOG_VIEW",
+      "entity": "CatalogItem",
+      "polarity": "ALLOW",
+      "dataScope": "PUBLIC",
+      "visibleSurfaces": [
+        "/catalog"
+      ],
+      "sourceRequirementIds": [
+        "REQ-CAT-001"
+      ]
+    },
+    {
+      "id": "CAP-ADMIN-ORDER-DENY",
+      "role": "ADMIN",
+      "capability": "ORDER_CREATE_SELF",
+      "entity": "Order",
+      "polarity": "DENY",
+      "dataScope": "ALL",
+      "visibleSurfaces": [],
+      "sourceRequirementIds": [
+        "REQ-RBAC-001"
+      ]
+    }
+  ]
+}

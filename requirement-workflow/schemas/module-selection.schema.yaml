@@ -1,0 +1,19 @@
+schema:
+  id: module-selection
+  version: 1
+  phase: P2
+  purpose: "Explicit Canonical module enablement classification for a mapped customer system."
+  requiredTopLevel:
+    - schemaVersion
+    - modules
+  statusVocabulary:
+    - ENABLED
+    - DISABLED
+    - NOT_APPLICABLE
+  fields:
+    modules:
+      itemRequired:
+        - module
+        - status
+        - reason
+

@@ -1,0 +1,136 @@
+disk:
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   228Gi   202Gi   2.2Gi    99%    3.1M   23M   12%   /System/Volumes/Data
+/dev/disk3s5   228Gi   202Gi   2.2Gi    99%    3.1M   23M   12%   /System/Volumes/Data
+docker:
+Docker version 28.3.3, build 980b856
+containers:
+NAMES                                    STATUS                 PORTS
+canonical_business_template-frontend-1   Up 7 hours             0.0.0.0:8094->80/tcp, [::]:8094->80/tcp
+canonical_business_template-backend-1    Up 7 hours (healthy)   0.0.0.0:8093->8080/tcp, [::]:8093->8080/tcp
+canonical_business_template-mysql-1      Up 7 hours (healthy)   3306/tcp, 33060/tcp
+wine_shop_mysql                          Up 8 hours             0.0.0.0:3306->3306/tcp, [::]:3306->3306/tcp
+food_retail_frontend                     Up 8 hours             0.0.0.0:5173->80/tcp, [::]:5173->80/tcp
+food_retail_redis                        Up 8 hours             0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+pet_system_backend                       Up 8 hours             0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+source-control:
+ M backend/src/test/java/com/example/ops/model/TemplateIntegrationTest.java
+ M frontend/src/api/http.ts
+ M frontend/src/appMeta.ts
+ M frontend/src/config/surfacePolicy.ts
+ M frontend/src/locales/en-US.ts
+ M frontend/src/locales/zh-CN.ts
+ M frontend/src/main.ts
+ M frontend/src/router/index.ts
+ M frontend/src/stores/auth.ts
+ M frontend/src/views/LoginView.vue
+ D reports/browser-qa/catalog-1280x720.png
+ D reports/browser-qa/chrome-profile-1440/ActorSafetyLists/9.5220.3721/_metadata/verified_contents.json
+ D reports/browser-qa/chrome-profile-1440/ActorSafetyLists/9.5220.3721/listdata.json
+ D reports/browser-qa/chrome-profile-1440/ActorSafetyLists/9.5220.3721/manifest.json
+ D reports/browser-qa/chrome-profile-1440/AmountExtractionHeuristicRegexes/4/_metadata/verified_contents.json
+ D reports/browser-qa/chrome-profile-1440/AmountExtractionHeuristicRegexes/4/heuristic_regexes.binarypb
+ D reports/browser-qa/chrome-profile-1440/AmountExtractionHeuristicRegexes/4/manifest.json
+ D reports/browser-qa/chrome-profile-1440/CaptchaProviders/8.5419.4434/_metadata/verified_contents.json
+ D reports/browser-qa/chrome-profile-1440/CaptchaProviders/8.5419.4434/captcha_providers.json
+ D reports/browser-qa/chrome-profile-1440/CaptchaProviders/8.5419.4434/manifest.json
+ D reports/browser-qa/chrome-profile-1440/CertificateRevocation/10733/LICENSE
+ D reports/browser-qa/chrome-profile-1440/CertificateRevocation/10733/_metadata/verified_contents.json
+ D reports/browser-qa/chrome-profile-1440/CertificateRevocation/10733/crl-set
+ D reports/browser-qa/chrome-profile-1440/CertificateRevocation/10733/manifest.json
+ D reports/browser-qa/chrome-profile-1440/ChromeFeatureState
+ D "reports/browser-qa/chrome-profile-1440/Consent To Send Stats"
+ D "reports/browser-qa/chrome-profile-1440/Crowd Deny/2026.8.20.61/Preload Data"
+ D "reports/browser-qa/chrome-profile-1440/Crowd Deny/2026.8.20.61/_metadata/verified_contents.json"
+ D "reports/browser-qa/chrome-profile-1440/Crowd Deny/2026.8.20.61/manifest.json"
+ D "reports/browser-qa/chrome-profile-1440/Default/Account Web Data"
+ D "reports/browser-qa/chrome-profile-1440/Default/Account Web Data-journal"
+ D "reports/browser-qa/chrome-profile-1440/Default/Affiliation Database"
+ D "reports/browser-qa/chrome-profile-1440/Default/Affiliation Database-journal"
+ D reports/browser-qa/chrome-profile-1440/Default/AutofillAiModelCache/LOCK
+ D reports/browser-qa/chrome-profile-1440/Default/AutofillAiModelCache/LOG
+ D reports/browser-qa/chrome-profile-1440/Default/AutofillStrikeDatabase/LOCK
+ D reports/browser-qa/chrome-profile-1440/Default/AutofillStrikeDatabase/LOG
+ D reports/browser-qa/chrome-profile-1440/Default/BookmarkMergedSurfaceOrdering
+ D reports/browser-qa/chrome-profile-1440/Default/BrowsingTopicsSiteData
+ D reports/browser-qa/chrome-profile-1440/Default/BrowsingTopicsSiteData-journal
+ D reports/browser-qa/chrome-profile-1440/Default/BrowsingTopicsState
+ D reports/browser-qa/chrome-profile-1440/Default/BudgetDatabase/LOCK
+ D reports/browser-qa/chrome-profile-1440/Default/BudgetDatabase/LOG
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/Cache_Data/348bb3a6f203b83f_0
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/Cache_Data/42dddf601a3c0efd_0
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/Cache_Data/88ea3f9c47363d07_0
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/Cache_Data/937e85321de299f5_0
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/Cache_Data/9471b3eff63b30c6_0
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/Cache_Data/afff0e43dcdbbeea_0
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/Cache_Data/d354e35c0a99cc6a_0
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/Cache_Data/d83257e62b4e93c2_0
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/Cache_Data/df04469271d9f4e9_0
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/Cache_Data/index
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/Cache_Data/index-dir/the-real-index
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/No_Vary_Search/journal.baj
+ D reports/browser-qa/chrome-profile-1440/Default/Cache/No_Vary_Search/snapshot.baf
+ D reports/browser-qa/chrome-profile-1440/Default/ClientCertificates/LOCK
+ D reports/browser-qa/chrome-profile-1440/Default/ClientCertificates/LOG
+ D "reports/browser-qa/chrome-profile-1440/Default/Code Cache/js/42be02c2d25669d5_0"
+ D "reports/browser-qa/chrome-profile-1440/Default/Code Cache/js/ba678a2fbd8c358c_0"
+ D "reports/browser-qa/chrome-profile-1440/Default/Code Cache/js/index"
+ D "reports/browser-qa/chrome-profile-1440/Default/Code Cache/js/index-dir/the-real-index"
+ D "reports/browser-qa/chrome-profile-1440/Default/Code Cache/wasm/index"
+ D "reports/browser-qa/chrome-profile-1440/Default/Code Cache/wasm/index-dir/the-real-index"
+ D reports/browser-qa/chrome-profile-1440/Default/Cookies
+ D reports/browser-qa/chrome-profile-1440/Default/Cookies-journal
+ D reports/browser-qa/chrome-profile-1440/Default/DIPS
+ D reports/browser-qa/chrome-profile-1440/Default/DawnGraphiteCache/data_0
+ D reports/browser-qa/chrome-profile-1440/Default/DawnGraphiteCache/data_1
+ D reports/browser-qa/chrome-profile-1440/Default/DawnGraphiteCache/data_2
+ D reports/browser-qa/chrome-profile-1440/Default/DawnGraphiteCache/data_3
+ D reports/browser-qa/chrome-profile-1440/Default/DawnGraphiteCache/index
+ D reports/browser-qa/chrome-profile-1440/Default/DawnWebGPUCache/data_0
+ D reports/browser-qa/chrome-profile-1440/Default/DawnWebGPUCache/data_1
+ D reports/browser-qa/chrome-profile-1440/Default/DawnWebGPUCache/data_2
+ D reports/browser-qa/chrome-profile-1440/Default/DawnWebGPUCache/data_3
+ D reports/browser-qa/chrome-profile-1440/Default/DawnWebGPUCache/index
+ D "reports/browser-qa/chrome-profile-1440/Default/Extension Rules/CURRENT"
+ D "reports/browser-qa/chrome-profile-1440/Default/Extension Rules/LOCK"
+ D "reports/browser-qa/chrome-profile-1440/Default/Extension Rules/LOG"
+ D "reports/browser-qa/chrome-profile-1440/Default/Extension Rules/MANIFEST-000001"
+ D "reports/browser-qa/chrome-profile-1440/Default/Extension Scripts/CURRENT"
+ D "reports/browser-qa/chrome-profile-1440/Default/Extension Scripts/LOCK"
+ D "reports/browser-qa/chrome-profile-1440/Default/Extension Scripts/LOG"
+ D "reports/browser-qa/chrome-profile-1440/Default/Extension Scripts/MANIFEST-000001"
+ D "reports/browser-qa/chrome-profile-1440/Default/Extension State/CURRENT"
+ D "reports/browser-qa/chrome-profile-1440/Default/Extension State/LOCK"
+ D "reports/browser-qa/chrome-profile-1440/Default/Extension State/LOG"
+ D "reports/browser-qa/chrome-profile-1440/Default/Extension State/MANIFEST-000001"
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/bg/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/ca/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/cs/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/da/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/de/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/el/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/en/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/en_GB/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/es/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/es_419/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/et/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/fi/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/fil/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/fr/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/hi/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/hr/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/hu/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/id/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/it/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/ja/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/ko/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/lt/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/lv/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/nb/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/nl/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/pl/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/pt_BR/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/pt_PT/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/ro/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/ru/messages.json
+ D reports/browser-qa/chrome-profile-1440/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/_locales/sk/messages.json

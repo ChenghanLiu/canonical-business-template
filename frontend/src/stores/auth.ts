@@ -22,7 +22,8 @@ export const useAuthStore = defineStore('auth', {
   },
   actions: {
     async login(username: string, password: string) {
-      const res = await http.post<any, { success: boolean; data: { token: string; user: CurrentUser } }>('/api/auth/login', { username, password })
+      this.logout()
+      const res = await http.post<any, { success: boolean; data: { token: string; user: CurrentUser } }>('/api/auth/login', { username, password }, { authContext: 'LOGIN_CREDENTIAL_SUBMISSION' } as any)
       this.token = res.data.token
       this.user = res.data.user
       localStorage.setItem('ops_token', this.token)

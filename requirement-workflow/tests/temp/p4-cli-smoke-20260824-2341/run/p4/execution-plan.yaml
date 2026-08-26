@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "workflowVersion": "1",
+  "executorVersion": "1",
+  "phase": "P4",
+  "dryRun": false,
+  "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/executor/fixtures/source-template",
+  "output": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/tests/temp/p4-cli-smoke-20260824-2341/customer",
+  "operationCategories": [
+    "COPY_TEMPLATE",
+    "APPLY_PROJECT_IDENTITY",
+    "APPLY_LOCALE",
+    "APPLY_TERMINOLOGY",
+    "CONFIGURE_MODULE",
+    "CONFIGURE_ROLE_CAPABILITY",
+    "MATERIALIZE_DOMAIN_EXTENSION",
+    "MATERIALIZE_SUPPORTING_ENTITY",
+    "APPLY_UI_DNA",
+    "CONFIGURE_NAVIGATION",
+    "CONFIGURE_ROLE_LANDING",
+    "CONFIGURE_ANALYTICS",
+    "SEED_DEMO_DATA",
+    "ACQUIRE_DEMO_MEDIA",
+    "CONFIGURE_ENTRY_BEHAVIOR",
+    "UPDATE_CUSTOMER_DOCUMENTATION",
+    "BUILD_BACKEND",
+    "BUILD_FRONTEND",
+    "BUILD_DOCKER",
+    "RUN_SMOKE"
+  ],
+  "operations": [
+    {
+      "id": "OP-001",
+      "type": "COPY_TEMPLATE",
+      "target": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/tests/temp/p4-cli-smoke-20260824-2341/customer",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "canonical-template-source",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-002",
+      "type": "APPLY_PROJECT_IDENTITY",
+      "target": "CUSTOMER_PRODUCT.md",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-003",
+      "type": "APPLY_LOCALE",
+      "target": "config/customer-locale.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-004",
+      "type": "APPLY_TERMINOLOGY",
+      "target": "config/terminology.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-005",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-006",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-007",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-008",
+      "type": "CONFIGURE_ROLE_CAPABILITY",
+      "target": "config/role-capabilities.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "role-capability-matrix.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-009",
+      "type": "MATERIALIZE_DOMAIN_EXTENSION",
+      "target": "backend/domain-extensions/lab_asset_calibration.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "domain-extension-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-010",
+      "type": "MATERIALIZE_SUPPORTING_ENTITY",
+      "target": "backend/domain-extensions/supporting-entities.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "domain-extension-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-011",
+      "type": "APPLY_UI_DNA",
+      "target": "config/ui-dna.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-012",
+      "type": "CONFIGURE_NAVIGATION",
+      "target": "config/navigation.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-013",
+      "type": "CONFIGURE_ROLE_LANDING",
+      "target": "config/role-landings.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-014",
+      "type": "CONFIGURE_ANALYTICS",
+      "target": "config/analytics.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-015",
+      "type": "SEED_DEMO_DATA",
+      "target": "config/demo-data.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-016",
+      "type": "ACQUIRE_DEMO_MEDIA",
+      "target": "demo-assets/media",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": "fixture-media"
+    },
+    {
+      "id": "OP-017",
+      "type": "CONFIGURE_ENTRY_BEHAVIOR",
+      "target": "config/entry.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    },
+    {
+      "id": "OP-018",
+      "type": "UPDATE_CUSTOMER_DOCUMENTATION",
+      "target": "README.md",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null
+    }
+  ]
+}

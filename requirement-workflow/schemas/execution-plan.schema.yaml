@@ -1,0 +1,23 @@
+schema:
+  id: execution-plan
+  version: 1
+  phase: P4
+  purpose: "Deterministic P4 operation plan produced before customer project materialization."
+  requiredTopLevel:
+    - schemaVersion
+    - workflowVersion
+    - executorVersion
+    - phase
+    - dryRun
+    - source
+    - output
+    - operationCategories
+    - operations
+  fields:
+    operations:
+      itemRequired:
+        - id
+        - type
+        - traceability
+        - deterministic
+        - aiAssisted

@@ -1,4 +1,5 @@
 import type { CurrentUser } from '../stores/auth'
+import { generatedRoleLandings } from './generatedRolePolicy'
 
 export type SurfaceCapability =
   | 'account.center.view'
@@ -91,6 +92,8 @@ export function canSurface(auth: AuthSurface, capability?: SurfaceCapability) {
 }
 
 export function workspaceKind(auth: AuthSurface): WorkspaceKind {
+  const generated = generatedLandingFor(auth)
+  if (generated) return generated.workspace
   if (canSurface(auth, 'admin.dashboard.view') && canSurface(auth, 'system.manage')) return 'admin'
   if (canSurface(auth, 'operations.workspace.view')) return 'operations'
   if (canSurface(auth, 'account.center.view')) return 'account'
@@ -99,6 +102,8 @@ export function workspaceKind(auth: AuthSurface): WorkspaceKind {
 }
 
 export function defaultRouteFor(auth: AuthSurface) {
+  const generated = generatedLandingFor(auth)
+  if (generated) return generated.route
   switch (workspaceKind(auth)) {
     case 'admin':
     case 'operations':
@@ -110,4 +115,9 @@ export function defaultRouteFor(auth: AuthSurface) {
     default:
       return '/'
   }
+}
+
+function generatedLandingFor(auth: AuthSurface) {
+  const roles = auth.user?.roles || []
+  return generatedRoleLandings.find((landing) => roles.includes(landing.runtimeRole) || roles.includes(landing.role))
 }

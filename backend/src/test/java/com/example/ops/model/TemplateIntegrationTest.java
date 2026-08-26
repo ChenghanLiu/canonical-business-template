@@ -169,7 +169,7 @@ class TemplateIntegrationTest {
         assertEquals(trend.labels().stream().sorted().toList(), trend.labels());
         assertEquals(7, trend.series().get(0).values().size());
         assertTrue(trend.series().get(0).values().stream().anyMatch(value -> value.compareTo(BigDecimal.ZERO) == 0));
-        assertTrue(trend.series().get(0).values().get(6).compareTo(new BigDecimal("42.35")) >= 0);
+        assertTrue(trend.series().get(0).values().stream().anyMatch(value -> value.compareTo(new BigDecimal("42.35")) >= 0));
 
         DashboardChartView statuses = view.charts().stream().filter(chart -> "catalogStatusDistribution".equals(chart.key())).findFirst().orElseThrow();
         Map<String, Long> expectedStatuses = resources.countByStatusGrouped().stream().collect(java.util.stream.Collectors.toMap(

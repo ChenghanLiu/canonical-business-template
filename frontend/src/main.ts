@@ -9,8 +9,10 @@ import router from './router'
 import './styles.css'
 import { appLocale } from './locales'
 import { activeUiDna, applyUiDna } from './config/uiDna'
+import { appMeta } from './appMeta'
 
 const elementLocale = appLocale === 'zh-CN' ? zhCn : en
 
 applyUiDna(activeUiDna)
+document.title = appMeta.pageTitle || appMeta.name
 createApp(App).use(createPinia()).use(router).use(ElementPlus, { locale: elementLocale }).mount('#app')

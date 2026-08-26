@@ -1,0 +1,72 @@
+policyIndex:
+  version: 1
+  purpose: "Map existing Canonical policy documents to V1 workflow phases without duplicating their full text."
+  policies:
+    - id: CANONICAL_REQUIREMENT_MAPPING_POLICY
+      path: CANONICAL_REQUIREMENT_MAPPING_POLICY.md
+      phases: [P1, P2]
+      consumedBy:
+        - requirement-workflow/compiler/requirement_compiler.py
+        - requirement-workflow/mapper/canonical_mapper.py
+    - id: DEFAULT_DECISION_POLICY
+      path: requirement-workflow/DEFAULT_DECISION_POLICY.md
+      phases: [P1]
+      machineReadablePath: requirement-workflow/default-decision-policy.yaml
+    - id: UI_DNA
+      path: UI_DNA.md
+      phases: [P3, P5, P6]
+      machineReadablePath: config/ui-dna.yaml
+      consumedBy:
+        - requirement-workflow/planner/product_planner.py
+    - id: UI_DNA_ACCEPTANCE
+      path: UI_DNA_ACCEPTANCE.md
+      phases: [P3, P5, P8]
+      consumedBy:
+        - requirement-workflow/planner/product_planner.py
+    - id: UI_CONVERSION_RULES
+      path: UI_CONVERSION_RULES.md
+      phases: [P3, P4, P8]
+    - id: DEMO_MEDIA
+      path: DEMO_MEDIA.md
+      phases: [P3, P5, P6, P8]
+      machineReadablePath: config/demo-media.yaml
+      consumedBy:
+        - requirement-workflow/planner/product_planner.py
+    - id: LOCALIZATION_ACCEPTANCE
+      path: LOCALIZATION_ACCEPTANCE.md
+      phases: [P3, P5, P6]
+      consumedBy:
+        - requirement-workflow/planner/product_planner.py
+    - id: EXECUTIVE_DASHBOARD_CHARTS
+      path: EXECUTIVE_DASHBOARD_CHARTS.md
+      phases: [P3, P5, P6, P8]
+      consumedBy:
+        - requirement-workflow/planner/product_planner.py
+    - id: VISUAL_QA_CHECKLIST
+      path: VISUAL_QA_CHECKLIST.md
+      phases: [P6, P8]
+    - id: ARCHITECTURE_PRESERVATION_RULES
+      path: requirement-workflow/ARCHITECTURE_PRESERVATION_RULES.md
+      phases: [P4, P5]
+    - id: AUTOMATION_PREPARATION
+      path: requirement-workflow/AUTOMATION_PREPARATION.md
+      phases: [P5, P6, P7]
+    - id: GOLDEN_MASTER_FEATURE_MATRIX
+      path: GOLDEN_MASTER_FEATURE_MATRIX.md
+      phases: [P2, P4, P5]
+      consumedBy:
+        - requirement-workflow/mapper/canonical_mapper.py
+    - id: GOLDEN_MASTER_ROLE_JOURNEYS
+      path: GOLDEN_MASTER_ROLE_JOURNEYS.md
+      phases: [P2, P6]
+      consumedBy:
+        - requirement-workflow/mapper/canonical_mapper.py
+    - id: MEDIA_GUIDE
+      path: MEDIA_GUIDE.md
+      phases: [P3, P4, P6]
+    - id: TEMPLATE_GUIDE
+      path: TEMPLATE_GUIDE.md
+      phases: [P4]
+    - id: CANONICAL_TEMPLATE_ACCEPTANCE
+      path: CANONICAL_TEMPLATE_ACCEPTANCE.md
+      phases: [P8]

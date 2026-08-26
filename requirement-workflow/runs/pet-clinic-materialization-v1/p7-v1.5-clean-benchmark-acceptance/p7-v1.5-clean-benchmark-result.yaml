@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "phase": "P7_V1_5_CLEAN_BENCHMARK_ACCEPTANCE",
+  "generatedAt": "2026-08-26T21:07:52Z",
+  "p7Version": "1.5",
+  "cleanBenchmarkRestored": true,
+  "restore": {
+    "status": "PASS",
+    "materializationLevel": "TRUE_MATERIALIZER",
+    "semanticMaterializationVerified": true,
+    "runtimeVerified": true,
+    "runtimePolicyVerified": true,
+    "materializationEvidenceComplete": true,
+    "backendBuildVerified": true,
+    "frontendBuildVerified": true,
+    "nextPhaseAllowed": "P5",
+    "databaseHealthy": true,
+    "backendHealthy": true,
+    "frontendReachable": true
+  },
+  "cleanStateProof": {
+    "target": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1",
+    "files": {
+      "frontend/src/styles.css": {
+        "exists": true,
+        "sha256": "68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694",
+        "forbiddenPatchMarkersPresent": []
+      },
+      "frontend/src/views/LoginView.vue": {
+        "exists": true,
+        "sha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+        "forbiddenPatchMarkersPresent": []
+      },
+      "frontend/src/views/user/AccountCenterView.vue": {
+        "exists": true,
+        "sha256": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720",
+        "forbiddenPatchMarkersPresent": []
+      },
+      "frontend/src/views/user/ResourcesView.vue": {
+        "exists": true,
+        "sha256": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+        "forbiddenPatchMarkersPresent": []
+      }
+    },
+    "previousP7PatchesAbsent": true
+  },
+  "originalP5": {
+    "status": "PASS",
+    "findingCount": 0,
+    "repairGroupCount": 0
+  },
+  "originalP6Findings": 5,
+  "originalRepairGroups": 4,
+  "originalRepairGroupSummary": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-DD05C9AE"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/account"
+      ],
+      "summary": "CUSTOMER_CODE / LAYOUT_REPAIR (1 finding)"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-95168D12"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "summary": "CUSTOMER_CODE / LAYOUT_REPAIR (1 finding)"
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LOGIN_UX_REPAIR",
+      "priority": "P2",
+      "findingIds": [
+        "P6-LOGIN-UX-8E26DE44"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/login"
+      ],
+      "summary": "CUSTOMER_CODE / LOGIN_UX_REPAIR (1 finding)"
+    },
+    {
+      "repairGroupId": "P6-RG-004",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "priority": "P1",
+      "findingIds": [
+        "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+        "P6-HORIZONTAL-OVERFLOW-C645041B"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "summary": "CUSTOMER_CODE / RESPONSIVE_REPAIR (2 findings)"
+    }
+  ],
+  "p7": {
+    "status": "PARTIAL",
+    "groupsAttempted": 4,
+    "groupsKept": 0,
+    "groupsRolledBackIneffective": 1,
+    "groupsRolledBackRegression": 0,
+    "groupsRolledBackUnverifiable": 3,
+    "groupsFailedExecution": 0,
+    "repairAttemptsTotal": 5,
+    "freshEvidenceCapturesPlanned": 12,
+    "freshEvidenceCapturesAttempted": 15,
+    "freshEvidenceCapturesPassed": 0,
+    "freshEvidenceCapturesFailed": 15,
+    "freshValidatorReplays": 0,
+    "freshValidatorReplayPassed": 0,
+    "freshValidatorReplayFailed": 0,
+    "fullFidelitySamplesCollected": 0,
+    "singleChecksExecutedFromFullFidelitySamples": 0,
+    "sampleCollectionFailures": 12,
+    "historicalEvidenceUsedAsPostPatchActual": 0,
+    "unsafeApproximateKeeps": 0,
+    "frameworkChangesByP7": 0,
+    "upstreamArtifactChangesByP7": 0,
+    "manualBypassCount": 0,
+    "giantFallbackCount": 0,
+    "generatedSyntheticDemoImages": 0
+  },
+  "sourceCompatibilityDiagnosticSamples": 15,
+  "diagnosticOnlySamplesUsedToAuthorizeKeep": 0,
+  "postP5": {
+    "status": "PASS",
+    "findingCount": 0,
+    "repairGroupCount": 0,
+    "environmentBlockers": []
+  },
+  "postP6": {
+    "status": "REPAIR_REQUIRED",
+    "findingCount": 2,
+    "repairGroupCount": 2,
+    "findings": [
+      {
+        "findingId": "P6-LOGIN-UX-8E26DE44",
+        "checkId": "P6-LOGIN-UX",
+        "category": "LOGIN_UX",
+        "roles": [],
+        "routes": [
+          "/login"
+        ],
+        "classification": "ORIGINAL_STILL_OPEN"
+      },
+      {
+        "findingId": "P6-ACCESSIBILITY-BASIC-95168D12",
+        "checkId": "P6-ACCESSIBILITY-BASIC",
+        "category": "ACCESSIBILITY_BASIC",
+        "roles": [
+          "OWNER"
+        ],
+        "routes": [
+          "/resources"
+        ],
+        "classification": "ORIGINAL_STILL_OPEN"
+      }
+    ]
+  },
+  "originalFindingClosure": {
+    "P6-HORIZONTAL-OVERFLOW-724AAF9B": "ROLLED_BACK_UNREPAIRED",
+    "P6-HORIZONTAL-OVERFLOW-C645041B": "ROLLED_BACK_UNREPAIRED",
+    "P6-LOGIN-UX-8E26DE44": "STILL_OPEN",
+    "P6-ACCESSIBILITY-BASIC-DD05C9AE": "ROLLED_BACK_UNREPAIRED",
+    "P6-ACCESSIBILITY-BASIC-95168D12": "STILL_OPEN"
+  },
+  "closureCounters": {
+    "resolved": 0,
+    "partiallyResolved": 0,
+    "stillOpen": 2,
+    "rolledBackUnrepaired": 3,
+    "blocked": 0
+  },
+  "replayFullP6Comparison": {
+    "comparableContexts": 0,
+    "agreements": 0,
+    "disagreements": 0,
+    "agreementRate": 0.0,
+    "comparisons": []
+  },
+  "localReplayAccuracy": {
+    "falsePositiveLocalEffectivenessPredictions": 0,
+    "falseNegativeLocalEffectivenessPredictions": 0,
+    "unsafeIneffectivePatchesKept": 0
+  },
+  "newP6Findings": [],
+  "trueRegressionsCausedByP7V15": 0,
+  "frameworkHashesAfter": {
+    "requirement-workflow/executor/conversion_executor.py": "0ead6fb8ce8575ef250b8dbb966c549cd58a4d84b7d46513624f476fe5e557b2",
+    "requirement-workflow/validator/validation_agent.py": "85a73bffc640d81b792bc31a12d166b23b7d3fc11cda91a9430047fff8d26428",
+    "requirement-workflow/visual-validator/visual_qa_agent.py": "933bce1b886f18cbb88cc13967a1e83ee22460d177dbf3749b850472a0e08b1f",
+    "requirement-workflow/repair/repair_agent.py": "494a274ef2543e49157a2a2f6d39bb71af5448abbac35b189d38fc2bf2e9b004",
+    "requirement-workflow/workflow/canonical-conversion-v1.yaml": "9aad00b4145532228c7a831ff0c5d717f4800aeacc23103639f24bef8a1a08c4"
+  },
+  "upstreamArtifactHashesAfter": {
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p1/compilation-result.yaml": "699ceca8c938c082bdffbcf3559d0c4ef87d601505237c812145873d93b0ae85",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p1/customer-requirements.yaml": "be852ec44416fda48cb63b81b2aaabf496b0b34f6d9dc2ccaf92e50b2f9ecaf1",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p1/metadata.yaml": "7a458beb89d84350755e9f19637103842c1f6174856fed33f03ca3ea526bce8e",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p1/requirement-assumptions.md": "4f1bb90cba46fab56beaf78ca2ab6f774e39b7e599b2cbd45d250bc914497f3a",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/canonical-escape-plan.yaml": "ee26a1c9613f1125e058e6e464e07f4008db7d5d4e9059e9e0c939ced8ec2d17",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/canonical-mapping.yaml": "f2359757b7e1b501e9c49227d9d8d0cf7ac521163343a95027a7af46adaa9b20",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/domain-extension-plan.yaml": "c1373877962d4e9985b35b821aa5239a4d2df22dc206dac4746c33367029f9bc",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/mapping-result.yaml": "21d61d2715e54a31814ee6391b92aa56019d23095a1aa4db507104e8ebf55cd0",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/mapping-review-questions.md": "d3dd8153eb76167b13521dda0835c9e6bd886f4aace1a8d7344c66b7afe92bad",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/mapping-summary.md": "830ed1f8ddca0b8428761cf9001e1ce72aa0358b3ab0dcc7e4a37e446396c51e",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/metadata.yaml": "8ed8d61531be1742c5a39e7be8105df4b60430f13294428a751a889c7bf1da0e",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/module-selection.yaml": "d9f1476b67ce22fece4995378ee7ef1aa081d5c190033b38ad4dad0658af476f",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p2-v1.1/role-capability-matrix.yaml": "c212b089359c9479c9b2006ff3d7cba69a6b759f4d6f93ad9258eeac6aeddb6a",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p3-v1.1/customer-build-spec.yaml": "963ab88100b0d8af447f10976b14220e7d1b0123c2c0ad5612ceee50abf6027b",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p3-v1.1/metadata.yaml": "6944b14140b1c03a76a3003de16200634b79bf27ad11280fb44d0d723c4cfe13",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p3-v1.1/planning-result.yaml": "4de437994acf9855e666b9e3236af663a23096f6131b2ea7f2a44078236aa964",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p3-v1.1/planning-summary.md": "d4b5324a1a8c388766550872981637025ba97b3884aecd71c7bb04a3f5aed52b",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p3-v1.1/product-plan.yaml": "771142dc305658aaad41f978678efffcf6c9fbd602ed0f2e74a53c28d54ac898",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-validation/findings.yaml": "8aa973100a15bf817985395637131e838cf84e427be4792583def923f020f5fa",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-validation/repair-handoff.json": "355caedd6aa6b1090c72d0dfb5f60be9c49491b64cc8a3e25e179baac33c443c",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-validation/repair-handoff.yaml": "355caedd6aa6b1090c72d0dfb5f60be9c49491b64cc8a3e25e179baac33c443c",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-validation/validation-result.json": "d894e926cfd704abf2a14924b97cd9183c7926299d0d8fe6accd03d6ace221e9",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-validation/validation-result.yaml": "d894e926cfd704abf2a14924b97cd9183c7926299d0d8fe6accd03d6ace221e9",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-validation/validation-summary.md": "b2dbf9999ef67c56853b1ceb3275f6ec097ea52f543a9ad2c2890f674d0ca1be",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/browser-evidence.json": "0f9b01ab7e83510812ef66a03529cd9b021ea6f5dcec639893dc968a89230d5f",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/findings.yaml": "53cec038beb4780b5c6b12f3912829c1edf0b0826f8eca9f3fedbe7a1218fc8a",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/repair-handoff.json": "303828bb9605954adb0c853f79dc6ea0478aebc42fa9d5a675eb8e24370f9003",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/repair-handoff.yaml": "303828bb9605954adb0c853f79dc6ea0478aebc42fa9d5a675eb8e24370f9003",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/visual-validation-result.json": "165ad829244dbdfd735178fcbabadc8e92779366b96885f3782ff745f8715b75",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/visual-validation-result.yaml": "165ad829244dbdfd735178fcbabadc8e92779366b96885f3782ff745f8715b75",
+    "requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/visual-validation-summary.md": "4881b3dcf43cbe7c1727ae5d48e1b7a74882169dcd21472c0b5d6494500fda07"
+  },
+  "frameworkChangesDuringBenchmark": 0,
+  "upstreamArtifactChangesDuringBenchmark": 0,
+  "manualBypass": 0,
+  "giantFallbackCount": 0,
+  "generatedSyntheticDemoImages": 0,
+  "versionComparison": {
+    "v1.1": {
+      "kept": 1,
+      "unsafeIneffectivePatchesKept": 0
+    },
+    "v1.2": {
+      "kept": 3,
+      "resolved": 2,
+      "unsafeIneffectivePatchesKept": 1,
+      "trueRegressions": 0
+    },
+    "v1.3": {
+      "kept": 0,
+      "unsafeIneffectiveKeeps": 0,
+      "problem": "historical evidence used as replay observation"
+    },
+    "v1.4": {
+      "kept": 2,
+      "unsafeIneffectivePatchesKept": 1,
+      "falsePositiveLocalEffectivenessPredictions": 1,
+      "problem": "fresh but non-full-fidelity replay disagreed with full P6"
+    },
+    "v1.5": {
+      "kept": 0,
+      "effectiveKeptGroups": 0,
+      "originalFindingsResolved": 0,
+      "fullFidelitySamplesCollected": 0,
+      "agreementRate": 0.0,
+      "falsePositiveLocalEffectivenessPredictions": 0,
+      "unsafeIneffectivePatchesKept": 0,
+      "trueRegressions": 0
+    }
+  },
+  "centralHardGates": {
+    "historicalEvidenceUsedAsPostPatchActual": 0,
+    "diagnosticOnlySamplesUsedToAuthorizeKeep": 0,
+    "keepRequiresP6BrowserSamplePipelineEvidence": true,
+    "p6Rg004ComparableAgreement": "NOT_COMPARABLE_NO_FULL_FIDELITY_LOCAL_REPLAY",
+    "p6Rg002ComparableAgreement": "NOT_COMPARABLE_NO_FULL_FIDELITY_LOCAL_REPLAY"
+  },
+  "P7_V1_5_FULL_FIDELITY_ACCEPTANCE": "FAIL",
+  "VALIDATE_REPAIR_REVALIDATE_LOOP": "NOT_CONVERGED",
+  "P7_FREEZE_RECOMMENDATION": "HARDEN_P6_SAMPLE_PIPELINE",
+  "freezeDecision": "DO_NOT_FREEZE_V1_5_AS_SINGLE_ROUND_REPAIR_ENGINE",
+  "primaryBlocker": "P7 V1.5 correctly rejects source-compatibility diagnostics, but the frozen P7 repair agent does not invoke the authoritative P6 BrowserSample collector during repair attempts; full-fidelity samples collected by P7 = 0."
+}

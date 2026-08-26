@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "workflowVersion": "1",
+  "phase": "P4",
+  "entries": [
+    {
+      "operationId": "OP-001",
+      "type": "COPY_TEMPLATE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "canonical-template-source",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "copied": true
+      }
+    },
+    {
+      "operationId": "OP-002",
+      "type": "APPLY_PROJECT_IDENTITY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "name": "实验室设备管理系统",
+        "positioning": "Lab equipment catalog and operational dashboard."
+      }
+    },
+    {
+      "operationId": "OP-003",
+      "type": "APPLY_LOCALE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "primary": "zh-CN",
+        "customerVisibleLanguages": [
+          "zh-CN"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-004",
+      "type": "APPLY_TERMINOLOGY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "terms": [
+          {
+            "canonical": "Resource",
+            "customerTerm": "设备"
+          },
+          {
+            "canonical": "Booking",
+            "customerTerm": "借用单"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-005",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "DISABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-006",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "DISABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-007",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "DISABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-008",
+      "type": "CONFIGURE_ROLE_CAPABILITY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "role-capability-matrix.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "capabilityCount": 3
+      }
+    },
+    {
+      "operationId": "OP-009",
+      "type": "MATERIALIZE_DOMAIN_EXTENSION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "domain-extension-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "extensionCount": 1
+      }
+    },
+    {
+      "operationId": "OP-010",
+      "type": "MATERIALIZE_SUPPORTING_ENTITY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "domain-extension-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "supportingEntities": [
+          {
+            "id": "calibration_note",
+            "ownerExtension": "lab_asset_calibration",
+            "fields": [
+              {
+                "name": "note",
+                "type": "String"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-011",
+      "type": "APPLY_UI_DNA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "preset": "SCIENTIFIC_INSTITUTIONAL",
+        "palette": "SCIENTIFIC_BLUE",
+        "homepageArchetype": "INSTITUTIONAL",
+        "heroArchetype": "FULL_BLEED_MEDIA",
+        "listingArchetype": "SEARCH_DIRECTORY",
+        "detailArchetype": "TECHNICAL_DETAIL",
+        "authArchetype": "SPLIT_MEDIA",
+        "mediaIntensity": "HIGH"
+      }
+    },
+    {
+      "operationId": "OP-012",
+      "type": "CONFIGURE_NAVIGATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "routeCount": 2
+      }
+    },
+    {
+      "operationId": "OP-013",
+      "type": "CONFIGURE_ROLE_LANDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "roles": [
+          {
+            "id": "MEMBER",
+            "landingRoute": "/catalog"
+          },
+          {
+            "id": "ADMIN",
+            "landingRoute": "/admin/dashboard"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-014",
+      "type": "CONFIGURE_ANALYTICS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "executiveDashboardRequired": true,
+        "charts": [
+          {
+            "id": "utilization",
+            "role": "ADMIN",
+            "sourceModule": "DASHBOARD",
+            "metricSource": "equipment utilization aggregation",
+            "chartType": "TREND_CHART"
+          }
+        ],
+        "hardcodedChartDatasets": 0
+      }
+    },
+    {
+      "operationId": "OP-015",
+      "type": "SEED_DEMO_DATA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "accountsRequired": true,
+        "entities": [
+          "CalibrationAsset"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-016",
+      "type": "ACQUIRE_DEMO_MEDIA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "generatedSyntheticImages": 0,
+        "mediaCount": 1
+      }
+    },
+    {
+      "operationId": "OP-017",
+      "type": "CONFIGURE_ENTRY_BEHAVIOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "publicEntryBehavior": "public_catalog_allowed"
+      }
+    },
+    {
+      "operationId": "OP-018",
+      "type": "UPDATE_CUSTOMER_DOCUMENTATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T03:41:07Z",
+      "finishedAt": "2026-08-25T03:41:07Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "details": {
+        "updated": "README.md"
+      }
+    }
+  ]
+}

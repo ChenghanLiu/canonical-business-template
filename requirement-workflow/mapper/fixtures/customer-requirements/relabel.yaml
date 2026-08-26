@@ -1,0 +1,31 @@
+schemaVersion: 1
+system:
+  id: appointment-services
+  name: Appointment Services
+  domain: service appointment
+  businessPurpose: Let customers book appointments.
+locale:
+  primary: en-US
+  customerVisibleLanguages: [en-US]
+actors:
+  - id: CUSTOMER
+    name: Customer
+    goals: [Book appointments]
+capabilities:
+  - id: CAP-APPOINTMENT
+    actor: CUSTOMER
+    action: create appointment
+    object: service appointment
+    dataScope: OWN
+    requirementIds: [REQ-RELABEL-001]
+entities:
+  - id: Appointment
+    name: Appointment
+    purpose: Customer-facing name for reservation.
+workflows:
+  - id: WF-APPOINTMENT
+    name: Appointment flow
+    actors: [CUSTOMER]
+    states: [pending, confirmed, completed, cancelled]
+    requirementIds: [REQ-RELABEL-001]
+

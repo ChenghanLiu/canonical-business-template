@@ -1,0 +1,50 @@
+schema:
+  id: canonical-mapping
+  version: 1
+  phase: P2
+  purpose: "Map P1 requirements to Canonical implementation capabilities."
+  requiredTopLevel:
+    - schemaVersion
+    - requirementSource
+    - modules
+    - requirementMappings
+    - roleMatrixRef
+  classificationVocabulary:
+    - DIRECT_REUSE
+    - CONFIGURATION_RELABEL
+    - DOMAIN_EXTENSION
+    - CUSTOMER_SUPPORTING_ENTITY
+    - CANONICAL_ESCAPE_REQUIRED
+  moduleStatusVocabulary:
+    - ENABLED
+    - DISABLED
+    - NOT_APPLICABLE
+    - DOMAIN_ADAPTED
+    - NEW_STANDARD_BUSINESS_CODE
+  fields:
+    requirementSource:
+      required:
+        - artifact
+    modules:
+      itemRequired:
+        - id
+        - canonicalModule
+        - status
+    requirementMappings:
+      itemRequired:
+        - requirementId
+        - classification
+        - implementationOwner
+    workflowMappings: list
+    invariantOwnership: list
+    actionMappings:
+      itemRequired:
+        - capabilityId
+        - canonicalAction
+        - dataScope
+    statusMappings: list
+    dataOwnership: list
+    mediaOwnership: list
+    dashboardOwnership: list
+    domainExtensions: list
+    escapeHatches: list

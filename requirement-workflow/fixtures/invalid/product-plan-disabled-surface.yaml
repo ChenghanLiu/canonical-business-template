@@ -1,0 +1,32 @@
+schemaVersion: 1
+productIdentity:
+  name: Invalid Surface Plan
+  positioning: Invalid fixture.
+locale:
+  primary: zh-CN
+  customerVisibleLanguages: [zh-CN]
+terminology: []
+uiDna:
+  preset: outdoor
+  homepageArchetype: destination_marketplace
+  listingArchetype: marketplace_grid
+  detailArchetype: commerce_detail
+  authArchetype: scenic_login
+  dashboardArchetypes:
+    ADMIN: EXECUTIVE
+  mediaIntensity: HIGH
+navigation:
+  - label: Disabled Reservation
+    route: /reservations
+    roles: [MEMBER]
+    module: reservation-generic
+roleLandingPages:
+  - role: MEMBER
+    route: /reservations
+mediaPlan:
+  generatedSyntheticImages: 0
+  semanticRelevanceGate: MEDIA_SEMANTIC_RELEVANCE
+  opportunities: []
+analyticsPlan:
+  executiveDashboardRequired: false
+  charts: []

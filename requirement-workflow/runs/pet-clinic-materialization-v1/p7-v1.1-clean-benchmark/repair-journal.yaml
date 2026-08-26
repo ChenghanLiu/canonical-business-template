@@ -1,0 +1,630 @@
+[
+  {
+    "timestamp": "2026-08-26T11:10:24Z",
+    "repairGroupId": "P6-RG-004",
+    "attempts": 1,
+    "snapshot": {
+      "frontend/src/styles.css": {
+        "exists": true,
+        "hash": "68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694"
+      }
+    },
+    "filesChanged": [],
+    "operationType": "DETERMINISTIC",
+    "buildValidation": [
+      {
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "cwd": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1/frontend",
+        "exitCode": 0,
+        "durationSeconds": 5.355,
+        "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.33 kB\ndist/assets/index-CPvq-Yq-.css    386.58 kB │ gzip:  54.31 kB\ndist/assets/index-DsST_WKn.js   1,411.63 kB │ gzip: 454.92 kB\n\n✓ built in 503ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+      }
+    ],
+    "targetValidation": [
+      {
+        "criterionId": "P6-HORIZONTAL-OVERFLOW-724AAF9B-C1",
+        "findingId": "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+        "checkType": "OVERFLOW",
+        "route": "/admin",
+        "role": "RECEPTION",
+        "viewport": {
+          "height": 844,
+          "width": 390
+        },
+        "expected": "document scrollWidth <= clientWidth + tolerance",
+        "actualBefore": {
+          "bodyScrollWidth": 406,
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "mainContainer": {
+            "bottom": 4903,
+            "height": 4777,
+            "left": 0,
+            "leftGutter": 0,
+            "right": 390,
+            "rightGutter": 0,
+            "top": 126,
+            "width": 390
+          }
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "FAIL",
+        "passed": false,
+        "notes": "browser-equivalent evidence required for OVERFLOW; P7 did not receive a bounded spot-check result"
+      },
+      {
+        "criterionId": "P6-HORIZONTAL-OVERFLOW-C645041B-C1",
+        "findingId": "P6-HORIZONTAL-OVERFLOW-C645041B",
+        "checkType": "OVERFLOW",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "height": 844,
+          "width": 390
+        },
+        "expected": "document scrollWidth <= clientWidth + tolerance",
+        "actualBefore": {
+          "bodyScrollWidth": 406,
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "mainContainer": {
+            "bottom": 4903,
+            "height": 4777,
+            "left": 0,
+            "leftGutter": 0,
+            "right": 390,
+            "rightGutter": 0,
+            "top": 126,
+            "width": 390
+          }
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "FAIL",
+        "passed": false,
+        "notes": "browser-equivalent evidence required for OVERFLOW; P7 did not receive a bounded spot-check result"
+      },
+      {
+        "criterionId": "P6-HORIZONTAL-OVERFLOW-C645041B-C2",
+        "findingId": "P6-HORIZONTAL-OVERFLOW-C645041B",
+        "checkType": "OVERFLOW",
+        "route": "/admin",
+        "role": "ADMIN",
+        "viewport": {
+          "height": 844,
+          "width": 390
+        },
+        "expected": "document scrollWidth <= clientWidth + tolerance",
+        "actualBefore": {
+          "bodyScrollWidth": 406,
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "mainContainer": {
+            "bottom": 4903,
+            "height": 4777,
+            "left": 0,
+            "leftGutter": 0,
+            "right": 390,
+            "rightGutter": 0,
+            "top": 126,
+            "width": 390
+          }
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "FAIL",
+        "passed": false,
+        "notes": "browser-equivalent evidence required for OVERFLOW; P7 did not receive a bounded spot-check result"
+      }
+    ],
+    "regressionGuard": [
+      {
+        "checkId": "P6-RG-004-GUARD-account",
+        "checkTypes": [
+          "OVERFLOW",
+          "VISIBILITY",
+          "CONSOLE"
+        ],
+        "route": "/account",
+        "roles": [
+          "ADMIN",
+          "OWNER",
+          "RECEPTION",
+          "VET"
+        ],
+        "viewports": [
+          {
+            "height": 844,
+            "width": 390
+          }
+        ],
+        "status": "FAIL",
+        "passed": false,
+        "severity": "HIGH",
+        "notes": "high-risk repair requires bounded browser regression proof before KEEP"
+      },
+      {
+        "checkId": "P6-RG-004-GUARD-admin",
+        "checkTypes": [
+          "OVERFLOW",
+          "VISIBILITY",
+          "CONSOLE"
+        ],
+        "route": "/admin",
+        "roles": [
+          "ADMIN",
+          "OWNER",
+          "RECEPTION",
+          "VET"
+        ],
+        "viewports": [
+          {
+            "height": 844,
+            "width": 390
+          }
+        ],
+        "status": "FAIL",
+        "passed": false,
+        "severity": "HIGH",
+        "notes": "high-risk repair requires bounded browser regression proof before KEEP"
+      },
+      {
+        "checkId": "P6-RG-004-GUARD-tasks",
+        "checkTypes": [
+          "OVERFLOW",
+          "VISIBILITY",
+          "CONSOLE"
+        ],
+        "route": "/tasks",
+        "roles": [
+          "ADMIN",
+          "OWNER",
+          "RECEPTION",
+          "VET"
+        ],
+        "viewports": [
+          {
+            "height": 844,
+            "width": 390
+          }
+        ],
+        "status": "FAIL",
+        "passed": false,
+        "severity": "HIGH",
+        "notes": "high-risk repair requires bounded browser regression proof before KEEP"
+      }
+    ],
+    "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+    "rollback": [
+      {
+        "file": "frontend/src/styles.css",
+        "beforeRollbackHash": "581329fa48e0410f1abbe417e71d187f8a646fb2e9b6733266c66f57ab63bc06",
+        "afterRollbackHash": "68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694"
+      }
+    ],
+    "result": "ROLLED_BACK_INEFFECTIVE"
+  },
+  {
+    "timestamp": "2026-08-26T11:10:30Z",
+    "repairGroupId": "P6-RG-003",
+    "attempts": 1,
+    "snapshot": {
+      "frontend/src/views/LoginView.vue": {
+        "exists": true,
+        "hash": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa"
+      }
+    },
+    "filesChanged": [
+      {
+        "file": "frontend/src/views/LoginView.vue",
+        "changed": true,
+        "beforeHash": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+        "afterHash": "bbadad2cc07aa6e54f67e3e430ac321cb608cf546efa2533502c145c9c6f089f"
+      }
+    ],
+    "operationType": "DETERMINISTIC",
+    "buildValidation": [
+      {
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "cwd": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1/frontend",
+        "exitCode": 0,
+        "durationSeconds": 5.181,
+        "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.32 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-BU0aN0ph.js   1,411.75 kB │ gzip: 455.00 kB\n\n✓ built in 510ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+      }
+    ],
+    "targetValidation": [
+      {
+        "criterionId": "P6-LOGIN-UX-8E26DE44-C1",
+        "findingId": "P6-LOGIN-UX-8E26DE44",
+        "checkType": "VISIBILITY",
+        "route": "/login",
+        "role": null,
+        "viewport": {
+          "height": 900,
+          "width": 1440
+        },
+        "expected": "visible bad-credential feedback",
+        "actualBefore": {
+          "badCredentialFeedbackVisible": false,
+          "formClipped": false,
+          "formVisible": true
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "PASS",
+        "passed": true,
+        "notes": "login source exposes persistent bad-credential alert"
+      },
+      {
+        "criterionId": "P6-LOGIN-UX-8E26DE44-C2",
+        "findingId": "P6-LOGIN-UX-8E26DE44",
+        "checkType": "VISIBILITY",
+        "route": "/login",
+        "role": null,
+        "viewport": {
+          "height": 720,
+          "width": 1280
+        },
+        "expected": "visible bad-credential feedback",
+        "actualBefore": {
+          "badCredentialFeedbackVisible": false,
+          "formClipped": false,
+          "formVisible": true
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "PASS",
+        "passed": true,
+        "notes": "login source exposes persistent bad-credential alert"
+      },
+      {
+        "criterionId": "P6-LOGIN-UX-8E26DE44-C3",
+        "findingId": "P6-LOGIN-UX-8E26DE44",
+        "checkType": "VISIBILITY",
+        "route": "/login",
+        "role": null,
+        "viewport": {
+          "height": 844,
+          "width": 390
+        },
+        "expected": "visible bad-credential feedback",
+        "actualBefore": {
+          "badCredentialFeedbackVisible": false,
+          "formClipped": false,
+          "formVisible": true
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "PASS",
+        "passed": true,
+        "notes": "login source exposes persistent bad-credential alert"
+      }
+    ],
+    "regressionGuard": [
+      {
+        "checkId": "P6-RG-003-GUARD-login",
+        "checkTypes": [
+          "OVERFLOW",
+          "VISIBILITY",
+          "CONSOLE"
+        ],
+        "route": "/login",
+        "roles": [
+          "ANONYMOUS"
+        ],
+        "viewports": [
+          {
+            "height": 900,
+            "width": 1440
+          },
+          {
+            "height": 720,
+            "width": 1280
+          },
+          {
+            "height": 844,
+            "width": 390
+          }
+        ],
+        "status": "PASS",
+        "passed": true,
+        "severity": "LOW",
+        "notes": "browser guard deferred to full P6 for non-high-risk repair"
+      }
+    ],
+    "keepDecision": "KEPT_PENDING_FULL_REVALIDATION",
+    "rollback": [],
+    "result": "KEPT_PENDING_FULL_REVALIDATION"
+  },
+  {
+    "timestamp": "2026-08-26T11:10:34Z",
+    "repairGroupId": "P6-RG-001",
+    "attempts": 1,
+    "snapshot": {
+      "frontend/src/views/user/AccountCenterView.vue": {
+        "exists": true,
+        "hash": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720"
+      }
+    },
+    "filesChanged": [],
+    "operationType": "DETERMINISTIC",
+    "buildValidation": [
+      {
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "cwd": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1/frontend",
+        "exitCode": 0,
+        "durationSeconds": 4.513,
+        "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.32 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-BU0aN0ph.js   1,411.75 kB │ gzip: 455.00 kB\n\n✓ built in 415ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+      }
+    ],
+    "targetValidation": [
+      {
+        "criterionId": "P6-ACCESSIBILITY-BASIC-DD05C9AE-C1",
+        "findingId": "P6-ACCESSIBILITY-BASIC-DD05C9AE",
+        "checkType": "ACCESSIBILITY",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "height": 900,
+          "width": 1440
+        },
+        "expected": "visible controls have text, aria-label, title, or input label",
+        "actualBefore": {
+          "missingControlNames": [
+            {
+              "className": "el-upload__input",
+              "tag": "input",
+              "type": "file"
+            }
+          ]
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "FAIL",
+        "passed": false,
+        "notes": "source-only marker is not sufficient proof that visible controls have accessible names"
+      },
+      {
+        "criterionId": "P6-ACCESSIBILITY-BASIC-DD05C9AE-C2",
+        "findingId": "P6-ACCESSIBILITY-BASIC-DD05C9AE",
+        "checkType": "ACCESSIBILITY",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "height": 720,
+          "width": 1280
+        },
+        "expected": "visible controls have text, aria-label, title, or input label",
+        "actualBefore": {
+          "missingControlNames": [
+            {
+              "className": "el-upload__input",
+              "tag": "input",
+              "type": "file"
+            }
+          ]
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "FAIL",
+        "passed": false,
+        "notes": "source-only marker is not sufficient proof that visible controls have accessible names"
+      },
+      {
+        "criterionId": "P6-ACCESSIBILITY-BASIC-DD05C9AE-C3",
+        "findingId": "P6-ACCESSIBILITY-BASIC-DD05C9AE",
+        "checkType": "ACCESSIBILITY",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "height": 844,
+          "width": 390
+        },
+        "expected": "visible controls have text, aria-label, title, or input label",
+        "actualBefore": {
+          "missingControlNames": [
+            {
+              "className": "el-upload__input",
+              "tag": "input",
+              "type": "file"
+            }
+          ]
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "FAIL",
+        "passed": false,
+        "notes": "source-only marker is not sufficient proof that visible controls have accessible names"
+      }
+    ],
+    "regressionGuard": [
+      {
+        "checkId": "P6-RG-001-GUARD-account",
+        "checkTypes": [
+          "OVERFLOW",
+          "VISIBILITY",
+          "CONSOLE"
+        ],
+        "route": "/account",
+        "roles": [
+          "OWNER"
+        ],
+        "viewports": [
+          {
+            "height": 900,
+            "width": 1440
+          },
+          {
+            "height": 720,
+            "width": 1280
+          },
+          {
+            "height": 844,
+            "width": 390
+          }
+        ],
+        "status": "PASS",
+        "passed": true,
+        "severity": "LOW",
+        "notes": "browser guard deferred to full P6 for non-high-risk repair"
+      }
+    ],
+    "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+    "rollback": [
+      {
+        "file": "frontend/src/views/user/AccountCenterView.vue",
+        "beforeRollbackHash": "894a80e7e0b9bf016eb56960bb04190ae321a1bbca532d0b45c4817fe5df2dba",
+        "afterRollbackHash": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720"
+      }
+    ],
+    "result": "ROLLED_BACK_INEFFECTIVE"
+  },
+  {
+    "timestamp": "2026-08-26T11:10:39Z",
+    "repairGroupId": "P6-RG-002",
+    "attempts": 1,
+    "snapshot": {
+      "frontend/src/views/user/ResourcesView.vue": {
+        "exists": true,
+        "hash": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693"
+      }
+    },
+    "filesChanged": [],
+    "operationType": "DETERMINISTIC",
+    "buildValidation": [
+      {
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "cwd": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1/frontend",
+        "exitCode": 0,
+        "durationSeconds": 4.738,
+        "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.32 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-BU0aN0ph.js   1,411.75 kB │ gzip: 455.00 kB\n\n✓ built in 413ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+      }
+    ],
+    "targetValidation": [
+      {
+        "criterionId": "P6-ACCESSIBILITY-BASIC-95168D12-C1",
+        "findingId": "P6-ACCESSIBILITY-BASIC-95168D12",
+        "checkType": "ACCESSIBILITY",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "height": 900,
+          "width": 1440
+        },
+        "expected": "visible controls have text, aria-label, title, or input label",
+        "actualBefore": {
+          "missingControlNames": [
+            {
+              "className": "el-select__input",
+              "tag": "input",
+              "type": "text"
+            }
+          ]
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "FAIL",
+        "passed": false,
+        "notes": "source-only marker is not sufficient proof that visible controls have accessible names"
+      },
+      {
+        "criterionId": "P6-ACCESSIBILITY-BASIC-95168D12-C2",
+        "findingId": "P6-ACCESSIBILITY-BASIC-95168D12",
+        "checkType": "ACCESSIBILITY",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "height": 720,
+          "width": 1280
+        },
+        "expected": "visible controls have text, aria-label, title, or input label",
+        "actualBefore": {
+          "missingControlNames": [
+            {
+              "className": "el-select__input",
+              "tag": "input",
+              "type": "text"
+            }
+          ]
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "FAIL",
+        "passed": false,
+        "notes": "source-only marker is not sufficient proof that visible controls have accessible names"
+      },
+      {
+        "criterionId": "P6-ACCESSIBILITY-BASIC-95168D12-C3",
+        "findingId": "P6-ACCESSIBILITY-BASIC-95168D12",
+        "checkType": "ACCESSIBILITY",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "height": 844,
+          "width": 390
+        },
+        "expected": "visible controls have text, aria-label, title, or input label",
+        "actualBefore": {
+          "missingControlNames": [
+            {
+              "className": "el-select__input",
+              "tag": "input",
+              "type": "text"
+            }
+          ]
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "FAIL",
+        "passed": false,
+        "notes": "source-only marker is not sufficient proof that visible controls have accessible names"
+      }
+    ],
+    "regressionGuard": [
+      {
+        "checkId": "P6-RG-002-GUARD-resources",
+        "checkTypes": [
+          "OVERFLOW",
+          "VISIBILITY",
+          "CONSOLE"
+        ],
+        "route": "/resources",
+        "roles": [
+          "OWNER"
+        ],
+        "viewports": [
+          {
+            "height": 900,
+            "width": 1440
+          },
+          {
+            "height": 720,
+            "width": 1280
+          },
+          {
+            "height": 844,
+            "width": 390
+          }
+        ],
+        "status": "PASS",
+        "passed": true,
+        "severity": "LOW",
+        "notes": "browser guard deferred to full P6 for non-high-risk repair"
+      }
+    ],
+    "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+    "rollback": [
+      {
+        "file": "frontend/src/views/user/ResourcesView.vue",
+        "beforeRollbackHash": "1012592983919297e79739ff4e70e286f29c6805fad26ec6cdc39038e315734b",
+        "afterRollbackHash": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693"
+      }
+    ],
+    "result": "ROLLED_BACK_INEFFECTIVE"
+  }
+]

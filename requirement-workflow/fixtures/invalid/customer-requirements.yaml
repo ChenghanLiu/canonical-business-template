@@ -1,0 +1,33 @@
+schemaVersion: 1
+system:
+  id: bad-fixture
+  name: Invalid Mixed Fixture
+  domain: test
+  businessPurpose: Demonstrate P1 forbidden implementation leakage.
+locale:
+  primary: zh-CN
+  customerVisibleLanguages: [zh-CN]
+actors:
+  - id: MEMBER
+    name: Member
+    goals: [Use the system.]
+capabilities:
+  - id: CAP-RENTAL-CREATE
+    actor: MEMBER
+    action: create rental order
+    object: equipment
+    requirementIds: [REQ-RENTAL-001]
+entities:
+  - id: Equipment
+    name: Equipment
+    purpose: Test entity.
+workflows:
+  - id: WF-RENTAL
+    name: Rental
+    actors: [MEMBER]
+    states: [created]
+    requirementIds: [REQ-RENTAL-001]
+assumptions:
+  - id: BAD-001
+    statement: DIRECT_REUSE catalog implementation decision appears in P1.
+

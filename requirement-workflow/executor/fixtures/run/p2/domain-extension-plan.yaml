@@ -1,0 +1,16 @@
+schemaVersion: 1
+extensions:
+  - id: lab_asset_calibration
+    requirementId: REQ-EXT-001
+    parentCanonicalModule: CATALOG
+    businessEntity: CalibrationAsset
+    lifecycleReuse: catalog lifecycle
+    fields:
+      - name: calibrationDueAt
+        type: Date
+supportingEntities:
+  - id: calibration_note
+    ownerExtension: lab_asset_calibration
+    fields:
+      - name: note
+        type: String

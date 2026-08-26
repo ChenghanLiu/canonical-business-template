@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "customerRequirements": "customer-requirements.yaml",
+    "canonicalMapping": "canonical-mapping.yaml",
+    "roleCapabilityMatrix": "role-capability-matrix.yaml",
+    "productPlan": "product-plan.yaml",
+    "moduleSelection": "module-selection.yaml",
+    "domainExtensionPlan": "domain-extension-plan.yaml"
+  },
+  "executableDecisions": [
+    {
+      "id": "DEC-LOCALE",
+      "sourceRequirementIds": [],
+      "decision": "zh-CN",
+      "ownerPhase": "P3"
+    },
+    {
+      "id": "DEC-UI-DNA",
+      "sourceRequirementIds": [],
+      "decision": "SCIENTIFIC_INSTITUTIONAL",
+      "ownerPhase": "P3"
+    }
+  ],
+  "modules": [
+    {
+      "id": "CATALOG",
+      "status": "ENABLED"
+    },
+    {
+      "id": "CATEGORY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "CONTENT",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "DASHBOARD",
+      "status": "ENABLED"
+    },
+    {
+      "id": "FEEDBACK",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "FORUM",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "IDENTITY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "MEDIA",
+      "status": "ENABLED"
+    },
+    {
+      "id": "NOTIFICATION_IN_APP",
+      "status": "ENABLED"
+    },
+    {
+      "id": "ORDER",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "RESERVATION",
+      "status": "ENABLED"
+    },
+    {
+      "id": "REVIEW",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "TASK",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "WALLET_DEMO",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "roles": [
+    {
+      "id": "OWNER",
+      "landingRoute": "ACCOUNT_CENTER",
+      "landingType": "ACCOUNT_CENTER"
+    },
+    {
+      "id": "VET",
+      "landingRoute": "ACCOUNT_CENTER",
+      "landingType": "ACCOUNT_CENTER"
+    },
+    {
+      "id": "RECEPTION",
+      "landingRoute": "ACCOUNT_CENTER",
+      "landingType": "ACCOUNT_CENTER"
+    },
+    {
+      "id": "ADMIN",
+      "landingRoute": "EXECUTIVE",
+      "landingType": "EXECUTIVE"
+    }
+  ],
+  "routes": [
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "OWNER"
+      ]
+    },
+    {
+      "path": "Identity Surface",
+      "module": "IDENTITY",
+      "visibleToRoles": [
+        "OWNER"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "OWNER"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "OWNER"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Media Surface",
+      "module": "MEDIA",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Media Surface",
+      "module": "MEDIA",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Media Surface",
+      "module": "MEDIA",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    }
+  ],
+  "terminology": [
+    {
+      "canonical": "CATALOG",
+      "customerTerm": "商品"
+    },
+    {
+      "canonical": "CATEGORY",
+      "customerTerm": "商品分类"
+    },
+    {
+      "canonical": "ORDER",
+      "customerTerm": "订单"
+    },
+    {
+      "canonical": "TASK",
+      "customerTerm": "任务"
+    },
+    {
+      "canonical": "FEEDBACK",
+      "customerTerm": "售后与反馈"
+    },
+    {
+      "canonical": "REVIEW",
+      "customerTerm": "评价"
+    },
+    {
+      "canonical": "DASHBOARD",
+      "customerTerm": "经营看板"
+    },
+    {
+      "canonical": "RESERVATION",
+      "customerTerm": "预约"
+    },
+    {
+      "canonical": "User",
+      "customerTerm": "User"
+    }
+  ],
+  "uiDna": {
+    "preset": "SCIENTIFIC_INSTITUTIONAL",
+    "personality": [
+      "scientific",
+      "institutional"
+    ],
+    "palette": "SCIENTIFIC_BLUE",
+    "density": "medium",
+    "whitespace": "medium",
+    "radius": "medium",
+    "elevation": "subtle",
+    "navigationVariant": "STANDARD_HEADER",
+    "homepageArchetype": "INSTITUTIONAL",
+    "heroArchetype": "SPLIT_MEDIA",
+    "listingArchetype": "SEARCH_DIRECTORY",
+    "listingMediaRatio": "3 / 2",
+    "detailArchetype": "TECHNICAL_DETAIL",
+    "authArchetype": "MINIMAL",
+    "dashboardArchetypes": {
+      "OWNER": "ACCOUNT_CENTER",
+      "VET": "ACCOUNT_CENTER",
+      "RECEPTION": "ACCOUNT_CENTER",
+      "ADMIN": "EXECUTIVE"
+    },
+    "mediaIntensity": "MEDIUM",
+    "lowVisualVariationRisk": false
+  },
+  "navigation": [
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "OWNER",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "OWNER",
+      "module": "IDENTITY",
+      "label": "IDENTITY",
+      "intent": "Identity Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "OWNER",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "OWNER",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "MEDIA",
+      "label": "MEDIA",
+      "intent": "Media Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "MEDIA",
+      "label": "MEDIA",
+      "intent": "Media Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "MEDIA",
+      "label": "MEDIA",
+      "intent": "Media Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    }
+  ],
+  "demoData": {
+    "entities": [
+      {
+        "entityType": "User",
+        "targetCount": 6,
+        "variation": "status and category diversity"
+      }
+    ],
+    "accounts": [
+      {
+        "role": "OWNER",
+        "usernameConvention": "owner1",
+        "intendedLanding": "OWNER"
+      },
+      {
+        "role": "VET",
+        "usernameConvention": "vet1",
+        "intendedLanding": "VET"
+      },
+      {
+        "role": "RECEPTION",
+        "usernameConvention": "reception1",
+        "intendedLanding": "RECEPTION"
+      },
+      {
+        "role": "ADMIN",
+        "usernameConvention": "admin1",
+        "intendedLanding": "ADMIN"
+      }
+    ],
+    "analyticsHistoryRequired": true
+  },
+  "media": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": [
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "User",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "User",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      }
+    ]
+  },
+  "analytics": {
+    "executiveDashboardRequired": true,
+    "kpis": [],
+    "charts": [
+      {
+        "id": "CHART-CATEGORY",
+        "sectionType": "COMPARISON_CHART",
+        "metric": "CATEGORY_COMPARISON",
+        "sourceModule": "CATALOG",
+        "semantic": "catalog category comparison"
+      }
+    ],
+    "noFakeDatasets": true
+  },
+  "validationPlan": {
+    "expectedGates": [
+      "localization",
+      "demo-media",
+      "role-surfaces",
+      "executive-analytics"
+    ]
+  },
+  "delivery": {
+    "manifest": "delivery-manifest.yaml",
+    "mode": "DEMO_SHOWCASE"
+  }
+}

@@ -1,0 +1,55 @@
+schemaVersion: 1
+roles:
+  - id: MEMBER
+    persona: customer
+    dataScope: OWN
+    p1RoleId: MEMBER
+    displayName: Member
+  - id: CUSTOMER_SERVICE
+    persona: staff
+    dataScope: ALL
+    p1RoleId: CUSTOMER_SERVICE
+    displayName: Customer Service
+  - id: COACH
+    persona: worker
+    dataScope: ASSIGNED
+    p1RoleId: COACH
+    displayName: Coach
+  - id: ADMIN
+    persona: admin
+    dataScope: ALL
+    p1RoleId: ADMIN
+    displayName: Admin
+capabilities:
+  - id: RCM-001
+    role: MEMBER
+    capability: CAP-RENTAL-CREATE
+    dataScope: OWN
+    visibleSurfaces: [equipment-detail-rent-cta, member-rentals]
+    routes: ["/equipment", "/equipment/:id", "/account/rentals"]
+    actions: [create-rental-order]
+    apiOperations: ["POST /api/rentals"]
+  - id: RCM-002
+    role: CUSTOMER_SERVICE
+    capability: CAP-RENTAL-MANAGE
+    dataScope: ALL
+    visibleSurfaces: [service-rental-queue]
+    routes: ["/service/rental-orders"]
+    actions: [mark-picked-up, process-return, refund-deposit]
+    apiOperations: ["PATCH /api/service/rentals/:id"]
+  - id: RCM-003
+    role: COACH
+    capability: CAP-COACH-COMPLETE
+    dataScope: ASSIGNED
+    visibleSurfaces: [coach-workspace]
+    routes: ["/coach/workspace"]
+    actions: [complete-course]
+    apiOperations: ["PATCH /api/coach/bookings/:id/complete"]
+  - id: RCM-004
+    role: ADMIN
+    capability: CAP-DASHBOARD-READ
+    dataScope: ALL
+    visibleSurfaces: [executive-dashboard]
+    routes: ["/admin/dashboard"]
+    actions: [view-analytics]
+    apiOperations: ["GET /api/admin/dashboard"]

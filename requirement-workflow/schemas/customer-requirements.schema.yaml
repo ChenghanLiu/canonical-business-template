@@ -1,0 +1,68 @@
+schema:
+  id: customer-requirements
+  version: 1
+  phase: P1
+  purpose: "Customer intent only. Do not include Canonical module IDs, reuse classifications, UI DNA presets, or Java implementation details."
+  requiredTopLevel:
+    - schemaVersion
+    - system
+    - locale
+    - actors
+    - capabilities
+    - entities
+    - workflows
+  forbiddenValues:
+    - DIRECT_REUSE
+    - CONFIGURATION_RELABEL
+    - DOMAIN_EXTENSION
+    - CANONICAL_ESCAPE_REQUIRED
+  fields:
+    schemaVersion: string
+    system:
+      required:
+        - id
+        - name
+        - domain
+        - businessPurpose
+    locale:
+      required:
+        - primary
+        - customerVisibleLanguages
+    actors:
+      itemRequired:
+        - id
+        - name
+        - goals
+    capabilities:
+      itemRequired:
+        - id
+        - actor
+        - action
+        - object
+        - requirementIds
+    entities:
+      itemRequired:
+        - id
+        - name
+        - purpose
+    workflows:
+      itemRequired:
+        - id
+        - name
+        - actors
+        - states
+        - requirementIds
+    negativeCapabilities: list
+    lifecycleExpectations: list
+    businessInvariants: list
+    nonFunctionalRequirements: list
+    technicalConstraints: list
+    presentationRequirements: list
+    integrations: list
+    mediaNeeds: list
+    reportingAnalytics: list
+    explicitExclusions: list
+    traceability: list
+    unresolvedItems: list
+    conflicts: list
+    assumptions: list

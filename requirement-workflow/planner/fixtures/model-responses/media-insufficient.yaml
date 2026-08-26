@@ -1,0 +1,21 @@
+productPlan:
+  schemaVersion: 1
+  productIdentity: {name: Media Bad, positioning: Media Bad}
+  locale: {primary: en-US, customerVisibleLanguages: [en-US]}
+  terminology: []
+  uiDna: {preset: WARM_MARKETPLACE, palette: WARM_LIFESTYLE, homepageArchetype: MARKETPLACE, heroArchetype: SEARCH_HERO, listingArchetype: VISUAL_GRID, listingMediaRatio: "3 / 2", detailArchetype: PRODUCT_DETAIL, authArchetype: SPLIT_MEDIA, dashboardArchetypes: {ADMIN: EXECUTIVE}, mediaIntensity: HIGH}
+  navigation: []
+  roleLandingPages: []
+  mediaPlan: {generatedSyntheticImages: 1, semanticRelevanceGate: MEDIA_SEMANTIC_RELEVANCE, opportunities: []}
+  analyticsPlan: {executiveDashboardRequired: false, charts: []}
+customerBuildSpec:
+  schemaVersion: 1
+  sources: {customerRequirements: customer-requirements.yaml, canonicalMapping: canonical-mapping.yaml, roleCapabilityMatrix: role-capability-matrix.yaml, productPlan: product-plan.yaml}
+  executableDecisions: []
+  modules: []
+  roles: []
+  routes: []
+  demoData: {}
+  media: {generatedSyntheticImages: 1, semanticRelevanceGate: MEDIA_SEMANTIC_RELEVANCE}
+  validationPlan: {}
+  delivery: {manifest: delivery-manifest.yaml, mode: DEMO_SHOWCASE}

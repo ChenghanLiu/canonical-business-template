@@ -66,6 +66,7 @@ export const enUS = {
     registrationFailed: 'Registration failed',
     accountCreated: 'Account created. You can sign in now.',
     registrationRequired: 'Complete all registration fields. Password must be at least 6 characters.',
+    badCredentials: 'Username or password is incorrect',
     sessionExpired: 'Your session has expired. Please sign in again.',
     sessionRequired: 'Sign in to open the workspace available to your role.',
     mediaEyebrow: 'Secure workspace',

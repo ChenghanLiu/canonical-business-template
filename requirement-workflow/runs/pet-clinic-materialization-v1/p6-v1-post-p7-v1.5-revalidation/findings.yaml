@@ -1,0 +1,171 @@
+[
+  {
+    "findingId": "P6-LOGIN-UX-8E26DE44",
+    "checkId": "P6-LOGIN-UX",
+    "category": "LOGIN_UX",
+    "severity": "MEDIUM",
+    "title": "Bad credential feedback is not visible",
+    "description": "The login page did not show visible feedback for wrong credentials.",
+    "expected": "visible bad-credential feedback",
+    "actual": {
+      "badCredentialFeedbackVisible": false,
+      "formClipped": false,
+      "formVisible": true
+    },
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/login",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "badCredentialFeedbackVisible": false,
+          "formClipped": false,
+          "formVisible": true
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/login",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "badCredentialFeedbackVisible": false,
+          "formClipped": false,
+          "formVisible": true
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/login",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "badCredentialFeedbackVisible": false,
+          "formClipped": false,
+          "formVisible": true
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LOGIN_UX_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/login"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "8e26de44e70226f0",
+    "priority": "P2"
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-95168D12",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Major controls are missing accessible names",
+    "description": "A primary page includes visible controls without a label or accessible name.",
+    "expected": "visible controls have text, aria-label, title, or input label",
+    "actual": [
+      {
+        "className": "el-select__input",
+        "tag": "input",
+        "type": "text"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "className": "el-select__input",
+              "tag": "input",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "className": "el-select__input",
+              "tag": "input",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "className": "el-select__input",
+              "tag": "input",
+              "type": "text"
+            }
+          ]
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/resources"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "95168d12d58512d0",
+    "priority": "P3"
+  }
+]

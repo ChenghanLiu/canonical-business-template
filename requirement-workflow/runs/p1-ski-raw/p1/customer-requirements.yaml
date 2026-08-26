@@ -1,0 +1,2375 @@
+{
+  "schemaVersion": 1,
+  "system": {
+    "id": "spring-boot",
+    "name": "基于 Spring Boot 的滑雪场雪具租赁管理系统",
+    "domain": "customer requirements",
+    "businessPurpose": "基于 Spring Boot 的滑雪场雪具租赁管理系统"
+  },
+  "locale": {
+    "primary": "en-US",
+    "customerVisibleLanguages": [
+      "en-US"
+    ]
+  },
+  "actors": [
+    {
+      "id": "ADMIN",
+      "name": "管理员",
+      "goals": [
+        "Perform customer-stated responsibilities."
+      ]
+    },
+    {
+      "id": "CUSTOMER",
+      "name": "客户",
+      "goals": [
+        "Perform customer-stated responsibilities."
+      ]
+    },
+    {
+      "id": "OPERATOR",
+      "name": "运营",
+      "goals": [
+        "Perform customer-stated responsibilities."
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-FUNC-001",
+      "actor": "ADMIN",
+      "action": "# 基于 Spring Boot 的滑雪场雪具租赁管理系统",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ],
+      "source": {
+        "excerpt": "# 基于 Spring Boot 的滑雪场雪具租赁管理系统"
+      }
+    },
+    {
+      "id": "CAP-FUNC-002",
+      "actor": "OPERATOR",
+      "action": "“基于Spring Boot的滑雪场雪具租赁管理系统的设计与实现”旨在开发一套覆盖滑雪场核心运营场景的数字化管理系统，研究内容围绕“需求分析—架构设计—功能开发—算法实现—测试优化”展开",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-002"
+      ],
+      "source": {
+        "excerpt": "“基于Spring Boot的滑雪场雪具租赁管理系统的设计与实现”旨在开发一套覆盖滑雪场核心运营场景的数字化管理系统，研究内容围绕“需求分析—架构设计—功能开发—算法实现—测试优化”展开。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-003",
+      "actor": "ADMIN",
+      "action": "通过调研滑雪场运营流程（雪具入库、租赁登记、教练排班等）与用户需求（会员便捷租赁、客服高效反馈等），明确四大角色（会员、客服、教练、管理员）的功能边界，制定需求规格说明书，包含功能需求清单、业务流程图（如“会员装备租赁—提取”流程）与非功能性需求（响应时间≤2s、并发支持100+在线用户）",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-003"
+      ],
+      "source": {
+        "excerpt": "通过调研滑雪场运营流程（雪具入库、租赁登记、教练排班等）与用户需求（会员便捷租赁、客服高效反馈等），明确四大角色（会员、客服、教练、管理员）的功能边界，制定需求规格说明书，包含功能需求清单、业务流程图（如“会员装备租赁—提取”流程）与非功能性需求（响应时间≤2s、并发支持100+在线用户）。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-004",
+      "actor": "ADMIN",
+      "action": "采用前后端分离架构，后端基于Spring Boot搭建RESTful API服务，集成Spring MVC处理请求、MyBatis-Plus操作数据库；前端基于Vue 3.x开发，通过Vue Router实现路由管理、Pinia管理全局状态，确保系统可扩展性与维护性",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-004"
+      ],
+      "source": {
+        "excerpt": "采用前后端分离架构，后端基于Spring Boot搭建RESTful API服务，集成Spring MVC处理请求、MyBatis-Plus操作数据库；前端基于Vue 3.x开发，通过Vue Router实现路由管理、Pinia管理全局状态，确保系统可扩展性与维护性。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-005",
+      "actor": "ADMIN",
+      "action": "基于MySQL设计合理的表结构，涵盖用户表（会员/客服/教练/管理员）、雪具信息表（含点赞/收藏字段）、租赁订单表、教练预约表、场地购票表、论坛帖子表等，确保表间关联符合第三范式，支持高效数据查询与统计",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-005"
+      ],
+      "source": {
+        "excerpt": "基于MySQL设计合理的表结构，涵盖用户表（会员/客服/教练/管理员）、雪具信息表（含点赞/收藏字段）、租赁订单表、教练预约表、场地购票表、论坛帖子表等，确保表间关联符合第三范式，支持高效数据查询与统计。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-006",
+      "actor": "ADMIN",
+      "action": "实现四大角色的交互界面，如会员端的装备租赁页面、管理员端的Echarts数据图表页面，确保界面易用性与响应速度；完成前后端联调，确保功能联动",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-006"
+      ],
+      "source": {
+        "excerpt": "实现四大角色的交互界面，如会员端的装备租赁页面、管理员端的Echarts数据图表页面，确保界面易用性与响应速度；完成前后端联调，确保功能联动。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-007",
+      "actor": "ADMIN",
+      "action": "系统包含“会员角色”“客服角色”“教练角色”“管理员角色”四大角色，各角色业务功能明确，权限边界清晰",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-007"
+      ],
+      "source": {
+        "excerpt": "系统包含“会员角色”“客服角色”“教练角色”“管理员角色”四大角色，各角色业务功能明确，权限边界清晰。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-008",
+      "actor": "ADMIN",
+      "action": "通过账号密码注册，需上传姓名、手机号等个人信息",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-008"
+      ],
+      "source": {
+        "excerpt": "通过账号密码注册，需上传姓名、手机号等个人信息。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-009",
+      "actor": "ADMIN",
+      "action": "查看预约教练订单详情，包括订单完成状态；",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-009"
+      ],
+      "source": {
+        "excerpt": "- 查看预约教练订单详情，包括订单完成状态；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-010",
+      "actor": "ADMIN",
+      "action": "查看租赁订单详情；",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-010"
+      ],
+      "source": {
+        "excerpt": "- 查看租赁订单详情；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-011",
+      "actor": "ADMIN",
+      "action": "查看购票订单，包括门票二维码；",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-011"
+      ],
+      "source": {
+        "excerpt": "- 查看购票订单，包括门票二维码；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-012",
+      "actor": "CUSTOMER",
+      "action": "查看用户帖子详情；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-012"
+      ],
+      "source": {
+        "excerpt": "- 查看用户帖子详情；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-013",
+      "actor": "ADMIN",
+      "action": "查看账户金额",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-013"
+      ],
+      "source": {
+        "excerpt": "- 查看账户金额。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-014",
+      "actor": "ADMIN",
+      "action": "### 查看场地信息",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-014"
+      ],
+      "source": {
+        "excerpt": "### 查看场地信息"
+      }
+    },
+    {
+      "id": "CAP-FUNC-015",
+      "actor": "ADMIN",
+      "action": "查看：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-015"
+      ],
+      "source": {
+        "excerpt": "查看："
+      }
+    },
+    {
+      "id": "CAP-FUNC-016",
+      "actor": "ADMIN",
+      "action": "1. 查看教练列表，支持按照初级、中级、高级进行筛选；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-016"
+      ],
+      "source": {
+        "excerpt": "1. 查看教练列表，支持按照初级、中级、高级进行筛选；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-017",
+      "actor": "ADMIN",
+      "action": "8. 确认取消后，直接退还预约金到账户；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-017"
+      ],
+      "source": {
+        "excerpt": "8. 确认取消后，直接退还预约金到账户；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-018",
+      "actor": "ADMIN",
+      "action": "9. 预约成功后，同步教练是否完成课程的状态到订单详情",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-018"
+      ],
+      "source": {
+        "excerpt": "9. 预约成功后，同步教练是否完成课程的状态到订单详情。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-019",
+      "actor": "ADMIN",
+      "action": "1. 查看在租装备列表及详情；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-019"
+      ],
+      "source": {
+        "excerpt": "1. 查看在租装备列表及详情；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-020",
+      "actor": "ADMIN",
+      "action": "4. 提交租赁订单；",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-020"
+      ],
+      "source": {
+        "excerpt": "4. 提交租赁订单；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-021",
+      "actor": "ADMIN",
+      "action": "### 查看滑雪论坛",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-021"
+      ],
+      "source": {
+        "excerpt": "### 查看滑雪论坛"
+      }
+    },
+    {
+      "id": "CAP-FUNC-022",
+      "actor": "ADMIN",
+      "action": "查看个人发布的历史帖子；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-022"
+      ],
+      "source": {
+        "excerpt": "- 查看个人发布的历史帖子；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-023",
+      "actor": "ADMIN",
+      "action": "查看自己帖子收到的评论；",
+      "object": "business object",
+      "dataScope": "OWN",
+      "requirementIds": [
+        "REQ-FUNC-023"
+      ],
+      "source": {
+        "excerpt": "- 查看自己帖子收到的评论；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-024",
+      "actor": "ADMIN",
+      "action": "提交使用问题或建议；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-024"
+      ],
+      "source": {
+        "excerpt": "- 提交使用问题或建议；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-025",
+      "actor": "ADMIN",
+      "action": "接收客服或管理员反馈；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-025"
+      ],
+      "source": {
+        "excerpt": "- 接收客服或管理员反馈；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-026",
+      "actor": "ADMIN",
+      "action": "查看处理结果或回复",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-026"
+      ],
+      "source": {
+        "excerpt": "- 查看处理结果或回复。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-027",
+      "actor": "ADMIN",
+      "action": "查看金额流水；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-027"
+      ],
+      "source": {
+        "excerpt": "- 查看金额流水；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-028",
+      "actor": "ADMIN",
+      "action": "查看支付记录；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-028"
+      ],
+      "source": {
+        "excerpt": "- 查看支付记录；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-029",
+      "actor": "ADMIN",
+      "action": "查看充值记录；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-029"
+      ],
+      "source": {
+        "excerpt": "- 查看充值记录；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-030",
+      "actor": "ADMIN",
+      "action": "查看押金退还记录；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-030"
+      ],
+      "source": {
+        "excerpt": "- 查看押金退还记录；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-031",
+      "actor": "ADMIN",
+      "action": "查看押金退还备注",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-031"
+      ],
+      "source": {
+        "excerpt": "- 查看押金退还备注。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-032",
+      "actor": "ADMIN",
+      "action": "通过管理员分配的工号和密码登录；",
+      "object": "business object",
+      "dataScope": "ASSIGNED",
+      "requirementIds": [
+        "REQ-FUNC-032"
+      ],
+      "source": {
+        "excerpt": "- 通过管理员分配的工号和密码登录；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-033",
+      "actor": "CUSTOMER",
+      "action": "查看会员提交的留言反馈；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-033"
+      ],
+      "source": {
+        "excerpt": "- 查看会员提交的留言反馈；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-034",
+      "actor": "ADMIN",
+      "action": "## 信息管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-034"
+      ],
+      "source": {
+        "excerpt": "## 信息管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-035",
+      "actor": "ADMIN",
+      "action": "上传轮播图；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-035"
+      ],
+      "source": {
+        "excerpt": "- 上传轮播图；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-036",
+      "actor": "ADMIN",
+      "action": "上传通知；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-036"
+      ],
+      "source": {
+        "excerpt": "- 上传通知；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-037",
+      "actor": "ADMIN",
+      "action": "上传场地环境信息；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-037"
+      ],
+      "source": {
+        "excerpt": "- 上传场地环境信息；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-038",
+      "actor": "ADMIN",
+      "action": "上传活动通知；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-038"
+      ],
+      "source": {
+        "excerpt": "- 上传活动通知；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-039",
+      "actor": "ADMIN",
+      "action": "上传场地注意事项",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-039"
+      ],
+      "source": {
+        "excerpt": "- 上传场地注意事项。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-040",
+      "actor": "ADMIN",
+      "action": "客服可以上传和管理场地门票，包括：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-040"
+      ],
+      "source": {
+        "excerpt": "客服可以上传和管理场地门票，包括："
+      }
+    },
+    {
+      "id": "CAP-FUNC-041",
+      "actor": "ADMIN",
+      "action": "客服可以上传滑雪装备信息，包括：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-041"
+      ],
+      "source": {
+        "excerpt": "客服可以上传滑雪装备信息，包括："
+      }
+    },
+    {
+      "id": "CAP-FUNC-042",
+      "actor": "ADMIN",
+      "action": "客服可以上传教练信息，包括：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-042"
+      ],
+      "source": {
+        "excerpt": "客服可以上传教练信息，包括："
+      }
+    },
+    {
+      "id": "CAP-FUNC-043",
+      "actor": "ADMIN",
+      "action": "## 订单管理",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-043"
+      ],
+      "source": {
+        "excerpt": "## 订单管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-044",
+      "actor": "ADMIN",
+      "action": "客服负责管理：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-044"
+      ],
+      "source": {
+        "excerpt": "客服负责管理："
+      }
+    },
+    {
+      "id": "CAP-FUNC-045",
+      "actor": "CUSTOMER",
+      "action": "查看和处理用户购票订单",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-045"
+      ],
+      "source": {
+        "excerpt": "查看和处理用户购票订单。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-046",
+      "actor": "ADMIN",
+      "action": "查看预约详情；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-046"
+      ],
+      "source": {
+        "excerpt": "- 查看预约详情；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-047",
+      "actor": "ADMIN",
+      "action": "查看退款金额状态",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-047"
+      ],
+      "source": {
+        "excerpt": "- 查看退款金额状态。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-048",
+      "actor": "ADMIN",
+      "action": "查看订单详情；",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-048"
+      ],
+      "source": {
+        "excerpt": "- 查看订单详情；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-049",
+      "actor": "ADMIN",
+      "action": "管理装备提取状态；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-049"
+      ],
+      "source": {
+        "excerpt": "- 管理装备提取状态；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-050",
+      "actor": "CUSTOMER",
+      "action": "管理用户归还状态；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-050"
+      ],
+      "source": {
+        "excerpt": "- 管理用户归还状态；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-051",
+      "actor": "ADMIN",
+      "action": "通过管理员分配的工号和密码登录；",
+      "object": "business object",
+      "dataScope": "ASSIGNED",
+      "requirementIds": [
+        "REQ-FUNC-051"
+      ],
+      "source": {
+        "excerpt": "- 通过管理员分配的工号和密码登录；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-052",
+      "actor": "ADMIN",
+      "action": "## 场地信息查看",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-052"
+      ],
+      "source": {
+        "excerpt": "## 场地信息查看"
+      }
+    },
+    {
+      "id": "CAP-FUNC-053",
+      "actor": "ADMIN",
+      "action": "教练可以实时查看：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-053"
+      ],
+      "source": {
+        "excerpt": "教练可以实时查看："
+      }
+    },
+    {
+      "id": "CAP-FUNC-054",
+      "actor": "ADMIN",
+      "action": "## 查看课程表",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-054"
+      ],
+      "source": {
+        "excerpt": "## 查看课程表"
+      }
+    },
+    {
+      "id": "CAP-FUNC-055",
+      "actor": "ADMIN",
+      "action": "1. 查看可预约日期内的预约表；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-055"
+      ],
+      "source": {
+        "excerpt": "1. 查看可预约日期内的预约表；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-056",
+      "actor": "ADMIN",
+      "action": "2. 查看时间段是否已经被预约；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-056"
+      ],
+      "source": {
+        "excerpt": "2. 查看时间段是否已经被预约；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-057",
+      "actor": "ADMIN",
+      "action": "3. 查看预约人的信息；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-057"
+      ],
+      "source": {
+        "excerpt": "3. 查看预约人的信息；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-058",
+      "actor": "CUSTOMER",
+      "action": "4. 查看预约教练的会员个人信息；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-058"
+      ],
+      "source": {
+        "excerpt": "4. 查看预约教练的会员个人信息；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-059",
+      "actor": "ADMIN",
+      "action": "5. 管理课程是否完成状态；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-059"
+      ],
+      "source": {
+        "excerpt": "5. 管理课程是否完成状态；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-060",
+      "actor": "ADMIN",
+      "action": "6. 如果课程已完成，教练手动将课程状态修改为“完成”",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-060"
+      ],
+      "source": {
+        "excerpt": "6. 如果课程已完成，教练手动将课程状态修改为“完成”。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-061",
+      "actor": "ADMIN",
+      "action": "教练可以查看历史上课信息",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-061"
+      ],
+      "source": {
+        "excerpt": "教练可以查看历史上课信息。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-062",
+      "actor": "ADMIN",
+      "action": "> 查看一个月之内课程为完成的订单",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-062"
+      ],
+      "source": {
+        "excerpt": "> 查看一个月之内课程为完成的订单。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-063",
+      "actor": "ADMIN",
+      "action": "# （4）管理员角色（滑雪场系统运维与运营人员）",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-063"
+      ],
+      "source": {
+        "excerpt": "# （4）管理员角色（滑雪场系统运维与运营人员）"
+      }
+    },
+    {
+      "id": "CAP-FUNC-064",
+      "actor": "ADMIN",
+      "action": "管理员：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-064"
+      ],
+      "source": {
+        "excerpt": "管理员："
+      }
+    },
+    {
+      "id": "CAP-FUNC-065",
+      "actor": "ADMIN",
+      "action": "通过管理员账号密码登录；",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-065"
+      ],
+      "source": {
+        "excerpt": "- 通过管理员账号密码登录；"
+      }
+    },
+    {
+      "id": "CAP-FUNC-066",
+      "actor": "ADMIN",
+      "action": "## 人员管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-066"
+      ],
+      "source": {
+        "excerpt": "## 人员管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-067",
+      "actor": "ADMIN",
+      "action": "管理员可以进行：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-067"
+      ],
+      "source": {
+        "excerpt": "管理员可以进行："
+      }
+    },
+    {
+      "id": "CAP-FUNC-068",
+      "actor": "ADMIN",
+      "action": "### 教练管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-068"
+      ],
+      "source": {
+        "excerpt": "### 教练管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-069",
+      "actor": "ADMIN",
+      "action": "### 客服管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-069"
+      ],
+      "source": {
+        "excerpt": "### 客服管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-070",
+      "actor": "CUSTOMER",
+      "action": "### 会员管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-070"
+      ],
+      "source": {
+        "excerpt": "### 会员管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-071",
+      "actor": "ADMIN",
+      "action": "管理员可以查看平台运行数据图表，包括：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-071"
+      ],
+      "source": {
+        "excerpt": "管理员可以查看平台运行数据图表，包括："
+      }
+    }
+  ],
+  "negativeCapabilities": [],
+  "entities": [
+    {
+      "id": "Order",
+      "name": "Order",
+      "purpose": "Customer-stated business concept."
+    },
+    {
+      "id": "Equipment",
+      "name": "Equipment",
+      "purpose": "Customer-stated business concept."
+    },
+    {
+      "id": "User",
+      "name": "User",
+      "purpose": "Customer-stated business concept."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "实现四大角色的交互界面，如会员端的装备租赁页面、管理员端的Echarts数据图表页面，确保界面易用性与响应速度；完成前后端联调，确保功能联动。"
+      ],
+      "transitions": [
+        "实现四大角色的交互界面，如会员端的装备租赁页面、管理员端的Echarts数据图表页面，确保界面易用性与响应速度；完成前后端联调，确保功能联动。"
+      ],
+      "requirementIds": [
+        "REQ-WF-001"
+      ],
+      "source": {
+        "excerpt": "实现四大角色的交互界面，如会员端的装备租赁页面、管理员端的Echarts数据图表页面，确保界面易用性与响应速度；完成前后端联调，确保功能联动。"
+      }
+    },
+    {
+      "id": "WF-002",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 查看预约教练订单详情，包括订单完成状态；"
+      ],
+      "transitions": [
+        "- 查看预约教练订单详情，包括订单完成状态；"
+      ],
+      "requirementIds": [
+        "REQ-WF-002"
+      ],
+      "source": {
+        "excerpt": "- 查看预约教练订单详情，包括订单完成状态；"
+      }
+    },
+    {
+      "id": "WF-003",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "9. 预约成功后，同步教练是否完成课程的状态到订单详情。"
+      ],
+      "transitions": [
+        "9. 预约成功后，同步教练是否完成课程的状态到订单详情。"
+      ],
+      "requirementIds": [
+        "REQ-WF-003"
+      ],
+      "source": {
+        "excerpt": "9. 预约成功后，同步教练是否完成课程的状态到订单详情。"
+      }
+    },
+    {
+      "id": "WF-004",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "5. 管理课程是否完成状态；"
+      ],
+      "transitions": [
+        "5. 管理课程是否完成状态；"
+      ],
+      "requirementIds": [
+        "REQ-WF-004"
+      ],
+      "source": {
+        "excerpt": "5. 管理课程是否完成状态；"
+      }
+    },
+    {
+      "id": "WF-005",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "6. 如果课程已完成，教练手动将课程状态修改为“完成”。"
+      ],
+      "transitions": [
+        "6. 如果课程已完成，教练手动将课程状态修改为“完成”。"
+      ],
+      "requirementIds": [
+        "REQ-WF-005"
+      ],
+      "source": {
+        "excerpt": "6. 如果课程已完成，教练手动将课程状态修改为“完成”。"
+      }
+    },
+    {
+      "id": "WF-006",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "> 查看一个月之内课程为完成的订单。"
+      ],
+      "transitions": [
+        "> 查看一个月之内课程为完成的订单。"
+      ],
+      "requirementIds": [
+        "REQ-WF-006"
+      ],
+      "source": {
+        "excerpt": "> 查看一个月之内课程为完成的订单。"
+      }
+    }
+  ],
+  "lifecycleExpectations": [],
+  "businessInvariants": [],
+  "nonFunctionalRequirements": [
+    {
+      "id": "REQ-NFR-001",
+      "statement": "通过调研滑雪场运营流程（雪具入库、租赁登记、教练排班等）与用户需求（会员便捷租赁、客服高效反馈等），明确四大角色（会员、客服、教练、管理员）的功能边界，制定需求规格说明书，包含功能需求清单、业务流程图（如“会员装备租赁—提取”流程）与非功能性需求（响应时间≤2s、并发支持100+在线用户）。",
+      "source": {
+        "excerpt": "通过调研滑雪场运营流程（雪具入库、租赁登记、教练排班等）与用户需求（会员便捷租赁、客服高效反馈等），明确四大角色（会员、客服、教练、管理员）的功能边界，制定需求规格说明书，包含功能需求清单、业务流程图（如“会员装备租赁—提取”流程）与非功能性需求（响应时间≤2s、并发支持100+在线用户）。"
+      }
+    },
+    {
+      "id": "REQ-NFR-002",
+      "statement": "实现四大角色的交互界面，如会员端的装备租赁页面、管理员端的Echarts数据图表页面，确保界面易用性与响应速度；完成前后端联调，确保功能联动。",
+      "source": {
+        "excerpt": "实现四大角色的交互界面，如会员端的装备租赁页面、管理员端的Echarts数据图表页面，确保界面易用性与响应速度；完成前后端联调，确保功能联动。"
+      }
+    },
+    {
+      "id": "REQ-NFR-003",
+      "statement": "- 场地注意事项，例如安全操作规范。",
+      "source": {
+        "excerpt": "- 场地注意事项，例如安全操作规范。"
+      }
+    }
+  ],
+  "technicalConstraints": [
+    {
+      "id": "REQ-TECH-001",
+      "statement": "# 基于 Spring Boot 的滑雪场雪具租赁管理系统",
+      "source": {
+        "excerpt": "# 基于 Spring Boot 的滑雪场雪具租赁管理系统"
+      }
+    },
+    {
+      "id": "REQ-TECH-002",
+      "statement": "“基于Spring Boot的滑雪场雪具租赁管理系统的设计与实现”旨在开发一套覆盖滑雪场核心运营场景的数字化管理系统，研究内容围绕“需求分析—架构设计—功能开发—算法实现—测试优化”展开。",
+      "source": {
+        "excerpt": "“基于Spring Boot的滑雪场雪具租赁管理系统的设计与实现”旨在开发一套覆盖滑雪场核心运营场景的数字化管理系统，研究内容围绕“需求分析—架构设计—功能开发—算法实现—测试优化”展开。"
+      }
+    },
+    {
+      "id": "REQ-TECH-003",
+      "statement": "采用前后端分离架构，后端基于Spring Boot搭建RESTful API服务，集成Spring MVC处理请求、MyBatis-Plus操作数据库；前端基于Vue 3.x开发，通过Vue Router实现路由管理、Pinia管理全局状态，确保系统可扩展性与维护性。",
+      "source": {
+        "excerpt": "采用前后端分离架构，后端基于Spring Boot搭建RESTful API服务，集成Spring MVC处理请求、MyBatis-Plus操作数据库；前端基于Vue 3.x开发，通过Vue Router实现路由管理、Pinia管理全局状态，确保系统可扩展性与维护性。"
+      }
+    },
+    {
+      "id": "REQ-TECH-004",
+      "statement": "基于MySQL设计合理的表结构，涵盖用户表（会员/客服/教练/管理员）、雪具信息表（含点赞/收藏字段）、租赁订单表、教练预约表、场地购票表、论坛帖子表等，确保表间关联符合第三范式，支持高效数据查询与统计。",
+      "source": {
+        "excerpt": "基于MySQL设计合理的表结构，涵盖用户表（会员/客服/教练/管理员）、雪具信息表（含点赞/收藏字段）、租赁订单表、教练预约表、场地购票表、论坛帖子表等，确保表间关联符合第三范式，支持高效数据查询与统计。"
+      }
+    }
+  ],
+  "presentationRequirements": [
+    {
+      "id": "REQ-UI-001",
+      "statement": "实现四大角色的交互界面，如会员端的装备租赁页面、管理员端的Echarts数据图表页面，确保界面易用性与响应速度；完成前后端联调，确保功能联动。",
+      "source": {
+        "excerpt": "实现四大角色的交互界面，如会员端的装备租赁页面、管理员端的Echarts数据图表页面，确保界面易用性与响应速度；完成前后端联调，确保功能联动。"
+      }
+    }
+  ],
+  "integrations": [
+    {
+      "id": "REQ-INT-001",
+      "statement": "采用前后端分离架构，后端基于Spring Boot搭建RESTful API服务，集成Spring MVC处理请求、MyBatis-Plus操作数据库；前端基于Vue 3.x开发，通过Vue Router实现路由管理、Pinia管理全局状态，确保系统可扩展性与维护性。",
+      "source": {
+        "excerpt": "采用前后端分离架构，后端基于Spring Boot搭建RESTful API服务，集成Spring MVC处理请求、MyBatis-Plus操作数据库；前端基于Vue 3.x开发，通过Vue Router实现路由管理、Pinia管理全局状态，确保系统可扩展性与维护性。"
+      }
+    },
+    {
+      "id": "REQ-INT-002",
+      "statement": "4. 支付金额；",
+      "source": {
+        "excerpt": "4. 支付金额；"
+      }
+    },
+    {
+      "id": "REQ-INT-003",
+      "statement": "4. 支付预约金；",
+      "source": {
+        "excerpt": "4. 支付预约金；"
+      }
+    },
+    {
+      "id": "REQ-INT-004",
+      "statement": "5. 支付租赁金额及押金；",
+      "source": {
+        "excerpt": "5. 支付租赁金额及押金；"
+      }
+    },
+    {
+      "id": "REQ-INT-005",
+      "statement": "- 查看支付记录；",
+      "source": {
+        "excerpt": "- 查看支付记录；"
+      }
+    }
+  ],
+  "mediaNeeds": [
+    {
+      "id": "REQ-MEDIA-001",
+      "statement": "- 发布交流帖子，支持文字 + 图片；",
+      "source": {
+        "excerpt": "- 发布交流帖子，支持文字 + 图片；"
+      }
+    },
+    {
+      "id": "REQ-MEDIA-002",
+      "statement": "- 支持文字/图片回复。",
+      "source": {
+        "excerpt": "- 支持文字/图片回复。"
+      }
+    },
+    {
+      "id": "REQ-MEDIA-003",
+      "statement": "- 图片；",
+      "source": {
+        "excerpt": "- 图片；"
+      }
+    }
+  ],
+  "reportingAnalytics": [
+    {
+      "id": "REQ-ANALYTICS-001",
+      "statement": "基于MySQL设计合理的表结构，涵盖用户表（会员/客服/教练/管理员）、雪具信息表（含点赞/收藏字段）、租赁订单表、教练预约表、场地购票表、论坛帖子表等，确保表间关联符合第三范式，支持高效数据查询与统计。",
+      "source": {
+        "excerpt": "基于MySQL设计合理的表结构，涵盖用户表（会员/客服/教练/管理员）、雪具信息表（含点赞/收藏字段）、租赁订单表、教练预约表、场地购票表、论坛帖子表等，确保表间关联符合第三范式，支持高效数据查询与统计。"
+      }
+    },
+    {
+      "id": "REQ-ANALYTICS-002",
+      "statement": "- 装备租赁数量统计；",
+      "source": {
+        "excerpt": "- 装备租赁数量统计；"
+      }
+    },
+    {
+      "id": "REQ-ANALYTICS-003",
+      "statement": "- 购票数量统计；",
+      "source": {
+        "excerpt": "- 购票数量统计；"
+      }
+    },
+    {
+      "id": "REQ-ANALYTICS-004",
+      "statement": "- 装备总数统计；",
+      "source": {
+        "excerpt": "- 装备总数统计；"
+      }
+    },
+    {
+      "id": "REQ-ANALYTICS-005",
+      "statement": "- 装备租赁数统计；",
+      "source": {
+        "excerpt": "- 装备租赁数统计；"
+      }
+    },
+    {
+      "id": "REQ-ANALYTICS-006",
+      "statement": "- 装备剩余数量统计；",
+      "source": {
+        "excerpt": "- 装备剩余数量统计；"
+      }
+    },
+    {
+      "id": "REQ-ANALYTICS-007",
+      "statement": "- 售票金额趋势图；",
+      "source": {
+        "excerpt": "- 售票金额趋势图；"
+      }
+    }
+  ],
+  "explicitExclusions": [],
+  "traceability": [
+    {
+      "sourceId": "SRC-001",
+      "excerpt": "# 基于 Spring Boot 的滑雪场雪具租赁管理系统",
+      "line": 1
+    },
+    {
+      "sourceId": "SRC-002",
+      "excerpt": "## 一、系统总体需求",
+      "line": 2
+    },
+    {
+      "sourceId": "SRC-003",
+      "excerpt": "“基于Spring Boot的滑雪场雪具租赁管理系统的设计与实现”旨在开发一套覆盖滑雪场核心运营场景的数字化管理系统，研究内容围绕“需求分析—架构设计—功能开发—算法实现—测试优化”展开。",
+      "line": 3
+    },
+    {
+      "sourceId": "SRC-004",
+      "excerpt": "### （1）系统需求分析",
+      "line": 4
+    },
+    {
+      "sourceId": "SRC-005",
+      "excerpt": "通过调研滑雪场运营流程（雪具入库、租赁登记、教练排班等）与用户需求（会员便捷租赁、客服高效反馈等），明确四大角色（会员、客服、教练、管理员）的功能边界，制定需求规格说明书，包含功能需求清单、业务流程图（如“会员装备租赁—提取”流程）与非功能性需求（响应时间≤2s、并发支持100+在线用户）。",
+      "line": 5
+    },
+    {
+      "sourceId": "SRC-006",
+      "excerpt": "### （2）系统架构设计",
+      "line": 6
+    },
+    {
+      "sourceId": "SRC-007",
+      "excerpt": "采用前后端分离架构，后端基于Spring Boot搭建RESTful API服务，集成Spring MVC处理请求、MyBatis-Plus操作数据库；前端基于Vue 3.x开发，通过Vue Router实现路由管理、Pinia管理全局状态，确保系统可扩展性与维护性。",
+      "line": 7
+    },
+    {
+      "sourceId": "SRC-008",
+      "excerpt": "### （3）数据库设计",
+      "line": 8
+    },
+    {
+      "sourceId": "SRC-009",
+      "excerpt": "基于MySQL设计合理的表结构，涵盖用户表（会员/客服/教练/管理员）、雪具信息表（含点赞/收藏字段）、租赁订单表、教练预约表、场地购票表、论坛帖子表等，确保表间关联符合第三范式，支持高效数据查询与统计。",
+      "line": 9
+    },
+    {
+      "sourceId": "SRC-010",
+      "excerpt": "### （4）前端开发与功能集成",
+      "line": 10
+    },
+    {
+      "sourceId": "SRC-011",
+      "excerpt": "实现四大角色的交互界面，如会员端的装备租赁页面、管理员端的Echarts数据图表页面，确保界面易用性与响应速度；完成前后端联调，确保功能联动。",
+      "line": 11
+    },
+    {
+      "sourceId": "SRC-012",
+      "excerpt": "### （5）系统测试与优化",
+      "line": 12
+    },
+    {
+      "sourceId": "SRC-013",
+      "excerpt": "通过单元测试（验证后端接口正确性）、集成测试（验证前后端数据交互）、用户验收测试（模拟实际操作场景）排查问题；针对测试中发现的性能瓶颈（如查询缓慢）进行优化，确保系统稳定运行。",
+      "line": 13
+    },
+    {
+      "sourceId": "SRC-014",
+      "excerpt": "---",
+      "line": 14
+    },
+    {
+      "sourceId": "SRC-015",
+      "excerpt": "# 二、系统各角色功能模块",
+      "line": 15
+    },
+    {
+      "sourceId": "SRC-016",
+      "excerpt": "系统包含“会员角色”“客服角色”“教练角色”“管理员角色”四大角色，各角色业务功能明确，权限边界清晰。",
+      "line": 16
+    },
+    {
+      "sourceId": "SRC-017",
+      "excerpt": "## （1）会员角色（滑雪场消费用户）",
+      "line": 17
+    },
+    {
+      "sourceId": "SRC-018",
+      "excerpt": "### 注册登录",
+      "line": 18
+    },
+    {
+      "sourceId": "SRC-019",
+      "excerpt": "通过账号密码注册，需上传姓名、手机号等个人信息。",
+      "line": 19
+    },
+    {
+      "sourceId": "SRC-020",
+      "excerpt": "### 个人中心",
+      "line": 20
+    },
+    {
+      "sourceId": "SRC-021",
+      "excerpt": "登录后可在个人中心：",
+      "line": 21
+    },
+    {
+      "sourceId": "SRC-022",
+      "excerpt": "- 修改个人信息；",
+      "line": 22
+    },
+    {
+      "sourceId": "SRC-023",
+      "excerpt": "- 重置密码；",
+      "line": 23
+    },
+    {
+      "sourceId": "SRC-024",
+      "excerpt": "- 查看预约教练订单详情，包括订单完成状态；",
+      "line": 24
+    },
+    {
+      "sourceId": "SRC-025",
+      "excerpt": "- 查看租赁订单详情；",
+      "line": 25
+    },
+    {
+      "sourceId": "SRC-026",
+      "excerpt": "- 查看购票订单，包括门票二维码；",
+      "line": 26
+    },
+    {
+      "sourceId": "SRC-027",
+      "excerpt": "- 查看用户帖子详情；",
+      "line": 27
+    },
+    {
+      "sourceId": "SRC-028",
+      "excerpt": "- 查看账户金额。",
+      "line": 28
+    },
+    {
+      "sourceId": "SRC-029",
+      "excerpt": "### 查看场地信息",
+      "line": 29
+    },
+    {
+      "sourceId": "SRC-030",
+      "excerpt": "查看：",
+      "line": 30
+    },
+    {
+      "sourceId": "SRC-031",
+      "excerpt": "- 场地轮播图；",
+      "line": 31
+    },
+    {
+      "sourceId": "SRC-032",
+      "excerpt": "- 场地环境；",
+      "line": 32
+    },
+    {
+      "sourceId": "SRC-033",
+      "excerpt": "- 活动通知；",
+      "line": 33
+    },
+    {
+      "sourceId": "SRC-034",
+      "excerpt": "- 场地注意事项。",
+      "line": 34
+    },
+    {
+      "sourceId": "SRC-035",
+      "excerpt": "### 购买场地门票",
+      "line": 35
+    },
+    {
+      "sourceId": "SRC-036",
+      "excerpt": "用户：",
+      "line": 36
+    },
+    {
+      "sourceId": "SRC-037",
+      "excerpt": "1. 选择场地日期；",
+      "line": 37
+    },
+    {
+      "sourceId": "SRC-038",
+      "excerpt": "2. 填写相关信息；",
+      "line": 38
+    },
+    {
+      "sourceId": "SRC-039",
+      "excerpt": "3. 在线购票；",
+      "line": 39
+    },
+    {
+      "sourceId": "SRC-040",
+      "excerpt": "4. 支付金额；",
+      "line": 40
+    },
+    {
+      "sourceId": "SRC-041",
+      "excerpt": "5. 生成电子购票凭证；",
+      "line": 41
+    },
+    {
+      "sourceId": "SRC-042",
+      "excerpt": "6. 生成二维码或条形码；",
+      "line": 42
+    },
+    {
+      "sourceId": "SRC-043",
+      "excerpt": "7. 凭码入场。",
+      "line": 43
+    },
+    {
+      "sourceId": "SRC-044",
+      "excerpt": "### 进行教练预约",
+      "line": 44
+    },
+    {
+      "sourceId": "SRC-045",
+      "excerpt": "1. 查看教练列表，支持按照初级、中级、高级进行筛选；",
+      "line": 45
+    },
+    {
+      "sourceId": "SRC-046",
+      "excerpt": "2. 选择教练及教练工作时间段；",
+      "line": 46
+    },
+    {
+      "sourceId": "SRC-047",
+      "excerpt": "3. 填写个人信息进行预约；",
+      "line": 47
+    },
+    {
+      "sourceId": "SRC-048",
+      "excerpt": "4. 支付预约金；",
+      "line": 48
+    },
+    {
+      "sourceId": "SRC-049",
+      "excerpt": "5. 同一时间段不可重复预约，也不可被多人预约；",
+      "line": 49
+    },
+    {
+      "sourceId": "SRC-050",
+      "excerpt": "6. 若时间段预约被取消，该时间段恢复为可预约状态；",
+      "line": 50
+    },
+    {
+      "sourceId": "SRC-051",
+      "excerpt": "7. 用户可以取消预约；",
+      "line": 51
+    },
+    {
+      "sourceId": "SRC-052",
+      "excerpt": "8. 确认取消后，直接退还预约金到账户；",
+      "line": 52
+    },
+    {
+      "sourceId": "SRC-053",
+      "excerpt": "9. 预约成功后，同步教练是否完成课程的状态到订单详情。",
+      "line": 53
+    },
+    {
+      "sourceId": "SRC-054",
+      "excerpt": "### 装备租赁",
+      "line": 54
+    },
+    {
+      "sourceId": "SRC-055",
+      "excerpt": "1. 查看在租装备列表及详情；",
+      "line": 55
+    },
+    {
+      "sourceId": "SRC-056",
+      "excerpt": "2. 选择租赁时间段，以小时为单位；",
+      "line": 56
+    },
+    {
+      "sourceId": "SRC-057",
+      "excerpt": "3. 租赁时间必须在场地开放时间段内；",
+      "line": 57
+    },
+    {
+      "sourceId": "SRC-058",
+      "excerpt": "4. 提交租赁订单；",
+      "line": 58
+    },
+    {
+      "sourceId": "SRC-059",
+      "excerpt": "5. 支付租赁金额及押金；",
+      "line": 59
+    },
+    {
+      "sourceId": "SRC-060",
+      "excerpt": "6. 生成电子票据；",
+      "line": 60
+    },
+    {
+      "sourceId": "SRC-061",
+      "excerpt": "7. 用户凭电子票据提取雪具；",
+      "line": 61
+    },
+    {
+      "sourceId": "SRC-062",
+      "excerpt": "8. 用户归还装备；",
+      "line": 62
+    },
+    {
+      "sourceId": "SRC-063",
+      "excerpt": "9. 系统记录归还时间及装备信息。",
+      "line": 63
+    },
+    {
+      "sourceId": "SRC-064",
+      "excerpt": "### 查看滑雪论坛",
+      "line": 64
+    },
+    {
+      "sourceId": "SRC-065",
+      "excerpt": "用户可以：",
+      "line": 65
+    },
+    {
+      "sourceId": "SRC-066",
+      "excerpt": "- 发布交流帖子，支持文字 + 图片；",
+      "line": 66
+    },
+    {
+      "sourceId": "SRC-067",
+      "excerpt": "- 查看个人发布的历史帖子；",
+      "line": 67
+    },
+    {
+      "sourceId": "SRC-068",
+      "excerpt": "- 查看自己帖子收到的评论；",
+      "line": 68
+    },
+    {
+      "sourceId": "SRC-069",
+      "excerpt": "- 回复自己帖子中的评论；",
+      "line": 69
+    },
+    {
+      "sourceId": "SRC-070",
+      "excerpt": "- 在他人帖子下发表评论；",
+      "line": 70
+    },
+    {
+      "sourceId": "SRC-071",
+      "excerpt": "- 收到他人对自己评论的回复；",
+      "line": 71
+    },
+    {
+      "sourceId": "SRC-072",
+      "excerpt": "- 回复其他用户的评论；",
+      "line": 72
+    },
+    {
+      "sourceId": "SRC-073",
+      "excerpt": "- 对帖子/内容进行点赞互动。",
+      "line": 73
+    },
+    {
+      "sourceId": "SRC-074",
+      "excerpt": "### 在线留言",
+      "line": 74
+    },
+    {
+      "sourceId": "SRC-075",
+      "excerpt": "用户可以：",
+      "line": 75
+    },
+    {
+      "sourceId": "SRC-076",
+      "excerpt": "- 提交使用问题或建议；",
+      "line": 76
+    },
+    {
+      "sourceId": "SRC-077",
+      "excerpt": "- 接收客服或管理员反馈；",
+      "line": 77
+    },
+    {
+      "sourceId": "SRC-078",
+      "excerpt": "- 查看处理结果或回复。",
+      "line": 78
+    },
+    {
+      "sourceId": "SRC-079",
+      "excerpt": "### 账户金额充值",
+      "line": 79
+    },
+    {
+      "sourceId": "SRC-080",
+      "excerpt": "用户可以：",
+      "line": 80
+    },
+    {
+      "sourceId": "SRC-081",
+      "excerpt": "- 对账户金额进行充值；",
+      "line": 81
+    },
+    {
+      "sourceId": "SRC-082",
+      "excerpt": "- 查看金额流水；",
+      "line": 82
+    },
+    {
+      "sourceId": "SRC-083",
+      "excerpt": "- 查看支付记录；",
+      "line": 83
+    },
+    {
+      "sourceId": "SRC-084",
+      "excerpt": "- 查看充值记录；",
+      "line": 84
+    },
+    {
+      "sourceId": "SRC-085",
+      "excerpt": "- 查看押金退还记录；",
+      "line": 85
+    },
+    {
+      "sourceId": "SRC-086",
+      "excerpt": "- 查看押金退还备注。",
+      "line": 86
+    },
+    {
+      "sourceId": "SRC-087",
+      "excerpt": "---",
+      "line": 87
+    },
+    {
+      "sourceId": "SRC-088",
+      "excerpt": "# （2）客服角色（滑雪场服务支持人员）",
+      "line": 88
+    },
+    {
+      "sourceId": "SRC-089",
+      "excerpt": "## 个人中心",
+      "line": 89
+    },
+    {
+      "sourceId": "SRC-090",
+      "excerpt": "客服：",
+      "line": 90
+    },
+    {
+      "sourceId": "SRC-091",
+      "excerpt": "- 通过管理员分配的工号和密码登录；",
+      "line": 91
+    },
+    {
+      "sourceId": "SRC-092",
+      "excerpt": "- 可以修改个人信息；",
+      "line": 92
+    },
+    {
+      "sourceId": "SRC-093",
+      "excerpt": "- 可以修改登录密码。",
+      "line": 93
+    },
+    {
+      "sourceId": "SRC-094",
+      "excerpt": "## 回复留言",
+      "line": 94
+    },
+    {
+      "sourceId": "SRC-095",
+      "excerpt": "客服可以：",
+      "line": 95
+    },
+    {
+      "sourceId": "SRC-096",
+      "excerpt": "- 查看会员提交的留言反馈；",
+      "line": 96
+    },
+    {
+      "sourceId": "SRC-097",
+      "excerpt": "- 针对问题进行回复；",
+      "line": 97
+    },
+    {
+      "sourceId": "SRC-098",
+      "excerpt": "- 支持文字/图片回复。",
+      "line": 98
+    },
+    {
+      "sourceId": "SRC-099",
+      "excerpt": "问题例如：",
+      "line": 99
+    },
+    {
+      "sourceId": "SRC-100",
+      "excerpt": "- 雪具损坏；",
+      "line": 100
+    },
+    {
+      "sourceId": "SRC-101",
+      "excerpt": "- 预约异常；",
+      "line": 101
+    },
+    {
+      "sourceId": "SRC-102",
+      "excerpt": "- 其他使用问题。",
+      "line": 102
+    },
+    {
+      "sourceId": "SRC-103",
+      "excerpt": "## 信息管理",
+      "line": 103
+    },
+    {
+      "sourceId": "SRC-104",
+      "excerpt": "客服可以：",
+      "line": 104
+    },
+    {
+      "sourceId": "SRC-105",
+      "excerpt": "- 上传轮播图；",
+      "line": 105
+    },
+    {
+      "sourceId": "SRC-106",
+      "excerpt": "- 上传通知；",
+      "line": 106
+    },
+    {
+      "sourceId": "SRC-107",
+      "excerpt": "- 上传场地环境信息；",
+      "line": 107
+    },
+    {
+      "sourceId": "SRC-108",
+      "excerpt": "- 上传活动通知；",
+      "line": 108
+    },
+    {
+      "sourceId": "SRC-109",
+      "excerpt": "- 上传场地注意事项。",
+      "line": 109
+    },
+    {
+      "sourceId": "SRC-110",
+      "excerpt": "## 增值服务上下架",
+      "line": 110
+    },
+    {
+      "sourceId": "SRC-111",
+      "excerpt": "### 1. 售票信息上下架",
+      "line": 111
+    },
+    {
+      "sourceId": "SRC-112",
+      "excerpt": "客服可以上传和管理场地门票，包括：",
+      "line": 112
+    },
+    {
+      "sourceId": "SRC-113",
+      "excerpt": "- 设置票数；",
+      "line": 113
+    },
+    {
+      "sourceId": "SRC-114",
+      "excerpt": "- 达到票数上限后，会员不可继续购买；",
+      "line": 114
+    },
+    {
+      "sourceId": "SRC-115",
+      "excerpt": "- 场地号；",
+      "line": 115
+    },
+    {
+      "sourceId": "SRC-116",
+      "excerpt": "- 票价；",
+      "line": 116
+    },
+    {
+      "sourceId": "SRC-117",
+      "excerpt": "- 场地开放时间。",
+      "line": 117
+    },
+    {
+      "sourceId": "SRC-118",
+      "excerpt": "### 2. 装备上下架",
+      "line": 118
+    },
+    {
+      "sourceId": "SRC-119",
+      "excerpt": "客服可以上传滑雪装备信息，包括：",
+      "line": 119
+    },
+    {
+      "sourceId": "SRC-120",
+      "excerpt": "- 装备类型；",
+      "line": 120
+    },
+    {
+      "sourceId": "SRC-121",
+      "excerpt": "- 品牌；",
+      "line": 121
+    },
+    {
+      "sourceId": "SRC-122",
+      "excerpt": "- 规格；",
+      "line": 122
+    },
+    {
+      "sourceId": "SRC-123",
+      "excerpt": "- 租赁价格，按小时收费；",
+      "line": 123
+    },
+    {
+      "sourceId": "SRC-124",
+      "excerpt": "- 库存数量；",
+      "line": 124
+    },
+    {
+      "sourceId": "SRC-125",
+      "excerpt": "- 图片；",
+      "line": 125
+    },
+    {
+      "sourceId": "SRC-126",
+      "excerpt": "- 总数量；",
+      "line": 126
+    },
+    {
+      "sourceId": "SRC-127",
+      "excerpt": "- 押金；",
+      "line": 127
+    },
+    {
+      "sourceId": "SRC-128",
+      "excerpt": "- 装备上下架状态。",
+      "line": 128
+    },
+    {
+      "sourceId": "SRC-129",
+      "excerpt": "根据租赁数量调整库存。",
+      "line": 129
+    },
+    {
+      "sourceId": "SRC-130",
+      "excerpt": "如果用户超出租赁时间，需要从押金中扣除相应金额。",
+      "line": 130
+    },
+    {
+      "sourceId": "SRC-131",
+      "excerpt": "### 3. 教练服务上架",
+      "line": 131
+    },
+    {
+      "sourceId": "SRC-132",
+      "excerpt": "客服可以上传教练信息，包括：",
+      "line": 132
+    },
+    {
+      "sourceId": "SRC-133",
+      "excerpt": "- 姓名；",
+      "line": 133
+    },
+    {
+      "sourceId": "SRC-134",
+      "excerpt": "- 性别；",
+      "line": 134
+    },
+    {
+      "sourceId": "SRC-135",
+      "excerpt": "- 照片；",
+      "line": 135
+    },
+    {
+      "sourceId": "SRC-136",
+      "excerpt": "- 级别；",
+      "line": 136
+    },
+    {
+      "sourceId": "SRC-137",
+      "excerpt": "- 联系方式；",
+      "line": 137
+    },
+    {
+      "sourceId": "SRC-138",
+      "excerpt": "- 课程时间段；",
+      "line": 138
+    },
+    {
+      "sourceId": "SRC-139",
+      "excerpt": "- 简介。",
+      "line": 139
+    },
+    {
+      "sourceId": "SRC-140",
+      "excerpt": "## 订单管理",
+      "line": 140
+    },
+    {
+      "sourceId": "SRC-141",
+      "excerpt": "客服负责管理：",
+      "line": 141
+    },
+    {
+      "sourceId": "SRC-142",
+      "excerpt": "### 用户购票订单",
+      "line": 142
+    },
+    {
+      "sourceId": "SRC-143",
+      "excerpt": "查看和处理用户购票订单。",
+      "line": 143
+    },
+    {
+      "sourceId": "SRC-144",
+      "excerpt": "### 教练预约订单",
+      "line": 144
+    },
+    {
+      "sourceId": "SRC-145",
+      "excerpt": "包括：",
+      "line": 145
+    },
+    {
+      "sourceId": "SRC-146",
+      "excerpt": "- 查看预约详情；",
+      "line": 146
+    },
+    {
+      "sourceId": "SRC-147",
+      "excerpt": "- 预约取消；",
+      "line": 147
+    },
+    {
+      "sourceId": "SRC-148",
+      "excerpt": "- 退还预约金额；",
+      "line": 148
+    },
+    {
+      "sourceId": "SRC-149",
+      "excerpt": "- 查看退款金额状态。",
+      "line": 149
+    },
+    {
+      "sourceId": "SRC-150",
+      "excerpt": "### 用户租赁订单",
+      "line": 150
+    },
+    {
+      "sourceId": "SRC-151",
+      "excerpt": "包括：",
+      "line": 151
+    },
+    {
+      "sourceId": "SRC-152",
+      "excerpt": "- 查看订单详情；",
+      "line": 152
+    },
+    {
+      "sourceId": "SRC-153",
+      "excerpt": "- 管理装备提取状态；",
+      "line": 153
+    },
+    {
+      "sourceId": "SRC-154",
+      "excerpt": "- 客服手动将装备状态修改为“已提取”；",
+      "line": 154
+    },
+    {
+      "sourceId": "SRC-155",
+      "excerpt": "- 租赁时长从客服将提取状态修改为“已提取”开始计算，到会员归还时间结束；",
+      "line": 155
+    },
+    {
+      "sourceId": "SRC-156",
+      "excerpt": "- 处理租赁延期；",
+      "line": 156
+    },
+    {
+      "sourceId": "SRC-157",
+      "excerpt": "- 处理归还记录；",
+      "line": 157
+    },
+    {
+      "sourceId": "SRC-158",
+      "excerpt": "- 处理押金退还；",
+      "line": 158
+    },
+    {
+      "sourceId": "SRC-159",
+      "excerpt": "- 管理用户归还状态；",
+      "line": 159
+    },
+    {
+      "sourceId": "SRC-160",
+      "excerpt": "- 如果用户归还超时，客服手动填写退还押金额；",
+      "line": 160
+    },
+    {
+      "sourceId": "SRC-161",
+      "excerpt": "- 填写押金退还备注。",
+      "line": 161
+    },
+    {
+      "sourceId": "SRC-162",
+      "excerpt": "---",
+      "line": 162
+    },
+    {
+      "sourceId": "SRC-163",
+      "excerpt": "# （3）教练角色（滑雪场教学服务人员）",
+      "line": 163
+    },
+    {
+      "sourceId": "SRC-164",
+      "excerpt": "## 个人中心",
+      "line": 164
+    },
+    {
+      "sourceId": "SRC-165",
+      "excerpt": "教练：",
+      "line": 165
+    },
+    {
+      "sourceId": "SRC-166",
+      "excerpt": "- 通过管理员分配的工号和密码登录；",
+      "line": 166
+    },
+    {
+      "sourceId": "SRC-167",
+      "excerpt": "- 可以修改个人信息；",
+      "line": 167
+    },
+    {
+      "sourceId": "SRC-168",
+      "excerpt": "- 可以修改登录密码。",
+      "line": 168
+    },
+    {
+      "sourceId": "SRC-169",
+      "excerpt": "## 场地信息查看",
+      "line": 169
+    },
+    {
+      "sourceId": "SRC-170",
+      "excerpt": "教练可以实时查看：",
+      "line": 170
+    },
+    {
+      "sourceId": "SRC-171",
+      "excerpt": "- 场地通知，例如场次调整、临时关闭；",
+      "line": 171
+    },
+    {
+      "sourceId": "SRC-172",
+      "excerpt": "- 场地注意事项，例如安全操作规范。",
+      "line": 172
+    },
+    {
+      "sourceId": "SRC-173",
+      "excerpt": "用于避免服务风险。",
+      "line": 173
+    },
+    {
+      "sourceId": "SRC-174",
+      "excerpt": "## 查看课程表",
+      "line": 174
+    },
+    {
+      "sourceId": "SRC-175",
+      "excerpt": "教练可以：",
+      "line": 175
+    },
+    {
+      "sourceId": "SRC-176",
+      "excerpt": "1. 查看可预约日期内的预约表；",
+      "line": 176
+    },
+    {
+      "sourceId": "SRC-177",
+      "excerpt": "2. 查看时间段是否已经被预约；",
+      "line": 177
+    },
+    {
+      "sourceId": "SRC-178",
+      "excerpt": "3. 查看预约人的信息；",
+      "line": 178
+    },
+    {
+      "sourceId": "SRC-179",
+      "excerpt": "4. 查看预约教练的会员个人信息；",
+      "line": 179
+    },
+    {
+      "sourceId": "SRC-180",
+      "excerpt": "5. 管理课程是否完成状态；",
+      "line": 180
+    },
+    {
+      "sourceId": "SRC-181",
+      "excerpt": "6. 如果课程已完成，教练手动将课程状态修改为“完成”。",
+      "line": 181
+    },
+    {
+      "sourceId": "SRC-182",
+      "excerpt": "## 工作量查询",
+      "line": 182
+    },
+    {
+      "sourceId": "SRC-183",
+      "excerpt": "教练可以查看历史上课信息。",
+      "line": 183
+    },
+    {
+      "sourceId": "SRC-184",
+      "excerpt": "需求描述为：",
+      "line": 184
+    },
+    {
+      "sourceId": "SRC-185",
+      "excerpt": "> 查看一个月之内课程为完成的订单。",
+      "line": 185
+    },
+    {
+      "sourceId": "SRC-186",
+      "excerpt": "---",
+      "line": 186
+    },
+    {
+      "sourceId": "SRC-187",
+      "excerpt": "# （4）管理员角色（滑雪场系统运维与运营人员）",
+      "line": 187
+    },
+    {
+      "sourceId": "SRC-188",
+      "excerpt": "## 个人中心",
+      "line": 188
+    },
+    {
+      "sourceId": "SRC-189",
+      "excerpt": "管理员：",
+      "line": 189
+    },
+    {
+      "sourceId": "SRC-190",
+      "excerpt": "- 通过管理员账号密码登录；",
+      "line": 190
+    },
+    {
+      "sourceId": "SRC-191",
+      "excerpt": "- 可以修改登录密码。",
+      "line": 191
+    },
+    {
+      "sourceId": "SRC-192",
+      "excerpt": "## 人员管理",
+      "line": 192
+    },
+    {
+      "sourceId": "SRC-193",
+      "excerpt": "管理员可以进行：",
+      "line": 193
+    },
+    {
+      "sourceId": "SRC-194",
+      "excerpt": "### 教练管理",
+      "line": 194
+    },
+    {
+      "sourceId": "SRC-195",
+      "excerpt": "- 新增；",
+      "line": 195
+    },
+    {
+      "sourceId": "SRC-196",
+      "excerpt": "- 删除；",
+      "line": 196
+    },
+    {
+      "sourceId": "SRC-197",
+      "excerpt": "- 修改；",
+      "line": 197
+    },
+    {
+      "sourceId": "SRC-198",
+      "excerpt": "- 查询。",
+      "line": 198
+    },
+    {
+      "sourceId": "SRC-199",
+      "excerpt": "### 客服管理",
+      "line": 199
+    },
+    {
+      "sourceId": "SRC-200",
+      "excerpt": "- 新增；",
+      "line": 200
+    },
+    {
+      "sourceId": "SRC-201",
+      "excerpt": "- 删除；",
+      "line": 201
+    },
+    {
+      "sourceId": "SRC-202",
+      "excerpt": "- 修改；",
+      "line": 202
+    },
+    {
+      "sourceId": "SRC-203",
+      "excerpt": "- 查询。",
+      "line": 203
+    },
+    {
+      "sourceId": "SRC-204",
+      "excerpt": "### 会员管理",
+      "line": 204
+    },
+    {
+      "sourceId": "SRC-205",
+      "excerpt": "- 新增；",
+      "line": 205
+    },
+    {
+      "sourceId": "SRC-206",
+      "excerpt": "- 删除；",
+      "line": 206
+    },
+    {
+      "sourceId": "SRC-207",
+      "excerpt": "- 修改；",
+      "line": 207
+    },
+    {
+      "sourceId": "SRC-208",
+      "excerpt": "- 查询。",
+      "line": 208
+    },
+    {
+      "sourceId": "SRC-209",
+      "excerpt": "## 数据汇总",
+      "line": 209
+    },
+    {
+      "sourceId": "SRC-210",
+      "excerpt": "管理员可以查看平台运行数据图表，包括：",
+      "line": 210
+    },
+    {
+      "sourceId": "SRC-211",
+      "excerpt": "- 装备租赁数量统计；",
+      "line": 211
+    },
+    {
+      "sourceId": "SRC-212",
+      "excerpt": "- 购票数量统计；",
+      "line": 212
+    },
+    {
+      "sourceId": "SRC-213",
+      "excerpt": "- 装备总数统计；",
+      "line": 213
+    },
+    {
+      "sourceId": "SRC-214",
+      "excerpt": "- 装备租赁数统计；",
+      "line": 214
+    },
+    {
+      "sourceId": "SRC-215",
+      "excerpt": "- 装备剩余数量统计；",
+      "line": 215
+    },
+    {
+      "sourceId": "SRC-216",
+      "excerpt": "- 售票金额趋势图；",
+      "line": 216
+    },
+    {
+      "sourceId": "SRC-217",
+      "excerpt": "- 装备租赁金额条形图。",
+      "line": 217
+    }
+  ],
+  "unresolvedItems": [],
+  "conflicts": [],
+  "assumptions": []
+}

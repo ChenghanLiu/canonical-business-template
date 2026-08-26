@@ -1,0 +1,109 @@
+schema:
+  id: p5-finding
+  version: 1.1
+  phase: P5
+  requiredTopLevel:
+    - findingId
+    - checkId
+    - category
+    - severity
+    - title
+    - description
+    - expected
+    - actual
+    - evidence
+    - blocking
+    - repairScope
+    - suggestedRepairClass
+    - sourceRequirementRefs
+    - sourceP2Refs
+    - sourceP3Refs
+    - sourceP4Refs
+    - affectedFiles
+    - affectedRoutes
+    - affectedApis
+    - affectedRoles
+    - affectedModules
+    - detectedBy
+    - confidence
+    - status
+    - fingerprint
+    - priority
+  statusVocabulary:
+    - OPEN
+    - ACKNOWLEDGED
+    - NOT_APPLICABLE
+    - BLOCKED_BY_ENVIRONMENT
+  categoryVocabulary:
+    - REQUIREMENT_TRACEABILITY
+    - MODULE_COMPLETENESS
+    - ROLE_IDENTITY
+    - AUTHORIZATION
+    - DATA_SCOPE
+    - DEAD_SURFACE
+    - ROUTE_WIRING
+    - BUSINESS_INVARIANT
+    - WORKFLOW_TRANSITION
+    - FEATURE_WIRING
+    - LOCALIZATION
+    - CUSTOMER_IDENTITY
+    - MEDIA_WIRING
+    - ANALYTICS
+    - BUILD
+    - RUNTIME
+    - PERSISTENCE
+    - DELIVERY
+  severityVocabulary:
+    - BLOCKER
+    - HIGH
+    - MEDIUM
+    - LOW
+    - INFO
+  repairScopeVocabulary:
+    - CUSTOMER_CODE
+    - P4_FRAMEWORK
+    - P3_PLAN
+    - P2_MAPPING
+    - P1_REQUIREMENT
+    - ENVIRONMENT
+    - UNKNOWN
+  repairClassVocabulary:
+    - CONFIG_REPAIR
+    - ROLE_POLICY_REPAIR
+    - AUTHORIZATION_REPAIR
+    - ROUTE_REPAIR
+    - UI_WIRING_REPAIR
+    - BUSINESS_LOGIC_REPAIR
+    - SEED_REPAIR
+    - LOCALIZATION_REPAIR
+    - MEDIA_REPAIR
+    - ANALYTICS_REPAIR
+    - DELIVERY_REPAIR
+    - FRAMEWORK_HARDENING_REQUIRED
+    - UPSTREAM_REPLAN_REQUIRED
+    - ENVIRONMENT_RECOVERY
+    - UNKNOWN_REPAIR
+  evidenceTypes:
+    - SOURCE
+    - ARTIFACT
+    - API
+    - DATABASE
+    - BUILD
+    - TEST
+    - RUNTIME
+    - ROUTE
+    - CONFIG
+    - VALIDATOR
+    - SANITIZER
+  confidenceVocabulary:
+    - HIGH
+    - MEDIUM
+    - LOW
+  detectedByVocabulary:
+    - DETERMINISTIC
+    - BOUNDED_AI_ASSISTED
+  priorityVocabulary:
+    - P0
+    - P1
+    - P2
+    - P3

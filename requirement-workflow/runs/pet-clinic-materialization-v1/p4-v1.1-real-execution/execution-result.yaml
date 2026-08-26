@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "workflowVersion": "1",
+  "executorVersion": "1.1",
+  "phase": "P4",
+  "status": "FAIL",
+  "dryRun": false,
+  "sourceUnchanged": true,
+  "operationCount": 194,
+  "executedOperations": [],
+  "output": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1",
+  "nextPhaseAllowed": null,
+  "findings": [
+    {
+      "code": "EXECUTION_MEDIA_UNRESOLVED",
+      "severity": "BLOCKING",
+      "message": "fixture media provider requires --media-fixture-dir"
+    }
+  ],
+  "supportingEntitiesPlanned": 12,
+  "supportingEntitiesMaterialized": 12,
+  "supportingEntityMaterializationCoverage": 1.0,
+  "domainExtensionsPlanned": 1,
+  "domainExtensionsMaterialized": 1,
+  "domainExtensionMaterializationCoverage": 1.0,
+  "runtimeFilesCreated": 35,
+  "runtimeFilesModified": 132,
+  "migrationsCreated": 26,
+  "backendArtifactsCreated": 104,
+  "frontendArtifactsCreated": 50,
+  "testsCreated": 13,
+  "ownershipRulesMaterialized": 13,
+  "apiSurfacesMaterialized": 13,
+  "frontendSurfacesMaterialized": 50,
+  "descriptorOnlyRuntimeConceptCount": 0,
+  "materializationLevel": "TRUE_MATERIALIZER"
+}

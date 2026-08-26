@@ -1,0 +1,39 @@
+schema:
+  id: validation-result
+  version: 1
+  phases:
+    - P5
+    - P6
+    - P7
+  statusVocabulary:
+    - PASS
+    - WARNING
+    - FAIL
+    - MANUAL_REVIEW_REQUIRED
+    - SKIPPED
+  severityVocabulary:
+    - INFO
+    - WARNING
+    - BLOCKING
+    - HUMAN_REQUIRED
+  requiredTopLevel:
+    - schemaVersion
+    - phase
+    - status
+    - checks
+  fields:
+    checks:
+      itemRequired:
+        - id
+        - status
+        - severity
+        - summary
+    commands: list
+    roleMatrix: list
+    browserRoutes: list
+    viewports: list
+    persistenceChecks: list
+    mediaChecks: list
+    chartChecks: list
+    deliveryChecks: list
+    failures: list

@@ -1,0 +1,34 @@
+schemaVersion: 1
+status: MANUAL_REVIEW_REQUIRED
+system:
+  id: blocked
+  name: Blocked Requirements
+  domain: unknown
+  businessPurpose: Unknown.
+locale:
+  primary: en-US
+  customerVisibleLanguages: [en-US]
+actors:
+  - id: USER
+    name: User
+    goals: [Use system]
+capabilities:
+  - id: CAP-001
+    actor: USER
+    action: use
+    object: system
+    requirementIds: [REQ-001]
+entities:
+  - id: Thing
+    name: Thing
+    purpose: Unknown.
+workflows:
+  - id: WF-001
+    name: Unknown
+    actors: [USER]
+    states: [unknown]
+    requirementIds: [REQ-001]
+unresolvedItems:
+  - id: UNR-001
+    question: Unknown domain model.
+

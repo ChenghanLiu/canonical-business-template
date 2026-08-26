@@ -1,0 +1,1706 @@
+{
+  "schemaVersion": 1,
+  "phase": "P6_BROWSER_EVIDENCE",
+  "capturedAt": "2026-08-26T21:06:23.599Z",
+  "baseUrl": "http://localhost:8094",
+  "browserCacheStrategy": "LOCAL_STORAGE_CLEARED_CACHE_BUSTED_NAVIGATION",
+  "assetIdentity": {
+    "scripts": [
+      "http://localhost:8094/assets/index-BOaW6a17.js"
+    ],
+    "styles": [
+      "http://localhost:8094/assets/index-DiJrG9GF.css"
+    ],
+    "title": "宠康家宠物医院预约与就诊管理系统"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "laptop",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "roles": [
+    "OWNER",
+    "VET",
+    "RECEPTION",
+    "ADMIN"
+  ],
+  "pages": [
+    {
+      "role": "ANONYMOUS",
+      "route": "/login",
+      "kind": "login",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        },
+        {
+          "height": 16,
+          "selector": "svg",
+          "visible": true,
+          "width": 16
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 2,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "mainContainer": {
+          "bottom": 900,
+          "height": 900,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1440,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1440
+        },
+        "windowInnerWidth": 1440
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 226,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": ""
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account\n\nUsername or password is incorrect",
+      "windowInnerWidth": 1440
+    },
+    {
+      "role": "OWNER",
+      "route": "/account",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 2,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "mainContainer": {
+          "bottom": 900,
+          "height": 900,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1440,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1440
+        },
+        "windowInnerWidth": 1440
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "account"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 1440
+    },
+    {
+      "role": "OWNER",
+      "route": "/resources",
+      "kind": "owner-business",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "accessibility": {
+        "missingControlNames": [
+          {
+            "className": "el-select__input",
+            "tag": "input",
+            "type": "text"
+          }
+        ]
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 16,
+          "selector": "svg",
+          "visible": true,
+          "width": 16
+        },
+        {
+          "height": 16,
+          "selector": "svg",
+          "visible": true,
+          "width": 16
+        },
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        },
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 2,
+      "finalRoute": "/resources",
+      "geometry": {
+        "bodyClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "mainContainer": {
+          "bottom": 917,
+          "height": 843,
+          "left": 130,
+          "leftGutter": 130,
+          "right": 1310,
+          "rightGutter": 130,
+          "top": 74,
+          "width": 1180
+        },
+        "windowInnerWidth": 1440
+      },
+      "httpStatus": 200,
+      "images": [
+        {
+          "height": 157,
+          "intrinsicRatio": 1.78,
+          "naturalHeight": 719,
+          "naturalWidth": 1280,
+          "renderedRatio": 1.5,
+          "requestFailed": false,
+          "src": "http://localhost:8094/uploads/93c2574d-86a9-49cb-8da3-6c905d52fdd3-shared-equipment-kit-cover.jpg",
+          "width": 236
+        },
+        {
+          "height": 157,
+          "intrinsicRatio": 1.33,
+          "naturalHeight": 960,
+          "naturalWidth": 1280,
+          "renderedRatio": 1.5,
+          "requestFailed": false,
+          "src": "http://localhost:8094/uploads/f8316261-53ba-4773-9410-9ffdd98150e1-guided-service-session-cover.jpg",
+          "width": 236
+        }
+      ],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": false
+      },
+      "mainTextLength": 750,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\nLogin",
+          "Menu",
+          "宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统",
+          "Explore",
+          "Login",
+          "Reset",
+          "Apply",
+          "View details",
+          "View details",
+          "View details"
+        ],
+        "workspace": "account"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\nLogin\nCatalog\n\nBrowse persisted catalog items, availability, status, and workflow entry points.\n\nCategory\nReset\nApply\nShared Equipment Kit\nActive\n\nA reservable catalog item that demonstrates availability, reservation, task, and order workflows.\n\nEquipment\nConfigured per conversion\n8 / 10\nView details\nMedia slot\nFlexible Service Space\nActive\n\nA managed space-like catalog item suitable for future room, venue, service, course, or appointment conversions.\n\nFacility\nConfigured per conversion\n3 / 3\nView details\nGuided Service Session\nActive\n\nA service-oriented catalog item for testing orders, tasks, reservation queues, and user activity history.\n\nService\nConfigured per conversion\n5 / 6\nView details",
+      "windowInnerWidth": 1440
+    },
+    {
+      "role": "VET",
+      "route": "/tasks",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 2,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "mainContainer": {
+          "bottom": 900,
+          "height": 900,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1440,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1440
+        },
+        "windowInnerWidth": 1440
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "worker"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 1440
+    },
+    {
+      "role": "VET",
+      "route": "/tasks",
+      "kind": "vet-work",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 2,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "mainContainer": {
+          "bottom": 900,
+          "height": 900,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1440,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1440
+        },
+        "windowInnerWidth": 1440
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "worker"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 1440
+    },
+    {
+      "role": "RECEPTION",
+      "route": "/admin",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 2,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "mainContainer": {
+          "bottom": 900,
+          "height": 900,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1440,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1440
+        },
+        "windowInnerWidth": 1440
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "operations"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 1440
+    },
+    {
+      "role": "ADMIN",
+      "route": "/admin",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 2,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "mainContainer": {
+          "bottom": 900,
+          "height": 900,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1440,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1440
+        },
+        "windowInnerWidth": 1440
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "admin"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 1440
+    },
+    {
+      "role": "ADMIN",
+      "route": "/admin",
+      "kind": "chart",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 2,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "mainContainer": {
+          "bottom": 900,
+          "height": 900,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1440,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1440
+        },
+        "windowInnerWidth": 1440
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "admin"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 1440
+    },
+    {
+      "role": "ANONYMOUS",
+      "route": "/login",
+      "kind": "login",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        },
+        {
+          "height": 16,
+          "selector": "svg",
+          "visible": true,
+          "width": 16
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "documentScrollWidth": 1280,
+        "mainContainer": {
+          "bottom": 720,
+          "height": 720,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1280,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1280
+        },
+        "windowInnerWidth": 1280
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 226,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": ""
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account\n\nUsername or password is incorrect",
+      "windowInnerWidth": 1280
+    },
+    {
+      "role": "OWNER",
+      "route": "/account",
+      "kind": "landing",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "documentScrollWidth": 1280,
+        "mainContainer": {
+          "bottom": 720,
+          "height": 720,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1280,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1280
+        },
+        "windowInnerWidth": 1280
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "account"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 1280
+    },
+    {
+      "role": "OWNER",
+      "route": "/resources",
+      "kind": "owner-business",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "accessibility": {
+        "missingControlNames": [
+          {
+            "className": "el-select__input",
+            "tag": "input",
+            "type": "text"
+          }
+        ]
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 16,
+          "selector": "svg",
+          "visible": true,
+          "width": 16
+        },
+        {
+          "height": 16,
+          "selector": "svg",
+          "visible": true,
+          "width": 16
+        },
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        },
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/resources",
+      "geometry": {
+        "bodyClientWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "documentScrollWidth": 1280,
+        "mainContainer": {
+          "bottom": 915,
+          "height": 841,
+          "left": 50,
+          "leftGutter": 50,
+          "right": 1230,
+          "rightGutter": 50,
+          "top": 74,
+          "width": 1180
+        },
+        "windowInnerWidth": 1280
+      },
+      "httpStatus": 200,
+      "images": [
+        {
+          "height": 157,
+          "intrinsicRatio": 1.78,
+          "naturalHeight": 719,
+          "naturalWidth": 1280,
+          "renderedRatio": 1.5,
+          "requestFailed": false,
+          "src": "http://localhost:8094/uploads/93c2574d-86a9-49cb-8da3-6c905d52fdd3-shared-equipment-kit-cover.jpg",
+          "width": 236
+        },
+        {
+          "height": 157,
+          "intrinsicRatio": 1.33,
+          "naturalHeight": 960,
+          "naturalWidth": 1280,
+          "renderedRatio": 1.5,
+          "requestFailed": false,
+          "src": "http://localhost:8094/uploads/f8316261-53ba-4773-9410-9ffdd98150e1-guided-service-session-cover.jpg",
+          "width": 236
+        }
+      ],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": false
+      },
+      "mainTextLength": 750,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\nLogin",
+          "Menu",
+          "宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统",
+          "Explore",
+          "Login",
+          "Reset",
+          "Apply",
+          "View details",
+          "View details",
+          "View details"
+        ],
+        "workspace": "account"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\nLogin\nCatalog\n\nBrowse persisted catalog items, availability, status, and workflow entry points.\n\nCategory\nReset\nApply\nShared Equipment Kit\nActive\n\nA reservable catalog item that demonstrates availability, reservation, task, and order workflows.\n\nEquipment\nConfigured per conversion\n8 / 10\nView details\nMedia slot\nFlexible Service Space\nActive\n\nA managed space-like catalog item suitable for future room, venue, service, course, or appointment conversions.\n\nFacility\nConfigured per conversion\n3 / 3\nView details\nGuided Service Session\nActive\n\nA service-oriented catalog item for testing orders, tasks, reservation queues, and user activity history.\n\nService\nConfigured per conversion\n5 / 6\nView details",
+      "windowInnerWidth": 1280
+    },
+    {
+      "role": "VET",
+      "route": "/tasks",
+      "kind": "landing",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "documentScrollWidth": 1280,
+        "mainContainer": {
+          "bottom": 720,
+          "height": 720,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1280,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1280
+        },
+        "windowInnerWidth": 1280
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "worker"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 1280
+    },
+    {
+      "role": "VET",
+      "route": "/tasks",
+      "kind": "vet-work",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "documentScrollWidth": 1280,
+        "mainContainer": {
+          "bottom": 720,
+          "height": 720,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1280,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1280
+        },
+        "windowInnerWidth": 1280
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "worker"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 1280
+    },
+    {
+      "role": "RECEPTION",
+      "route": "/admin",
+      "kind": "landing",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "documentScrollWidth": 1280,
+        "mainContainer": {
+          "bottom": 720,
+          "height": 720,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1280,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1280
+        },
+        "windowInnerWidth": 1280
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "operations"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 1280
+    },
+    {
+      "role": "ADMIN",
+      "route": "/admin",
+      "kind": "landing",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "documentScrollWidth": 1280,
+        "mainContainer": {
+          "bottom": 720,
+          "height": 720,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1280,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1280
+        },
+        "windowInnerWidth": 1280
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "admin"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 1280
+    },
+    {
+      "role": "ADMIN",
+      "route": "/admin",
+      "kind": "chart",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "documentScrollWidth": 1280,
+        "mainContainer": {
+          "bottom": 720,
+          "height": 720,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 1280,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 1280
+        },
+        "windowInnerWidth": 1280
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "admin"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 1280
+    },
+    {
+      "role": "ANONYMOUS",
+      "route": "/login",
+      "kind": "login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        },
+        {
+          "height": 16,
+          "selector": "svg",
+          "visible": true,
+          "width": 16
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "mainContainer": {
+          "bottom": 844,
+          "height": 844,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 390,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 390
+        },
+        "windowInnerWidth": 390
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 226,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": ""
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account\n\nUsername or password is incorrect",
+      "windowInnerWidth": 390
+    },
+    {
+      "role": "OWNER",
+      "route": "/account",
+      "kind": "landing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "mainContainer": {
+          "bottom": 844,
+          "height": 844,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 390,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 390
+        },
+        "windowInnerWidth": 390
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "account"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 390
+    },
+    {
+      "role": "OWNER",
+      "route": "/resources",
+      "kind": "owner-business",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "accessibility": {
+        "missingControlNames": [
+          {
+            "className": "el-select__input",
+            "tag": "input",
+            "type": "text"
+          }
+        ]
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 16,
+          "selector": "svg",
+          "visible": true,
+          "width": 16
+        },
+        {
+          "height": 0,
+          "selector": "svg",
+          "visible": false,
+          "width": 0
+        },
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        },
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/resources",
+      "geometry": {
+        "bodyClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "mainContainer": {
+          "bottom": 1868,
+          "height": 1745,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 390,
+          "rightGutter": 0,
+          "top": 123,
+          "width": 390
+        },
+        "windowInnerWidth": 390
+      },
+      "httpStatus": 200,
+      "images": [
+        {
+          "height": 219,
+          "intrinsicRatio": 1.78,
+          "naturalHeight": 719,
+          "naturalWidth": 1280,
+          "renderedRatio": 1.5,
+          "requestFailed": false,
+          "src": "http://localhost:8094/uploads/93c2574d-86a9-49cb-8da3-6c905d52fdd3-shared-equipment-kit-cover.jpg",
+          "width": 328
+        },
+        {
+          "height": 219,
+          "intrinsicRatio": 1.33,
+          "naturalHeight": 960,
+          "naturalWidth": 1280,
+          "renderedRatio": 1.5,
+          "requestFailed": false,
+          "src": "http://localhost:8094/uploads/f8316261-53ba-4773-9410-9ffdd98150e1-guided-service-session-cover.jpg",
+          "width": 328
+        }
+      ],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": false
+      },
+      "mainTextLength": 725,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\nLogin",
+          "Menu",
+          "宠\n宠康家宠物医院预约与就诊管理系统",
+          "Explore",
+          "Login",
+          "Reset",
+          "Apply",
+          "View details",
+          "View details",
+          "View details"
+        ],
+        "workspace": "account"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\nLogin\nCatalog\n\nBrowse persisted catalog items, availability, status, and workflow entry points.\n\nCategory\nReset\nApply\nShared Equipment Kit\nActive\n\nA reservable catalog item that demonstrates availability, reservation, task, and order workflows.\n\nEquipment\nConfigured per conversion\n8 / 10\nView details\nMedia slot\nFlexible Service Space\nActive\n\nA managed space-like catalog item suitable for future room, venue, service, course, or appointment conversions.\n\nFacility\nConfigured per conversion\n3 / 3\nView details\nGuided Service Session\nActive\n\nA service-oriented catalog item for testing orders, tasks, reservation queues, and user activity history.\n\nService\nConfigured per conversion\n5 / 6\nView details",
+      "windowInnerWidth": 390
+    },
+    {
+      "role": "VET",
+      "route": "/tasks",
+      "kind": "landing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "mainContainer": {
+          "bottom": 844,
+          "height": 844,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 390,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 390
+        },
+        "windowInnerWidth": 390
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "worker"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 390
+    },
+    {
+      "role": "VET",
+      "route": "/tasks",
+      "kind": "vet-work",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "mainContainer": {
+          "bottom": 844,
+          "height": 844,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 390,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 390
+        },
+        "windowInnerWidth": 390
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "worker"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 390
+    },
+    {
+      "role": "RECEPTION",
+      "route": "/admin",
+      "kind": "landing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "mainContainer": {
+          "bottom": 844,
+          "height": 844,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 390,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 390
+        },
+        "windowInnerWidth": 390
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "operations"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 390
+    },
+    {
+      "role": "ADMIN",
+      "route": "/admin",
+      "kind": "landing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "mainContainer": {
+          "bottom": 844,
+          "height": 844,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 390,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 390
+        },
+        "windowInnerWidth": 390
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "admin"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 390
+    },
+    {
+      "role": "ADMIN",
+      "route": "/admin",
+      "kind": "chart",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "blank": false,
+      "cardGroups": [],
+      "charts": [
+        {
+          "height": 14,
+          "selector": "svg",
+          "visible": true,
+          "width": 14
+        }
+      ],
+      "console": [],
+      "devicePixelRatio": 1,
+      "finalRoute": "/login",
+      "geometry": {
+        "bodyClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "mainContainer": {
+          "bottom": 844,
+          "height": 844,
+          "left": 0,
+          "leftGutter": 0,
+          "right": 390,
+          "rightGutter": 0,
+          "top": 0,
+          "width": 390
+        },
+        "windowInnerWidth": 390
+      },
+      "httpStatus": 200,
+      "images": [],
+      "loginUx": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "mainTextLength": 191,
+      "network": [],
+      "renderStatus": "OK",
+      "roleSurface": {
+        "navText": [
+          "Login",
+          "Create local account"
+        ],
+        "workspace": "admin"
+      },
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account",
+      "windowInnerWidth": 390
+    }
+  ]
+}

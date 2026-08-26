@@ -1,0 +1,36 @@
+schemaVersion: 1
+phase: P6
+description: Canonical P6 visual/browser validation result envelope.
+required:
+  - schemaVersion
+  - phase
+  - validatorVersion
+  - status
+  - project
+  - lineage
+  - environment
+  - browser
+  - summary
+  - metrics
+  - checks
+  - findings
+  - screenshots
+  - customerFunctionalChangesByP6
+status:
+  - PASS
+  - REPAIR_REQUIRED
+  - BLOCKED
+checkStatus:
+  - PASS
+  - FAIL
+  - SKIPPED_NOT_APPLICABLE
+  - BLOCKED_ENVIRONMENT
+outputs:
+  - visual-validation-result.yaml
+  - visual-validation-result.json
+  - visual-validation-summary.md
+  - findings.yaml
+  - repair-handoff.yaml
+  - repair-handoff.json
+  - browser-evidence.json
+  - screenshots/

@@ -1,0 +1,83 @@
+schemaVersion: 1
+system:
+  id: grocery-delivery
+  name: Community Grocery Delivery
+  domain: grocery
+  businessPurpose: Sell grocery products with delivery operations and after-sales support.
+locale:
+  primary: zh-CN
+  customerVisibleLanguages: [zh-CN]
+actors:
+  - id: CUSTOMER
+    name: Customer
+    goals: [Buy groceries, track own orders]
+  - id: DELIVERY
+    name: Delivery Worker
+    goals: [Complete assigned delivery tasks]
+  - id: ADMIN
+    name: Admin
+    goals: [Manage catalog and audit orders]
+capabilities:
+  - id: CAP-ORDER-CREATE
+    actor: CUSTOMER
+    action: create own grocery order
+    object: grocery products
+    dataScope: OWN
+    requirementIds: [REQ-ORDER-001]
+  - id: CAP-DELIVERY-COMPLETE
+    actor: DELIVERY
+    action: complete assigned delivery task
+    object: delivery task
+    dataScope: ASSIGNED
+    requirementIds: [REQ-DELIVERY-001]
+  - id: CAP-ADMIN-ORDER
+    actor: ADMIN
+    action: manage and audit all orders
+    object: customer orders
+    dataScope: ALL
+    requirementIds: [REQ-ADMIN-001]
+  - id: CAP-FEEDBACK
+    actor: CUSTOMER
+    action: submit after-sales feedback
+    object: order issue
+    dataScope: OWN
+    requirementIds: [REQ-FEEDBACK-001]
+negativeCapabilities:
+  - id: NEG-ADMIN-ORDER-CREATE
+    actor: ADMIN
+    prohibition: Admin cannot create own customer order.
+    capability: ORDER_CREATE_SELF
+    requirementIds: [REQ-NEG-001]
+entities:
+  - id: GroceryProduct
+    name: Blueberries
+    purpose: Product with cold-chain attributes, freshness metadata, category, stock, and media.
+  - id: DeliveryAddress
+    name: Delivery address
+    purpose: Customer-specific supporting entity for grocery order fulfillment.
+workflows:
+  - id: WF-ORDER
+    name: Grocery Order Lifecycle
+    actors: [CUSTOMER, ADMIN]
+    states: [created, paid, fulfilled, completed, cancelled, refunded]
+    requirementIds: [REQ-ORDER-001, REQ-ADMIN-001]
+  - id: WF-DELIVERY
+    name: Delivery Task Lifecycle
+    actors: [DELIVERY]
+    states: [assigned, started, delivered, completed]
+    requirementIds: [REQ-DELIVERY-001]
+businessInvariants:
+  - id: REQ-INV-001
+    statement: Grocery stock cannot become negative.
+mediaNeeds:
+  - id: REQ-MEDIA-001
+    ownerType: PRODUCT
+    slots: [COVER]
+reportingAnalytics:
+  - id: REQ-ANALYTICS-001
+    statement: Admin needs order and delivery dashboard analytics.
+explicitExclusions:
+  - id: EXC-FORUM
+    statement: Forum is not required.
+  - id: EXC-RESERVATION
+    statement: Reservation booking is not required.

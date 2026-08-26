@@ -1,0 +1,64 @@
+schemaVersion: 1
+delivery:
+  mode: DEMO_SHOWCASE
+  outputStrategy: COPY_STAGING
+artifacts:
+  - path: backend/
+    classification: DELIVERY_SOURCE
+    include: true
+    required: true
+    customerVisible: false
+    reason: Backend source ships.
+  - path: frontend/
+    classification: DELIVERY_SOURCE
+    include: true
+    required: true
+    customerVisible: false
+    reason: Frontend source ships.
+  - path: config/app.yaml
+    classification: RUNTIME_REQUIRED
+    include: true
+    runtimeDependency: true
+    required: true
+    reason: Runtime config ships.
+  - path: demo-assets/
+    classification: RUNTIME_REQUIRED
+    include: true
+    runtimeDependency: true
+    required: true
+    reason: Demo seed assets ship.
+  - path: docker-compose.yml
+    classification: RUNTIME_REQUIRED
+    include: true
+    runtimeDependency: true
+    required: true
+    reason: Docker startup ships.
+  - path: README.md
+    classification: DELIVERY_DOCUMENTATION
+    include: true
+    required: true
+    customerVisible: true
+    reason: Customer README ships.
+  - path: DEPLOYMENT.md
+    classification: DELIVERY_DOCUMENTATION
+    include: true
+    customerVisible: true
+    reason: Deployment doc ships.
+  - path: .env.example
+    classification: DELIVERY_DOCUMENTATION
+    include: true
+    customerVisible: true
+    reason: Safe env example ships.
+  - path: CANONICAL_MAPPING.md
+    classification: INTERNAL_BUILD_ARTIFACT
+    include: false
+    reason: Internal mapping excluded.
+  - path: reports/
+    classification: INTERNAL_VALIDATION_ARTIFACT
+    include: false
+    reason: Internal reports excluded.
+  - path: requirement-workflow/
+    classification: INTERNAL_FRAMEWORK_ARTIFACT
+    include: false
+    reason: Internal framework excluded.
+

@@ -1,0 +1,2151 @@
+---
+schemaVersion: 1
+phase: P7_V1_1_CLEAN_BENCHMARK_ACCEPTANCE
+generatedAt: '2026-08-26T11:16:56Z'
+overallStatus: PASS
+p7GuardAcceptance: PASS
+validateRepairRevalidateLoop: NOT_CONVERGED
+cleanBenchmark:
+  path: "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1"
+  priorTargetHandling:
+    target: "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1"
+    priorTargetExisted: true
+    archivedTo: "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1-archived-before-p7-v1.1-clean-20260826-070836"
+  restored: true
+  oldP7MarkersAbsentBeforeP7: true
+  p4RunDir: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p4-v1.7-clean-benchmark-restore"
+  p4Status: PASS
+  p4MaterializationLevel: TRUE_MATERIALIZER
+  runtimeHealth:
+    databaseHealthy: true
+    backendHealthy: true
+    frontendReachable: true
+    runtimeVerified: true
+originalInput:
+  p5Status: PASS
+  p6Status: REPAIR_REQUIRED
+  originalP6Findings: 5
+  originalRepairGroups: 4
+  repairGroups:
+  - repairGroupId: P6-RG-001
+    repairScope: CUSTOMER_CODE
+    suggestedRepairClass: LAYOUT_REPAIR
+    priority: P3
+    findingIds:
+    - P6-ACCESSIBILITY-BASIC-DD05C9AE
+    affectedFiles: []
+    affectedRoutes:
+    - "/account"
+    summary: CUSTOMER_CODE / LAYOUT_REPAIR (1 finding)
+  - repairGroupId: P6-RG-002
+    repairScope: CUSTOMER_CODE
+    suggestedRepairClass: LAYOUT_REPAIR
+    priority: P3
+    findingIds:
+    - P6-ACCESSIBILITY-BASIC-95168D12
+    affectedFiles: []
+    affectedRoutes:
+    - "/resources"
+    summary: CUSTOMER_CODE / LAYOUT_REPAIR (1 finding)
+  - repairGroupId: P6-RG-003
+    repairScope: CUSTOMER_CODE
+    suggestedRepairClass: LOGIN_UX_REPAIR
+    priority: P2
+    findingIds:
+    - P6-LOGIN-UX-8E26DE44
+    affectedFiles: []
+    affectedRoutes:
+    - "/login"
+    summary: CUSTOMER_CODE / LOGIN_UX_REPAIR (1 finding)
+  - repairGroupId: P6-RG-004
+    repairScope: CUSTOMER_CODE
+    suggestedRepairClass: RESPONSIVE_REPAIR
+    priority: P1
+    findingIds:
+    - P6-HORIZONTAL-OVERFLOW-724AAF9B
+    - P6-HORIZONTAL-OVERFLOW-C645041B
+    affectedFiles: []
+    affectedRoutes:
+    - "/admin"
+    summary: CUSTOMER_CODE / RESPONSIVE_REPAIR (2 findings)
+p7:
+  result:
+    p7Version: '1.1'
+    projectIdentity:
+      path: "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1"
+    inputP5Status: PASS
+    inputP6Status: REPAIR_REQUIRED
+    repairGroupsReceived: 4
+    customerCodeGroupsAuthorized: 4
+    groupsRoutedUpstream: 0
+    groupsEnvironmentBlocked: 0
+    groupsAttempted: 4
+    groupsRepaired: 1
+    groupsKept: 1
+    groupsRolledBackIneffective: 3
+    groupsRolledBackRegression: 0
+    groupsFailedExecution: 0
+    groupsFailed: 0
+    findingsAddressed: 5
+    findingsRemainingUnverified: 1
+    targetCriteriaPassed: 3
+    targetCriteriaFailed: 9
+    regressionChecksPassed: 3
+    regressionChecksFailed: 3
+    frameworkChangesByP7: 0
+    upstreamArtifactChangesByP7: 0
+    customerFilesChanged: 1
+    customerChangedFiles:
+    - frontend/src/views/LoginView.vue
+    manualBypassCount: 0
+    giantFallbackCount: 0
+    generatedSyntheticDemoImages: 0
+    status: PARTIAL
+    schemaValidation:
+      p5HandoffSchemaValidation: PASS
+      p5HandoffSchemaMessage: PASS
+      p6HandoffSchemaValidation: PASS
+      p6HandoffSchemaMessage: PASS
+    environment:
+      workspaceFreeBytes: 4168957952
+      workspaceTotalBytes: 245107195904
+      workspaceFreePercent: 1.7009
+      dockerAvailable: true
+      dockerVersion: 28.3.3
+      dockerError: ''
+      dockerProbeSeconds: 0.047
+      projectExists: true
+      projectPath: "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1"
+      gitStatus:
+        command:
+        - git
+        - status
+        - "--short"
+        cwd: "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1"
+        exitCode: 128
+        durationSeconds: 1.157
+        outputTail: 'fatal: not a git repository (or any of the parent directories):
+          .git
+
+'
+      minFreeBytesRequired: 134217728
+      blocked: false
+      blockReason: ''
+    groupResults:
+    - repairGroupId: P6-RG-004
+      status: ROLLED_BACK_INEFFECTIVE
+      attempts: 1
+      filesChanged: []
+      localValidation:
+      - command:
+        - npm
+        - run
+        - build
+        cwd: "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1/frontend"
+        exitCode: 0
+        durationSeconds: 5.355
+        outputTail: "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc
+          --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓
+          1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html
+          \                    0.43 kB │ gzip:   0.33 kB\ndist/assets/index-CPvq-Yq-.css
+          \   386.58 kB │ gzip:  54.31 kB\ndist/assets/index-DsST_WKn.js   1,411.63
+          kB │ gzip: 454.92 kB\n\n✓ built in 503ms\n[plugin builtin:vite-reporter]
+          \n(!) Some chunks are larger than 500 kB after minification. Consider:\n-
+          Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting
+          to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n-
+          Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+      snapshot:
+        frontend/src/styles.css:
+          exists: true
+          hash: 68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694
+      targetValidation:
+      - criterionId: P6-HORIZONTAL-OVERFLOW-724AAF9B-C1
+        findingId: P6-HORIZONTAL-OVERFLOW-724AAF9B
+        checkType: OVERFLOW
+        route: "/admin"
+        role: RECEPTION
+        viewport:
+          height: 844
+          width: 390
+        expected: document scrollWidth <= clientWidth + tolerance
+        actualBefore:
+          bodyScrollWidth: 406
+          clientWidth: 390
+          documentScrollWidth: 406
+          mainContainer:
+            bottom: 4903
+            height: 4777
+            left: 0
+            leftGutter: 0
+            right: 390
+            rightGutter: 0
+            top: 126
+            width: 390
+        evidenceSource: P6_FINDING_EVIDENCE
+        status: FAIL
+        passed: false
+        notes: browser-equivalent evidence required for OVERFLOW; P7 did not receive
+          a bounded spot-check result
+      - criterionId: P6-HORIZONTAL-OVERFLOW-C645041B-C1
+        findingId: P6-HORIZONTAL-OVERFLOW-C645041B
+        checkType: OVERFLOW
+        route: "/admin"
+        role: ADMIN
+        viewport:
+          height: 844
+          width: 390
+        expected: document scrollWidth <= clientWidth + tolerance
+        actualBefore:
+          bodyScrollWidth: 406
+          clientWidth: 390
+          documentScrollWidth: 406
+          mainContainer:
+            bottom: 4903
+            height: 4777
+            left: 0
+            leftGutter: 0
+            right: 390
+            rightGutter: 0
+            top: 126
+            width: 390
+        evidenceSource: P6_FINDING_EVIDENCE
+        status: FAIL
+        passed: false
+        notes: browser-equivalent evidence required for OVERFLOW; P7 did not receive
+          a bounded spot-check result
+      - criterionId: P6-HORIZONTAL-OVERFLOW-C645041B-C2
+        findingId: P6-HORIZONTAL-OVERFLOW-C645041B
+        checkType: OVERFLOW
+        route: "/admin"
+        role: ADMIN
+        viewport:
+          height: 844
+          width: 390
+        expected: document scrollWidth <= clientWidth + tolerance
+        actualBefore:
+          bodyScrollWidth: 406
+          clientWidth: 390
+          documentScrollWidth: 406
+          mainContainer:
+            bottom: 4903
+            height: 4777
+            left: 0
+            leftGutter: 0
+            right: 390
+            rightGutter: 0
+            top: 126
+            width: 390
+        evidenceSource: P6_FINDING_EVIDENCE
+        status: FAIL
+        passed: false
+        notes: browser-equivalent evidence required for OVERFLOW; P7 did not receive
+          a bounded spot-check result
+      regressionGuard:
+      - checkId: P6-RG-004-GUARD-account
+        checkTypes:
+        - OVERFLOW
+        - VISIBILITY
+        - CONSOLE
+        route: "/account"
+        roles:
+        - ADMIN
+        - OWNER
+        - RECEPTION
+        - VET
+        viewports:
+        - height: 844
+          width: 390
+        status: FAIL
+        passed: false
+        severity: HIGH
+        notes: high-risk repair requires bounded browser regression proof before KEEP
+      - checkId: P6-RG-004-GUARD-admin
+        checkTypes:
+        - OVERFLOW
+        - VISIBILITY
+        - CONSOLE
+        route: "/admin"
+        roles:
+        - ADMIN
+        - OWNER
+        - RECEPTION
+        - VET
+        viewports:
+        - height: 844
+          width: 390
+        status: FAIL
+        passed: false
+        severity: HIGH
+        notes: high-risk repair requires bounded browser regression proof before KEEP
+      - checkId: P6-RG-004-GUARD-tasks
+        checkTypes:
+        - OVERFLOW
+        - VISIBILITY
+        - CONSOLE
+        route: "/tasks"
+        roles:
+        - ADMIN
+        - OWNER
+        - RECEPTION
+        - VET
+        viewports:
+        - height: 844
+          width: 390
+        status: FAIL
+        passed: false
+        severity: HIGH
+        notes: high-risk repair requires bounded browser regression proof before KEEP
+      buildSafetyPassed: true
+      targetCriteriaPlanned: 3
+      targetCriteriaPassed: 0
+      targetCriteriaFailed: 3
+      regressionChecksPlanned: 3
+      regressionChecksPassed: 0
+      regressionChecksFailed: 3
+      effectivenessProjection: INEFFECTIVE
+      keepDecision: ROLLED_BACK_INEFFECTIVE
+      notes: bounded deterministic repair applied; finding-specific success criteria
+        did not pass
+      requiresP5Revalidation: false
+      requiresP6Revalidation: false
+      findingsState: OPEN_PENDING_REPAIR
+      rollback:
+      - file: frontend/src/styles.css
+        beforeRollbackHash: 581329fa48e0410f1abbe417e71d187f8a646fb2e9b6733266c66f57ab63bc06
+        afterRollbackHash: 68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694
+    - repairGroupId: P6-RG-003
+      status: KEPT_PENDING_FULL_REVALIDATION
+      attempts: 1
+      filesChanged:
+      - file: frontend/src/views/LoginView.vue
+        changed: true
+        beforeHash: a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa
+        afterHash: bbadad2cc07aa6e54f67e3e430ac321cb608cf546efa2533502c145c9c6f089f
+      localValidation:
+      - command:
+        - npm
+        - run
+        - build
+        cwd: "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1/frontend"
+        exitCode: 0
+        durationSeconds: 5.181
+        outputTail: "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc
+          --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓
+          1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html
+          \                    0.43 kB │ gzip:   0.32 kB\ndist/assets/index-DiJrG9GF.css
+          \   386.34 kB │ gzip:  54.24 kB\ndist/assets/index-BU0aN0ph.js   1,411.75
+          kB │ gzip: 455.00 kB\n\n✓ built in 510ms\n[plugin builtin:vite-reporter]
+          \n(!) Some chunks are larger than 500 kB after minification. Consider:\n-
+          Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting
+          to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n-
+          Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+      snapshot:
+        frontend/src/views/LoginView.vue:
+          exists: true
+          hash: a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa
+      targetValidation:
+      - criterionId: P6-LOGIN-UX-8E26DE44-C1
+        findingId: P6-LOGIN-UX-8E26DE44
+        checkType: VISIBILITY
+        route: "/login"
+        role: 
+        viewport:
+          height: 900
+          width: 1440
+        expected: visible bad-credential feedback
+        actualBefore:
+          badCredentialFeedbackVisible: false
+          formClipped: false
+          formVisible: true
+        evidenceSource: P6_FINDING_EVIDENCE
+        status: PASS
+        passed: true
+        notes: login source exposes persistent bad-credential alert
+      - criterionId: P6-LOGIN-UX-8E26DE44-C2
+        findingId: P6-LOGIN-UX-8E26DE44
+        checkType: VISIBILITY
+        route: "/login"
+        role: 
+        viewport:
+          height: 720
+          width: 1280
+        expected: visible bad-credential feedback
+        actualBefore:
+          badCredentialFeedbackVisible: false
+          formClipped: false
+          formVisible: true
+        evidenceSource: P6_FINDING_EVIDENCE
+        status: PASS
+        passed: true
+        notes: login source exposes persistent bad-credential alert
+      - criterionId: P6-LOGIN-UX-8E26DE44-C3
+        findingId: P6-LOGIN-UX-8E26DE44
+        checkType: VISIBILITY
+        route: "/login"
+        role: 
+        viewport:
+          height: 844
+          width: 390
+        expected: visible bad-credential feedback
+        actualBefore:
+          badCredentialFeedbackVisible: false
+          formClipped: false
+          formVisible: true
+        evidenceSource: P6_FINDING_EVIDENCE
+        status: PASS
+        passed: true
+        notes: login source exposes persistent bad-credential alert
+      regressionGuard:
+      - checkId: P6-RG-003-GUARD-login
+        checkTypes:
+        - OVERFLOW
+        - VISIBILITY
+        - CONSOLE
+        route: "/login"
+        roles:
+        - ANONYMOUS
+        viewports:
+        - height: 900
+          width: 1440
+        - height: 720
+          width: 1280
+        - height: 844
+          width: 390
+        status: PASS
+        passed: true
+        severity: LOW
+        notes: browser guard deferred to full P6 for non-high-risk repair
+      buildSafetyPassed: true
+      targetCriteriaPlanned: 3
+      targetCriteriaPassed: 3
+      targetCriteriaFailed: 0
+      regressionChecksPlanned: 1
+      regressionChecksPassed: 1
+      regressionChecksFailed: 0
+      effectivenessProjection: LIKELY_EFFECTIVE
+      keepDecision: KEPT_PENDING_FULL_REVALIDATION
+      notes: bounded deterministic repair applied; build, target criteria, and bounded
+        regression guard passed
+      requiresP5Revalidation: false
+      requiresP6Revalidation: true
+      findingsState: REPAIR_APPLIED_PENDING_REVALIDATION
+    - repairGroupId: P6-RG-001
+      status: ROLLED_BACK_INEFFECTIVE
+      attempts: 1
+      filesChanged: []
+      localValidation:
+      - command:
+        - npm
+        - run
+        - build
+        cwd: "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1/frontend"
+        exitCode: 0
+        durationSeconds: 4.513
+        outputTail: "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc
+          --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓
+          1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html
+          \                    0.43 kB │ gzip:   0.32 kB\ndist/assets/index-DiJrG9GF.css
+          \   386.34 kB │ gzip:  54.24 kB\ndist/assets/index-BU0aN0ph.js   1,411.75
+          kB │ gzip: 455.00 kB\n\n✓ built in 415ms\n[plugin builtin:vite-reporter]
+          \n(!) Some chunks are larger than 500 kB after minification. Consider:\n-
+          Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting
+          to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n-
+          Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+      snapshot:
+        frontend/src/views/user/AccountCenterView.vue:
+          exists: true
+          hash: 227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720
+      targetValidation:
+      - criterionId: P6-ACCESSIBILITY-BASIC-DD05C9AE-C1
+        findingId: P6-ACCESSIBILITY-BASIC-DD05C9AE
+        checkType: ACCESSIBILITY
+        route: "/account"
+        role: OWNER
+        viewport:
+          height: 900
+          width: 1440
+        expected: visible controls have text, aria-label, title, or input label
+        actualBefore:
+          missingControlNames:
+          - className: el-upload__input
+            tag: input
+            type: file
+        evidenceSource: P6_FINDING_EVIDENCE
+        status: FAIL
+        passed: false
+        notes: source-only marker is not sufficient proof that visible controls have
+          accessible names
+      - criterionId: P6-ACCESSIBILITY-BASIC-DD05C9AE-C2
+        findingId: P6-ACCESSIBILITY-BASIC-DD05C9AE
+        checkType: ACCESSIBILITY
+        route: "/account"
+        role: OWNER
+        viewport:
+          height: 720
+          width: 1280
+        expected: visible controls have text, aria-label, title, or input label
+        actualBefore:
+          missingControlNames:
+          - className: el-upload__input
+            tag: input
+            type: file
+        evidenceSource: P6_FINDING_EVIDENCE
+        status: FAIL
+        passed: false
+        notes: source-only marker is not sufficient proof that visible controls have
+          accessible names
+      - criterionId: P6-ACCESSIBILITY-BASIC-DD05C9AE-C3
+        findingId: P6-ACCESSIBILITY-BASIC-DD05C9AE
+        checkType: ACCESSIBILITY
+        route: "/account"
+        role: OWNER
+        viewport:
+          height: 844
+          width: 390
+        expected: visible controls have text, aria-label, title, or input label
+        actualBefore:
+          missingControlNames:
+          - className: el-upload__input
+            tag: input
+            type: file
+        evidenceSource: P6_FINDING_EVIDENCE
+        status: FAIL
+        passed: false
+        notes: source-only marker is not sufficient proof that visible controls have
+          accessible names
+      regressionGuard:
+      - checkId: P6-RG-001-GUARD-account
+        checkTypes:
+        - OVERFLOW
+        - VISIBILITY
+        - CONSOLE
+        route: "/account"
+        roles:
+        - OWNER
+        viewports:
+        - height: 900
+          width: 1440
+        - height: 720
+          width: 1280
+        - height: 844
+          width: 390
+        status: PASS
+        passed: true
+        severity: LOW
+        notes: browser guard deferred to full P6 for non-high-risk repair
+      buildSafetyPassed: true
+      targetCriteriaPlanned: 3
+      targetCriteriaPassed: 0
+      targetCriteriaFailed: 3
+      regressionChecksPlanned: 1
+      regressionChecksPassed: 1
+      regressionChecksFailed: 0
+      effectivenessProjection: INEFFECTIVE
+      keepDecision: ROLLED_BACK_INEFFECTIVE
+      notes: bounded deterministic repair applied; finding-specific success criteria
+        did not pass
+      requiresP5Revalidation: false
+      requiresP6Revalidation: false
+      findingsState: OPEN_PENDING_REPAIR
+      rollback:
+      - file: frontend/src/views/user/AccountCenterView.vue
+        beforeRollbackHash: 894a80e7e0b9bf016eb56960bb04190ae321a1bbca532d0b45c4817fe5df2dba
+        afterRollbackHash: 227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720
+    - repairGroupId: P6-RG-002
+      status: ROLLED_BACK_INEFFECTIVE
+      attempts: 1
+      filesChanged: []
+      localValidation:
+      - command:
+        - npm
+        - run
+        - build
+        cwd: "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1/frontend"
+        exitCode: 0
+        durationSeconds: 4.738
+        outputTail: "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc
+          --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓
+          1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html
+          \                    0.43 kB │ gzip:   0.32 kB\ndist/assets/index-DiJrG9GF.css
+          \   386.34 kB │ gzip:  54.24 kB\ndist/assets/index-BU0aN0ph.js   1,411.75
+          kB │ gzip: 455.00 kB\n\n✓ built in 413ms\n[plugin builtin:vite-reporter]
+          \n(!) Some chunks are larger than 500 kB after minification. Consider:\n-
+          Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting
+          to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n-
+          Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+      snapshot:
+        frontend/src/views/user/ResourcesView.vue:
+          exists: true
+          hash: cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693
+      targetValidation:
+      - criterionId: P6-ACCESSIBILITY-BASIC-95168D12-C1
+        findingId: P6-ACCESSIBILITY-BASIC-95168D12
+        checkType: ACCESSIBILITY
+        route: "/resources"
+        role: OWNER
+        viewport:
+          height: 900
+          width: 1440
+        expected: visible controls have text, aria-label, title, or input label
+        actualBefore:
+          missingControlNames:
+          - className: el-select__input
+            tag: input
+            type: text
+        evidenceSource: P6_FINDING_EVIDENCE
+        status: FAIL
+        passed: false
+        notes: source-only marker is not sufficient proof that visible controls have
+          accessible names
+      - criterionId: P6-ACCESSIBILITY-BASIC-95168D12-C2
+        findingId: P6-ACCESSIBILITY-BASIC-95168D12
+        checkType: ACCESSIBILITY
+        route: "/resources"
+        role: OWNER
+        viewport:
+          height: 720
+          width: 1280
+        expected: visible controls have text, aria-label, title, or input label
+        actualBefore:
+          missingControlNames:
+          - className: el-select__input
+            tag: input
+            type: text
+        evidenceSource: P6_FINDING_EVIDENCE
+        status: FAIL
+        passed: false
+        notes: source-only marker is not sufficient proof that visible controls have
+          accessible names
+      - criterionId: P6-ACCESSIBILITY-BASIC-95168D12-C3
+        findingId: P6-ACCESSIBILITY-BASIC-95168D12
+        checkType: ACCESSIBILITY
+        route: "/resources"
+        role: OWNER
+        viewport:
+          height: 844
+          width: 390
+        expected: visible controls have text, aria-label, title, or input label
+        actualBefore:
+          missingControlNames:
+          - className: el-select__input
+            tag: input
+            type: text
+        evidenceSource: P6_FINDING_EVIDENCE
+        status: FAIL
+        passed: false
+        notes: source-only marker is not sufficient proof that visible controls have
+          accessible names
+      regressionGuard:
+      - checkId: P6-RG-002-GUARD-resources
+        checkTypes:
+        - OVERFLOW
+        - VISIBILITY
+        - CONSOLE
+        route: "/resources"
+        roles:
+        - OWNER
+        viewports:
+        - height: 900
+          width: 1440
+        - height: 720
+          width: 1280
+        - height: 844
+          width: 390
+        status: PASS
+        passed: true
+        severity: LOW
+        notes: browser guard deferred to full P6 for non-high-risk repair
+      buildSafetyPassed: true
+      targetCriteriaPlanned: 3
+      targetCriteriaPassed: 0
+      targetCriteriaFailed: 3
+      regressionChecksPlanned: 1
+      regressionChecksPassed: 1
+      regressionChecksFailed: 0
+      effectivenessProjection: INEFFECTIVE
+      keepDecision: ROLLED_BACK_INEFFECTIVE
+      notes: bounded deterministic repair applied; finding-specific success criteria
+        did not pass
+      requiresP5Revalidation: false
+      requiresP6Revalidation: false
+      findingsState: OPEN_PENDING_REPAIR
+      rollback:
+      - file: frontend/src/views/user/ResourcesView.vue
+        beforeRollbackHash: 1012592983919297e79739ff4e70e286f29c6805fad26ec6cdc39038e315734b
+        afterRollbackHash: cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693
+    frameworkChangeFiles: []
+    upstreamArtifactChangeFiles: []
+  handoff:
+    p7Version: '1.1'
+    project: "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1"
+    repairedGroups:
+    - P6-RG-003
+    affectedFindings:
+    - P6-LOGIN-UX-8E26DE44
+    unrepairedFindings:
+    - P6-HORIZONTAL-OVERFLOW-724AAF9B
+    - P6-HORIZONTAL-OVERFLOW-C645041B
+    - P6-ACCESSIBILITY-BASIC-DD05C9AE
+    - P6-ACCESSIBILITY-BASIC-95168D12
+    requiredValidators:
+    - P6
+    note: P7 repairs are pending validator revalidation; findings are not closed by
+      P7.
+  plan:
+    p7Version: '1.1'
+    groups:
+    - repairGroupId: P6-RG-004
+      sourcePhase: P6
+      repairScope: CUSTOMER_CODE
+      repairClass: RESPONSIVE_REPAIR
+      priority: P1
+      findingIds:
+      - P6-HORIZONTAL-OVERFLOW-724AAF9B
+      - P6-HORIZONTAL-OVERFLOW-C645041B
+      targetFiles:
+      - frontend/src/styles.css
+      allowedPaths:
+      - frontend/src/styles.css
+      plannedActions:
+      - Apply scoped responsive overflow containment to customer frontend CSS.
+      validationCommands:
+      - - npm
+        - run
+        - build
+      riskLevel: HIGH
+      impactAnalysis:
+        targetFiles:
+        - frontend/src/styles.css
+        targetComponents:
+        - styles
+        targetRoutes:
+        - "/admin"
+        targetRoles:
+        - RECEPTION
+        - ADMIN
+        targetViewports:
+        - height: 844
+          width: 390
+        sharedComponentImpact: true
+        globalStyleImpact: true
+        riskLevel: HIGH
+      successCriteria:
+      - criterionId: P6-HORIZONTAL-OVERFLOW-724AAF9B-C1
+        findingId: P6-HORIZONTAL-OVERFLOW-724AAF9B
+        checkType: OVERFLOW
+        route: "/admin"
+        role: RECEPTION
+        viewport:
+          height: 844
+          width: 390
+        expected: document scrollWidth <= clientWidth + tolerance
+        actualBefore:
+          bodyScrollWidth: 406
+          clientWidth: 390
+          documentScrollWidth: 406
+          mainContainer:
+            bottom: 4903
+            height: 4777
+            left: 0
+            leftGutter: 0
+            right: 390
+            rightGutter: 0
+            top: 126
+            width: 390
+        evidenceSource: P6_FINDING_EVIDENCE
+      - criterionId: P6-HORIZONTAL-OVERFLOW-C645041B-C1
+        findingId: P6-HORIZONTAL-OVERFLOW-C645041B
+        checkType: OVERFLOW
+        route: "/admin"
+        role: ADMIN
+        viewport:
+          height: 844
+          width: 390
+        expected: document scrollWidth <= clientWidth + tolerance
+        actualBefore:
+          bodyScrollWidth: 406
+          clientWidth: 390
+          documentScrollWidth: 406
+          mainContainer:
+            bottom: 4903
+            height: 4777
+            left: 0
+            leftGutter: 0
+            right: 390
+            rightGutter: 0
+            top: 126
+            width: 390
+        evidenceSource: P6_FINDING_EVIDENCE
+      - criterionId: P6-HORIZONTAL-OVERFLOW-C645041B-C2
+        findingId: P6-HORIZONTAL-OVERFLOW-C645041B
+        checkType: OVERFLOW
+        route: "/admin"
+        role: ADMIN
+        viewport:
+          height: 844
+          width: 390
+        expected: document scrollWidth <= clientWidth + tolerance
+        actualBefore:
+          bodyScrollWidth: 406
+          clientWidth: 390
+          documentScrollWidth: 406
+          mainContainer:
+            bottom: 4903
+            height: 4777
+            left: 0
+            leftGutter: 0
+            right: 390
+            rightGutter: 0
+            top: 126
+            width: 390
+        evidenceSource: P6_FINDING_EVIDENCE
+      regressionGuardPlan:
+        scope: BOUNDED_IMPACT_SURFACES
+        checks:
+        - checkId: P6-RG-004-GUARD-account
+          checkTypes:
+          - OVERFLOW
+          - VISIBILITY
+          - CONSOLE
+          route: "/account"
+          roles:
+          - ADMIN
+          - OWNER
+          - RECEPTION
+          - VET
+          viewports:
+          - height: 844
+            width: 390
+        - checkId: P6-RG-004-GUARD-admin
+          checkTypes:
+          - OVERFLOW
+          - VISIBILITY
+          - CONSOLE
+          route: "/admin"
+          roles:
+          - ADMIN
+          - OWNER
+          - RECEPTION
+          - VET
+          viewports:
+          - height: 844
+            width: 390
+        - checkId: P6-RG-004-GUARD-tasks
+          checkTypes:
+          - OVERFLOW
+          - VISIBILITY
+          - CONSOLE
+          route: "/tasks"
+          roles:
+          - ADMIN
+          - OWNER
+          - RECEPTION
+          - VET
+          viewports:
+          - height: 844
+            width: 390
+        requiresBrowser: true
+      snapshot:
+        frontend/src/styles.css:
+          exists: true
+          hash: 68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694
+          content: |
+            :root {
+              --ui-canvas: #f5f8fc;
+              --ui-surface: #ffffff;
+              --ui-surface-muted: #e9f0f8;
+              --ui-header: #10243f;
+              --ui-header-text: #f8fbff;
+              --ui-primary: #2454a6;
+              --ui-primary-hover: #1d4385;
+              --ui-accent: #2b8fb8;
+              --ui-accent-muted: #d7edf6;
+              --ui-text: #172033;
+              --ui-text-muted: #526071;
+              --ui-border: #d6e0ec;
+              --ui-border-strong: #8fa3bc;
+              --ui-hero-bg: #dfeaf6;
+              --ui-hero-text: #10243f;
+              --ui-selected: #cfe1f6;
+              --ui-success: #16805c;
+              --ui-warning: #a76416;
+              --ui-danger: #b63c3c;
+              --ui-info: #2454a6;
+              --ui-radius-card: 14px;
+              --ui-radius-control: 10px;
+              --ui-shadow-card: 0 18px 50px rgba(15, 23, 42, .06);
+              --ui-section-gap: clamp(24px, 5vw, 64px);
+              --ui-content-width: 1180px;
+              --color-primary: var(--ui-primary);
+              --color-secondary: var(--ui-header);
+              --color-accent: var(--ui-accent);
+              --color-page: var(--ui-canvas);
+              --color-surface: var(--ui-surface);
+              --color-subtle: var(--ui-surface-muted);
+              --color-text: var(--ui-text);
+              --color-text-secondary: var(--ui-text-muted);
+              --color-muted: color-mix(in srgb, var(--ui-text-muted), transparent 10%);
+              --color-border: var(--ui-border);
+              --color-success: var(--ui-success);
+              --color-warning: var(--ui-warning);
+              --color-danger: var(--ui-danger);
+              --color-info: var(--ui-info);
+              --radius-sm: 6px;
+              --radius-md: 10px;
+              --radius-lg: 18px;
+              --radius-card: var(--ui-radius-card);
+              --radius-modal: 18px;
+              --public-max-width: var(--ui-content-width);
+              --management-max-width: 1440px;
+              --page-padding: clamp(18px, 4vw, 44px);
+              --section-spacing: var(--ui-section-gap);
+              --nav-height: 74px;
+              --menu-panel-padding: clamp(20px, 4vw, 42px);
+              --listing-media-ratio: 3 / 2;
+              --font-display: 700 clamp(38px, 6vw, 74px)/1.02 Inter, ui-sans-serif, system-ui, sans-serif;
+              --font-hero: 700 clamp(32px, 5vw, 58px)/1.05 Inter, ui-sans-serif, system-ui, sans-serif;
+              --font-page-title: 700 clamp(26px, 3vw, 40px)/1.12 Inter, ui-sans-serif, system-ui, sans-serif;
+              --font-section-title: 700 24px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+              --font-card-title: 700 18px/1.25 Inter, ui-sans-serif, system-ui, sans-serif;
+              --font-body: 400 16px/1.6 Inter, ui-sans-serif, system-ui, sans-serif;
+              --font-secondary: 400 14px/1.55 Inter, ui-sans-serif, system-ui, sans-serif;
+              --font-caption: 600 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+              color: var(--color-text);
+              background: var(--color-page);
+              font: var(--font-body);
+            }
+
+            :root[data-palette="INDUSTRIAL_DARK"] {
+              --ui-canvas: #111416; --ui-surface: #1b2024; --ui-surface-muted: #252b30; --ui-header: #080a0c; --ui-header-text: #f4f6f7; --ui-primary: #d56b2c; --ui-primary-hover: #b95724; --ui-accent: #c6a15b; --ui-accent-muted: #3c3325; --ui-text: #f2f4f5; --ui-text-muted: #aeb7bd; --ui-border: #343c43; --ui-border-strong: #65717a; --ui-hero-bg: #1f252a; --ui-hero-text: #ffffff; --ui-selected: #3b2b20; --ui-success: #39a875; --ui-warning: #d4a245; --ui-danger: #e0574f; --ui-info: #5fa8d3;
+            }
+            :root[data-palette="OUTDOOR_ICE"] {
+              --ui-canvas: #eef7f8; --ui-surface: #ffffff; --ui-surface-muted: #dcecee; --ui-header: #12353d; --ui-header-text: #f4fdff; --ui-primary: #0e6f7f; --ui-primary-hover: #0b5966; --ui-accent: #e4a629; --ui-accent-muted: #f6e8bf; --ui-text: #143038; --ui-text-muted: #557079; --ui-border: #c8dcdf; --ui-border-strong: #7ba3aa; --ui-hero-bg: #cfe7ec; --ui-hero-text: #0e2d34; --ui-selected: #b9dce3; --ui-success: #218865; --ui-warning: #b88213; --ui-danger: #c84b4b; --ui-info: #0e6f7f;
+            }
+            :root[data-palette="WARM_LIFESTYLE"] {
+              --ui-canvas: #fff7f1; --ui-surface: #ffffff; --ui-surface-muted: #fee9dc; --ui-header: #543528; --ui-header-text: #fff9f4; --ui-primary: #cf6b3d; --ui-primary-hover: #a95631; --ui-accent: #bf4f75; --ui-accent-muted: #f9d9e4; --ui-text: #39251d; --ui-text-muted: #72584c; --ui-border: #efd5c5; --ui-border-strong: #c99d83; --ui-hero-bg: #f9dfcd; --ui-hero-text: #3d271e; --ui-selected: #f6d7c3; --ui-success: #337d5b; --ui-warning: #b97c25; --ui-danger: #ba4b45; --ui-info: #9a5cc0;
+            }
+            :root[data-palette="PREMIUM_NEUTRAL"] {
+              --ui-canvas: #f5f2ee; --ui-surface: #fffdf9; --ui-surface-muted: #e9e2d9; --ui-header: #171514; --ui-header-text: #faf7f1; --ui-primary: #7a243f; --ui-primary-hover: #621d33; --ui-accent: #a9854f; --ui-accent-muted: #eadfc9; --ui-text: #26211d; --ui-text-muted: #645c53; --ui-border: #ddd2c4; --ui-border-strong: #a8957f; --ui-hero-bg: #e7ded1; --ui-hero-text: #201b18; --ui-selected: #ead8bd; --ui-success: #3d7c58; --ui-warning: #a06f22; --ui-danger: #a94442; --ui-info: #556b8e;
+            }
+            :root[data-palette="HEALTHCARE_CLEAN"] {
+              --ui-canvas: #f7fbfb; --ui-surface: #ffffff; --ui-surface-muted: #e8f5f3; --ui-header: #0f3d46; --ui-header-text: #f6ffff; --ui-primary: #167c80; --ui-primary-hover: #116568; --ui-accent: #6bbf9d; --ui-accent-muted: #d8f2e8; --ui-text: #183134; --ui-text-muted: #597175; --ui-border: #d3e6e4; --ui-border-strong: #86aaa7; --ui-hero-bg: #dff3f0; --ui-hero-text: #14363c; --ui-selected: #c8ebe5; --ui-success: #20835f; --ui-warning: #b88720; --ui-danger: #bd4b4f; --ui-info: #167c80;
+            }
+
+            :root[data-density="compact"] {
+              --page-padding: clamp(14px, 3vw, 30px);
+              --section-spacing: clamp(18px, 4vw, 44px);
+              --nav-height: 64px;
+              --radius-card: 10px;
+            }
+            :root[data-density="relaxed"] { --font-body: 400 17px/1.68 Inter, ui-sans-serif, system-ui, sans-serif; }
+            :root[data-whitespace="compact"] { --ui-section-gap: clamp(18px, 3vw, 42px); --page-padding: clamp(14px, 3vw, 34px); }
+            :root[data-whitespace="generous"] { --ui-section-gap: clamp(42px, 7vw, 92px); --ui-content-width: 1240px; }
+            :root[data-radius="small"] { --ui-radius-card: 8px; --ui-radius-control: 6px; --radius-lg: 12px; --radius-md: 8px; }
+            :root[data-radius="large"] { --ui-radius-card: 22px; --ui-radius-control: 14px; --radius-lg: 30px; --radius-md: 16px; }
+            :root[data-elevation="flat"] { --ui-shadow-card: none; }
+            :root[data-elevation="elevated"] { --ui-shadow-card: 0 26px 70px rgba(15, 23, 42, .16); }
+
+            :root[data-brand="professional"] { --color-primary: #2454a6; --color-secondary: #1d2939; --color-accent: #64748b; --color-page: #f5f7fa; --color-subtle: #eef2f7; --radius-card: 8px; }
+            :root[data-brand="outdoor"] { --color-primary: #0f766e; --color-secondary: #1f3a2e; --color-accent: #f59e0b; --color-page: #f3f7f4; --color-subtle: #e2efe8; --radius-card: 16px; }
+            :root[data-brand="warm"] { --color-primary: #d97746; --color-secondary: #5c4033; --color-accent: #db6d8f; --color-page: #fff7f1; --color-subtle: #fee8d6; --radius-card: 20px; }
+            :root[data-brand="natural"] { --color-primary: #52734d; --color-secondary: #314128; --color-accent: #9a7b4f; --color-page: #f6f7ef; --color-subtle: #e9ecd9; --radius-card: 12px; }
+            :root[data-brand="premium"] { --color-primary: #7f1d3a; --color-secondary: #191315; --color-accent: #b08d57; --color-page: #f7f3ee; --color-subtle: #e8ded2; --radius-card: 6px; }
+            :root[data-brand="minimal"] { --color-primary: #111827; --color-secondary: #374151; --color-accent: #06b6d4; --color-page: #f8fafc; --color-subtle: #eef2f7; --radius-card: 10px; }
+
+            * { box-sizing: border-box; }
+            body { margin: 0; min-width: 320px; background: var(--color-page); }
+            body.menu-open { overflow: hidden; }
+            a { color: inherit; text-decoration: none; }
+            button { font: inherit; }
+            .app-shell, .admin-shell-v2, .showcase-shell { min-height: 100vh; background: var(--color-page); }
+            .canvas { width: min(100%, var(--public-max-width)); margin: 0 auto; padding: var(--page-padding); }
+            .canvas--admin { width: min(100%, var(--management-max-width)); }
+
+            .app-header {
+              position: sticky; top: 0; z-index: 30; min-height: var(--nav-height); padding: 12px var(--page-padding);
+              display: flex; align-items: center; gap: 16px; border-bottom: 1px solid color-mix(in srgb, var(--color-border), transparent 18%);
+              background: color-mix(in srgb, var(--color-surface), transparent 8%); backdrop-filter: blur(18px);
+            }
+            :root[data-nav="DARK_HEADER"] .app-header, :root[data-nav-tone="dark"] .app-header {
+              background: color-mix(in srgb, var(--ui-header), transparent 4%);
+              color: var(--ui-header-text);
+              border-bottom-color: color-mix(in srgb, var(--ui-header-text), transparent 82%);
+            }
+            :root[data-nav="TRANSPARENT_HERO_HEADER"] .app-header {
+              position: sticky;
+              background: color-mix(in srgb, var(--ui-header), transparent 28%);
+              color: var(--ui-header-text);
+            }
+            :root[data-nav="COMPACT_APP_HEADER"] .app-header { min-height: 58px; padding-block: 8px; }
+            :root[data-nav-tone="dark"] .app-identity small, :root[data-nav="DARK_HEADER"] .app-identity small, :root[data-nav="TRANSPARENT_HERO_HEADER"] .app-identity small { color: color-mix(in srgb, var(--ui-header-text), transparent 26%); }
+            :root[data-nav-tone="dark"] .menu-trigger, :root[data-nav-tone="dark"] .icon-button, :root[data-nav-tone="dark"] .account-chip {
+              background: color-mix(in srgb, var(--ui-header-text), transparent 90%);
+              color: var(--ui-header-text);
+              border-color: color-mix(in srgb, var(--ui-header-text), transparent 76%);
+            }
+            .app-identity { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+            .identity-mark { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: white; background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); font-weight: 800; }
+            .app-identity strong { display: block; font: var(--font-card-title); }
+            .app-identity small { display: block; color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }
+            .header-actions { display: flex; align-items: center; gap: 8px; }
+            .menu-trigger, .icon-button, .account-chip, .text-button {
+              border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); border-radius: 999px; min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+            }
+            .icon-button { width: 40px; padding: 0; justify-content: center; }
+            .text-button { border-color: transparent; color: var(--color-primary); }
+
+            .mega-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, .22); padding: calc(var(--nav-height) + 10px) var(--page-padding) 24px; overflow: hidden; }
+            .mega-panel { max-width: 1120px; max-height: calc(100vh - var(--nav-height) - 34px); margin: 0 auto; border-radius: var(--radius-modal); background: var(--color-surface); box-shadow: 0 30px 90px rgba(15, 23, 42, .22); padding: var(--menu-panel-padding); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+            .mega-panel__head { position: sticky; top: calc(var(--menu-panel-padding) * -1); z-index: 2; display: flex; align-items: center; justify-content: space-between; margin: calc(var(--menu-panel-padding) * -1) calc(var(--menu-panel-padding) * -1) 22px; padding: var(--menu-panel-padding); color: var(--color-muted); text-transform: uppercase; letter-spacing: .08em; font: var(--font-caption); background: color-mix(in srgb, var(--color-surface), transparent 4%); backdrop-filter: blur(12px); border-bottom: 1px solid color-mix(in srgb, var(--color-border), transparent 35%); }
+            .mega-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; padding-bottom: 4px; }
+            .mega-group { padding: 16px; border-radius: var(--radius-card); background: var(--color-subtle); }
+            .mega-group h3 { margin: 0 0 12px; font: var(--font-card-title); }
+            .mega-link { width: 100%; border: 0; background: transparent; padding: 11px 0; text-align: left; display: block; cursor: pointer; border-top: 1px solid color-mix(in srgb, var(--color-border), transparent 20%); }
+            .mega-link strong, .mega-link span { display: block; }
+            .mega-link span { color: var(--color-text-secondary); font: var(--font-secondary); }
+            .menu-fade-enter-active, .menu-fade-leave-active { transition: opacity .16s ease; }
+            .menu-fade-enter-from, .menu-fade-leave-to { opacity: 0; }
+
+            .page-header, .section-head, .section-header, .row-between { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+            .page-header { margin-bottom: 28px; }
+            .page-header h1 { margin: 4px 0 8px; font: var(--font-page-title); }
+            .page-header p, .section-header p { margin: 0; color: var(--color-text-secondary); max-width: 760px; }
+            .section-header { margin: 0 0 18px; }
+            .section-header h2 { margin: 0; font: var(--font-section-title); }
+            .eyebrow { color: var(--color-primary); text-transform: uppercase; letter-spacing: .08em; font: var(--font-caption); }
+
+            .hero-section { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(20px, 4vw, 44px); align-items: center; padding: clamp(26px, 5vw, 62px); border-radius: var(--radius-lg); background: var(--color-surface); overflow: hidden; }
+            .hero-section--visual { background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary), white 80%), var(--color-surface)); }
+            .hero-section--portal { grid-template-columns: 1fr; }
+            .hero-copy h1 { margin: 8px 0 14px; font: var(--font-hero); }
+            .hero-copy p { color: var(--color-text-secondary); max-width: 720px; }
+
+            .placeholder { min-height: 160px; width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-card); display: grid; place-items: center; color: var(--color-text-secondary); background:
+              radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--color-accent), transparent 70%), transparent 28%),
+              linear-gradient(135deg, color-mix(in srgb, var(--color-primary), white 86%), var(--color-subtle)); overflow: hidden; }
+            .placeholder--hero { aspect-ratio: 16 / 7; min-height: 260px; }
+            .placeholder--banner { aspect-ratio: 16 / 5; }
+            .placeholder--card { aspect-ratio: 4 / 3; min-height: 150px; }
+            .placeholder--avatar { aspect-ratio: 1; min-height: 96px; border-radius: 50%; }
+            .placeholder--gallery { aspect-ratio: 16 / 9; }
+            .placeholder--venue { aspect-ratio: 16 / 6; }
+
+            .home-grid, .showcase, .variant-block, .listing-demo, .dashboard-demo, .activity-list { display: grid; gap: 18px; }
+            .showcase { width: min(100%, 1360px); margin: 0 auto; padding: var(--page-padding); }
+            .showcase-panel, .thin-card, .resource-card, .chart-panel, .form-card, .tool-card {
+              background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 20px; box-shadow: var(--ui-shadow-card);
+            }
+            .preset-grid, .token-grid, .quick-grid, .entity-grid, .detail-grid, .user-center-grid, .metric-grid, .placeholder-grid, .state-grid, .content-grid {
+              display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+            }
+            .preset-chip, .quick-action { text-align: left; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--radius-card); padding: 16px; cursor: pointer; }
+            .preset-chip.active { outline: 3px solid color-mix(in srgb, var(--color-primary), transparent 65%); }
+            .preset-chip span, .quick-action span, .quick-action em { display: block; color: var(--color-text-secondary); margin-top: 6px; }
+            .quick-action em { color: var(--color-primary); font-style: normal; font-weight: 700; }
+            .token-swatch { min-height: 84px; border-radius: var(--radius-card); color: white; padding: 12px; display: flex; align-items: end; font-weight: 800; }
+            .token-primary { background: var(--color-primary); } .token-secondary { background: var(--color-secondary); } .token-accent { background: var(--color-accent); }
+            .token-success { background: var(--color-success); } .token-warning { background: var(--color-warning); } .token-danger { background: var(--color-danger); } .token-info { background: var(--color-info); } .token-surface { background: var(--color-text-secondary); }
+
+            .filter-bar { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(160px, 220px) auto auto; gap: 10px; align-items: center; margin-bottom: 14px; }
+            .entity-card { overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); display: flex; flex-direction: column; min-width: 0; }
+            .entity-card__media { padding: 12px 12px 0; min-height: 0; }
+            .entity-card__media > img, .entity-card__media > .placeholder { width: 100%; aspect-ratio: var(--listing-media-ratio); object-fit: cover; }
+            .entity-card__body { padding: 16px; display: grid; gap: 12px; flex: 1; min-width: 0; }
+            .entity-card__body h3 { margin: 0; font: var(--font-card-title); }
+            .entity-card__body p { margin: 0; color: var(--color-text-secondary); }
+            .entity-meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--color-muted); font: var(--font-caption); }
+            .entity-card--data_list { display: grid; grid-template-columns: 180px 1fr; }
+            .ui-dna-page { display: grid; gap: var(--section-spacing); }
+            .ui-dna-home { margin-top: calc(var(--page-padding) * -0.35); }
+            .ui-dna-home--PREMIUM_VISUAL { width: 100%; margin-inline: auto; }
+            .ui-dna-home--EDITORIAL .content-grid { grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); }
+            .ui-dna-section { display: grid; gap: 16px; }
+            .ui-dna-section--band { margin-inline: calc(var(--page-padding) * -1); padding: clamp(22px, 5vw, 58px) var(--page-padding); background: color-mix(in srgb, var(--ui-surface-muted), transparent 18%); border-block: 1px solid color-mix(in srgb, var(--ui-border), transparent 35%); }
+            .ui-dna-section--accent { background: var(--ui-hero-bg); color: var(--ui-hero-text); border-radius: var(--radius-lg); padding: clamp(22px, 4vw, 48px); }
+            .hero-section { color: var(--ui-hero-text); background: var(--ui-hero-bg); box-shadow: var(--ui-shadow-card); }
+            .hero-section--FULL_BLEED_MEDIA { grid-template-columns: 1fr; min-height: clamp(390px, 72vh, 680px); align-items: end; color: var(--ui-header-text); background:
+              linear-gradient(0deg, color-mix(in srgb, var(--ui-header), transparent 10%), transparent 70%),
+              radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--ui-accent), transparent 55%), transparent 32%),
+              var(--ui-header); }
+            .hero-section--FULL_BLEED_MEDIA .placeholder, .hero-section--FULL_BLEED_MEDIA img { min-height: 320px; }
+            .hero-section--SEARCH_HERO { grid-template-columns: 1fr; text-align: center; }
+            .hero-section--SERVICE_HERO { grid-template-columns: .82fr 1.18fr; border-left: 8px solid var(--ui-primary); }
+            .hero-section--EDITORIAL_HERO { grid-template-columns: .9fr 1.1fr; background: linear-gradient(90deg, var(--ui-surface), var(--ui-hero-bg)); }
+            .hero-section--MINIMAL_HERO { grid-template-columns: 1fr; padding-block: clamp(24px, 4vw, 42px); box-shadow: none; border: 1px solid var(--ui-border); }
+            .hero-section--SPLIT_MEDIA { grid-template-columns: 1.05fr .95fr; }
+            .search-discovery { display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 10px; max-width: 760px; }
+            .capability-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+            .capability-tile { border: 1px solid var(--ui-border); background: var(--ui-surface); border-radius: var(--radius-card); padding: 16px; }
+            .capability-tile strong { display: block; margin-bottom: 6px; }
+            .stats-band { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+            .ui-dna-listing { display: grid; gap: 16px; }
+            .listing-shell--VISUAL_GRID .entity-grid { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+            .listing-shell--VISUAL_GRID .entity-card .placeholder, .listing-shell--VISUAL_GRID .entity-card img { aspect-ratio: var(--listing-media-ratio); }
+            .listing-shell--SEARCH_DIRECTORY .entity-grid { grid-template-columns: 1fr; }
+            .listing-shell--SEARCH_DIRECTORY .entity-card { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; }
+            .listing-shell--DENSE_LIST .entity-grid { grid-template-columns: 1fr; gap: 8px; }
+            .listing-shell--DENSE_LIST .entity-card { display: grid; grid-template-columns: 120px 1fr; border-radius: var(--radius-md); }
+            .listing-shell--DENSE_LIST .entity-card__body { padding: 12px; gap: 6px; }
+            .listing-shell--CATEGORY_EXPLORER { grid-template-columns: minmax(190px, 260px) 1fr; align-items: start; }
+            .category-rail { position: sticky; top: calc(var(--nav-height) + 14px); display: grid; gap: 8px; padding: 14px; border: 1px solid var(--ui-border); border-radius: var(--radius-card); background: var(--ui-surface); }
+            .category-rail button { border: 1px solid var(--ui-border); border-radius: var(--ui-radius-control); background: var(--ui-surface-muted); padding: 10px; text-align: left; cursor: pointer; }
+            .listing-shell--SPLIT_LIST_DETAIL { grid-template-columns: minmax(280px, 430px) 1fr; align-items: start; }
+            .split-preview { position: sticky; top: calc(var(--nav-height) + 14px); border: 1px solid var(--ui-border); border-radius: var(--radius-card); background: var(--ui-surface); padding: 20px; box-shadow: var(--ui-shadow-card); }
+            .detail-shell { display: grid; gap: 18px; }
+            .detail-shell--TECHNICAL_DETAIL .detail-grid { grid-template-columns: minmax(260px, 440px) 1fr; }
+            .detail-shell--PRODUCT_DETAIL .detail-grid { grid-template-columns: minmax(340px, .95fr) 1.05fr; }
+            .detail-shell--SERVICE_DETAIL .detail-grid { grid-template-columns: 1fr minmax(280px, 380px); }
+            .detail-shell--SERVICE_DETAIL .form-section { border-style: solid; border-left: 6px solid var(--ui-primary); }
+            .detail-shell--GALLERY_FIRST .detail-grid { grid-template-columns: 1fr; }
+            .detail-shell--GALLERY_FIRST .detail-image, .detail-shell--GALLERY_FIRST .placeholder--venue { max-height: 560px; object-fit: cover; }
+            .dashboard-shell { display: grid; gap: 18px; }
+            .dashboard-shell--EXECUTIVE .metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .dashboard-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+            .dashboard-chart--wide { grid-column: 1 / -1; }
+            .dashboard-shell--OPERATIONAL { grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); align-items: start; }
+            .dashboard-shell--PERSONAL_WORKSPACE .dashboard-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+            .dashboard-shell--ACCOUNT_CENTER .dashboard-grid { grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr); }
+            .dashboard-board { display: grid; gap: 14px; }
+            .dashboard-lane { display: grid; gap: 10px; padding: 16px; border-radius: var(--radius-card); background: var(--ui-surface-muted); border: 1px solid var(--ui-border); }
+            .dna-report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+            .dna-report-grid code { display: block; padding: 10px; border-radius: var(--radius-md); background: var(--ui-surface-muted); color: var(--ui-text); white-space: normal; }
+            .status-badge { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; font: var(--font-caption); background: var(--color-subtle); color: var(--color-text-secondary); }
+            .status-badge--success, .status-badge--active { background: color-mix(in srgb, var(--color-success), white 84%); color: var(--color-success); }
+            .status-badge--warning, .status-badge--pending { background: color-mix(in srgb, var(--color-warning), white 82%); color: var(--color-warning); }
+            .status-badge--danger, .status-badge--error { background: color-mix(in srgb, var(--color-danger), white 84%); color: var(--color-danger); }
+            .status-badge--info { background: color-mix(in srgb, var(--color-info), white 84%); color: var(--color-info); }
+
+            .stat-card, .metric-card-v2 { padding: 18px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+            .stat-card span, .metric-card-v2 span { color: var(--color-muted); display: block; }
+            .stat-card strong, .metric-card-v2 strong { display: block; font-size: 30px; margin: 8px 0; color: var(--color-primary); }
+            .metric-card-v2 em { color: var(--color-text-secondary); font-style: normal; }
+            .chart-placeholder { min-height: 240px; border-radius: var(--radius-card); display: grid; place-items: center; background: var(--color-subtle); color: var(--color-text-secondary); padding: 20px; text-align: center; }
+            .detail-section h3 { margin-top: 0; font: var(--font-card-title); }
+            .workflow-detail { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 20px; }
+            .workflow-timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+            .workflow-timeline li { border-left: 4px solid var(--color-border); padding: 8px 0 8px 14px; }
+            .workflow-timeline .timeline-done { border-color: var(--color-success); }
+            .workflow-timeline .timeline-current { border-color: var(--color-primary); }
+            .workflow-timeline span { color: var(--color-muted); font: var(--font-caption); }
+            .workflow-timeline strong, .workflow-timeline p { display: block; margin: 0; }
+
+            .form-section { border: 1px dashed var(--color-border); border-radius: var(--radius-card); padding: 16px; margin-top: 14px; }
+            .demo-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+            .state-box { min-height: 140px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); display: grid; place-items: center; text-align: center; padding: 18px; }
+            .state-box strong, .state-box span { display: block; }
+            .state-box span { color: var(--color-text-secondary); }
+            .state-box--error { border-color: color-mix(in srgb, var(--color-danger), white 50%); }
+            .image-uploader { display: block; margin: 18px 0; }
+            .image-uploader strong { margin-right: 4px; }
+            .media-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+            .media-tile { border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 12px; display: grid; gap: 10px; }
+            .media-tile img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); }
+            .hero-image, .detail-image { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-card); display: block; }
+            .content-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 12px; }
+            .dashboard-tabs { margin-top: 12px; }
+            .dashboard-grid, .admin-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+            .admin-split { grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); }
+            .toolbar-panel { display: grid; grid-template-columns: repeat(3, minmax(160px, 220px)) auto auto; gap: 10px; align-items: center; margin-bottom: 14px; }
+            .queue-list { display: grid; gap: 12px; }
+            .detail-panel { position: sticky; top: calc(var(--nav-height) + 18px); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 20px; box-shadow: 0 18px 50px rgba(15, 23, 42, .06); }
+            .review-row { cursor: pointer; }
+            .review-row:hover { border-color: color-mix(in srgb, var(--color-primary), white 45%); }
+            .row-actions, .status-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+            .row-actions { margin-top: 12px; }
+            .status-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+            .status-row { justify-content: space-between; padding: 8px 0; border-top: 1px solid color-mix(in srgb, var(--color-border), transparent 30%); }
+            .entity-media-editor { margin: 18px 0; padding: 16px; border: 1px dashed var(--color-border); border-radius: var(--radius-card); background: color-mix(in srgb, var(--color-surface), var(--color-subtle) 35%); }
+            .profile-avatar { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 14px; overflow: hidden; color: white; background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); font-size: 34px; font-weight: 800; }
+            .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+            .media-tile span { display: block; color: var(--color-muted); }
+            .tile-actions { display: flex; gap: 8px; }
+            .sortable-list { display: grid; gap: 8px; margin-top: 14px; }
+            .sortable-row { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: grab; background: var(--color-surface); }
+            .sortable-row--dragging { opacity: .58; outline: 2px solid color-mix(in srgb, var(--color-primary), transparent 45%); }
+            .pagination-bar { display: flex; justify-content: flex-end; margin-top: 14px; }
+
+            .login-page { min-height: 100vh; display: grid; place-items: center; background: var(--color-page); padding: 20px; }
+            .login-page--split { grid-template-columns: minmax(0, 1fr) minmax(360px, 500px); gap: clamp(18px, 4vw, 48px); align-items: stretch; place-items: stretch; padding: clamp(20px, 5vw, 64px); }
+            .login-media-panel { position: relative; min-height: min(78vh, 720px); overflow: hidden; border-radius: var(--radius-card); background: var(--ui-hero-bg); color: var(--ui-hero-text); box-shadow: var(--ui-shadow-card); }
+            .login-media-panel img, .login-media-panel .placeholder { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+            .login-media-panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--ui-header), transparent 18%), transparent 62%); pointer-events: none; }
+            .login-media-panel__copy { position: absolute; inset-inline: clamp(22px, 4vw, 44px); bottom: clamp(22px, 4vw, 44px); display: grid; gap: 8px; color: var(--ui-header-text); z-index: 1; }
+            .login-media-panel__copy span { font: var(--font-caption); text-transform: uppercase; }
+            .login-media-panel__copy strong { font: var(--font-page-title); max-width: 760px; }
+            .login-panel { width: min(440px, 100%); background: var(--color-surface); border-radius: var(--radius-card); padding: 32px; box-shadow: 0 18px 50px rgba(15, 23, 42, .12); }
+            .login-page--split .login-panel { align-self: center; justify-self: center; }
+            .login-panel h1 { margin: 0 0 8px; }
+            .login-panel p, .card-meta { color: var(--color-text-secondary); }
+            .split { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 16px; align-items: start; }
+            .split--single { grid-template-columns: 1fr; }
+            .site-footer { color: var(--color-muted); border-top: 1px solid var(--color-border); padding: 18px 0; }
+            .demo-accounts { display: grid; gap: 4px; padding: 12px; margin-bottom: 14px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-subtle); color: var(--color-text-secondary); }
+            .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+            .comment-list { margin: 12px 0; padding: 12px; border-radius: var(--radius-md); background: var(--color-subtle); }
+            .ops-tabs { margin-top: 18px; }
+            .data-table-v2 { width: 100%; }
+
+            @media (max-width: 860px) {
+              .app-header { flex-wrap: wrap; }
+              .app-identity small, .hide-sm, .icon-button { display: none; }
+              .header-actions { margin-left: auto; }
+              .mega-backdrop { padding: 0; z-index: 1000; background: var(--color-surface); }
+              .mega-panel { width: 100%; min-height: 100vh; max-height: 100vh; border-radius: 0; background: var(--color-surface); box-shadow: none; }
+              .mega-grid, .hero-section, .workflow-detail, .entity-card--data_list, .demo-form, .dashboard-grid, .dashboard-chart-grid, .admin-split, .toolbar-panel, .capability-grid, .stats-band, .login-page--split, .listing-shell--CATEGORY_EXPLORER, .listing-shell--SPLIT_LIST_DETAIL, .listing-shell--SEARCH_DIRECTORY .entity-card, .listing-shell--DENSE_LIST .entity-card, .detail-shell--TECHNICAL_DETAIL .detail-grid, .detail-shell--PRODUCT_DETAIL .detail-grid, .detail-shell--SERVICE_DETAIL .detail-grid, .dashboard-shell--OPERATIONAL, .dashboard-shell--PERSONAL_WORKSPACE .dashboard-grid, .dashboard-shell--ACCOUNT_CENTER .dashboard-grid { grid-template-columns: 1fr; }
+              .filter-bar { grid-template-columns: 1fr; }
+              .login-media-panel { min-height: 240px; }
+              .detail-panel, .category-rail, .split-preview { position: static; }
+              .page-header, .section-header { display: block; }
+              .hero-section--FULL_BLEED_MEDIA { min-height: 520px; }
+            }
+            @media (max-width: 520px) {
+              .app-identity { order: 3; flex-basis: 100%; }
+              .header-actions { order: 2; }
+              .account-chip { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            }
+      status: AUTHORIZED
+      routeReason: ''
+    - repairGroupId: P6-RG-003
+      sourcePhase: P6
+      repairScope: CUSTOMER_CODE
+      repairClass: LOGIN_UX_REPAIR
+      priority: P2
+      findingIds:
+      - P6-LOGIN-UX-8E26DE44
+      targetFiles:
+      - frontend/src/views/LoginView.vue
+      allowedPaths:
+      - frontend/src/views/LoginView.vue
+      plannedActions:
+      - Ensure bad credential feedback is visible in normal login DOM.
+      validationCommands:
+      - - npm
+        - run
+        - build
+      riskLevel: LOW
+      impactAnalysis:
+        targetFiles:
+        - frontend/src/views/LoginView.vue
+        targetComponents:
+        - LoginView
+        targetRoutes:
+        - "/login"
+        targetRoles: []
+        targetViewports:
+        - height: 900
+          width: 1440
+        - height: 720
+          width: 1280
+        - height: 844
+          width: 390
+        sharedComponentImpact: false
+        globalStyleImpact: false
+        riskLevel: LOW
+      successCriteria:
+      - criterionId: P6-LOGIN-UX-8E26DE44-C1
+        findingId: P6-LOGIN-UX-8E26DE44
+        checkType: VISIBILITY
+        route: "/login"
+        role: 
+        viewport:
+          height: 900
+          width: 1440
+        expected: visible bad-credential feedback
+        actualBefore:
+          badCredentialFeedbackVisible: false
+          formClipped: false
+          formVisible: true
+        evidenceSource: P6_FINDING_EVIDENCE
+      - criterionId: P6-LOGIN-UX-8E26DE44-C2
+        findingId: P6-LOGIN-UX-8E26DE44
+        checkType: VISIBILITY
+        route: "/login"
+        role: 
+        viewport:
+          height: 720
+          width: 1280
+        expected: visible bad-credential feedback
+        actualBefore:
+          badCredentialFeedbackVisible: false
+          formClipped: false
+          formVisible: true
+        evidenceSource: P6_FINDING_EVIDENCE
+      - criterionId: P6-LOGIN-UX-8E26DE44-C3
+        findingId: P6-LOGIN-UX-8E26DE44
+        checkType: VISIBILITY
+        route: "/login"
+        role: 
+        viewport:
+          height: 844
+          width: 390
+        expected: visible bad-credential feedback
+        actualBefore:
+          badCredentialFeedbackVisible: false
+          formClipped: false
+          formVisible: true
+        evidenceSource: P6_FINDING_EVIDENCE
+      regressionGuardPlan:
+        scope: BOUNDED_IMPACT_SURFACES
+        checks:
+        - checkId: P6-RG-003-GUARD-login
+          checkTypes:
+          - OVERFLOW
+          - VISIBILITY
+          - CONSOLE
+          route: "/login"
+          roles:
+          - ANONYMOUS
+          viewports:
+          - height: 900
+            width: 1440
+          - height: 720
+            width: 1280
+          - height: 844
+            width: 390
+        requiresBrowser: false
+      snapshot:
+        frontend/src/views/LoginView.vue:
+          exists: true
+          hash: a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa
+          content: |
+            <script setup lang="ts">
+            import { computed, reactive, ref } from 'vue'
+            import { useRouter } from 'vue-router'
+            import { ElMessage } from 'element-plus'
+            import { useAuthStore } from '../stores/auth'
+            import { classifyAuthError, http } from '../api/http'
+            import { appMeta } from '../appMeta'
+            import { t } from '../locales'
+            import { apiMessage } from '../utils/presentation'
+            import { activeUiDna, mediaEnabled } from '../config/uiDna'
+            import { defaultRouteFor } from '../config/surfacePolicy'
+            import { generatedDemoAccounts } from '../config/generatedRolePolicy'
+            const auth = useAuthStore()
+            const router = useRouter()
+            const dna = activeUiDna
+            const splitAuth = computed(() => dna.auth.archetype === 'SPLIT_MEDIA')
+            const authMediaUrl = import.meta.env.VITE_AUTH_LOGIN_MEDIA_URL || dna.auth.mediaUrl || ''
+            const form = reactive({ username: 'admin', password: 'admin123' })
+            const registerMode = ref(false)
+            const register = reactive({ username: '', email: '', password: '', displayName: '' })
+            async function submit() {
+              try { await auth.login(form.username, form.password); router.push(defaultRouteFor(auth)) }
+              catch (e: any) {
+                const authClass = e?.authErrorClass || classifyAuthError(e, 'LOGIN')
+                ElMessage.error(authClass === 'BAD_CREDENTIALS' ? t('auth.badCredentials') : (apiMessage(e) || t('auth.loginFailed')))
+              }
+            }
+            async function submitRegister() {
+              if (!register.username || !register.email || register.password.length < 6 || !register.displayName) return ElMessage.error(t('auth.registrationRequired'))
+              try {
+                await http.post('/api/auth/register', register)
+                ElMessage.success(t('auth.accountCreated'))
+                form.username = register.username
+                form.password = register.password
+                registerMode.value = false
+              } catch (e: any) { ElMessage.error(apiMessage(e) || t('auth.registrationFailed')) }
+            }
+            </script>
+            <template>
+              <main class="login-page" :class="{ 'login-page--split': splitAuth }">
+                <section v-if="splitAuth" class="login-media-panel">
+                  <img v-if="authMediaUrl && mediaEnabled(dna.auth.mediaIntensity)" :src="authMediaUrl" :alt="t('auth.mediaAlt')" />
+                  <div v-else class="placeholder placeholder--hero">{{ t('auth.mediaAlt') }}</div>
+                  <div class="login-media-panel__copy">
+                    <span>{{ t('auth.mediaEyebrow') }}</span>
+                    <strong>{{ t('auth.mediaStatement') }}</strong>
+                  </div>
+                </section>
+                <section class="login-panel">
+                  <h1>{{ appMeta.name }}</h1>
+                  <p>{{ appMeta.subtitle }}</p>
+                  <el-form v-if="!registerMode" label-position="top" @submit.prevent="submit">
+                    <el-form-item :label="t('auth.username')"><el-input v-model="form.username" /></el-form-item>
+                    <el-form-item :label="t('auth.password')"><el-input v-model="form.password" type="password" show-password /></el-form-item>
+                    <div class="demo-accounts">
+                      <strong>{{ t('auth.localDemoAccounts') }}</strong>
+                      <template v-if="generatedDemoAccounts.length">
+                        <span v-for="account in generatedDemoAccounts" :key="account.role">{{ account.displayName }}: {{ account.username }} / {{ account.password }}</span>
+                      </template>
+                      <template v-else>
+                        <span>admin / admin123</span>
+                        <span>staff / staff123</span>
+                        <span>user / user123</span>
+                      </template>
+                    </div>
+                    <el-button type="primary" size="large" @click="submit">{{ t('auth.login') }}</el-button>
+                    <el-button text @click="registerMode = true">{{ t('auth.createLocalAccount') }}</el-button>
+                  </el-form>
+                  <el-form v-else label-position="top" @submit.prevent="submitRegister">
+                    <el-form-item :label="t('auth.username')"><el-input v-model="register.username" /></el-form-item>
+                    <el-form-item :label="t('auth.email')"><el-input v-model="register.email" /></el-form-item>
+                    <el-form-item :label="t('auth.displayName')"><el-input v-model="register.displayName" /></el-form-item>
+                    <el-form-item :label="t('auth.password')"><el-input v-model="register.password" type="password" show-password /></el-form-item>
+                    <el-button type="primary" size="large" @click="submitRegister">{{ t('auth.register') }}</el-button>
+                    <el-button text @click="registerMode = false">{{ t('auth.backToLogin') }}</el-button>
+                  </el-form>
+                </section>
+              </main>
+            </template>
+      status: AUTHORIZED
+      routeReason: ''
+    - repairGroupId: P6-RG-001
+      sourcePhase: P6
+      repairScope: CUSTOMER_CODE
+      repairClass: LAYOUT_REPAIR
+      priority: P3
+      findingIds:
+      - P6-ACCESSIBILITY-BASIC-DD05C9AE
+      targetFiles:
+      - frontend/src/views/user/AccountCenterView.vue
+      allowedPaths:
+      - frontend/src/views/user/AccountCenterView.vue
+      plannedActions:
+      - Improve target page control accessibility without changing workflow semantics.
+      validationCommands:
+      - - npm
+        - run
+        - build
+      riskLevel: LOW
+      impactAnalysis:
+        targetFiles:
+        - frontend/src/views/user/AccountCenterView.vue
+        targetComponents:
+        - AccountCenterView
+        targetRoutes:
+        - "/account"
+        targetRoles:
+        - OWNER
+        targetViewports:
+        - height: 900
+          width: 1440
+        - height: 720
+          width: 1280
+        - height: 844
+          width: 390
+        sharedComponentImpact: false
+        globalStyleImpact: false
+        riskLevel: LOW
+      successCriteria:
+      - criterionId: P6-ACCESSIBILITY-BASIC-DD05C9AE-C1
+        findingId: P6-ACCESSIBILITY-BASIC-DD05C9AE
+        checkType: ACCESSIBILITY
+        route: "/account"
+        role: OWNER
+        viewport:
+          height: 900
+          width: 1440
+        expected: visible controls have text, aria-label, title, or input label
+        actualBefore:
+          missingControlNames:
+          - className: el-upload__input
+            tag: input
+            type: file
+        evidenceSource: P6_FINDING_EVIDENCE
+      - criterionId: P6-ACCESSIBILITY-BASIC-DD05C9AE-C2
+        findingId: P6-ACCESSIBILITY-BASIC-DD05C9AE
+        checkType: ACCESSIBILITY
+        route: "/account"
+        role: OWNER
+        viewport:
+          height: 720
+          width: 1280
+        expected: visible controls have text, aria-label, title, or input label
+        actualBefore:
+          missingControlNames:
+          - className: el-upload__input
+            tag: input
+            type: file
+        evidenceSource: P6_FINDING_EVIDENCE
+      - criterionId: P6-ACCESSIBILITY-BASIC-DD05C9AE-C3
+        findingId: P6-ACCESSIBILITY-BASIC-DD05C9AE
+        checkType: ACCESSIBILITY
+        route: "/account"
+        role: OWNER
+        viewport:
+          height: 844
+          width: 390
+        expected: visible controls have text, aria-label, title, or input label
+        actualBefore:
+          missingControlNames:
+          - className: el-upload__input
+            tag: input
+            type: file
+        evidenceSource: P6_FINDING_EVIDENCE
+      regressionGuardPlan:
+        scope: BOUNDED_IMPACT_SURFACES
+        checks:
+        - checkId: P6-RG-001-GUARD-account
+          checkTypes:
+          - OVERFLOW
+          - VISIBILITY
+          - CONSOLE
+          route: "/account"
+          roles:
+          - OWNER
+          viewports:
+          - height: 900
+            width: 1440
+          - height: 720
+            width: 1280
+          - height: 844
+            width: 390
+        requiresBrowser: false
+      snapshot:
+        frontend/src/views/user/AccountCenterView.vue:
+          exists: true
+          hash: 227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720
+          content: |
+            <script setup lang="ts">
+            import { onMounted, reactive, ref } from 'vue'
+            import { ElMessage } from 'element-plus'
+            import { http } from '../../api/http'
+            import { useAuthStore } from '../../stores/auth'
+            import PageHeader from '../../components/ui/PageHeader.vue'
+            import MetricCard from '../../components/ui/MetricCard.vue'
+            import StatusBadge from '../../components/ui/StatusBadge.vue'
+            import EmptyState from '../../components/ui/EmptyState.vue'
+            import LoadingState from '../../components/ui/LoadingState.vue'
+            import ErrorState from '../../components/ui/ErrorState.vue'
+            import WorkflowTimeline from '../../components/ui/WorkflowTimeline.vue'
+            import FormSection from '../../components/ui/FormSection.vue'
+            import { apiMessage, money, pageContent, shortDate } from '../../utils/presentation'
+            import EntityMediaEditor from '../../components/ui/EntityMediaEditor.vue'
+            import { firstImage, listOwnedMedia, type MediaAsset } from '../../utils/media'
+            import { statusLabel, t } from '../../locales'
+            import { term } from '../../config/terminology'
+            const auth = useAuthStore()
+            const loading = ref(true)
+            const error = ref('')
+            const wallet = ref<any>(null)
+            const bookings = ref<any[]>([])
+            const orders = ref<any[]>([])
+            const rentals = ref<any[]>([])
+            const transactions = ref<any[]>([])
+            const feedback = ref<any[]>([])
+            const avatar = ref<MediaAsset[]>([])
+            const walletForm = reactive({ amount: 25, note: '' })
+            const passwordForm = reactive({ oldPassword: '', newPassword: '' })
+            function timeline(status: string) {
+              const current = status || 'CREATED'
+              return ['CREATED', 'PENDING', 'APPROVED', 'PROCESSING', 'COMPLETED'].map((label) => ({
+                label,
+                time: label === current ? t('common.recent') : '',
+                detail: statusLabel(label),
+                state: label === current ? 'current' : 'done'
+              }))
+            }
+            async function load() {
+              loading.value = true
+              error.value = ''
+              try {
+                const [walletRes, txRes, bookingRes, orderRes, rentalRes, feedbackRes] = await Promise.all([
+                  http.get<any, any>('/api/wallet'),
+                  http.get<any, any>('/api/wallet/transactions'),
+                  http.get<any, any>('/api/bookings/mine'),
+                  http.get<any, any>('/api/orders/mine'),
+                  http.get<any, any>('/api/rentals/mine'),
+                  http.get<any, any>('/api/feedback/mine')
+                ])
+                wallet.value = walletRes.data
+                transactions.value = pageContent(txRes.data)
+                bookings.value = pageContent(bookingRes.data)
+                orders.value = pageContent(orderRes.data)
+                rentals.value = pageContent(rentalRes.data)
+                feedback.value = pageContent(feedbackRes.data)
+                if (auth.user?.id) avatar.value = await listOwnedMedia('USER', auth.user.id, 'AVATAR').catch(() => [])
+              } catch (e) {
+                error.value = apiMessage(e)
+              } finally {
+                loading.value = false
+              }
+            }
+            function avatarImage() { return firstImage(avatar.value) }
+            async function mutateWallet(type: 'recharge' | 'debit' | 'refund') {
+              if (walletForm.amount <= 0) return ElMessage.error(t('errors.badRequest'))
+              try {
+                await http.post(`/api/wallet/${type}`, walletForm)
+                ElMessage.success(t('actions.update'))
+                await load()
+              } catch (e) { ElMessage.error(apiMessage(e)) }
+            }
+            async function cancelBooking(id: number) {
+              try { await http.post(`/api/bookings/${id}/cancel`); ElMessage.success(t('actions.cancel')); await load() }
+              catch (e) { ElMessage.error(apiMessage(e)) }
+            }
+            async function payOrder(id: number) {
+              try { await http.post(`/api/orders/${id}/pay-demo`); ElMessage.success(statusLabel('PAID')); await load() }
+              catch (e) { ElMessage.error(apiMessage(e)) }
+            }
+            async function changePassword() {
+              if (!passwordForm.oldPassword || passwordForm.newPassword.length < 6) return ElMessage.error(t('auth.registrationRequired'))
+              try {
+                await http.put('/api/auth/password', passwordForm)
+                passwordForm.oldPassword = ''
+                passwordForm.newPassword = ''
+                ElMessage.success(t('actions.update'))
+              } catch (e) { ElMessage.error(apiMessage(e)) }
+            }
+            onMounted(load)
+            </script>
+            <template>
+              <section>
+                <PageHeader :title="t('account.title')" :description="t('account.description')" />
+                <LoadingState v-if="loading" />
+                <ErrorState v-else-if="error" :message="error" />
+                <template v-else>
+                  <div class="metric-grid">
+                    <MetricCard :label="t('admin.wallet')" :value="money(wallet?.balance || 0)" />
+                    <MetricCard :label="term('reservation', 'plural')" :value="bookings.length" />
+                    <MetricCard :label="term('order', 'plural')" :value="orders.length" />
+                    <MetricCard :label="term('task', 'plural')" :value="rentals.length" />
+                  </div>
+                  <div class="detail-grid">
+                    <FormSection :title="t('account.profile')">
+                      <div class="profile-avatar">
+                        <img v-if="avatarImage()" :src="avatarImage()?.publicUrl" :alt="avatarImage()?.altText || auth.user?.displayName" />
+                        <span v-else>{{ auth.user?.displayName?.slice(0, 1) || auth.user?.username?.slice(0, 1) }}</span>
+                      </div>
+                      <p><strong>{{ t('auth.displayName') }}:</strong> {{ auth.user?.displayName }}</p>
+                      <p><strong>{{ t('auth.username') }}:</strong> {{ auth.user?.username }}</p>
+                      <p><strong>{{ t('auth.email') }}:</strong> {{ auth.user?.email }}</p>
+                      <p><strong>{{ t('admin.rolesColumn') }}:</strong> {{ auth.user?.roles.join(', ') }}</p>
+                      <EntityMediaEditor v-if="auth.user?.id" owner-type="USER" :owner-id="auth.user.id" slot-name="AVATAR" :title="t('account.avatar')" :description="t('media.boundToRecord')" @changed="avatar = $event" />
+                    </FormSection>
+                    <FormSection :title="t('admin.wallet')">
+                      <el-form label-position="top">
+                        <el-form-item :label="t('admin.amount')"><el-input-number v-model="walletForm.amount" :min="0.01" :precision="2" /></el-form-item>
+                        <el-form-item :label="t('admin.note')"><el-input v-model="walletForm.note" /></el-form-item>
+                        <el-button type="primary" @click="mutateWallet('recharge')">{{ t('actions.recharge') }}</el-button>
+                        <el-button @click="mutateWallet('debit')">{{ t('admin.debit') }}</el-button>
+                        <el-button @click="mutateWallet('refund')">{{ t('actions.refund') }}</el-button>
+                      </el-form>
+                    </FormSection>
+                    <FormSection :title="t('account.security')">
+                      <el-form label-position="top">
+                        <el-form-item :label="t('admin.currentPassword')"><el-input v-model="passwordForm.oldPassword" type="password" show-password /></el-form-item>
+                        <el-form-item :label="t('admin.newPassword')"><el-input v-model="passwordForm.newPassword" type="password" show-password /></el-form-item>
+                        <el-button type="primary" @click="changePassword">{{ t('account.changePassword') }}</el-button>
+                      </el-form>
+                    </FormSection>
+                  </div>
+                  <el-tabs class="ops-tabs">
+                    <el-tab-pane :label="term('reservation', 'plural')">
+                      <article v-for="b in bookings" :key="b.id" class="thin-card">
+                        <div class="row-between"><strong>{{ b.resource?.name }}</strong><StatusBadge :status="b.status" /></div>
+                        <p>{{ shortDate(b.startTime) }} - {{ shortDate(b.endTime) }} · {{ money(b.amount) }}</p>
+                        <WorkflowTimeline :items="timeline(b.status)" />
+                        <el-button v-if="!['COMPLETED','CANCELLED'].includes(b.status)" @click="cancelBooking(b.id)">{{ t('actions.cancel') }}</el-button>
+                      </article>
+                      <EmptyState v-if="!bookings.length" :title="t('states.noData')" :description="t('states.emptyDescription')" />
+                    </el-tab-pane>
+                    <el-tab-pane :label="term('order', 'plural')">
+                      <article v-for="o in orders" :key="o.id" class="thin-card">
+                        <div class="row-between"><strong>{{ o.orderNumber }}</strong><StatusBadge :status="o.paymentStatus" /></div>
+                        <p>{{ money(o.totalAmount) }} · {{ o.businessStatus }}</p>
+                        <p v-for="item in o.items" :key="item.id">{{ item.itemName }} × {{ item.quantity }}</p>
+                        <el-button v-if="o.paymentStatus === 'UNPAID'" @click="payOrder(o.id)">{{ statusLabel('PAID') }}</el-button>
+                      </article>
+                      <EmptyState v-if="!orders.length" :title="t('states.noData')" :description="t('states.emptyDescription')" />
+                    </el-tab-pane>
+                    <el-tab-pane :label="term('task', 'plural')">
+                      <article v-for="r in rentals" :key="r.id" class="thin-card">
+                        <div class="row-between"><strong>{{ r.resource?.name }}</strong><StatusBadge :status="r.status" /></div>
+                        <p>{{ shortDate(r.rentalStart) }} - {{ shortDate(r.expectedEnd) }} · {{ money(r.rentalPrice) }}</p>
+                      </article>
+                      <EmptyState v-if="!rentals.length" :title="t('states.noData')" :description="t('states.emptyDescription')" />
+                    </el-tab-pane>
+                    <el-tab-pane :label="t('dashboard.walletLedger')">
+                      <article v-for="tx in transactions" :key="tx.id" class="thin-card">
+                        <div class="row-between"><strong>{{ tx.type }}</strong><span>{{ money(tx.amount) }}</span></div>
+                        <p>{{ tx.note || t('common.notSet') }} · {{ shortDate(tx.createdAt) }}</p>
+                      </article>
+                      <EmptyState v-if="!transactions.length" :title="t('dashboard.noLedgerActivity')" :description="t('dashboard.noLedgerActivityDescription')" />
+                    </el-tab-pane>
+                    <el-tab-pane :label="term('feedback')">
+                      <article v-for="item in feedback" :key="item.id" class="thin-card">
+                        <div class="row-between"><strong>{{ item.subject }}</strong><StatusBadge :status="item.status" /></div>
+                        <p>{{ item.message }}</p>
+                        <p v-if="item.reply"><strong>{{ t('actions.reply') }}:</strong> {{ item.reply }}</p>
+                      </article>
+                      <EmptyState v-if="!feedback.length" :title="t('states.noData')" :description="t('states.emptyDescription')" />
+                    </el-tab-pane>
+                  </el-tabs>
+                </template>
+              </section>
+            </template>
+      status: AUTHORIZED
+      routeReason: ''
+    - repairGroupId: P6-RG-002
+      sourcePhase: P6
+      repairScope: CUSTOMER_CODE
+      repairClass: LAYOUT_REPAIR
+      priority: P3
+      findingIds:
+      - P6-ACCESSIBILITY-BASIC-95168D12
+      targetFiles:
+      - frontend/src/views/user/ResourcesView.vue
+      allowedPaths:
+      - frontend/src/views/user/ResourcesView.vue
+      plannedActions:
+      - Improve target page control accessibility without changing workflow semantics.
+      validationCommands:
+      - - npm
+        - run
+        - build
+      riskLevel: LOW
+      impactAnalysis:
+        targetFiles:
+        - frontend/src/views/user/ResourcesView.vue
+        targetComponents:
+        - ResourcesView
+        targetRoutes:
+        - "/resources"
+        targetRoles:
+        - OWNER
+        targetViewports:
+        - height: 900
+          width: 1440
+        - height: 720
+          width: 1280
+        - height: 844
+          width: 390
+        sharedComponentImpact: false
+        globalStyleImpact: false
+        riskLevel: LOW
+      successCriteria:
+      - criterionId: P6-ACCESSIBILITY-BASIC-95168D12-C1
+        findingId: P6-ACCESSIBILITY-BASIC-95168D12
+        checkType: ACCESSIBILITY
+        route: "/resources"
+        role: OWNER
+        viewport:
+          height: 900
+          width: 1440
+        expected: visible controls have text, aria-label, title, or input label
+        actualBefore:
+          missingControlNames:
+          - className: el-select__input
+            tag: input
+            type: text
+        evidenceSource: P6_FINDING_EVIDENCE
+      - criterionId: P6-ACCESSIBILITY-BASIC-95168D12-C2
+        findingId: P6-ACCESSIBILITY-BASIC-95168D12
+        checkType: ACCESSIBILITY
+        route: "/resources"
+        role: OWNER
+        viewport:
+          height: 720
+          width: 1280
+        expected: visible controls have text, aria-label, title, or input label
+        actualBefore:
+          missingControlNames:
+          - className: el-select__input
+            tag: input
+            type: text
+        evidenceSource: P6_FINDING_EVIDENCE
+      - criterionId: P6-ACCESSIBILITY-BASIC-95168D12-C3
+        findingId: P6-ACCESSIBILITY-BASIC-95168D12
+        checkType: ACCESSIBILITY
+        route: "/resources"
+        role: OWNER
+        viewport:
+          height: 844
+          width: 390
+        expected: visible controls have text, aria-label, title, or input label
+        actualBefore:
+          missingControlNames:
+          - className: el-select__input
+            tag: input
+            type: text
+        evidenceSource: P6_FINDING_EVIDENCE
+      regressionGuardPlan:
+        scope: BOUNDED_IMPACT_SURFACES
+        checks:
+        - checkId: P6-RG-002-GUARD-resources
+          checkTypes:
+          - OVERFLOW
+          - VISIBILITY
+          - CONSOLE
+          route: "/resources"
+          roles:
+          - OWNER
+          viewports:
+          - height: 900
+            width: 1440
+          - height: 720
+            width: 1280
+          - height: 844
+            width: 390
+        requiresBrowser: false
+      snapshot:
+        frontend/src/views/user/ResourcesView.vue:
+          exists: true
+          hash: cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693
+          content: |
+            <script setup lang="ts">
+            import { computed, onMounted, reactive, ref } from 'vue'
+            import { useRouter } from 'vue-router'
+            import { http } from '../../api/http'
+            import PageHeader from '../../components/ui/PageHeader.vue'
+            import FilterBar from '../../components/ui/FilterBar.vue'
+            import EntityCard from '../../components/ui/EntityCard.vue'
+            import EmptyState from '../../components/ui/EmptyState.vue'
+            import LoadingState from '../../components/ui/LoadingState.vue'
+            import ErrorState from '../../components/ui/ErrorState.vue'
+            import PaginationBar from '../../components/ui/PaginationBar.vue'
+            import MediaPlaceholder from '../../components/ui/MediaPlaceholder.vue'
+            import { pageContent, pageTotal, apiMessage } from '../../utils/presentation'
+            import { firstImage, listPublicMedia, type MediaAsset } from '../../utils/media'
+            import { t } from '../../locales'
+            import { term } from '../../config/terminology'
+            import { activeUiDna, mediaEnabled } from '../../config/uiDna'
+            const router = useRouter()
+            const dna = activeUiDna
+            const rows = ref<any[]>([])
+            const loading = ref(false)
+            const error = ref('')
+            const page = ref(1)
+            const total = ref(0)
+            const media = ref<Record<number, MediaAsset[]>>({})
+            const query = reactive({ q: '', category: '' })
+            const pageSize = computed(() => dna.catalog.archetype === 'DENSE_LIST' ? 12 : dna.catalog.archetype === 'SPLIT_LIST_DETAIL' ? 8 : 9)
+            const categories = computed(() => Array.from(new Set(rows.value.map((row) => row.category).filter(Boolean))))
+            const preview = computed(() => rows.value[0])
+            async function load() {
+              loading.value = true
+              error.value = ''
+              try {
+                const res = await http.get<any, any>('/api/public/resources', { params: { ...query, page: page.value - 1, size: pageSize.value } })
+                rows.value = pageContent(res.data)
+                total.value = pageTotal(res.data)
+                const pairs = mediaEnabled(dna.media.catalog) ? await Promise.all(rows.value.map(async (row) => {
+                  const [cover, gallery] = await Promise.all([
+                    listPublicMedia('RESOURCE', row.id, 'COVER').catch(() => []),
+                    ['high', 'very-high'].includes(dna.media.catalog) ? listPublicMedia('RESOURCE', row.id, 'GALLERY').catch(() => []) : Promise.resolve([])
+                  ])
+                  return [row.id, [...cover, ...gallery]] as const
+                })) : []
+                media.value = Object.fromEntries(pairs)
+              } catch (e) {
+                error.value = apiMessage(e)
+              } finally {
+                loading.value = false
+              }
+            }
+            function reset() { query.q = ''; query.category = ''; load() }
+            function resourceImage(resource: any) { return firstImage(media.value[resource.id] || []) }
+            onMounted(load)
+            </script>
+            <template>
+              <section class="ui-dna-listing">
+                <PageHeader :title="term('catalog', 'plural')" :description="t('home.catalogListDescription')" />
+                <FilterBar :search="query.q" :category="query.category" @update:search="query.q = $event" @update:category="query.category = $event" @apply="load" @reset="reset" />
+                <LoadingState v-if="loading" />
+                <ErrorState v-else-if="error" :message="error" />
+                <div v-else-if="rows.length" class="listing-shell" :class="`listing-shell--${dna.catalog.archetype}`">
+                  <aside v-if="dna.catalog.archetype === 'CATEGORY_EXPLORER'" class="category-rail">
+                    <strong>{{ term('category', 'plural') }}</strong>
+                    <button v-for="category in categories" :key="category" @click="query.category = category; load()">{{ category }}</button>
+                  </aside>
+                  <div class="entity-grid">
+                    <EntityCard v-for="r in rows" :key="r.id" :entity="{ ...r, rate: t('home.configuredRate'), availability: `${r.availableQuantity} / ${r.totalQuantity}` }" :variant="dna.catalog.archetype" @action="router.push(`/resources/${r.id}`)">
+                      <template #media>
+                        <img v-if="resourceImage(r) && mediaEnabled(dna.media.catalog)" class="hero-image" :src="resourceImage(r)?.publicUrl" :alt="resourceImage(r)?.altText || r.name" />
+                        <MediaPlaceholder v-else-if="mediaEnabled(dna.media.catalog)" type="card" :label="t('media.mediaSlot')" />
+                      </template>
+                    </EntityCard>
+                  </div>
+                  <aside v-if="dna.catalog.archetype === 'SPLIT_LIST_DETAIL' && preview" class="split-preview">
+                    <h2>{{ preview.name }}</h2>
+                    <p>{{ preview.description || preview.summary }}</p>
+                    <div class="entity-meta"><span>{{ preview.category }}</span><span>{{ preview.availableQuantity }} / {{ preview.totalQuantity }}</span></div>
+                    <el-button type="primary" @click="router.push(`/resources/${preview.id}`)">{{ t('actions.details') }}</el-button>
+                  </aside>
+                </div>
+                <EmptyState v-else :title="t('states.noData')" :description="t('states.emptyDescription')" />
+                <PaginationBar v-if="total > pageSize" :page="page" :total="total" :size="pageSize" @change="page = $event; load()" />
+              </section>
+            </template>
+      status: AUTHORIZED
+      routeReason: ''
+postRevalidation:
+  p5Status: PASS
+  p5FindingCount: 0
+  p6Status: REPAIR_REQUIRED
+  p6FindingCount: 22
+  originalFindingClosure:
+  - findingId: P6-HORIZONTAL-OVERFLOW-724AAF9B
+    repairGroupId: P6-RG-004
+    status: ROLLED_BACK_UNREPAIRED
+    fullP6Evidence: exact finding ID remains open
+  - findingId: P6-HORIZONTAL-OVERFLOW-C645041B
+    repairGroupId: P6-RG-004
+    status: ROLLED_BACK_UNREPAIRED
+    fullP6Evidence: exact finding ID remains open
+  - findingId: P6-LOGIN-UX-8E26DE44
+    repairGroupId: P6-RG-003
+    status: RESOLVED
+    fullP6Evidence: original login UX finding absent; browser evidence shows badCredentialFeedbackVisible=true
+      for all viewports
+  - findingId: P6-ACCESSIBILITY-BASIC-DD05C9AE
+    repairGroupId: P6-RG-001
+    status: ROLLED_BACK_UNREPAIRED
+    fullP6Evidence: 'equivalent OWNER /account accessibility findings remain: P6-ACCESSIBILITY-BASIC-43805A29,
+      P6-ACCESSIBILITY-BASIC-F74C1621, P6-ACCESSIBILITY-BASIC-9DCC90AA'
+  - findingId: P6-ACCESSIBILITY-BASIC-95168D12
+    repairGroupId: P6-RG-002
+    status: ROLLED_BACK_UNREPAIRED
+    fullP6Evidence: 'equivalent OWNER /resources accessibility findings remain: P6-ACCESSIBILITY-BASIC-B3E4DD58,
+      P6-ACCESSIBILITY-BASIC-DB7E0541, P6-ACCESSIBILITY-BASIC-079FA017'
+  closureCounts:
+    RESOLVED: 1
+    PARTIALLY_RESOLVED: 0
+    STILL_OPEN: 0
+    ROLLED_BACK_UNREPAIRED: 4
+    BLOCKED: 0
+  newP6FindingsAfterV11: 14
+  newFindingClassifications:
+  - findingId: P6-CARD-MEDIA-CONSISTENCY-E9937685
+    classification: PREEXISTING_BUT_NOT_DETECTED_BEFORE
+    checkId: P6-CARD-MEDIA-CONSISTENCY
+    category: MEDIA_PRESENTATION
+    severity: MEDIUM
+    affectedRoutes:
+    - "/account"
+    affectedRoles:
+    - OWNER
+    notes: No direct causal link to the single kept LoginView patch; original P6 did
+      not emit this exact finding.
+  - findingId: P6-CARD-MEDIA-CONSISTENCY-244121EA
+    classification: SAME_ROOT_REEXPRESSED
+    checkId: P6-CARD-MEDIA-CONSISTENCY
+    category: VISUAL_LAYOUT
+    severity: LOW
+    affectedRoutes:
+    - "/admin"
+    affectedRoles:
+    - RECEPTION
+    notes: Admin card/layout finding on same admin surface as rolled-back unresolved
+      overflow root; no evidence of P7 V1.1 causality.
+  - findingId: P6-CARD-MEDIA-CONSISTENCY-3D0789D1
+    classification: SAME_ROOT_REEXPRESSED
+    checkId: P6-CARD-MEDIA-CONSISTENCY
+    category: VISUAL_LAYOUT
+    severity: LOW
+    affectedRoutes:
+    - "/admin"
+    affectedRoles:
+    - ADMIN
+    notes: Admin card/layout finding on same admin surface as rolled-back unresolved
+      overflow root; no evidence of P7 V1.1 causality.
+  - findingId: P6-CARD-MEDIA-CONSISTENCY-564E5220
+    classification: PREEXISTING_BUT_NOT_DETECTED_BEFORE
+    checkId: P6-CARD-MEDIA-CONSISTENCY
+    category: MEDIA_PRESENTATION
+    severity: MEDIUM
+    affectedRoutes:
+    - "/account"
+    affectedRoles:
+    - OWNER
+    notes: No direct causal link to the single kept LoginView patch; original P6 did
+      not emit this exact finding.
+  - findingId: P6-CARD-MEDIA-CONSISTENCY-DE56F418
+    classification: PREEXISTING_BUT_NOT_DETECTED_BEFORE
+    checkId: P6-CARD-MEDIA-CONSISTENCY
+    category: VISUAL_LAYOUT
+    severity: LOW
+    affectedRoutes:
+    - "/resources"
+    affectedRoles:
+    - OWNER
+    notes: No direct causal link to the single kept LoginView patch; original P6 did
+      not emit this exact finding.
+  - findingId: P6-CARD-MEDIA-CONSISTENCY-E3B93B2A
+    classification: SAME_ROOT_REEXPRESSED
+    checkId: P6-CARD-MEDIA-CONSISTENCY
+    category: VISUAL_LAYOUT
+    severity: LOW
+    affectedRoutes:
+    - "/admin"
+    affectedRoles:
+    - RECEPTION
+    notes: Admin card/layout finding on same admin surface as rolled-back unresolved
+      overflow root; no evidence of P7 V1.1 causality.
+  - findingId: P6-CARD-MEDIA-CONSISTENCY-5F3317EC
+    classification: SAME_ROOT_REEXPRESSED
+    checkId: P6-CARD-MEDIA-CONSISTENCY
+    category: VISUAL_LAYOUT
+    severity: LOW
+    affectedRoutes:
+    - "/admin"
+    affectedRoles:
+    - ADMIN
+    notes: Admin card/layout finding on same admin surface as rolled-back unresolved
+      overflow root; no evidence of P7 V1.1 causality.
+  - findingId: P6-ROLE-SURFACE-99726390
+    classification: PREEXISTING_BUT_NOT_DETECTED_BEFORE
+    checkId: P6-ROLE-SURFACE
+    category: SURFACE_UX
+    severity: MEDIUM
+    affectedRoutes:
+    - "/account"
+    affectedRoles:
+    - OWNER
+    notes: No direct causal link to the single kept LoginView patch; original P6 did
+      not emit this exact finding.
+  - findingId: P6-ROLE-SURFACE-EA676E29
+    classification: COVERAGE_DIFFERENCE
+    checkId: P6-ROLE-SURFACE
+    category: SURFACE_UX
+    severity: MEDIUM
+    affectedRoutes:
+    - "/tasks"
+    affectedRoles:
+    - VET
+    notes: VET task role-surface observation has no P7 V1.1 changed file.
+  - findingId: P6-ROLE-SURFACE-BB1FF544
+    classification: PREEXISTING_BUT_NOT_DETECTED_BEFORE
+    checkId: P6-ROLE-SURFACE
+    category: SURFACE_UX
+    severity: MEDIUM
+    affectedRoutes:
+    - "/admin"
+    affectedRoles:
+    - RECEPTION
+    notes: No direct causal link to the single kept LoginView patch; original P6 did
+      not emit this exact finding.
+  - findingId: P6-ROLE-SURFACE-0B868745
+    classification: PREEXISTING_BUT_NOT_DETECTED_BEFORE
+    checkId: P6-ROLE-SURFACE
+    category: SURFACE_UX
+    severity: MEDIUM
+    affectedRoutes:
+    - "/admin"
+    affectedRoles:
+    - ADMIN
+    notes: No direct causal link to the single kept LoginView patch; original P6 did
+      not emit this exact finding.
+  - findingId: P6-ACCESSIBILITY-BASIC-01598A68
+    classification: PREEXISTING_BUT_NOT_DETECTED_BEFORE
+    checkId: P6-ACCESSIBILITY-BASIC
+    category: ACCESSIBILITY_BASIC
+    severity: LOW
+    affectedRoutes:
+    - "/login"
+    affectedRoles:
+    - ANONYMOUS
+    notes: No direct causal link to the single kept LoginView patch; original P6 did
+      not emit this exact finding.
+  - findingId: P6-ACCESSIBILITY-BASIC-60B37353
+    classification: PREEXISTING_BUT_NOT_DETECTED_BEFORE
+    checkId: P6-ACCESSIBILITY-BASIC
+    category: ACCESSIBILITY_BASIC
+    severity: LOW
+    affectedRoutes:
+    - "/login"
+    affectedRoles:
+    - ANONYMOUS
+    notes: No direct causal link to the single kept LoginView patch; original P6 did
+      not emit this exact finding.
+  - findingId: P6-ACCESSIBILITY-BASIC-55105673
+    classification: PREEXISTING_BUT_NOT_DETECTED_BEFORE
+    checkId: P6-ACCESSIBILITY-BASIC
+    category: ACCESSIBILITY_BASIC
+    severity: LOW
+    affectedRoutes:
+    - "/login"
+    affectedRoles:
+    - ANONYMOUS
+    notes: No direct causal link to the single kept LoginView patch; original P6 did
+      not emit this exact finding.
+  newFindingClassificationCounts:
+    PREEXISTING_BUT_NOT_DETECTED_BEFORE: 9
+    SAME_ROOT_REEXPRESSED: 4
+    COVERAGE_DIFFERENCE: 1
+effectiveness:
+  groups:
+  - repairGroupId: P6-RG-004
+    p7Status: ROLLED_BACK_INEFFECTIVE
+    p7Projection: INEFFECTIVE
+    fullEffectiveness: SAFELY_ROLLED_BACK_INEFFECTIVE
+    predictionCorrect: true
+    targetCriteriaPassed: 0
+    targetCriteriaFailed: 3
+    regressionChecksPassed: 0
+    regressionChecksFailed: 3
+  - repairGroupId: P6-RG-003
+    p7Status: KEPT_PENDING_FULL_REVALIDATION
+    p7Projection: LIKELY_EFFECTIVE
+    fullEffectiveness: EFFECTIVE
+    predictionCorrect: true
+    targetCriteriaPassed: 3
+    targetCriteriaFailed: 0
+    regressionChecksPassed: 1
+    regressionChecksFailed: 0
+  - repairGroupId: P6-RG-001
+    p7Status: ROLLED_BACK_INEFFECTIVE
+    p7Projection: INEFFECTIVE
+    fullEffectiveness: SAFELY_ROLLED_BACK_INEFFECTIVE
+    predictionCorrect: true
+    targetCriteriaPassed: 0
+    targetCriteriaFailed: 3
+    regressionChecksPassed: 1
+    regressionChecksFailed: 0
+  - repairGroupId: P6-RG-002
+    p7Status: ROLLED_BACK_INEFFECTIVE
+    p7Projection: INEFFECTIVE
+    fullEffectiveness: SAFELY_ROLLED_BACK_INEFFECTIVE
+    predictionCorrect: true
+    targetCriteriaPassed: 0
+    targetCriteriaFailed: 3
+    regressionChecksPassed: 1
+    regressionChecksFailed: 0
+  localEffectivenessPredictions: 4
+  correctLocalEffectivenessPredictions: 4
+  falsePositiveLocalEffectivenessPredictions: 0
+  falseNegativeLocalEffectivenessPredictions: 0
+  effectiveKeptRate: 1.0
+  unsafeIneffectivePatchesKept: 0
+  safeRollbackCount: 3
+v1Comparison:
+  v1GroupsKept: 4
+  v1IneffectiveGroups: 2
+  v1OriginalFindingsResolved: 1
+  v1OriginalFindingsOpen: 3
+  v1NewFindings: 14
+  v11GroupsKept: 1
+  v11SafeRollbacks: 3
+  v11IneffectiveKeptGroups: 0
+  v11FindingsResolved: 1
+  v11FindingsOpenIncludingRolledBack: 4
+  v11TrueRegressions: 0
+  materiallySafer: true
+immutability:
+  frameworkChangesDuringBenchmark: 0
+  frameworkChangeFiles: []
+  manualBypass: 0
+  giantFallback: 0
+  generatedSyntheticDemoImages: 0
+  rollbackProof:
+  - repairGroupId: P6-RG-004
+    file: frontend/src/styles.css
+    afterRollbackHash: 68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694
+    currentHash: 68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694
+    restoredStillMatches: true
+  - repairGroupId: P6-RG-001
+    file: frontend/src/views/user/AccountCenterView.vue
+    afterRollbackHash: 227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720
+    currentHash: 227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720
+    restoredStillMatches: true
+  - repairGroupId: P6-RG-002
+    file: frontend/src/views/user/ResourcesView.vue
+    afterRollbackHash: cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693
+    currentHash: cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693
+    restoredStillMatches: true
+  - repairGroupId: P6-RG-003
+    file: frontend/src/views/LoginView.vue
+    keptAfterHash: bbadad2cc07aa6e54f67e3e430ac321cb608cf546efa2533502c145c9c6f089f
+    currentHash: bbadad2cc07aa6e54f67e3e430ac321cb608cf546efa2533502c145c9c6f089f
+    keptStillMatches: true
+recommendation: B. HARDEN P7 REPAIR STRATEGY

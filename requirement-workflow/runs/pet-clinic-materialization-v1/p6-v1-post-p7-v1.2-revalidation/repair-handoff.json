@@ -1,0 +1,288 @@
+{
+  "p6Version": "1.0",
+  "validationRunId": "p6-v1-post-p7-v1.2-revalidation",
+  "projectIdentity": {
+    "path": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1",
+    "identity": {
+      "name": "宠康家宠物医院预约与就诊管理系统",
+      "shortName": "宠康家宠物医院预约与就诊管理系统",
+      "positioning": "宠康家宠物医院预约与就诊管理系统",
+      "taglineDirection": "trusted care operations"
+    }
+  },
+  "overallStatus": "REPAIR_REQUIRED",
+  "generatedAt": "2026-08-26T11:54:47Z",
+  "repairRequired": true,
+  "blockingFindingCount": 0,
+  "actionableFindingCount": 3,
+  "repairGroupCount": 2,
+  "findings": [
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "title": "Unexpected horizontal page overflow",
+      "description": "The page document is wider than the viewport during normal rendering.",
+      "expected": "document scrollWidth <= clientWidth + tolerance",
+      "actual": "16 overflow px on RECEPTION /admin 390x844",
+      "evidence": [
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "RECEPTION",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "clientWidth": 390,
+            "mainContainer": {
+              "left": 0,
+              "top": 0,
+              "right": 390,
+              "bottom": 4903,
+              "width": 390,
+              "height": 4903,
+              "leftGutter": 0,
+              "rightGutter": 16
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "RECEPTION"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "724aaf9b51d5c18f",
+      "priority": "P1"
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-C645041B",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "title": "Unexpected horizontal page overflow",
+      "description": "The page document is wider than the viewport during normal rendering.",
+      "expected": "document scrollWidth <= clientWidth + tolerance",
+      "actual": "16 overflow px on ADMIN /admin 390x844",
+      "evidence": [
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "ADMIN",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "clientWidth": 390,
+            "mainContainer": {
+              "left": 0,
+              "top": 0,
+              "right": 390,
+              "bottom": 4903,
+              "width": 390,
+              "height": 4903,
+              "leftGutter": 0,
+              "rightGutter": 16
+            }
+          }
+        },
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "ADMIN",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "clientWidth": 390,
+            "mainContainer": {
+              "left": 0,
+              "top": 0,
+              "right": 390,
+              "bottom": 4903,
+              "width": 390,
+              "height": 4903,
+              "leftGutter": 0,
+              "rightGutter": 16
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ADMIN"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "c645041bf429043f",
+      "priority": "P1"
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-91CC4BE3",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "category": "ACCESSIBILITY_BASIC",
+      "severity": "LOW",
+      "title": "Major controls are missing accessible names",
+      "description": "A primary page includes visible controls without a label or accessible name.",
+      "expected": "visible controls have text, aria-label, title, or input label",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input"
+              }
+            ]
+          }
+        },
+        {
+          "type": "DOM",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input"
+              }
+            ]
+          }
+        },
+        {
+          "type": "DOM",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input"
+              }
+            ]
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "OWNER"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "91cc4be384855a35",
+      "priority": "P3"
+    }
+  ],
+  "repairGroups": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-91CC4BE3"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "summary": "CUSTOMER_CODE / LAYOUT_REPAIR (1 finding)"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "priority": "P1",
+      "findingIds": [
+        "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+        "P6-HORIZONTAL-OVERFLOW-C645041B"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "summary": "CUSTOMER_CODE / RESPONSIVE_REPAIR (2 findings)"
+    }
+  ],
+  "upstreamEscalations": [],
+  "environmentBlockers": []
+}

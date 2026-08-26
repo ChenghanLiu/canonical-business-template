@@ -66,6 +66,7 @@ export const zhCN = {
     registrationFailed: '注册失败',
     accountCreated: '账号已创建，可以登录。',
     registrationRequired: '请完整填写注册信息，密码至少 6 位。',
+    badCredentials: '用户名或密码错误',
     sessionExpired: '登录状态已失效，请重新登录。',
     sessionRequired: '登录后打开当前角色可用的工作区。',
     mediaEyebrow: '安全工作区',

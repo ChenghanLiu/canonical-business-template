@@ -1,284 +1,216 @@
-# Requirement Compiler v1
+# Canonical Conversion Workflow V1
 
-Requirement Compiler v1 turns raw customer requirements into a normalized specification package before any implementation work begins.
+Canonical Conversion Workflow V1 turns the existing prompt-driven conversion process into a phase-based, machine-readable contract. It is additive standardization: it does not change runtime Java, Vue, migrations, Docker behavior, or customer projects by itself.
 
-Version v1.1 adds a demo-first Default Decision Policy so safe demo/showcase assumptions do not become unnecessary implementation blockers.
+Top-level contract:
 
-Version v1.2 adds a mandatory Productization / UI Adaptation phase between normalized requirements and implementation. A system that is functionally correct but still feels like a renamed template is a failed conversion.
+- `requirement-workflow/workflow/canonical-conversion-v1.yaml`
 
-Version v1.3 adds Architecture Preservation and Controlled Variation gates. A functional conversion that collapses clean code organization or produces either random weak UI or a recolored clone is a failed conversion.
+## Why This Exists
 
-Version v1.4 adds Role Surface Isolation, Workflow Action Completeness, Contextual Presentation, Media Opportunity, and Feature Completeness gates. A conversion that lets unrelated roles use role-specific actions, treats ADMIN as a business-role superset, implements read-only fake workflows, or dumps raw data into generic cards is a failed conversion.
+The Canonical Template already has runtime modules, UI DNA, localization policy, Demo Media Seeder, Executive Charts, role-surface rules, validators, and regression material. V1 organizes those pieces into explicit phases, schemas, gates, failure classes, repair ownership, and human-review boundaries so future agents can operate from artifacts instead of rereading a giant prompt.
 
-This workflow is documentation/tooling only. It must not change Java entities, Vue pages, migrations, Docker configuration, or business behavior during the compiler stage.
+## Phase Flow
 
-## Core Rule
-
-Separate every statement into one of four statuses:
-
-| Status | Meaning |
-| --- | --- |
-| `REQUIRED` | Direct customer fact or unavoidable requirement from the source material. |
-| `ASSUMED` | Implementation assumption made to complete the spec; must be visible and reviewable. |
-| `ASSUMED_BY_POLICY` | Ambiguity safely resolved by `DEFAULT_DECISION_POLICY.md`. |
-| `OPTIONAL` | Nice-to-have or explicitly non-mandatory requirement. |
-| `UNRESOLVED` | Missing, ambiguous, or contradictory requirement that must not be silently decided. |
-| `HUMAN_DECISION_REQUIRED` | A material unresolved decision blocks implementation readiness. |
-| `IMPLEMENTATION_DEVIATION_BY_POLICY` | A soft technical preference is documented but Golden Master capability is used. |
-
-Conflicting requirements are marked `CONFLICT` and kept visible until resolved.
-
-## Compiler Outputs
-
-Canonical normalized documents:
-
-- `CUSTOMER_SPEC.md`
-- `DOMAIN_SPEC.md`
-- `ROLE_PERMISSION_MATRIX.md`
-- `ROLE_SURFACE_MATRIX.md`
-- `ROLE_ACTION_MATRIX.md`
-- `WORKFLOW_SPEC.md`
-- `UI_PROFILE.md`
-- `PAGE_MAP.md`
-- `ACCEPTANCE_TESTS.md`
-
-Additional implementation-readiness documents:
-
-- `TEMPLATE_FIT_REPORT.md`
-- `MODULE_SELECTION.md`
-- `SPEC_VALIDATION_CHECKLIST.md`
-- `customer-spec.yaml`
-
-Mandatory productization documents, created after normalized requirements and before frontend implementation:
-
-- `productization/PRODUCT_INFORMATION_ARCHITECTURE.md`
-- `productization/USER_MENTAL_MODEL.md`
-- `productization/DOMAIN_TERMINOLOGY_MAP.md`
-- `productization/NAVIGATION_SPEC.md`
-- `productization/HOMEPAGE_SPEC.md`
-- `productization/PAGE_PURPOSE_MATRIX.md`
-- `productization/CONTEXTUAL_PRESENTATION_MAP.md`
-- `productization/MEDIA_OPPORTUNITY_MATRIX.md`
-- `productization/UI_ARCHETYPE_MAPPING.md`
-- `productization/VISUAL_DIRECTION.md`
-- `productization/PAGE_COMPOSITION_SPEC.md`
-- `productization/PRODUCT_COPY_RULES.md`
-- `productization/PRODUCTIZATION_CHECKLIST.md`
-- `productization/PRODUCT_ACCEPTANCE_TESTS.md`
-- `productization/CUSTOMER_FACING_SCAN.md`
-- `productization/UI_VARIATION_REVIEW.md`
-- `productization/FEATURE_COMPLETENESS_REPORT.md`
-
-Mandatory architecture conversion document, created during implementation planning and completed before readiness:
-
-- `ARCHITECTURE_CONVERSION_REPORT.md`
-
-Reusable instructions:
-
-- `REQUIREMENT_COMPILER_PROMPT.md`
-- `CONVERSION_AGENT_PROMPT.md`
-- `ARCHITECTURE_PRESERVATION_RULES.md`
-- `AUTOMATION_PREPARATION.md`
-- `DEFAULT_DECISION_POLICY.md`
-- `default-decision-policy.yaml`
-- `templates/`
-- `examples/`
-
-## Recommended Package Shape
-
-```text
-customer-spec/
-  source/
-    raw-requirements.md
-  normalized/
-    CUSTOMER_SPEC.md
-    DOMAIN_SPEC.md
-    ROLE_PERMISSION_MATRIX.md
-    ROLE_SURFACE_MATRIX.md
-    ROLE_ACTION_MATRIX.md
-    WORKFLOW_SPEC.md
-    UI_PROFILE.md
-    PAGE_MAP.md
-    ACCEPTANCE_TESTS.md
-    TEMPLATE_FIT_REPORT.md
-    MODULE_SELECTION.md
-    SPEC_VALIDATION_CHECKLIST.md
-    customer-spec.yaml
-    productization/
-      PRODUCT_INFORMATION_ARCHITECTURE.md
-      USER_MENTAL_MODEL.md
-      DOMAIN_TERMINOLOGY_MAP.md
-      NAVIGATION_SPEC.md
-      HOMEPAGE_SPEC.md
-      PAGE_PURPOSE_MATRIX.md
-      CONTEXTUAL_PRESENTATION_MAP.md
-      MEDIA_OPPORTUNITY_MATRIX.md
-      UI_ARCHETYPE_MAPPING.md
-      VISUAL_DIRECTION.md
-      PAGE_COMPOSITION_SPEC.md
-      PRODUCT_COPY_RULES.md
-      PRODUCTIZATION_CHECKLIST.md
-      PRODUCT_ACCEPTANCE_TESTS.md
-      CUSTOMER_FACING_SCAN.md
-      UI_VARIATION_REVIEW.md
-      FEATURE_COMPLETENESS_REPORT.md
-    ARCHITECTURE_CONVERSION_REPORT.md
+```mermaid
+flowchart TD
+  P1[P1 Requirement Compilation] --> P2[P2 Canonical Mapping]
+  P2 --> P3[P3 Product Planning]
+  P3 --> P4[P4 Conversion Implementation]
+  P4 --> P5[P5 Static Validation]
+  P5 --> P6[P6 Runtime Validation]
+  P6 --> P7[P7 Auto-Fix / Repair Loop]
+  P7 --> P1
+  P7 --> P2
+  P7 --> P3
+  P7 --> P4
+  P7 --> P5
+  P7 --> P6
+  P6 --> P8[P8 Human Acceptance]
+  P7 --> P8
 ```
 
-## Golden Master References
+## The 8 Phases
 
-The compiler must read these before selecting UI variants:
+| Phase | Purpose | Primary Output |
+| --- | --- | --- |
+| P1 Requirement Compilation | Normalize what the customer wants. | `customer-requirements.yaml` |
+| P2 Canonical Mapping | Map requirements to Canonical modules, roles, capabilities, surfaces, and data scope. | `canonical-mapping.yaml`, `role-capability-matrix.yaml` |
+| P3 Product Planning | Plan product presentation, UI DNA, terminology, media, demo data, charts, and landings. | `product-plan.yaml` |
+| P4 Conversion Implementation | Produce a runnable customer project from validated P1-P3 artifacts. | `execution-plan.yaml`, `execution-journal.yaml`, `execution-result.yaml` |
+| P5 Static Validation | Validate artifacts and source/config without runtime. | `validation-static.yaml` |
+| P6 Runtime Validation | Verify tests, builds, Docker, login matrix, browser role surfaces, media, persistence, and charts. | `validation-runtime.yaml` |
+| P7 Auto-Fix / Repair Loop | Route failures to the owning phase with bounded retries. | `repair-plan.yaml`, `repair-result.yaml` |
+| P8 Human Acceptance | Human review of business correctness, usability, realism, media relevance, and product feel. | `human-acceptance.yaml` |
 
-- `UI_SYSTEM.md`
-- `UI_VARIANTS.md`
-- `UI_CONVERSION_RULES.md`
+## Separation Rule
 
-The Conversion Agent must also read:
+V1 keeps three questions separate:
 
-- `requirement-workflow/ARCHITECTURE_PRESERVATION_RULES.md`
-- `requirement-workflow/templates/productization/README.md`
-- every template in `requirement-workflow/templates/productization/`
+- P1 asks: what does the customer require?
+- P2 asks: how does Canonical implement or extend it?
+- P3 asks: how should the product look and present itself?
 
-The compiler should also inspect reusable module documentation when available:
+P1 must not contain `DIRECT_REUSE`, `DOMAIN_EXTENSION`, UI DNA presets, Canonical module IDs, Java classes, or implementation architecture.
 
-- `TEMPLATE_GUIDE.md`
-- `TEMPLATE_INVENTORY.md`
-- `GOLDEN_MASTER_FEATURE_MATRIX.md`
-- `GOLDEN_MASTER_ROLE_JOURNEYS.md`
-- `MEDIA_GUIDE.md`
+## Schemas
 
-## Default Decision Policy
+- `requirement-workflow/schemas/customer-requirements.schema.yaml`
+- `requirement-workflow/schemas/canonical-mapping.schema.yaml`
+- `requirement-workflow/schemas/role-capability-matrix.schema.yaml`
+- `requirement-workflow/schemas/module-selection.schema.yaml`
+- `requirement-workflow/schemas/domain-extension-plan.schema.yaml`
+- `requirement-workflow/schemas/canonical-escape-plan.schema.yaml`
+- `requirement-workflow/schemas/mapping-result.schema.yaml`
+- `requirement-workflow/schemas/product-plan.schema.yaml`
+- `requirement-workflow/schemas/customer-build-spec.schema.yaml`
+- `requirement-workflow/schemas/execution-plan.schema.yaml`
+- `requirement-workflow/schemas/execution-journal.schema.yaml`
+- `requirement-workflow/schemas/execution-result.schema.yaml`
+- `requirement-workflow/schemas/validation-result.schema.yaml`
+- `requirement-workflow/schemas/human-acceptance.schema.yaml`
 
-Unless explicitly overridden, generated systems are `DEMO_SHOWCASE` systems. The compiler should consult `DEFAULT_DECISION_POLICY.md` after extracting explicit requirements and before escalating ambiguity to a human decision.
+Schema version: `1`.
 
-Default modes include:
+## Policy Index
 
-- `paymentMode: DEMO_INTERNAL_WALLET`
-- `credentialMode: DISPLAY_ONLY_CREDENTIAL`
-- `storageMode: LOCAL_DOCKER_PERSISTENT_UPLOAD`
-- `notificationMode: IN_APP_NOTIFICATION_OR_STATUS`
-- `authMode: GOLDEN_MASTER_AUTH`
-- `deploymentMode: LOCAL_DOCKER_COMPOSE`
+Existing docs remain authoritative and are indexed by phase in:
 
-Decision precedence:
+- `requirement-workflow/policy-index.yaml`
 
-```text
-Explicit Customer Requirement
-        ↓
-Explicit Project Override
-        ↓
-Default Decision Policy
-        ↓
-Golden Master Existing Capability
-        ↓
-Simple Safe Assumption
-        ↓
-Human Decision Required
+This avoids duplicating policy text while making phase ownership machine-readable.
+
+## Validation
+
+Artifact validator:
+
+```bash
+python3 requirement-workflow/tools/validate_workflow_artifacts.py \
+  --fixture requirement-workflow/fixtures/valid-ski-v1
 ```
 
-For normal demo/customer systems, aim for `0-3` genuinely necessary human decisions. Do not hide ambiguity; resolve safe ambiguity with policy and mark it `ASSUMED_BY_POLICY`.
+Invalid fixture example:
 
-## Readiness Gate
-
-The normalized package is `READY FOR IMPLEMENTATION` only when:
-
-- all required documents exist
-- each requirement has traceability
-- roles, entities, workflows, pages, permissions, UI profile, module selection, and acceptance tests are complete enough to implement
-- assumptions and unresolved items are explicitly listed
-- conflicts are documented instead of silently resolved
-
-If the checklist fails, the package is `NOT READY FOR IMPLEMENTATION`.
-
-Minor demo integration details should not fail readiness when the Default Decision Policy provides a safe decision. Reserve `NOT READY FOR IMPLEMENTATION` for unresolved choices that materially affect the domain model, ownership, workflows, database architecture, mandatory technology, or customer-visible behavior.
-
-## Productization Gate
-
-`READY FOR IMPLEMENTATION` means the normalized requirements are implementable. It does not mean frontend conversion may begin.
-
-Before frontend implementation, the Conversion Agent must create and validate the `productization/` package. Productization is `PASS` only when:
-
-- customer-facing information architecture is task-oriented
-- user mental models are defined by role
-- domain terminology replaces Golden Master abstractions
-- navigation is domain-specific, role-aware, and non-duplicative
-- homepage purpose, first viewport, CTA labels, and media strategy are specified
-- every major page maps to a Golden UI archetype or justifies a new component
-- visual direction, variation budget, and page composition are specified
-- forbidden customer-facing copy is listed for scan
-- architecture preservation plan exists for customer-specific packages/modules
-- Product Acceptance Tests are ready for post-functional QA
-- role surface isolation is documented across navigation, route, page, visible action, API, and business operation
-- role/action/entity triples and workflow actions are complete
-- contextual presentation is defined by entity + role + page purpose + user task
-- visual entities have media opportunities, placeholders, and binding expectations
-- feature completeness is judged by business outcome, not merely route/page/API existence
-
-Stop implementation if major IA, terminology, navigation, homepage, role surface, action completeness, presentation, media, or archetype conflicts remain.
-
-## Conversion Agent Phase Sequence
-
-Future Conversion Agents must follow this order:
-
-1. Read normalized requirement package.
-2. Read Golden Master capability/UI documentation.
-3. Extract role/action/entity contracts.
-4. Create `ROLE_SURFACE_MATRIX.md`, `ROLE_ACTION_MATRIX.md`, and feature depth notes.
-5. Create product mental model, information architecture, and terminology map.
-6. Create visual direction, page composition, archetype selection, contextual presentation map, media opportunity matrix, and feature completeness report.
-7. Create architecture conversion plan.
-8. Run Productization Validation. Stop if major conflicts remain.
-9. Copy Golden Master.
-10. Preserve reusable infrastructure structure.
-11. Implement customer-specific feature packages.
-12. Implement role-specific surfaces/actions.
-13. Disable superseded generic customer surfaces and unrelated role surfaces.
-14. Convert frontend using `REUSE -> COMPOSE -> VARY -> INVENT`.
-15. Run Functional QA.
-16. Run Role Surface Isolation QA.
-17. Run Workflow Action Completeness QA.
-18. Run Architecture Preservation QA.
-19. Run Product QA.
-20. Run Contextual Presentation + Media Richness QA.
-21. Run Controlled Variation QA.
-22. Run Visual QA.
-23. Only then declare ready for human acceptance.
-
-## Role Surface Isolation Gate
-
-Fail if unrelated roles see business-role-specific navigation, can open role-specific pages by URL, see role-specific CTAs, execute APIs for the wrong business actor, or if UI route permissions and backend business-operation permissions disagree.
-
-ADMIN is not automatically a business-role superset. ADMIN may manage, inspect, configure, and audit unless explicitly granted a business workflow actor role.
-
-## Workflow Action Completeness Gate
-
-Fail if a required role can only view but not act, a workflow does not reach the required outcome, state transitions exist only in backend without UI controls, UI controls do not persist state transitions, cross-role propagation is unverified, or action permissions do not match `ROLE_ACTION_MATRIX.md`.
-
-## Contextual Presentation + Media Richness Gate
-
-Fail if pages default to raw repeated cards, the same entity presentation is reused everywhere without context, account centers behave like raw record dumps, operational workspaces are passive history pages, naturally visual entities are text-only without justification, or media slots/placeholders are ignored.
-
-## Architecture Preservation Gate
-
-Before readiness, `ARCHITECTURE_CONVERSION_REPORT.md` must show:
-
-- Golden Master packages reused unchanged
-- packages extended
-- new customer packages
-- packages disabled
-- files moved
-- layer-boundary deviations
-- monolithic files introduced
-- justification for exceptions
-
-Fail if customer backend/frontend code collapses into monolithic layer-mixed files, reusable infrastructure and customer domain become tangled, disabled generic modules remain exposed, or feature ownership becomes unclear.
-
-## Controlled Variation Gate
-
-Controlled variation follows:
-
-```text
-REUSE -> COMPOSE -> VARY -> INVENT
+```bash
+python3 requirement-workflow/tools/validate_workflow_artifacts.py \
+  --fixture requirement-workflow/fixtures/invalid
 ```
 
-Fail if the converted UI is only a recolored/renamed Golden Master clone, variation is arbitrary and weakens design, customer-specific visual direction is missing, all major page compositions remain identical without justification, or the Golden UI quality floor is violated.
+The validator checks:
+
+- workflow manifest completeness
+- schema shape
+- controlled status/severity vocabulary
+- P1 forbidden implementation leakage
+- role references
+- unmapped requirement references
+- disabled module surfaces/charts
+- high-media plans without media opportunities
+- P4 execution plan/journal/result integrity
+- phase transition validity
+- repair routing
+
+## Fixtures
+
+- `requirement-workflow/fixtures/valid-ski-v1/`: normalized split V1 fixtures derived from the Ski Resort regression material.
+- `requirement-workflow/fixtures/invalid/`: intentionally invalid artifacts used by validator tests.
+- `requirement-workflow/validation/ski-resort-operations/`: legacy mixed-stage Ski Resort regression package.
+- `requirement-workflow/validation/ski-resort-operations/LEGACY_FIXTURE_CLASSIFICATION.md`: explains which fields belong to P1, P2, and P3.
+
+## Repair Model
+
+Failure classes and default repair ownership live in the workflow manifest. Repair levels are controlled:
+
+- `SAFE_AUTO_FIX`
+- `CONDITIONAL_AUTO_FIX`
+- `HUMAN_REQUIRED`
+
+Automatic repair is bounded to 3 iterations. After that the workflow enters `MANUAL_REVIEW_REQUIRED`.
+
+## What Is Not Automated Yet
+
+V1 does not implement:
+
+- Codex API calls
+- model routing
+- background orchestration
+- an automatic browser agent
+- a fake "read all Markdown and send one giant prompt" orchestrator
+
+P1, P2, P3, P4, P5, P6, and P7 now have focused CLIs. Final orchestration is still not complete.
+
+## Future Agent Boundary
+
+Future components can now be built against stable artifacts:
+
+- Requirement Compiler
+- Canonical Mapper
+- Product Planner
+- Conversion Executor
+- Validation Runner
+- Repair Agent
+- Human Acceptance Handoff
+- Orchestrator
+
+Target future UX, not implemented in this pass:
+
+```bash
+canonical build customer-project.yaml
+```
+
+The recommended next step is Requirement Compiler V1: generate `customer-requirements.yaml` from raw input and validate it with the V1 schema before any mapping or implementation begins.
+
+## Automated P1
+
+Requirement Compiler V1 now automates P1 only:
+
+- `requirement-workflow/compiler/requirement_compiler.py`
+- `requirement-workflow/compiler/README.md`
+
+It accepts raw `.md`/`.txt` requirements, produces P1 artifacts under a run directory, validates `customer-requirements.yaml`, evaluates P1 semantic gates, and stops at P2 handoff. The remaining phases are still contract-defined but not automated by this component.
+
+## Automated P2
+
+Canonical Mapper V1 now automates P2 only:
+
+- `requirement-workflow/mapper/canonical_mapper.py`
+- `requirement-workflow/mapper/README.md`
+
+It consumes P1 PASS `customer-requirements.yaml`, produces P2 mapping artifacts, validates coverage and cross-artifact consistency, blocks P3 on conflicts or blocking escapes, and refuses to perform product planning or customer code generation.
+
+## Automated P3
+
+Product Planner V1 now automates P3 only:
+
+- `requirement-workflow/planner/product_planner.py`
+- `requirement-workflow/planner/README.md`
+
+It consumes P1/P2 PASS artifacts, produces `product-plan.yaml`, `customer-build-spec.yaml`, and `planning-result.yaml`, validates maintained UI DNA and planning gates, blocks P4 on planning failures, and refuses media acquisition or customer code generation.
+
+## Automated P4
+
+Canonical Conversion Executor V1 now automates P4 only:
+
+- `requirement-workflow/executor/conversion_executor.py`
+- `requirement-workflow/executor/README.md`
+
+It consumes P1/P2/P3 PASS artifacts, requires an explicit safe `--output`, copies the Canonical Template source into a new customer project, materializes deterministic configuration and extension plans, records fixture/provider media provenance, and writes `execution-plan.yaml`, `execution-journal.yaml`, and `execution-result.yaml`. It refuses unsafe outputs, upstream non-PASS artifacts, source mutation, unsupported UI DNA, and build-spec conflicts. It does not perform formal P5/P6/P7 validation, autofix, human acceptance, or final orchestration.
+
+## Automated P7
+
+Canonical P7 Repair Agent V1.5 now automates bounded customer-code repair only:
+
+- `requirement-workflow/repair/repair_agent.py`
+- `requirement-workflow/repair/README.md`
+
+It consumes structured P5/P6 repair handoffs, applies only authorized `CUSTOMER_CODE` repairs, preserves transactional rollback, and keeps repairs only pending full revalidation. V1.5 requires exact single-check replay evidence to flow through the same P6 BrowserSample pipeline used by full P6; source-derived `CURRENT_RUNTIME_SOURCE_COMPATIBILITY` observations are diagnostics only and cannot justify KEEP.
+
+## Delivery Sanitization
+
+Delivery Artifact Policy V1 adds the rule that Canonical internal artifacts are not customer deliverables.
+
+- Policy: `requirement-workflow/DELIVERY_ARTIFACT_POLICY.md`
+- Schema: `requirement-workflow/schemas/delivery-manifest.schema.yaml`
+- Tool: `requirement-workflow/tools/prepare_customer_delivery.py`
+
+This is integrated into the existing workflow without adding a ninth phase: P4 classifies artifacts, P5/P6 verify runtime dependency safety, and P8 owns sanitized delivery handoff. The sanitizer creates a staging copy and does not mutate the source project.

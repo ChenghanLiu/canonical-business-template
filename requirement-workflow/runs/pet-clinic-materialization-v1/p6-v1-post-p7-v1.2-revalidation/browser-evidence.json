@@ -1,0 +1,2268 @@
+{
+  "schemaVersion": 1,
+  "phase": "P6",
+  "capturedAt": "2026-08-26T11:54:38.430Z",
+  "baseUrl": "http://localhost:8094",
+  "browserCacheStrategy": "CDP_HEADLESS_CLEAN_PROFILE_CACHE_BUSTED",
+  "assetIdentity": {
+    "frontendUrl": "http://localhost:8094",
+    "capture": "fresh-post-p7-v1.2"
+  },
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "roles": [
+    "ANONYMOUS",
+    "OWNER",
+    "VET",
+    "RECEPTION",
+    "ADMIN"
+  ],
+  "pages": [
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account\n\nUsername or password is incorrect",
+      "mainTextLength": 226,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1440,
+          "bottom": 900,
+          "width": 1440,
+          "height": 900,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": true,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": true
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Login",
+          "Create local account"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 14,
+          "height": 14
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "kind": "login",
+      "route": "/login",
+      "role": "ANONYMOUS",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:8094/login",
+      "console": [],
+      "network": [
+        {
+          "method": "XHR",
+          "url": "http://localhost:8094/api/auth/login",
+          "status": 401,
+          "expectedFailure": true
+        }
+      ],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/anonymous-login-1440x900-0.png",
+      "screenshotArtifact": "screenshots/anonymous-login-1440x900.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\n宠物主人\nAccount Center\n\nProfile, reservations, orders, reviews, wallet activity, and notifications.\n\nWallet\nUS$0.00\nReservations\n0\nOrders\n0\nTasks\n0\nProfile\n宠\n\nDisplay name: 宠物主人\n\nUsername: owner1\n\nEmail: owner1@example.local\n\nRoles: OWNER\n\nAvatar\n\nFiles are bound to this business record.\n\nAlt text\nCaption\nDrop media here or click to uploadFiles are bound to this business record.\nNo media attached\nUpload media when this record needs imagery.\nWallet\nAmount\nNote\nRecharge\nDebit\nRefund\nSecurity\nCurrent password\nNew password\nChange Password\nReservations\nOrders\nTasks\nWallet Ledger\nFeedback\nNo data\nRecords will appear once data is available.",
+      "mainTextLength": 687,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1539,
+          "width": 1440,
+          "height": 1539,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": true,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "Explore",
+          "宠物主人",
+          "Recharge",
+          "Debit",
+          "Refund",
+          "Change Password"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 13,
+          "height": 13
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 13,
+          "height": 13
+        }
+      ],
+      "kind": "landing",
+      "route": "/account",
+      "role": "OWNER",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:8094/account",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/owner-account-1440x900-1.png",
+      "screenshotArtifact": "screenshots/owner-account-1440x900.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\n宠物主人\nCatalog\n\nBrowse persisted catalog items, availability, status, and workflow entry points.\n\nCategory\nReset\nApply\nShared Equipment Kit\nActive\n\nA reservable catalog item that demonstrates availability, reservation, task, and order workflows.\n\nEquipment\nConfigured per conversion\n8 / 10\nView details\nMedia slot\nFlexible Service Space\nActive\n\nA managed space-like catalog item suitable for future room, venue, service, course, or appointment conversions.\n\nFacility\nConfigured per conversion\n3 / 3\nView details\nGuided Service Session\nActive\n\nA service-oriented catalog item for testing orders, tasks, reservation queues, and user activity history.\n\nService\nConfigured per conversion\n5 / 6\nView details",
+      "mainTextLength": 749,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1440,
+          "bottom": 917,
+          "width": 1440,
+          "height": 917,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "Explore",
+          "宠物主人",
+          "Reset",
+          "Apply",
+          "View details",
+          "View details",
+          "View details"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "http://localhost:8094/uploads/86cf4d6c-9ce0-4c61-9c5e-fdeef39be13c-shared-equipment-kit-cover.jpg",
+          "naturalWidth": 1280,
+          "naturalHeight": 719,
+          "renderedWidth": 236,
+          "renderedHeight": 157,
+          "intrinsicRatio": 1.78,
+          "renderedRatio": 1.5,
+          "requestFailed": false
+        },
+        {
+          "src": "http://localhost:8094/uploads/d1599071-d594-40e2-a967-b5d43ff0bd29-guided-service-session-cover.jpg",
+          "naturalWidth": 1280,
+          "naturalHeight": 960,
+          "renderedWidth": 236,
+          "renderedHeight": 157,
+          "intrinsicRatio": 1.33,
+          "renderedRatio": 1.5,
+          "requestFailed": false
+        }
+      ],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [
+            {
+              "left": 174,
+              "top": 306,
+              "right": 1266,
+              "bottom": 478,
+              "width": 1092,
+              "height": 171,
+              "leftGutter": 174,
+              "rightGutter": 174
+            },
+            {
+              "left": 174,
+              "top": 492,
+              "right": 1266,
+              "bottom": 688,
+              "width": 1092,
+              "height": 196,
+              "leftGutter": 174,
+              "rightGutter": 174
+            },
+            {
+              "left": 174,
+              "top": 702,
+              "right": 1266,
+              "bottom": 873,
+              "width": 1092,
+              "height": 171,
+              "leftGutter": 174,
+              "rightGutter": 174
+            }
+          ],
+          "mediaBoxes": [
+            {
+              "width": 236,
+              "height": 157
+            },
+            {
+              "width": 236,
+              "height": 157
+            }
+          ]
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 14,
+          "height": 14
+        }
+      ],
+      "kind": "listing",
+      "route": "/resources",
+      "role": "OWNER",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:8094/resources",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/owner-resources-1440x900-2.png",
+      "screenshotArtifact": "screenshots/owner-resources-1440x900.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\n兽医\nMy Tasks\n\nOperational workspace for assigned work, notes, issues, media, and lifecycle actions.\n\nNo data\nRecords will appear once data is available.",
+      "mainTextLength": 200,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1440,
+          "bottom": 900,
+          "width": 1440,
+          "height": 900,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "Explore",
+          "兽医"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "kind": "landing",
+      "route": "/tasks",
+      "role": "VET",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:8094/tasks",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/vet-tasks-1440x900-3.png",
+      "screenshotArtifact": "screenshots/vet-tasks-1440x900.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\n兽医\nMy Tasks\n\nOperational workspace for assigned work, notes, issues, media, and lifecycle actions.\n\nNo data\nRecords will appear once data is available.",
+      "mainTextLength": 200,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1440,
+          "bottom": 900,
+          "width": 1440,
+          "height": 900,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "Explore",
+          "兽医"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "kind": "landing",
+      "route": "/tasks",
+      "role": "VET",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:8094/tasks",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/vet-tasks-1440x900-4.png",
+      "screenshotArtifact": "screenshots/vet-tasks-1440x900.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统 管理端\n宠康家宠物医院预约与就诊管理系统\n前台\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 977,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1440,
+          "bottom": 2220,
+          "width": 1440,
+          "height": 2220,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "前台"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "kind": "landing",
+      "route": "/admin",
+      "role": "RECEPTION",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:8094/admin",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/reception-admin-1440x900-5.png",
+      "screenshotArtifact": "screenshots/reception-admin-1440x900.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统 管理端\n宠康家宠物医院预约与就诊管理系统\n系统管理员\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nAccount Center\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 995,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1440,
+          "bottom": 2220,
+          "width": 1440,
+          "height": 2220,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "系统管理员"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "kind": "landing",
+      "route": "/admin",
+      "role": "ADMIN",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:8094/admin",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/admin-admin-1440x900-6.png",
+      "screenshotArtifact": "screenshots/admin-admin-1440x900.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统 管理端\n宠康家宠物医院预约与就诊管理系统\n系统管理员\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nAccount Center\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 995,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1440,
+          "bottom": 2220,
+          "width": 1440,
+          "height": 2220,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "系统管理员"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "kind": "landing",
+      "route": "/admin",
+      "role": "ADMIN",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:8094/admin",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/admin-admin-1440x900-7.png",
+      "screenshotArtifact": "screenshots/admin-admin-1440x900.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account\n\nUsername or password is incorrect",
+      "mainTextLength": 226,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": true,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": true
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Login",
+          "Create local account"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 14,
+          "height": 14
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "kind": "login",
+      "route": "/login",
+      "role": "ANONYMOUS",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "url": "http://localhost:8094/login",
+      "console": [],
+      "network": [
+        {
+          "method": "XHR",
+          "url": "http://localhost:8094/api/auth/login",
+          "status": 401,
+          "expectedFailure": true
+        }
+      ],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/anonymous-login-1280x720-8.png",
+      "screenshotArtifact": "screenshots/anonymous-login-1280x720.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\n宠物主人\nAccount Center\n\nProfile, reservations, orders, reviews, wallet activity, and notifications.\n\nWallet\nUS$0.00\nReservations\n0\nOrders\n0\nTasks\n0\nProfile\n宠\n\nDisplay name: 宠物主人\n\nUsername: owner1\n\nEmail: owner1@example.local\n\nRoles: OWNER\n\nAvatar\n\nFiles are bound to this business record.\n\nAlt text\nCaption\nDrop media here or click to uploadFiles are bound to this business record.\nNo media attached\nUpload media when this record needs imagery.\nWallet\nAmount\nNote\nRecharge\nDebit\nRefund\nSecurity\nCurrent password\nNew password\nChange Password\nReservations\nOrders\nTasks\nWallet Ledger\nFeedback\nNo data\nRecords will appear once data is available.",
+      "mainTextLength": 687,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 1537,
+          "width": 1280,
+          "height": 1537,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": true,
+        "formClipped": true
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "Explore",
+          "宠物主人",
+          "Recharge",
+          "Debit",
+          "Refund",
+          "Change Password"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 13,
+          "height": 13
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 13,
+          "height": 13
+        }
+      ],
+      "kind": "landing",
+      "route": "/account",
+      "role": "OWNER",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "url": "http://localhost:8094/account",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/owner-account-1280x720-9.png",
+      "screenshotArtifact": "screenshots/owner-account-1280x720.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\n宠物主人\nCatalog\n\nBrowse persisted catalog items, availability, status, and workflow entry points.\n\nCategory\nReset\nApply\nShared Equipment Kit\nActive\n\nA reservable catalog item that demonstrates availability, reservation, task, and order workflows.\n\nEquipment\nConfigured per conversion\n8 / 10\nView details\nMedia slot\nFlexible Service Space\nActive\n\nA managed space-like catalog item suitable for future room, venue, service, course, or appointment conversions.\n\nFacility\nConfigured per conversion\n3 / 3\nView details\nGuided Service Session\nActive\n\nA service-oriented catalog item for testing orders, tasks, reservation queues, and user activity history.\n\nService\nConfigured per conversion\n5 / 6\nView details",
+      "mainTextLength": 749,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 915,
+          "width": 1280,
+          "height": 915,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "Explore",
+          "宠物主人",
+          "Reset",
+          "Apply",
+          "View details",
+          "View details",
+          "View details"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "http://localhost:8094/uploads/86cf4d6c-9ce0-4c61-9c5e-fdeef39be13c-shared-equipment-kit-cover.jpg",
+          "naturalWidth": 1280,
+          "naturalHeight": 719,
+          "renderedWidth": 236,
+          "renderedHeight": 157,
+          "intrinsicRatio": 1.78,
+          "renderedRatio": 1.5,
+          "requestFailed": false
+        },
+        {
+          "src": "http://localhost:8094/uploads/d1599071-d594-40e2-a967-b5d43ff0bd29-guided-service-session-cover.jpg",
+          "naturalWidth": 1280,
+          "naturalHeight": 960,
+          "renderedWidth": 236,
+          "renderedHeight": 157,
+          "intrinsicRatio": 1.33,
+          "renderedRatio": 1.5,
+          "requestFailed": false
+        }
+      ],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [
+            {
+              "left": 94,
+              "top": 305,
+              "right": 1186,
+              "bottom": 476,
+              "width": 1092,
+              "height": 171,
+              "leftGutter": 94,
+              "rightGutter": 94
+            },
+            {
+              "left": 94,
+              "top": 490,
+              "right": 1186,
+              "bottom": 686,
+              "width": 1092,
+              "height": 196,
+              "leftGutter": 94,
+              "rightGutter": 94
+            },
+            {
+              "left": 94,
+              "top": 700,
+              "right": 1186,
+              "bottom": 871,
+              "width": 1092,
+              "height": 171,
+              "leftGutter": 94,
+              "rightGutter": 94
+            }
+          ],
+          "mediaBoxes": [
+            {
+              "width": 236,
+              "height": 157
+            },
+            {
+              "width": 236,
+              "height": 157
+            }
+          ]
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 14,
+          "height": 14
+        }
+      ],
+      "kind": "listing",
+      "route": "/resources",
+      "role": "OWNER",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "url": "http://localhost:8094/resources",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/owner-resources-1280x720-10.png",
+      "screenshotArtifact": "screenshots/owner-resources-1280x720.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\n兽医\nMy Tasks\n\nOperational workspace for assigned work, notes, issues, media, and lifecycle actions.\n\nNo data\nRecords will appear once data is available.",
+      "mainTextLength": 200,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "Explore",
+          "兽医"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "kind": "landing",
+      "route": "/tasks",
+      "role": "VET",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "url": "http://localhost:8094/tasks",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/vet-tasks-1280x720-11.png",
+      "screenshotArtifact": "screenshots/vet-tasks-1280x720.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\n兽医\nMy Tasks\n\nOperational workspace for assigned work, notes, issues, media, and lifecycle actions.\n\nNo data\nRecords will appear once data is available.",
+      "mainTextLength": 200,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "Explore",
+          "兽医"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "kind": "landing",
+      "route": "/tasks",
+      "role": "VET",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "url": "http://localhost:8094/tasks",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/vet-tasks-1280x720-12.png",
+      "screenshotArtifact": "screenshots/vet-tasks-1280x720.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统 管理端\n宠康家宠物医院预约与就诊管理系统\n前台\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 977,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 2218,
+          "width": 1280,
+          "height": 2218,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "前台"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 546,
+          "height": 260
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 546,
+          "height": 260
+        }
+      ],
+      "kind": "landing",
+      "route": "/admin",
+      "role": "RECEPTION",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "url": "http://localhost:8094/admin",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/reception-admin-1280x720-13.png",
+      "screenshotArtifact": "screenshots/reception-admin-1280x720.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统 管理端\n宠康家宠物医院预约与就诊管理系统\n系统管理员\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nAccount Center\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 995,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 2218,
+          "width": 1280,
+          "height": 2218,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "系统管理员"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 546,
+          "height": 260
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 546,
+          "height": 260
+        }
+      ],
+      "kind": "landing",
+      "route": "/admin",
+      "role": "ADMIN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "url": "http://localhost:8094/admin",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/admin-admin-1280x720-14.png",
+      "screenshotArtifact": "screenshots/admin-admin-1280x720.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统 管理端\n宠康家宠物医院预约与就诊管理系统\n系统管理员\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nAccount Center\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 995,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 2218,
+          "width": 1280,
+          "height": 2218,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "系统管理员"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 546,
+          "height": 260
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 546,
+          "height": 260
+        }
+      ],
+      "kind": "landing",
+      "route": "/admin",
+      "role": "ADMIN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "url": "http://localhost:8094/admin",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/admin-admin-1280x720-15.png",
+      "screenshotArtifact": "screenshots/admin-admin-1280x720.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account\n\nUsername or password is incorrect",
+      "mainTextLength": 226,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "width": 390,
+          "height": 844,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": true,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": true
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Login",
+          "Create local account"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 14,
+          "height": 14
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "kind": "login",
+      "route": "/login",
+      "role": "ANONYMOUS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://localhost:8094/login",
+      "console": [],
+      "network": [
+        {
+          "method": "XHR",
+          "url": "http://localhost:8094/api/auth/login",
+          "status": 401,
+          "expectedFailure": true
+        }
+      ],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/anonymous-login-390x844-16.png",
+      "screenshotArtifact": "screenshots/anonymous-login-390x844.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠物主人\nAccount Center\n\nProfile, reservations, orders, reviews, wallet activity, and notifications.\n\nWallet\nUS$0.00\nReservations\n0\nOrders\n0\nTasks\n0\nProfile\n宠\n\nDisplay name: 宠物主人\n\nUsername: owner1\n\nEmail: owner1@example.local\n\nRoles: OWNER\n\nAvatar\n\nFiles are bound to this business record.\n\nAlt text\nCaption\nDrop media here or click to uploadFiles are bound to this business record.\nNo media attached\nUpload media when this record needs imagery.\nWallet\nAmount\nNote\nRecharge\nDebit\nRefund\nSecurity\nCurrent password\nNew password\nChange Password\nReservations\nOrders\nTasks\nWallet Ledger\nFeedback\nNo data\nRecords will appear once data is available.",
+      "mainTextLength": 662,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 2705,
+          "width": 390,
+          "height": 2705,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": true,
+        "formClipped": true
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "宠物主人",
+          "Recharge",
+          "Debit",
+          "Refund",
+          "Change Password"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 13,
+          "height": 13
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 13,
+          "height": 13
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 12,
+          "height": 12
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 12,
+          "height": 12
+        }
+      ],
+      "kind": "landing",
+      "route": "/account",
+      "role": "OWNER",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://localhost:8094/account",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/owner-account-390x844-17.png",
+      "screenshotArtifact": "screenshots/owner-account-390x844.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠物主人\nCatalog\n\nBrowse persisted catalog items, availability, status, and workflow entry points.\n\nCategory\nReset\nApply\nShared Equipment Kit\nActive\n\nA reservable catalog item that demonstrates availability, reservation, task, and order workflows.\n\nEquipment\nConfigured per conversion\n8 / 10\nView details\nMedia slot\nFlexible Service Space\nActive\n\nA managed space-like catalog item suitable for future room, venue, service, course, or appointment conversions.\n\nFacility\nConfigured per conversion\n3 / 3\nView details\nGuided Service Session\nActive\n\nA service-oriented catalog item for testing orders, tasks, reservation queues, and user activity history.\n\nService\nConfigured per conversion\n5 / 6\nView details",
+      "mainTextLength": 724,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 1868,
+          "width": 390,
+          "height": 1868,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "宠物主人",
+          "Reset",
+          "Apply",
+          "View details",
+          "View details",
+          "View details"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "http://localhost:8094/uploads/86cf4d6c-9ce0-4c61-9c5e-fdeef39be13c-shared-equipment-kit-cover.jpg",
+          "naturalWidth": 1280,
+          "naturalHeight": 719,
+          "renderedWidth": 328,
+          "renderedHeight": 219,
+          "intrinsicRatio": 1.78,
+          "renderedRatio": 1.5,
+          "requestFailed": false
+        },
+        {
+          "src": "http://localhost:8094/uploads/d1599071-d594-40e2-a967-b5d43ff0bd29-guided-service-session-cover.jpg",
+          "naturalWidth": 1280,
+          "naturalHeight": 960,
+          "renderedWidth": 328,
+          "renderedHeight": 219,
+          "intrinsicRatio": 1.33,
+          "renderedRatio": 1.5,
+          "requestFailed": false
+        }
+      ],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [
+            {
+              "left": 18,
+              "top": 465,
+              "right": 372,
+              "bottom": 918,
+              "width": 354,
+              "height": 452,
+              "leftGutter": 18,
+              "rightGutter": 18
+            },
+            {
+              "left": 18,
+              "top": 932,
+              "right": 372,
+              "bottom": 1384,
+              "width": 354,
+              "height": 452,
+              "leftGutter": 18,
+              "rightGutter": 18
+            },
+            {
+              "left": 18,
+              "top": 1398,
+              "right": 372,
+              "bottom": 1850,
+              "width": 354,
+              "height": 452,
+              "leftGutter": 18,
+              "rightGutter": 18
+            }
+          ],
+          "mediaBoxes": [
+            {
+              "width": 328,
+              "height": 219
+            },
+            {
+              "width": 328,
+              "height": 219
+            }
+          ]
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 14,
+          "height": 14
+        }
+      ],
+      "kind": "listing",
+      "route": "/resources",
+      "role": "OWNER",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://localhost:8094/resources",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/owner-resources-390x844-18.png",
+      "screenshotArtifact": "screenshots/owner-resources-390x844.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n兽医\nMy Tasks\n\nOperational workspace for assigned work, notes, issues, media, and lifecycle actions.\n\nNo data\nRecords will appear once data is available.",
+      "mainTextLength": 175,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "width": 390,
+          "height": 844,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "兽医"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "kind": "landing",
+      "route": "/tasks",
+      "role": "VET",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://localhost:8094/tasks",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/vet-tasks-390x844-19.png",
+      "screenshotArtifact": "screenshots/vet-tasks-390x844.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n兽医\nMy Tasks\n\nOperational workspace for assigned work, notes, issues, media, and lifecycle actions.\n\nNo data\nRecords will appear once data is available.",
+      "mainTextLength": 175,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "clientWidth": 390,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "width": 390,
+          "height": 844,
+          "leftGutter": 0,
+          "rightGutter": 0
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "兽医"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "kind": "landing",
+      "route": "/tasks",
+      "role": "VET",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://localhost:8094/tasks",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/vet-tasks-390x844-20.png",
+      "screenshotArtifact": "screenshots/vet-tasks-390x844.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统 管理端\n前台\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 960,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "clientWidth": 390,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 4903,
+          "width": 390,
+          "height": 4903,
+          "leftGutter": 0,
+          "rightGutter": 16
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "前台"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 320,
+          "height": 220
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 320,
+          "height": 220
+        }
+      ],
+      "kind": "landing",
+      "route": "/admin",
+      "role": "RECEPTION",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://localhost:8094/admin",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/reception-admin-390x844-21.png",
+      "screenshotArtifact": "screenshots/reception-admin-390x844.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统 管理端\n系统管理员\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nAccount Center\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 978,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "clientWidth": 390,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 4903,
+          "width": 390,
+          "height": 4903,
+          "leftGutter": 0,
+          "rightGutter": 16
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "系统管理员"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 320,
+          "height": 220
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 320,
+          "height": 220
+        }
+      ],
+      "kind": "landing",
+      "route": "/admin",
+      "role": "ADMIN",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://localhost:8094/admin",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/admin-admin-390x844-22.png",
+      "screenshotArtifact": "screenshots/admin-admin-390x844.png"
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统 管理端\n系统管理员\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nAccount Center\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 978,
+      "blank": false,
+      "geometry": {
+        "documentScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "clientWidth": 390,
+        "mainContainer": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 4903,
+          "width": 390,
+          "height": 4903,
+          "leftGutter": 0,
+          "rightGutter": 16
+        }
+      },
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false
+      },
+      "roleSurface": {
+        "workspace": "",
+        "navText": [
+          "Menu",
+          "系统管理员"
+        ]
+      },
+      "unexpectedAccessDenied": false,
+      "renderStatus": "OK",
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "images": [],
+      "cardGroups": [
+        {
+          "selector": "detected-cards",
+          "cards": [],
+          "mediaBoxes": []
+        }
+      ],
+      "charts": [
+        {
+          "tag": "svg",
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 320,
+          "height": 220
+        },
+        {
+          "tag": "canvas",
+          "visible": true,
+          "width": 320,
+          "height": 220
+        }
+      ],
+      "kind": "landing",
+      "route": "/admin",
+      "role": "ADMIN",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://localhost:8094/admin",
+      "console": [],
+      "network": [],
+      "deadSurfaces": [],
+      "mediaSemantics": [],
+      "allowsHorizontalScroll": false,
+      "screenshotPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-v1.2-revalidation/screenshots/admin-admin-390x844-23.png",
+      "screenshotArtifact": "screenshots/admin-admin-390x844.png"
+    }
+  ]
+}

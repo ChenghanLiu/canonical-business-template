@@ -1,0 +1,73 @@
+timeoutStage: browserShutdownAfterDomProduced
+browserBackend:
+  original: CHROME_DUMP_SUBPROCESS
+  fixed: CHROME_CDP
+browserExecutable: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+browserVersion: Google Chrome 151.0.7922.174
+automationLibraryVersion:
+  playwright: NOT_INSTALLED
+  selenium: NOT_INSTALLED
+  cdpClient: PYTHON_STDLIB_WEBSOCKET_CDP_HELPER
+launchArgs:
+  original:
+    - /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+    - --headless=new
+    - --disable-gpu
+    - --disable-background-networking
+    - --disable-extensions
+    - --disable-sync
+    - --disable-default-apps
+    - --no-first-run
+    - --no-default-browser-check
+    - --disable-dev-shm-usage
+    - --run-all-compositor-stages-before-draw
+    - --window-size=390,844
+    - --virtual-time-budget=1000
+    - --dump-dom
+    - http://localhost:8094/login
+  fixed:
+    - /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+    - --headless=new
+    - --disable-gpu
+    - --disable-background-networking
+    - --disable-extensions
+    - --disable-sync
+    - --disable-default-apps
+    - --no-first-run
+    - --no-default-browser-check
+    - --disable-dev-shm-usage
+    - --remote-debugging-port=0
+    - --remote-allow-origins=*
+    - --window-size=390,844
+configuredTimeouts:
+  originalDumpSubprocessSeconds: 45
+  devToolsActivePortSeconds: 12
+  cdpConnectSeconds: 8
+  authLoginHttpSeconds: 8
+  readinessSeconds: 15
+  evidenceCaptureSeconds: 8
+  shutdownTerminateSeconds: 5
+actualElapsed:
+  originalMinimalAboutBlankSeconds: 15.076
+  originalCollectorTimeoutSeconds: 45
+  fixedDirectP6TotalMs: 21120
+runtimeBaseUrl: http://localhost:8094
+backendUrl: http://localhost:8093
+role: OWNER
+route: /resources
+viewport:
+  width: 390
+  height: 844
+processState:
+  original: Chrome --dump-dom produced DOM on stdout but did not exit before the subprocess timeout, so subprocess.run raised TimeoutExpired and the collector returned BROWSER_UNAVAILABLE.
+  fixed: Chrome runs with an isolated temporary profile and remote debugging port; the collector drives navigation/capture through CDP, then terminates the process in a finally block.
+timings:
+  browserLaunchMs: 6330
+  browserConnectionMs: 1021
+  contextCreateMs: 1450
+  authMs: 6921
+  navigationAndReadinessMs: 3964
+  evidenceCaptureMs: 396
+  totalMs: 21120
+likelyRootCause: The V1.6 Chrome dump fallback delegated lifecycle completion to `chrome --dump-dom`; on this macOS Chrome 151 host the browser produced DOM but left helper/process lifecycle work running past the collector timeout. The timeout was misclassified as browser unavailable. The fallback also could not authenticate non-anonymous role contexts. CDP fixes both by separating launch, auth, navigation, readiness, capture, and shutdown.
+confidence: HIGH

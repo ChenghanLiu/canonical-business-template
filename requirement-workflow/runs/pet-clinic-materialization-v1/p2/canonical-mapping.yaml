@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 1,
+  "requirementSource": {
+    "artifact": "customer-requirements.yaml",
+    "p1StatusRequired": "PASS"
+  },
+  "modules": [
+    {
+      "id": "catalog",
+      "canonicalModule": "CATALOG",
+      "status": "ENABLED"
+    },
+    {
+      "id": "dashboard",
+      "canonicalModule": "DASHBOARD",
+      "status": "ENABLED"
+    },
+    {
+      "id": "identity",
+      "canonicalModule": "IDENTITY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "media",
+      "canonicalModule": "MEDIA",
+      "status": "ENABLED"
+    },
+    {
+      "id": "reservation",
+      "canonicalModule": "RESERVATION",
+      "status": "ENABLED"
+    }
+  ],
+  "requirementMappings": [
+    {
+      "mappingId": "MAP-REQ-FUNC-001",
+      "requirementId": "REQ-FUNC-001",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-002",
+      "requirementId": "REQ-FUNC-002",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-003",
+      "requirementId": "REQ-FUNC-003",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-004",
+      "requirementId": "REQ-FUNC-004",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-005",
+      "requirementId": "REQ-FUNC-005",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "IDENTITY",
+      "implementationOwner": "IDENTITY",
+      "rationale": "Canonical IDENTITY already owns this lifecycle/capability.",
+      "actions": [
+        "IDENTITY_USE"
+      ],
+      "dataScope": "ASSIGNED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-006",
+      "requirementId": "REQ-FUNC-006",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-007",
+      "requirementId": "REQ-FUNC-007",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-008",
+      "requirementId": "REQ-FUNC-008",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-009",
+      "requirementId": "REQ-FUNC-009",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-010",
+      "requirementId": "REQ-FUNC-010",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-011",
+      "requirementId": "REQ-FUNC-011",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-012",
+      "requirementId": "REQ-FUNC-012",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-013",
+      "requirementId": "REQ-FUNC-013",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-014",
+      "requirementId": "REQ-FUNC-014",
+      "classification": "CANONICAL_ESCAPE_REQUIRED",
+      "canonicalModule": null,
+      "implementationOwner": "human-review",
+      "rationale": "Requirement cannot be mapped safely to an existing Canonical owner.",
+      "actions": [],
+      "dataScope": "UNSPECIFIED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-015",
+      "requirementId": "REQ-FUNC-015",
+      "classification": "CANONICAL_ESCAPE_REQUIRED",
+      "canonicalModule": null,
+      "implementationOwner": "human-review",
+      "rationale": "Requirement cannot be mapped safely to an existing Canonical owner.",
+      "actions": [],
+      "dataScope": "UNSPECIFIED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-016",
+      "requirementId": "REQ-FUNC-016",
+      "classification": "CANONICAL_ESCAPE_REQUIRED",
+      "canonicalModule": null,
+      "implementationOwner": "human-review",
+      "rationale": "Requirement cannot be mapped safely to an existing Canonical owner.",
+      "actions": [],
+      "dataScope": "UNSPECIFIED"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-001",
+      "requirementId": "REQ-WF-001",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "IDENTITY",
+      "implementationOwner": "IDENTITY",
+      "rationale": "Canonical IDENTITY already owns this lifecycle/capability.",
+      "actions": [
+        "IDENTITY_USE"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-002",
+      "requirementId": "REQ-WF-002",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-003",
+      "requirementId": "REQ-WF-003",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-004",
+      "requirementId": "REQ-WF-004",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-005",
+      "requirementId": "REQ-WF-005",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION already owns this lifecycle/capability.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-ANALYTICS-001",
+      "requirementId": "REQ-ANALYTICS-001",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "DASHBOARD",
+      "implementationOwner": "DASHBOARD",
+      "rationale": "Canonical DASHBOARD already owns this lifecycle/capability.",
+      "actions": [
+        "DASHBOARD_READ"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-ANALYTICS-002",
+      "requirementId": "REQ-ANALYTICS-002",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "DASHBOARD",
+      "implementationOwner": "DASHBOARD",
+      "rationale": "Canonical DASHBOARD already owns this lifecycle/capability.",
+      "actions": [
+        "DASHBOARD_READ"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-ANALYTICS-003",
+      "requirementId": "REQ-ANALYTICS-003",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "DASHBOARD",
+      "implementationOwner": "DASHBOARD",
+      "rationale": "Canonical DASHBOARD already owns this lifecycle/capability.",
+      "actions": [
+        "DASHBOARD_READ"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-MEDIA-001",
+      "requirementId": "REQ-MEDIA-001",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "MEDIA",
+      "implementationOwner": "MEDIA",
+      "rationale": "Canonical MEDIA already owns this lifecycle/capability.",
+      "actions": [
+        "MEDIA_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-MEDIA-002",
+      "requirementId": "REQ-MEDIA-002",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "MEDIA",
+      "implementationOwner": "MEDIA",
+      "rationale": "Canonical MEDIA already owns this lifecycle/capability.",
+      "actions": [
+        "MEDIA_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-MEDIA-003",
+      "requirementId": "REQ-MEDIA-003",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "MEDIA",
+      "implementationOwner": "MEDIA",
+      "rationale": "Canonical MEDIA already owns this lifecycle/capability.",
+      "actions": [
+        "MEDIA_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-MEDIA-004",
+      "requirementId": "REQ-MEDIA-004",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "MEDIA",
+      "implementationOwner": "MEDIA",
+      "rationale": "Canonical MEDIA already owns this lifecycle/capability.",
+      "actions": [
+        "MEDIA_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-MEDIA-005",
+      "requirementId": "REQ-MEDIA-005",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "MEDIA",
+      "implementationOwner": "MEDIA",
+      "rationale": "Canonical MEDIA already owns this lifecycle/capability.",
+      "actions": [
+        "MEDIA_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-MEDIA-006",
+      "requirementId": "REQ-MEDIA-006",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "MEDIA",
+      "implementationOwner": "MEDIA",
+      "rationale": "Canonical MEDIA already owns this lifecycle/capability.",
+      "actions": [
+        "MEDIA_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-INV-001",
+      "requirementId": "REQ-INV-001",
+      "classification": "DOMAIN_EXTENSION",
+      "canonicalModule": "RESERVATION",
+      "implementationOwner": "RESERVATION",
+      "rationale": "Canonical RESERVATION owns core lifecycle; typed domain data is required.",
+      "actions": [
+        "RESERVATION_CREATE",
+        "RESERVATION_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    }
+  ],
+  "roleMatrixRef": "role-capability-matrix.yaml",
+  "actionMappings": [
+    {
+      "capabilityId": "CAP-FUNC-001",
+      "canonicalAction": "RESERVATION_CREATE",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-001",
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-002",
+      "canonicalAction": "RESERVATION_CREATE",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-002",
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-003",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-004",
+      "canonicalAction": "RESERVATION_CREATE",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "OWN"
+    },
+    {
+      "capabilityId": "CAP-FUNC-004",
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "OWN"
+    },
+    {
+      "capabilityId": "CAP-FUNC-005",
+      "canonicalAction": "IDENTITY_USE",
+      "canonicalModule": "IDENTITY",
+      "dataScope": "ASSIGNED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-006",
+      "canonicalAction": "RESERVATION_CREATE",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "OWN"
+    },
+    {
+      "capabilityId": "CAP-FUNC-006",
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "OWN"
+    },
+    {
+      "capabilityId": "CAP-FUNC-007",
+      "canonicalAction": "RESERVATION_CREATE",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "OWN"
+    },
+    {
+      "capabilityId": "CAP-FUNC-007",
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "OWN"
+    },
+    {
+      "capabilityId": "CAP-FUNC-008",
+      "canonicalAction": "RESERVATION_CREATE",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-008",
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-009",
+      "canonicalAction": "RESERVATION_CREATE",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "OWN"
+    },
+    {
+      "capabilityId": "CAP-FUNC-009",
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "OWN"
+    },
+    {
+      "capabilityId": "CAP-FUNC-010",
+      "canonicalAction": "RESERVATION_CREATE",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-010",
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-011",
+      "canonicalAction": "RESERVATION_CREATE",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-011",
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-012",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-013",
+      "canonicalAction": "RESERVATION_CREATE",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-013",
+      "canonicalAction": "RESERVATION_READ_OWN",
+      "canonicalModule": "RESERVATION",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-014",
+      "canonicalAction": "MEDIA_MANAGE",
+      "canonicalModule": "MEDIA",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-015",
+      "canonicalAction": "MEDIA_MANAGE",
+      "canonicalModule": "MEDIA",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-016",
+      "canonicalAction": "MEDIA_MANAGE",
+      "canonicalModule": "MEDIA",
+      "dataScope": "SCOPED"
+    }
+  ],
+  "workflowMappings": [
+    {
+      "workflowId": "WF-001",
+      "requirementIds": [
+        "REQ-WF-001"
+      ],
+      "canonicalModule": "IDENTITY",
+      "actions": [
+        "ACTION"
+      ]
+    },
+    {
+      "workflowId": "WF-002",
+      "requirementIds": [
+        "REQ-WF-002"
+      ],
+      "canonicalModule": "RESERVATION",
+      "actions": [
+        "ACTION"
+      ]
+    },
+    {
+      "workflowId": "WF-003",
+      "requirementIds": [
+        "REQ-WF-003"
+      ],
+      "canonicalModule": "RESERVATION",
+      "actions": [
+        "ACTION"
+      ]
+    },
+    {
+      "workflowId": "WF-004",
+      "requirementIds": [
+        "REQ-WF-004"
+      ],
+      "canonicalModule": "RESERVATION",
+      "actions": [
+        "ACTION"
+      ]
+    },
+    {
+      "workflowId": "WF-005",
+      "requirementIds": [
+        "REQ-WF-005"
+      ],
+      "canonicalModule": "RESERVATION",
+      "actions": [
+        "ACTION"
+      ]
+    }
+  ],
+  "statusMappings": [
+    {
+      "workflowId": "WF-001",
+      "customerStatus": "兽医登录后应该进入自己的工作台。兽医可以查看分配给自己的预约，查看预约对应宠物的必要资料，开始一次就诊，添加诊疗记录，记录主诉、初步诊断、处理建议、备注，完成就诊，查看自己的近期就诊记录，查看通知，查看医院公告。兽医只能处理分配给自己的预约/就诊。兽医不能以宠物主人身份给自己预约，不能查看所有客户的全部私人数据，不能管理系统用户权限，不能管理所有兽医账号。",
+      "canonicalStatus": "兽医登录后应该进入自己的工作台。兽医可以查看分配给自己的预约，查看预约对应宠物的必要资料，开始一次就诊，添加诊疗记录，记录主诉、初步诊断、处理建议、备注，完成就诊，查看自己的近期就诊记录，查看通知，查看医院公告。兽医只能处理分配给自己的预约/就诊。兽医不能以宠物主人身份给自己预约，不能查看所有客户的全部私人数据，不能管理系统用户权限，不能管理所有兽医账号。"
+    },
+    {
+      "workflowId": "WF-002",
+      "customerStatus": "系统管理员可以查看系统管理统计，管理用户，管理角色/权限，管理兽医资料，管理基础医院信息，管理公告，查看所有预约，审计就诊记录，管理反馈，管理媒体，查看通知，查看统计图表。管理员不是所有业务角色的合集。管理员不能因为自己是管理员就自动以宠物主人身份创建自己的预约、以兽医身份完成诊疗、进入宠物主人的个人账户中心。",
+      "canonicalStatus": "系统管理员可以查看系统管理统计，管理用户，管理角色/权限，管理兽医资料，管理基础医院信息，管理公告，查看所有预约，审计就诊记录，管理反馈，管理媒体，查看通知，查看统计图表。管理员不是所有业务角色的合集。管理员不能因为自己是管理员就自动以宠物主人身份创建自己的预约、以兽医身份完成诊疗、进入宠物主人的个人账户中心。"
+    },
+    {
+      "workflowId": "WF-003",
+      "customerStatus": "预约需要包含宠物、兽医、日期、时间、就诊原因、联系人、联系电话、备注。预约至少支持待确认、已确认、就诊中、已完成、已取消。同一个兽医在冲突时间段内不能被重复预约。已经取消/完成的预约不能继续开始就诊。",
+      "canonicalStatus": "预约需要包含宠物、兽医、日期、时间、就诊原因、联系人、联系电话、备注。预约至少支持待确认、已确认、就诊中、已完成、已取消。同一个兽医在冲突时间段内不能被重复预约。已经取消/完成的预约不能继续开始就诊。"
+    },
+    {
+      "workflowId": "WF-004",
+      "customerStatus": "每次实际完成的就诊应产生一条宠物就诊记录。就诊记录属于某个宠物、某次预约、某个兽医，至少包含就诊时间、主诉、初步诊断、处理建议、备注、兽医。宠物主人只能查看自己宠物的记录。兽医可以查看自己参与的就诊。前台可以查看业务所需的就诊状态和必要摘要。管理员可以审计。",
+      "canonicalStatus": "每次实际完成的就诊应产生一条宠物就诊记录。就诊记录属于某个宠物、某次预约、某个兽医，至少包含就诊时间、主诉、初步诊断、处理建议、备注、兽医。宠物主人只能查看自己宠物的记录。兽医可以查看自己参与的就诊。前台可以查看业务所需的就诊状态和必要摘要。管理员可以审计。"
+    },
+    {
+      "workflowId": "WF-005",
+      "customerStatus": "至少需要站内通知，例如预约已提交、预约已确认、预约已取消、就诊已完成。",
+      "canonicalStatus": "至少需要站内通知，例如预约已提交、预约已确认、预约已取消、就诊已完成。"
+    }
+  ],
+  "invariantOwnership": [
+    {
+      "id": "REQ-INV-001",
+      "statement": "宠物主人可以注册和登录，管理自己的个人资料，上传头像，创建和管理自己的宠物档案。每只宠物可以有名称、种类、品种、性别、出生日期或年龄、体重、备注、照片。宠物主人可以浏览医院的兽医，查看兽医基本介绍和擅长方向，选择自己的宠物，选择兽医，选择预约时间，创建预约，查看自己的预约，在允许的状态下取消自己的预约，查看自己宠物相关的历史就诊记录，查看医院公告，提交反馈，查看自己的通知。宠物主人只能看到自己的宠物、自己的预约、与自己宠物相关的就诊记录、自己的反馈/通知，不能看到其他客户的私人数据。",
+      "canonicalModule": "RESERVATION",
+      "owner": "RESERVATION"
+    }
+  ],
+  "dataOwnership": [
+    {
+      "entity": "User",
+      "ownershipType": "INFRASTRUCTURE",
+      "canonicalModule": "IDENTITY"
+    }
+  ],
+  "domainExtensions": [],
+  "escapeHatches": []
+}

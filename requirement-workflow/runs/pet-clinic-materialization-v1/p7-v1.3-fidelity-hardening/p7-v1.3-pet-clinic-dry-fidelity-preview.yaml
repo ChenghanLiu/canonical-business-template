@@ -1,0 +1,196 @@
+p7Version: "1.3"
+mode: DRY_FIDELITY_PREVIEW
+customerBenchmarkPath: /Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1
+customerMutationPerformed: false
+sourceArtifacts:
+  p6OriginalResult: requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/visual-validation-result.json
+  p6OriginalBrowserEvidence: requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation/browser-evidence.json
+  p7V12Plan: requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.2-clean-benchmark/repair-plan.json
+  p7V12Result: requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.2-clean-benchmark/repair-result.json
+dryRunOnly: true
+fullP7V13BenchmarkPerformed: false
+groups:
+  - repairGroupId: P6-RG-004
+    v12Status: ROLLED_BACK_INEFFECTIVE
+    findingIds:
+      - P6-HORIZONTAL-OVERFLOW-724AAF9B
+      - P6-HORIZONTAL-OVERFLOW-C645041B
+    originalP6CheckIds:
+      - P6-HORIZONTAL-OVERFLOW
+    originalContexts:
+      - findingId: P6-HORIZONTAL-OVERFLOW-724AAF9B
+        checkId: P6-HORIZONTAL-OVERFLOW
+        role: RECEPTION
+        route: /admin
+        viewport: { width: 390, height: 844 }
+        selector: null
+        expected: document scrollWidth <= clientWidth + tolerance
+        actual: 16 overflow px on RECEPTION /admin 390x844
+        findingFingerprint: 724aaf9b51d5c18f
+      - findingId: P6-HORIZONTAL-OVERFLOW-C645041B
+        checkId: P6-HORIZONTAL-OVERFLOW
+        role: ADMIN
+        route: /admin
+        viewport: { width: 390, height: 844 }
+        selector: null
+        expected: document scrollWidth <= clientWidth + tolerance
+        actual: 16 overflow px on ADMIN /admin 390x844
+        findingFingerprint: c645041bf429043f
+    validationFidelityPlan:
+      preferredFidelity: EXACT_CHECK_REPLAY
+      fallbackFidelity: APPROXIMATE_LOCAL_CHECK
+      keepPolicy: EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE
+    requiredReplayChecks:
+      - P6-HORIZONTAL-OVERFLOW
+    dryPreviewStatus: REPLAY_REQUIRED_BEFORE_KEEP
+  - repairGroupId: P6-RG-003
+    v12Status: KEPT_PENDING_FULL_REVALIDATION
+    findingIds:
+      - P6-LOGIN-UX-8E26DE44
+    originalP6CheckIds:
+      - P6-LOGIN-UX
+    originalContexts:
+      - findingId: P6-LOGIN-UX-8E26DE44
+        checkId: P6-LOGIN-UX
+        role: ANONYMOUS
+        route: /login
+        viewport: { width: 1440, height: 900 }
+        selector: .login-panel
+        expected: visible bad-credential feedback
+        actual:
+          badCredentialFeedbackVisible: false
+          formClipped: false
+          formVisible: true
+        findingFingerprint: 8e26de44e70226f0
+      - findingId: P6-LOGIN-UX-8E26DE44
+        checkId: P6-LOGIN-UX
+        role: ANONYMOUS
+        route: /login
+        viewport: { width: 1280, height: 720 }
+        selector: .login-panel
+        expected: visible bad-credential feedback
+        actual:
+          badCredentialFeedbackVisible: false
+          formClipped: false
+          formVisible: true
+        findingFingerprint: 8e26de44e70226f0
+      - findingId: P6-LOGIN-UX-8E26DE44
+        checkId: P6-LOGIN-UX
+        role: ANONYMOUS
+        route: /login
+        viewport: { width: 390, height: 844 }
+        selector: .login-panel
+        expected: visible bad-credential feedback
+        actual:
+          badCredentialFeedbackVisible: false
+          formClipped: false
+          formVisible: true
+        findingFingerprint: 8e26de44e70226f0
+    validationFidelityPlan:
+      preferredFidelity: EXACT_CHECK_REPLAY
+      fallbackFidelity: APPROXIMATE_LOCAL_CHECK
+      keepPolicy: EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE
+    requiredReplayChecks:
+      - P6-LOGIN-UX
+    dryPreviewStatus: REPLAY_REQUIRED_BEFORE_KEEP
+  - repairGroupId: P6-RG-001
+    v12Status: KEPT_PENDING_FULL_REVALIDATION
+    findingIds:
+      - P6-ACCESSIBILITY-BASIC-DD05C9AE
+    originalP6CheckIds:
+      - P6-ACCESSIBILITY-BASIC
+    originalContexts:
+      - findingId: P6-ACCESSIBILITY-BASIC-DD05C9AE
+        checkId: P6-ACCESSIBILITY-BASIC
+        role: OWNER
+        route: /account
+        viewport: { width: 1440, height: 900 }
+        selector: input.el-upload__input[type=file]
+        expected: visible controls have text, aria-label, title, or input label
+        actual:
+          missingControlNames:
+            - { tag: input, type: file, className: el-upload__input }
+        findingFingerprint: dd05c9aeb67f9a24
+      - findingId: P6-ACCESSIBILITY-BASIC-DD05C9AE
+        checkId: P6-ACCESSIBILITY-BASIC
+        role: OWNER
+        route: /account
+        viewport: { width: 1280, height: 720 }
+        selector: input.el-upload__input[type=file]
+        expected: visible controls have text, aria-label, title, or input label
+        actual:
+          missingControlNames:
+            - { tag: input, type: file, className: el-upload__input }
+        findingFingerprint: dd05c9aeb67f9a24
+      - findingId: P6-ACCESSIBILITY-BASIC-DD05C9AE
+        checkId: P6-ACCESSIBILITY-BASIC
+        role: OWNER
+        route: /account
+        viewport: { width: 390, height: 844 }
+        selector: input.el-upload__input[type=file]
+        expected: visible controls have text, aria-label, title, or input label
+        actual:
+          missingControlNames:
+            - { tag: input, type: file, className: el-upload__input }
+        findingFingerprint: dd05c9aeb67f9a24
+    validationFidelityPlan:
+      preferredFidelity: EXACT_CHECK_REPLAY
+      fallbackFidelity: APPROXIMATE_LOCAL_CHECK
+      keepPolicy: EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE
+    requiredReplayChecks:
+      - P6-ACCESSIBILITY-BASIC
+    dryPreviewStatus: REPLAY_REQUIRED_BEFORE_KEEP
+  - repairGroupId: P6-RG-002
+    v12Status: KEPT_PENDING_FULL_REVALIDATION
+    v12FalsePositiveGap: true
+    findingIds:
+      - P6-ACCESSIBILITY-BASIC-95168D12
+    originalP6CheckIds:
+      - P6-ACCESSIBILITY-BASIC
+    originalContexts:
+      - findingId: P6-ACCESSIBILITY-BASIC-95168D12
+        checkId: P6-ACCESSIBILITY-BASIC
+        role: OWNER
+        route: /resources
+        viewport: { width: 1440, height: 900 }
+        selector: input.el-select__input[type=text]
+        expected: visible controls have text, aria-label, title, or input label
+        actual:
+          missingControlNames:
+            - { tag: input, type: text, className: el-select__input }
+        findingFingerprint: 95168d12d58512d0
+      - findingId: P6-ACCESSIBILITY-BASIC-95168D12
+        checkId: P6-ACCESSIBILITY-BASIC
+        role: OWNER
+        route: /resources
+        viewport: { width: 1280, height: 720 }
+        selector: input.el-select__input[type=text]
+        expected: visible controls have text, aria-label, title, or input label
+        actual:
+          missingControlNames:
+            - { tag: input, type: text, className: el-select__input }
+        findingFingerprint: 95168d12d58512d0
+      - findingId: P6-ACCESSIBILITY-BASIC-95168D12
+        checkId: P6-ACCESSIBILITY-BASIC
+        role: OWNER
+        route: /resources
+        viewport: { width: 390, height: 844 }
+        selector: input.el-select__input[type=text]
+        expected: visible controls have text, aria-label, title, or input label
+        actual:
+          missingControlNames:
+            - { tag: input, type: text, className: el-select__input }
+        findingFingerprint: 95168d12d58512d0
+    validationFidelityPlan:
+      preferredFidelity: EXACT_CHECK_REPLAY
+      fallbackFidelity: APPROXIMATE_LOCAL_CHECK
+      keepPolicy: EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE
+    requiredReplayChecks:
+      - P6-ACCESSIBILITY-BASIC
+    dryPreviewStatus: MUST_NOT_KEEP_IF_REPLAY_FAILS_OR_CONTEXT_NOT_REPLAYABLE
+v13ExpectedFalsePositiveBehavior:
+  findingId: P6-ACCESSIBILITY-BASIC-95168D12
+  originalP6CheckId: P6-ACCESSIBILITY-BASIC
+  v12LocalProxy: source marker or aria-label text search
+  originalCondition: rendered OWNER /resources Element Plus input remains missing accessible name
+  v13Disposition: exact P6 single-check replay must pass before KEEP; replay FAIL rolls back or retries, and missing replay context becomes ROLLED_BACK_UNVERIFIABLE.

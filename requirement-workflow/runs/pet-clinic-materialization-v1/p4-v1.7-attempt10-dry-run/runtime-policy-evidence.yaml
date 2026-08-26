@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.7",
+  "dryRun": true,
+  "policies": [
+    {
+      "policyId": "AUTH_ENTRY_POLICY",
+      "policyType": "AUTH_ENTRY_POLICY",
+      "sourceRequirementIds": [
+        "product-plan.yaml",
+        "customer-build-spec.yaml"
+      ],
+      "plannedValue": "AUTH_FIRST",
+      "generatedArtifact": "frontend/src/config/generatedRolePolicy.ts",
+      "wiringPoint": "frontend/src/router/index.ts",
+      "runtimeProbe": null,
+      "runtimeExpected": "/login",
+      "runtimeObserved": null,
+      "status": "PROJECTED_MATERIALIZED"
+    },
+    {
+      "policyId": "BAD_CREDENTIALS_POLICY",
+      "policyType": "AUTH_ERROR_CLASSIFICATION",
+      "sourceRequirementIds": [
+        "product-plan.yaml",
+        "customer-build-spec.yaml"
+      ],
+      "plannedValue": "BAD_CREDENTIALS",
+      "generatedArtifact": "frontend/src/api/http.ts",
+      "wiringPoint": "frontend/src/views/LoginView.vue",
+      "runtimeProbe": null,
+      "runtimeExpected": "BAD_CREDENTIALS",
+      "runtimeObserved": null,
+      "status": "PROJECTED_MATERIALIZED",
+      "runtimeLocaleExpected": "用户名或密码错误"
+    },
+    {
+      "policyId": "SESSION_EXPIRED_POLICY",
+      "policyType": "AUTH_ERROR_CLASSIFICATION",
+      "sourceRequirementIds": [
+        "product-plan.yaml",
+        "customer-build-spec.yaml"
+      ],
+      "plannedValue": "SESSION_EXPIRED",
+      "generatedArtifact": "frontend/src/api/http.ts",
+      "wiringPoint": "frontend/src/api/http.ts",
+      "runtimeProbe": null,
+      "runtimeExpected": "SESSION_EXPIRED",
+      "runtimeObserved": null,
+      "status": "PROJECTED_MATERIALIZED"
+    },
+    {
+      "policyId": "CUSTOMER_PRODUCT_IDENTITY",
+      "policyType": "CUSTOMER_PRODUCT_IDENTITY",
+      "sourceRequirementIds": [
+        "product-plan.yaml",
+        "customer-build-spec.yaml"
+      ],
+      "plannedValue": {
+        "contractGap": false,
+        "productName": "宠康家宠物医院预约与就诊管理系统",
+        "shortName": "宠康家宠物医院预约与就诊管理系统",
+        "adminName": "宠康家宠物医院预约与就诊管理系统 管理端",
+        "tagline": "宠康家宠物医院预约与就诊管理系统",
+        "pageTitle": "宠康家宠物医院预约与就诊管理系统"
+      },
+      "generatedArtifact": "frontend/src/appMeta.ts",
+      "wiringPoint": "frontend/src/appMeta.ts + frontend/index.html",
+      "runtimeProbe": null,
+      "runtimeExpected": "defaultTemplateIdentityLeakCount=0",
+      "runtimeObserved": null,
+      "status": "PROJECTED_MATERIALIZED"
+    }
+  ],
+  "customerIdentityPlanned": true,
+  "customerIdentityGenerated": true,
+  "customerIdentityWired": true,
+  "customerIdentityRuntimeVerified": false,
+  "runtimePolicyVerified": true
+}

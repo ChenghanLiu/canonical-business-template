@@ -1,0 +1,100 @@
+p7Version: "1.2"
+mode: DRY_PREVIEW_ONLY
+customerBenchmarkPath: /Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1
+customerBenchmarkMutated: false
+sourceLineage:
+  p5: requirement-workflow/runs/pet-clinic-materialization-v1/p5-v1.1-validation
+  p6: requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-visual-validation
+  p7_v1_1: requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.1-clean-benchmark
+attemptBudgetDefault: 3
+groups:
+  - repairGroupId: P6-RG-004
+    repairStrategy: RESPONSIVE_REPAIR
+    rootCauseHypothesis:
+      suspectedFiles:
+        - frontend/src/styles.css
+        - frontend/src/layouts/AdminLayout.vue
+      suspectedComponents:
+        - AdminLayout
+        - Dashboard
+      suspectedSelectors:
+        - .admin-main
+        - .dashboard-page
+        - .el-table
+      suspectedRuntimePath: /admin
+      evidence: "Mobile 390x844 /admin overflow for ADMIN and RECEPTION: documentScrollWidth 406 > clientWidth 390."
+      confidence: MEDIUM
+    allowedFiles:
+      - frontend/src/styles.css
+    successCriteria:
+      - "document scrollWidth <= clientWidth + tolerance at 390x844 for /admin ADMIN"
+      - "document scrollWidth <= clientWidth + tolerance at 390x844 for /admin RECEPTION"
+    retryAdaptation: "If global/container CSS fails, retry against the actual overflowing table/child selector; reject identical CSS diff."
+    regressionGuard: "Bounded /admin plus guard routes /account, /tasks, /admin before KEEP."
+    v1_1FailureReason: PATCH_DID_NOT_AFFECT_RENDERED_PATH
+    v1_2Difference: "V1.2 records DOM/source hypothesis and revises selector/file target after failed overflow criteria."
+  - repairGroupId: P6-RG-003
+    repairStrategy: LOGIN_UX_REPAIR
+    rootCauseHypothesis:
+      suspectedFiles:
+        - frontend/src/views/LoginView.vue
+      suspectedComponents:
+        - LoginView
+      suspectedSelectors:
+        - .login-panel
+        - "[role=alert]"
+      suspectedRuntimePath: /login
+      evidence: "Bad credentials produced no persistent visible feedback across desktop and mobile viewports."
+      confidence: HIGH
+    allowedFiles:
+      - frontend/src/views/LoginView.vue
+    successCriteria:
+      - "Bad credentials render persistent role=alert feedback."
+    retryAdaptation: "If alert is not visible, move alert inside the active login form and reset error state before submit."
+    regressionGuard: "Anonymous /login source-level auth-flow guard."
+    v1_1FailureReason: NONE_KEPT
+    v1_2Difference: "V1.2 preserves this proven repair class and adds attempt history fields."
+  - repairGroupId: P6-RG-001
+    repairStrategy: LAYOUT_REPAIR
+    rootCauseHypothesis:
+      suspectedFiles:
+        - frontend/src/views/user/AccountCenterView.vue
+      suspectedComponents:
+        - AccountCenterView
+        - EntityMediaEditor
+      suspectedSelectors:
+        - .el-upload__input
+        - .entity-media-editor
+      suspectedRuntimePath: /account
+      evidence: "OWNER /account upload input class el-upload__input lacked an accessible name at three viewports."
+      confidence: HIGH
+    allowedFiles:
+      - frontend/src/views/user/AccountCenterView.vue
+    successCriteria:
+      - "Rendered upload/file input has text, aria-label, title, or input label at target viewports."
+    retryAdaptation: "If a page-level marker fails, target the Element Plus upload input/control wrapper directly."
+    regressionGuard: "Source-level neighboring account workflow guard plus P6 revalidation handoff."
+    v1_1FailureReason: PATCH_DID_NOT_AFFECT_RENDERED_PATH
+    v1_2Difference: "V1.2 forbids marker-only repair as target proof and records selector trace."
+  - repairGroupId: P6-RG-002
+    repairStrategy: LAYOUT_REPAIR
+    rootCauseHypothesis:
+      suspectedFiles:
+        - frontend/src/views/user/ResourcesView.vue
+      suspectedComponents:
+        - ResourcesView
+        - ResourceCard
+      suspectedSelectors:
+        - .el-select__input
+        - .resource-grid
+      suspectedRuntimePath: /resources
+      evidence: "OWNER /resources Element Plus select input class el-select__input lacked an accessible name at three viewports."
+      confidence: HIGH
+    allowedFiles:
+      - frontend/src/views/user/ResourcesView.vue
+    successCriteria:
+      - "Rendered select/input control has text, aria-label, title, or input label at target viewports."
+    retryAdaptation: "If source marker fails, switch to rendered Element Plus selector/component binding."
+    regressionGuard: "Source-level resources workflow guard plus P6 revalidation handoff."
+    v1_1FailureReason: WRONG_SELECTOR_OR_COMPONENT
+    v1_2Difference: "V1.2 classifies the missed rendered selector and adapts the retry target."

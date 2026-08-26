@@ -10,6 +10,11 @@ These scripts are report-oriented checks for converted fixture projects. They do
 | `action_traceability_scan.py` | Maps normalized role-action entries to implementation evidence files. |
 | `localization_scan.py` | Reports likely visible untranslated UI literals so localized builds get manual review before acceptance. |
 | `validate_conversion.py` | Runs Conversion Validator v1 and writes consolidated console, JSON, and Markdown reports. |
+| `validate_workflow_artifacts.py` | Validates Canonical Conversion Workflow V1 artifacts, phase transitions, cross-artifact references, and repair routing. |
+| `../compiler/requirement_compiler.py` | Compiles raw `.md`/`.txt` customer requirements into P1 `customer-requirements.yaml` artifacts and controlled P1 results. |
+| `../mapper/canonical_mapper.py` | Maps P1 PASS requirements into P2 Canonical mapping artifacts without product planning or customer code generation. |
+| `../planner/product_planner.py` | Plans P3 product presentation and P4 handoff artifacts without media acquisition or customer code generation. |
+| `prepare_customer_delivery.py` | Creates a sanitized copy/staging directory from a delivery manifest without mutating the source project. |
 
 Example:
 
@@ -73,3 +78,72 @@ features:
 Place the manifest at `conversion-validation.yaml`, `conversion-validation.yml`, or in the supplied spec directory. A starter lives at `requirement-workflow/templates/conversion-validation.yaml`.
 
 The validator is intentionally evidence-oriented. It does not replace browser-based visual QA or human acceptance, and conversion agents must explain warnings instead of silently ignoring them.
+
+Workflow artifact validation example:
+
+```bash
+python3 requirement-workflow/tools/validate_workflow_artifacts.py \
+  --fixture requirement-workflow/fixtures/valid-ski-v1
+```
+
+Repair routing example:
+
+```bash
+python3 requirement-workflow/tools/validate_workflow_artifacts.py --repair DEAD_SURFACE
+```
+
+Requirement Compiler V1 offline example:
+
+```bash
+python3 requirement-workflow/compiler/requirement_compiler.py \
+  --input requirement-workflow/compiler/fixtures/inputs/simple-valid.md \
+  --fixture requirement-workflow/compiler/fixtures/model-responses/simple-valid.json \
+  --output requirement-workflow/runs/p1-valid
+```
+
+Canonical Mapper V1 offline example:
+
+```bash
+python3 requirement-workflow/mapper/canonical_mapper.py \
+  --input requirement-workflow/mapper/fixtures/customer-requirements/grocery.yaml \
+  --output requirement-workflow/runs/p2-grocery
+```
+
+P2 output validator example:
+
+```bash
+python3 requirement-workflow/tools/validate_workflow_artifacts.py \
+  --p2-dir requirement-workflow/runs/p2-grocery \
+  --p1 requirement-workflow/mapper/fixtures/customer-requirements/grocery.yaml
+```
+
+Product Planner V1 example:
+
+```bash
+python3 requirement-workflow/planner/product_planner.py \
+  --requirements requirement-workflow/mapper/fixtures/customer-requirements/grocery.yaml \
+  --mapping /tmp/p2/canonical-mapping.yaml \
+  --role-matrix /tmp/p2/role-capability-matrix.yaml \
+  --modules /tmp/p2/module-selection.yaml \
+  --extensions /tmp/p2/domain-extension-plan.yaml \
+  --mapping-result /tmp/p2/mapping-result.yaml \
+  --output /tmp/p3
+```
+
+Delivery sanitizer dry-run example:
+
+```bash
+python3 requirement-workflow/tools/prepare_customer_delivery.py \
+  --project requirement-workflow/fixtures/delivery/valid-project \
+  --manifest requirement-workflow/fixtures/delivery/valid-project/delivery-manifest.yaml \
+  --dry-run
+```
+
+Delivery staging example:
+
+```bash
+python3 requirement-workflow/tools/prepare_customer_delivery.py \
+  --project requirement-workflow/fixtures/delivery/valid-project \
+  --manifest requirement-workflow/fixtures/delivery/valid-project/delivery-manifest.yaml \
+  --output /tmp/customer-delivery
+```

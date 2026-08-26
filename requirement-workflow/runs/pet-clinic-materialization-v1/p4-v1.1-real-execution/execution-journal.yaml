@@ -1,0 +1,5725 @@
+{
+  "schemaVersion": 1,
+  "workflowVersion": "1",
+  "phase": "P4",
+  "entries": [
+    {
+      "operationId": "OP-001",
+      "type": "COPY_TEMPLATE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "canonical-template-source",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1",
+      "details": {
+        "copied": true
+      }
+    },
+    {
+      "operationId": "OP-002",
+      "type": "APPLY_PROJECT_IDENTITY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "CUSTOMER_PRODUCT.md",
+      "details": {
+        "name": "宠康家宠物医院预约与就诊管理系统",
+        "shortName": "宠康家宠物医院预约与就诊管理系统",
+        "positioning": "宠康家宠物医院预约与就诊管理系统",
+        "taglineDirection": "trusted care operations"
+      }
+    },
+    {
+      "operationId": "OP-003",
+      "type": "APPLY_LOCALE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/customer-locale.yaml",
+      "details": {
+        "primary": "zh-CN",
+        "customerVisibleLanguages": [
+          "zh-CN"
+        ],
+        "elementPlusLocale": "zh-CN",
+        "statusLabelsRequired": true,
+        "dateNumberCurrencyFormatting": "locale-aware"
+      }
+    },
+    {
+      "operationId": "OP-004",
+      "type": "APPLY_TERMINOLOGY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/terminology.yaml",
+      "details": {
+        "terms": [
+          {
+            "canonical": "CATALOG",
+            "customerTerm": "兽医资料"
+          },
+          {
+            "canonical": "CATEGORY",
+            "customerTerm": "分类"
+          },
+          {
+            "canonical": "DASHBOARD",
+            "customerTerm": "统计看板"
+          },
+          {
+            "canonical": "RESERVATION",
+            "customerTerm": "预约"
+          },
+          {
+            "canonical": "IDENTITY",
+            "customerTerm": "用户中心"
+          },
+          {
+            "canonical": "MEDIA",
+            "customerTerm": "图片素材"
+          },
+          {
+            "canonical": "NOTIFICATION_IN_APP",
+            "customerTerm": "通知"
+          },
+          {
+            "canonical": "宠物",
+            "customerTerm": "宠物"
+          },
+          {
+            "canonical": "OWNER",
+            "customerTerm": "宠物主人"
+          },
+          {
+            "canonical": "VET",
+            "customerTerm": "兽医"
+          },
+          {
+            "canonical": "RECEPTION",
+            "customerTerm": "前台"
+          },
+          {
+            "canonical": "ADMIN",
+            "customerTerm": "系统管理员"
+          },
+          {
+            "canonical": "兽医",
+            "customerTerm": "兽医"
+          },
+          {
+            "canonical": "医生",
+            "customerTerm": "医生"
+          },
+          {
+            "canonical": "预约",
+            "customerTerm": "预约"
+          },
+          {
+            "canonical": "就诊记录",
+            "customerTerm": "就诊记录"
+          },
+          {
+            "canonical": "前台",
+            "customerTerm": "前台"
+          },
+          {
+            "canonical": "管理员",
+            "customerTerm": "管理员"
+          },
+          {
+            "canonical": "反馈",
+            "customerTerm": "反馈"
+          },
+          {
+            "canonical": "公告",
+            "customerTerm": "公告"
+          },
+          {
+            "canonical": "通知",
+            "customerTerm": "通知"
+          },
+          {
+            "canonical": "客户",
+            "customerTerm": "客户"
+          },
+          {
+            "canonical": "工作台",
+            "customerTerm": "工作台"
+          },
+          {
+            "canonical": "诊疗记录",
+            "customerTerm": "诊疗记录"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-005",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-006",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-007",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-008",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-009",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-010",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-011",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-012",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-013",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-014",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-015",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-016",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-017",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-018",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "ENABLED"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "NOT_APPLICABLE"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-019",
+      "type": "CONFIGURE_ROLE_CAPABILITY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "role-capability-matrix.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/role-capabilities.yaml",
+      "details": {
+        "capabilityCount": 25
+      }
+    },
+    {
+      "operationId": "OP-020",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__pet.sql",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/resources/db/migration/V900__pet.sql"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-021",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/Pet.java",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/domain/Pet.java"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-022",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/PetRepository.java",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/repository/PetRepository.java"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-023",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/PetService.java",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/service/PetService.java"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-024",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/PetAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/security/PetAuthorization.java"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-025",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/PetController.java",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/api/PetController.java"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-026",
+      "type": "MATERIALIZE_FRONTEND_LIST",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_LIST",
+      "target": "frontend/src/customer/PetList.vue",
+      "details": {
+        "runtimeFilesCreated": [
+          "frontend/src/customer/PetList.vue"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-027",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/PetDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [
+          "frontend/src/customer/PetDetail.vue"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-028",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/PetForm.vue",
+      "details": {
+        "runtimeFilesCreated": [
+          "frontend/src/customer/PetForm.vue"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-029",
+      "type": "MATERIALIZE_SELECTOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SELECTOR",
+      "target": "frontend/src/customer/PetSelector.vue",
+      "details": {
+        "runtimeFilesCreated": [
+          "frontend/src/customer/PetSelector.vue"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-030",
+      "type": "MATERIALIZE_MEDIA_BINDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "MEDIA_BINDING",
+      "target": "config/customer-media-bindings.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/customer-media-bindings.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-031",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__pet_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/resources/db/migration/V901__pet_seed.sql"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-032",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-001",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/PetMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/test/java/customer/PetMaterializationTest.java"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-033",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__pet.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V900__pet.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-034",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/Pet.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/domain/Pet.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-035",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/PetRepository.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/repository/PetRepository.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-036",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/PetService.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/service/PetService.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-037",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/PetAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/security/PetAuthorization.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-038",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/PetController.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/api/PetController.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-039",
+      "type": "MATERIALIZE_FRONTEND_LIST",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_LIST",
+      "target": "frontend/src/customer/PetList.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetList.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-040",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/PetDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetDetail.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-041",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/PetForm.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetForm.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-042",
+      "type": "MATERIALIZE_SELECTOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SELECTOR",
+      "target": "frontend/src/customer/PetSelector.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetSelector.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-043",
+      "type": "MATERIALIZE_MEDIA_BINDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "MEDIA_BINDING",
+      "target": "config/customer-media-bindings.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/customer-media-bindings.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-044",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__pet_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V901__pet_seed.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-045",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-002",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/PetMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/test/java/customer/PetMaterializationTest.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-046",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__pet.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V900__pet.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-047",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/Pet.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/domain/Pet.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-048",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/PetRepository.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/repository/PetRepository.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-049",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/PetService.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/service/PetService.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-050",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/PetAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/security/PetAuthorization.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-051",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/PetController.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/api/PetController.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-052",
+      "type": "MATERIALIZE_FRONTEND_LIST",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_LIST",
+      "target": "frontend/src/customer/PetList.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetList.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-053",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/PetDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetDetail.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-054",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/PetForm.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetForm.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-055",
+      "type": "MATERIALIZE_SELECTOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SELECTOR",
+      "target": "frontend/src/customer/PetSelector.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetSelector.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-056",
+      "type": "MATERIALIZE_MEDIA_BINDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "MEDIA_BINDING",
+      "target": "config/customer-media-bindings.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/customer-media-bindings.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-057",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__pet_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V901__pet_seed.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-058",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-003",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/PetMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/test/java/customer/PetMaterializationTest.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-059",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__pet.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V900__pet.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-060",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/Pet.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/domain/Pet.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-061",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/PetRepository.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/repository/PetRepository.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-062",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/PetService.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/service/PetService.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-063",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/PetAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/security/PetAuthorization.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-064",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/PetController.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/api/PetController.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-065",
+      "type": "MATERIALIZE_FRONTEND_LIST",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_LIST",
+      "target": "frontend/src/customer/PetList.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetList.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-066",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/PetDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetDetail.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-067",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/PetForm.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetForm.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-068",
+      "type": "MATERIALIZE_SELECTOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SELECTOR",
+      "target": "frontend/src/customer/PetSelector.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetSelector.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-069",
+      "type": "MATERIALIZE_MEDIA_BINDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "MEDIA_BINDING",
+      "target": "config/customer-media-bindings.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/customer-media-bindings.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-070",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__pet_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V901__pet_seed.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-071",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-004",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/PetMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/test/java/customer/PetMaterializationTest.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-072",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__pet.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V900__pet.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-073",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/Pet.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/domain/Pet.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-074",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/PetRepository.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/repository/PetRepository.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-075",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/PetService.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/service/PetService.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-076",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/PetAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/security/PetAuthorization.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-077",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/PetController.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/api/PetController.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-078",
+      "type": "MATERIALIZE_FRONTEND_LIST",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_LIST",
+      "target": "frontend/src/customer/PetList.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetList.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-079",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/PetDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetDetail.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-080",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/PetForm.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetForm.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-081",
+      "type": "MATERIALIZE_SELECTOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SELECTOR",
+      "target": "frontend/src/customer/PetSelector.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetSelector.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-082",
+      "type": "MATERIALIZE_MEDIA_BINDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "MEDIA_BINDING",
+      "target": "config/customer-media-bindings.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/customer-media-bindings.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-083",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__pet_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V901__pet_seed.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-084",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-005",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/PetMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/test/java/customer/PetMaterializationTest.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-085",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__pet.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V900__pet.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-086",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/Pet.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/domain/Pet.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-087",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/PetRepository.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/repository/PetRepository.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-088",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/PetService.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/service/PetService.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-089",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/PetAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/security/PetAuthorization.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-090",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/PetController.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/api/PetController.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-091",
+      "type": "MATERIALIZE_FRONTEND_LIST",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_LIST",
+      "target": "frontend/src/customer/PetList.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetList.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-092",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/PetDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetDetail.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-093",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/PetForm.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetForm.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-094",
+      "type": "MATERIALIZE_SELECTOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SELECTOR",
+      "target": "frontend/src/customer/PetSelector.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetSelector.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-095",
+      "type": "MATERIALIZE_MEDIA_BINDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "MEDIA_BINDING",
+      "target": "config/customer-media-bindings.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/customer-media-bindings.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-096",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__pet_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V901__pet_seed.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-097",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-006",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/PetMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/test/java/customer/PetMaterializationTest.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-098",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__pet.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V900__pet.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-099",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/Pet.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/domain/Pet.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-100",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/PetRepository.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/repository/PetRepository.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-101",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/PetService.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/service/PetService.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-102",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/PetAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/security/PetAuthorization.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-103",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/PetController.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/api/PetController.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-104",
+      "type": "MATERIALIZE_FRONTEND_LIST",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_LIST",
+      "target": "frontend/src/customer/PetList.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetList.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-105",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/PetDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetDetail.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-106",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/PetForm.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetForm.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-107",
+      "type": "MATERIALIZE_SELECTOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SELECTOR",
+      "target": "frontend/src/customer/PetSelector.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetSelector.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-108",
+      "type": "MATERIALIZE_MEDIA_BINDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "MEDIA_BINDING",
+      "target": "config/customer-media-bindings.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/customer-media-bindings.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-109",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__pet_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V901__pet_seed.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-110",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-007",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/PetMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/test/java/customer/PetMaterializationTest.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-111",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__pet.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V900__pet.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-112",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/Pet.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/domain/Pet.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-113",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/PetRepository.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/repository/PetRepository.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-114",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/PetService.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/service/PetService.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-115",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/PetAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/security/PetAuthorization.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-116",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/PetController.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/api/PetController.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-117",
+      "type": "MATERIALIZE_FRONTEND_LIST",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_LIST",
+      "target": "frontend/src/customer/PetList.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetList.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-118",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/PetDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetDetail.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-119",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/PetForm.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetForm.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-120",
+      "type": "MATERIALIZE_SELECTOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SELECTOR",
+      "target": "frontend/src/customer/PetSelector.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetSelector.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-121",
+      "type": "MATERIALIZE_MEDIA_BINDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "MEDIA_BINDING",
+      "target": "config/customer-media-bindings.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/customer-media-bindings.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-122",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__pet_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V901__pet_seed.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-123",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-008",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/PetMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/test/java/customer/PetMaterializationTest.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-124",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__pet.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V900__pet.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-125",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/Pet.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/domain/Pet.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-126",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/PetRepository.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/repository/PetRepository.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-127",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/PetService.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/service/PetService.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-128",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/PetAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/security/PetAuthorization.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-129",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/PetController.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/api/PetController.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-130",
+      "type": "MATERIALIZE_FRONTEND_LIST",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_LIST",
+      "target": "frontend/src/customer/PetList.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetList.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-131",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/PetDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetDetail.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-132",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/PetForm.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetForm.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-133",
+      "type": "MATERIALIZE_SELECTOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SELECTOR",
+      "target": "frontend/src/customer/PetSelector.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetSelector.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-134",
+      "type": "MATERIALIZE_MEDIA_BINDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "MEDIA_BINDING",
+      "target": "config/customer-media-bindings.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/customer-media-bindings.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-135",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__pet_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V901__pet_seed.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-136",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-009",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/PetMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/test/java/customer/PetMaterializationTest.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-137",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__pet.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V900__pet.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-138",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/Pet.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/domain/Pet.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-139",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/PetRepository.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/repository/PetRepository.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-140",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/PetService.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/service/PetService.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-141",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/PetAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/security/PetAuthorization.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-142",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/PetController.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/api/PetController.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-143",
+      "type": "MATERIALIZE_FRONTEND_LIST",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_LIST",
+      "target": "frontend/src/customer/PetList.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetList.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-144",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/PetDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetDetail.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-145",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/PetForm.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetForm.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-146",
+      "type": "MATERIALIZE_SELECTOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SELECTOR",
+      "target": "frontend/src/customer/PetSelector.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetSelector.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-147",
+      "type": "MATERIALIZE_MEDIA_BINDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "MEDIA_BINDING",
+      "target": "config/customer-media-bindings.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/customer-media-bindings.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-148",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__pet_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V901__pet_seed.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-149",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-010",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/PetMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/test/java/customer/PetMaterializationTest.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-150",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__pet.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V900__pet.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-151",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/Pet.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/domain/Pet.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-152",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/PetRepository.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/repository/PetRepository.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-153",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/PetService.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/service/PetService.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-154",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/PetAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/security/PetAuthorization.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-155",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/PetController.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/api/PetController.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-156",
+      "type": "MATERIALIZE_FRONTEND_LIST",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_LIST",
+      "target": "frontend/src/customer/PetList.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetList.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-157",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/PetDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetDetail.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-158",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/PetForm.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetForm.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-159",
+      "type": "MATERIALIZE_SELECTOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SELECTOR",
+      "target": "frontend/src/customer/PetSelector.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetSelector.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-160",
+      "type": "MATERIALIZE_MEDIA_BINDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "MEDIA_BINDING",
+      "target": "config/customer-media-bindings.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/customer-media-bindings.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-161",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__pet_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V901__pet_seed.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-162",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-012",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/PetMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/test/java/customer/PetMaterializationTest.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-163",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__pet.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V900__pet.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-164",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/Pet.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/domain/Pet.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-165",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/PetRepository.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/repository/PetRepository.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-166",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/PetService.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/service/PetService.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-167",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/PetAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/security/PetAuthorization.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-168",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/PetController.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/java/customer/api/PetController.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-169",
+      "type": "MATERIALIZE_FRONTEND_LIST",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_LIST",
+      "target": "frontend/src/customer/PetList.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetList.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-170",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/PetDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetDetail.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-171",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/PetForm.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetForm.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-172",
+      "type": "MATERIALIZE_SELECTOR",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "SELECTOR",
+      "target": "frontend/src/customer/PetSelector.vue",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "frontend/src/customer/PetSelector.vue"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-173",
+      "type": "MATERIALIZE_MEDIA_BINDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "MEDIA_BINDING",
+      "target": "config/customer-media-bindings.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/customer-media-bindings.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-174",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__pet_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/main/resources/db/migration/V901__pet_seed.sql"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-175",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "SUP-REQ-FUNC-014",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "Pet",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/PetMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [],
+        "runtimeFilesModified": [
+          "backend/src/test/java/customer/PetMaterializationTest.java"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-176",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsReservationDetail",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V900__customer_requirements_reservation_detail.sql",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/resources/db/migration/V900__customer_requirements_reservation_detail.sql"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-177",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsReservationDetail",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/CustomerRequirementsReservationDetail.java",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/domain/CustomerRequirementsReservationDetail.java"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-178",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsReservationDetail",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/CustomerRequirementsReservationDetailRepository.java",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/repository/CustomerRequirementsReservationDetailRepository.java"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-179",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsReservationDetail",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/CustomerRequirementsReservationDetailService.java",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/service/CustomerRequirementsReservationDetailService.java"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-180",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsReservationDetail",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/CustomerRequirementsReservationDetailAuthorization.java",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/security/CustomerRequirementsReservationDetailAuthorization.java"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-181",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsReservationDetail",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/CustomerRequirementsReservationDetailController.java",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/api/CustomerRequirementsReservationDetailController.java"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-182",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsReservationDetail",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/CustomerRequirementsReservationDetailDetail.vue",
+      "details": {
+        "runtimeFilesCreated": [
+          "frontend/src/customer/CustomerRequirementsReservationDetailDetail.vue"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-183",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsReservationDetail",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/CustomerRequirementsReservationDetailForm.vue",
+      "details": {
+        "runtimeFilesCreated": [
+          "frontend/src/customer/CustomerRequirementsReservationDetailForm.vue"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-184",
+      "type": "INTEGRATE_PARENT_EXTENSION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsReservationDetail",
+      "layer": "PARENT_EXTENSION",
+      "target": "config/parent-extension-wiring.yaml",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/parent-extension-wiring.yaml"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-185",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsReservationDetail",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V901__customer_requirements_reservation_detail_seed.sql",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/resources/db/migration/V901__customer_requirements_reservation_detail_seed.sql"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-186",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsReservationDetail",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/CustomerRequirementsReservationDetailMaterializationTest.java",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/test/java/customer/CustomerRequirementsReservationDetailMaterializationTest.java"
+        ],
+        "runtimeFilesModified": []
+      }
+    },
+    {
+      "operationId": "OP-187",
+      "type": "APPLY_UI_DNA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/ui-dna.yaml",
+      "details": {
+        "preset": "SCIENTIFIC_INSTITUTIONAL",
+        "personality": [
+          "clean",
+          "healthcare",
+          "friendly"
+        ],
+        "palette": "HEALTHCARE_CLEAN",
+        "density": "medium",
+        "whitespace": "medium",
+        "radius": "medium",
+        "elevation": "subtle",
+        "navigationVariant": "STANDARD_HEADER",
+        "homepageArchetype": "INSTITUTIONAL",
+        "heroArchetype": "SPLIT_MEDIA",
+        "listingArchetype": "SEARCH_DIRECTORY",
+        "listingMediaRatio": "3 / 2",
+        "detailArchetype": "TECHNICAL_DETAIL",
+        "authArchetype": "SPLIT_MEDIA",
+        "dashboardArchetypes": {
+          "OWNER": "ACCOUNT_CENTER",
+          "VET": "PERSONAL_WORKSPACE",
+          "RECEPTION": "OPERATIONAL",
+          "ADMIN": "EXECUTIVE"
+        },
+        "mediaIntensity": "HIGH",
+        "lowVisualVariationRisk": false
+      }
+    },
+    {
+      "operationId": "OP-188",
+      "type": "CONFIGURE_NAVIGATION",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/navigation.yaml",
+      "details": {
+        "routeCount": 4
+      }
+    },
+    {
+      "operationId": "OP-189",
+      "type": "CONFIGURE_ROLE_LANDING",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/role-landings.yaml",
+      "details": {
+        "roles": [
+          {
+            "id": "OWNER",
+            "p1RoleId": "P1ROLE-ITEM",
+            "displayName": "宠物主人",
+            "persona": "customer",
+            "dataScope": "OWN",
+            "semanticCategory": "CUSTOMER_SELF_SERVICE",
+            "landingRoute": "ACCOUNT_CENTER",
+            "landingType": "ACCOUNT_CENTER",
+            "capabilityIds": [
+              "CAP-FUNC-004",
+              "CAP-FUNC-005",
+              "CAP-FUNC-006",
+              "CAP-FUNC-010"
+            ],
+            "dataScopes": [
+              "ASSIGNED",
+              "OWN",
+              "SCOPED"
+            ],
+            "visibleSurfaceGroups": [
+              "Identity Surface",
+              "Reservation Surface"
+            ],
+            "negativeCapabilityIds": [
+              "EXPLICITLY_PROHIBITED_CAPABILITY",
+              "EXPLICITLY_PROHIBITED_CAPABILITY",
+              "EXPLICITLY_PROHIBITED_CAPABILITY",
+              "EXPLICITLY_PROHIBITED_CAPABILITY"
+            ],
+            "prohibitedSurfaceIntents": []
+          },
+          {
+            "id": "VET",
+            "p1RoleId": "P1ROLE-ITEM",
+            "displayName": "兽医",
+            "persona": "customer",
+            "dataScope": "OWN",
+            "semanticCategory": "WORKER_ASSIGNED_EXECUTION",
+            "landingRoute": "PERSONAL_WORKSPACE",
+            "landingType": "PERSONAL_WORKSPACE",
+            "capabilityIds": [],
+            "dataScopes": [],
+            "visibleSurfaceGroups": [],
+            "negativeCapabilityIds": [],
+            "prohibitedSurfaceIntents": []
+          },
+          {
+            "id": "RECEPTION",
+            "p1RoleId": "P1ROLE-ITEM",
+            "displayName": "前台",
+            "persona": "customer",
+            "dataScope": "OWN",
+            "semanticCategory": "OPERATIONS_STAFF",
+            "landingRoute": "OPERATIONAL",
+            "landingType": "OPERATIONAL",
+            "capabilityIds": [],
+            "dataScopes": [],
+            "visibleSurfaceGroups": [],
+            "negativeCapabilityIds": [],
+            "prohibitedSurfaceIntents": []
+          },
+          {
+            "id": "ADMIN",
+            "p1RoleId": "P1ROLE-ITEM",
+            "displayName": "系统管理员",
+            "persona": "admin",
+            "dataScope": "ALL",
+            "semanticCategory": "MANAGEMENT",
+            "landingRoute": "EXECUTIVE",
+            "landingType": "EXECUTIVE",
+            "capabilityIds": [
+              "CAP-FUNC-001",
+              "CAP-FUNC-002",
+              "CAP-FUNC-003",
+              "CAP-FUNC-007",
+              "CAP-FUNC-008",
+              "CAP-FUNC-009",
+              "CAP-FUNC-011",
+              "CAP-FUNC-012",
+              "CAP-FUNC-013",
+              "CAP-FUNC-014",
+              "CAP-FUNC-015",
+              "CAP-FUNC-016"
+            ],
+            "dataScopes": [
+              "OWN",
+              "SCOPED"
+            ],
+            "visibleSurfaceGroups": [
+              "Catalog Detail",
+              "Catalog Listing",
+              "Media Surface",
+              "Reservation Surface"
+            ],
+            "negativeCapabilityIds": [
+              "EXPLICITLY_PROHIBITED_CAPABILITY",
+              "EXPLICITLY_PROHIBITED_CAPABILITY",
+              "EXPLICITLY_PROHIBITED_CAPABILITY",
+              "EXPLICITLY_PROHIBITED_CAPABILITY",
+              "EXPLICITLY_PROHIBITED_CAPABILITY"
+            ],
+            "prohibitedSurfaceIntents": []
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-190",
+      "type": "CONFIGURE_ANALYTICS",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/analytics.yaml",
+      "details": {
+        "executiveDashboardRequired": true,
+        "kpis": [
+          {
+            "id": "KPI-RESERVATION-COUNT",
+            "sourceModule": "RESERVATION",
+            "semantic": "appointment volume"
+          }
+        ],
+        "charts": [
+          {
+            "id": "CHART-RESERVATION-TREND",
+            "sectionType": "TREND_CHART",
+            "metric": "COUNT_OVER_TIME",
+            "sourceModule": "RESERVATION",
+            "semantic": "appointment reservation trend"
+          },
+          {
+            "id": "CHART-RESERVATION-STATUS",
+            "sectionType": "DISTRIBUTION_CHART",
+            "metric": "STATUS_DISTRIBUTION",
+            "sourceModule": "RESERVATION",
+            "semantic": "appointment status distribution"
+          }
+        ],
+        "noFakeDatasets": true,
+        "hardcodedChartDatasets": 0
+      }
+    },
+    {
+      "operationId": "OP-191",
+      "type": "SEED_DEMO_DATA",
+      "status": "PASS",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/demo-data.yaml",
+      "details": {
+        "entities": [
+          {
+            "entityType": "User",
+            "targetCount": 6,
+            "variation": "status and category diversity"
+          },
+          {
+            "entityType": "宠物",
+            "targetCount": 6,
+            "variation": "customer-owned domain variation"
+          }
+        ],
+        "accounts": [
+          {
+            "role": "OWNER",
+            "displayName": "宠物主人",
+            "usernameConvention": "owner1",
+            "intendedLanding": "OWNER"
+          },
+          {
+            "role": "VET",
+            "displayName": "兽医",
+            "usernameConvention": "vet1",
+            "intendedLanding": "VET"
+          },
+          {
+            "role": "RECEPTION",
+            "displayName": "前台",
+            "usernameConvention": "reception1",
+            "intendedLanding": "RECEPTION"
+          },
+          {
+            "role": "ADMIN",
+            "displayName": "系统管理员",
+            "usernameConvention": "admin1",
+            "intendedLanding": "ADMIN"
+          }
+        ],
+        "analyticsHistoryRequired": true
+      }
+    },
+    {
+      "operationId": "OP-192",
+      "type": "ACQUIRE_DEMO_MEDIA",
+      "status": "FAIL",
+      "startedAt": "2026-08-25T05:58:27Z",
+      "finishedAt": "2026-08-25T05:58:27Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "demo-assets/media",
+      "error": {
+        "code": "EXECUTION_MEDIA_UNRESOLVED",
+        "message": "fixture media provider requires --media-fixture-dir"
+      }
+    }
+  ]
+}

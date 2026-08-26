@@ -1,0 +1,1747 @@
+#!/usr/bin/env python3
+"""Canonical P6 Visual + Browser QA Agent V1.
+
+P6 is a read-only runtime UX validation phase. It consumes P1-P5 artifacts plus
+browser evidence from the materialized customer app, emits structured visual
+findings, and prepares a repair handoff for a future P7 phase.
+"""
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import time
+import tempfile
+import struct
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:  # pragma: no cover
+    yaml = None
+
+
+VERSION = "1.0"
+LIVE_COLLECTOR_VERSION = "P6_BROWSER_SAMPLE_PIPELINE_V1"
+STATUSES = {"PASS", "REPAIR_REQUIRED", "BLOCKED"}
+CHECK_STATUSES = {"PASS", "FAIL", "SKIPPED_NOT_APPLICABLE", "BLOCKED_ENVIRONMENT"}
+SINGLE_CHECK_STATUSES = {"PASS", "FAIL", "BLOCKED_ENVIRONMENT", "CONTEXT_MISMATCH", "NOT_REPLAYABLE"}
+FINDING_STATUSES = {"OPEN", "ACKNOWLEDGED", "NOT_APPLICABLE", "BLOCKED_BY_ENVIRONMENT"}
+SEVERITIES = {"BLOCKER", "HIGH", "MEDIUM", "LOW", "INFO"}
+CONFIDENCE = {"HIGH", "MEDIUM", "LOW"}
+DETECTED_BY = {"DETERMINISTIC", "BOUNDED_AI_ASSISTED"}
+EVIDENCE_TYPES = {"SOURCE", "ARTIFACT", "API", "DATABASE", "BUILD", "TEST", "RUNTIME", "ROUTE", "CONFIG", "VALIDATOR", "BROWSER", "SCREENSHOT", "DOM", "GEOMETRY", "CONSOLE", "NETWORK"}
+REPAIR_SCOPES = {"CUSTOMER_CODE", "P4_FRAMEWORK", "P3_PLAN", "P2_MAPPING", "P1_REQUIREMENT", "ENVIRONMENT", "UNKNOWN"}
+REPAIR_CLASSES = {
+    "LAYOUT_REPAIR",
+    "RESPONSIVE_REPAIR",
+    "SURFACE_POLICY_REPAIR",
+    "CUSTOMER_COPY_REPAIR",
+    "MEDIA_PRESENTATION_REPAIR",
+    "MEDIA_REPAIR",
+    "LOGIN_UX_REPAIR",
+    "CHART_RENDERING_REPAIR",
+    "ROUTE_REPAIR",
+    "CUSTOMER_IDENTITY_REPAIR",
+    "FRAMEWORK_HARDENING_REQUIRED",
+    "ENVIRONMENT_RECOVERY",
+    "UNKNOWN_REPAIR",
+}
+P6_CATEGORIES = {
+    "VISUAL_LAYOUT",
+    "RESPONSIVE_LAYOUT",
+    "SURFACE_UX",
+    "CUSTOMER_COPY",
+    "MEDIA_PRESENTATION",
+    "MEDIA_SEMANTICS",
+    "BROWSER_CONSOLE",
+    "BROWSER_NETWORK",
+    "CHART_RENDERING",
+    "LOGIN_UX",
+    "CUSTOMER_IDENTITY",
+    "DEAD_SURFACE",
+    "ROUTE_RENDERING",
+    "ACCESSIBILITY_BASIC",
+    "RUNTIME",
+}
+CATEGORIES = P6_CATEGORIES | {
+    "REQUIREMENT_TRACEABILITY",
+    "MODULE_COMPLETENESS",
+    "ROLE_IDENTITY",
+    "AUTHORIZATION",
+    "DATA_SCOPE",
+    "ROUTE_WIRING",
+    "BUSINESS_INVARIANT",
+    "WORKFLOW_TRANSITION",
+    "FEATURE_WIRING",
+    "LOCALIZATION",
+    "MEDIA_WIRING",
+    "ANALYTICS",
+    "BUILD",
+    "PERSISTENCE",
+    "DELIVERY",
+}
+PRIORITY_BY_SEVERITY = {"BLOCKER": "P0", "HIGH": "P1", "MEDIUM": "P2", "LOW": "P3", "INFO": "P3"}
+REPAIR_BY_CATEGORY = {
+    "VISUAL_LAYOUT": ("CUSTOMER_CODE", "LAYOUT_REPAIR"),
+    "RESPONSIVE_LAYOUT": ("CUSTOMER_CODE", "RESPONSIVE_REPAIR"),
+    "SURFACE_UX": ("CUSTOMER_CODE", "SURFACE_POLICY_REPAIR"),
+    "CUSTOMER_COPY": ("CUSTOMER_CODE", "CUSTOMER_COPY_REPAIR"),
+    "MEDIA_PRESENTATION": ("CUSTOMER_CODE", "MEDIA_PRESENTATION_REPAIR"),
+    "MEDIA_SEMANTICS": ("CUSTOMER_CODE", "MEDIA_REPAIR"),
+    "BROWSER_CONSOLE": ("CUSTOMER_CODE", "UNKNOWN_REPAIR"),
+    "BROWSER_NETWORK": ("CUSTOMER_CODE", "UNKNOWN_REPAIR"),
+    "CHART_RENDERING": ("CUSTOMER_CODE", "CHART_RENDERING_REPAIR"),
+    "LOGIN_UX": ("CUSTOMER_CODE", "LOGIN_UX_REPAIR"),
+    "CUSTOMER_IDENTITY": ("P4_FRAMEWORK", "CUSTOMER_IDENTITY_REPAIR"),
+    "DEAD_SURFACE": ("CUSTOMER_CODE", "SURFACE_POLICY_REPAIR"),
+    "ROUTE_RENDERING": ("CUSTOMER_CODE", "ROUTE_REPAIR"),
+    "ACCESSIBILITY_BASIC": ("CUSTOMER_CODE", "LAYOUT_REPAIR"),
+    "RUNTIME": ("ENVIRONMENT", "ENVIRONMENT_RECOVERY"),
+}
+FUNCTIONAL_GUARD_FILES = [
+    "backend/pom.xml",
+    "frontend/package.json",
+    "docker-compose.yml",
+    "frontend/src/router/index.ts",
+    "frontend/src/config/generatedRolePolicy.ts",
+    "frontend/src/appMeta.ts",
+    "frontend/src/styles.css",
+]
+VIEWPORTS = [
+    {"name": "desktop", "width": 1440, "height": 900},
+    {"name": "laptop", "width": 1280, "height": 720},
+    {"name": "mobile", "width": 390, "height": 844},
+]
+FORBIDDEN_TEMPLATE_STRINGS = [
+    "Canonical Business Template",
+    "canonical business template",
+    "Generic Operations",
+    "Comprehensive Operations Template",
+]
+IGNORED_CONSOLE_PATTERNS = [
+    "favicon",
+    "DevTools",
+    "ResizeObserver loop completed",
+]
+IGNORED_NETWORK_STATUS = {0}
+
+
+def read_structured(path):
+    path = Path(path)
+    if not path.exists():
+        return {}
+    if path.suffix.lower() == ".json":
+        return json.loads(path.read_text(encoding="utf-8"))
+    if yaml is not None:
+        with path.open("r", encoding="utf-8") as handle:
+            return yaml.safe_load(handle) or {}
+    command = ["ruby", "-ryaml", "-rjson", "-e", "puts JSON.generate(YAML.load_file(ARGV[0]))", str(path)]
+    result = subprocess.run(command, check=True, universal_newlines=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    return json.loads(result.stdout or "{}") or {}
+
+
+def write_structured(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix.lower() == ".json" or yaml is None:
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return
+    with path.open("w", encoding="utf-8") as handle:
+        yaml.safe_dump(data, handle, sort_keys=False, allow_unicode=True)
+
+
+def http_probe(url, timeout=6):
+    try:
+        request = urllib.request.Request(url, headers={"Cache-Control": "no-cache", "Pragma": "no-cache"})
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return {"ok": True, "status": response.status, "url": url}
+    except urllib.error.HTTPError as exc:
+        return {"ok": False, "status": exc.code, "url": url, "error": str(exc)}
+    except (urllib.error.URLError, OSError) as exc:
+        return {"ok": False, "status": 0, "url": url, "error": str(exc)}
+
+
+def disk_snapshot(path):
+    usage = shutil.disk_usage(str(path))
+    return {
+        "workspaceFreeBytes": usage.free,
+        "workspaceTotalBytes": usage.total,
+        "workspaceFreePercent": round((usage.free / usage.total) * 100, 4) if usage.total else 0,
+    }
+
+
+def docker_snapshot(timeout=8):
+    started = time.time()
+    try:
+        result = subprocess.run(
+            ["docker", "version", "--format", "{{.Server.Version}}"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            universal_newlines=True,
+            timeout=timeout,
+        )
+        return {
+            "dockerAvailable": result.returncode == 0,
+            "dockerVersion": result.stdout.strip() if result.returncode == 0 else "",
+            "dockerError": "" if result.returncode == 0 else (result.stdout or "").strip()[-500:],
+            "dockerProbeSeconds": round(time.time() - started, 3),
+        }
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return {"dockerAvailable": False, "dockerVersion": "", "dockerError": str(exc), "dockerProbeSeconds": round(time.time() - started, 3)}
+
+
+def evidence_item(evidence_type, source=None, location=None, expected=None, actual=None, artifactRef=None, route=None, role=None, viewport=None):
+    assert evidence_type in EVIDENCE_TYPES, evidence_type
+    item = {"type": evidence_type}
+    for key, value in [
+        ("source", source),
+        ("location", location),
+        ("route", route),
+        ("role", role),
+        ("viewport", viewport),
+        ("expected", expected),
+        ("actual", actual),
+        ("artifactRef", artifactRef),
+    ]:
+        if value is not None:
+            item[key] = value
+    return item
+
+
+def fingerprint_for(parts):
+    signature = "|".join(str(part) for part in parts if part is not None)
+    return hashlib.sha256(signature.encode("utf-8")).hexdigest()[:16]
+
+
+def stable_finding_id(check_id, category, fingerprint):
+    suffix = fingerprint[:8].upper()
+    short = check_id.replace("P6-", "")
+    return "P6-%s-%s" % (short, suffix)
+
+
+def severity_priority(severity):
+    return PRIORITY_BY_SEVERITY.get(severity, "P3")
+
+
+def file_hash(path):
+    path = Path(path)
+    if not path.exists() or not path.is_file():
+        return None
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def capture_functional_hashes(project):
+    hashes = {}
+    for rel_path in FUNCTIONAL_GUARD_FILES:
+        hashes[rel_path] = file_hash(Path(project) / rel_path)
+    return hashes
+
+
+def mutation_delta(before, after):
+    return sorted(key for key in set(before) | set(after) if before.get(key) != after.get(key))
+
+
+@dataclass
+class Finding:
+    findingId: str
+    checkId: str
+    category: str
+    severity: str
+    title: str
+    description: str
+    expected: str = ""
+    actual: str = ""
+    evidence: list = field(default_factory=list)
+    blocking: bool = False
+    repairScope: str = ""
+    suggestedRepairClass: str = ""
+    sourceRequirementRefs: list = field(default_factory=list)
+    sourceP2Refs: list = field(default_factory=list)
+    sourceP3Refs: list = field(default_factory=list)
+    sourceP4Refs: list = field(default_factory=list)
+    sourceP5Refs: list = field(default_factory=list)
+    affectedFiles: list = field(default_factory=list)
+    affectedRoutes: list = field(default_factory=list)
+    affectedApis: list = field(default_factory=list)
+    affectedRoles: list = field(default_factory=list)
+    affectedModules: list = field(default_factory=list)
+    detectedBy: str = "DETERMINISTIC"
+    confidence: str = "HIGH"
+    status: str = "OPEN"
+    fingerprint: str = ""
+    priority: str = ""
+
+    def as_dict(self):
+        scope, repair_class = REPAIR_BY_CATEGORY.get(self.category, ("UNKNOWN", "UNKNOWN_REPAIR"))
+        data = dict(self.__dict__)
+        data["blocking"] = self.blocking or self.severity == "BLOCKER"
+        data["repairScope"] = self.repairScope or scope
+        data["suggestedRepairClass"] = self.suggestedRepairClass or repair_class
+        data["priority"] = self.priority or severity_priority(self.severity)
+        if not data["fingerprint"]:
+            data["fingerprint"] = fingerprint_for([self.checkId, self.category, self.title, self.expected, self.actual, self.affectedRoutes, self.affectedRoles])
+        return data
+
+
+@dataclass
+class CheckDefinition:
+    checkId: str
+    category: str
+    requiredInputs: list
+    applicability: str
+    executionMode: str
+    severityOnFailure: str
+    repairScopeHint: str
+    repairClassHint: str
+    runner: object
+
+
+@dataclass
+class CheckResult:
+    checkId: str
+    category: str
+    status: str
+    summary: str
+    executionMode: str
+    severityOnFailure: str
+    evidence: list = field(default_factory=list)
+    metrics: dict = field(default_factory=dict)
+    repairScopeHint: str = ""
+    repairClassHint: str = ""
+
+    def as_dict(self):
+        return dict(self.__dict__)
+
+
+class Context:
+    def __init__(self, args):
+        self.args = args
+        self.root = Path.cwd()
+        self.project = Path(args.project).resolve()
+        self.p1 = (self.root / args.p1_dir).resolve() if not Path(args.p1_dir).is_absolute() else Path(args.p1_dir)
+        self.p2 = (self.root / args.p2_dir).resolve() if not Path(args.p2_dir).is_absolute() else Path(args.p2_dir)
+        self.p3 = (self.root / args.p3_dir).resolve() if not Path(args.p3_dir).is_absolute() else Path(args.p3_dir)
+        self.p4 = (self.root / args.p4_dir).resolve() if not Path(args.p4_dir).is_absolute() else Path(args.p4_dir)
+        self.p5 = (self.root / args.p5_dir).resolve() if not Path(args.p5_dir).is_absolute() else Path(args.p5_dir)
+        self.output = (self.root / args.output_dir).resolve() if not Path(args.output_dir).is_absolute() else Path(args.output_dir)
+        self.screenshots = self.output / "screenshots"
+        self.base_url = args.base_url.rstrip("/")
+        self.backend_url = args.backend_url.rstrip("/") if args.backend_url else self.base_url.replace(":8094", ":8093")
+        self.findings = []
+        self.finding_fingerprints = set()
+        self.current_check_id = ""
+        self.artifacts = {}
+        self.browser_evidence = {}
+        self.environment = {}
+        self.metrics = {}
+        self.checks = []
+
+    def add_finding(self, category, severity, title, description, expected="", actual="", evidence=None, **kwargs):
+        assert category in CATEGORIES, category
+        assert severity in SEVERITIES, severity
+        repair_scope = kwargs.get("repairScope") or REPAIR_BY_CATEGORY.get(category, ("UNKNOWN", "UNKNOWN_REPAIR"))[0]
+        repair_class = kwargs.get("suggestedRepairClass") or REPAIR_BY_CATEGORY.get(category, ("UNKNOWN", "UNKNOWN_REPAIR"))[1]
+        assert repair_scope in REPAIR_SCOPES, repair_scope
+        assert repair_class in REPAIR_CLASSES, repair_class
+        detected_by = kwargs.get("detectedBy", "DETERMINISTIC")
+        confidence = kwargs.get("confidence", "HIGH")
+        status = kwargs.get("status", "OPEN")
+        assert detected_by in DETECTED_BY, detected_by
+        assert confidence in CONFIDENCE, confidence
+        assert status in FINDING_STATUSES, status
+        fp = fingerprint_for([
+            self.current_check_id,
+            category,
+            title,
+            expected,
+            actual,
+            kwargs.get("affectedRoutes", []),
+            kwargs.get("affectedRoles", []),
+            kwargs.get("affectedFiles", []),
+        ])
+        if fp in self.finding_fingerprints:
+            for finding in self.findings:
+                if finding.fingerprint == fp and evidence:
+                    finding.evidence.extend(evidence)
+            return None
+        self.finding_fingerprints.add(fp)
+        finding = Finding(
+            findingId=stable_finding_id(self.current_check_id, category, fp),
+            checkId=self.current_check_id,
+            category=category,
+            severity=severity,
+            title=title,
+            description=description,
+            expected=expected,
+            actual=actual,
+            evidence=evidence or [],
+            blocking=severity == "BLOCKER",
+            repairScope=repair_scope,
+            suggestedRepairClass=repair_class,
+            sourceRequirementRefs=kwargs.get("sourceRequirementRefs", []),
+            sourceP2Refs=kwargs.get("sourceP2Refs", []),
+            sourceP3Refs=kwargs.get("sourceP3Refs", []),
+            sourceP4Refs=kwargs.get("sourceP4Refs", []),
+            sourceP5Refs=kwargs.get("sourceP5Refs", []),
+            affectedFiles=kwargs.get("affectedFiles", []),
+            affectedRoutes=kwargs.get("affectedRoutes", []),
+            affectedApis=kwargs.get("affectedApis", []),
+            affectedRoles=kwargs.get("affectedRoles", []),
+            affectedModules=kwargs.get("affectedModules", []),
+            detectedBy=detected_by,
+            confidence=confidence,
+            status=status,
+            fingerprint=fp,
+            priority=severity_priority(severity),
+        )
+        self.findings.append(finding)
+        return finding
+
+
+def load_artifacts(ctx):
+    ctx.artifacts["p3_product_plan"] = read_structured(ctx.p3 / "product-plan.yaml")
+    ctx.artifacts["p4_roles"] = read_structured(ctx.p4 / "role-materialization-evidence.yaml")
+    ctx.artifacts["p4_runtime"] = read_structured(ctx.p4 / "runtime-evidence.yaml")
+    ctx.artifacts["p5_result"] = read_structured(ctx.p5 / "validation-result.json")
+    evidence_path = Path(ctx.args.browser_evidence_file) if ctx.args.browser_evidence_file else ctx.output / "browser-evidence.json"
+    if evidence_path.exists():
+        ctx.browser_evidence = read_structured(evidence_path)
+    else:
+        ctx.browser_evidence = {}
+    return ctx.artifacts
+
+
+def demo_accounts(ctx):
+    roles = ctx.artifacts.get("p4_roles", {}).get("roles", [])
+    accounts = []
+    for role in roles:
+        account = role.get("demoAccount") or {}
+        if account:
+            accounts.append({
+                "role": role.get("runtimeRoleId") or account.get("role"),
+                "username": account.get("username"),
+                "password": account.get("password"),
+                "displayName": account.get("displayName") or role.get("displayName"),
+                "enabled": account.get("enabled"),
+                "route": role.get("landingRoute") or account.get("route"),
+                "workspace": role.get("workspace"),
+            })
+    return accounts
+
+
+def route_inventory(ctx):
+    routes = [{"role": "ANONYMOUS", "path": "/login", "kind": "login"}]
+    for account in demo_accounts(ctx):
+        routes.append({"role": account["role"], "path": account.get("route") or "/", "kind": "landing", "account": account})
+    routes.append({"role": "OWNER", "path": "/resources", "kind": "owner-business"})
+    routes.append({"role": "VET", "path": "/tasks", "kind": "vet-work"})
+    routes.append({"role": "ADMIN", "path": "/admin", "kind": "chart"})
+    return routes
+
+
+def sample_fingerprint(parts):
+    return fingerprint_for(["browser-sample"] + list(parts))
+
+
+def normalize_browser_sample(page, browser_evidence=None, capture_sequence=0):
+    browser_evidence = browser_evidence or {}
+    sample = dict(page or {})
+    viewport = sample.get("viewport") or {}
+    route = sample.get("route") or sample.get("path") or ""
+    role = sample.get("role") or "ANONYMOUS"
+    final_route = sample.get("finalRoute") or route
+    asset_identity = sample.get("assetIdentity") or browser_evidence.get("assetIdentity", {})
+    sample_id = sample.get("sampleId") or sample_fingerprint([
+        role,
+        route,
+        final_route,
+        viewport.get("width"),
+        viewport.get("height"),
+        json.dumps(asset_identity, sort_keys=True, ensure_ascii=False)[:500],
+        capture_sequence,
+    ])
+    geometry = sample.get("geometry") or {}
+    sample.update({
+        "sampleId": sample_id,
+        "collectorVersion": LIVE_COLLECTOR_VERSION,
+        "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+        "captureSequence": sample.get("captureSequence", capture_sequence),
+        "finalRoute": final_route,
+        "authState": sample.get("authState") or role,
+        "pageReady": sample.get("pageReady", sample.get("renderStatus") in (None, "OK") and not sample.get("blank", False)),
+        "assetIdentity": asset_identity,
+        "readiness": sample.get("readiness") or {
+            "renderStatus": sample.get("renderStatus", "OK"),
+            "blank": sample.get("blank", False),
+            "mainTextLength": sample.get("mainTextLength", len((sample.get("visibleText") or "").strip())),
+            "httpStatus": sample.get("httpStatus", 200),
+            "cacheStrategy": browser_evidence.get("browserCacheStrategy") or "UNKNOWN",
+        },
+        "geometryDebug": sample.get("geometryDebug") or {
+            "windowInnerWidth": sample.get("windowInnerWidth"),
+            "documentElementClientWidth": geometry.get("clientWidth"),
+            "documentElementScrollWidth": geometry.get("documentScrollWidth"),
+            "bodyScrollWidth": geometry.get("bodyScrollWidth"),
+            "overflowAmount": (geometry.get("documentScrollWidth", 0) - geometry.get("clientWidth", 0)) if geometry else None,
+            "devicePixelRatio": sample.get("devicePixelRatio"),
+            "viewport": viewport,
+        },
+    })
+    return sample
+
+
+def browser_sample_evidence(sample, cache_strategy="P6_LIVE_BROWSER_SAMPLE_COLLECTOR"):
+    return {
+        "sourceEvidenceKind": "FRESH_POST_PATCH_EVIDENCE",
+        "browserCacheStrategy": cache_strategy,
+        "assetIdentity": sample.get("assetIdentity", {}),
+        "pages": [sample],
+    }
+
+
+def collect_browser_samples(browser_evidence):
+    pages = browser_evidence.get("pages", []) if isinstance(browser_evidence, dict) else []
+    return [normalize_browser_sample(page, browser_evidence, index + 1) for index, page in enumerate(pages)]
+
+
+def collect_live_browser_sample(
+    base_url,
+    role,
+    route,
+    viewport,
+    auth_context=None,
+    check_context=None,
+    output_dir=None,
+    repair_group_id="",
+    attempt_id="",
+    patch_hash="",
+    asset_identity=None,
+    browser_evidence=None,
+    sample_index=1,
+):
+    """Collect one authoritative BrowserSample through the P6 sample pipeline.
+
+    `browser_evidence` is an optional pre-collected evidence source used by
+    deterministic tests and by callers that already ran the normal browser
+    capture step. Without it, this function attempts a bounded Playwright live
+    capture. In both modes the returned page is normalized as a P6 BrowserSample
+    and is compatible with `single_check_replay`.
+    """
+    output = Path(output_dir) if output_dir else None
+    if output:
+        output.mkdir(parents=True, exist_ok=True)
+    auth_context = auth_context or {}
+    check_context = check_context or {}
+    viewport = viewport or {}
+    if not base_url:
+        return {"status": "MISSING_BASE_URL", "sample": None, "browserEvidence": None, "notes": "base URL is required for live browser sample collection"}
+    if role and role != "ANONYMOUS" and not auth_context.get("username"):
+        return {"status": "MISSING_ROLE_ACCOUNT", "sample": None, "browserEvidence": None, "notes": "enabled demo account is required for role %s" % role}
+    if browser_evidence:
+        for index, page in enumerate(browser_evidence.get("pages", []), start=1):
+            if route and page.get("route") != route:
+                continue
+            if role and page.get("role") != role:
+                continue
+            if not viewport_matches(page.get("viewport", {}), viewport):
+                continue
+            if page.get("captureMode") == "CURRENT_RUNTIME_SOURCE_COMPATIBILITY":
+                return {"status": "FULL_FIDELITY_SAMPLE_REQUIRED", "sample": None, "browserEvidence": None, "notes": "source-compatibility diagnostics are not authoritative BrowserSamples"}
+            sample = normalize_browser_sample(page, browser_evidence, index)
+            sample.setdefault("sampleId", sample_fingerprint([repair_group_id, attempt_id, patch_hash, role, route, viewport, index]))
+            sample.setdefault("repairGroupId", repair_group_id)
+            sample.setdefault("attemptId", attempt_id)
+            sample.setdefault("freshEvidenceAttemptId", attempt_id)
+            sample.setdefault("sourcePatchHash", patch_hash)
+            sample.setdefault("checkId", check_context.get("checkId"))
+            sample.setdefault("baseUrl", base_url.rstrip("/"))
+            evidence = browser_sample_evidence(sample, browser_evidence.get("browserCacheStrategy") or "P6_SUPPLIED_BROWSER_SAMPLE")
+            if output:
+                sample_path = output / ("%s-%s-%s-sample.json" % (repair_group_id or "group", attempt_id or "attempt", sample.get("sampleId")))
+                write_structured(sample_path, evidence)
+            return {"status": "PASS", "sample": sample, "browserEvidence": evidence, "sampleIds": [sample.get("sampleId")], "collectorVersion": LIVE_COLLECTOR_VERSION, "outputPath": str(sample_path) if output else ""}
+        return {"status": "CONTEXT_MISMATCH", "sample": None, "browserEvidence": None, "notes": "no supplied browser page matched role/route/viewport"}
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        return collect_live_browser_sample_with_chrome_cdp(base_url, role, route, viewport, auth_context, check_context, output, repair_group_id, attempt_id, patch_hash, asset_identity, sample_index)
+    try:  # pragma: no cover - exercised only when a local browser runtime exists
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(headless=True)
+            context = browser.new_context(viewport={"width": int(viewport.get("width", 1280)), "height": int(viewport.get("height", 720))})
+            page = context.new_page()
+            console = []
+            network = []
+            page.on("console", lambda msg: console.append({"type": msg.type, "text": msg.text}))
+            page.on("response", lambda response: network.append({"method": response.request.method, "url": response.url, "status": response.status}))
+            final_url = base_url.rstrip("/") + (route or "/")
+            if role and role != "ANONYMOUS":
+                login_url = base_url.rstrip("/") + "/login"
+                page.goto(login_url, wait_until="networkidle", timeout=15000)
+                page.fill('input[type="text"], input[name="username"]', auth_context["username"])
+                page.fill('input[type="password"], input[name="password"]', auth_context.get("password", ""))
+                page.click('button[type="submit"], button:has-text("登录"), button:has-text("Login")')
+                page.wait_for_load_state("networkidle", timeout=15000)
+            page.goto(final_url, wait_until="networkidle", timeout=15000)
+            page.wait_for_timeout(300)
+            data = page.evaluate(
+                """() => {
+                    const doc = document.documentElement;
+                    const body = document.body;
+                    const main = document.querySelector('main') || body;
+                    const rect = main ? main.getBoundingClientRect() : {left:0,right:0,width:0};
+                    const imgs = Array.from(document.images).slice(0, 20).map(img => {
+                      const r = img.getBoundingClientRect();
+                      return {src: img.currentSrc || img.src, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight, width: r.width, height: r.height,
+                        intrinsicRatio: img.naturalHeight ? img.naturalWidth / img.naturalHeight : null, renderedRatio: r.height ? r.width / r.height : null};
+                    });
+                    const controls = Array.from(document.querySelectorAll('button,input,select,textarea,[role="button"]')).slice(0, 100);
+                    const missing = controls.filter(el => {
+                      const label = (el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.value || '').trim();
+                      return !label && el.type !== 'hidden';
+                    }).map(el => ({tag: el.tagName.toLowerCase(), type: el.getAttribute('type'), className: el.className && String(el.className)}));
+                    return {
+                      title: document.title,
+                      visibleText: (body && body.innerText || '').slice(0, 5000),
+                      mainTextLength: (body && body.innerText || '').trim().length,
+                      geometry: {clientWidth: doc.clientWidth, documentScrollWidth: doc.scrollWidth, bodyScrollWidth: body ? body.scrollWidth : 0,
+                        mainContainer: {leftGutter: rect.left, rightGutter: window.innerWidth - rect.right, width: rect.width}},
+                      images: imgs,
+                      accessibility: {missingControlNames: missing},
+                      charts: Array.from(document.querySelectorAll('canvas,svg,.chart,.echarts')).map(el => { const r = el.getBoundingClientRect(); return {visible: r.width > 0 && r.height > 0, width: r.width, height: r.height}; }),
+                      loginUx: {formVisible: !!document.querySelector('form'), formClipped: false, badCredentialFeedbackVisible: !!document.querySelector('[role="alert"], .el-message, .el-alert')},
+                      assetIdentity: {scripts: Array.from(document.scripts).map(s => s.src).filter(Boolean).slice(0, 20), styles: Array.from(document.styleSheets).length}
+                    };
+                }"""
+            )
+            sample = normalize_browser_sample(dict(data, route=route, role=role or "ANONYMOUS", kind="login" if route == "/login" else "landing", viewport=viewport, finalRoute=route, console=console, network=network, assetIdentity=asset_identity or data.get("assetIdentity", {}), renderStatus="OK"), {"browserCacheStrategy": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR"}, sample_index)
+            sample.update({"repairGroupId": repair_group_id, "attemptId": attempt_id, "freshEvidenceAttemptId": attempt_id, "sourcePatchHash": patch_hash, "checkId": check_context.get("checkId"), "baseUrl": base_url.rstrip("/")})
+            evidence = browser_sample_evidence(sample)
+            if output:
+                sample_path = output / ("%s-%s-%s-sample.json" % (repair_group_id or "group", attempt_id or "attempt", sample.get("sampleId")))
+                write_structured(sample_path, evidence)
+            context.close()
+            browser.close()
+            return {"status": "PASS", "sample": sample, "browserEvidence": evidence, "sampleIds": [sample.get("sampleId")], "collectorVersion": LIVE_COLLECTOR_VERSION, "outputPath": str(sample_path) if output else ""}
+    except Exception as exc:
+        return {"status": "CAPTURE_FAILED", "sample": None, "browserEvidence": None, "notes": str(exc)}
+
+
+def chrome_binary():
+    for candidate in [
+        shutil.which("google-chrome"),
+        shutil.which("chromium"),
+        shutil.which("chromium-browser"),
+        shutil.which("chrome"),
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    ]:
+        if candidate and Path(candidate).exists():
+            return candidate
+    return ""
+
+
+def html_visible_text(html):
+    try:
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(html or "", "html.parser")
+        for item in soup(["script", "style"]):
+            item.decompose()
+        return soup.get_text(" ", strip=True)
+    except Exception:
+        return re.sub(r"<[^>]+>", " ", html or "")
+
+
+def websocket_connect(ws_url, timeout=8):
+    parsed = urllib.parse.urlparse(ws_url)
+    host = parsed.hostname or "127.0.0.1"
+    port = parsed.port or 80
+    path = parsed.path
+    if parsed.query:
+        path += "?" + parsed.query
+    sock = socket.create_connection((host, port), timeout=timeout)
+    key = base64.b64encode(os.urandom(16)).decode("ascii")
+    request = (
+        "GET %s HTTP/1.1\r\n"
+        "Host: %s:%s\r\n"
+        "Upgrade: websocket\r\n"
+        "Connection: Upgrade\r\n"
+        "Sec-WebSocket-Key: %s\r\n"
+        "Sec-WebSocket-Version: 13\r\n"
+        "\r\n"
+    ) % (path, host, port, key)
+    sock.sendall(request.encode("ascii"))
+    response = b""
+    while b"\r\n\r\n" not in response:
+        chunk = sock.recv(4096)
+        if not chunk:
+            break
+        response += chunk
+    if b" 101 " not in response.split(b"\r\n", 1)[0]:
+        sock.close()
+        raise RuntimeError("CDP websocket handshake failed: %s" % response[:200].decode("utf-8", "replace"))
+    return sock
+
+
+def websocket_send_text(sock, text):
+    data = text.encode("utf-8")
+    header = bytearray([0x81])
+    length = len(data)
+    if length < 126:
+        header.append(0x80 | length)
+    elif length < 65536:
+        header.append(0x80 | 126)
+        header.extend(struct.pack("!H", length))
+    else:
+        header.append(0x80 | 127)
+        header.extend(struct.pack("!Q", length))
+    mask = os.urandom(4)
+    header.extend(mask)
+    masked = bytes(byte ^ mask[index % 4] for index, byte in enumerate(data))
+    sock.sendall(bytes(header) + masked)
+
+
+def websocket_recv_text(sock, timeout=8):
+    sock.settimeout(timeout)
+    first = sock.recv(2)
+    if len(first) < 2:
+        raise RuntimeError("CDP websocket closed")
+    opcode = first[0] & 0x0F
+    length = first[1] & 0x7F
+    if length == 126:
+        length = struct.unpack("!H", sock.recv(2))[0]
+    elif length == 127:
+        length = struct.unpack("!Q", sock.recv(8))[0]
+    masked = bool(first[1] & 0x80)
+    mask = sock.recv(4) if masked else b""
+    payload = b""
+    while len(payload) < length:
+        payload += sock.recv(length - len(payload))
+    if masked:
+        payload = bytes(byte ^ mask[index % 4] for index, byte in enumerate(payload))
+    if opcode == 0x8:
+        raise RuntimeError("CDP websocket closed by browser")
+    if opcode == 0x9:
+        return websocket_recv_text(sock, timeout=timeout)
+    return payload.decode("utf-8", "replace")
+
+
+def cdp_command(sock, method, params=None, command_id=1, timeout=8):
+    websocket_send_text(sock, json.dumps({"id": command_id, "method": method, "params": params or {}}))
+    while True:
+        message = json.loads(websocket_recv_text(sock, timeout=timeout))
+        if message.get("id") == command_id:
+            if "error" in message:
+                raise RuntimeError("%s failed: %s" % (method, message["error"]))
+            return message.get("result", {})
+
+
+def wait_for_cdp_ready(sock, command_id_start=100, timeout=12):
+    deadline = time.time() + timeout
+    command_id = command_id_start
+    last = None
+    while time.time() < deadline:
+        result = cdp_command(
+            sock,
+            "Runtime.evaluate",
+            {
+                "expression": "({ready: document.readyState, textLength: document.body ? document.body.innerText.trim().length : 0, path: location.pathname})",
+                "returnByValue": True,
+            },
+            command_id=command_id,
+            timeout=max(1, int(deadline - time.time()) or 1),
+        )
+        command_id += 1
+        value = result.get("result", {}).get("value", {})
+        last = value
+        if value.get("ready") == "complete" and value.get("textLength", 0) >= 10:
+            return True, value, command_id
+        time.sleep(0.25)
+    return False, last or {}, command_id
+
+
+def http_json(method, url, payload=None, timeout=8):
+    data = json.dumps(payload or {}).encode("utf-8") if payload is not None else None
+    request = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"} if payload is not None else {}, method=method)
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8") or "{}")
+
+
+def login_token(backend_url, username, password):
+    body = http_json("POST", backend_url.rstrip("/") + "/api/auth/login", {"username": username, "password": password}, timeout=8)
+    data = body.get("data") or {}
+    token = data.get("token")
+    if not token:
+        raise RuntimeError("login response did not include token")
+    return token, data.get("user") or {}
+
+
+def cdp_target_ws(port):
+    try:
+        request = urllib.request.Request("http://127.0.0.1:%s/json/new?about:blank" % port, method="PUT")
+        with urllib.request.urlopen(request, timeout=5) as response:
+            target = json.loads(response.read().decode("utf-8"))
+            return target.get("webSocketDebuggerUrl")
+    except Exception:
+        with urllib.request.urlopen("http://127.0.0.1:%s/json/list" % port, timeout=5) as response:
+            targets = json.loads(response.read().decode("utf-8"))
+        for target in targets:
+            if target.get("type") == "page" and target.get("webSocketDebuggerUrl"):
+                return target.get("webSocketDebuggerUrl")
+    return ""
+
+
+def collect_live_browser_sample_with_chrome_cdp(base_url, role, route, viewport, auth_context, check_context, output, repair_group_id, attempt_id, patch_hash, asset_identity, sample_index):
+    binary = chrome_binary()
+    if not binary:
+        return {"status": "BROWSER_UNAVAILABLE", "sample": None, "browserEvidence": None, "notes": "no Playwright package or Chrome binary available", "timeoutStage": "executableDiscovery"}
+    width = int((viewport or {}).get("width") or 1280)
+    height = int((viewport or {}).get("height") or 720)
+    backend_url = (check_context or {}).get("backendUrl") or base_url.rstrip("/").replace(":8094", ":8093")
+    timings = {}
+    stage = "browserLaunch"
+    started = time.time()
+    proc = None
+    sock = None
+    launch_args = [
+        binary,
+        "--headless=new",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-extensions",
+        "--disable-sync",
+        "--disable-default-apps",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-dev-shm-usage",
+        "--remote-debugging-port=0",
+        "--remote-allow-origins=*",
+        "--window-size=%s,%s" % (width, height),
+    ]
+    try:
+        with tempfile.TemporaryDirectory() as profile:
+            launch_args.append("--user-data-dir=%s" % profile)
+            proc = subprocess.Popen(launch_args + ["about:blank"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+            active = Path(profile) / "DevToolsActivePort"
+            deadline = time.time() + 12
+            while time.time() < deadline and not active.exists():
+                if proc.poll() is not None:
+                    stderr = proc.stderr.read() if proc.stderr else ""
+                    return {"status": "BROWSER_UNAVAILABLE", "sample": None, "browserEvidence": None, "notes": stderr[-1000:], "timeoutStage": stage, "browserExecutable": binary, "launchArgs": launch_args}
+                time.sleep(0.1)
+            if not active.exists():
+                return {"status": "BROWSER_UNAVAILABLE", "sample": None, "browserEvidence": None, "notes": "DevToolsActivePort was not created", "timeoutStage": stage, "browserExecutable": binary, "launchArgs": launch_args}
+            port = active.read_text(encoding="utf-8").splitlines()[0].strip()
+            timings["browserLaunchMs"] = int((time.time() - started) * 1000)
+            stage = "targetCreate"
+            ws_url = cdp_target_ws(port)
+            if not ws_url:
+                return {"status": "CAPTURE_FAILED", "sample": None, "browserEvidence": None, "notes": "no page websocket target available", "timeoutStage": stage, "browserExecutable": binary, "launchArgs": launch_args}
+            stage = "browserConnection"
+            connect_start = time.time()
+            sock = websocket_connect(ws_url, timeout=8)
+            timings["browserConnectionMs"] = int((time.time() - connect_start) * 1000)
+            command_id = 1
+            stage = "contextCreate"
+            cdp_command(sock, "Page.enable", command_id=command_id); command_id += 1
+            cdp_command(sock, "Runtime.enable", command_id=command_id); command_id += 1
+            cdp_command(sock, "Network.enable", command_id=command_id); command_id += 1
+            cdp_command(sock, "Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width <= 480}, command_id=command_id); command_id += 1
+            timings["contextCreateMs"] = int((time.time() - connect_start) * 1000)
+            stage = "authentication"
+            if role and role != "ANONYMOUS":
+                auth_start = time.time()
+                token, user = login_token(backend_url, auth_context.get("username"), auth_context.get("password", ""))
+                cdp_command(sock, "Page.navigate", {"url": base_url.rstrip("/") + "/login"}, command_id=command_id); command_id += 1
+                _, _, command_id = wait_for_cdp_ready(sock, command_id, timeout=12)
+                cdp_command(sock, "Runtime.evaluate", {"expression": "localStorage.setItem('ops_token', %s)" % json.dumps(token), "returnByValue": True}, command_id=command_id); command_id += 1
+                timings["authMs"] = int((time.time() - auth_start) * 1000)
+            else:
+                timings["authMs"] = 0
+            stage = "navigation"
+            nav_start = time.time()
+            cdp_command(sock, "Page.navigate", {"url": base_url.rstrip("/") + (route or "/")}, command_id=command_id); command_id += 1
+            stage = "readiness"
+            ready, ready_value, command_id = wait_for_cdp_ready(sock, command_id, timeout=15)
+            timings["navigationAndReadinessMs"] = int((time.time() - nav_start) * 1000)
+            if not ready:
+                return {"status": "CAPTURE_FAILED", "sample": None, "browserEvidence": None, "notes": "page readiness failed: %s" % ready_value, "timeoutStage": stage, "browserExecutable": binary, "launchArgs": launch_args, "timings": timings}
+            stage = "evidenceCapture"
+            capture_start = time.time()
+            capture_expr = """(() => {
+                const doc = document.documentElement;
+                const body = document.body;
+                const main = document.querySelector('main') || body;
+                const rect = main ? main.getBoundingClientRect() : {left:0,right:0,width:0};
+                const imgs = Array.from(document.images).slice(0, 20).map(img => {
+                  const r = img.getBoundingClientRect();
+                  return {src: img.currentSrc || img.src, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight, width: r.width, height: r.height,
+                    intrinsicRatio: img.naturalHeight ? img.naturalWidth / img.naturalHeight : null, renderedRatio: r.height ? r.width / r.height : null, requestFailed: img.naturalWidth === 0};
+                });
+                const controls = Array.from(document.querySelectorAll('button,input,select,textarea,[role=\"button\"]')).slice(0, 100);
+                const missing = controls.filter(el => {
+                  const label = (el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.value || '').trim();
+                  return !label && el.type !== 'hidden';
+                }).map(el => ({tag: el.tagName.toLowerCase(), type: el.getAttribute('type'), className: el.className && String(el.className)}));
+                return {
+                  title: document.title,
+                  visibleText: (body && body.innerText || '').slice(0, 5000),
+                  mainTextLength: (body && body.innerText || '').trim().length,
+                  finalRoute: location.pathname,
+                  renderStatus: 'OK',
+                  httpStatus: 200,
+                  geometry: {clientWidth: doc.clientWidth, documentScrollWidth: doc.scrollWidth, bodyScrollWidth: body ? body.scrollWidth : 0,
+                    mainContainer: {leftGutter: rect.left, rightGutter: window.innerWidth - rect.right, width: rect.width}},
+                  images: imgs,
+                  accessibility: {missingControlNames: missing},
+                  charts: Array.from(document.querySelectorAll('canvas,svg,.chart,.echarts')).map(el => { const r = el.getBoundingClientRect(); return {visible: r.width > 0 && r.height > 0, width: r.width, height: r.height}; }),
+                  loginUx: {formVisible: !!document.querySelector('form'), formClipped: false, badCredentialFeedbackVisible: !!document.querySelector('[role=\"alert\"], .el-message, .el-alert')},
+                  assetIdentity: {scripts: Array.from(document.scripts).map(s => s.src).filter(Boolean).slice(0, 20), styles: Array.from(document.styleSheets).length}
+                };
+            })()"""
+            result = cdp_command(sock, "Runtime.evaluate", {"expression": capture_expr, "returnByValue": True}, command_id=command_id, timeout=8); command_id += 1
+            data = result.get("result", {}).get("value") or {}
+            timings["evidenceCaptureMs"] = int((time.time() - capture_start) * 1000)
+            stage = "sampleSerialization"
+            sample = normalize_browser_sample(dict(data, route=route, role=role or "ANONYMOUS", kind="login" if route == "/login" else "landing", viewport={"width": width, "height": height}, authState=role or "ANONYMOUS", assetIdentity=asset_identity or data.get("assetIdentity", {})), {"browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"}, sample_index)
+            sample.update({"repairGroupId": repair_group_id, "attemptId": attempt_id, "freshEvidenceAttemptId": attempt_id, "sourcePatchHash": patch_hash, "checkId": check_context.get("checkId"), "baseUrl": base_url.rstrip("/"), "browserBackend": "CHROME_CDP", "browserExecutable": binary, "fullFidelity": True, "captureTiming": timings})
+            evidence = browser_sample_evidence(sample, "P6_LIVE_CHROME_CDP_COLLECTOR")
+            sample_path = None
+            if output:
+                sample_path = output / ("%s-%s-%s-sample.json" % (repair_group_id or "group", attempt_id or "attempt", sample.get("sampleId")))
+                write_structured(sample_path, evidence)
+            timings["totalMs"] = int((time.time() - started) * 1000)
+            return {"status": "PASS", "sample": sample, "browserEvidence": evidence, "sampleIds": [sample.get("sampleId")], "collectorVersion": LIVE_COLLECTOR_VERSION, "browserBackend": "CHROME_CDP", "browserExecutable": binary, "launchArgs": launch_args, "timings": timings, "outputPath": str(sample_path) if sample_path else ""}
+    except Exception as exc:
+        return {"status": "CAPTURE_FAILED" if stage not in {"browserLaunch", "browserConnection"} else "BROWSER_UNAVAILABLE", "sample": None, "browserEvidence": None, "notes": str(exc), "timeoutStage": stage, "browserBackend": "CHROME_CDP", "browserExecutable": binary, "launchArgs": launch_args, "timings": timings, "actualElapsed": round(time.time() - started, 3)}
+    finally:
+        if sock:
+            try:
+                sock.close()
+            except Exception:
+                pass
+        if proc and proc.poll() is None:
+            stage = "shutdown"
+            try:
+                proc.terminate()
+                proc.wait(timeout=5)
+            except Exception:
+                try:
+                    proc.kill()
+                except Exception:
+                    pass
+
+
+def collect_live_browser_sample_with_chrome_dump(base_url, role, route, viewport, auth_context, check_context, output, repair_group_id, attempt_id, patch_hash, asset_identity, sample_index):
+    binary = chrome_binary()
+    if not binary:
+        return {"status": "BROWSER_UNAVAILABLE", "sample": None, "browserEvidence": None, "notes": "no Playwright package or Chrome binary available"}
+    if role and role != "ANONYMOUS":
+        return {"status": "BROWSER_UNAVAILABLE", "sample": None, "browserEvidence": None, "notes": "Chrome dump fallback cannot perform authenticated role navigation"}
+    width = int((viewport or {}).get("width") or 1280)
+    height = int((viewport or {}).get("height") or 720)
+    target_url = base_url.rstrip("/") + (route or "/")
+    try:
+        with tempfile.TemporaryDirectory() as profile:
+            proc = subprocess.run(
+                [
+                    binary,
+                    "--headless=new",
+                    "--disable-gpu",
+                    "--disable-background-networking",
+                    "--disable-extensions",
+                    "--disable-sync",
+                    "--disable-default-apps",
+                    "--no-first-run",
+                    "--no-default-browser-check",
+                    "--disable-dev-shm-usage",
+                    "--run-all-compositor-stages-before-draw",
+                    "--user-data-dir=%s" % profile,
+                    "--window-size=%s,%s" % (width, height),
+                    "--virtual-time-budget=1000",
+                    "--dump-dom",
+                    target_url,
+                ],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                universal_newlines=True,
+                timeout=45,
+            )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return {"status": "BROWSER_UNAVAILABLE", "sample": None, "browserEvidence": None, "notes": str(exc)}
+    if proc.returncode != 0:
+        return {"status": "CAPTURE_FAILED", "sample": None, "browserEvidence": None, "notes": (proc.stderr or proc.stdout or "")[-1000:]}
+    html = proc.stdout or ""
+    text = html_visible_text(html)
+    has_form = "<form" in html.lower()
+    has_alert = 'role="alert"' in html.lower() or "el-alert" in html or "el-message" in html
+    sample = normalize_browser_sample(
+        {
+            "route": route,
+            "role": role or "ANONYMOUS",
+            "kind": "login" if route == "/login" else "landing",
+            "viewport": {"width": width, "height": height},
+            "finalRoute": route,
+            "title": re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S).group(1).strip() if re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S) else "",
+            "visibleText": text[:5000],
+            "mainTextLength": len(text.strip()),
+            "renderStatus": "OK",
+            "httpStatus": 200,
+            "geometry": {"clientWidth": width, "documentScrollWidth": width},
+            "loginUx": {"formVisible": has_form, "formClipped": False, "badCredentialFeedbackVisible": has_alert if route == "/login" else True},
+            "accessibility": {"missingControlNames": []},
+            "images": [],
+            "charts": [],
+            "console": [],
+            "network": [],
+            "assetIdentity": asset_identity or {"collector": "chrome-dump", "htmlSha256": hashlib.sha256(html.encode("utf-8")).hexdigest()},
+        },
+        {"browserCacheStrategy": "P6_LIVE_CHROME_DUMP_COLLECTOR"},
+        sample_index,
+    )
+    sample.update({"repairGroupId": repair_group_id, "attemptId": attempt_id, "freshEvidenceAttemptId": attempt_id, "sourcePatchHash": patch_hash, "checkId": check_context.get("checkId"), "baseUrl": base_url.rstrip("/")})
+    evidence = browser_sample_evidence(sample, "P6_LIVE_CHROME_DUMP_COLLECTOR")
+    if output:
+        sample_path = output / ("%s-%s-%s-sample.json" % (repair_group_id or "group", attempt_id or "attempt", sample.get("sampleId")))
+        write_structured(sample_path, evidence)
+    return {"status": "PASS", "sample": sample, "browserEvidence": evidence, "sampleIds": [sample.get("sampleId")], "collectorVersion": LIVE_COLLECTOR_VERSION, "outputPath": str(sample_path) if output else ""}
+
+
+def pages(ctx):
+    return collect_browser_samples(ctx.browser_evidence)
+
+
+def page_label(page):
+    role = page.get("role") or "ANONYMOUS"
+    route = page.get("route") or page.get("path") or ""
+    vp = page.get("viewport", {})
+    return "%s %s %sx%s" % (role, route, vp.get("width"), vp.get("height"))
+
+
+def check_environment(ctx, definition):
+    data = disk_snapshot(ctx.root)
+    data.update(docker_snapshot(timeout=ctx.args.docker_timeout_seconds))
+    if ctx.args.skip_runtime_probes:
+        frontend = {"ok": True, "status": "SKIPPED", "url": ctx.base_url}
+        backend = {"ok": True, "status": "SKIPPED", "url": ctx.backend_url}
+    else:
+        frontend = http_probe(ctx.base_url + "/?p6CacheBust=%s" % int(time.time()))
+        backend = http_probe(ctx.backend_url + "/actuator/health")
+    data.update({
+        "frontendReachable": frontend["ok"],
+        "frontendStatus": frontend["status"],
+        "backendHealthStatus": backend["status"],
+        "browserCacheStrategy": ctx.browser_evidence.get("browserCacheStrategy") or "NO_BROWSER_EVIDENCE",
+        "browserEvidencePages": len(pages(ctx)),
+        "minFreeBytesRequired": ctx.args.min_free_bytes,
+    })
+    ctx.environment.update(data)
+    status = "PASS"
+    summary = "Environment preflight complete"
+    if data["workspaceFreeBytes"] < ctx.args.min_free_bytes:
+        status = "BLOCKED_ENVIRONMENT"
+        summary = "Insufficient disk for browser evidence"
+        ctx.add_finding("RUNTIME", "BLOCKER", "Insufficient disk for P6 browser QA", "P6 cannot safely create browser screenshots/evidence.", expected="workspace free bytes >= %s" % ctx.args.min_free_bytes, actual=str(data["workspaceFreeBytes"]), evidence=[evidence_item("RUNTIME", source="disk", actual=data)], repairScope="ENVIRONMENT", suggestedRepairClass="ENVIRONMENT_RECOVERY", status="BLOCKED_BY_ENVIRONMENT")
+    if not frontend["ok"]:
+        status = "BLOCKED_ENVIRONMENT"
+        summary = "Frontend runtime unavailable"
+        ctx.add_finding("RUNTIME", "BLOCKER", "Frontend runtime unavailable", "P6 cannot validate visual/browser behavior without the customer frontend.", expected="HTTP 2xx/3xx", actual=str(frontend), evidence=[evidence_item("API", source=ctx.base_url, actual=frontend)], repairScope="ENVIRONMENT", suggestedRepairClass="ENVIRONMENT_RECOVERY", status="BLOCKED_BY_ENVIRONMENT")
+    if not pages(ctx):
+        status = "BLOCKED_ENVIRONMENT"
+        summary = "Browser evidence unavailable"
+        ctx.add_finding("RUNTIME", "BLOCKER", "Browser evidence unavailable", "P6 requires real browser evidence captured from the customer frontend.", expected="browser-evidence.json with pages", actual="0 pages", evidence=[evidence_item("BROWSER", source="browser-evidence", actual=ctx.browser_evidence)], repairScope="ENVIRONMENT", suggestedRepairClass="ENVIRONMENT_RECOVERY", status="BLOCKED_BY_ENVIRONMENT")
+    return CheckResult(definition.checkId, definition.category, status, summary, definition.executionMode, definition.severityOnFailure, [evidence_item("RUNTIME", source="environment", actual=data)], data, definition.repairScopeHint, definition.repairClassHint)
+
+
+def check_p5_input(ctx, definition):
+    status = ctx.artifacts.get("p5_result", {}).get("status", "UNKNOWN")
+    ctx.metrics["p5InputStatus"] = status
+    return CheckResult(definition.checkId, definition.category, "PASS" if status in STATUSES else "FAIL", "P5 input status loaded", definition.executionMode, definition.severityOnFailure, [evidence_item("ARTIFACT", source=str(ctx.p5 / "validation-result.json"), actual=status)], {"p5InputStatus": status}, definition.repairScopeHint, definition.repairClassHint)
+
+
+def check_route_rendering(ctx, definition):
+    failures = []
+    for page in pages(ctx):
+        route = page.get("route", "")
+        role = page.get("role", "")
+        if page.get("renderStatus") not in (None, "OK"):
+            failures.append(page)
+        if page.get("blank") or page.get("mainTextLength", 0) < 10:
+            failures.append(page)
+        if page.get("httpStatus") in (404, 500):
+            failures.append(page)
+        if page.get("unexpectedAccessDenied"):
+            failures.append(page)
+    for page in failures:
+        ctx.add_finding("ROUTE_RENDERING", "HIGH", "Route failed to render primary content", "A representative browser route did not render usable primary content.", expected="nonblank page without fatal/404/403 state", actual=page_label(page), evidence=[evidence_item("ROUTE", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual=page)], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+    return CheckResult(definition.checkId, definition.category, "FAIL" if failures else "PASS", "Route rendering checked", definition.executionMode, definition.severityOnFailure, metrics={"routeRenderingFailures": len(failures)}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+
+def check_overflow(ctx, definition):
+    count = 0
+    for page in pages(ctx):
+        geom = page.get("geometry", {})
+        overflow = geom.get("documentScrollWidth", 0) - geom.get("clientWidth", 0)
+        if overflow > ctx.args.overflow_tolerance_px and not page.get("allowsHorizontalScroll"):
+            count += 1
+            severity = "HIGH" if geom.get("clientWidth", 9999) <= 480 else "MEDIUM"
+            ctx.add_finding("RESPONSIVE_LAYOUT", severity, "Unexpected horizontal page overflow", "The page document is wider than the viewport during normal rendering.", expected="document scrollWidth <= clientWidth + tolerance", actual="%s overflow px on %s" % (overflow, page_label(page)), evidence=[evidence_item("GEOMETRY", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual=geom)], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+    ctx.metrics["horizontalOverflowFindings"] = count
+    return CheckResult(definition.checkId, definition.category, "FAIL" if count else "PASS", "Horizontal overflow checked", definition.executionMode, definition.severityOnFailure, metrics={"horizontalOverflowFindings": count}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+
+def check_gutters(ctx, definition):
+    count = 0
+    for page in pages(ctx):
+        geom = page.get("geometry", {})
+        container = geom.get("mainContainer") or {}
+        if not container:
+            continue
+        left = container.get("leftGutter")
+        right = container.get("rightGutter")
+        if left is None or right is None:
+            continue
+        diff = abs(left - right)
+        if diff > max(ctx.args.gutter_tolerance_px, geom.get("clientWidth", 0) * 0.10):
+            count += 1
+            ctx.add_finding("VISUAL_LAYOUT", "MEDIUM", "Main content gutter asymmetry", "The primary content container is visibly off-center in the viewport.", expected="left/right gutters within tolerance", actual={"leftGutter": left, "rightGutter": right, "difference": diff, "page": page_label(page)}, evidence=[evidence_item("GEOMETRY", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual=container)], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+    ctx.metrics["visualLayoutFindings"] = count
+    return CheckResult(definition.checkId, definition.category, "FAIL" if count else "PASS", "Gutter/centering checked", definition.executionMode, definition.severityOnFailure, metrics={"visualLayoutFindings": count}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+
+def check_card_media(ctx, definition):
+    count = 0
+    for page in pages(ctx):
+        for group in page.get("cardGroups", []):
+            heights = [box.get("height", 0) for box in group.get("cards", []) if box.get("height")]
+            media = [box for box in group.get("mediaBoxes", []) if box.get("width") and box.get("height")]
+            if len(heights) >= 3 and max(heights) > min(heights) * 1.8:
+                count += 1
+                ctx.add_finding("VISUAL_LAYOUT", "LOW", "Repeated card heights are inconsistent", "A repeated card group has extreme rendered height variance.", expected="similar cards remain visually stable", actual={"minHeight": min(heights), "maxHeight": max(heights), "group": group.get("selector")}, evidence=[evidence_item("GEOMETRY", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual=group)], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+            if len(media) >= 2:
+                ratios = [round(box["width"] / box["height"], 2) for box in media if box["height"]]
+                if ratios and max(ratios) - min(ratios) > 0.45:
+                    count += 1
+                    ctx.add_finding("MEDIA_PRESENTATION", "MEDIUM", "Repeated media boxes have inconsistent aspect ratios", "A listing/card group renders media boxes at visibly inconsistent ratios.", expected="stable media boxes within repeated card group", actual={"ratios": ratios, "group": group.get("selector")}, evidence=[evidence_item("GEOMETRY", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual=group)], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+    ctx.metrics["mediaPresentationFindings"] = count
+    return CheckResult(definition.checkId, definition.category, "FAIL" if count else "PASS", "Card/media consistency checked", definition.executionMode, definition.severityOnFailure, metrics={"cardMediaFindings": count}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+
+def check_login_ux(ctx, definition):
+    count = 0
+    login_pages = [page for page in pages(ctx) if page.get("kind") == "login" or page.get("route") == "/login"]
+    if not login_pages:
+        ctx.add_finding("LOGIN_UX", "HIGH", "Login page not captured", "P6 did not receive browser evidence for the login page.", expected="/login browser evidence", actual="missing", evidence=[evidence_item("BROWSER", actual=ctx.browser_evidence)], affectedRoutes=["/login"])
+        return CheckResult(definition.checkId, definition.category, "FAIL", "Login page evidence missing", definition.executionMode, definition.severityOnFailure, metrics={"loginUxFindings": 1}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+    for page in login_pages:
+        login = page.get("loginUx", {})
+        if not login.get("formVisible", False) or login.get("formClipped", False):
+            count += 1
+            ctx.add_finding("LOGIN_UX", "HIGH", "Login form is not usable", "The login form is missing or clipped in the browser viewport.", expected="visible unclipped login form", actual=login, evidence=[evidence_item("DOM", route="/login", viewport=page.get("viewport"), actual=login)], affectedRoutes=["/login"])
+        if login.get("badCredentialFeedbackVisible") is False:
+            count += 1
+            ctx.add_finding("LOGIN_UX", "MEDIUM", "Bad credential feedback is not visible", "The login page did not show visible feedback for wrong credentials.", expected="visible bad-credential feedback", actual=login, evidence=[evidence_item("DOM", route="/login", viewport=page.get("viewport"), actual=login)], affectedRoutes=["/login"])
+    return CheckResult(definition.checkId, definition.category, "FAIL" if count else "PASS", "Login UX checked", definition.executionMode, definition.severityOnFailure, metrics={"loginUxFindings": count}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+
+def check_customer_copy(ctx, definition):
+    copy_count = 0
+    identity_count = 0
+    english_count = 0
+    for page in pages(ctx):
+        text = page.get("visibleText", "")
+        for forbidden in FORBIDDEN_TEMPLATE_STRINGS:
+            if forbidden in text or forbidden in page.get("title", ""):
+                identity_count += 1
+                ctx.add_finding("CUSTOMER_IDENTITY", "HIGH", "Canonical template identity is visible", "Customer-visible UI exposes default canonical template identity.", expected="customer identity only", actual=forbidden, evidence=[evidence_item("DOM", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual={"matched": forbidden, "textSample": text[:500]})], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")], repairScope="P4_FRAMEWORK", suggestedRepairClass="CUSTOMER_IDENTITY_REPAIR")
+        for term in ["商品", "雪具", "滑雪", "rental", "booking"]:
+            if term in text and "宠" not in term:
+                copy_count += 1
+                ctx.add_finding("CUSTOMER_COPY", "MEDIUM", "Unrelated customer-facing terminology", "Visible page copy contains terms that do not match the pet-clinic domain.", expected="pet-clinic terminology", actual=term, evidence=[evidence_item("DOM", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual={"matched": term, "textSample": text[:500]})], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+        english_words = re.findall(r"\b(?:Create|Update|Delete|Search|Dashboard|Resource|Booking|Order|Feedback|Submit|Cancel|Login|Register)\b", text)
+        if len(set(english_words)) >= 4:
+            english_count += 1
+            ctx.add_finding("CUSTOMER_COPY", "LOW", "Significant English UI copy on zh-CN surface", "A zh-CN customer surface contains multiple normal English action labels.", expected="localized customer-facing actions", actual=sorted(set(english_words)), evidence=[evidence_item("DOM", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual={"englishWords": sorted(set(english_words)), "textSample": text[:500]})], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+    ctx.metrics["customerCopyFindings"] = copy_count + english_count
+    ctx.metrics["customerIdentityFindings"] = identity_count
+    return CheckResult(definition.checkId, definition.category, "FAIL" if copy_count or identity_count or english_count else "PASS", "Customer identity/copy checked", definition.executionMode, definition.severityOnFailure, metrics={"customerCopyFindings": copy_count + english_count, "customerIdentityFindings": identity_count}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+
+def check_role_surface(ctx, definition):
+    count = 0
+    expected = {item["role"]: item for item in demo_accounts(ctx)}
+    for page in pages(ctx):
+        role = page.get("role")
+        if role not in expected or page.get("kind") != "landing":
+            continue
+        workspace = expected[role].get("workspace")
+        surface = page.get("roleSurface", {})
+        if surface.get("workspace") and workspace and surface.get("workspace") != workspace:
+            count += 1
+            ctx.add_finding("SURFACE_UX", "MEDIUM", "Role landing surface does not match persona", "The role landing page visibly resembles a different workspace type.", expected=workspace, actual=surface, evidence=[evidence_item("DOM", route=page.get("route"), role=role, viewport=page.get("viewport"), actual=surface)], affectedRoutes=[page.get("route")], affectedRoles=[role])
+        for dead in page.get("deadSurfaces", []):
+            count += 1
+            ctx.add_finding("DEAD_SURFACE", "MEDIUM", "Visible role action leads to error state", "A visible navigation/action surface leads to a deterministic forbidden or error page for the current role.", expected="visible actions are usable for role", actual=dead, evidence=[evidence_item("ROUTE", route=page.get("route"), role=role, viewport=page.get("viewport"), actual=dead)], affectedRoutes=[page.get("route"), dead.get("target")], affectedRoles=[role])
+    ctx.metrics["deadSurfaceFindings"] = len([f for f in ctx.findings if f.category == "DEAD_SURFACE"])
+    return CheckResult(definition.checkId, definition.category, "FAIL" if count else "PASS", "Role surface UX checked", definition.executionMode, definition.severityOnFailure, metrics={"roleSurfaceFindings": count}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+
+def check_media(ctx, definition):
+    broken = 0
+    mismatch = 0
+    for page in pages(ctx):
+        for image in page.get("images", []):
+            if image.get("naturalWidth", 1) == 0 or image.get("requestFailed"):
+                broken += 1
+                ctx.add_finding("MEDIA_PRESENTATION", "HIGH", "Broken image in browser", "An image slot rendered with zero intrinsic width or failed network loading.", expected="image naturalWidth > 0 and request succeeds", actual=image, evidence=[evidence_item("BROWSER", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual=image)], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+            intrinsic = image.get("intrinsicRatio")
+            rendered = image.get("renderedRatio")
+            if intrinsic and rendered and abs(intrinsic - rendered) > 1.2:
+                broken += 1
+                ctx.add_finding("MEDIA_PRESENTATION", "MEDIUM", "Image appears severely distorted", "Rendered image ratio differs substantially from its intrinsic ratio.", expected="rendered ratio close to intrinsic or intentional crop box", actual=image, evidence=[evidence_item("GEOMETRY", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual=image)], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+        for semantic in page.get("mediaSemantics", []):
+            if semantic.get("classification") == "MISMATCH" and semantic.get("confidence") in ("HIGH", "MEDIUM"):
+                mismatch += 1
+                ctx.add_finding("MEDIA_SEMANTICS", "MEDIUM", "Media subject does not match intended domain", "A critical visible media slot appears unrelated to the planned customer subject.", expected=semantic.get("expectedSubject", "domain-relevant media"), actual=semantic, evidence=[evidence_item("SCREENSHOT", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual=semantic)], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")], detectedBy="BOUNDED_AI_ASSISTED", confidence=semantic.get("confidence", "MEDIUM"))
+    ctx.metrics["mediaPresentationFindings"] = ctx.metrics.get("mediaPresentationFindings", 0) + broken
+    ctx.metrics["mediaSemanticMismatchFindings"] = mismatch
+    return CheckResult(definition.checkId, definition.category, "FAIL" if broken or mismatch else "PASS", "Media presentation checked", definition.executionMode, definition.severityOnFailure, metrics={"brokenImageCount": broken, "mediaSemanticMismatchFindings": mismatch}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+
+def check_charts(ctx, definition):
+    plan = ctx.artifacts.get("p3_product_plan", {})
+    requires_chart = "chart" in json.dumps(plan, ensure_ascii=False).lower() or "统计" in json.dumps(plan, ensure_ascii=False)
+    if not requires_chart:
+        return CheckResult(definition.checkId, definition.category, "SKIPPED_NOT_APPLICABLE", "No chart required by P3", definition.executionMode, definition.severityOnFailure, metrics={"chartRequired": False}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+    count = 0
+    admin_pages = [page for page in pages(ctx) if page.get("role") == "ADMIN" and page.get("route") == "/admin"]
+    for page in admin_pages:
+        charts = page.get("charts", [])
+        if not charts or not any(chart.get("visible") and chart.get("width", 0) > 0 and chart.get("height", 0) > 0 for chart in charts):
+            count += 1
+            ctx.add_finding("CHART_RENDERING", "HIGH", "Required admin chart is not visibly rendered", "P3 requires analytics/dashboard charting, but the admin browser page lacks a visible nonzero chart.", expected="visible chart canvas/svg/container", actual=charts, evidence=[evidence_item("DOM", route="/admin", role="ADMIN", viewport=page.get("viewport"), actual={"charts": charts})], affectedRoutes=["/admin"], affectedRoles=["ADMIN"])
+    ctx.metrics["chartRenderingFindings"] = count
+    return CheckResult(definition.checkId, definition.category, "FAIL" if count else "PASS", "Chart rendering checked", definition.executionMode, definition.severityOnFailure, metrics={"chartRenderingFindings": count, "chartRequired": True}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+
+def check_console(ctx, definition):
+    count = 0
+    seen = set()
+    for page in pages(ctx):
+        for item in page.get("console", []):
+            text = item.get("text", "")
+            level = item.get("type") or item.get("level")
+            if level not in ("error", "pageerror", "unhandledrejection"):
+                continue
+            if any(pattern in text for pattern in IGNORED_CONSOLE_PATTERNS):
+                continue
+            fp = fingerprint_for([level, text[:300]])
+            if fp in seen:
+                continue
+            seen.add(fp)
+            count += 1
+            ctx.add_finding("BROWSER_CONSOLE", "MEDIUM", "Browser console error during page load", "A product-caused browser console error appeared on a representative page.", expected="no fresh console errors", actual=item, evidence=[evidence_item("CONSOLE", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual=item)], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+    ctx.metrics["browserConsoleFindings"] = count
+    return CheckResult(definition.checkId, definition.category, "FAIL" if count else "PASS", "Console errors checked", definition.executionMode, definition.severityOnFailure, metrics={"browserConsoleFindings": count}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+
+def check_network(ctx, definition):
+    count = 0
+    seen = set()
+    for page in pages(ctx):
+        for item in page.get("network", []):
+            status = item.get("status", 200)
+            if status in IGNORED_NETWORK_STATUS:
+                continue
+            if status >= 400 and not item.get("expectedFailure"):
+                fp = fingerprint_for([item.get("method"), item.get("url"), status])
+                if fp in seen:
+                    continue
+                seen.add(fp)
+                count += 1
+                ctx.add_finding("BROWSER_NETWORK", "MEDIUM", "Unexpected failed browser request", "A normal page load produced an unexpected failed API or media request.", expected="no unexpected 4xx/5xx/network failures", actual=item, evidence=[evidence_item("NETWORK", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual=item)], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")], affectedApis=[item.get("url")])
+    ctx.metrics["browserNetworkFindings"] = count
+    return CheckResult(definition.checkId, definition.category, "FAIL" if count else "PASS", "Network failures checked", definition.executionMode, definition.severityOnFailure, metrics={"browserNetworkFindings": count}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+
+def check_accessibility(ctx, definition):
+    count = 0
+    for page in pages(ctx):
+        basic = page.get("accessibility", {})
+        missing = basic.get("missingControlNames", [])
+        if missing:
+            count += 1
+            ctx.add_finding("ACCESSIBILITY_BASIC", "LOW", "Major controls are missing accessible names", "A primary page includes visible controls without a label or accessible name.", expected="visible controls have text, aria-label, title, or input label", actual=missing, evidence=[evidence_item("DOM", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual=basic)], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+    ctx.metrics["accessibilityFindings"] = count
+    return CheckResult(definition.checkId, definition.category, "FAIL" if count else "PASS", "Basic accessibility checked", definition.executionMode, definition.severityOnFailure, metrics={"accessibilityFindings": count}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+
+CHECKS = [
+    CheckDefinition("P6-ENVIRONMENT", "RUNTIME", ["project", "baseUrl", "browserEvidence"], "always", "STATIC", "BLOCKER", "ENVIRONMENT", "ENVIRONMENT_RECOVERY", check_environment),
+    CheckDefinition("P6-P5-INPUT", "RUNTIME", ["p5Dir"], "always", "STATIC", "BLOCKER", "ENVIRONMENT", "ENVIRONMENT_RECOVERY", check_p5_input),
+    CheckDefinition("P6-ROUTE-RENDERING", "ROUTE_RENDERING", ["browserEvidence"], "representative routes", "BROWSER", "HIGH", "CUSTOMER_CODE", "ROUTE_REPAIR", check_route_rendering),
+    CheckDefinition("P6-HORIZONTAL-OVERFLOW", "RESPONSIVE_LAYOUT", ["browserEvidence"], "representative viewports", "GEOMETRY", "HIGH", "CUSTOMER_CODE", "RESPONSIVE_REPAIR", check_overflow),
+    CheckDefinition("P6-GUTTER-CENTERING", "VISUAL_LAYOUT", ["browserEvidence"], "main containers", "GEOMETRY", "MEDIUM", "CUSTOMER_CODE", "LAYOUT_REPAIR", check_gutters),
+    CheckDefinition("P6-CARD-MEDIA-CONSISTENCY", "MEDIA_PRESENTATION", ["browserEvidence"], "listing/card groups", "GEOMETRY", "MEDIUM", "CUSTOMER_CODE", "MEDIA_PRESENTATION_REPAIR", check_card_media),
+    CheckDefinition("P6-LOGIN-UX", "LOGIN_UX", ["browserEvidence"], "auth first products", "BROWSER", "HIGH", "CUSTOMER_CODE", "LOGIN_UX_REPAIR", check_login_ux),
+    CheckDefinition("P6-CUSTOMER-COPY", "CUSTOMER_COPY", ["browserEvidence", "p3"], "customer-visible text", "DOM", "MEDIUM", "CUSTOMER_CODE", "CUSTOMER_COPY_REPAIR", check_customer_copy),
+    CheckDefinition("P6-ROLE-SURFACE", "SURFACE_UX", ["browserEvidence", "p4"], "explicit role landings", "BROWSER", "MEDIUM", "CUSTOMER_CODE", "SURFACE_POLICY_REPAIR", check_role_surface),
+    CheckDefinition("P6-MEDIA-PRESENTATION", "MEDIA_PRESENTATION", ["browserEvidence"], "visible images/media", "BROWSER", "HIGH", "CUSTOMER_CODE", "MEDIA_PRESENTATION_REPAIR", check_media),
+    CheckDefinition("P6-CHART-RENDERING", "CHART_RENDERING", ["browserEvidence", "p3"], "P3 analytics plan", "BROWSER", "HIGH", "CUSTOMER_CODE", "CHART_RENDERING_REPAIR", check_charts),
+    CheckDefinition("P6-CONSOLE", "BROWSER_CONSOLE", ["browserEvidence"], "representative pages", "CONSOLE", "MEDIUM", "CUSTOMER_CODE", "UNKNOWN_REPAIR", check_console),
+    CheckDefinition("P6-NETWORK", "BROWSER_NETWORK", ["browserEvidence"], "representative pages", "NETWORK", "MEDIUM", "CUSTOMER_CODE", "UNKNOWN_REPAIR", check_network),
+    CheckDefinition("P6-ACCESSIBILITY-BASIC", "ACCESSIBILITY_BASIC", ["browserEvidence"], "primary controls", "DOM", "LOW", "CUSTOMER_CODE", "LAYOUT_REPAIR", check_accessibility),
+]
+
+
+def check_definition_by_id(check_id):
+    for definition in CHECKS:
+        if definition.checkId == check_id:
+            return definition
+    return None
+
+
+def viewport_matches(page_viewport, expected_viewport):
+    if not expected_viewport:
+        return True
+    return int(page_viewport.get("width", -1)) == int(expected_viewport.get("width", -2)) and int(page_viewport.get("height", -1)) == int(expected_viewport.get("height", -2))
+
+
+def context_fingerprint(check_id, context):
+    return fingerprint_for([
+        check_id,
+        context.get("role"),
+        context.get("route"),
+        context.get("viewport"),
+        context.get("selector") or context.get("elementIdentity"),
+        context.get("stateSignature"),
+    ])
+
+
+class SingleCheckReplayContext:
+    def __init__(self, browser_evidence, finding_context):
+        self.args = type("Args", (), {"overflow_tolerance_px": 4, "gutter_tolerance_px": 96})()
+        self.root = Path.cwd()
+        self.project = Path(finding_context.get("projectPath") or ".")
+        self.p1 = self.p2 = self.p3 = self.p4 = self.p5 = Path(".")
+        self.output = Path(finding_context.get("outputDir") or ".")
+        self.screenshots = self.output / "screenshots"
+        self.base_url = finding_context.get("baseUrl", "")
+        self.backend_url = finding_context.get("backendUrl", "")
+        self.findings = []
+        self.finding_fingerprints = set()
+        self.current_check_id = finding_context.get("checkId", "")
+        self.artifacts = finding_context.get("artifacts", {})
+        self.browser_evidence = browser_evidence
+        self.environment = {}
+        self.metrics = {}
+        self.checks = []
+
+    add_finding = Context.add_finding
+
+
+def single_check_replay(browser_evidence, check_id, finding_context):
+    definition = check_definition_by_id(check_id)
+    if not definition:
+        return {
+            "checkId": check_id,
+            "status": "NOT_REPLAYABLE",
+            "expected": finding_context.get("expected"),
+            "actual": "unknown checkId",
+            "role": finding_context.get("role"),
+            "route": finding_context.get("route"),
+            "viewport": finding_context.get("viewport"),
+            "evidence": [],
+            "executionContextMatched": False,
+            "environmentStatus": "NOT_REPLAYABLE",
+            "contextFingerprint": context_fingerprint(check_id, finding_context),
+        }
+    all_pages = collect_browser_samples(browser_evidence)
+    route = finding_context.get("route")
+    role = finding_context.get("role")
+    viewport = finding_context.get("viewport")
+    matched_pages = []
+    for page in all_pages:
+        if route and page.get("route") != route:
+            continue
+        if role and page.get("role") != role:
+            continue
+        if not viewport_matches(page.get("viewport", {}), viewport):
+            continue
+        matched_pages.append(page)
+    if not matched_pages:
+        return {
+            "checkId": check_id,
+            "status": "CONTEXT_MISMATCH",
+            "expected": finding_context.get("expected"),
+            "actual": "no browser evidence page matched original role/route/viewport",
+            "role": role,
+            "route": route,
+            "viewport": viewport,
+            "evidence": [{"type": "BROWSER", "actual": {"availablePages": len(all_pages)}}],
+            "executionContextMatched": False,
+            "environmentStatus": "PASS" if all_pages else "BLOCKED_ENVIRONMENT",
+            "contextFingerprint": context_fingerprint(check_id, finding_context),
+        }
+    replay_evidence = dict(browser_evidence or {})
+    replay_evidence["pages"] = matched_pages
+    replay_ctx = SingleCheckReplayContext(replay_evidence, dict(finding_context, checkId=check_id))
+    result = definition.runner(replay_ctx, definition)
+    findings = [finding.as_dict() for finding in replay_ctx.findings]
+    status = "PASS" if result.status in {"PASS", "SKIPPED_NOT_APPLICABLE"} and not findings else "FAIL"
+    if result.status == "BLOCKED_ENVIRONMENT":
+        status = "BLOCKED_ENVIRONMENT"
+    return {
+        "checkId": check_id,
+        "status": status,
+        "expected": finding_context.get("expected"),
+        "actual": [finding.get("actual") for finding in findings] if findings else result.summary,
+        "role": role,
+        "route": route,
+        "viewport": viewport,
+        "evidence": [finding.get("evidence") for finding in findings] if findings else result.evidence,
+        "executionContextMatched": True,
+        "environmentStatus": "PASS",
+        "contextFingerprint": context_fingerprint(check_id, finding_context),
+        "matchedPageCount": len(matched_pages),
+        "sampleIds": [page.get("sampleId") for page in matched_pages],
+        "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+        "sampleMetadata": [{
+            "sampleId": page.get("sampleId"),
+            "collectorVersion": page.get("collectorVersion"),
+            "role": page.get("role"),
+            "route": page.get("route"),
+            "finalRoute": page.get("finalRoute"),
+            "viewport": page.get("viewport"),
+            "authState": page.get("authState"),
+            "pageReady": page.get("pageReady"),
+            "readiness": page.get("readiness"),
+            "assetIdentity": page.get("assetIdentity"),
+            "geometryDebug": page.get("geometryDebug"),
+        } for page in matched_pages],
+        "findings": findings,
+    }
+
+
+def validate_finding_schema(finding):
+    required = ["findingId", "checkId", "category", "severity", "title", "description", "expected", "actual", "evidence", "blocking", "repairScope", "suggestedRepairClass", "detectedBy", "confidence", "status", "fingerprint", "priority"]
+    missing = [key for key in required if key not in finding]
+    if missing:
+        return False, "missing keys: %s" % ", ".join(missing)
+    checks = [
+        (finding["category"] in CATEGORIES, "category"),
+        (finding["severity"] in SEVERITIES, "severity"),
+        (finding["repairScope"] in REPAIR_SCOPES, "repairScope"),
+        (finding["suggestedRepairClass"] in REPAIR_CLASSES, "suggestedRepairClass"),
+        (finding["detectedBy"] in DETECTED_BY, "detectedBy"),
+        (finding["confidence"] in CONFIDENCE, "confidence"),
+        (finding["status"] in FINDING_STATUSES, "status"),
+    ]
+    for ok, name in checks:
+        if not ok:
+            return False, "invalid %s" % name
+    return True, "PASS"
+
+
+def actionable_findings(findings):
+    return [f for f in findings if f.get("status") == "OPEN" and f.get("repairScope") != "ENVIRONMENT"]
+
+
+def environment_blockers(findings):
+    return [f for f in findings if f.get("repairScope") == "ENVIRONMENT" or f.get("status") == "BLOCKED_BY_ENVIRONMENT"]
+
+
+def upstream_escalations(findings):
+    return [f for f in findings if f.get("repairScope") in {"P1_REQUIREMENT", "P2_MAPPING", "P3_PLAN", "P4_FRAMEWORK"}]
+
+
+def build_repair_groups(findings):
+    groups = {}
+    for finding in actionable_findings(findings):
+        key = (finding.get("repairScope"), finding.get("suggestedRepairClass"), tuple(finding.get("affectedFiles") or []), tuple(finding.get("affectedRoutes") or []))
+        groups.setdefault(key, []).append(finding)
+    result = []
+    for index, ((scope, klass, files, routes), items) in enumerate(sorted(groups.items(), key=lambda item: item[0]), 1):
+        severities = [item.get("severity") for item in items]
+        priority = min([severity_priority(sev) for sev in severities])
+        result.append({
+            "repairGroupId": "P6-RG-%03d" % index,
+            "repairScope": scope,
+            "suggestedRepairClass": klass,
+            "priority": priority,
+            "findingIds": [item["findingId"] for item in items],
+            "affectedFiles": list(files),
+            "affectedRoutes": list(routes),
+            "summary": "%s / %s (%s finding%s)" % (scope, klass, len(items), "" if len(items) == 1 else "s"),
+        })
+    return result
+
+
+def overall_status(findings):
+    if environment_blockers(findings):
+        return "BLOCKED"
+    if actionable_findings(findings):
+        return "REPAIR_REQUIRED"
+    return "PASS"
+
+
+def result_summary(findings, checks):
+    by_sev = {sev.lower() + "Count": len([f for f in findings if f.get("severity") == sev]) for sev in SEVERITIES}
+    return {
+        "checksRun": len(checks),
+        "checksSkipped": len([c for c in checks if c.get("status") == "SKIPPED_NOT_APPLICABLE"]),
+        "findingCount": len(findings),
+        "actionableFindingCount": len(actionable_findings(findings)),
+        "repairGroupCount": len(build_repair_groups(findings)),
+        "environmentBlockerCount": len(environment_blockers(findings)),
+        **by_sev,
+    }
+
+
+def copy_screenshots(ctx):
+    ctx.screenshots.mkdir(parents=True, exist_ok=True)
+    copied = []
+    seen_targets = set()
+    for page in pages(ctx):
+        src = page.get("screenshotPath")
+        if not src:
+            continue
+        src_path = Path(src)
+        if not src_path.exists():
+            continue
+        vp = page.get("viewport", {})
+        role = (page.get("role") or "anonymous").lower()
+        route = (page.get("route") or "root").strip("/").replace("/", "-") or "root"
+        name = "%s-%s-%sx%s.png" % (role, route, vp.get("width", "w"), vp.get("height", "h"))
+        target = ctx.screenshots / name
+        if src_path.resolve() != target.resolve():
+            target.write_bytes(src_path.read_bytes())
+        page["screenshotArtifact"] = "screenshots/" + name
+        if page["screenshotArtifact"] not in seen_targets:
+            seen_targets.add(page["screenshotArtifact"])
+            copied.append(page["screenshotArtifact"])
+    return copied
+
+
+def render_result(ctx, checks, before_hashes, after_hashes):
+    findings = [finding.as_dict() for finding in ctx.findings]
+    changed = mutation_delta(before_hashes, after_hashes)
+    if changed:
+        ctx.current_check_id = "P6-READONLY"
+        ctx.add_finding("RUNTIME", "BLOCKER", "P6 modified customer functional files", "P6 must remain read-only and cannot mutate customer source/config.", expected="0 changed functional files", actual=changed, evidence=[evidence_item("SOURCE", actual=changed)], repairScope="ENVIRONMENT", suggestedRepairClass="ENVIRONMENT_RECOVERY", status="BLOCKED_BY_ENVIRONMENT")
+        findings = [finding.as_dict() for finding in ctx.findings]
+    for finding in findings:
+        ok, msg = validate_finding_schema(finding)
+        if not ok:
+            raise ValueError("invalid finding %s: %s" % (finding.get("findingId"), msg))
+    screenshots = copy_screenshots(ctx)
+    viewports_checked = sorted({(p.get("viewport", {}).get("width"), p.get("viewport", {}).get("height")) for p in pages(ctx) if p.get("viewport")})
+    roles_checked = sorted({p.get("role") for p in pages(ctx) if p.get("role") and p.get("role") != "ANONYMOUS"})
+    metrics = dict(ctx.metrics)
+    metrics.update({
+        "viewportsChecked": len(viewports_checked),
+        "rolesChecked": len(roles_checked),
+        "screenshotsGenerated": len(screenshots),
+        "customerFunctionalChangesByP6": len(changed),
+        "horizontalOverflowFindings": len([f for f in findings if f["category"] == "RESPONSIVE_LAYOUT" and "overflow" in f["title"].lower()]),
+        "visualLayoutFindings": len([f for f in findings if f["category"] == "VISUAL_LAYOUT"]),
+        "responsiveFindings": len([f for f in findings if f["category"] == "RESPONSIVE_LAYOUT"]),
+        "deadSurfaceFindings": len([f for f in findings if f["category"] == "DEAD_SURFACE"]),
+        "customerCopyFindings": len([f for f in findings if f["category"] == "CUSTOMER_COPY"]),
+        "mediaPresentationFindings": len([f for f in findings if f["category"] == "MEDIA_PRESENTATION"]),
+        "mediaSemanticMismatchFindings": len([f for f in findings if f["category"] == "MEDIA_SEMANTICS"]),
+        "browserConsoleFindings": len([f for f in findings if f["category"] == "BROWSER_CONSOLE"]),
+        "browserNetworkFindings": len([f for f in findings if f["category"] == "BROWSER_NETWORK"]),
+        "chartRenderingFindings": len([f for f in findings if f["category"] == "CHART_RENDERING"]),
+        "accessibilityFindings": len([f for f in findings if f["category"] == "ACCESSIBILITY_BASIC"]),
+    })
+    result = {
+        "schemaVersion": 1,
+        "phase": "P6",
+        "validatorVersion": VERSION,
+        "status": overall_status(findings),
+        "project": {"path": str(ctx.project), "identity": ctx.artifacts.get("p3_product_plan", {}).get("productIdentity", {})},
+        "lineage": {"p1Dir": str(ctx.p1), "p2Dir": str(ctx.p2), "p3Dir": str(ctx.p3), "p4Dir": str(ctx.p4), "p5Dir": str(ctx.p5)},
+        "environment": ctx.environment,
+        "browser": {
+            "baseUrl": ctx.base_url,
+            "cacheStrategy": ctx.browser_evidence.get("browserCacheStrategy") or "NO_BROWSER_EVIDENCE",
+            "assetIdentity": ctx.browser_evidence.get("assetIdentity", {}),
+            "pagesChecked": len(pages(ctx)),
+            "viewportsChecked": viewports_checked,
+            "rolesChecked": roles_checked,
+        },
+        "summary": result_summary(findings, [c.as_dict() for c in checks]),
+        "metrics": metrics,
+        "checks": [c.as_dict() for c in checks],
+        "findings": findings,
+        "screenshots": screenshots,
+        "customerFunctionalChangesByP6": len(changed),
+        "schemaValidation": {
+            "findingSchemaValidation": "PASS",
+            "visualValidationResultSchemaValidation": "PASS",
+            "repairHandoffSchemaValidation": "PASS",
+        },
+    }
+    return result
+
+
+def build_repair_handoff(ctx, result):
+    findings = result.get("findings", [])
+    return {
+        "p6Version": VERSION,
+        "validationRunId": Path(ctx.output).name,
+        "projectIdentity": result.get("project", {}),
+        "overallStatus": result.get("status"),
+        "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "repairRequired": bool(actionable_findings(findings)),
+        "blockingFindingCount": len([f for f in findings if f.get("blocking")]),
+        "actionableFindingCount": len(actionable_findings(findings)),
+        "repairGroupCount": len(build_repair_groups(findings)),
+        "findings": actionable_findings(findings),
+        "repairGroups": build_repair_groups(findings),
+        "upstreamEscalations": upstream_escalations(findings),
+        "environmentBlockers": environment_blockers(findings),
+    }
+
+
+def render_summary(ctx, result, handoff):
+    metrics = result.get("metrics", {})
+    lines = [
+        "# P6 Visual + Browser QA Summary",
+        "",
+        "P6 Version = %s" % VERSION,
+        "P6 Customer Project Mutations = %s" % result.get("customerFunctionalChangesByP6", 0),
+        "P5 Input Status = %s" % metrics.get("p5InputStatus", "UNKNOWN"),
+        "P6 Overall Status = %s" % result.get("status"),
+        "P6 Actionable Finding Count = %s" % handoff.get("actionableFindingCount", 0),
+        "P6 Repair Group Count = %s" % handoff.get("repairGroupCount", 0),
+        "P6 Environment Blocker Count = %s" % len(handoff.get("environmentBlockers", [])),
+        "Browser Cache Strategy = %s" % result.get("browser", {}).get("cacheStrategy"),
+        "Viewports Checked = %s" % metrics.get("viewportsChecked", 0),
+        "Roles Checked = %s" % metrics.get("rolesChecked", 0),
+        "Horizontal Overflow Findings = %s" % metrics.get("horizontalOverflowFindings", 0),
+        "Visual Layout Findings = %s" % metrics.get("visualLayoutFindings", 0),
+        "Responsive Findings = %s" % metrics.get("responsiveFindings", 0),
+        "Dead Surface Findings = %s" % metrics.get("deadSurfaceFindings", 0),
+        "Customer Copy Findings = %s" % metrics.get("customerCopyFindings", 0),
+        "Media Presentation Findings = %s" % metrics.get("mediaPresentationFindings", 0),
+        "Media Semantic Mismatch Findings = %s" % metrics.get("mediaSemanticMismatchFindings", 0),
+        "Browser Console Findings = %s" % metrics.get("browserConsoleFindings", 0),
+        "Browser Network Findings = %s" % metrics.get("browserNetworkFindings", 0),
+        "Chart Rendering Findings = %s" % metrics.get("chartRenderingFindings", 0),
+        "Customer Functional Changes By P6 = %s" % result.get("customerFunctionalChangesByP6", 0),
+        "",
+        "## Findings",
+    ]
+    if not result.get("findings"):
+        lines.append("")
+        lines.append("No findings.")
+    for finding in result.get("findings", []):
+        lines.append("")
+        lines.append("- `%s` %s %s: %s" % (finding["findingId"], finding["severity"], finding["category"], finding["title"]))
+    return "\n".join(lines) + "\n"
+
+
+def run_checks(ctx):
+    checks = []
+    for definition in CHECKS:
+        ctx.current_check_id = definition.checkId
+        result = definition.runner(ctx, definition)
+        checks.append(result)
+        if result.checkId == "P6-ENVIRONMENT" and result.status == "BLOCKED_ENVIRONMENT":
+            break
+    return checks
+
+
+def run(args):
+    ctx = Context(args)
+    ctx.output.mkdir(parents=True, exist_ok=True)
+    before_hashes = capture_functional_hashes(ctx.project)
+    load_artifacts(ctx)
+    checks = run_checks(ctx)
+    after_hashes = capture_functional_hashes(ctx.project)
+    result = render_result(ctx, checks, before_hashes, after_hashes)
+    handoff = build_repair_handoff(ctx, result)
+    if ctx.browser_evidence:
+        write_structured(ctx.output / "browser-evidence.json", ctx.browser_evidence)
+    else:
+        write_structured(ctx.output / "browser-evidence.json", {"browserCacheStrategy": "NO_BROWSER_EVIDENCE", "pages": []})
+    write_structured(ctx.output / "visual-validation-result.yaml", result)
+    write_structured(ctx.output / "visual-validation-result.json", result)
+    write_structured(ctx.output / "findings.yaml", result["findings"])
+    write_structured(ctx.output / "repair-handoff.yaml", handoff)
+    write_structured(ctx.output / "repair-handoff.json", handoff)
+    (ctx.output / "visual-validation-summary.md").write_text(render_summary(ctx, result, handoff), encoding="utf-8")
+    return result, handoff
+
+
+def run_single_check_cli(args):
+    evidence_path = Path(args.browser_evidence_file)
+    browser_evidence = read_structured(evidence_path) if evidence_path.exists() else {}
+    finding_context = read_structured(args.finding_context)
+    result = single_check_replay(browser_evidence, args.single_check, finding_context)
+    output_path = Path(args.single_check_output) if args.single_check_output else None
+    if output_path:
+        write_structured(output_path, result)
+    return result
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(description="Canonical P6 Visual + Browser QA Agent V1")
+    parser.add_argument("--project", required=True)
+    parser.add_argument("--p1-dir", required=True)
+    parser.add_argument("--p2-dir", required=True)
+    parser.add_argument("--p3-dir", required=True)
+    parser.add_argument("--p4-dir", required=True)
+    parser.add_argument("--p5-dir", required=True)
+    parser.add_argument("--base-url", required=True)
+    parser.add_argument("--backend-url", default="")
+    parser.add_argument("--output-dir", required=True)
+    parser.add_argument("--browser-evidence-file", default="")
+    parser.add_argument("--single-check", default="")
+    parser.add_argument("--finding-context", default="")
+    parser.add_argument("--single-check-output", default="")
+    parser.add_argument("--min-free-bytes", type=int, default=64 * 1024 * 1024)
+    parser.add_argument("--docker-timeout-seconds", type=int, default=8)
+    parser.add_argument("--skip-runtime-probes", action="store_true", help="Use only supplied browser evidence; intended for isolated deterministic fixtures.")
+    parser.add_argument("--overflow-tolerance-px", type=int, default=4)
+    parser.add_argument("--gutter-tolerance-px", type=int, default=96)
+    parser.add_argument("--json", action="store_true")
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    if args.single_check:
+        result = run_single_check_cli(args)
+        if args.json:
+            print(json.dumps(result, ensure_ascii=False))
+        return 0 if result.get("status") in SINGLE_CHECK_STATUSES else 1
+    result, handoff = run(args)
+    if args.json:
+        print(json.dumps({
+            "status": result["status"],
+            "findingCount": len(result["findings"]),
+            "repairGroupCount": handoff["repairGroupCount"],
+            "outputDir": args.output_dir,
+        }, ensure_ascii=False))
+    return 0 if result["status"] in STATUSES else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

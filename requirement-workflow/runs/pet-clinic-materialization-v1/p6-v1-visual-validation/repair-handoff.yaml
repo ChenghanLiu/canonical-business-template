@@ -1,0 +1,485 @@
+{
+  "p6Version": "1.0",
+  "validationRunId": "p6-v1-visual-validation",
+  "projectIdentity": {
+    "path": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1",
+    "identity": {
+      "name": "宠康家宠物医院预约与就诊管理系统",
+      "shortName": "宠康家宠物医院预约与就诊管理系统",
+      "positioning": "宠康家宠物医院预约与就诊管理系统",
+      "taglineDirection": "trusted care operations"
+    }
+  },
+  "overallStatus": "REPAIR_REQUIRED",
+  "generatedAt": "2026-08-26T08:19:42Z",
+  "repairRequired": true,
+  "blockingFindingCount": 0,
+  "actionableFindingCount": 5,
+  "repairGroupCount": 4,
+  "findings": [
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "title": "Unexpected horizontal page overflow",
+      "description": "The page document is wider than the viewport during normal rendering.",
+      "expected": "document scrollWidth <= clientWidth + tolerance",
+      "actual": "16 overflow px on RECEPTION /admin 390x844",
+      "evidence": [
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "RECEPTION",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "actual": {
+            "bodyScrollWidth": 406,
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "mainContainer": {
+              "bottom": 4903,
+              "height": 4777,
+              "left": 0,
+              "leftGutter": 0,
+              "right": 390,
+              "rightGutter": 0,
+              "top": 126,
+              "width": 390
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "RECEPTION"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "724aaf9b51d5c18f",
+      "priority": "P1"
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-C645041B",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "title": "Unexpected horizontal page overflow",
+      "description": "The page document is wider than the viewport during normal rendering.",
+      "expected": "document scrollWidth <= clientWidth + tolerance",
+      "actual": "16 overflow px on ADMIN /admin 390x844",
+      "evidence": [
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "ADMIN",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "actual": {
+            "bodyScrollWidth": 406,
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "mainContainer": {
+              "bottom": 4903,
+              "height": 4777,
+              "left": 0,
+              "leftGutter": 0,
+              "right": 390,
+              "rightGutter": 0,
+              "top": 126,
+              "width": 390
+            }
+          }
+        },
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "ADMIN",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "actual": {
+            "bodyScrollWidth": 406,
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "mainContainer": {
+              "bottom": 4903,
+              "height": 4777,
+              "left": 0,
+              "leftGutter": 0,
+              "right": 390,
+              "rightGutter": 0,
+              "top": 126,
+              "width": 390
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ADMIN"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "c645041bf429043f",
+      "priority": "P1"
+    },
+    {
+      "findingId": "P6-LOGIN-UX-8E26DE44",
+      "checkId": "P6-LOGIN-UX",
+      "category": "LOGIN_UX",
+      "severity": "MEDIUM",
+      "title": "Bad credential feedback is not visible",
+      "description": "The login page did not show visible feedback for wrong credentials.",
+      "expected": "visible bad-credential feedback",
+      "actual": {
+        "badCredentialFeedbackVisible": false,
+        "formClipped": false,
+        "formVisible": true
+      },
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/login",
+          "viewport": {
+            "height": 900,
+            "width": 1440
+          },
+          "actual": {
+            "badCredentialFeedbackVisible": false,
+            "formClipped": false,
+            "formVisible": true
+          }
+        },
+        {
+          "type": "DOM",
+          "route": "/login",
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "actual": {
+            "badCredentialFeedbackVisible": false,
+            "formClipped": false,
+            "formVisible": true
+          }
+        },
+        {
+          "type": "DOM",
+          "route": "/login",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "actual": {
+            "badCredentialFeedbackVisible": false,
+            "formClipped": false,
+            "formVisible": true
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LOGIN_UX_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/login"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "8e26de44e70226f0",
+      "priority": "P2"
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-DD05C9AE",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "category": "ACCESSIBILITY_BASIC",
+      "severity": "LOW",
+      "title": "Major controls are missing accessible names",
+      "description": "A primary page includes visible controls without a label or accessible name.",
+      "expected": "visible controls have text, aria-label, title, or input label",
+      "actual": [
+        {
+          "className": "el-upload__input",
+          "tag": "input",
+          "type": "file"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/account",
+          "role": "OWNER",
+          "viewport": {
+            "height": 900,
+            "width": 1440
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "className": "el-upload__input",
+                "tag": "input",
+                "type": "file"
+              }
+            ]
+          }
+        },
+        {
+          "type": "DOM",
+          "route": "/account",
+          "role": "OWNER",
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "className": "el-upload__input",
+                "tag": "input",
+                "type": "file"
+              }
+            ]
+          }
+        },
+        {
+          "type": "DOM",
+          "route": "/account",
+          "role": "OWNER",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "className": "el-upload__input",
+                "tag": "input",
+                "type": "file"
+              }
+            ]
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/account"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "OWNER"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "dd05c9aeb67f9a24",
+      "priority": "P3"
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-95168D12",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "category": "ACCESSIBILITY_BASIC",
+      "severity": "LOW",
+      "title": "Major controls are missing accessible names",
+      "description": "A primary page includes visible controls without a label or accessible name.",
+      "expected": "visible controls have text, aria-label, title, or input label",
+      "actual": [
+        {
+          "className": "el-select__input",
+          "tag": "input",
+          "type": "text"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "height": 900,
+            "width": 1440
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "className": "el-select__input",
+                "tag": "input",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "type": "DOM",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "className": "el-select__input",
+                "tag": "input",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "type": "DOM",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "className": "el-select__input",
+                "tag": "input",
+                "type": "text"
+              }
+            ]
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "OWNER"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "95168d12d58512d0",
+      "priority": "P3"
+    }
+  ],
+  "repairGroups": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-DD05C9AE"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/account"
+      ],
+      "summary": "CUSTOMER_CODE / LAYOUT_REPAIR (1 finding)"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-95168D12"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "summary": "CUSTOMER_CODE / LAYOUT_REPAIR (1 finding)"
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LOGIN_UX_REPAIR",
+      "priority": "P2",
+      "findingIds": [
+        "P6-LOGIN-UX-8E26DE44"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/login"
+      ],
+      "summary": "CUSTOMER_CODE / LOGIN_UX_REPAIR (1 finding)"
+    },
+    {
+      "repairGroupId": "P6-RG-004",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "priority": "P1",
+      "findingIds": [
+        "P6-HORIZONTAL-OVERFLOW-724AAF9B",
+        "P6-HORIZONTAL-OVERFLOW-C645041B"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "summary": "CUSTOMER_CODE / RESPONSIVE_REPAIR (2 findings)"
+    }
+  ],
+  "upstreamEscalations": [],
+  "environmentBlockers": []
+}

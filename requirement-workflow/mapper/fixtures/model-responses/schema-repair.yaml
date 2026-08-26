@@ -1,0 +1,96 @@
+responses:
+  - canonicalMapping:
+      schemaVersion: 1
+  - canonicalMapping:
+      schemaVersion: 1
+      requirementSource: {artifact: customer-requirements.yaml, p1StatusRequired: PASS}
+      modules:
+        - {id: order, canonicalModule: ORDER, status: ENABLED}
+      requirementMappings:
+        - mappingId: MAP-REQ-ORDER-001
+          requirementId: REQ-ORDER-001
+          classification: DIRECT_REUSE
+          canonicalModule: ORDER
+          implementationOwner: ORDER
+          rationale: Canonical ORDER fits.
+          actions: [ORDER_CREATE_SELF]
+          dataScope: OWN
+        - mappingId: MAP-REQ-DELIVERY-001
+          requirementId: REQ-DELIVERY-001
+          classification: DIRECT_REUSE
+          canonicalModule: TASK
+          implementationOwner: TASK
+          rationale: Canonical TASK fits.
+          actions: [TASK_EXECUTE_ASSIGNED]
+          dataScope: ASSIGNED
+        - mappingId: MAP-REQ-ADMIN-001
+          requirementId: REQ-ADMIN-001
+          classification: DIRECT_REUSE
+          canonicalModule: ORDER
+          implementationOwner: ORDER
+          rationale: Canonical ORDER management fits.
+          actions: [ORDER_MANAGE]
+          dataScope: ALL
+        - mappingId: MAP-REQ-FEEDBACK-001
+          requirementId: REQ-FEEDBACK-001
+          classification: DIRECT_REUSE
+          canonicalModule: FEEDBACK
+          implementationOwner: FEEDBACK
+          rationale: Canonical FEEDBACK fits.
+          actions: [FEEDBACK_CREATE]
+          dataScope: OWN
+        - mappingId: MAP-REQ-INV-001
+          requirementId: REQ-INV-001
+          classification: DOMAIN_EXTENSION
+          canonicalModule: CATALOG
+          implementationOwner: CATALOG
+          rationale: Catalog owns stock invariant with grocery extension.
+          actions: [CATALOG_MANAGE]
+          dataScope: SCOPED
+        - mappingId: MAP-REQ-ANALYTICS-001
+          requirementId: REQ-ANALYTICS-001
+          classification: DIRECT_REUSE
+          canonicalModule: DASHBOARD
+          implementationOwner: DASHBOARD
+          rationale: Dashboard fits analytics.
+          actions: [DASHBOARD_READ]
+          dataScope: ALL
+      roleMatrixRef: role-capability-matrix.yaml
+      actionMappings: []
+      statusMappings: []
+    roleCapabilityMatrix:
+      schemaVersion: 1
+      roles:
+        - {id: CUSTOMER, persona: customer, dataScope: OWN}
+        - {id: DELIVERY, persona: worker, dataScope: ASSIGNED}
+        - {id: ADMIN, persona: admin, dataScope: ALL}
+      capabilities:
+        - {id: RCM-CUSTOMER, role: CUSTOMER, capability: CAP-ORDER-CREATE, polarity: ALLOW, dataScope: OWN, canonicalModule: ORDER, businessOperationIntent: create own order, surfaceIntent: [My Orders], visibleSurfaces: [My Orders], routePolicy: CAPABILITY_GUARDED, routes: [], actions: [ORDER_CREATE_SELF], apiOperations: []}
+        - {id: RCM-DELIVERY, role: DELIVERY, capability: CAP-DELIVERY-COMPLETE, polarity: ALLOW, dataScope: ASSIGNED, canonicalModule: TASK, businessOperationIntent: complete delivery, surfaceIntent: [Assigned Task Workspace], visibleSurfaces: [Assigned Task Workspace], routePolicy: CAPABILITY_GUARDED, routes: [], actions: [TASK_EXECUTE_ASSIGNED], apiOperations: []}
+        - {id: RCM-ADMIN, role: ADMIN, capability: CAP-ADMIN-ORDER, polarity: ALLOW, dataScope: ALL, canonicalModule: ORDER, businessOperationIntent: audit orders, surfaceIntent: [Order Management], visibleSurfaces: [Order Management], routePolicy: CAPABILITY_GUARDED, routes: [], actions: [ORDER_MANAGE], apiOperations: []}
+        - {id: RCM-DENY, role: ADMIN, capability: ORDER_CREATE_SELF, polarity: DENY, dataScope: SCOPED, canonicalModule: ORDER, businessOperationIntent: Admin cannot create own order, surfaceIntent: [], visibleSurfaces: [], routePolicy: CAPABILITY_GUARDED, routes: [], actions: [], apiOperations: []}
+    moduleSelection:
+      schemaVersion: 1
+      modules:
+        - {module: CATALOG, status: ENABLED, reason: required}
+        - {module: CATEGORY, status: ENABLED, reason: dependency}
+        - {module: CONTENT, status: NOT_APPLICABLE, reason: not used}
+        - {module: DASHBOARD, status: ENABLED, reason: analytics}
+        - {module: FEEDBACK, status: ENABLED, reason: after sales}
+        - {module: FORUM, status: DISABLED, reason: excluded}
+        - {module: IDENTITY, status: ENABLED, reason: dependency}
+        - {module: MEDIA, status: ENABLED, reason: media}
+        - {module: NOTIFICATION_IN_APP, status: NOT_APPLICABLE, reason: not used}
+        - {module: ORDER, status: ENABLED, reason: orders}
+        - {module: RESERVATION, status: DISABLED, reason: excluded}
+        - {module: REVIEW, status: NOT_APPLICABLE, reason: not used}
+        - {module: TASK, status: ENABLED, reason: delivery}
+        - {module: WALLET_DEMO, status: ENABLED, reason: order dependency}
+    domainExtensionPlan:
+      schemaVersion: 1
+      extensions:
+        - {id: EXT-REQ-INV-001, requirementIds: [REQ-INV-001], parentCanonicalModule: CATALOG, parentCanonicalEntity: CatalogItem, extensionConcept: GroceryProductDetail, purpose: grocery fields, fieldsOrConcepts: [freshness], relationshipStyle: ONE_TO_ONE_TYPED_EXTENSION, lifecycleOwnership: CATALOG, configurationInsufficientReason: grocery stock rules need typed detail}
+    canonicalEscapePlan:
+      schemaVersion: 1
+      escapes: []
+

@@ -21,6 +21,7 @@ import MediaAdminView from '../views/admin/MediaAdminView.vue'
 import UIShowcaseView from '../views/dev/UIShowcaseView.vue'
 import { isModuleEnabled } from '../config/moduleConfig'
 import { canSurface, defaultRouteFor, type SurfaceCapability } from '../config/surfacePolicy'
+import { authEntryPolicy } from '../config/generatedRolePolicy'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -71,7 +72,8 @@ const router = createRouter({
 
 router.beforeEach(async (to) => {
   const auth = useAuthStore()
-  if (auth.token && !auth.user) await auth.loadMe().catch(() => undefined)
+  if (auth.token && !auth.user) await auth.loadMe().catch(() => auth.logout())
+  if (to.path === '/' && authEntryPolicy === 'AUTH_FIRST') return auth.isLoggedIn ? defaultRouteFor(auth) : '/login'
   if (to.meta.auth && !auth.isLoggedIn) return '/login'
   const module = to.meta.module as string | undefined
   if (module && !isModuleEnabled(module)) return '/'

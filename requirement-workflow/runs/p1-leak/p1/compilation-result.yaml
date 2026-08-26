@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "status": "FAIL",
+  "schemaValidation": "FAIL",
+  "semanticGate": "FAIL",
+  "assumptionCount": 0,
+  "conflictCount": 0,
+  "unresolvedCount": 0,
+  "blockingCount": 4,
+  "repairAttempts": 2,
+  "nextPhaseAllowed": null,
+  "findings": [
+    {
+      "code": "FORBIDDEN_PHASE_VALUE",
+      "severity": "BLOCKING",
+      "message": "Artifact contains value forbidden in customer-requirements.schema.yaml"
+    },
+    {
+      "code": "IMPLEMENTATION_LEAK",
+      "severity": "BLOCKING",
+      "message": "P1 artifact contains forbidden implementation/product-planning vocabulary: DIRECT_REUSE"
+    },
+    {
+      "code": "IMPLEMENTATION_LEAK",
+      "severity": "BLOCKING",
+      "message": "P1 artifact contains forbidden implementation/product-planning vocabulary: WARM_MARKETPLACE"
+    },
+    {
+      "code": "IMPLEMENTATION_LEAK",
+      "severity": "BLOCKING",
+      "message": "P1 artifact contains forbidden implementation/product-planning vocabulary: Canonical ORDER"
+    }
+  ]
+}

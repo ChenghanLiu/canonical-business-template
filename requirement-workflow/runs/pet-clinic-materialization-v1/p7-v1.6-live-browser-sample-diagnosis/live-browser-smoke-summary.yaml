@@ -1,0 +1,36 @@
+{
+  "directP6LiveCollectorSmoke": "PASS",
+  "p7ToP6LiveCollectorSmoke": "PASS",
+  "browserBackend": "CHROME_CDP",
+  "browserExecutable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "role": "OWNER",
+  "route": "/resources",
+  "finalRoute": "/resources",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "baseUrl": "http://localhost:8094",
+  "sampleId": "39d7bceefa0dea26",
+  "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+  "pageReady": true,
+  "fullFidelity": true,
+  "directCheckId": "P6-ACCESSIBILITY-BASIC",
+  "directCheckStatus": "FAIL",
+  "p7CaptureStatus": "PASS",
+  "p7ReplayStatus": "FAIL",
+  "liveBrowserSampleCollectorInvocations": 1,
+  "liveBrowserSampleCollectorSuccesses": 1,
+  "fullFidelitySamplesCollected": 1,
+  "singleChecksExecutedFromFullFidelitySamples": 1,
+  "customerFunctionalSourceChanges": 0,
+  "timings": {
+    "browserLaunchMs": 6330,
+    "browserConnectionMs": 1021,
+    "contextCreateMs": 1450,
+    "authMs": 6921,
+    "navigationAndReadinessMs": 3964,
+    "evidenceCaptureMs": 396,
+    "totalMs": 21120
+  }
+}

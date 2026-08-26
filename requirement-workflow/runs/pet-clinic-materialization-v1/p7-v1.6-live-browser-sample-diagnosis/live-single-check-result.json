@@ -1,0 +1,167 @@
+{
+  "checkId": "P6-ACCESSIBILITY-BASIC",
+  "status": "FAIL",
+  "expected": "visible controls have text, aria-label, title, or input label",
+  "actual": [
+    [
+      {
+        "tag": "input",
+        "type": "text",
+        "className": "el-input__inner"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "className": "el-select__input"
+      }
+    ]
+  ],
+  "role": "OWNER",
+  "route": "/resources",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "evidence": [
+    [
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner"
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input"
+            }
+          ]
+        }
+      }
+    ]
+  ],
+  "executionContextMatched": true,
+  "environmentStatus": "PASS",
+  "contextFingerprint": "c3e9f32c32f58d0a",
+  "matchedPageCount": 1,
+  "sampleIds": [
+    "39d7bceefa0dea26"
+  ],
+  "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+  "sampleMetadata": [
+    {
+      "sampleId": "39d7bceefa0dea26",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "role": "OWNER",
+      "route": "/resources",
+      "finalRoute": "/resources",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "authState": "OWNER",
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 140,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "assetIdentity": {
+        "runtime": "current-pet-clinic"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 390,
+        "documentElementScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "category": "ACCESSIBILITY_BASIC",
+      "severity": "LOW",
+      "title": "Major controls are missing accessible names",
+      "description": "A primary page includes visible controls without a label or accessible name.",
+      "expected": "visible controls have text, aria-label, title, or input label",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner"
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "missingControlNames": [
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-input__inner"
+              },
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input"
+              }
+            ]
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "OWNER"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "d2d7cf1f59c37183",
+      "priority": "P3"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+schemaVersion: 1
+system:
+  id: bad-fixture
+  name: Invalid Mixed Fixture
+  domain: test
+  businessPurpose: Demonstrate P1 forbidden implementation leakage.
+locale:
+  primary: zh-CN
+  customerVisibleLanguages: [zh-CN]
+actors: []
+capabilities: []
+entities: []
+workflows: []
+assumptions:
+  - id: BAD-001
+    statement: DIRECT_REUSE catalog implementation decision appears in P1.
+

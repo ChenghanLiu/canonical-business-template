@@ -1,0 +1,1237 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "customerRequirements": "customer-requirements.yaml",
+    "canonicalMapping": "canonical-mapping.yaml",
+    "roleCapabilityMatrix": "role-capability-matrix.yaml",
+    "productPlan": "product-plan.yaml",
+    "moduleSelection": "module-selection.yaml",
+    "domainExtensionPlan": "domain-extension-plan.yaml",
+    "canonicalEscapePlan": "canonical-escape-plan.yaml"
+  },
+  "executableDecisions": [
+    {
+      "id": "DEC-LOCALE",
+      "sourceRequirementIds": [],
+      "decision": "zh-CN",
+      "ownerPhase": "P3"
+    },
+    {
+      "id": "DEC-UI-DNA",
+      "sourceRequirementIds": [],
+      "decision": "SCIENTIFIC_INSTITUTIONAL",
+      "ownerPhase": "P3"
+    }
+  ],
+  "modules": [
+    {
+      "id": "CATALOG",
+      "status": "ENABLED"
+    },
+    {
+      "id": "CATEGORY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "CONTENT",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "DASHBOARD",
+      "status": "ENABLED"
+    },
+    {
+      "id": "FEEDBACK",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "FORUM",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "IDENTITY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "MEDIA",
+      "status": "ENABLED"
+    },
+    {
+      "id": "NOTIFICATION_IN_APP",
+      "status": "ENABLED"
+    },
+    {
+      "id": "ORDER",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "RESERVATION",
+      "status": "ENABLED"
+    },
+    {
+      "id": "REVIEW",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "TASK",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "WALLET_DEMO",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "roles": [
+    {
+      "id": "OWNER",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "宠物主人",
+      "persona": "customer",
+      "dataScope": "OWN",
+      "semanticCategory": "CUSTOMER_SELF_SERVICE",
+      "landingRoute": "ACCOUNT_CENTER",
+      "landingType": "ACCOUNT_CENTER",
+      "capabilityIds": [
+        "CAP-FUNC-004",
+        "CAP-FUNC-005",
+        "CAP-FUNC-006",
+        "CAP-FUNC-010"
+      ],
+      "dataScopes": [
+        "ASSIGNED",
+        "OWN",
+        "SCOPED"
+      ],
+      "visibleSurfaceGroups": [
+        "Identity Surface",
+        "Reservation Surface"
+      ],
+      "negativeCapabilityIds": [
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY"
+      ],
+      "prohibitedSurfaceIntents": []
+    },
+    {
+      "id": "VET",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "兽医",
+      "persona": "customer",
+      "dataScope": "OWN",
+      "semanticCategory": "WORKER_ASSIGNED_EXECUTION",
+      "landingRoute": "PERSONAL_WORKSPACE",
+      "landingType": "PERSONAL_WORKSPACE",
+      "capabilityIds": [],
+      "dataScopes": [],
+      "visibleSurfaceGroups": [],
+      "negativeCapabilityIds": [],
+      "prohibitedSurfaceIntents": []
+    },
+    {
+      "id": "RECEPTION",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "前台",
+      "persona": "customer",
+      "dataScope": "OWN",
+      "semanticCategory": "OPERATIONS_STAFF",
+      "landingRoute": "OPERATIONAL",
+      "landingType": "OPERATIONAL",
+      "capabilityIds": [],
+      "dataScopes": [],
+      "visibleSurfaceGroups": [],
+      "negativeCapabilityIds": [],
+      "prohibitedSurfaceIntents": []
+    },
+    {
+      "id": "ADMIN",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "系统管理员",
+      "persona": "admin",
+      "dataScope": "ALL",
+      "semanticCategory": "MANAGEMENT",
+      "landingRoute": "EXECUTIVE",
+      "landingType": "EXECUTIVE",
+      "capabilityIds": [
+        "CAP-FUNC-001",
+        "CAP-FUNC-002",
+        "CAP-FUNC-003",
+        "CAP-FUNC-007",
+        "CAP-FUNC-008",
+        "CAP-FUNC-009",
+        "CAP-FUNC-011",
+        "CAP-FUNC-012",
+        "CAP-FUNC-013",
+        "CAP-FUNC-014",
+        "CAP-FUNC-015",
+        "CAP-FUNC-016"
+      ],
+      "dataScopes": [
+        "OWN",
+        "SCOPED"
+      ],
+      "visibleSurfaceGroups": [
+        "Catalog Detail",
+        "Catalog Listing",
+        "Media Surface",
+        "Reservation Surface"
+      ],
+      "negativeCapabilityIds": [
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY"
+      ],
+      "prohibitedSurfaceIntents": []
+    }
+  ],
+  "roleRuntimeIntent": [
+    {
+      "id": "OWNER",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "宠物主人",
+      "persona": "customer",
+      "dataScope": "OWN",
+      "semanticCategory": "CUSTOMER_SELF_SERVICE",
+      "landingRoute": "ACCOUNT_CENTER",
+      "landingType": "ACCOUNT_CENTER",
+      "capabilityIds": [
+        "CAP-FUNC-004",
+        "CAP-FUNC-005",
+        "CAP-FUNC-006",
+        "CAP-FUNC-010"
+      ],
+      "dataScopes": [
+        "ASSIGNED",
+        "OWN",
+        "SCOPED"
+      ],
+      "visibleSurfaceGroups": [
+        "Identity Surface",
+        "Reservation Surface"
+      ],
+      "negativeCapabilityIds": [
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY"
+      ],
+      "prohibitedSurfaceIntents": []
+    },
+    {
+      "id": "VET",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "兽医",
+      "persona": "customer",
+      "dataScope": "OWN",
+      "semanticCategory": "WORKER_ASSIGNED_EXECUTION",
+      "landingRoute": "PERSONAL_WORKSPACE",
+      "landingType": "PERSONAL_WORKSPACE",
+      "capabilityIds": [],
+      "dataScopes": [],
+      "visibleSurfaceGroups": [],
+      "negativeCapabilityIds": [],
+      "prohibitedSurfaceIntents": []
+    },
+    {
+      "id": "RECEPTION",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "前台",
+      "persona": "customer",
+      "dataScope": "OWN",
+      "semanticCategory": "OPERATIONS_STAFF",
+      "landingRoute": "OPERATIONAL",
+      "landingType": "OPERATIONAL",
+      "capabilityIds": [],
+      "dataScopes": [],
+      "visibleSurfaceGroups": [],
+      "negativeCapabilityIds": [],
+      "prohibitedSurfaceIntents": []
+    },
+    {
+      "id": "ADMIN",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "系统管理员",
+      "persona": "admin",
+      "dataScope": "ALL",
+      "semanticCategory": "MANAGEMENT",
+      "landingRoute": "EXECUTIVE",
+      "landingType": "EXECUTIVE",
+      "capabilityIds": [
+        "CAP-FUNC-001",
+        "CAP-FUNC-002",
+        "CAP-FUNC-003",
+        "CAP-FUNC-007",
+        "CAP-FUNC-008",
+        "CAP-FUNC-009",
+        "CAP-FUNC-011",
+        "CAP-FUNC-012",
+        "CAP-FUNC-013",
+        "CAP-FUNC-014",
+        "CAP-FUNC-015",
+        "CAP-FUNC-016"
+      ],
+      "dataScopes": [
+        "OWN",
+        "SCOPED"
+      ],
+      "visibleSurfaceGroups": [
+        "Catalog Detail",
+        "Catalog Listing",
+        "Media Surface",
+        "Reservation Surface"
+      ],
+      "negativeCapabilityIds": [
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY"
+      ],
+      "prohibitedSurfaceIntents": []
+    }
+  ],
+  "rolePolicies": {
+    "invariant": "NO CAPABILITY -> NO SURFACE",
+    "negativeCapabilities": [
+      {
+        "id": "RCM-DENY-REQ-NEG-001",
+        "role": "OWNER",
+        "capability": "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "canonicalModule": "RESERVATION",
+        "businessOperationIntent": "宠物主人可以注册和登录，管理自己的个人资料，上传头像，创建和管理自己的宠物档案。每只宠物可以有名称、种类、品种、性别、出生日期或年龄、体重、备注、照片。宠物主人可以浏览医院的兽医，查看兽医基本介绍和擅长方向，选择自己的宠物，选择兽医，选择预约时间，创建预约，查看自己的预约，在允许的状态下取消自己的预约，查看自己宠物相关的历史就诊记录，查看医院公告，提交反馈，查看自己的通知。宠物主人只能看到自己的宠物、自己的预约、与自己宠物相关的就诊记录、自己的反馈/通知，不能看到其他客户的私人数据。",
+        "requirementIds": [
+          "REQ-NEG-001"
+        ]
+      },
+      {
+        "id": "RCM-DENY-REQ-NEG-002",
+        "role": "OWNER",
+        "capability": "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "canonicalModule": "IDENTITY",
+        "businessOperationIntent": "兽医登录后应该进入自己的工作台。兽医可以查看分配给自己的预约，查看预约对应宠物的必要资料，开始一次就诊，添加诊疗记录，记录主诉、初步诊断、处理建议、备注，完成就诊，查看自己的近期就诊记录，查看通知，查看医院公告。兽医只能处理分配给自己的预约/就诊。兽医不能以宠物主人身份给自己预约，不能查看所有客户的全部私人数据，不能管理系统用户权限，不能管理所有兽医账号。",
+        "requirementIds": [
+          "REQ-NEG-002"
+        ]
+      },
+      {
+        "id": "RCM-DENY-REQ-NEG-003",
+        "role": "OWNER",
+        "capability": "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "canonicalModule": "RESERVATION",
+        "businessOperationIntent": "前台登录后进入前台运营工作台。前台可以查看当天预约，查看待确认预约，确认预约，调整预约状态，查看兽医排班/可预约情况，协助创建预约，查看客户和宠物的必要信息，处理取消，查看就诊进度，查看反馈，回复反馈，发布/管理医院公告，查看通知。前台不能以普通宠物主人身份使用个人预约入口给自己预约，不能修改系统角色权限，不能以兽医身份填写诊疗记录。",
+        "requirementIds": [
+          "REQ-NEG-003"
+        ]
+      },
+      {
+        "id": "RCM-DENY-REQ-NEG-004",
+        "role": "ADMIN",
+        "capability": "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "canonicalModule": "RESERVATION",
+        "businessOperationIntent": "系统管理员可以查看系统管理统计，管理用户，管理角色/权限，管理兽医资料，管理基础医院信息，管理公告，查看所有预约，审计就诊记录，管理反馈，管理媒体，查看通知，查看统计图表。管理员不是所有业务角色的合集。管理员不能因为自己是管理员就自动以宠物主人身份创建自己的预约、以兽医身份完成诊疗、进入宠物主人的个人账户中心。",
+        "requirementIds": [
+          "REQ-NEG-004"
+        ]
+      },
+      {
+        "id": "RCM-DENY-REQ-NEG-005",
+        "role": "ADMIN",
+        "capability": "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "canonicalModule": "RESERVATION",
+        "businessOperationIntent": "预约需要包含宠物、兽医、日期、时间、就诊原因、联系人、联系电话、备注。预约至少支持待确认、已确认、就诊中、已完成、已取消。同一个兽医在冲突时间段内不能被重复预约。已经取消/完成的预约不能继续开始就诊。",
+        "requirementIds": [
+          "REQ-NEG-005"
+        ]
+      },
+      {
+        "id": "RCM-DENY-REQ-NEG-006",
+        "role": "OWNER",
+        "capability": "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "canonicalModule": "RESERVATION",
+        "businessOperationIntent": "宠物档案是这个系统的重要客户领域数据。宠物主人可以创建多个宠物。其他普通客户不能看到。预约必须关联一个属于当前宠物主人的宠物。",
+        "requirementIds": [
+          "REQ-NEG-006"
+        ]
+      },
+      {
+        "id": "RCM-DENY-REQ-NEG-007",
+        "role": "ADMIN",
+        "capability": "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "canonicalModule": "RESERVATION",
+        "businessOperationIntent": "管理员需要一个真正的统计仪表盘，必须包含 KPI 和至少一种真正的数据驱动 Chart，例如最近 7 天预约趋势、预约状态分布、兽医工作量比较。不能在前端硬编码假的 Chart 数据。",
+        "requirementIds": [
+          "REQ-NEG-007"
+        ]
+      },
+      {
+        "id": "RCM-DENY-REQ-NEG-008",
+        "role": "ADMIN",
+        "capability": "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "canonicalModule": "MEDIA",
+        "businessOperationIntent": "演示图片必须使用真实已有图片。禁止 AI 生成图片。如果需要兽医照片、宠物医院场景、宠物图片、登录页图片，应该寻找真实来源并下载到本地。最终运行时不要直接 hotlink 外部图片。图片需要尽量和对应内容匹配。",
+        "requirementIds": [
+          "REQ-NEG-008"
+        ]
+      },
+      {
+        "id": "RCM-DENY-REQ-NEG-009",
+        "role": "ADMIN",
+        "capability": "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "canonicalModule": "MEDIA",
+        "businessOperationIntent": "关键质量要求：管理员不是万能业务角色；不能用的模块/入口不应该显示给当前角色；后端仍要保留权限检查；普通用户不能访问其他客户数据；图片必须真实且语义尽量匹配；中文 UI；手机端可正常使用；后端、前端、Docker 都必须可以运行。",
+        "requirementIds": [
+          "REQ-NEG-009"
+        ]
+      }
+    ]
+  },
+  "routes": [
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "OWNER"
+      ]
+    },
+    {
+      "path": "Identity Surface",
+      "module": "IDENTITY",
+      "visibleToRoles": [
+        "OWNER"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "OWNER"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "OWNER"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Reservation Surface",
+      "module": "RESERVATION",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Media Surface",
+      "module": "MEDIA",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Media Surface",
+      "module": "MEDIA",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "path": "Media Surface",
+      "module": "MEDIA",
+      "visibleToRoles": [
+        "ADMIN"
+      ]
+    }
+  ],
+  "supportingEntities": [
+    {
+      "id": "SUP-REQ-FUNC-001",
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-002",
+      "requirementIds": [
+        "REQ-FUNC-002"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-003",
+      "requirementIds": [
+        "REQ-FUNC-003"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "CATALOG",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-004",
+      "requirementIds": [
+        "REQ-FUNC-004"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "OWN",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-005",
+      "requirementIds": [
+        "REQ-FUNC-005"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "IDENTITY",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "ASSIGNED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-006",
+      "requirementIds": [
+        "REQ-FUNC-006"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "OWN",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-007",
+      "requirementIds": [
+        "REQ-FUNC-007"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "OWN",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-008",
+      "requirementIds": [
+        "REQ-FUNC-008"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-009",
+      "requirementIds": [
+        "REQ-FUNC-009"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "OWN",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-010",
+      "requirementIds": [
+        "REQ-FUNC-010"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "RESERVATION",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-012",
+      "requirementIds": [
+        "REQ-FUNC-012"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "CATALOG",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    },
+    {
+      "id": "SUP-REQ-FUNC-014",
+      "requirementIds": [
+        "REQ-FUNC-014"
+      ],
+      "entityConcept": "宠物",
+      "referencedByCanonicalModule": "MEDIA",
+      "purpose": "Independent customer-owned entity referenced by Canonical lifecycle.",
+      "ownershipScope": "SCOPED",
+      "lifecycleOwnership": "CUSTOMER_DOMAIN"
+    }
+  ],
+  "domainExtensions": [
+    {
+      "id": "EXT-REQ-INV-001",
+      "requirementIds": [
+        "REQ-INV-001"
+      ],
+      "parentCanonicalModule": "RESERVATION",
+      "parentCanonicalEntity": "Reservation",
+      "extensionConcept": "CustomerRequirementsReservationDetail",
+      "purpose": "Capture customer-specific typed fields without duplicating Canonical lifecycle.",
+      "fieldsOrConcepts": [
+        "typed customer domain attributes"
+      ],
+      "relationshipStyle": "ONE_TO_ONE_TYPED_EXTENSION",
+      "lifecycleOwnership": "RESERVATION",
+      "configurationInsufficientReason": "Customer domain data is more specific than terminology/configuration."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "兽医登录后应该进入自己的工作台。兽医可以查看分配给自己的预约，查看预约对应宠物的必要资料，开始一次就诊，添加诊疗记录，记录主诉、初步诊断、处理建议、备注，完成就诊，查看自己的近期就诊记录，查看通知，查看医院公告。兽医只能处理分配给自己的预约/就诊。兽医不能以宠物主人身份给自己预约，不能查看所有客户的全部私人数据，不能管理系统用户权限，不能管理所有兽医账号。"
+      ],
+      "requirementIds": [
+        "REQ-WF-001"
+      ]
+    },
+    {
+      "id": "WF-002",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "系统管理员可以查看系统管理统计，管理用户，管理角色/权限，管理兽医资料，管理基础医院信息，管理公告，查看所有预约，审计就诊记录，管理反馈，管理媒体，查看通知，查看统计图表。管理员不是所有业务角色的合集。管理员不能因为自己是管理员就自动以宠物主人身份创建自己的预约、以兽医身份完成诊疗、进入宠物主人的个人账户中心。"
+      ],
+      "requirementIds": [
+        "REQ-WF-002"
+      ]
+    },
+    {
+      "id": "WF-003",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "预约需要包含宠物、兽医、日期、时间、就诊原因、联系人、联系电话、备注。预约至少支持待确认、已确认、就诊中、已完成、已取消。同一个兽医在冲突时间段内不能被重复预约。已经取消/完成的预约不能继续开始就诊。"
+      ],
+      "requirementIds": [
+        "REQ-WF-003"
+      ]
+    },
+    {
+      "id": "WF-004",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "每次实际完成的就诊应产生一条宠物就诊记录。就诊记录属于某个宠物、某次预约、某个兽医，至少包含就诊时间、主诉、初步诊断、处理建议、备注、兽医。宠物主人只能查看自己宠物的记录。兽医可以查看自己参与的就诊。前台可以查看业务所需的就诊状态和必要摘要。管理员可以审计。"
+      ],
+      "requirementIds": [
+        "REQ-WF-004"
+      ]
+    },
+    {
+      "id": "WF-005",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "至少需要站内通知，例如预约已提交、预约已确认、预约已取消、就诊已完成。"
+      ],
+      "requirementIds": [
+        "REQ-WF-005"
+      ]
+    },
+    {
+      "id": "RESERVATION",
+      "name": "Reservation mapped lifecycle",
+      "actors": [
+        "ADMIN",
+        "OWNER"
+      ],
+      "states": [],
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ]
+    },
+    {
+      "id": "CATALOG",
+      "name": "Catalog mapped lifecycle",
+      "actors": [
+        "ADMIN"
+      ],
+      "states": [],
+      "requirementIds": [
+        "REQ-FUNC-003"
+      ]
+    },
+    {
+      "id": "IDENTITY",
+      "name": "Identity mapped lifecycle",
+      "actors": [
+        "OWNER"
+      ],
+      "states": [],
+      "requirementIds": [
+        "REQ-FUNC-005"
+      ]
+    },
+    {
+      "id": "MEDIA",
+      "name": "Media mapped lifecycle",
+      "actors": [
+        "ADMIN"
+      ],
+      "states": [],
+      "requirementIds": [
+        "REQ-FUNC-014"
+      ]
+    },
+    {
+      "id": "DASHBOARD",
+      "name": "Dashboard mapped lifecycle",
+      "actors": [],
+      "states": [],
+      "requirementIds": [
+        "REQ-ANALYTICS-001"
+      ]
+    }
+  ],
+  "terminology": [
+    {
+      "canonical": "CATALOG",
+      "customerTerm": "兽医资料"
+    },
+    {
+      "canonical": "CATEGORY",
+      "customerTerm": "分类"
+    },
+    {
+      "canonical": "DASHBOARD",
+      "customerTerm": "统计看板"
+    },
+    {
+      "canonical": "RESERVATION",
+      "customerTerm": "预约"
+    },
+    {
+      "canonical": "IDENTITY",
+      "customerTerm": "用户中心"
+    },
+    {
+      "canonical": "MEDIA",
+      "customerTerm": "图片素材"
+    },
+    {
+      "canonical": "NOTIFICATION_IN_APP",
+      "customerTerm": "通知"
+    },
+    {
+      "canonical": "宠物",
+      "customerTerm": "宠物"
+    },
+    {
+      "canonical": "OWNER",
+      "customerTerm": "宠物主人"
+    },
+    {
+      "canonical": "VET",
+      "customerTerm": "兽医"
+    },
+    {
+      "canonical": "RECEPTION",
+      "customerTerm": "前台"
+    },
+    {
+      "canonical": "ADMIN",
+      "customerTerm": "系统管理员"
+    },
+    {
+      "canonical": "兽医",
+      "customerTerm": "兽医"
+    },
+    {
+      "canonical": "医生",
+      "customerTerm": "医生"
+    },
+    {
+      "canonical": "预约",
+      "customerTerm": "预约"
+    },
+    {
+      "canonical": "就诊记录",
+      "customerTerm": "就诊记录"
+    },
+    {
+      "canonical": "前台",
+      "customerTerm": "前台"
+    },
+    {
+      "canonical": "管理员",
+      "customerTerm": "管理员"
+    },
+    {
+      "canonical": "反馈",
+      "customerTerm": "反馈"
+    },
+    {
+      "canonical": "公告",
+      "customerTerm": "公告"
+    },
+    {
+      "canonical": "通知",
+      "customerTerm": "通知"
+    },
+    {
+      "canonical": "客户",
+      "customerTerm": "客户"
+    },
+    {
+      "canonical": "工作台",
+      "customerTerm": "工作台"
+    },
+    {
+      "canonical": "诊疗记录",
+      "customerTerm": "诊疗记录"
+    }
+  ],
+  "uiDna": {
+    "preset": "SCIENTIFIC_INSTITUTIONAL",
+    "personality": [
+      "clean",
+      "healthcare",
+      "friendly"
+    ],
+    "palette": "HEALTHCARE_CLEAN",
+    "density": "medium",
+    "whitespace": "medium",
+    "radius": "medium",
+    "elevation": "subtle",
+    "navigationVariant": "STANDARD_HEADER",
+    "homepageArchetype": "INSTITUTIONAL",
+    "heroArchetype": "SPLIT_MEDIA",
+    "listingArchetype": "SEARCH_DIRECTORY",
+    "listingMediaRatio": "3 / 2",
+    "detailArchetype": "TECHNICAL_DETAIL",
+    "authArchetype": "SPLIT_MEDIA",
+    "dashboardArchetypes": {
+      "OWNER": "ACCOUNT_CENTER",
+      "VET": "PERSONAL_WORKSPACE",
+      "RECEPTION": "OPERATIONAL",
+      "ADMIN": "EXECUTIVE"
+    },
+    "mediaIntensity": "HIGH",
+    "lowVisualVariationRisk": false
+  },
+  "navigation": [
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "CATALOG",
+      "label": "兽医资料",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "OWNER",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "OWNER",
+      "module": "IDENTITY",
+      "label": "用户中心",
+      "intent": "Identity Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "OWNER",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "OWNER",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "CATALOG",
+      "label": "兽医资料",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "RESERVATION",
+      "label": "预约",
+      "intent": "Reservation Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "MEDIA",
+      "label": "图片素材",
+      "intent": "Media Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "MEDIA",
+      "label": "图片素材",
+      "intent": "Media Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ADMIN",
+      "module": "MEDIA",
+      "label": "图片素材",
+      "intent": "Media Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    }
+  ],
+  "demoData": {
+    "entities": [
+      {
+        "entityType": "User",
+        "targetCount": 6,
+        "variation": "status and category diversity"
+      },
+      {
+        "entityType": "宠物",
+        "targetCount": 6,
+        "variation": "customer-owned domain variation"
+      }
+    ],
+    "accounts": [
+      {
+        "role": "OWNER",
+        "displayName": "宠物主人",
+        "usernameConvention": "owner1",
+        "intendedLanding": "OWNER"
+      },
+      {
+        "role": "VET",
+        "displayName": "兽医",
+        "usernameConvention": "vet1",
+        "intendedLanding": "VET"
+      },
+      {
+        "role": "RECEPTION",
+        "displayName": "前台",
+        "usernameConvention": "reception1",
+        "intendedLanding": "RECEPTION"
+      },
+      {
+        "role": "ADMIN",
+        "displayName": "系统管理员",
+        "usernameConvention": "admin1",
+        "intendedLanding": "ADMIN"
+      }
+    ],
+    "analyticsHistoryRequired": true
+  },
+  "media": {
+    "intensity": "HIGH",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": [
+      {
+        "entityType": "AUTH",
+        "semanticEntityIdentity": "login",
+        "slot": "AUTH_LOGIN_HERO",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "真实宠物医院场景或兽医专业形象",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "宠物",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "宠物",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "CustomerRequirementsReservationDetail",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "CustomerRequirementsReservationDetail",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "兽医",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "兽医",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "医生",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "医生",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "预约",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "预约",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "就诊记录",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "就诊记录",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "DOMAIN_ENTITY",
+        "semanticEntityIdentity": "宠物",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "宠物",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "DOMAIN_ENTITY",
+        "semanticEntityIdentity": "CustomerRequirementsReservationDetail",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "CustomerRequirementsReservationDetail",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "DOMAIN_ENTITY",
+        "semanticEntityIdentity": "兽医",
+        "slot": "PROFILE",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "兽医",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      }
+    ]
+  },
+  "analytics": {
+    "executiveDashboardRequired": true,
+    "kpis": [
+      {
+        "id": "KPI-RESERVATION-COUNT",
+        "sourceModule": "RESERVATION",
+        "semantic": "appointment volume"
+      }
+    ],
+    "charts": [
+      {
+        "id": "CHART-RESERVATION-TREND",
+        "sectionType": "TREND_CHART",
+        "metric": "COUNT_OVER_TIME",
+        "sourceModule": "RESERVATION",
+        "semantic": "appointment reservation trend"
+      },
+      {
+        "id": "CHART-RESERVATION-STATUS",
+        "sectionType": "DISTRIBUTION_CHART",
+        "metric": "STATUS_DISTRIBUTION",
+        "sourceModule": "RESERVATION",
+        "semantic": "appointment status distribution"
+      }
+    ],
+    "noFakeDatasets": true
+  },
+  "validationPlan": {
+    "expectedGates": [
+      "localization",
+      "demo-media",
+      "role-surfaces",
+      "executive-analytics"
+    ]
+  },
+  "delivery": {
+    "manifest": "delivery-manifest.yaml",
+    "mode": "DEMO_SHOWCASE"
+  }
+}

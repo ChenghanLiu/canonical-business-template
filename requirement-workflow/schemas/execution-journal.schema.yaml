@@ -1,0 +1,17 @@
+schema:
+  id: execution-journal
+  version: 1
+  phase: P4
+  purpose: "Append-only P4 operation journal."
+  requiredTopLevel:
+    - schemaVersion
+    - workflowVersion
+    - phase
+    - entries
+  fields:
+    entries:
+      itemRequired:
+        - operationId
+        - type
+        - status
+        - traceability
