@@ -1,6 +1,6 @@
-schemaVersion: 1
+schemaVersion: 1.1
 phase: P6
-description: Canonical P6 repair handoff for future P7 consumption.
+description: Canonical P6 repair handoff for future P7 consumption with V1.1 root-cause grouping.
 required:
   - p6Version
   - validationRunId
@@ -25,3 +25,19 @@ repairGroup:
     - affectedFiles
     - affectedRoutes
     - summary
+  additiveFields:
+    groupRootCause: Stable root-cause or repairGroupKey shared by findings in this group.
+    groupComponentHints: Component/source owner hints supported by evidence.
+    targetFindingIds: Alias for machine-readable target findings.
+    targetLogicalElements: Logical controls or surfaces covered by the repair transaction.
+    targetContexts: Role/route/finalRoute/viewport/selector contexts.
+    allowedPathHints: Optional bounded path/component hints for P7; empty when unknown.
+    groupingConfidence:
+      - HIGH
+      - MEDIUM
+      - LOW
+    repairGroupKey: Stable expected repair transaction key.
+groupingPrinciples:
+  - Group by repairScope, repairClass, rootCauseKey or repairGroupKey, component/root source, logical element, route, and affected files.
+  - Do not group solely by checkId.
+  - Prefer smaller atomic groups when source/root confidence is low.

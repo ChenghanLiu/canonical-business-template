@@ -1,0 +1,29 @@
+{
+  "runId": "pet-clinic-orchestrated-p7-v1.7-acceptance",
+  "analysisMode": "READ_ONLY",
+  "codeChangesPerformed": 0,
+  "customerFunctionalSourceChanges": 0,
+  "thirdRepairRoundExecuted": false,
+  "finalAccessibilityFindingsAnalyzed": 3,
+  "p7SelectedCorrectOwningComponent": "MIXED",
+  "filterBarSelectedWhereOwnershipConfirmed": "YES",
+  "patchesAppliedToNonOwningComponents": 2,
+  "round2UsedFreshP6FailureEvidence": true,
+  "round2RepairStrategyMateriallyDifferent": "NO",
+  "runtimeAssetFreshness": "CONFIRMED",
+  "p7LocalReplayFullP6Agreement": "CONSISTENT",
+  "componentApiAwarenessGap": "YES",
+  "thirdFindingOrigin": "PREEXISTING_BUT_PREVIOUSLY_NOT_DETECTED",
+  "globalRootCause": "MIXED_P7_REPAIR_MECHANICS",
+  "recommendedNextStep": "OTHER: HARDEN_P7_COMPONENT_API_AWARE_REPAIR_STRATEGY_AND_SHARED_COMPONENT_OWNERSHIP",
+  "confidence": "HIGH",
+  "finalFindings": [
+    {"logicalElement": "ACCOUNT_PET_UPLOAD_INPUT", "findingId": "P6-ACCESSIBILITY-BASIC-854982B3", "owner": "EntityMediaEditor.vue", "selectedTarget": "AccountCenterView.vue", "status": "PARTIAL_TARGET"},
+    {"logicalElement": "RESOURCES_SEARCH_TEXT_INPUT", "findingId": "P6-ACCESSIBILITY-BASIC-C0FD40BD", "owner": "SearchInput.vue via FilterBar.vue", "selectedTarget": "FilterBar.vue", "status": "PARTIAL_TARGET"},
+    {"logicalElement": "RESOURCES_FILTER_SELECT_INPUT", "findingId": "P6-ACCESSIBILITY-BASIC-48985976", "owner": "FilterBar.vue", "selectedTarget": "FilterBar.vue", "status": "CORRECT_TARGET"}
+  ],
+  "round1Patches": "All groups inserted only <!-- P7-V1.2-accessible-control-fix --> after <template>; no generated input received a name.",
+  "round2Patches": "Functionally identical to round 1; identical patch signatures.",
+  "authoritativeReplay": "Fresh full-fidelity P6 BrowserSample exact replay failed for all groups.",
+  "fullP6Result": "REPAIR_REQUIRED with the same three logical roots."
+}

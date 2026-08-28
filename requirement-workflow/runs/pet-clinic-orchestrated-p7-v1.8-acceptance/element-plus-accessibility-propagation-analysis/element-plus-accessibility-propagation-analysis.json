@@ -1,0 +1,228 @@
+{
+  "runId": "pet-clinic-orchestrated-p7-v1.8-acceptance",
+  "analysisMode": "READ_ONLY",
+  "codeChangesPerformed": 0,
+  "customerFunctionalSourceChanges": 0,
+  "thirdRepairRoundExecuted": "NO",
+  "customerTarget": "/Users/liuchenghan/Desktop/pet-clinic-orchestrated-p7-v1.8",
+  "acceptanceRun": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-p7-v1.8-acceptance",
+  "elementPlusVersion": "^2.8.4",
+  "vueVersion": "^3.5.12",
+  "controlsAnalyzed": 3,
+  "p6AccessibleNameContract": {
+    "sourceFile": "requirement-workflow/visual-validator/visual_qa_agent.py",
+    "controlSelector": "button,input,select,textarea,[role=\"button\"]",
+    "acceptedSources": [
+      "aria-label",
+      "title",
+      "associated label via label[for=id]",
+      "associated label via closest label ancestor",
+      "innerText",
+      "value"
+    ],
+    "notAcceptedByCurrentCollector": [
+      "placeholder",
+      "aria-labelledby",
+      "browser accessibility tree computed name"
+    ],
+    "assessment": "INCOMPLETE",
+    "notes": "P6 evaluates the actual generated controls involved in these findings, but its name algorithm is simpler than the browser accessible-name algorithm."
+  },
+  "controls": [
+    {
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "findingIds": {
+        "initial": "P6-ACCESSIBILITY-BASIC-18C4D5C0",
+        "final": "P6-ACCESSIBILITY-BASIC-C856DB6E",
+        "p7ReplayRound2": "P6-ACCESSIBILITY-BASIC-44A4CB3D"
+      },
+      "route": "/resources",
+      "role": "OWNER",
+      "sourceOwner": "frontend/src/components/ui/SearchInput.vue",
+      "sourceDeclaration": "<el-input :model-value=\"modelValue\" :placeholder=\"placeholder || t('actions.search')\" clearable ... />",
+      "sourceFrameworkComponentType": "ELEMENT_PLUS_INPUT",
+      "actualP6Target": "input.el-input__inner",
+      "v18PatchAttempted": "Add ariaLabel?: string prop to SearchInput and inject :aria-label=\"ariaLabel || 'Search resources'\" on <el-input>.",
+      "patchedSourceHash": "e8016bf862394784331475ed33da7ba2d539963babf3dd9d9114b0baafa068fe",
+      "renderedInteractiveElementChangedUnderReplay": false,
+      "p6ObservedAfterPatch": {
+        "ariaLabel": "",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "placeholder": "not used by P6"
+      },
+      "installedElementPlusReality": {
+        "supportsAriaLabelProp": true,
+        "evidence": "element-plus/es/components/input/src/input.vue_vue_type_script_setup_true_lang.mjs binds __props.ariaLabel to the native input aria-label at lines 414-429."
+      },
+      "propagationResult": "NO_NAME_REACHED_P6_TARGET_IN_LIVE_REPLAY",
+      "rootCause": "MULTIPLE",
+      "rootCauseDetails": [
+        "V1.8 chose the right shared owner and a library-supported prop path, but live P6 replay still observed an empty ariaLabel on the generated input.",
+        "SearchInput.vue does not forward arbitrary attrs from parent usages; parent-provided accessibility attrs would be dropped unless explicitly declared and bound.",
+        "The most evidence-supported robust P6 source mechanic is to put the control in an explicit label association, for example an Element Plus form item or native label wrapper, because P6 accepts associated labels and existing form-item controls pass."
+      ],
+      "smallestPlausibleFixMechanic": "Use Element Plus ariaLabel/aria-label on the real <el-input> and verify the internal input receives it; for P6-robust repair, wrap the control in an associated label pattern such as <el-form-item label=...> inside an <el-form> or a native <label> ancestor."
+    },
+    {
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "findingIds": {
+        "initial": "P6-ACCESSIBILITY-BASIC-B38E82E6",
+        "final": "P6-ACCESSIBILITY-BASIC-EC8E4A00",
+        "p7ReplayRound2": "P6-ACCESSIBILITY-BASIC-229FB77C"
+      },
+      "route": "/resources",
+      "role": "OWNER",
+      "sourceOwner": "frontend/src/components/ui/FilterBar.vue",
+      "sourceDeclaration": "<el-select :model-value=\"category\" :placeholder=\"term('category')\" clearable ...>",
+      "sourceFrameworkComponentType": "ELEMENT_PLUS_SELECT",
+      "actualP6Target": "input.el-select__input",
+      "v18PatchAttempted": "Inject aria-label=\"Filter resources\" on <el-select>.",
+      "patchedSourceHash": "43a9b4e2c9bc9c535d2f6a2a0082a1254d1cc83ebce76e44d4eed8911a70ccb7",
+      "renderedInteractiveElementChangedUnderReplay": false,
+      "p6ObservedAfterPatch": {
+        "ariaLabel": "",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "placeholder": "not used by P6"
+      },
+      "installedElementPlusReality": {
+        "supportsAriaLabelProp": true,
+        "evidence": "element-plus/es/components/select/src/select.mjs declares ariaLabel via useAriaProps; select2.mjs binds _ctx.ariaLabel to the internal combobox input at lines 200-217."
+      },
+      "propagationResult": "NO_NAME_REACHED_P6_TARGET_IN_LIVE_REPLAY",
+      "rootCause": "MULTIPLE",
+      "rootCauseDetails": [
+        "The select is directly configurable in FilterBar.vue.",
+        "V1.8 used the right high-level Element Plus accessibility prop shape, but live replay still showed the generated combobox input without ariaLabel.",
+        "Existing passing select usage is inside <el-form-item :label=...>, which gives P6 an associated label path."
+      ],
+      "smallestPlausibleFixMechanic": "Use Element Plus ariaLabel/aria-label on <el-select> and verify the internal combobox input receives it; for P6-robust repair, wrap the select in a form-label association, matching the existing ReviewsView/AdminTableView patterns."
+    },
+    {
+      "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+      "findingIds": {
+        "initial": "P6-ACCESSIBILITY-BASIC-854982B3",
+        "final": "P6-ACCESSIBILITY-BASIC-854982B3",
+        "p7ReplayRound2": "P6-ACCESSIBILITY-BASIC-854982B3"
+      },
+      "route": "/account",
+      "role": "OWNER",
+      "sourceOwner": "frontend/src/components/ui/EntityMediaEditor.vue",
+      "sourceDeclaration": "<el-upload v-if=\"!readonly\" class=\"image-uploader\" drag :auto-upload=\"false\" ...>",
+      "sourceFrameworkComponentType": "ELEMENT_PLUS_UPLOAD",
+      "actualP6Target": "input.el-upload__input[type=file]",
+      "v18PatchAttempted": "Inject aria-label=\"Upload profile image\" data-p7-a11y-upload=\"component-api\" on <el-upload>.",
+      "patchedSourceHash": "fdbf0c54c05a4ba20840696a7488b9ad1bb0de8c4f197b5504fe9379e87addce",
+      "renderedInteractiveElementChangedUnderReplay": false,
+      "p6ObservedAfterPatch": {
+        "ariaLabel": "",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": ""
+      },
+      "installedElementPlusReality": {
+        "supportsAriaLabelPropForHiddenFileInput": false,
+        "evidence": "element-plus/es/components/upload/src/upload-content.vue_vue_type_script_setup_true_lang.mjs creates the internal input at lines 154-165 with class/name/disabled/multiple/accept/type/change/click only; no aria-label or attrs are bound. UploadContent has inheritAttrs: false."
+      },
+      "propagationResult": "OUTER_UPLOAD_ATTR_DID_NOT_REACH_HIDDEN_FILE_INPUT",
+      "rootCause": "VISIBLE_TRIGGER_VS_SEMANTIC_INPUT_MISMATCH",
+      "rootCauseDetails": [
+        "Element Plus names the visible upload root as role=button, but P6 evaluates the generated file input.",
+        "The generated file input is not configurable through the <el-upload aria-label=...> attribute in this installed version.",
+        "A P6-compatible repair must create an associated label relationship for the hidden file input, most plausibly by making the generated input a descendant of a native <label> with visible text."
+      ],
+      "smallestPlausibleFixMechanic": "Wrap the <el-upload> source in a native <label> whose text is the upload action, so P6's closest('label') check can provide associatedLabel for the internal input[type=file]."
+    }
+  ],
+  "v18PatchClassifications": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+      "attemptsAcrossTwoRounds": 4,
+      "classification": [
+        "WRAPPER_ONLY",
+        "VISIBLE_TRIGGER_ONLY",
+        "WRONG_ATTRIBUTE_LOCATION",
+        "GENERIC_HTML_ASSUMPTION"
+      ],
+      "semanticPatchSignature": "28f62434744bc9c21ea5e0e18c8d550fcb02d4bdfbd4717e1c093fa1a6c8f7f4",
+      "effect": "No accessible name reached input.el-upload__input[type=file]."
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "attemptsAcrossTwoRounds": 4,
+      "classification": [
+        "CORRECT_API_BUT_INSUFFICIENT",
+        "GENERIC_HTML_ASSUMPTION"
+      ],
+      "semanticPatchSignature": "fd6319c5576b08f456202a96490944fcf63cea7ab8f403c30223d1b6781876ba",
+      "effect": "Installed API should bind ariaLabel to internal select input, but live replay still observed empty ariaLabel."
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "attemptsAcrossTwoRounds": 4,
+      "classification": [
+        "CORRECT_API_BUT_INSUFFICIENT",
+        "CHILD_ATTR_NOT_FORWARDED",
+        "GENERIC_HTML_ASSUMPTION"
+      ],
+      "semanticPatchSignature": "e42a1de35e9a4d935d42bffc275ede007f05f342f776892d08102d359d9c522d",
+      "effect": "Installed API should bind ariaLabel to internal input, but live replay still observed empty ariaLabel; parent attrs are not forwarded by SearchInput."
+    }
+  ],
+  "workingPatterns": [
+    {
+      "pattern": "Element Plus input inside el-form-item label",
+      "examples": [
+        "frontend/src/views/LoginView.vue lines 52-54",
+        "frontend/src/components/ui/EntityMediaEditor.vue lines 113-115"
+      ],
+      "p6Status": "Not reported as missing in P6 findings",
+      "usableForV19": true
+    },
+    {
+      "pattern": "Element Plus select inside el-form-item label",
+      "examples": [
+        "frontend/src/views/user/ReviewsView.vue lines 76-80",
+        "frontend/src/views/admin/AdminTableView.vue lines 201-210"
+      ],
+      "p6Status": "Not reported as missing in P6 findings",
+      "usableForV19": true
+    },
+    {
+      "pattern": "Element Plus upload/file input with passing P6 evidence",
+      "examples": [],
+      "p6Status": "No passing same-component upload pattern found in sampled evidence",
+      "usableForV19": false
+    }
+  ],
+  "sharedComponentForwarding": {
+    "SearchInput.vue": {
+      "forwardsArbitraryAttrs": false,
+      "declaresAriaPropAfterV18Patch": true,
+      "notes": "Current source declares only modelValue and placeholder; V1.8 added ariaLabel during attempts, then rolled it back."
+    },
+    "EntityMediaEditor.vue": {
+      "forwardsUploadAttrsToHiddenInput": false,
+      "notes": "The component uses <el-upload>; installed UploadContent does not bind component attrs to its internal input."
+    },
+    "FilterBar.vue": {
+      "directOwnerForSelect": true,
+      "notes": "The failing select is directly declared in FilterBar.vue."
+    }
+  },
+  "propagationResults": {
+    "searchInput": "Installed Element Plus supports ariaLabel on inner input, but P7 live replay did not observe it on the generated input.",
+    "filterSelect": "Installed Element Plus supports ariaLabel on internal combobox input, but P7 live replay did not observe it on the generated input.",
+    "uploadInput": "Installed Element Plus upload does not expose/bind an ariaLabel path to the generated file input."
+  },
+  "p6ContractAssessment": "INCOMPLETE",
+  "globalRootCause": "P7_ELEMENT_PLUS_PROPAGATION_STRATEGY_GAP",
+  "recommendedNextStep": "HARDEN_P7_V1_9_ELEMENT_PLUS_ACCESSIBILITY_PROPAGATION",
+  "confidence": "MEDIUM_HIGH"
+}

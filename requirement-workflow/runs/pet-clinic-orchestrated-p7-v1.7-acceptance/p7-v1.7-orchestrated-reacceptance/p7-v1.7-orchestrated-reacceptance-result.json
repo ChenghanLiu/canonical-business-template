@@ -1,0 +1,131 @@
+{
+  "runId": "pet-clinic-orchestrated-p7-v1.7-acceptance",
+  "orchestratorVersion": "1.0",
+  "p6Version": "1.1",
+  "p7Version": "1.7",
+  "p8Version": "1.0",
+  "freshEndToEndCustomerTarget": true,
+  "customerTarget": "/Users/liuchenghan/Desktop/pet-clinic-orchestrated-p7-v1.7",
+  "deliveryTarget": "/Users/liuchenghan/Desktop/pet-clinic-orchestrated-p7-v1.7-delivery",
+  "initialP5Status": "PASS",
+  "initialP6Status": "BLOCKED",
+  "initialFindings": 1,
+  "initialCustomerCodeFindings": 0,
+  "initialEnvironmentFindings": 1,
+  "initialRepairGroups": 0,
+  "repairRoundsExecuted": 0,
+  "maxRepairRounds": 2,
+  "componentHintGroups": 0,
+  "groupsWhereHintInspected": 0,
+  "confirmedHintRankedFirst": 0,
+  "wrongTargetPatches": 0,
+  "patchesAppliedToNonOwningComponents": 0,
+  "round1Resolved": 0,
+  "round1Remaining": 0,
+  "round2Resolved": 0,
+  "round2Remaining": 0,
+  "finalP5Status": "PASS",
+  "finalP6Status": "BLOCKED",
+  "finalFindings": 1,
+  "finalCustomerCodeFindings": 0,
+  "finalEnvironmentFindings": 1,
+  "finalRepairGroups": 0,
+  "resourcesSearchFindingFinalStatus": "NOT_PRESENT",
+  "resourcesSelectFindingFinalStatus": "NOT_PRESENT",
+  "unsafeIneffectivePatchesKept": 0,
+  "falsePositiveLocalPredictions": 0,
+  "trueRegressions": 0,
+  "diagnosticOnlySamplesUsedToAuthorizeKeep": 0,
+  "historicalEvidenceUsedAsPostPatchActual": 0,
+  "liveBrowserSampleCollectorInvocations": 0,
+  "liveBrowserSampleCollectorSuccesses": 0,
+  "liveBrowserSampleCollectorFailures": 6,
+  "fullFidelitySamplesPlanned": 0,
+  "fullFidelitySamplesCollected": 0,
+  "fullFidelitySampleCollectionFailures": 6,
+  "singleChecksExecuted": 0,
+  "singleChecksPassed": 0,
+  "singleChecksFailed": 0,
+  "p8Invoked": false,
+  "p8Status": "NOT_RUN",
+  "deliveryArchive": "NONE",
+  "targetingMaterialImprovement": "NO",
+  "endToEndMaterialImprovement": "NO",
+  "workflowStatus": "BLOCKED_ENVIRONMENT",
+  "stopReason": "ENVIRONMENT_BLOCK",
+  "nextArchitecturalDecision": "OTHER",
+  "frameworkChangesDuringAcceptance": 0,
+  "customerManualFunctionalPatches": 0,
+  "manualBypass": 0,
+  "giantFallbackCount": 0,
+  "p6EnvironmentBlocker": {
+    "findingId": "P6-ENVIRONMENT-EB7B54C9",
+    "actual": "0 pages",
+    "collectorFailureCount": 6,
+    "failureStatuses": [
+      "BROWSER_UNAVAILABLE"
+    ],
+    "failureNotes": [
+      "DevToolsActivePort was not created"
+    ],
+    "timeoutStages": [
+      "browserLaunch"
+    ],
+    "routes": [
+      {
+        "role": "ANONYMOUS",
+        "path": "/login",
+        "status": "BROWSER_UNAVAILABLE",
+        "notes": "DevToolsActivePort was not created"
+      },
+      {
+        "role": "OWNER",
+        "path": "/account",
+        "status": "BROWSER_UNAVAILABLE",
+        "notes": "DevToolsActivePort was not created"
+      },
+      {
+        "role": "VET",
+        "path": "/tasks",
+        "status": "BROWSER_UNAVAILABLE",
+        "notes": "DevToolsActivePort was not created"
+      },
+      {
+        "role": "RECEPTION",
+        "path": "/admin",
+        "status": "BROWSER_UNAVAILABLE",
+        "notes": "DevToolsActivePort was not created"
+      },
+      {
+        "role": "ADMIN",
+        "path": "/admin",
+        "status": "BROWSER_UNAVAILABLE",
+        "notes": "DevToolsActivePort was not created"
+      },
+      {
+        "role": "OWNER",
+        "path": "/resources",
+        "status": "BROWSER_UNAVAILABLE",
+        "notes": "DevToolsActivePort was not created"
+      }
+    ]
+  },
+  "phaseStatuses": {
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "PASS",
+    "P4": "PASS",
+    "P5-round-0": "PASS",
+    "P6-round-0": "BLOCKED"
+  },
+  "phaseInvoked": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": false,
+    "P8": false
+  }
+}

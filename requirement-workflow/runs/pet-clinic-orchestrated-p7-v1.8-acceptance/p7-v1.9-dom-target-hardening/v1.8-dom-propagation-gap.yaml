@@ -1,0 +1,100 @@
+schemaVersion: 1
+artifact: p7-v1.9-dom-target-hardening-gap
+sourceRun: pet-clinic-orchestrated-p7-v1.8-acceptance
+analysisSource: requirement-workflow/runs/pet-clinic-orchestrated-p7-v1.8-acceptance/element-plus-accessibility-propagation-analysis
+mode: FRAMEWORK_HARDENING_EVIDENCE
+customerFunctionalSourceChangesDuringHardening: 0
+thirdRepairRoundExecuted: false
+p6ModifiedByV19: false
+orchestratorModifiedByV19: false
+p8ModifiedByV19: false
+globalRootCause: P7_ELEMENT_PLUS_PROPAGATION_STRATEGY_GAP
+v18Summary:
+  ownershipTraceCorrect: true
+  functionalSourcePatchesGenerated: true
+  domTargetPropagationRequiredBeforeKeep: false
+  result: SOURCE_PATCH_COULD_BE_TREATED_AS_EFFECTIVE_WITHOUT_PROVING_P6_DOM_TARGET_NAME
+p6AccessibleNameContract:
+  selector: 'button,input,select,textarea,[role="button"]'
+  acceptedNameSources:
+    - aria-label
+    - title
+    - associated label via label[for]
+    - associated label via closest label ancestor
+    - innerText
+    - value
+  notAcceptedByCurrentCollector:
+    - placeholder
+    - aria-labelledby
+    - full browser accessibility-tree computed name
+v19RequiredBehavior:
+  sourcePatchAloneCanAuthorizeKeep: false
+  keepRequiresFreshP6ReplayPass: true
+  keepRequiresDomTargetPropagationVerified: true
+  keepRequiresBoundedRegressionGuardPass: true
+  noEffectPatchClassesRejected:
+    - COMMENT_ONLY
+    - MARKER_ONLY
+    - WHITESPACE_ONLY
+    - NO_EFFECT
+    - UNSAFE_GLOBAL_DOM_QUERY
+controls:
+  - repairGroupId: P6-RG-001
+    logicalElement: ACCOUNT_PET_UPLOAD_INPUT
+    sourceOwner: frontend/src/components/ui/EntityMediaEditor.vue
+    frameworkComponent: ELEMENT_PLUS_UPLOAD
+    p6DomTarget: input.el-upload__input[type=file]
+    v18Mechanic: OUTER_EL_UPLOAD_ARIA_LABEL
+    v18ObservedDomName:
+      ariaLabel: ''
+      title: ''
+      associatedLabel: ''
+      visibleText: ''
+    v18Gap: OUTER_UPLOAD_ATTR_DID_NOT_REACH_HIDDEN_FILE_INPUT
+    v19Mechanic: EL_UPLOAD_OWNED_LABEL_ASSOCIATION
+    v19IntendedProperty: associatedLabel
+    v19KeepRequirement: P6_REPLAY_VERIFIES_INPUT_FILE_HAS_NON_EMPTY_ASSOCIATED_LABEL
+  - repairGroupId: P6-RG-002
+    logicalElement: RESOURCES_FILTER_SELECT_INPUT
+    sourceOwner: frontend/src/components/ui/FilterBar.vue
+    frameworkComponent: ELEMENT_PLUS_SELECT
+    p6DomTarget: input.el-select__input
+    v18Mechanic: EL_SELECT_ARIA_LABEL_API
+    v18ObservedDomName:
+      ariaLabel: ''
+      title: ''
+      associatedLabel: ''
+      visibleText: ''
+    v18Gap: NO_NAME_REACHED_P6_TARGET_IN_LIVE_REPLAY
+    v19Mechanic: EL_SELECT_ARIA_LABEL_API_WITH_DOM_TARGET_VERIFICATION_AND_LABEL_ASSOCIATION_RETRY
+    v19IntendedProperty: aria-label
+    v19KeepRequirement: P6_REPLAY_VERIFIES_INTERNAL_SELECT_INPUT_HAS_NON_EMPTY_NAME
+  - repairGroupId: P6-RG-003
+    logicalElement: RESOURCES_SEARCH_TEXT_INPUT
+    sourceOwner: frontend/src/components/ui/SearchInput.vue
+    frameworkComponent: ELEMENT_PLUS_INPUT
+    p6DomTarget: input.el-input__inner
+    v18Mechanic: EL_INPUT_ARIA_LABEL_API
+    v18ObservedDomName:
+      ariaLabel: ''
+      title: ''
+      associatedLabel: ''
+      visibleText: ''
+    v18Gap: NO_NAME_REACHED_P6_TARGET_IN_LIVE_REPLAY
+    v19Mechanic: EL_INPUT_ARIA_LABEL_API_WITH_DOM_TARGET_VERIFICATION_AND_LABEL_ASSOCIATION_RETRY
+    v19IntendedProperty: aria-label
+    v19KeepRequirement: P6_REPLAY_VERIFIES_INTERNAL_INPUT_HAS_NON_EMPTY_NAME
+previewOutput:
+  directory: requirement-workflow/runs/pet-clinic-orchestrated-p7-v1.8-acceptance/p7-v1.9-dom-target-hardening/preview-output
+  generatedWithTemporaryCustomerCopy: true
+  fullOrchestratedAcceptancePerformed: false
+  validationSkippedForPreview: true
+  customerFilesChangedInReferenceTarget: 0
+  resultStatus: PARTIAL
+  groupsAttempted: 3
+  groupsKept: 0
+  domTargetPropagationChecksPlanned: 3
+  domTargetPropagationChecksExecuted: 3
+  domTargetPropagationVerified: 0
+  domTargetPropagationNotPropagated: 3
+  previewInterpretation: V1.9 refuses KEEP when fresh/post-patch evidence still reports the intended P6 DOM target as unnamed.

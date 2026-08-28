@@ -1,8 +1,15 @@
 import importlib.util
 import json
+import os
+import socket
+import subprocess
+import sys
 import tempfile
+import threading
 import unittest
+import urllib.request
 from pathlib import Path
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -38,6 +45,12 @@ def page(route="/account", role="OWNER", width=390, height=844, **overrides):
     }
     base.update(overrides)
     return base
+
+
+def login_page(**login_overrides):
+    login = {"formVisible": True, "formClipped": False, "badCredentialFeedbackVisible": False}
+    login.update(login_overrides)
+    return page("/login", "ANONYMOUS", kind="login", loginUx=login)
 
 
 def evidence(*pages):
@@ -213,12 +226,143 @@ class P6VisualQaAgentTests(unittest.TestCase):
         self.assertEqual("BROWSER_UNAVAILABLE", result["status"])
         self.assertEqual("executableDiscovery", result["timeoutStage"])
 
+    def test_v11_browser_lifecycle_prefers_explicit_env_binary(self):
+        original = os.environ.get("P6_CHROME_BINARY")
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "chrome"
+            fake.write_text("#!/bin/sh\n", encoding="utf-8")
+            fake.chmod(0o755)
+            os.environ["P6_CHROME_BINARY"] = str(fake)
+            try:
+                self.assertEqual(str(fake), agent.chrome_binary())
+            finally:
+                if original is None:
+                    os.environ.pop("P6_CHROME_BINARY", None)
+                else:
+                    os.environ["P6_CHROME_BINARY"] = original
+
+    def test_v11_debugging_port_is_unique_and_reusable(self):
+        first = agent.reserve_debugging_port()
+        second = agent.reserve_debugging_port()
+        self.assertIsInstance(first, int)
+        self.assertNotEqual(first, second)
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        try:
+            sock.bind(("127.0.0.1", first))
+        finally:
+            sock.close()
+
+    def test_v11_devtools_readiness_uses_json_version_endpoint(self):
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                if self.path == "/json/version":
+                    body = json.dumps({"Browser": "fixture", "webSocketDebuggerUrl": "ws://127.0.0.1/devtools/browser/fixture"}).encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                self.send_response(404)
+                self.end_headers()
+
+            def log_message(self, *_):
+                return
+
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever)
+        thread.daemon = True
+        thread.start()
+        proc = type("Proc", (), {"poll": lambda self: None})()
+        try:
+            ready, port, strategy, notes = agent.wait_for_devtools_endpoint(server.server_port, tempfile.gettempdir(), proc, timeout=2)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(2)
+        self.assertTrue(ready)
+        self.assertEqual(str(server.server_port), port)
+        self.assertEqual("jsonVersion", strategy)
+        self.assertEqual("", notes)
+
+    def test_v11_owned_chrome_process_cleanup_terminates_process(self):
+        proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+        result = agent.cleanup_owned_chrome_process(proc, timeout=2)
+        self.assertIsNotNone(result["exitCode"])
+        self.assertIsNotNone(proc.poll())
+
     def test_single_check_replay_fail(self):
         ctx = {"checkId": "P6-ACCESSIBILITY-BASIC", "route": "/resources", "role": "OWNER", "viewport": {"width": 390, "height": 844}, "expected": "accessible controls"}
         result = agent.single_check_replay(evidence(page("/resources", "OWNER", width=390, height=844, accessibility={"missingControlNames": [{"tag": "input", "type": "text", "className": "el-select__input"}]})), "P6-ACCESSIBILITY-BASIC", ctx)
         self.assertEqual("FAIL", result["status"])
         self.assertTrue(result["executionContextMatched"])
         self.assertEqual("ACCESSIBILITY_BASIC", result["findings"][0]["category"])
+
+    def test_target_specific_search_pass_select_fail_preserves_overall_fail(self):
+        target = {"logicalElement": "RESOURCES_SEARCH_TEXT_INPUT", "expectedSelector": ".el-input__inner", "className": "el-input__inner", "type": "text", "route": "/resources", "role": "OWNER", "viewport": {"width": 390, "height": 844}}
+        ctx = {"checkId": "P6-ACCESSIBILITY-BASIC", "route": "/resources", "role": "OWNER", "viewport": {"width": 390, "height": 844}, "target": target}
+        data = evidence(page("/resources", "OWNER", width=390, height=844, accessibility={
+            "allControls": [
+                {"tag": "input", "type": "text", "className": "el-input__inner", "selector": ".el-input__inner", "ariaLabel": "Search resources"},
+                {"tag": "input", "type": "text", "className": "el-select__input", "selector": ".el-select__input", "ariaLabel": ""},
+            ],
+            "missingControlNames": [{"tag": "input", "type": "text", "className": "el-select__input", "selector": ".el-select__input", "ariaLabel": ""}],
+        }))
+        result = agent.single_check_replay(data, "P6-ACCESSIBILITY-BASIC", ctx)
+        self.assertEqual("FAIL", result["status"])
+        self.assertEqual("TARGET_FOUND_PASS", result["targetVerification"]["targetStatus"])
+        self.assertEqual("FAIL", result["targetVerification"]["overallCheckStatus"])
+        self.assertEqual(1, len(result["targetVerification"]["siblingFailuresRemaining"]))
+
+    def test_target_specific_select_pass_search_fail_preserves_overall_fail(self):
+        target = {"logicalElement": "RESOURCES_FILTER_SELECT_INPUT", "expectedSelector": ".el-select__input", "className": "el-select__input", "type": "text", "route": "/resources", "role": "OWNER", "viewport": {"width": 390, "height": 844}}
+        ctx = {"checkId": "P6-ACCESSIBILITY-BASIC", "route": "/resources", "role": "OWNER", "viewport": {"width": 390, "height": 844}, "target": target}
+        data = evidence(page("/resources", "OWNER", width=390, height=844, accessibility={
+            "allControls": [
+                {"tag": "input", "type": "text", "className": "el-input__inner", "selector": ".el-input__inner", "ariaLabel": ""},
+                {"tag": "input", "type": "text", "className": "el-select__input", "selector": ".el-select__input", "ariaLabel": "Filter resources"},
+            ],
+            "missingControlNames": [{"tag": "input", "type": "text", "className": "el-input__inner", "selector": ".el-input__inner", "ariaLabel": ""}],
+        }))
+        result = agent.single_check_replay(data, "P6-ACCESSIBILITY-BASIC", ctx)
+        self.assertEqual("FAIL", result["status"])
+        self.assertEqual("TARGET_FOUND_PASS", result["targetVerification"]["targetStatus"])
+        self.assertEqual("FAIL", result["targetVerification"]["overallCheckStatus"])
+        self.assertEqual("ariaLabel", result["targetVerification"]["accessibleNameEvidence"]["field"])
+
+    def test_target_specific_both_pass_and_both_fail(self):
+        search = {"logicalElement": "RESOURCES_SEARCH_TEXT_INPUT", "expectedSelector": ".el-input__inner", "className": "el-input__inner", "type": "text", "route": "/resources", "role": "OWNER", "viewport": {"width": 390, "height": 844}}
+        both_pass = evidence(page("/resources", "OWNER", width=390, height=844, accessibility={"allControls": [
+            {"tag": "input", "type": "text", "className": "el-input__inner", "selector": ".el-input__inner", "ariaLabel": "Search resources"},
+            {"tag": "input", "type": "text", "className": "el-select__input", "selector": ".el-select__input", "ariaLabel": "Filter resources"},
+        ], "missingControlNames": []}))
+        replay = agent.single_check_replay(both_pass, "P6-ACCESSIBILITY-BASIC", {"checkId": "P6-ACCESSIBILITY-BASIC", "route": "/resources", "role": "OWNER", "viewport": {"width": 390, "height": 844}, "target": search})
+        self.assertEqual("PASS", replay["status"])
+        self.assertEqual("TARGET_FOUND_PASS", replay["targetVerification"]["targetStatus"])
+        both_fail = evidence(page("/resources", "OWNER", width=390, height=844, accessibility={"allControls": [
+            {"tag": "input", "type": "text", "className": "el-input__inner", "selector": ".el-input__inner", "ariaLabel": ""},
+            {"tag": "input", "type": "text", "className": "el-select__input", "selector": ".el-select__input", "ariaLabel": ""},
+        ], "missingControlNames": [
+            {"tag": "input", "type": "text", "className": "el-input__inner", "selector": ".el-input__inner", "ariaLabel": ""},
+            {"tag": "input", "type": "text", "className": "el-select__input", "selector": ".el-select__input", "ariaLabel": ""},
+        ]}))
+        replay = agent.single_check_replay(both_fail, "P6-ACCESSIBILITY-BASIC", {"checkId": "P6-ACCESSIBILITY-BASIC", "route": "/resources", "role": "OWNER", "viewport": {"width": 390, "height": 844}, "target": search})
+        self.assertEqual("FAIL", replay["status"])
+        self.assertEqual("TARGET_FOUND_FAIL", replay["targetVerification"]["targetStatus"])
+
+    def test_target_specific_missing_ambiguous_context_and_unavailable(self):
+        target = {"logicalElement": "RESOURCES_SEARCH_TEXT_INPUT", "expectedSelector": ".el-input__inner", "className": "el-input__inner", "type": "text", "route": "/resources", "role": "OWNER", "viewport": {"width": 390, "height": 844}}
+        missing = agent.evaluate_accessibility_target(evidence(page("/resources", "OWNER", width=390, height=844, accessibility={"allControls": [{"tag": "input", "type": "text", "className": "other-input", "selector": ".other-input"}], "missingControlNames": []})), {"checkId": "P6-ACCESSIBILITY-BASIC"}, target, "PASS")
+        self.assertEqual("TARGET_NOT_FOUND", missing["targetStatus"])
+        ambiguous = agent.evaluate_accessibility_target(evidence(page("/resources", "OWNER", width=390, height=844, accessibility={"allControls": [
+            {"tag": "input", "type": "text", "className": "el-input__inner", "selector": ".el-input__inner", "ariaLabel": "Search resources"},
+            {"tag": "input", "type": "text", "className": "el-input__inner", "selector": ".el-input__inner", "ariaLabel": "Search resources 2"},
+        ], "missingControlNames": []})), {"checkId": "P6-ACCESSIBILITY-BASIC"}, target, "PASS")
+        self.assertEqual("TARGET_AMBIGUOUS", ambiguous["targetStatus"])
+        mismatch = agent.evaluate_accessibility_target(evidence(page("/resources", "ADMIN", width=390, height=844)), {"checkId": "P6-ACCESSIBILITY-BASIC"}, target, "CONTEXT_MISMATCH")
+        self.assertEqual("CONTEXT_MISMATCH", mismatch["targetStatus"])
+        unavailable = agent.evaluate_accessibility_target({"pages": []}, {"checkId": "P6-ACCESSIBILITY-BASIC"}, target, "BLOCKED_ENVIRONMENT")
+        self.assertEqual("EVIDENCE_UNAVAILABLE", unavailable["targetStatus"])
 
     def test_single_check_replay_context_mismatch(self):
         ctx = {"checkId": "P6-ACCESSIBILITY-BASIC", "route": "/resources", "role": "OWNER", "viewport": {"width": 390, "height": 844}, "expected": "accessible controls"}
@@ -266,6 +410,140 @@ class P6VisualQaAgentTests(unittest.TestCase):
         self.assertEqual("BLOCKED", result["status"])
         self.assertEqual([], handoff["repairGroups"])
         self.assertEqual(1, len(handoff["environmentBlockers"]))
+
+    def test_p6_version_is_1_1(self):
+        self.assertEqual("1.1", agent.VERSION)
+
+    def test_login_bad_credentials_correct_ux_passes(self):
+        result, _ = run_fixture(evidence(login_page(
+            badCredentialFeedbackVisible=True,
+            badCredentialRequestAttempted=True,
+            authResponse={"httpStatus": 401, "classification": "BAD_CREDENTIALS"},
+            frontend={"classification": "BAD_CREDENTIALS", "visibleFeedbackText": "用户名或密码错误"},
+        )))
+        self.assertFalse(any(f["checkId"] == "P6-LOGIN-UX" for f in result["findings"]))
+
+    def test_login_session_expired_misclassification_is_structured(self):
+        result, handoff = run_fixture(evidence(login_page(
+            badCredentialRequestAttempted=True,
+            authResponse={"httpStatus": 401, "classification": "BAD_CREDENTIALS"},
+            frontend={"classification": "SESSION_EXPIRED"},
+            sessionExpiredFeedbackVisible=True,
+        )))
+        finding = next(f for f in result["findings"] if f["checkId"] == "P6-LOGIN-UX")
+        self.assertEqual("SESSION_EXPIRED_MISCLASSIFICATION", finding["failureSemantics"])
+        self.assertEqual("AUTH_ERROR_CLASSIFICATION", finding["rootCauseKey"])
+        self.assertEqual("LOGIN_BAD_CREDENTIAL_FEEDBACK", finding["logicalElement"])
+        self.assertEqual("LOGIN_UX_REPAIR", finding["suggestedRepairClass"])
+        self.assertEqual("1.1", finding["checkVersion"])
+        self.assertEqual(1, handoff["repairGroupCount"])
+        self.assertEqual("AUTH_ERROR_CLASSIFICATION", handoff["repairGroups"][0]["groupRootCause"].split("|")[-1])
+
+    def test_login_classified_but_not_rendered_is_distinct(self):
+        result, _ = run_fixture(evidence(login_page(
+            badCredentialRequestAttempted=True,
+            authResponse={"httpStatus": 401, "classification": "BAD_CREDENTIALS"},
+            frontend={"classification": "BAD_CREDENTIALS"},
+        )))
+        finding = next(f for f in result["findings"] if f["checkId"] == "P6-LOGIN-UX")
+        self.assertEqual("BAD_CREDENTIALS_CLASSIFIED_BUT_NOT_RENDERED", finding["failureSemantics"])
+        self.assertEqual("LOGIN_ERROR_RENDERING", finding["rootCauseKey"])
+        self.assertEqual(401, finding["actualStructured"]["httpStatus"])
+
+    def test_login_redirect_clears_error_is_distinct(self):
+        result, _ = run_fixture(evidence(login_page(
+            badCredentialRequestAttempted=True,
+            authResponse={"httpStatus": 401, "classification": "BAD_CREDENTIALS"},
+            redirectOccurred=True,
+        )))
+        finding = next(f for f in result["findings"] if f["checkId"] == "P6-LOGIN-UX")
+        self.assertEqual("LOGIN_REDIRECT_CLEARED_FEEDBACK", finding["failureSemantics"])
+        self.assertEqual("LOGIN_REDIRECT_STATE", finding["rootCauseKey"])
+
+    def test_login_environment_failure_is_not_customer_bad_credentials(self):
+        result, handoff = run_fixture(evidence(login_page(
+            badCredentialRequestAttempted=True,
+            environmentFailure=True,
+        )))
+        finding = next(f for f in result["findings"] if f["checkId"] == "P6-LOGIN-UX")
+        self.assertEqual("LOGIN_REQUEST_FAILED_ENVIRONMENT", finding["failureSemantics"])
+        self.assertEqual("ENVIRONMENT", finding["repairScope"])
+        self.assertEqual("BLOCKED_BY_ENVIRONMENT", finding["status"])
+        self.assertEqual("BLOCKED", result["status"])
+        self.assertEqual(0, handoff["repairGroupCount"])
+
+    def test_accessibility_one_control_three_viewports_aggregates(self):
+        missing = [{"tag": "input", "type": "file", "className": "el-upload__input"}]
+        result, handoff = run_fixture(evidence(
+            login_page(badCredentialFeedbackVisible=True, badCredentialRequestAttempted=True),
+            page("/account", "OWNER", width=1440, height=900, accessibility={"missingControlNames": missing}),
+            page("/account", "OWNER", width=1280, height=720, accessibility={"missingControlNames": missing}),
+            page("/account", "OWNER", width=390, height=844, accessibility={"missingControlNames": missing}),
+        ))
+        findings = [f for f in result["findings"] if f["checkId"] == "P6-ACCESSIBILITY-BASIC"]
+        self.assertEqual(1, len(findings))
+        self.assertEqual("ACCOUNT_PET_UPLOAD_INPUT", findings[0]["logicalElement"])
+        self.assertEqual(3, len(findings[0]["contexts"]))
+        self.assertEqual(1, handoff["repairGroupCount"])
+
+    def test_accessibility_two_different_controls_are_atomic(self):
+        result, handoff = run_fixture(evidence(login_page(badCredentialFeedbackVisible=True, badCredentialRequestAttempted=True), page("/resources", "OWNER", accessibility={"missingControlNames": [
+            {"tag": "input", "type": "text", "className": "el-input__inner"},
+            {"tag": "input", "type": "text", "className": "el-select__input"},
+        ]})))
+        findings = [f for f in result["findings"] if f["checkId"] == "P6-ACCESSIBILITY-BASIC"]
+        self.assertEqual(2, len(findings))
+        self.assertEqual({"RESOURCES_SEARCH_TEXT_INPUT", "RESOURCES_FILTER_SELECT_INPUT"}, {f["logicalElement"] for f in findings})
+        self.assertEqual(2, handoff["repairGroupCount"])
+
+    def test_accessibility_different_components_do_not_overgroup(self):
+        result, handoff = run_fixture(evidence(
+            login_page(badCredentialFeedbackVisible=True, badCredentialRequestAttempted=True),
+            page("/account", "OWNER", accessibility={"missingControlNames": [{"tag": "input", "type": "file", "className": "el-upload__input"}]}),
+            page("/resources", "OWNER", accessibility={"missingControlNames": [{"tag": "input", "type": "text", "className": "el-select__input"}]}),
+        ))
+        findings = [f for f in result["findings"] if f["checkId"] == "P6-ACCESSIBILITY-BASIC"]
+        self.assertEqual(2, len(findings))
+        self.assertEqual(2, handoff["repairGroupCount"])
+        self.assertEqual({"AccountCenterView.vue", "FilterBar.vue"}, {g["groupComponentHints"][0] for g in handoff["repairGroups"]})
+
+    def test_accessibility_shared_component_can_group_across_viewports(self):
+        missing = [{"tag": "input", "type": "text", "className": "el-select__input"}]
+        result, handoff = run_fixture(evidence(
+            login_page(badCredentialFeedbackVisible=True, badCredentialRequestAttempted=True),
+            page("/resources", "OWNER", width=1440, height=900, accessibility={"missingControlNames": missing}),
+            page("/resources", "OWNER", width=390, height=844, accessibility={"missingControlNames": missing}),
+        ))
+        findings = [f for f in result["findings"] if f["checkId"] == "P6-ACCESSIBILITY-BASIC"]
+        self.assertEqual(1, len(findings))
+        self.assertEqual("FilterBar.vue", findings[0]["componentHint"])
+        self.assertEqual(2, len(findings[0]["contexts"]))
+        self.assertEqual(1, handoff["repairGroupCount"])
+
+    def test_accessibility_icon_button_is_separate_atomic_finding(self):
+        result, _ = run_fixture(evidence(login_page(badCredentialFeedbackVisible=True, badCredentialRequestAttempted=True), page("/resources", "OWNER", accessibility={"missingControlNames": [
+            {"tag": "button", "type": "button", "className": "icon-only"},
+            {"tag": "input", "type": "text", "className": "el-select__input"},
+        ]})))
+        findings = [f for f in result["findings"] if f["checkId"] == "P6-ACCESSIBILITY-BASIC"]
+        self.assertEqual(2, len(findings))
+        self.assertTrue(any("ICON_BUTTON" in f["logicalElement"] for f in findings))
+
+    def test_accessibility_partial_repair_preserves_fingerprint(self):
+        missing = [{"tag": "input", "type": "text", "className": "el-select__input"}]
+        first, _ = run_fixture(evidence(
+            login_page(badCredentialFeedbackVisible=True, badCredentialRequestAttempted=True),
+            page("/resources", "OWNER", width=1440, height=900, accessibility={"missingControlNames": missing}),
+            page("/resources", "OWNER", width=390, height=844, accessibility={"missingControlNames": missing}),
+        ))
+        second, _ = run_fixture(evidence(
+            login_page(badCredentialFeedbackVisible=True, badCredentialRequestAttempted=True),
+            page("/resources", "OWNER", width=390, height=844, accessibility={"missingControlNames": missing}),
+        ))
+        f1 = next(f for f in first["findings"] if f["logicalElement"] == "RESOURCES_FILTER_SELECT_INPUT")
+        f2 = next(f for f in second["findings"] if f["logicalElement"] == "RESOURCES_FILTER_SELECT_INPUT")
+        self.assertEqual(f1["fingerprint"], f2["fingerprint"])
+        self.assertEqual(f1["findingId"], f2["findingId"])
 
 
 if __name__ == "__main__":

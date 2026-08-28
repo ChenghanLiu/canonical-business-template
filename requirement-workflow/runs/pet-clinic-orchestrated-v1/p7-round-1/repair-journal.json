@@ -1,0 +1,2270 @@
+[
+  {
+    "timestamp": "2026-08-26T23:50:19Z",
+    "repairGroupId": "P6-RG-002",
+    "attempts": 2,
+    "snapshot": {
+      "frontend/src/views/LoginView.vue": {
+        "exists": true,
+        "hash": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa"
+      }
+    },
+    "filesChanged": [],
+    "operationType": "DETERMINISTIC",
+    "buildValidation": [
+      {
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "cwd": "/Users/liuchenghan/Desktop/pet-clinic-orchestrated-v1/frontend",
+        "exitCode": 0,
+        "durationSeconds": 7.088,
+        "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.32 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-BU0aN0ph.js   1,411.75 kB │ gzip: 455.00 kB\n\n✓ built in 582ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+      }
+    ],
+    "targetValidation": [
+      {
+        "criterionId": "P6-LOGIN-UX-B2027AC4-C1",
+        "criterionType": "VALIDATOR_CHECK_REPLAY",
+        "validator": "P6",
+        "validatorCheckId": "P6-LOGIN-UX",
+        "findingId": "P6-LOGIN-UX-B2027AC4",
+        "checkType": "VISIBILITY",
+        "route": "/login",
+        "role": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "expected": "visible bad-credential feedback",
+        "actualBefore": {
+          "formVisible": true,
+          "formClipped": false,
+          "badCredentialFeedbackVisible": false
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "PASS",
+        "passed": true,
+        "notes": "login source exposes persistent bad-credential alert"
+      }
+    ],
+    "regressionGuard": [
+      {
+        "checkId": "P6-RG-002-GUARD-login",
+        "checkTypes": [
+          "OVERFLOW",
+          "VISIBILITY",
+          "CONSOLE"
+        ],
+        "route": "/login",
+        "roles": [
+          "ANONYMOUS"
+        ],
+        "viewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "status": "PASS",
+        "passed": true,
+        "severity": "LOW",
+        "notes": "browser guard deferred to full P6 for non-high-risk repair"
+      }
+    ],
+    "freshEvidenceCaptureResult": {
+      "status": "FAIL",
+      "freshEvidenceRequired": true,
+      "attemptId": "P6-RG-002-attempt-2-f72cdc1e5ef3",
+      "sourcePatchHash": "f72cdc1e5ef3bad38dbbef8a938642537639998fb325a66a1fe79ecbe93251fe",
+      "historicalEvidenceUsedAsPostPatchActual": false,
+      "captures": [
+        {
+          "status": "CAPTURE_FAILED",
+          "mode": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR",
+          "notes": "[Errno 2] No such file or directory: '/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmp08f3nvln/Default/Download Service/Files/09850f89-67af-47cd-beec-0e305459c361'",
+          "resolvedBaseUrl": "http://localhost:8094",
+          "resolvedAccountSource": "anonymous context",
+          "contextId": "P6-LOGIN-UX-B2027AC4-CHECK-1",
+          "checkId": "P6-LOGIN-UX",
+          "attemptId": "P6-RG-002-attempt-2-f72cdc1e5ef3",
+          "sourcePatchHash": "f72cdc1e5ef3bad38dbbef8a938642537639998fb325a66a1fe79ecbe93251fe"
+        }
+      ]
+    },
+    "validatorReplayChecks": [
+      {
+        "contextId": "P6-LOGIN-UX-B2027AC4-CHECK-1",
+        "validatorPhase": "P6",
+        "validatorVersion": "1.0",
+        "checkId": "P6-LOGIN-UX",
+        "findingId": "P6-LOGIN-UX-B2027AC4",
+        "findingFingerprint": "b2027ac48632b909",
+        "role": null,
+        "route": "/login",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "selector": "",
+        "elementIdentity": "",
+        "browserState": "ANONYMOUS",
+        "authState": "ANONYMOUS",
+        "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+        "checkParameters": {
+          "checkType": "VISIBILITY"
+        },
+        "expected": "visible bad-credential feedback",
+        "actual": {
+          "formVisible": true,
+          "formClipped": false,
+          "badCredentialFeedbackVisible": false
+        },
+        "evidence": [
+          {
+            "type": "DOM",
+            "route": "/login",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "actual": {
+              "formVisible": true,
+              "formClipped": false,
+              "badCredentialFeedbackVisible": false
+            }
+          }
+        ],
+        "replayStatus": "CAPTURE_FAILED",
+        "status": "CAPTURE_FAILED",
+        "validationFidelity": "NOT_REPLAYABLE",
+        "contextMatched": false,
+        "freshEvidenceUsed": false,
+        "freshEvidenceAttemptId": "P6-RG-002-attempt-2-f72cdc1e5ef3",
+        "sourcePatchHash": "f72cdc1e5ef3bad38dbbef8a938642537639998fb325a66a1fe79ecbe93251fe",
+        "historicalEvidenceUsedAsPostPatchActual": false,
+        "replayEvidence": {
+          "checkId": "P6-LOGIN-UX",
+          "status": "CAPTURE_FAILED",
+          "executionContextMatched": false,
+          "environmentStatus": "CAPTURE_FAILED",
+          "notes": "[Errno 2] No such file or directory: '/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmp08f3nvln/Default/Download Service/Files/09850f89-67af-47cd-beec-0e305459c361'"
+        }
+      }
+    ],
+    "validationFidelity": "NOT_REPLAYABLE",
+    "keepEligibility": {
+      "eligible": false,
+      "reason": "validator check replay not available at sufficient fidelity",
+      "validationFidelity": "NOT_REPLAYABLE",
+      "targetFailed": 0,
+      "regressionFailed": 0,
+      "validatorReplayFailed": 0,
+      "validatorReplayBlocked": 1,
+      "historicalEvidenceUsedAsPostPatchActual": false
+    },
+    "initialHypothesis": {
+      "hypothesisId": "P6-RG-002-H1",
+      "findingIds": [
+        "P6-LOGIN-UX-B2027AC4"
+      ],
+      "suspectedFiles": [
+        "frontend/src/views/LoginView.vue"
+      ],
+      "suspectedComponents": [
+        "LoginView"
+      ],
+      "suspectedSelectors": [
+        ".login-page",
+        ".login-panel",
+        "[role=alert]"
+      ],
+      "suspectedRuntimePath": "/login",
+      "evidence": {
+        "routes": [
+          "/login"
+        ],
+        "roles": [],
+        "viewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "domSelectors": [
+          ".login-page",
+          ".login-panel",
+          "[role=alert]"
+        ],
+        "sourceComponentMapping": {
+          "components": [
+            "LoginView"
+          ],
+          "files": [
+            "frontend/src/views/LoginView.vue"
+          ],
+          "selectors": [
+            ".login-page",
+            ".login-panel",
+            "[role=alert]"
+          ],
+          "runtimePath": "/login"
+        },
+        "consoleNetwork": "not captured in offline unit mode"
+      },
+      "confidence": "MEDIUM",
+      "whyThisExplainsFinding": "The failing evidence maps to .login-page, .login-panel on /login, so the first repair should target the rendered source path rather than unrelated global markup."
+    },
+    "finalHypothesis": {
+      "hypothesisId": "P6-RG-002-H2",
+      "findingIds": [
+        "P6-LOGIN-UX-B2027AC4"
+      ],
+      "suspectedFiles": [
+        "frontend/src/views/LoginView.vue"
+      ],
+      "suspectedComponents": [
+        "LoginView"
+      ],
+      "suspectedSelectors": [
+        ".login-page",
+        ".login-panel",
+        "[role=alert]"
+      ],
+      "suspectedRuntimePath": "/login",
+      "evidence": {
+        "routes": [
+          "/login"
+        ],
+        "roles": [],
+        "viewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "domSelectors": [
+          ".login-page",
+          ".login-panel",
+          "[role=alert]"
+        ],
+        "sourceComponentMapping": {
+          "components": [
+            "LoginView"
+          ],
+          "files": [
+            "frontend/src/views/LoginView.vue"
+          ],
+          "selectors": [
+            ".login-page",
+            ".login-panel",
+            "[role=alert]"
+          ],
+          "runtimePath": "/login"
+        },
+        "consoleNetwork": "not captured in offline unit mode"
+      },
+      "confidence": "MEDIUM",
+      "whyThisExplainsFinding": "The prior patch did not change the rendered failing path, so the retry narrows to the traced selector/component.",
+      "previousFailureReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH"
+    },
+    "attemptHistory": [
+      {
+        "attempt": 1,
+        "hypothesis": {
+          "hypothesisId": "P6-RG-002-H1",
+          "findingIds": [
+            "P6-LOGIN-UX-B2027AC4"
+          ],
+          "suspectedFiles": [
+            "frontend/src/views/LoginView.vue"
+          ],
+          "suspectedComponents": [
+            "LoginView"
+          ],
+          "suspectedSelectors": [
+            ".login-page",
+            ".login-panel",
+            "[role=alert]"
+          ],
+          "suspectedRuntimePath": "/login",
+          "evidence": {
+            "routes": [
+              "/login"
+            ],
+            "roles": [],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "domSelectors": [
+              ".login-page",
+              ".login-panel",
+              "[role=alert]"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "LoginView"
+              ],
+              "files": [
+                "frontend/src/views/LoginView.vue"
+              ],
+              "selectors": [
+                ".login-page",
+                ".login-panel",
+                "[role=alert]"
+              ],
+              "runtimePath": "/login"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .login-page, .login-panel on /login, so the first repair should target the rendered source path rather than unrelated global markup."
+        },
+        "patchSignature": "f72cdc1e5ef3bad38dbbef8a938642537639998fb325a66a1fe79ecbe93251fe",
+        "filesChanged": [
+          {
+            "file": "frontend/src/views/LoginView.vue",
+            "changed": true,
+            "beforeHash": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+            "afterHash": "bbadad2cc07aa6e54f67e3e430ac321cb608cf546efa2533502c145c9c6f089f"
+          }
+        ],
+        "localValidation": [
+          {
+            "command": [
+              "npm",
+              "run",
+              "build"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-orchestrated-v1/frontend",
+            "exitCode": 0,
+            "durationSeconds": 5.825,
+            "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.32 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-BU0aN0ph.js   1,411.75 kB │ gzip: 455.00 kB\n\n✓ built in 443ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+          }
+        ],
+        "targetValidation": [
+          {
+            "criterionId": "P6-LOGIN-UX-B2027AC4-C1",
+            "criterionType": "VALIDATOR_CHECK_REPLAY",
+            "validator": "P6",
+            "validatorCheckId": "P6-LOGIN-UX",
+            "findingId": "P6-LOGIN-UX-B2027AC4",
+            "checkType": "VISIBILITY",
+            "route": "/login",
+            "role": null,
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "expected": "visible bad-credential feedback",
+            "actualBefore": {
+              "formVisible": true,
+              "formClipped": false,
+              "badCredentialFeedbackVisible": false
+            },
+            "evidenceSource": "P6_FINDING_EVIDENCE",
+            "status": "PASS",
+            "passed": true,
+            "notes": "login source exposes persistent bad-credential alert"
+          }
+        ],
+        "regressionGuard": [
+          {
+            "checkId": "P6-RG-002-GUARD-login",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/login",
+            "roles": [
+              "ANONYMOUS"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "status": "PASS",
+            "passed": true,
+            "severity": "LOW",
+            "notes": "browser guard deferred to full P6 for non-high-risk repair"
+          }
+        ],
+        "freshEvidenceCaptureResult": {
+          "status": "PASS",
+          "freshEvidenceRequired": true,
+          "attemptId": "P6-RG-002-attempt-1-f72cdc1e5ef3",
+          "sourcePatchHash": "f72cdc1e5ef3bad38dbbef8a938642537639998fb325a66a1fe79ecbe93251fe",
+          "historicalEvidenceUsedAsPostPatchActual": false,
+          "captures": [
+            {
+              "status": "PASS",
+              "mode": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR",
+              "matchedPageCount": 1,
+              "sampleIds": [
+                "26da286d80d04228"
+              ],
+              "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+              "outputPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-v1/p7-round-1/live-browser-samples/P6-RG-002/P6-RG-002-attempt-1-f72cdc1e5ef3/P6-RG-002-P6-RG-002-attempt-1-f72cdc1e5ef3-26da286d80d04228-sample.json",
+              "resolvedBaseUrl": "http://localhost:8094",
+              "resolvedAccountSource": "anonymous context",
+              "contextId": "P6-LOGIN-UX-B2027AC4-CHECK-1",
+              "checkId": "P6-LOGIN-UX",
+              "attemptId": "P6-RG-002-attempt-1-f72cdc1e5ef3",
+              "sourcePatchHash": "f72cdc1e5ef3bad38dbbef8a938642537639998fb325a66a1fe79ecbe93251fe"
+            }
+          ]
+        },
+        "validatorReplayChecks": [
+          {
+            "contextId": "P6-LOGIN-UX-B2027AC4-CHECK-1",
+            "validatorPhase": "P6",
+            "validatorVersion": "1.0",
+            "checkId": "P6-LOGIN-UX",
+            "findingId": "P6-LOGIN-UX-B2027AC4",
+            "findingFingerprint": "b2027ac48632b909",
+            "role": null,
+            "route": "/login",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": "",
+            "elementIdentity": "",
+            "browserState": "ANONYMOUS",
+            "authState": "ANONYMOUS",
+            "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+            "checkParameters": {
+              "checkType": "VISIBILITY"
+            },
+            "expected": "visible bad-credential feedback",
+            "actual": {
+              "formVisible": true,
+              "formClipped": false,
+              "badCredentialFeedbackVisible": false
+            },
+            "evidence": [
+              {
+                "type": "DOM",
+                "route": "/login",
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                },
+                "actual": {
+                  "formVisible": true,
+                  "formClipped": false,
+                  "badCredentialFeedbackVisible": false
+                }
+              }
+            ],
+            "replayStatus": "FAIL",
+            "status": "FAIL",
+            "validationFidelity": "EXACT_CHECK_REPLAY",
+            "contextMatched": true,
+            "freshEvidenceUsed": true,
+            "freshEvidenceAttemptId": "P6-RG-002-attempt-1-f72cdc1e5ef3",
+            "sourcePatchHash": "f72cdc1e5ef3bad38dbbef8a938642537639998fb325a66a1fe79ecbe93251fe",
+            "historicalEvidenceUsedAsPostPatchActual": false,
+            "freshEvidenceRef": {
+              "sourceEvidenceKind": "FRESH_POST_PATCH_EVIDENCE",
+              "captureMode": null,
+              "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+              "sampleIds": [
+                "26da286d80d04228"
+              ],
+              "capturedAt": null,
+              "assetIdentity": {
+                "strategy": "CURRENT_CUSTOMER_SOURCE_HASH",
+                "files": {
+                  "frontend/src/views/LoginView.vue": "bbadad2cc07aa6e54f67e3e430ac321cb608cf546efa2533502c145c9c6f089f"
+                }
+              }
+            },
+            "replayEvidence": {
+              "checkId": "P6-LOGIN-UX",
+              "status": "FAIL",
+              "expected": "visible bad-credential feedback",
+              "actual": [
+                {
+                  "formVisible": true,
+                  "formClipped": false,
+                  "badCredentialFeedbackVisible": false
+                }
+              ],
+              "role": null,
+              "route": "/login",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "evidence": [
+                [
+                  {
+                    "type": "DOM",
+                    "route": "/login",
+                    "viewport": {
+                      "width": 1440,
+                      "height": 900
+                    },
+                    "actual": {
+                      "formVisible": true,
+                      "formClipped": false,
+                      "badCredentialFeedbackVisible": false
+                    }
+                  }
+                ]
+              ],
+              "executionContextMatched": true,
+              "environmentStatus": "PASS",
+              "contextFingerprint": "754d8d6a3d5ec426",
+              "matchedPageCount": 1,
+              "sampleIds": [
+                "26da286d80d04228"
+              ],
+              "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+              "sampleMetadata": [
+                {
+                  "sampleId": "26da286d80d04228",
+                  "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+                  "role": "ANONYMOUS",
+                  "route": "/login",
+                  "finalRoute": "/login",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 900
+                  },
+                  "authState": "ANONYMOUS",
+                  "pageReady": true,
+                  "readiness": {
+                    "renderStatus": "OK",
+                    "blank": false,
+                    "mainTextLength": 191,
+                    "httpStatus": 200,
+                    "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+                  },
+                  "assetIdentity": {
+                    "strategy": "CURRENT_CUSTOMER_SOURCE_HASH",
+                    "files": {
+                      "frontend/src/views/LoginView.vue": "bbadad2cc07aa6e54f67e3e430ac321cb608cf546efa2533502c145c9c6f089f"
+                    }
+                  },
+                  "geometryDebug": {
+                    "windowInnerWidth": null,
+                    "documentElementClientWidth": 1440,
+                    "documentElementScrollWidth": 1440,
+                    "bodyScrollWidth": 1440,
+                    "overflowAmount": 0,
+                    "devicePixelRatio": null,
+                    "viewport": {
+                      "width": 1440,
+                      "height": 900
+                    }
+                  }
+                }
+              ],
+              "findings": [
+                {
+                  "findingId": "P6-LOGIN-UX-B2027AC4",
+                  "checkId": "P6-LOGIN-UX",
+                  "category": "LOGIN_UX",
+                  "severity": "MEDIUM",
+                  "title": "Bad credential feedback is not visible",
+                  "description": "The login page did not show visible feedback for wrong credentials.",
+                  "expected": "visible bad-credential feedback",
+                  "actual": {
+                    "formVisible": true,
+                    "formClipped": false,
+                    "badCredentialFeedbackVisible": false
+                  },
+                  "evidence": [
+                    {
+                      "type": "DOM",
+                      "route": "/login",
+                      "viewport": {
+                        "width": 1440,
+                        "height": 900
+                      },
+                      "actual": {
+                        "formVisible": true,
+                        "formClipped": false,
+                        "badCredentialFeedbackVisible": false
+                      }
+                    }
+                  ],
+                  "blocking": false,
+                  "repairScope": "CUSTOMER_CODE",
+                  "suggestedRepairClass": "LOGIN_UX_REPAIR",
+                  "sourceRequirementRefs": [],
+                  "sourceP2Refs": [],
+                  "sourceP3Refs": [],
+                  "sourceP4Refs": [],
+                  "sourceP5Refs": [],
+                  "affectedFiles": [],
+                  "affectedRoutes": [
+                    "/login"
+                  ],
+                  "affectedApis": [],
+                  "affectedRoles": [],
+                  "affectedModules": [],
+                  "detectedBy": "DETERMINISTIC",
+                  "confidence": "HIGH",
+                  "status": "OPEN",
+                  "fingerprint": "b2027ac48632b909",
+                  "priority": "P2"
+                }
+              ]
+            }
+          }
+        ],
+        "validationFidelity": "EXACT_CHECK_REPLAY",
+        "keepEligibility": {
+          "eligible": false,
+          "reason": "validator check replay failed",
+          "validationFidelity": "EXACT_CHECK_REPLAY",
+          "targetFailed": 0,
+          "regressionFailed": 0,
+          "validatorReplayFailed": 1,
+          "validatorReplayBlocked": 0,
+          "historicalEvidenceUsedAsPostPatchActual": false
+        },
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "failureReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "materiallyDifferentFromPrevious": true
+      },
+      {
+        "attempt": 2,
+        "hypothesis": {
+          "hypothesisId": "P6-RG-002-H2",
+          "findingIds": [
+            "P6-LOGIN-UX-B2027AC4"
+          ],
+          "suspectedFiles": [
+            "frontend/src/views/LoginView.vue"
+          ],
+          "suspectedComponents": [
+            "LoginView"
+          ],
+          "suspectedSelectors": [
+            ".login-page",
+            ".login-panel",
+            "[role=alert]"
+          ],
+          "suspectedRuntimePath": "/login",
+          "evidence": {
+            "routes": [
+              "/login"
+            ],
+            "roles": [],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "domSelectors": [
+              ".login-page",
+              ".login-panel",
+              "[role=alert]"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "LoginView"
+              ],
+              "files": [
+                "frontend/src/views/LoginView.vue"
+              ],
+              "selectors": [
+                ".login-page",
+                ".login-panel",
+                "[role=alert]"
+              ],
+              "runtimePath": "/login"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The prior patch did not change the rendered failing path, so the retry narrows to the traced selector/component.",
+          "previousFailureReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH"
+        },
+        "patchSignature": "f72cdc1e5ef3bad38dbbef8a938642537639998fb325a66a1fe79ecbe93251fe",
+        "filesChanged": [
+          {
+            "file": "frontend/src/views/LoginView.vue",
+            "changed": true,
+            "beforeHash": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+            "afterHash": "bbadad2cc07aa6e54f67e3e430ac321cb608cf546efa2533502c145c9c6f089f"
+          }
+        ],
+        "localValidation": [
+          {
+            "command": [
+              "npm",
+              "run",
+              "build"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-orchestrated-v1/frontend",
+            "exitCode": 0,
+            "durationSeconds": 7.088,
+            "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.32 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-BU0aN0ph.js   1,411.75 kB │ gzip: 455.00 kB\n\n✓ built in 582ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+          }
+        ],
+        "targetValidation": [
+          {
+            "criterionId": "P6-LOGIN-UX-B2027AC4-C1",
+            "criterionType": "VALIDATOR_CHECK_REPLAY",
+            "validator": "P6",
+            "validatorCheckId": "P6-LOGIN-UX",
+            "findingId": "P6-LOGIN-UX-B2027AC4",
+            "checkType": "VISIBILITY",
+            "route": "/login",
+            "role": null,
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "expected": "visible bad-credential feedback",
+            "actualBefore": {
+              "formVisible": true,
+              "formClipped": false,
+              "badCredentialFeedbackVisible": false
+            },
+            "evidenceSource": "P6_FINDING_EVIDENCE",
+            "status": "PASS",
+            "passed": true,
+            "notes": "login source exposes persistent bad-credential alert"
+          }
+        ],
+        "regressionGuard": [
+          {
+            "checkId": "P6-RG-002-GUARD-login",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/login",
+            "roles": [
+              "ANONYMOUS"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "status": "PASS",
+            "passed": true,
+            "severity": "LOW",
+            "notes": "browser guard deferred to full P6 for non-high-risk repair"
+          }
+        ],
+        "freshEvidenceCaptureResult": {
+          "status": "FAIL",
+          "freshEvidenceRequired": true,
+          "attemptId": "P6-RG-002-attempt-2-f72cdc1e5ef3",
+          "sourcePatchHash": "f72cdc1e5ef3bad38dbbef8a938642537639998fb325a66a1fe79ecbe93251fe",
+          "historicalEvidenceUsedAsPostPatchActual": false,
+          "captures": [
+            {
+              "status": "CAPTURE_FAILED",
+              "mode": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR",
+              "notes": "[Errno 2] No such file or directory: '/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmp08f3nvln/Default/Download Service/Files/09850f89-67af-47cd-beec-0e305459c361'",
+              "resolvedBaseUrl": "http://localhost:8094",
+              "resolvedAccountSource": "anonymous context",
+              "contextId": "P6-LOGIN-UX-B2027AC4-CHECK-1",
+              "checkId": "P6-LOGIN-UX",
+              "attemptId": "P6-RG-002-attempt-2-f72cdc1e5ef3",
+              "sourcePatchHash": "f72cdc1e5ef3bad38dbbef8a938642537639998fb325a66a1fe79ecbe93251fe"
+            }
+          ]
+        },
+        "validatorReplayChecks": [
+          {
+            "contextId": "P6-LOGIN-UX-B2027AC4-CHECK-1",
+            "validatorPhase": "P6",
+            "validatorVersion": "1.0",
+            "checkId": "P6-LOGIN-UX",
+            "findingId": "P6-LOGIN-UX-B2027AC4",
+            "findingFingerprint": "b2027ac48632b909",
+            "role": null,
+            "route": "/login",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": "",
+            "elementIdentity": "",
+            "browserState": "ANONYMOUS",
+            "authState": "ANONYMOUS",
+            "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+            "checkParameters": {
+              "checkType": "VISIBILITY"
+            },
+            "expected": "visible bad-credential feedback",
+            "actual": {
+              "formVisible": true,
+              "formClipped": false,
+              "badCredentialFeedbackVisible": false
+            },
+            "evidence": [
+              {
+                "type": "DOM",
+                "route": "/login",
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                },
+                "actual": {
+                  "formVisible": true,
+                  "formClipped": false,
+                  "badCredentialFeedbackVisible": false
+                }
+              }
+            ],
+            "replayStatus": "CAPTURE_FAILED",
+            "status": "CAPTURE_FAILED",
+            "validationFidelity": "NOT_REPLAYABLE",
+            "contextMatched": false,
+            "freshEvidenceUsed": false,
+            "freshEvidenceAttemptId": "P6-RG-002-attempt-2-f72cdc1e5ef3",
+            "sourcePatchHash": "f72cdc1e5ef3bad38dbbef8a938642537639998fb325a66a1fe79ecbe93251fe",
+            "historicalEvidenceUsedAsPostPatchActual": false,
+            "replayEvidence": {
+              "checkId": "P6-LOGIN-UX",
+              "status": "CAPTURE_FAILED",
+              "executionContextMatched": false,
+              "environmentStatus": "CAPTURE_FAILED",
+              "notes": "[Errno 2] No such file or directory: '/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmp08f3nvln/Default/Download Service/Files/09850f89-67af-47cd-beec-0e305459c361'"
+            }
+          }
+        ],
+        "validationFidelity": "NOT_REPLAYABLE",
+        "keepEligibility": {
+          "eligible": false,
+          "reason": "validator check replay not available at sufficient fidelity",
+          "validationFidelity": "NOT_REPLAYABLE",
+          "targetFailed": 0,
+          "regressionFailed": 0,
+          "validatorReplayFailed": 0,
+          "validatorReplayBlocked": 1,
+          "historicalEvidenceUsedAsPostPatchActual": false
+        },
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "failureReason": "ROOT_CAUSE_MISIDENTIFIED",
+        "materiallyDifferentFromPrevious": false
+      }
+    ],
+    "failureReasons": [
+      "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+      "ROOT_CAUSE_MISIDENTIFIED"
+    ],
+    "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+    "rollback": [
+      {
+        "file": "frontend/src/views/LoginView.vue",
+        "beforeRollbackHash": "bbadad2cc07aa6e54f67e3e430ac321cb608cf546efa2533502c145c9c6f089f",
+        "afterRollbackHash": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa"
+      }
+    ],
+    "result": "ROLLED_BACK_INEFFECTIVE"
+  },
+  {
+    "timestamp": "2026-08-26T23:51:22Z",
+    "repairGroupId": "P6-RG-001",
+    "attempts": 2,
+    "snapshot": {
+      "frontend/src/views/user/ResourcesView.vue": {
+        "exists": true,
+        "hash": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693"
+      }
+    },
+    "filesChanged": [],
+    "operationType": "DETERMINISTIC",
+    "buildValidation": [
+      {
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "cwd": "/Users/liuchenghan/Desktop/pet-clinic-orchestrated-v1/frontend",
+        "exitCode": 0,
+        "durationSeconds": 5.531,
+        "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.33 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-HIKwe_ZQ.js   1,411.63 kB │ gzip: 454.92 kB\n\n✓ built in 446ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+      }
+    ],
+    "targetValidation": [
+      {
+        "criterionId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F-C1",
+        "criterionType": "VALIDATOR_CHECK_REPLAY",
+        "validator": "P6",
+        "validatorCheckId": "P6-ACCESSIBILITY-BASIC",
+        "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+        "checkType": "ACCESSIBILITY",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "expected": "visible controls have text, aria-label, title, or input label",
+        "actualBefore": {
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner"
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input"
+            }
+          ]
+        },
+        "evidenceSource": "P6_FINDING_EVIDENCE",
+        "status": "PASS",
+        "passed": true,
+        "notes": "source maps rendered controls to accessible names"
+      }
+    ],
+    "regressionGuard": [
+      {
+        "checkId": "P6-RG-001-GUARD-resources",
+        "checkTypes": [
+          "OVERFLOW",
+          "VISIBILITY",
+          "CONSOLE"
+        ],
+        "route": "/resources",
+        "roles": [
+          "OWNER"
+        ],
+        "viewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "status": "PASS",
+        "passed": true,
+        "severity": "LOW",
+        "notes": "browser guard deferred to full P6 for non-high-risk repair"
+      }
+    ],
+    "freshEvidenceCaptureResult": {
+      "status": "PASS",
+      "freshEvidenceRequired": true,
+      "attemptId": "P6-RG-001-attempt-2-fab469c20a1f",
+      "sourcePatchHash": "fab469c20a1ffdaa52033f4b80c556e8a734e42c6ba279ad134772e8449ce842",
+      "historicalEvidenceUsedAsPostPatchActual": false,
+      "captures": [
+        {
+          "status": "PASS",
+          "mode": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR",
+          "matchedPageCount": 1,
+          "sampleIds": [
+            "e13106546c6a5960"
+          ],
+          "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+          "outputPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-v1/p7-round-1/live-browser-samples/P6-RG-001/P6-RG-001-attempt-2-fab469c20a1f/P6-RG-001-P6-RG-001-attempt-2-fab469c20a1f-e13106546c6a5960-sample.json",
+          "resolvedBaseUrl": "http://localhost:8094",
+          "resolvedAccountSource": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-v1/p4/role-materialization-evidence.yaml",
+          "contextId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F-CHECK-1",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "attemptId": "P6-RG-001-attempt-2-fab469c20a1f",
+          "sourcePatchHash": "fab469c20a1ffdaa52033f4b80c556e8a734e42c6ba279ad134772e8449ce842"
+        }
+      ]
+    },
+    "validatorReplayChecks": [
+      {
+        "contextId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F-CHECK-1",
+        "validatorPhase": "P6",
+        "validatorVersion": "1.0",
+        "checkId": "P6-ACCESSIBILITY-BASIC",
+        "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+        "findingFingerprint": "d2d7cf1f59c37183",
+        "role": "OWNER",
+        "route": "/resources",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "selector": ".el-input__inner",
+        "elementIdentity": ".el-input__inner",
+        "browserState": "AUTHENTICATED",
+        "authState": "OWNER",
+        "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+        "checkParameters": {
+          "checkType": "ACCESSIBILITY"
+        },
+        "expected": "visible controls have text, aria-label, title, or input label",
+        "actual": {
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner"
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "type": "DOM",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "actual": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner"
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input"
+                }
+              ]
+            }
+          }
+        ],
+        "replayStatus": "FAIL",
+        "status": "FAIL",
+        "validationFidelity": "EXACT_CHECK_REPLAY",
+        "contextMatched": true,
+        "freshEvidenceUsed": true,
+        "freshEvidenceAttemptId": "P6-RG-001-attempt-2-fab469c20a1f",
+        "sourcePatchHash": "fab469c20a1ffdaa52033f4b80c556e8a734e42c6ba279ad134772e8449ce842",
+        "historicalEvidenceUsedAsPostPatchActual": false,
+        "freshEvidenceRef": {
+          "sourceEvidenceKind": "FRESH_POST_PATCH_EVIDENCE",
+          "captureMode": null,
+          "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+          "sampleIds": [
+            "e13106546c6a5960"
+          ],
+          "capturedAt": null,
+          "assetIdentity": {
+            "strategy": "CURRENT_CUSTOMER_SOURCE_HASH",
+            "files": {
+              "frontend/src/views/user/ResourcesView.vue": "dbdcd1a47643741d0c3eb28e7c497e61874072028f6049c127941fcbb169145f"
+            }
+          }
+        },
+        "replayEvidence": {
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "status": "FAIL",
+          "expected": "visible controls have text, aria-label, title, or input label",
+          "actual": [
+            [
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-input__inner"
+              },
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input"
+              }
+            ]
+          ],
+          "role": "OWNER",
+          "route": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "evidence": [
+            [
+              {
+                "type": "DOM",
+                "route": "/resources",
+                "role": "OWNER",
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                },
+                "actual": {
+                  "missingControlNames": [
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-input__inner"
+                    },
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-select__input"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "executionContextMatched": true,
+          "environmentStatus": "PASS",
+          "contextFingerprint": "1be09f72d107a47f",
+          "matchedPageCount": 1,
+          "sampleIds": [
+            "e13106546c6a5960"
+          ],
+          "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+          "sampleMetadata": [
+            {
+              "sampleId": "e13106546c6a5960",
+              "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+              "role": "OWNER",
+              "route": "/resources",
+              "finalRoute": "/resources",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "authState": "OWNER",
+              "pageReady": true,
+              "readiness": {
+                "renderStatus": "OK",
+                "blank": false,
+                "mainTextLength": 165,
+                "httpStatus": 200,
+                "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+              },
+              "assetIdentity": {
+                "strategy": "CURRENT_CUSTOMER_SOURCE_HASH",
+                "files": {
+                  "frontend/src/views/user/ResourcesView.vue": "dbdcd1a47643741d0c3eb28e7c497e61874072028f6049c127941fcbb169145f"
+                }
+              },
+              "geometryDebug": {
+                "windowInnerWidth": null,
+                "documentElementClientWidth": 1440,
+                "documentElementScrollWidth": 1440,
+                "bodyScrollWidth": 1440,
+                "overflowAmount": 0,
+                "devicePixelRatio": null,
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                }
+              }
+            }
+          ],
+          "findings": [
+            {
+              "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+              "checkId": "P6-ACCESSIBILITY-BASIC",
+              "category": "ACCESSIBILITY_BASIC",
+              "severity": "LOW",
+              "title": "Major controls are missing accessible names",
+              "description": "A primary page includes visible controls without a label or accessible name.",
+              "expected": "visible controls have text, aria-label, title, or input label",
+              "actual": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner"
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input"
+                }
+              ],
+              "evidence": [
+                {
+                  "type": "DOM",
+                  "route": "/resources",
+                  "role": "OWNER",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 900
+                  },
+                  "actual": {
+                    "missingControlNames": [
+                      {
+                        "tag": "input",
+                        "type": "text",
+                        "className": "el-input__inner"
+                      },
+                      {
+                        "tag": "input",
+                        "type": "text",
+                        "className": "el-select__input"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "blocking": false,
+              "repairScope": "CUSTOMER_CODE",
+              "suggestedRepairClass": "LAYOUT_REPAIR",
+              "sourceRequirementRefs": [],
+              "sourceP2Refs": [],
+              "sourceP3Refs": [],
+              "sourceP4Refs": [],
+              "sourceP5Refs": [],
+              "affectedFiles": [],
+              "affectedRoutes": [
+                "/resources"
+              ],
+              "affectedApis": [],
+              "affectedRoles": [
+                "OWNER"
+              ],
+              "affectedModules": [],
+              "detectedBy": "DETERMINISTIC",
+              "confidence": "HIGH",
+              "status": "OPEN",
+              "fingerprint": "d2d7cf1f59c37183",
+              "priority": "P3"
+            }
+          ]
+        }
+      }
+    ],
+    "validationFidelity": "EXACT_CHECK_REPLAY",
+    "keepEligibility": {
+      "eligible": false,
+      "reason": "validator check replay failed",
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "targetFailed": 0,
+      "regressionFailed": 0,
+      "validatorReplayFailed": 1,
+      "validatorReplayBlocked": 0,
+      "historicalEvidenceUsedAsPostPatchActual": false
+    },
+    "initialHypothesis": {
+      "hypothesisId": "P6-RG-001-H1",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-D2D7CF1F"
+      ],
+      "suspectedFiles": [
+        "frontend/src/views/user/ResourcesView.vue"
+      ],
+      "suspectedComponents": [
+        "ResourcesView",
+        "ResourceCard"
+      ],
+      "suspectedSelectors": [
+        ".resource-grid",
+        ".resource-card",
+        ".el-select__input",
+        ".media-box"
+      ],
+      "suspectedRuntimePath": "/resources",
+      "evidence": {
+        "routes": [
+          "/resources"
+        ],
+        "roles": [
+          "OWNER"
+        ],
+        "viewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "domSelectors": [
+          ".resource-grid",
+          ".resource-card",
+          ".el-select__input",
+          ".media-box"
+        ],
+        "sourceComponentMapping": {
+          "components": [
+            "ResourcesView",
+            "ResourceCard"
+          ],
+          "files": [
+            "frontend/src/views/user/ResourcesView.vue"
+          ],
+          "selectors": [
+            ".resource-grid",
+            ".resource-card",
+            ".el-select__input",
+            ".media-box"
+          ],
+          "runtimePath": "/resources"
+        },
+        "consoleNetwork": "not captured in offline unit mode"
+      },
+      "confidence": "MEDIUM",
+      "whyThisExplainsFinding": "The failing evidence maps to .resource-grid, .resource-card on /resources, so the first repair should target the rendered source path rather than unrelated global markup."
+    },
+    "finalHypothesis": {
+      "hypothesisId": "P6-RG-001-H2",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-D2D7CF1F"
+      ],
+      "suspectedFiles": [
+        "frontend/src/views/user/ResourcesView.vue"
+      ],
+      "suspectedComponents": [
+        "ResourcesView",
+        "ResourceCard"
+      ],
+      "suspectedSelectors": [
+        ".resource-grid",
+        ".resource-card",
+        ".el-select__input",
+        ".media-box"
+      ],
+      "suspectedRuntimePath": "/resources",
+      "evidence": {
+        "routes": [
+          "/resources"
+        ],
+        "roles": [
+          "OWNER"
+        ],
+        "viewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "domSelectors": [
+          ".resource-grid",
+          ".resource-card",
+          ".el-select__input",
+          ".media-box"
+        ],
+        "sourceComponentMapping": {
+          "components": [
+            "ResourcesView",
+            "ResourceCard"
+          ],
+          "files": [
+            "frontend/src/views/user/ResourcesView.vue"
+          ],
+          "selectors": [
+            ".resource-grid",
+            ".resource-card",
+            ".el-select__input",
+            ".media-box"
+          ],
+          "runtimePath": "/resources"
+        },
+        "consoleNetwork": "not captured in offline unit mode"
+      },
+      "confidence": "MEDIUM",
+      "whyThisExplainsFinding": "The prior patch did not change the rendered failing path, so the retry narrows to the traced selector/component.",
+      "previousFailureReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH"
+    },
+    "attemptHistory": [
+      {
+        "attempt": 1,
+        "hypothesis": {
+          "hypothesisId": "P6-RG-001-H1",
+          "findingIds": [
+            "P6-ACCESSIBILITY-BASIC-D2D7CF1F"
+          ],
+          "suspectedFiles": [
+            "frontend/src/views/user/ResourcesView.vue"
+          ],
+          "suspectedComponents": [
+            "ResourcesView",
+            "ResourceCard"
+          ],
+          "suspectedSelectors": [
+            ".resource-grid",
+            ".resource-card",
+            ".el-select__input",
+            ".media-box"
+          ],
+          "suspectedRuntimePath": "/resources",
+          "evidence": {
+            "routes": [
+              "/resources"
+            ],
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "domSelectors": [
+              ".resource-grid",
+              ".resource-card",
+              ".el-select__input",
+              ".media-box"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "ResourcesView",
+                "ResourceCard"
+              ],
+              "files": [
+                "frontend/src/views/user/ResourcesView.vue"
+              ],
+              "selectors": [
+                ".resource-grid",
+                ".resource-card",
+                ".el-select__input",
+                ".media-box"
+              ],
+              "runtimePath": "/resources"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .resource-grid, .resource-card on /resources, so the first repair should target the rendered source path rather than unrelated global markup."
+        },
+        "patchSignature": "fab469c20a1ffdaa52033f4b80c556e8a734e42c6ba279ad134772e8449ce842",
+        "filesChanged": [
+          {
+            "file": "frontend/src/views/user/ResourcesView.vue",
+            "changed": true,
+            "beforeHash": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+            "afterHash": "dbdcd1a47643741d0c3eb28e7c497e61874072028f6049c127941fcbb169145f"
+          }
+        ],
+        "localValidation": [
+          {
+            "command": [
+              "npm",
+              "run",
+              "build"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-orchestrated-v1/frontend",
+            "exitCode": 0,
+            "durationSeconds": 5.293,
+            "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.33 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-HIKwe_ZQ.js   1,411.63 kB │ gzip: 454.92 kB\n\n✓ built in 445ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+          }
+        ],
+        "targetValidation": [
+          {
+            "criterionId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F-C1",
+            "criterionType": "VALIDATOR_CHECK_REPLAY",
+            "validator": "P6",
+            "validatorCheckId": "P6-ACCESSIBILITY-BASIC",
+            "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+            "checkType": "ACCESSIBILITY",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "expected": "visible controls have text, aria-label, title, or input label",
+            "actualBefore": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner"
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input"
+                }
+              ]
+            },
+            "evidenceSource": "P6_FINDING_EVIDENCE",
+            "status": "PASS",
+            "passed": true,
+            "notes": "source maps rendered controls to accessible names"
+          }
+        ],
+        "regressionGuard": [
+          {
+            "checkId": "P6-RG-001-GUARD-resources",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/resources",
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "status": "PASS",
+            "passed": true,
+            "severity": "LOW",
+            "notes": "browser guard deferred to full P6 for non-high-risk repair"
+          }
+        ],
+        "freshEvidenceCaptureResult": {
+          "status": "PASS",
+          "freshEvidenceRequired": true,
+          "attemptId": "P6-RG-001-attempt-1-fab469c20a1f",
+          "sourcePatchHash": "fab469c20a1ffdaa52033f4b80c556e8a734e42c6ba279ad134772e8449ce842",
+          "historicalEvidenceUsedAsPostPatchActual": false,
+          "captures": [
+            {
+              "status": "PASS",
+              "mode": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR",
+              "matchedPageCount": 1,
+              "sampleIds": [
+                "3b3530772245e7be"
+              ],
+              "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+              "outputPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-v1/p7-round-1/live-browser-samples/P6-RG-001/P6-RG-001-attempt-1-fab469c20a1f/P6-RG-001-P6-RG-001-attempt-1-fab469c20a1f-3b3530772245e7be-sample.json",
+              "resolvedBaseUrl": "http://localhost:8094",
+              "resolvedAccountSource": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-v1/p4/role-materialization-evidence.yaml",
+              "contextId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F-CHECK-1",
+              "checkId": "P6-ACCESSIBILITY-BASIC",
+              "attemptId": "P6-RG-001-attempt-1-fab469c20a1f",
+              "sourcePatchHash": "fab469c20a1ffdaa52033f4b80c556e8a734e42c6ba279ad134772e8449ce842"
+            }
+          ]
+        },
+        "validatorReplayChecks": [
+          {
+            "contextId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F-CHECK-1",
+            "validatorPhase": "P6",
+            "validatorVersion": "1.0",
+            "checkId": "P6-ACCESSIBILITY-BASIC",
+            "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+            "findingFingerprint": "d2d7cf1f59c37183",
+            "role": "OWNER",
+            "route": "/resources",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": ".el-input__inner",
+            "elementIdentity": ".el-input__inner",
+            "browserState": "AUTHENTICATED",
+            "authState": "OWNER",
+            "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+            "checkParameters": {
+              "checkType": "ACCESSIBILITY"
+            },
+            "expected": "visible controls have text, aria-label, title, or input label",
+            "actual": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner"
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "type": "DOM",
+                "route": "/resources",
+                "role": "OWNER",
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                },
+                "actual": {
+                  "missingControlNames": [
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-input__inner"
+                    },
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-select__input"
+                    }
+                  ]
+                }
+              }
+            ],
+            "replayStatus": "FAIL",
+            "status": "FAIL",
+            "validationFidelity": "EXACT_CHECK_REPLAY",
+            "contextMatched": true,
+            "freshEvidenceUsed": true,
+            "freshEvidenceAttemptId": "P6-RG-001-attempt-1-fab469c20a1f",
+            "sourcePatchHash": "fab469c20a1ffdaa52033f4b80c556e8a734e42c6ba279ad134772e8449ce842",
+            "historicalEvidenceUsedAsPostPatchActual": false,
+            "freshEvidenceRef": {
+              "sourceEvidenceKind": "FRESH_POST_PATCH_EVIDENCE",
+              "captureMode": null,
+              "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+              "sampleIds": [
+                "3b3530772245e7be"
+              ],
+              "capturedAt": null,
+              "assetIdentity": {
+                "strategy": "CURRENT_CUSTOMER_SOURCE_HASH",
+                "files": {
+                  "frontend/src/views/user/ResourcesView.vue": "dbdcd1a47643741d0c3eb28e7c497e61874072028f6049c127941fcbb169145f"
+                }
+              }
+            },
+            "replayEvidence": {
+              "checkId": "P6-ACCESSIBILITY-BASIC",
+              "status": "FAIL",
+              "expected": "visible controls have text, aria-label, title, or input label",
+              "actual": [
+                [
+                  {
+                    "tag": "input",
+                    "type": "text",
+                    "className": "el-input__inner"
+                  },
+                  {
+                    "tag": "input",
+                    "type": "text",
+                    "className": "el-select__input"
+                  }
+                ]
+              ],
+              "role": "OWNER",
+              "route": "/resources",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "evidence": [
+                [
+                  {
+                    "type": "DOM",
+                    "route": "/resources",
+                    "role": "OWNER",
+                    "viewport": {
+                      "width": 1440,
+                      "height": 900
+                    },
+                    "actual": {
+                      "missingControlNames": [
+                        {
+                          "tag": "input",
+                          "type": "text",
+                          "className": "el-input__inner"
+                        },
+                        {
+                          "tag": "input",
+                          "type": "text",
+                          "className": "el-select__input"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              ],
+              "executionContextMatched": true,
+              "environmentStatus": "PASS",
+              "contextFingerprint": "1be09f72d107a47f",
+              "matchedPageCount": 1,
+              "sampleIds": [
+                "3b3530772245e7be"
+              ],
+              "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+              "sampleMetadata": [
+                {
+                  "sampleId": "3b3530772245e7be",
+                  "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+                  "role": "OWNER",
+                  "route": "/resources",
+                  "finalRoute": "/resources",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 900
+                  },
+                  "authState": "OWNER",
+                  "pageReady": true,
+                  "readiness": {
+                    "renderStatus": "OK",
+                    "blank": false,
+                    "mainTextLength": 165,
+                    "httpStatus": 200,
+                    "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+                  },
+                  "assetIdentity": {
+                    "strategy": "CURRENT_CUSTOMER_SOURCE_HASH",
+                    "files": {
+                      "frontend/src/views/user/ResourcesView.vue": "dbdcd1a47643741d0c3eb28e7c497e61874072028f6049c127941fcbb169145f"
+                    }
+                  },
+                  "geometryDebug": {
+                    "windowInnerWidth": null,
+                    "documentElementClientWidth": 1440,
+                    "documentElementScrollWidth": 1440,
+                    "bodyScrollWidth": 1440,
+                    "overflowAmount": 0,
+                    "devicePixelRatio": null,
+                    "viewport": {
+                      "width": 1440,
+                      "height": 900
+                    }
+                  }
+                }
+              ],
+              "findings": [
+                {
+                  "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+                  "checkId": "P6-ACCESSIBILITY-BASIC",
+                  "category": "ACCESSIBILITY_BASIC",
+                  "severity": "LOW",
+                  "title": "Major controls are missing accessible names",
+                  "description": "A primary page includes visible controls without a label or accessible name.",
+                  "expected": "visible controls have text, aria-label, title, or input label",
+                  "actual": [
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-input__inner"
+                    },
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-select__input"
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "type": "DOM",
+                      "route": "/resources",
+                      "role": "OWNER",
+                      "viewport": {
+                        "width": 1440,
+                        "height": 900
+                      },
+                      "actual": {
+                        "missingControlNames": [
+                          {
+                            "tag": "input",
+                            "type": "text",
+                            "className": "el-input__inner"
+                          },
+                          {
+                            "tag": "input",
+                            "type": "text",
+                            "className": "el-select__input"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "blocking": false,
+                  "repairScope": "CUSTOMER_CODE",
+                  "suggestedRepairClass": "LAYOUT_REPAIR",
+                  "sourceRequirementRefs": [],
+                  "sourceP2Refs": [],
+                  "sourceP3Refs": [],
+                  "sourceP4Refs": [],
+                  "sourceP5Refs": [],
+                  "affectedFiles": [],
+                  "affectedRoutes": [
+                    "/resources"
+                  ],
+                  "affectedApis": [],
+                  "affectedRoles": [
+                    "OWNER"
+                  ],
+                  "affectedModules": [],
+                  "detectedBy": "DETERMINISTIC",
+                  "confidence": "HIGH",
+                  "status": "OPEN",
+                  "fingerprint": "d2d7cf1f59c37183",
+                  "priority": "P3"
+                }
+              ]
+            }
+          }
+        ],
+        "validationFidelity": "EXACT_CHECK_REPLAY",
+        "keepEligibility": {
+          "eligible": false,
+          "reason": "validator check replay failed",
+          "validationFidelity": "EXACT_CHECK_REPLAY",
+          "targetFailed": 0,
+          "regressionFailed": 0,
+          "validatorReplayFailed": 1,
+          "validatorReplayBlocked": 0,
+          "historicalEvidenceUsedAsPostPatchActual": false
+        },
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "failureReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "materiallyDifferentFromPrevious": true
+      },
+      {
+        "attempt": 2,
+        "hypothesis": {
+          "hypothesisId": "P6-RG-001-H2",
+          "findingIds": [
+            "P6-ACCESSIBILITY-BASIC-D2D7CF1F"
+          ],
+          "suspectedFiles": [
+            "frontend/src/views/user/ResourcesView.vue"
+          ],
+          "suspectedComponents": [
+            "ResourcesView",
+            "ResourceCard"
+          ],
+          "suspectedSelectors": [
+            ".resource-grid",
+            ".resource-card",
+            ".el-select__input",
+            ".media-box"
+          ],
+          "suspectedRuntimePath": "/resources",
+          "evidence": {
+            "routes": [
+              "/resources"
+            ],
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "domSelectors": [
+              ".resource-grid",
+              ".resource-card",
+              ".el-select__input",
+              ".media-box"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "ResourcesView",
+                "ResourceCard"
+              ],
+              "files": [
+                "frontend/src/views/user/ResourcesView.vue"
+              ],
+              "selectors": [
+                ".resource-grid",
+                ".resource-card",
+                ".el-select__input",
+                ".media-box"
+              ],
+              "runtimePath": "/resources"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The prior patch did not change the rendered failing path, so the retry narrows to the traced selector/component.",
+          "previousFailureReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH"
+        },
+        "patchSignature": "fab469c20a1ffdaa52033f4b80c556e8a734e42c6ba279ad134772e8449ce842",
+        "filesChanged": [
+          {
+            "file": "frontend/src/views/user/ResourcesView.vue",
+            "changed": true,
+            "beforeHash": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+            "afterHash": "dbdcd1a47643741d0c3eb28e7c497e61874072028f6049c127941fcbb169145f"
+          }
+        ],
+        "localValidation": [
+          {
+            "command": [
+              "npm",
+              "run",
+              "build"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-orchestrated-v1/frontend",
+            "exitCode": 0,
+            "durationSeconds": 5.531,
+            "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.33 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-HIKwe_ZQ.js   1,411.63 kB │ gzip: 454.92 kB\n\n✓ built in 446ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+          }
+        ],
+        "targetValidation": [
+          {
+            "criterionId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F-C1",
+            "criterionType": "VALIDATOR_CHECK_REPLAY",
+            "validator": "P6",
+            "validatorCheckId": "P6-ACCESSIBILITY-BASIC",
+            "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+            "checkType": "ACCESSIBILITY",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "expected": "visible controls have text, aria-label, title, or input label",
+            "actualBefore": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner"
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input"
+                }
+              ]
+            },
+            "evidenceSource": "P6_FINDING_EVIDENCE",
+            "status": "PASS",
+            "passed": true,
+            "notes": "source maps rendered controls to accessible names"
+          }
+        ],
+        "regressionGuard": [
+          {
+            "checkId": "P6-RG-001-GUARD-resources",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/resources",
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "status": "PASS",
+            "passed": true,
+            "severity": "LOW",
+            "notes": "browser guard deferred to full P6 for non-high-risk repair"
+          }
+        ],
+        "freshEvidenceCaptureResult": {
+          "status": "PASS",
+          "freshEvidenceRequired": true,
+          "attemptId": "P6-RG-001-attempt-2-fab469c20a1f",
+          "sourcePatchHash": "fab469c20a1ffdaa52033f4b80c556e8a734e42c6ba279ad134772e8449ce842",
+          "historicalEvidenceUsedAsPostPatchActual": false,
+          "captures": [
+            {
+              "status": "PASS",
+              "mode": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR",
+              "matchedPageCount": 1,
+              "sampleIds": [
+                "e13106546c6a5960"
+              ],
+              "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+              "outputPath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-v1/p7-round-1/live-browser-samples/P6-RG-001/P6-RG-001-attempt-2-fab469c20a1f/P6-RG-001-P6-RG-001-attempt-2-fab469c20a1f-e13106546c6a5960-sample.json",
+              "resolvedBaseUrl": "http://localhost:8094",
+              "resolvedAccountSource": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-v1/p4/role-materialization-evidence.yaml",
+              "contextId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F-CHECK-1",
+              "checkId": "P6-ACCESSIBILITY-BASIC",
+              "attemptId": "P6-RG-001-attempt-2-fab469c20a1f",
+              "sourcePatchHash": "fab469c20a1ffdaa52033f4b80c556e8a734e42c6ba279ad134772e8449ce842"
+            }
+          ]
+        },
+        "validatorReplayChecks": [
+          {
+            "contextId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F-CHECK-1",
+            "validatorPhase": "P6",
+            "validatorVersion": "1.0",
+            "checkId": "P6-ACCESSIBILITY-BASIC",
+            "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+            "findingFingerprint": "d2d7cf1f59c37183",
+            "role": "OWNER",
+            "route": "/resources",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": ".el-input__inner",
+            "elementIdentity": ".el-input__inner",
+            "browserState": "AUTHENTICATED",
+            "authState": "OWNER",
+            "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+            "checkParameters": {
+              "checkType": "ACCESSIBILITY"
+            },
+            "expected": "visible controls have text, aria-label, title, or input label",
+            "actual": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner"
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "type": "DOM",
+                "route": "/resources",
+                "role": "OWNER",
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                },
+                "actual": {
+                  "missingControlNames": [
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-input__inner"
+                    },
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-select__input"
+                    }
+                  ]
+                }
+              }
+            ],
+            "replayStatus": "FAIL",
+            "status": "FAIL",
+            "validationFidelity": "EXACT_CHECK_REPLAY",
+            "contextMatched": true,
+            "freshEvidenceUsed": true,
+            "freshEvidenceAttemptId": "P6-RG-001-attempt-2-fab469c20a1f",
+            "sourcePatchHash": "fab469c20a1ffdaa52033f4b80c556e8a734e42c6ba279ad134772e8449ce842",
+            "historicalEvidenceUsedAsPostPatchActual": false,
+            "freshEvidenceRef": {
+              "sourceEvidenceKind": "FRESH_POST_PATCH_EVIDENCE",
+              "captureMode": null,
+              "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+              "sampleIds": [
+                "e13106546c6a5960"
+              ],
+              "capturedAt": null,
+              "assetIdentity": {
+                "strategy": "CURRENT_CUSTOMER_SOURCE_HASH",
+                "files": {
+                  "frontend/src/views/user/ResourcesView.vue": "dbdcd1a47643741d0c3eb28e7c497e61874072028f6049c127941fcbb169145f"
+                }
+              }
+            },
+            "replayEvidence": {
+              "checkId": "P6-ACCESSIBILITY-BASIC",
+              "status": "FAIL",
+              "expected": "visible controls have text, aria-label, title, or input label",
+              "actual": [
+                [
+                  {
+                    "tag": "input",
+                    "type": "text",
+                    "className": "el-input__inner"
+                  },
+                  {
+                    "tag": "input",
+                    "type": "text",
+                    "className": "el-select__input"
+                  }
+                ]
+              ],
+              "role": "OWNER",
+              "route": "/resources",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "evidence": [
+                [
+                  {
+                    "type": "DOM",
+                    "route": "/resources",
+                    "role": "OWNER",
+                    "viewport": {
+                      "width": 1440,
+                      "height": 900
+                    },
+                    "actual": {
+                      "missingControlNames": [
+                        {
+                          "tag": "input",
+                          "type": "text",
+                          "className": "el-input__inner"
+                        },
+                        {
+                          "tag": "input",
+                          "type": "text",
+                          "className": "el-select__input"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              ],
+              "executionContextMatched": true,
+              "environmentStatus": "PASS",
+              "contextFingerprint": "1be09f72d107a47f",
+              "matchedPageCount": 1,
+              "sampleIds": [
+                "e13106546c6a5960"
+              ],
+              "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+              "sampleMetadata": [
+                {
+                  "sampleId": "e13106546c6a5960",
+                  "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+                  "role": "OWNER",
+                  "route": "/resources",
+                  "finalRoute": "/resources",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 900
+                  },
+                  "authState": "OWNER",
+                  "pageReady": true,
+                  "readiness": {
+                    "renderStatus": "OK",
+                    "blank": false,
+                    "mainTextLength": 165,
+                    "httpStatus": 200,
+                    "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+                  },
+                  "assetIdentity": {
+                    "strategy": "CURRENT_CUSTOMER_SOURCE_HASH",
+                    "files": {
+                      "frontend/src/views/user/ResourcesView.vue": "dbdcd1a47643741d0c3eb28e7c497e61874072028f6049c127941fcbb169145f"
+                    }
+                  },
+                  "geometryDebug": {
+                    "windowInnerWidth": null,
+                    "documentElementClientWidth": 1440,
+                    "documentElementScrollWidth": 1440,
+                    "bodyScrollWidth": 1440,
+                    "overflowAmount": 0,
+                    "devicePixelRatio": null,
+                    "viewport": {
+                      "width": 1440,
+                      "height": 900
+                    }
+                  }
+                }
+              ],
+              "findings": [
+                {
+                  "findingId": "P6-ACCESSIBILITY-BASIC-D2D7CF1F",
+                  "checkId": "P6-ACCESSIBILITY-BASIC",
+                  "category": "ACCESSIBILITY_BASIC",
+                  "severity": "LOW",
+                  "title": "Major controls are missing accessible names",
+                  "description": "A primary page includes visible controls without a label or accessible name.",
+                  "expected": "visible controls have text, aria-label, title, or input label",
+                  "actual": [
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-input__inner"
+                    },
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-select__input"
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "type": "DOM",
+                      "route": "/resources",
+                      "role": "OWNER",
+                      "viewport": {
+                        "width": 1440,
+                        "height": 900
+                      },
+                      "actual": {
+                        "missingControlNames": [
+                          {
+                            "tag": "input",
+                            "type": "text",
+                            "className": "el-input__inner"
+                          },
+                          {
+                            "tag": "input",
+                            "type": "text",
+                            "className": "el-select__input"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "blocking": false,
+                  "repairScope": "CUSTOMER_CODE",
+                  "suggestedRepairClass": "LAYOUT_REPAIR",
+                  "sourceRequirementRefs": [],
+                  "sourceP2Refs": [],
+                  "sourceP3Refs": [],
+                  "sourceP4Refs": [],
+                  "sourceP5Refs": [],
+                  "affectedFiles": [],
+                  "affectedRoutes": [
+                    "/resources"
+                  ],
+                  "affectedApis": [],
+                  "affectedRoles": [
+                    "OWNER"
+                  ],
+                  "affectedModules": [],
+                  "detectedBy": "DETERMINISTIC",
+                  "confidence": "HIGH",
+                  "status": "OPEN",
+                  "fingerprint": "d2d7cf1f59c37183",
+                  "priority": "P3"
+                }
+              ]
+            }
+          }
+        ],
+        "validationFidelity": "EXACT_CHECK_REPLAY",
+        "keepEligibility": {
+          "eligible": false,
+          "reason": "validator check replay failed",
+          "validationFidelity": "EXACT_CHECK_REPLAY",
+          "targetFailed": 0,
+          "regressionFailed": 0,
+          "validatorReplayFailed": 1,
+          "validatorReplayBlocked": 0,
+          "historicalEvidenceUsedAsPostPatchActual": false
+        },
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "failureReason": "ROOT_CAUSE_MISIDENTIFIED",
+        "materiallyDifferentFromPrevious": false
+      }
+    ],
+    "failureReasons": [
+      "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+      "ROOT_CAUSE_MISIDENTIFIED"
+    ],
+    "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+    "rollback": [
+      {
+        "file": "frontend/src/views/user/ResourcesView.vue",
+        "beforeRollbackHash": "dbdcd1a47643741d0c3eb28e7c497e61874072028f6049c127941fcbb169145f",
+        "afterRollbackHash": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693"
+      }
+    ],
+    "result": "ROLLED_BACK_INEFFECTIVE"
+  }
+]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Canonical P6 Visual + Browser QA Agent V1.
+"""Canonical P6 Visual + Browser QA Agent V1.1.
 
 P6 is a read-only runtime UX validation phase. It consumes P1-P5 artifacts plus
 browser evidence from the materialized customer app, emits structured visual
@@ -31,7 +31,7 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 
-VERSION = "1.0"
+VERSION = "1.1"
 LIVE_COLLECTOR_VERSION = "P6_BROWSER_SAMPLE_PIPELINE_V1"
 STATUSES = {"PASS", "REPAIR_REQUIRED", "BLOCKED"}
 CHECK_STATUSES = {"PASS", "FAIL", "SKIPPED_NOT_APPLICABLE", "BLOCKED_ENVIRONMENT"}
@@ -285,6 +285,23 @@ class Finding:
     status: str = "OPEN"
     fingerprint: str = ""
     priority: str = ""
+    checkVersion: str = VERSION
+    role: str = ""
+    route: str = ""
+    finalRoute: str = ""
+    viewport: dict = field(default_factory=dict)
+    logicalElement: str = ""
+    selector: str = ""
+    componentHint: str = ""
+    sourceHint: str = ""
+    sourceHintConfidence: str = ""
+    expectedStructured: object = field(default_factory=dict)
+    actualStructured: object = field(default_factory=dict)
+    failureSemantics: str = ""
+    evidenceRefs: list = field(default_factory=list)
+    rootCauseKey: str = ""
+    repairGroupKey: str = ""
+    contexts: list = field(default_factory=list)
 
     def as_dict(self):
         scope, repair_class = REPAIR_BY_CATEGORY.get(self.category, ("UNKNOWN", "UNKNOWN_REPAIR"))
@@ -367,6 +384,16 @@ class Context:
         fp = fingerprint_for([
             self.current_check_id,
             category,
+            kwargs.get("logicalElement") or title,
+            kwargs.get("rootCauseKey") or kwargs.get("failureSemantics") or expected,
+            kwargs.get("route") or kwargs.get("affectedRoutes", []),
+            kwargs.get("role") or kwargs.get("affectedRoles", []),
+            kwargs.get("componentHint") or kwargs.get("affectedFiles", []),
+            kwargs.get("selector", ""),
+        ])
+        legacy_fp = fingerprint_for([
+            self.current_check_id,
+            category,
             title,
             expected,
             actual,
@@ -408,6 +435,23 @@ class Context:
             status=status,
             fingerprint=fp,
             priority=severity_priority(severity),
+            checkVersion=kwargs.get("checkVersion", VERSION),
+            role=kwargs.get("role", ""),
+            route=kwargs.get("route", ""),
+            finalRoute=kwargs.get("finalRoute", ""),
+            viewport=kwargs.get("viewport", {}),
+            logicalElement=kwargs.get("logicalElement", ""),
+            selector=kwargs.get("selector", ""),
+            componentHint=kwargs.get("componentHint", ""),
+            sourceHint=kwargs.get("sourceHint", ""),
+            sourceHintConfidence=kwargs.get("sourceHintConfidence", ""),
+            expectedStructured=kwargs.get("expectedStructured", {}),
+            actualStructured=kwargs.get("actualStructured", {}),
+            failureSemantics=kwargs.get("failureSemantics", ""),
+            evidenceRefs=kwargs.get("evidenceRefs", []),
+            rootCauseKey=kwargs.get("rootCauseKey", ""),
+            repairGroupKey=kwargs.get("repairGroupKey", ""),
+            contexts=kwargs.get("contexts", []),
         )
         self.findings.append(finding)
         return finding
@@ -590,6 +634,7 @@ def collect_live_browser_sample(
             page.on("console", lambda msg: console.append({"type": msg.type, "text": msg.text}))
             page.on("response", lambda response: network.append({"method": response.request.method, "url": response.url, "status": response.status}))
             final_url = base_url.rstrip("/") + (route or "/")
+            login_interaction = {}
             if role and role != "ANONYMOUS":
                 login_url = base_url.rstrip("/") + "/login"
                 page.goto(login_url, wait_until="networkidle", timeout=15000)
@@ -598,6 +643,19 @@ def collect_live_browser_sample(
                 page.click('button[type="submit"], button:has-text("登录"), button:has-text("Login")')
                 page.wait_for_load_state("networkidle", timeout=15000)
             page.goto(final_url, wait_until="networkidle", timeout=15000)
+            if (route or "") == "/login" and (not role or role == "ANONYMOUS"):
+                login_interaction = {"requestAttempted": True, "testCredentialKind": "CONTROLLED_INVALID_CREDENTIAL"}
+                try:
+                    page.fill('input[type="text"], input[name="username"]', "__p6_invalid_user__")
+                    page.fill('input[type="password"], input[name="password"]', "__p6_invalid_password__")
+                    with page.expect_response(lambda response: "/api/auth/login" in response.url or "/auth/login" in response.url, timeout=8000) as response_info:
+                        page.click('button[type="submit"], button:has-text("登录"), button:has-text("Login")')
+                    response = response_info.value
+                    login_interaction["authResponse"] = {"httpStatus": response.status, "classification": "BAD_CREDENTIALS" if response.status in (400, 401, 403) else "UNKNOWN"}
+                    page.wait_for_timeout(500)
+                except Exception as exc:
+                    login_interaction["environmentFailure"] = True
+                    login_interaction["captureError"] = str(exc)[:500]
             page.wait_for_timeout(300)
             data = page.evaluate(
                 """() => {
@@ -610,11 +668,32 @@ def collect_live_browser_sample(
                       return {src: img.currentSrc || img.src, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight, width: r.width, height: r.height,
                         intrinsicRatio: img.naturalHeight ? img.naturalWidth / img.naturalHeight : null, renderedRatio: r.height ? r.width / r.height : null};
                     });
+                    const selectorFor = el => {
+                      if (el.id) return '#' + el.id;
+                      const tag = el.tagName.toLowerCase();
+                      const cls = String(el.className || '').split(/\\s+/).filter(Boolean)[0];
+                      const type = el.getAttribute('type');
+                      return tag + (cls ? '.' + cls : '') + (type ? '[type=' + type + ']' : '');
+                    };
+                    const cssEscape = value => (window.CSS && CSS.escape) ? CSS.escape(value) : String(value).replace(/"/g, '\\"');
+                    const associatedLabel = el => {
+                      if (el.id) {
+                        const label = document.querySelector('label[for="' + cssEscape(el.id) + '"]');
+                        if (label) return label.innerText.trim();
+                      }
+                      const parent = el.closest('label');
+                      return parent ? parent.innerText.trim() : '';
+                    };
                     const controls = Array.from(document.querySelectorAll('button,input,select,textarea,[role="button"]')).slice(0, 100);
+                    const controlEvidence = el => ({tag: el.tagName.toLowerCase(), type: el.getAttribute('type'), className: el.className && String(el.className), selector: selectorFor(el), accessibleName: '', ariaLabel: el.getAttribute('aria-label') || '', title: el.getAttribute('title') || '', associatedLabel: associatedLabel(el), visibleText: (el.innerText || el.value || '').trim(), value: el.value || ''});
+                    const allControls = controls.filter(el => el.type !== 'hidden').map(controlEvidence);
                     const missing = controls.filter(el => {
-                      const label = (el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.value || '').trim();
+                      const label = (el.getAttribute('aria-label') || el.getAttribute('title') || associatedLabel(el) || el.innerText || el.value || '').trim();
                       return !label && el.type !== 'hidden';
-                    }).map(el => ({tag: el.tagName.toLowerCase(), type: el.getAttribute('type'), className: el.className && String(el.className)}));
+                    }).map(controlEvidence);
+                    const feedback = Array.from(document.querySelectorAll('[role="alert"], .el-message, .el-alert')).map(el => el.innerText || el.textContent || '').join(' ').trim();
+                    const lowerFeedback = feedback.toLowerCase();
+                    const frontendClassification = /过期|expired|session/.test(lowerFeedback) ? 'SESSION_EXPIRED' : (feedback ? 'BAD_CREDENTIALS' : '');
                     return {
                       title: document.title,
                       visibleText: (body && body.innerText || '').slice(0, 5000),
@@ -622,13 +701,17 @@ def collect_live_browser_sample(
                       geometry: {clientWidth: doc.clientWidth, documentScrollWidth: doc.scrollWidth, bodyScrollWidth: body ? body.scrollWidth : 0,
                         mainContainer: {leftGutter: rect.left, rightGutter: window.innerWidth - rect.right, width: rect.width}},
                       images: imgs,
-                      accessibility: {missingControlNames: missing},
+                      accessibility: {missingControlNames: missing, allControls: allControls},
                       charts: Array.from(document.querySelectorAll('canvas,svg,.chart,.echarts')).map(el => { const r = el.getBoundingClientRect(); return {visible: r.width > 0 && r.height > 0, width: r.width, height: r.height}; }),
-                      loginUx: {formVisible: !!document.querySelector('form'), formClipped: false, badCredentialFeedbackVisible: !!document.querySelector('[role="alert"], .el-message, .el-alert')},
+                      loginUx: {formVisible: !!document.querySelector('form'), formClipped: false, badCredentialFeedbackVisible: !!document.querySelector('[role="alert"], .el-message, .el-alert'), sessionExpiredFeedbackVisible: /过期|expired|session/.test(lowerFeedback), feedbackText: feedback, frontend: {classification: frontendClassification, visibleFeedbackText: feedback}},
                       assetIdentity: {scripts: Array.from(document.scripts).map(s => s.src).filter(Boolean).slice(0, 20), styles: Array.from(document.styleSheets).length}
                     };
                 }"""
             )
+            if login_interaction:
+                data.setdefault("loginUx", {})["badCredentialInteraction"] = login_interaction
+                if login_interaction.get("authResponse"):
+                    data["loginUx"]["authResponse"] = login_interaction["authResponse"]
             sample = normalize_browser_sample(dict(data, route=route, role=role or "ANONYMOUS", kind="login" if route == "/login" else "landing", viewport=viewport, finalRoute=route, console=console, network=network, assetIdentity=asset_identity or data.get("assetIdentity", {}), renderStatus="OK"), {"browserCacheStrategy": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR"}, sample_index)
             sample.update({"repairGroupId": repair_group_id, "attemptId": attempt_id, "freshEvidenceAttemptId": attempt_id, "sourcePatchHash": patch_hash, "checkId": check_context.get("checkId"), "baseUrl": base_url.rstrip("/")})
             evidence = browser_sample_evidence(sample)
@@ -643,7 +726,18 @@ def collect_live_browser_sample(
 
 
 def chrome_binary():
+    env_binary = os.environ.get("P6_CHROME_BINARY") or os.environ.get("CHROME_BINARY")
+    candidates = [env_binary]
+    cache_roots = [
+        Path.home() / "Library" / "Caches" / "ms-playwright",
+        Path.home() / ".cache" / "ms-playwright",
+    ]
+    for root in cache_roots:
+        if root.exists():
+            candidates.extend(str(path) for path in sorted(root.glob("chromium-*/chrome-mac*/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"), reverse=True))
+            candidates.extend(str(path) for path in sorted(root.glob("chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell"), reverse=True))
     for candidate in [
+        *candidates,
         shutil.which("google-chrome"),
         shutil.which("chromium"),
         shutil.which("chromium-browser"),
@@ -653,6 +747,64 @@ def chrome_binary():
         if candidate and Path(candidate).exists():
             return candidate
     return ""
+
+
+def reserve_debugging_port():
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
+    return port
+
+
+def wait_for_devtools_endpoint(port, profile, proc, timeout=15):
+    deadline = time.time() + timeout
+    active = Path(profile) / "DevToolsActivePort"
+    last_error = ""
+    while time.time() < deadline:
+        if proc.poll() is not None:
+            stderr = proc.stderr.read() if proc.stderr else ""
+            return False, "", "processExited", stderr[-1000:]
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:%s/json/version" % port, timeout=0.5) as response:
+                payload = json.loads(response.read().decode("utf-8") or "{}")
+                ws_url = payload.get("webSocketDebuggerUrl") or ""
+                if ws_url or payload.get("Browser"):
+                    return True, str(port), "jsonVersion", ""
+        except Exception as exc:
+            last_error = str(exc)
+        if active.exists():
+            try:
+                active_port = active.read_text(encoding="utf-8").splitlines()[0].strip()
+                with urllib.request.urlopen("http://127.0.0.1:%s/json/version" % active_port, timeout=0.5) as response:
+                    payload = json.loads(response.read().decode("utf-8") or "{}")
+                    if payload.get("webSocketDebuggerUrl") or payload.get("Browser"):
+                        return True, active_port, "DevToolsActivePort", ""
+            except Exception as exc:
+                last_error = str(exc)
+        time.sleep(0.1)
+    return False, "", "timeout", last_error or "DevTools endpoint was not reachable"
+
+
+def cleanup_owned_chrome_process(proc, timeout=5):
+    result = {"terminated": False, "killed": False, "exitCode": None}
+    if not proc:
+        return result
+    if proc.poll() is None:
+        try:
+            proc.terminate()
+            proc.wait(timeout=timeout)
+            result["terminated"] = True
+        except Exception:
+            try:
+                proc.kill()
+                proc.wait(timeout=timeout)
+                result["killed"] = True
+            except Exception:
+                pass
+    result["exitCode"] = proc.poll()
+    return result
 
 
 def html_visible_text(html):
@@ -817,6 +969,9 @@ def collect_live_browser_sample_with_chrome_cdp(base_url, role, route, viewport,
     started = time.time()
     proc = None
     sock = None
+    profile = None
+    cleanup_result = {}
+    debugging_port = reserve_debugging_port()
     launch_args = [
         binary,
         "--headless=new",
@@ -828,61 +983,75 @@ def collect_live_browser_sample_with_chrome_cdp(base_url, role, route, viewport,
         "--no-first-run",
         "--no-default-browser-check",
         "--disable-dev-shm-usage",
-        "--remote-debugging-port=0",
+        "--remote-debugging-port=%s" % debugging_port,
+        "--remote-debugging-address=127.0.0.1",
         "--remote-allow-origins=*",
         "--window-size=%s,%s" % (width, height),
     ]
     try:
-        with tempfile.TemporaryDirectory() as profile:
-            launch_args.append("--user-data-dir=%s" % profile)
-            proc = subprocess.Popen(launch_args + ["about:blank"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
-            active = Path(profile) / "DevToolsActivePort"
-            deadline = time.time() + 12
-            while time.time() < deadline and not active.exists():
-                if proc.poll() is not None:
-                    stderr = proc.stderr.read() if proc.stderr else ""
-                    return {"status": "BROWSER_UNAVAILABLE", "sample": None, "browserEvidence": None, "notes": stderr[-1000:], "timeoutStage": stage, "browserExecutable": binary, "launchArgs": launch_args}
-                time.sleep(0.1)
-            if not active.exists():
-                return {"status": "BROWSER_UNAVAILABLE", "sample": None, "browserEvidence": None, "notes": "DevToolsActivePort was not created", "timeoutStage": stage, "browserExecutable": binary, "launchArgs": launch_args}
-            port = active.read_text(encoding="utf-8").splitlines()[0].strip()
-            timings["browserLaunchMs"] = int((time.time() - started) * 1000)
-            stage = "targetCreate"
-            ws_url = cdp_target_ws(port)
-            if not ws_url:
-                return {"status": "CAPTURE_FAILED", "sample": None, "browserEvidence": None, "notes": "no page websocket target available", "timeoutStage": stage, "browserExecutable": binary, "launchArgs": launch_args}
-            stage = "browserConnection"
-            connect_start = time.time()
-            sock = websocket_connect(ws_url, timeout=8)
-            timings["browserConnectionMs"] = int((time.time() - connect_start) * 1000)
-            command_id = 1
-            stage = "contextCreate"
-            cdp_command(sock, "Page.enable", command_id=command_id); command_id += 1
-            cdp_command(sock, "Runtime.enable", command_id=command_id); command_id += 1
-            cdp_command(sock, "Network.enable", command_id=command_id); command_id += 1
-            cdp_command(sock, "Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width <= 480}, command_id=command_id); command_id += 1
-            timings["contextCreateMs"] = int((time.time() - connect_start) * 1000)
-            stage = "authentication"
-            if role and role != "ANONYMOUS":
-                auth_start = time.time()
-                token, user = login_token(backend_url, auth_context.get("username"), auth_context.get("password", ""))
-                cdp_command(sock, "Page.navigate", {"url": base_url.rstrip("/") + "/login"}, command_id=command_id); command_id += 1
-                _, _, command_id = wait_for_cdp_ready(sock, command_id, timeout=12)
-                cdp_command(sock, "Runtime.evaluate", {"expression": "localStorage.setItem('ops_token', %s)" % json.dumps(token), "returnByValue": True}, command_id=command_id); command_id += 1
-                timings["authMs"] = int((time.time() - auth_start) * 1000)
-            else:
-                timings["authMs"] = 0
-            stage = "navigation"
-            nav_start = time.time()
-            cdp_command(sock, "Page.navigate", {"url": base_url.rstrip("/") + (route or "/")}, command_id=command_id); command_id += 1
-            stage = "readiness"
-            ready, ready_value, command_id = wait_for_cdp_ready(sock, command_id, timeout=15)
-            timings["navigationAndReadinessMs"] = int((time.time() - nav_start) * 1000)
-            if not ready:
-                return {"status": "CAPTURE_FAILED", "sample": None, "browserEvidence": None, "notes": "page readiness failed: %s" % ready_value, "timeoutStage": stage, "browserExecutable": binary, "launchArgs": launch_args, "timings": timings}
-            stage = "evidenceCapture"
-            capture_start = time.time()
-            capture_expr = """(() => {
+        profile = tempfile.mkdtemp(prefix="p6-chrome-profile-")
+        launch_args.append("--user-data-dir=%s" % profile)
+        proc = subprocess.Popen(launch_args + ["about:blank"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+        ready, port, ready_strategy, ready_notes = wait_for_devtools_endpoint(debugging_port, profile, proc, timeout=18)
+        if not ready:
+            return {"status": "BROWSER_UNAVAILABLE", "sample": None, "browserEvidence": None, "notes": ready_notes or "DevTools endpoint was not reachable", "timeoutStage": stage, "browserExecutable": binary, "launchArgs": launch_args, "browserBackend": "CHROME_CDP", "profilePath": profile, "debuggingPort": debugging_port, "launchPid": proc.pid if proc else None, "devToolsReady": False, "devToolsReadyStrategy": ready_strategy, "timings": {"browserLaunchMs": int((time.time() - started) * 1000)}}
+        timings["devToolsReadyMs"] = int((time.time() - started) * 1000)
+        timings["browserLaunchMs"] = int((time.time() - started) * 1000)
+        stage = "targetCreate"
+        ws_url = cdp_target_ws(port)
+        if not ws_url:
+            return {"status": "CAPTURE_FAILED", "sample": None, "browserEvidence": None, "notes": "no page websocket target available", "timeoutStage": stage, "browserExecutable": binary, "launchArgs": launch_args, "browserBackend": "CHROME_CDP", "profilePath": profile, "debuggingPort": port, "launchPid": proc.pid if proc else None, "devToolsReady": True, "devToolsReadyStrategy": ready_strategy, "timings": timings}
+        stage = "browserConnection"
+        connect_start = time.time()
+        sock = websocket_connect(ws_url, timeout=8)
+        timings["browserConnectionMs"] = int((time.time() - connect_start) * 1000)
+        command_id = 1
+        stage = "contextCreate"
+        cdp_command(sock, "Page.enable", command_id=command_id); command_id += 1
+        cdp_command(sock, "Runtime.enable", command_id=command_id); command_id += 1
+        cdp_command(sock, "Network.enable", command_id=command_id); command_id += 1
+        cdp_command(sock, "Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width <= 480}, command_id=command_id); command_id += 1
+        timings["contextCreateMs"] = int((time.time() - connect_start) * 1000)
+        stage = "authentication"
+        if role and role != "ANONYMOUS":
+            auth_start = time.time()
+            token, user = login_token(backend_url, auth_context.get("username"), auth_context.get("password", ""))
+            cdp_command(sock, "Page.navigate", {"url": base_url.rstrip("/") + "/login"}, command_id=command_id); command_id += 1
+            _, _, command_id = wait_for_cdp_ready(sock, command_id, timeout=12)
+            cdp_command(sock, "Runtime.evaluate", {"expression": "localStorage.setItem('ops_token', %s)" % json.dumps(token), "returnByValue": True}, command_id=command_id); command_id += 1
+            timings["authMs"] = int((time.time() - auth_start) * 1000)
+        else:
+            timings["authMs"] = 0
+        stage = "navigation"
+        nav_start = time.time()
+        cdp_command(sock, "Page.navigate", {"url": base_url.rstrip("/") + (route or "/")}, command_id=command_id); command_id += 1
+        stage = "readiness"
+        ready, ready_value, command_id = wait_for_cdp_ready(sock, command_id, timeout=15)
+        timings["navigationAndReadinessMs"] = int((time.time() - nav_start) * 1000)
+        if not ready:
+            return {"status": "CAPTURE_FAILED", "sample": None, "browserEvidence": None, "notes": "page readiness failed: %s" % ready_value, "timeoutStage": stage, "browserExecutable": binary, "launchArgs": launch_args, "timings": timings}
+        login_interaction = {}
+        if (route or "") == "/login" and (not role or role == "ANONYMOUS"):
+            stage = "loginInteraction"
+            login_interaction = {"requestAttempted": True, "testCredentialKind": "CONTROLLED_INVALID_CREDENTIAL"}
+            try:
+                cdp_command(sock, "Runtime.evaluate", {"expression": """(() => {
+                      const user = document.querySelector('input[type="text"], input[name="username"]');
+                      const pass = document.querySelector('input[type="password"], input[name="password"]');
+                      const button = document.querySelector('button[type="submit"]') || Array.from(document.querySelectorAll('button')).find(b => /登录|Login/i.test(b.innerText || ''));
+                      if (!user || !pass || !button) return {ok:false, reason:'login controls unavailable'};
+                      user.value='__p6_invalid_user__'; user.dispatchEvent(new Event('input', {bubbles:true}));
+                      pass.value='__p6_invalid_password__'; pass.dispatchEvent(new Event('input', {bubbles:true}));
+                      button.click();
+                      return {ok:true};
+                    })()""", "returnByValue": True}, command_id=command_id, timeout=8); command_id += 1
+                time.sleep(1)
+            except Exception as exc:
+                login_interaction["environmentFailure"] = True
+                login_interaction["captureError"] = str(exc)[:500]
+        stage = "evidenceCapture"
+        capture_start = time.time()
+        capture_expr = """(() => {
                 const doc = document.documentElement;
                 const body = document.body;
                 const main = document.querySelector('main') || body;
@@ -892,11 +1061,32 @@ def collect_live_browser_sample_with_chrome_cdp(base_url, role, route, viewport,
                   return {src: img.currentSrc || img.src, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight, width: r.width, height: r.height,
                     intrinsicRatio: img.naturalHeight ? img.naturalWidth / img.naturalHeight : null, renderedRatio: r.height ? r.width / r.height : null, requestFailed: img.naturalWidth === 0};
                 });
+                const selectorFor = el => {
+                  if (el.id) return '#' + el.id;
+                  const tag = el.tagName.toLowerCase();
+                  const cls = String(el.className || '').split(/\\s+/).filter(Boolean)[0];
+                  const type = el.getAttribute('type');
+                  return tag + (cls ? '.' + cls : '') + (type ? '[type=' + type + ']' : '');
+                };
+                const cssEscape = value => (window.CSS && CSS.escape) ? CSS.escape(value) : String(value).replace(/"/g, '\\"');
+                const associatedLabel = el => {
+                  if (el.id) {
+                    const label = document.querySelector('label[for="' + cssEscape(el.id) + '"]');
+                    if (label) return label.innerText.trim();
+                  }
+                  const parent = el.closest('label');
+                  return parent ? parent.innerText.trim() : '';
+                };
                 const controls = Array.from(document.querySelectorAll('button,input,select,textarea,[role=\"button\"]')).slice(0, 100);
+                const controlEvidence = el => ({tag: el.tagName.toLowerCase(), type: el.getAttribute('type'), className: el.className && String(el.className), selector: selectorFor(el), accessibleName: '', ariaLabel: el.getAttribute('aria-label') || '', title: el.getAttribute('title') || '', associatedLabel: associatedLabel(el), visibleText: (el.innerText || el.value || '').trim(), value: el.value || ''});
+                const allControls = controls.filter(el => el.type !== 'hidden').map(controlEvidence);
                 const missing = controls.filter(el => {
-                  const label = (el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.value || '').trim();
+                  const label = (el.getAttribute('aria-label') || el.getAttribute('title') || associatedLabel(el) || el.innerText || el.value || '').trim();
                   return !label && el.type !== 'hidden';
-                }).map(el => ({tag: el.tagName.toLowerCase(), type: el.getAttribute('type'), className: el.className && String(el.className)}));
+                }).map(controlEvidence);
+                const feedback = Array.from(document.querySelectorAll('[role=\"alert\"], .el-message, .el-alert')).map(el => el.innerText || el.textContent || '').join(' ').trim();
+                const lowerFeedback = feedback.toLowerCase();
+                const frontendClassification = /过期|expired|session/.test(lowerFeedback) ? 'SESSION_EXPIRED' : (feedback ? 'BAD_CREDENTIALS' : '');
                 return {
                   title: document.title,
                   visibleText: (body && body.innerText || '').slice(0, 5000),
@@ -907,43 +1097,43 @@ def collect_live_browser_sample_with_chrome_cdp(base_url, role, route, viewport,
                   geometry: {clientWidth: doc.clientWidth, documentScrollWidth: doc.scrollWidth, bodyScrollWidth: body ? body.scrollWidth : 0,
                     mainContainer: {leftGutter: rect.left, rightGutter: window.innerWidth - rect.right, width: rect.width}},
                   images: imgs,
-                  accessibility: {missingControlNames: missing},
+                  accessibility: {missingControlNames: missing, allControls: allControls},
                   charts: Array.from(document.querySelectorAll('canvas,svg,.chart,.echarts')).map(el => { const r = el.getBoundingClientRect(); return {visible: r.width > 0 && r.height > 0, width: r.width, height: r.height}; }),
-                  loginUx: {formVisible: !!document.querySelector('form'), formClipped: false, badCredentialFeedbackVisible: !!document.querySelector('[role=\"alert\"], .el-message, .el-alert')},
+                  loginUx: {formVisible: !!document.querySelector('form'), formClipped: false, badCredentialFeedbackVisible: !!document.querySelector('[role=\"alert\"], .el-message, .el-alert'), sessionExpiredFeedbackVisible: /过期|expired|session/.test(lowerFeedback), feedbackText: feedback, frontend: {classification: frontendClassification, visibleFeedbackText: feedback}},
                   assetIdentity: {scripts: Array.from(document.scripts).map(s => s.src).filter(Boolean).slice(0, 20), styles: Array.from(document.styleSheets).length}
                 };
             })()"""
-            result = cdp_command(sock, "Runtime.evaluate", {"expression": capture_expr, "returnByValue": True}, command_id=command_id, timeout=8); command_id += 1
-            data = result.get("result", {}).get("value") or {}
-            timings["evidenceCaptureMs"] = int((time.time() - capture_start) * 1000)
-            stage = "sampleSerialization"
-            sample = normalize_browser_sample(dict(data, route=route, role=role or "ANONYMOUS", kind="login" if route == "/login" else "landing", viewport={"width": width, "height": height}, authState=role or "ANONYMOUS", assetIdentity=asset_identity or data.get("assetIdentity", {})), {"browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"}, sample_index)
-            sample.update({"repairGroupId": repair_group_id, "attemptId": attempt_id, "freshEvidenceAttemptId": attempt_id, "sourcePatchHash": patch_hash, "checkId": check_context.get("checkId"), "baseUrl": base_url.rstrip("/"), "browserBackend": "CHROME_CDP", "browserExecutable": binary, "fullFidelity": True, "captureTiming": timings})
-            evidence = browser_sample_evidence(sample, "P6_LIVE_CHROME_CDP_COLLECTOR")
-            sample_path = None
-            if output:
-                sample_path = output / ("%s-%s-%s-sample.json" % (repair_group_id or "group", attempt_id or "attempt", sample.get("sampleId")))
-                write_structured(sample_path, evidence)
-            timings["totalMs"] = int((time.time() - started) * 1000)
-            return {"status": "PASS", "sample": sample, "browserEvidence": evidence, "sampleIds": [sample.get("sampleId")], "collectorVersion": LIVE_COLLECTOR_VERSION, "browserBackend": "CHROME_CDP", "browserExecutable": binary, "launchArgs": launch_args, "timings": timings, "outputPath": str(sample_path) if sample_path else ""}
+        result = cdp_command(sock, "Runtime.evaluate", {"expression": capture_expr, "returnByValue": True}, command_id=command_id, timeout=8); command_id += 1
+        data = result.get("result", {}).get("value") or {}
+        if login_interaction:
+            data.setdefault("loginUx", {})["badCredentialInteraction"] = login_interaction
+        timings["evidenceCaptureMs"] = int((time.time() - capture_start) * 1000)
+        stage = "sampleSerialization"
+        sample = normalize_browser_sample(dict(data, route=route, role=role or "ANONYMOUS", kind="login" if route == "/login" else "landing", viewport={"width": width, "height": height}, authState=role or "ANONYMOUS", assetIdentity=asset_identity or data.get("assetIdentity", {})), {"browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"}, sample_index)
+        sample.update({"repairGroupId": repair_group_id, "attemptId": attempt_id, "freshEvidenceAttemptId": attempt_id, "sourcePatchHash": patch_hash, "checkId": check_context.get("checkId"), "baseUrl": base_url.rstrip("/"), "browserBackend": "CHROME_CDP", "browserExecutable": binary, "fullFidelity": True, "debuggingPort": port, "devToolsReadyStrategy": ready_strategy, "captureTiming": timings})
+        evidence = browser_sample_evidence(sample, "P6_LIVE_CHROME_CDP_COLLECTOR")
+        sample_path = None
+        if output:
+            sample_path = output / ("%s-%s-%s-sample.json" % (repair_group_id or "group", attempt_id or "attempt", sample.get("sampleId")))
+            write_structured(sample_path, evidence)
+        timings["totalMs"] = int((time.time() - started) * 1000)
+        return {"status": "PASS", "sample": sample, "browserEvidence": evidence, "sampleIds": [sample.get("sampleId")], "collectorVersion": LIVE_COLLECTOR_VERSION, "browserBackend": "CHROME_CDP", "browserExecutable": binary, "launchArgs": launch_args, "profilePath": profile, "debuggingPort": port, "launchPid": proc.pid if proc else None, "devToolsReady": True, "devToolsReadyStrategy": ready_strategy, "timings": timings, "outputPath": str(sample_path) if sample_path else ""}
     except Exception as exc:
-        return {"status": "CAPTURE_FAILED" if stage not in {"browserLaunch", "browserConnection"} else "BROWSER_UNAVAILABLE", "sample": None, "browserEvidence": None, "notes": str(exc), "timeoutStage": stage, "browserBackend": "CHROME_CDP", "browserExecutable": binary, "launchArgs": launch_args, "timings": timings, "actualElapsed": round(time.time() - started, 3)}
+        return {"status": "CAPTURE_FAILED" if stage not in {"browserLaunch", "browserConnection"} else "BROWSER_UNAVAILABLE", "sample": None, "browserEvidence": None, "notes": str(exc), "timeoutStage": stage, "browserBackend": "CHROME_CDP", "browserExecutable": binary, "launchArgs": launch_args, "profilePath": profile, "debuggingPort": debugging_port, "launchPid": proc.pid if proc else None, "devToolsReady": False, "timings": timings, "actualElapsed": round(time.time() - started, 3)}
     finally:
         if sock:
             try:
                 sock.close()
             except Exception:
                 pass
-        if proc and proc.poll() is None:
-            stage = "shutdown"
+        cleanup_result = cleanup_owned_chrome_process(proc, timeout=5)
+        if profile:
             try:
-                proc.terminate()
-                proc.wait(timeout=5)
-            except Exception:
-                try:
-                    proc.kill()
-                except Exception:
-                    pass
+                shutil.rmtree(profile)
+                cleanup_result["profileRemoved"] = True
+            except Exception as exc:
+                cleanup_result["profileRemoved"] = False
+                cleanup_result["profileCleanupError"] = str(exc)[:500]
 
 
 def collect_live_browser_sample_with_chrome_dump(base_url, role, route, viewport, auth_context, check_context, output, repair_group_id, attempt_id, patch_hash, asset_identity, sample_index):
@@ -1030,6 +1220,302 @@ def page_label(page):
     route = page.get("route") or page.get("path") or ""
     vp = page.get("viewport", {})
     return "%s %s %sx%s" % (role, route, vp.get("width"), vp.get("height"))
+
+
+def route_component_hint(route, logical_element="", control=None):
+    control = control or {}
+    class_name = control.get("className") or ""
+    if route == "/login":
+        return "LoginView.vue", "MEDIUM"
+    if route == "/resources" and ("el-select__input" in class_name or "FILTER_SELECT" in logical_element or "SEARCH_TEXT" in logical_element):
+        return "FilterBar.vue", "MEDIUM"
+    if route == "/resources":
+        return "ResourcesView.vue", "LOW"
+    if route == "/account" and ("upload" in class_name.lower() or control.get("type") == "file"):
+        return "AccountCenterView.vue", "MEDIUM"
+    if route == "/account":
+        return "AccountCenterView.vue", "LOW"
+    return "", ""
+
+
+def control_selector(control):
+    if control.get("selector"):
+        return control.get("selector")
+    tag = control.get("tag") or "control"
+    selector = tag
+    class_name = control.get("className")
+    if class_name:
+        first_class = str(class_name).split()[0]
+        if first_class:
+            selector += "." + re.sub(r"[^a-zA-Z0-9_-]", "", first_class)
+    if control.get("type"):
+        selector += "[type=%s]" % control.get("type")
+    return selector
+
+
+def accessibility_logical_element(route, control):
+    class_name = control.get("className") or ""
+    tag = control.get("tag") or "control"
+    typ = control.get("type") or ""
+    if route == "/resources" and "el-select__input" in class_name:
+        return "RESOURCES_FILTER_SELECT_INPUT"
+    if route == "/resources" and "el-input__inner" in class_name:
+        return "RESOURCES_SEARCH_TEXT_INPUT"
+    if route == "/account" and typ == "file":
+        return "ACCOUNT_PET_UPLOAD_INPUT"
+    if tag == "button" and not (control.get("visibleText") or control.get("accessibleName") or control.get("ariaLabel") or control.get("title")):
+        return "%s_ICON_BUTTON" % ((route or "UNKNOWN").strip("/").replace("/", "_").upper() or "ROOT")
+    base = (route or "unknown").strip("/").replace("/", "_").upper() or "ROOT"
+    klass = re.sub(r"[^A-Z0-9_]", "_", (class_name.split()[0] if class_name else tag).upper()).strip("_")
+    return "%s_%s_CONTROL" % (base, klass or tag.upper())
+
+
+def accessibility_failure_reason(control):
+    if control.get("tag") == "button" and not (control.get("visibleText") or control.get("accessibleName")):
+        return "ICON_ONLY_CONTROL_UNNAMED"
+    if not control.get("associatedLabel"):
+        return "NO_ASSOCIATED_LABEL"
+    return "NO_ACCESSIBLE_NAME"
+
+
+ACCESSIBLE_NAME_FIELDS = ("accessibleName", "ariaLabel", "title", "associatedLabel", "visibleText", "value")
+
+
+def accessibility_semantic_name(control):
+    for field in ACCESSIBLE_NAME_FIELDS:
+        value = control.get(field)
+        if isinstance(value, str) and value.strip():
+            return {"field": field, "value": value.strip()}
+    return {"field": "", "value": ""}
+
+
+def accessibility_target_identity(target, context):
+    target = target or {}
+    context = context or {}
+    return {
+        "checkId": context.get("checkId") or target.get("checkId") or "P6-ACCESSIBILITY-BASIC",
+        "findingId": context.get("findingId") or target.get("sourceFindingId") or "",
+        "contextId": context.get("contextId") or target.get("contextId") or "",
+        "logicalElement": target.get("logicalElement") or context.get("logicalElement") or "",
+        "route": target.get("route") or context.get("route") or "",
+        "role": target.get("role") or context.get("role") or "",
+        "viewport": target.get("viewport") or context.get("viewport") or {},
+        "selector": target.get("expectedSelector") or context.get("selector") or context.get("elementIdentity") or "",
+        "className": target.get("className") or "",
+        "tag": target.get("tag") or "",
+        "type": target.get("type") or "",
+        "expectedAccessibilityMechanism": target.get("expectedAccessibilityMechanism") or "",
+        "intendedProperty": target.get("intendedProperty") or "",
+    }
+
+
+def accessibility_control_matches_target(control, identity):
+    selector = str(control.get("selector") or "")
+    class_name = str(control.get("className") or "")
+    expected = str(identity.get("selector") or "")
+    expected_class = str(identity.get("className") or "")
+    expected_type = str(identity.get("type") or "")
+    logical = identity.get("logicalElement") or ""
+    if logical and (control.get("logicalElement") or "") == logical:
+        return True
+    if logical and accessibility_logical_element(identity.get("route"), control) == logical:
+        return True
+    if expected and selector == expected:
+        return True
+    if expected.startswith(".") and expected[1:] in class_name.split():
+        return not expected_type or control.get("type") == expected_type
+    if expected_class and expected_class in class_name:
+        return not expected_type or control.get("type") == expected_type
+    if "el-upload__input" in expected and "el-upload__input" in class_name:
+        return not expected_type or control.get("type") == expected_type
+    if "el-select__input" in expected and "el-select__input" in class_name:
+        return not expected_type or control.get("type") == expected_type
+    if "el-input__inner" in expected and "el-input__inner" in class_name:
+        return not expected_type or control.get("type") == expected_type
+    return False
+
+
+def accessibility_controls_for_target_page(page):
+    accessibility = (page or {}).get("accessibility") or {}
+    controls = []
+    for key in ["targetEvidence", "allControls", "controls", "interactiveControls", "namedControls", "missingControlNames"]:
+        values = accessibility.get(key) or []
+        if isinstance(values, dict):
+            values = [values]
+        for control in values:
+            if isinstance(control, dict):
+                item = dict(control)
+                item["evidenceList"] = key
+            if not item.get("logicalElement"):
+                item["logicalElement"] = accessibility_logical_element(page.get("route"), item)
+            controls.append(item)
+    return controls
+
+
+def evaluate_accessibility_target(browser_evidence, finding_context, target=None, overall_check_status=None):
+    context = finding_context or {}
+    identity = accessibility_target_identity(target, context)
+    if identity["checkId"] != "P6-ACCESSIBILITY-BASIC":
+        return {
+            "required": False,
+            "targetStatus": "NOT_REQUIRED",
+            "targetIdentity": identity,
+        }
+    pages_available = collect_browser_samples(browser_evidence)
+    if not pages_available:
+        return {
+            "required": True,
+            "targetStatus": "EVIDENCE_UNAVAILABLE",
+            "targetIdentity": identity,
+            "overallCheckStatus": overall_check_status or "UNKNOWN",
+            "notes": "no browser evidence pages available",
+        }
+    matched_pages = []
+    for page in pages_available:
+        if identity.get("route") and page.get("route") != identity.get("route"):
+            continue
+        if identity.get("role") and page.get("role") != identity.get("role"):
+            continue
+        if not viewport_matches(page.get("viewport", {}), identity.get("viewport")):
+            continue
+        matched_pages.append(page)
+    if not matched_pages:
+        return {
+            "required": True,
+            "targetStatus": "CONTEXT_MISMATCH",
+            "targetIdentity": identity,
+            "overallCheckStatus": overall_check_status or "UNKNOWN",
+            "availablePages": [{"route": page.get("route"), "role": page.get("role"), "viewport": page.get("viewport")} for page in pages_available],
+        }
+    all_candidates = []
+    matching_positive = []
+    matching_missing = []
+    for page in matched_pages:
+        controls = accessibility_controls_for_target_page(page)
+        all_candidates.extend(controls)
+        for control in controls:
+            if not accessibility_control_matches_target(control, identity):
+                continue
+            item = dict(control, sampleId=page.get("sampleId"), route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"))
+            if control.get("evidenceList") == "missingControlNames":
+                matching_missing.append(item)
+            else:
+                matching_positive.append(item)
+    if not all_candidates:
+        return {
+            "required": True,
+            "targetStatus": "EVIDENCE_UNAVAILABLE",
+            "targetIdentity": identity,
+            "overallCheckStatus": overall_check_status or "UNKNOWN",
+            "matchedPageCount": len(matched_pages),
+            "notes": "matched page does not expose accessibility controls or targetEvidence",
+        }
+    matching = matching_positive or matching_missing
+    if not matching:
+        sibling_failures = [control for control in all_candidates if control.get("evidenceList") == "missingControlNames"]
+        has_positive_evidence = any(control.get("evidenceList") != "missingControlNames" for control in all_candidates)
+        if not has_positive_evidence:
+            return {
+                "required": True,
+                "targetStatus": "EVIDENCE_UNAVAILABLE",
+                "targetFound": False,
+                "targetIdentity": identity,
+                "overallCheckStatus": overall_check_status or "UNKNOWN",
+                "matchedPageCount": len(matched_pages),
+                "siblingFailuresRemaining": sibling_failures,
+                "notes": "matched page exposes only negative accessibility evidence for other controls",
+            }
+        return {
+            "required": True,
+            "targetStatus": "TARGET_NOT_FOUND",
+            "targetFound": False,
+            "targetIdentity": identity,
+            "overallCheckStatus": overall_check_status or "UNKNOWN",
+            "matchedPageCount": len(matched_pages),
+            "siblingFailuresRemaining": sibling_failures,
+        }
+    if len(matching) > 1:
+        return {
+            "required": True,
+            "targetStatus": "TARGET_AMBIGUOUS",
+            "targetFound": True,
+            "targetIdentity": identity,
+            "overallCheckStatus": overall_check_status or "UNKNOWN",
+            "candidateCount": len(matching),
+            "candidates": matching,
+        }
+    control = matching[0]
+    semantic = accessibility_semantic_name(control)
+    p6_status = "PASS" if semantic["value"] else "FAIL"
+    sibling_failures = []
+    for candidate in all_candidates:
+        if candidate.get("evidenceList") == "missingControlNames" and not accessibility_control_matches_target(candidate, identity):
+            sibling_failures.append(candidate)
+    return {
+        "required": True,
+        "targetStatus": "TARGET_FOUND_PASS" if p6_status == "PASS" else "TARGET_FOUND_FAIL",
+        "targetFound": True,
+        "targetIdentity": identity,
+        "targetEvidence": control,
+        "accessibleNameEvidence": semantic,
+        "p6SemanticResult": p6_status,
+        "overallCheckStatus": overall_check_status or "UNKNOWN",
+        "matchedPageCount": len(matched_pages),
+        "siblingFailuresRemaining": sibling_failures,
+    }
+
+
+def login_semantics(page):
+    login = page.get("loginUx", {}) or {}
+    interaction = login.get("badCredentialInteraction") or page.get("badCredentialInteraction") or {}
+    auth_response = interaction.get("authResponse") or login.get("authResponse") or page.get("authResponse") or {}
+    frontend = interaction.get("frontend") or login.get("frontend") or {}
+    network = page.get("network") or []
+    visible_text = page.get("visibleText") or ""
+    request_attempted = bool(interaction.get("requestAttempted") or login.get("badCredentialRequestAttempted") or auth_response)
+    http_status = auth_response.get("httpStatus") or auth_response.get("status")
+    classification = frontend.get("classification") or login.get("frontendErrorClassification") or interaction.get("frontendClassification")
+    bad_visible = bool(login.get("badCredentialFeedbackVisible"))
+    session_visible = bool(login.get("sessionExpiredFeedbackVisible") or ("登录已过期" in visible_text) or ("session expired" in visible_text.lower()))
+    feedback_text = login.get("feedbackText") or frontend.get("visibleFeedbackText") or ""
+    redirect_occurred = bool(interaction.get("redirectOccurred") or login.get("redirectOccurred") or (page.get("finalRoute") and page.get("finalRoute") != "/login"))
+    environment_failure = bool(interaction.get("environmentFailure") or login.get("environmentFailure") or any((item.get("status") or 200) == 0 for item in network))
+    if environment_failure:
+        failure = "LOGIN_REQUEST_FAILED_ENVIRONMENT"
+        root = "LOGIN_ENVIRONMENT"
+    elif bad_visible:
+        failure = "BAD_CREDENTIAL_MESSAGE_RENDERED"
+        root = "LOGIN_FEEDBACK_RENDERED"
+    elif session_visible or classification == "SESSION_EXPIRED":
+        failure = "SESSION_EXPIRED_MISCLASSIFICATION"
+        root = "AUTH_ERROR_CLASSIFICATION"
+    elif redirect_occurred:
+        failure = "LOGIN_REDIRECT_CLEARED_FEEDBACK"
+        root = "LOGIN_REDIRECT_STATE"
+    elif classification == "BAD_CREDENTIALS" and not bad_visible:
+        failure = "BAD_CREDENTIALS_CLASSIFIED_BUT_NOT_RENDERED"
+        root = "LOGIN_ERROR_RENDERING"
+    elif request_attempted and not classification:
+        failure = "BAD_CREDENTIALS_RESPONSE_NOT_CLASSIFIED"
+        root = "AUTH_ERROR_CLASSIFICATION"
+    else:
+        failure = "UNKNOWN_LOGIN_FEEDBACK_FAILURE"
+        root = "LOGIN_INTERACTION_EVIDENCE"
+    return {
+        "interactionModeled": request_attempted,
+        "requestAttempted": request_attempted,
+        "httpStatus": http_status,
+        "responseClassification": auth_response.get("classification"),
+        "frontendClassification": classification,
+        "redirectOccurred": redirect_occurred,
+        "routeAfterSubmit": page.get("finalRoute") or page.get("route"),
+        "badCredentialFeedbackVisible": bad_visible,
+        "sessionExpiredFeedbackVisible": session_visible,
+        "visibleFeedbackText": feedback_text,
+        "environmentFailure": environment_failure,
+        "failureSemantics": failure,
+        "rootCauseKey": root,
+    }
 
 
 def check_environment(ctx, definition):
@@ -1149,12 +1635,84 @@ def check_login_ux(ctx, definition):
         return CheckResult(definition.checkId, definition.category, "FAIL", "Login page evidence missing", definition.executionMode, definition.severityOnFailure, metrics={"loginUxFindings": 1}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
     for page in login_pages:
         login = page.get("loginUx", {})
+        semantics = login_semantics(page)
+        component, confidence = route_component_hint("/login", "LOGIN_BAD_CREDENTIAL_FEEDBACK")
+        context = {
+            "role": page.get("role") or "ANONYMOUS",
+            "route": "/login",
+            "finalRoute": page.get("finalRoute") or page.get("route") or "/login",
+            "viewport": page.get("viewport"),
+            "sampleId": page.get("sampleId"),
+        }
         if not login.get("formVisible", False) or login.get("formClipped", False):
             count += 1
-            ctx.add_finding("LOGIN_UX", "HIGH", "Login form is not usable", "The login form is missing or clipped in the browser viewport.", expected="visible unclipped login form", actual=login, evidence=[evidence_item("DOM", route="/login", viewport=page.get("viewport"), actual=login)], affectedRoutes=["/login"])
-        if login.get("badCredentialFeedbackVisible") is False:
+            ctx.add_finding(
+                "LOGIN_UX",
+                "HIGH",
+                "Login form is not usable",
+                "The login form is missing or clipped in the browser viewport.",
+                expected="visible unclipped login form",
+                actual=login,
+                evidence=[evidence_item("DOM", route="/login", role=page.get("role"), viewport=page.get("viewport"), actual=login)],
+                affectedRoutes=["/login"],
+                affectedRoles=[page.get("role") or "ANONYMOUS"],
+                role=page.get("role") or "ANONYMOUS",
+                route="/login",
+                finalRoute=context["finalRoute"],
+                viewport=page.get("viewport"),
+                logicalElement="LOGIN_FORM",
+                selector="form",
+                componentHint=component,
+                sourceHint=component,
+                sourceHintConfidence=confidence,
+                expectedStructured={"formVisible": True, "formClipped": False},
+                actualStructured=login,
+                failureSemantics="LOGIN_FORM_UNUSABLE",
+                evidenceRefs=[page.get("sampleId")] if page.get("sampleId") else [],
+                rootCauseKey="LOGIN_FORM_RENDERING",
+                repairGroupKey="P6|LOGIN_UX|/login|LOGIN_FORM|LOGIN_FORM_RENDERING",
+                contexts=[context],
+            )
+        if semantics["failureSemantics"] != "BAD_CREDENTIAL_MESSAGE_RENDERED":
             count += 1
-            ctx.add_finding("LOGIN_UX", "MEDIUM", "Bad credential feedback is not visible", "The login page did not show visible feedback for wrong credentials.", expected="visible bad-credential feedback", actual=login, evidence=[evidence_item("DOM", route="/login", viewport=page.get("viewport"), actual=login)], affectedRoutes=["/login"])
+            scope = "ENVIRONMENT" if semantics["failureSemantics"] == "LOGIN_REQUEST_FAILED_ENVIRONMENT" else "CUSTOMER_CODE"
+            repair_class = "ENVIRONMENT_RECOVERY" if scope == "ENVIRONMENT" else "LOGIN_UX_REPAIR"
+            status = "BLOCKED_BY_ENVIRONMENT" if scope == "ENVIRONMENT" else "OPEN"
+            severity = "BLOCKER" if scope == "ENVIRONMENT" else "MEDIUM"
+            ctx.add_finding(
+                "LOGIN_UX",
+                severity,
+                "Bad credential feedback contract failed",
+                "The login check models an invalid credential submit and requires visible bad-credential feedback on the login surface.",
+                expected="visible bad-credential feedback after invalid credential submit, without session-expired semantics",
+                actual=semantics,
+                evidence=[evidence_item("DOM", route="/login", role=page.get("role"), viewport=page.get("viewport"), expected={"interaction": "invalid credentials submit"}, actual={"loginUx": login, "semantics": semantics})],
+                affectedRoutes=["/login"],
+                affectedRoles=[page.get("role") or "ANONYMOUS"],
+                repairScope=scope,
+                suggestedRepairClass=repair_class,
+                status=status,
+                role=page.get("role") or "ANONYMOUS",
+                route="/login",
+                finalRoute=context["finalRoute"],
+                viewport=page.get("viewport"),
+                logicalElement="LOGIN_BAD_CREDENTIAL_FEEDBACK",
+                selector='[role="alert"], .el-message, .el-alert',
+                componentHint=component,
+                sourceHint=component,
+                sourceHintConfidence=confidence,
+                expectedStructured={
+                    "interaction": ["open /login anonymously", "enter invalid credentials", "submit", "receive auth response", "render bad-credential feedback"],
+                    "badCredentialFeedbackVisible": True,
+                    "sessionExpiredFeedbackVisible": False,
+                },
+                actualStructured=semantics,
+                failureSemantics=semantics["failureSemantics"],
+                evidenceRefs=[page.get("sampleId")] if page.get("sampleId") else [],
+                rootCauseKey=semantics["rootCauseKey"],
+                repairGroupKey="P6|LOGIN_UX|/login|LOGIN_BAD_CREDENTIAL_FEEDBACK|%s" % semantics["rootCauseKey"],
+                contexts=[context],
+            )
     return CheckResult(definition.checkId, definition.category, "FAIL" if count else "PASS", "Login UX checked", definition.executionMode, definition.severityOnFailure, metrics={"loginUxFindings": count}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
 
 
@@ -1279,13 +1837,85 @@ def check_network(ctx, definition):
 
 
 def check_accessibility(ctx, definition):
-    count = 0
+    aggregated = {}
     for page in pages(ctx):
         basic = page.get("accessibility", {})
         missing = basic.get("missingControlNames", [])
-        if missing:
-            count += 1
-            ctx.add_finding("ACCESSIBILITY_BASIC", "LOW", "Major controls are missing accessible names", "A primary page includes visible controls without a label or accessible name.", expected="visible controls have text, aria-label, title, or input label", actual=missing, evidence=[evidence_item("DOM", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual=basic)], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+        for control in missing:
+            route = page.get("route")
+            role = page.get("role")
+            logical = control.get("logicalElement") or accessibility_logical_element(route, control)
+            selector = control_selector(control)
+            component, confidence = route_component_hint(route, logical, control)
+            reason = control.get("failureReason") or accessibility_failure_reason(control)
+            root = "ACCESSIBLE_NAME|%s|%s|%s" % (route, component or "UNKNOWN_COMPONENT", logical)
+            key = (route, role, logical, component, reason, selector)
+            context = {
+                "role": role,
+                "route": route,
+                "finalRoute": page.get("finalRoute") or route,
+                "viewport": page.get("viewport"),
+                "selector": selector,
+                "sampleId": page.get("sampleId"),
+            }
+            item = aggregated.setdefault(key, {
+                "route": route,
+                "role": role,
+                "logicalElement": logical,
+                "selector": selector,
+                "componentHint": component,
+                "sourceHintConfidence": confidence,
+                "failureReason": reason,
+                "rootCauseKey": root,
+                "controls": [],
+                "contexts": [],
+                "evidence": [],
+            })
+            item["controls"].append({
+                "tag": control.get("tag"),
+                "type": control.get("type"),
+                "className": control.get("className"),
+                "selector": selector,
+                "logicalElement": logical,
+                "accessibleName": control.get("accessibleName", ""),
+                "ariaLabel": control.get("ariaLabel", ""),
+                "title": control.get("title", ""),
+                "associatedLabel": control.get("associatedLabel", ""),
+                "visibleText": control.get("visibleText", ""),
+                "componentHint": component,
+                "failureReason": reason,
+            })
+            item["contexts"].append(context)
+            item["evidence"].append(evidence_item("DOM", route=route, role=role, viewport=page.get("viewport"), actual={"control": item["controls"][-1], "accessibility": basic}))
+    for item in aggregated.values():
+        ctx.add_finding(
+            "ACCESSIBILITY_BASIC",
+            "LOW",
+            "Control is missing an accessible name",
+            "A primary page control is visible but lacks a text, aria-label, title, or associated input label.",
+            expected="visible controls have a programmatic accessible name",
+            actual=item["controls"],
+            evidence=item["evidence"],
+            affectedRoutes=[item["route"]],
+            affectedRoles=[item["role"]],
+            role=item["role"] or "",
+            route=item["route"] or "",
+            finalRoute=item["contexts"][0].get("finalRoute") if item["contexts"] else item["route"],
+            viewport=item["contexts"][0].get("viewport") if item["contexts"] else {},
+            logicalElement=item["logicalElement"],
+            selector=item["selector"],
+            componentHint=item["componentHint"],
+            sourceHint=item["componentHint"],
+            sourceHintConfidence=item["sourceHintConfidence"],
+            expectedStructured={"accessibleNameRequired": True, "allowedSources": ["visible text", "aria-label", "title", "associated label"]},
+            actualStructured={"missingControls": item["controls"], "failingContextCount": len(item["contexts"])},
+            failureSemantics=item["failureReason"],
+            evidenceRefs=[ctx.get("sampleId") for ctx in item["contexts"] if ctx.get("sampleId")],
+            rootCauseKey=item["rootCauseKey"],
+            repairGroupKey="P6|ACCESSIBILITY_BASIC|%s|%s|%s" % (item["route"], item["componentHint"] or "UNKNOWN_COMPONENT", item["logicalElement"]),
+            contexts=item["contexts"],
+        )
+    count = len(aggregated)
     ctx.metrics["accessibilityFindings"] = count
     return CheckResult(definition.checkId, definition.category, "FAIL" if count else "PASS", "Basic accessibility checked", definition.executionMode, definition.severityOnFailure, metrics={"accessibilityFindings": count}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
 
@@ -1405,7 +2035,7 @@ def single_check_replay(browser_evidence, check_id, finding_context):
     status = "PASS" if result.status in {"PASS", "SKIPPED_NOT_APPLICABLE"} and not findings else "FAIL"
     if result.status == "BLOCKED_ENVIRONMENT":
         status = "BLOCKED_ENVIRONMENT"
-    return {
+    replay_result = {
         "checkId": check_id,
         "status": status,
         "expected": finding_context.get("expected"),
@@ -1435,6 +2065,10 @@ def single_check_replay(browser_evidence, check_id, finding_context):
         } for page in matched_pages],
         "findings": findings,
     }
+    if finding_context.get("target") or finding_context.get("domVerificationTarget"):
+        target = finding_context.get("target") or finding_context.get("domVerificationTarget")
+        replay_result["targetVerification"] = evaluate_accessibility_target(replay_evidence, dict(finding_context, checkId=check_id), target, status)
+    return replay_result
 
 
 def validate_finding_schema(finding):
@@ -1472,12 +2106,25 @@ def upstream_escalations(findings):
 def build_repair_groups(findings):
     groups = {}
     for finding in actionable_findings(findings):
-        key = (finding.get("repairScope"), finding.get("suggestedRepairClass"), tuple(finding.get("affectedFiles") or []), tuple(finding.get("affectedRoutes") or []))
+        key = (
+            finding.get("repairScope"),
+            finding.get("suggestedRepairClass"),
+            finding.get("repairGroupKey") or finding.get("rootCauseKey") or finding.get("checkId"),
+            finding.get("componentHint") or "",
+            finding.get("logicalElement") or "",
+            tuple(finding.get("affectedFiles") or []),
+            tuple(finding.get("affectedRoutes") or []),
+        )
         groups.setdefault(key, []).append(finding)
     result = []
-    for index, ((scope, klass, files, routes), items) in enumerate(sorted(groups.items(), key=lambda item: item[0]), 1):
+    for index, ((scope, klass, group_key, component, logical, files, routes), items) in enumerate(sorted(groups.items(), key=lambda item: item[0]), 1):
         severities = [item.get("severity") for item in items]
         priority = min([severity_priority(sev) for sev in severities])
+        contexts = []
+        for item in items:
+            contexts.extend(item.get("contexts") or [])
+        logical_elements = sorted({item.get("logicalElement") for item in items if item.get("logicalElement")})
+        component_hints = sorted({item.get("componentHint") for item in items if item.get("componentHint")})
         result.append({
             "repairGroupId": "P6-RG-%03d" % index,
             "repairScope": scope,
@@ -1487,6 +2134,14 @@ def build_repair_groups(findings):
             "affectedFiles": list(files),
             "affectedRoutes": list(routes),
             "summary": "%s / %s (%s finding%s)" % (scope, klass, len(items), "" if len(items) == 1 else "s"),
+            "groupRootCause": group_key,
+            "groupComponentHints": component_hints,
+            "targetFindingIds": [item["findingId"] for item in items],
+            "targetLogicalElements": logical_elements,
+            "targetContexts": contexts,
+            "allowedPathHints": component_hints,
+            "groupingConfidence": "HIGH" if component_hints and logical_elements else "LOW",
+            "repairGroupKey": group_key,
         })
     return result
 

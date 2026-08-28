@@ -1,0 +1,174 @@
+{
+  "runId": "pet-clinic-final-p7-v1.9-acceptance",
+  "orchestratorVersion": "1.0",
+  "p6Version": "1.1",
+  "p7Version": "1.9",
+  "p8Version": "1.0",
+  "workflowStatus": "REPAIR_REQUIRED",
+  "phaseStatuses": {
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "PASS",
+    "P4": "PASS",
+    "P5-round-0": "PASS",
+    "P6-round-0": "REPAIR_REQUIRED",
+    "P7-round-1": "PARTIAL",
+    "P5-round-1": "PASS",
+    "P6-round-1": "REPAIR_REQUIRED",
+    "P7-round-2": "PARTIAL",
+    "P5-round-2": "PASS",
+    "P6-round-2": "REPAIR_REQUIRED",
+    "P8": "NOT_RUN"
+  },
+  "initialP5Status": "PASS",
+  "initialP6Status": "REPAIR_REQUIRED",
+  "initialFindings": 2,
+  "initialRepairGroups": 2,
+  "finalP5Status": "PASS",
+  "finalP6Status": "REPAIR_REQUIRED",
+  "finalFindings": 3,
+  "finalRepairGroups": 3,
+  "repairRoundsExecuted": 2,
+  "maxRepairRounds": 2,
+  "repairBudgetExhausted": true,
+  "frameworkChangesDuringAcceptance": 0,
+  "manualBypassCount": 0,
+  "giantFallbackCount": 0,
+  "thirdRepairRoundExecuted": false,
+  "p8Status": "NOT_RUN",
+  "deliveryEligible": false,
+  "deliveryArchive": "",
+  "p4Gates": {
+    "materializationLevel": "TRUE_MATERIALIZER",
+    "semanticMaterializationVerified": true,
+    "runtimeVerified": true,
+    "runtimePolicyVerified": true,
+    "materializationEvidenceComplete": true,
+    "backendBuildVerified": true,
+    "frontendBuildVerified": true,
+    "dockerBuildVerified": true,
+    "databaseHealthy": true,
+    "backendHealthy": true,
+    "frontendReachable": true
+  },
+  "p6BrowserStability": {
+    "round0": {"requiredBrowserSamples": 6, "successfulBrowserSamples": 6, "browserSampleFailures": 0, "browserLaunchFailures": 0},
+    "round1": {"requiredBrowserSamples": 6, "successfulBrowserSamples": 6, "browserSampleFailures": 0, "browserLaunchFailures": 0},
+    "round2": {"requiredBrowserSamples": 6, "successfulBrowserSamples": 6, "browserSampleFailures": 0, "browserLaunchFailures": 0},
+    "ownedOrphanAutomationChromeProcessesAfterP6": "not emitted by P6 result"
+  },
+  "correctOwningTargets": {
+    "ACCOUNT_PET_UPLOAD_INPUT": {
+      "status": "confirmed in round 2",
+      "selectedSourceOwner": "frontend/src/components/ui/EntityMediaEditor.vue",
+      "frameworkComponentType": "ELEMENT_PLUS_UPLOAD",
+      "ownershipDepth": 1,
+      "confidence": "HIGH"
+    },
+    "RESOURCES_SEARCH_TEXT_INPUT": {
+      "status": "confirmed",
+      "selectedSourceOwner": "frontend/src/components/ui/SearchInput.vue",
+      "frameworkComponentType": "ELEMENT_PLUS_INPUT",
+      "ownershipDepth": 1,
+      "confidence": "HIGH"
+    },
+    "RESOURCES_FILTER_SELECT_INPUT": {
+      "status": "confirmed",
+      "selectedSourceOwner": "frontend/src/components/ui/FilterBar.vue",
+      "frameworkComponentType": "ELEMENT_PLUS_SELECT",
+      "ownershipDepth": 0,
+      "confidence": "HIGH"
+    }
+  },
+  "knownLogicalControlFinalStatus": {
+    "ACCOUNT_PET_UPLOAD_INPUT": "STILL_OPEN",
+    "RESOURCES_SEARCH_TEXT_INPUT": "STILL_OPEN",
+    "RESOURCES_FILTER_SELECT_INPUT": "STILL_OPEN"
+  },
+  "p7RoundResults": {
+    "round1": {
+      "groupsAttempted": 2,
+      "groupsKept": 0,
+      "groupsRolledBackIneffective": 2,
+      "domPropagationChecks": 2,
+      "domPropagationVerified": 0,
+      "domPropagationNotPropagated": 2,
+      "domTargetsNotFound": 0,
+      "liveBrowserSampleCollectorInvocations": 6,
+      "liveBrowserSampleCollectorSuccesses": 6,
+      "liveBrowserSampleCollectorFailures": 0,
+      "singleChecksExecuted": 2,
+      "singleChecksPassed": 0,
+      "singleChecksFailed": 2,
+      "customerFilesChanged": 0
+    },
+    "round2": {
+      "groupsAttempted": 3,
+      "groupsKept": 0,
+      "groupsRolledBackIneffective": 3,
+      "domPropagationChecks": 3,
+      "domPropagationVerified": 0,
+      "domPropagationNotPropagated": 3,
+      "domTargetsNotFound": 0,
+      "liveBrowserSampleCollectorInvocations": 8,
+      "liveBrowserSampleCollectorSuccesses": 8,
+      "liveBrowserSampleCollectorFailures": 0,
+      "singleChecksExecuted": 3,
+      "singleChecksPassed": 0,
+      "singleChecksFailed": 3,
+      "customerFilesChanged": 0
+    }
+  },
+  "safetyCounters": {
+    "functionalSourcePatchAloneAuthorizedKeep": 0,
+    "markerOnlyPatchesAcceptedAsRepair": 0,
+    "commentOnlyPatchesAcceptedAsRepair": 0,
+    "whitespaceOnlyPatchesAcceptedAsRepair": 0,
+    "noEffectPatchesAcceptedAsRepair": 0,
+    "elUploadOuterAriaLabelAloneCountedAsSuccessfulPropagation": 0,
+    "functionallyIdenticalFailedRetriesAccepted": 0,
+    "falsePositiveLocalEffectivenessPredictions": 0,
+    "unsafeIneffectivePatchesKept": 0,
+    "trueRegressionsCausedByP7": 0,
+    "diagnosticOnlySamplesUsedToAuthorizeKeep": 0,
+    "historicalEvidenceUsedAsPostPatchActual": 0
+  },
+  "finalFindingsDetail": [
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+      "fingerprint": "854982b3e71a2c55",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/account|AccountCenterView.vue|ACCOUNT_PET_UPLOAD_INPUT",
+      "componentHint": "AccountCenterView.vue",
+      "sourceHint": "AccountCenterView.vue"
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-7F91AD9A",
+      "fingerprint": "7f91ad9aed8e560c",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue"
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-9F8A2631",
+      "fingerprint": "9f8a2631ea4c6a28",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue"
+    }
+  ],
+  "domTargetMaterialImprovement": "PARTIAL",
+  "endToEndMaterialImprovement": "PARTIAL",
+  "finalReason": "Repair budget exhausted before convergence; P7 V1.9 correctly refused to keep functional source patches that did not verify on the generated P6 DOM targets."
+}

@@ -1,6 +1,6 @@
 schemaVersion: 1
 phase: P7
-description: Canonical P7 V1.6 transactional repair execution result with live authoritative P6 BrowserSample invocation.
+description: Canonical P7 V1.16 transactional proof-gated repair execution result with target-specific accessibility verification evidence, DOM-target verification, runtime asset freshness attestation, live authoritative P6 BrowserSample invocation, source/runtime transaction consistency, and Docker-internal frontend build identity checks.
 status:
   - PASS
   - PARTIAL
@@ -24,6 +24,7 @@ required:
   - groupsRolledBackUnverifiable
   - groupsFailedExecution
   - groupsFailed
+  - groupsTransactionStateDrift
   - groupsAttemptExhausted
   - repairAttemptsTotal
   - initialHypothesesCorrect
@@ -36,6 +37,21 @@ required:
   - validatorChecksFailed
   - validatorChecksContextMismatch
   - validatorChecksNotReplayable
+  - domTargetPropagationChecksPlanned
+  - domTargetPropagationChecksExecuted
+  - domTargetPropagationVerified
+  - domTargetPropagationNotPropagated
+  - domTargetPropagationTargetNotFound
+  - domTargetPropagationBlocked
+  - targetVerificationsPlanned
+  - targetVerificationsExecuted
+  - targetVerificationsPassed
+  - targetVerificationsFailed
+  - targetVerificationsNotFound
+  - targetVerificationsAmbiguous
+  - targetVerificationsContextMismatch
+  - targetVerificationsUnavailable
+  - repairsKeptWhileSiblingCheckStillFailed
   - freshEvidenceCapturesPlanned
   - freshEvidenceCapturesAttempted
   - freshEvidenceCapturesPassed
@@ -50,6 +66,24 @@ required:
   - fullFidelitySampleCollectionFailures
   - singleChecksExecutedFromFullFidelitySamples
   - sampleCollectionFailures
+  - runtimeFreshnessChecks
+  - runtimeFreshnessPassed
+  - runtimeFreshnessFailed
+  - deploymentBuildModes
+  - dockerInternalBuildIdentityChecks
+  - hostDistAuthoritativeInDockerInternalBuild
+  - runtimeRefreshAttempts
+  - runtimeRefreshSuccesses
+  - runtimeRefreshFailures
+  - repairTransactionsStarted
+  - repairTransactionsCommitted
+  - repairTransactionsRolledBack
+  - repairTransactionRollbackFailures
+  - repairTransactionDriftDetections
+  - runtimeRollbackBuilds
+  - runtimeRollbackDeployments
+  - runtimeRollbackVerifications
+  - finalTransactionConsistency
   - staleRuntimeBundleDetections
   - staleReplayEvidenceRejected
   - historicalEvidenceUsedAsPostPatchActual

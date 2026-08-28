@@ -1,6 +1,6 @@
-schemaVersion: 1
+schemaVersion: 1.1
 phase: P6
-description: Canonical P6 visual/browser QA finding contract.
+description: Canonical P6 visual/browser QA finding contract with actionable V1.1 repair semantics.
 required:
   - findingId
   - checkId
@@ -19,6 +19,27 @@ required:
   - status
   - fingerprint
   - priority
+additiveFields:
+  checkVersion: P6 check contract version that emitted the finding.
+  role: Runtime role observed for this failure.
+  route: Route requested for this failure.
+  finalRoute: Route observed after browser interaction/navigation.
+  viewport: Browser viewport for the representative context.
+  logicalElement: Stable logical element identity independent of volatile CSS.
+  selector: Best rendered selector available from browser evidence.
+  componentHint: Heuristic component/source owner hint when evidence supports it.
+  sourceHint: Optional source path or component hint; omitted when unknown.
+  sourceHintConfidence:
+    - HIGH
+    - MEDIUM
+    - LOW
+  expectedStructured: Machine-readable expected state.
+  actualStructured: Machine-readable observed state.
+  failureSemantics: Controlled semantic failure reason.
+  evidenceRefs: Browser sample IDs or artifact references proving the failure.
+  rootCauseKey: Stable root-cause key used for lineage and grouping.
+  repairGroupKey: Stable expected repair transaction key.
+  contexts: One or more failing role/route/viewport/control contexts.
 controlledVocabulary:
   status:
     - OPEN
@@ -62,3 +83,16 @@ controlledVocabulary:
     - ROUTE_RENDERING
     - ACCESSIBILITY_BASIC
     - RUNTIME
+semanticExamples:
+  loginFailureSemantics:
+    - BAD_CREDENTIALS_RESPONSE_NOT_CLASSIFIED
+    - BAD_CREDENTIALS_CLASSIFIED_BUT_NOT_RENDERED
+    - BAD_CREDENTIAL_MESSAGE_RENDERED
+    - SESSION_EXPIRED_MISCLASSIFICATION
+    - LOGIN_REDIRECT_CLEARED_FEEDBACK
+    - LOGIN_REQUEST_FAILED_ENVIRONMENT
+    - UNKNOWN_LOGIN_FEEDBACK_FAILURE
+  accessibilityFailureSemantics:
+    - NO_ACCESSIBLE_NAME
+    - NO_ASSOCIATED_LABEL
+    - ICON_ONLY_CONTROL_UNNAMED

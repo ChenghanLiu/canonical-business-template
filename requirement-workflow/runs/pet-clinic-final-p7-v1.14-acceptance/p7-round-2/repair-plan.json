@@ -1,0 +1,1728 @@
+{
+  "p7Version": "1.14",
+  "groups": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-67DA99C2"
+      ],
+      "targetFiles": [
+        "frontend/src/components/ui/FilterBar.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/components/ui/FilterBar.vue"
+      ],
+      "plannedActions": [
+        "Improve target page control accessibility without changing workflow semantics."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/components/ui/FilterBar.vue"
+        ],
+        "targetComponents": [
+          "FilterBar"
+        ],
+        "targetRoutes": [
+          "/resources"
+        ],
+        "targetRoles": [
+          "OWNER"
+        ],
+        "targetViewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "sharedComponentImpact": false,
+        "knownSharedComponentUsage": {},
+        "globalStyleImpact": false,
+        "riskLevel": "LOW"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-67DA99C2-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-67DA99C2",
+          "checkType": "ACCESSIBILITY",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actualBefore": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-6265-11",
+              "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-6265-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-6265-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-001-GUARD-resources",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/resources",
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": false
+      },
+      "repairStrategy": {
+        "repairClass": "LAYOUT_REPAIR",
+        "requiredEvidence": [
+          "DOM selector",
+          "computed geometry",
+          "rendered element ancestry",
+          "route",
+          "viewport"
+        ],
+        "rootCauseProcedure": "Map the failing rendered element to the Vue source or scoped CSS rule before changing layout.",
+        "preferredRepairTargets": [
+          "hinted source owner",
+          "logical control component",
+          "page component",
+          "scoped component class",
+          "small CSS rule"
+        ],
+        "forbiddenShortcutPatterns": [
+          "display:none",
+          "visibility:hidden",
+          "overflow:hidden masking",
+          "large fixed height",
+          "transform hack",
+          "!important proliferation"
+        ],
+        "validationProcedure": "Re-check target geometry and impacted sibling surfaces.",
+        "retryAdaptationRules": [
+          "switch selector after a rendered-path miss",
+          "switch file after wrong target evidence"
+        ],
+        "componentApiStrategies": [
+          "ACCESSIBLE_NAME_NATIVE_INPUT",
+          "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME",
+          "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME",
+          "ELEMENT_PLUS_UPLOAD_FILE_INPUT_ACCESSIBLE_NAME"
+        ],
+        "strategyProofPolicy": "ONLY_PROVEN_ELEMENT_PLUS_ACCESSIBILITY_STRATEGIES",
+        "domTargetPropagationPolicy": "KEEP_REQUIRES_TARGET_DOM_PROPAGATION_VERIFIED_AND_P6_PASS"
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-001-H1",
+          "findingIds": [
+            "P6-ACCESSIBILITY-BASIC-67DA99C2"
+          ],
+          "suspectedFiles": [
+            "frontend/src/components/ui/FilterBar.vue",
+            "frontend/src/views/user/ResourcesView.vue"
+          ],
+          "suspectedComponents": [
+            "ResourcesView",
+            "ResourceCard"
+          ],
+          "suspectedSelectors": [
+            "#el-id-6265-11"
+          ],
+          "suspectedRuntimePath": "/resources",
+          "evidence": {
+            "routes": [
+              "/resources"
+            ],
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "domSelectors": [
+              "#el-id-6265-11"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "ResourcesView",
+                "ResourceCard"
+              ],
+              "files": [
+                "frontend/src/views/user/ResourcesView.vue"
+              ],
+              "selectors": [
+                ".resource-grid",
+                ".resource-card",
+                ".el-select__input",
+                ".media-box"
+              ],
+              "runtimePath": "/resources"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to #el-id-6265-11 on /resources, so the first repair should target the rendered source path rather than unrelated global markup.",
+          "targetOwnershipHypothesis": {
+            "logicalElements": [
+              "RESOURCES_FILTER_SELECT_INPUT"
+            ],
+            "componentHints": [
+              "FilterBar.vue"
+            ],
+            "selectors": [
+              "#el-id-6265-11"
+            ],
+            "selectedTarget": "frontend/src/components/ui/FilterBar.vue",
+            "selectedCandidateType": "DIRECT_COMPONENT_HINT",
+            "owningComponent": "FilterBar",
+            "owningSource": "frontend/src/components/ui/FilterBar.vue",
+            "ownershipDepth": 0,
+            "tracePath": [
+              "frontend/src/components/ui/FilterBar.vue"
+            ],
+            "sourceFrameworkControl": "ELEMENT_PLUS_SELECT",
+            "frameworkComponentType": "ELEMENT_PLUS_SELECT",
+            "delegationEvidence": [],
+            "ownershipEvidence": [
+              {
+                "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                "sourceFrameworkControl": "el-select",
+                "sourcePath": "frontend/src/components/ui/FilterBar.vue"
+              }
+            ],
+            "confidence": "HIGH",
+            "rankedTargetCandidates": [
+              {
+                "path": "frontend/src/components/ui/FilterBar.vue",
+                "candidateType": "DIRECT_COMPONENT_HINT",
+                "evidenceSources": [
+                  "P6_COMPONENT_OR_SOURCE_HINT:FilterBar.vue",
+                  "P7_ROUTE_FALLBACK:/resources",
+                  "P7_V1_8_SHARED_CHILD_TRACE:frontend/src/views/user/ResourcesView.vue->frontend/src/components/ui/FilterBar.vue"
+                ],
+                "ownershipScore": 40,
+                "scopeScore": 0,
+                "riskScore": 1,
+                "score": 95,
+                "confidence": "HIGH",
+                "ownershipTrace": {
+                  "entrySourcePath": "frontend/src/components/ui/FilterBar.vue",
+                  "sourcePath": "frontend/src/components/ui/FilterBar.vue",
+                  "componentName": "FilterBar",
+                  "exists": true,
+                  "ownsLogicalElement": true,
+                  "ownershipDepth": 0,
+                  "maxOwnershipTraceDepth": 3,
+                  "tracePath": [
+                    "frontend/src/components/ui/FilterBar.vue"
+                  ],
+                  "ownershipEvidence": [
+                    {
+                      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                      "sourceFrameworkControl": "el-select",
+                      "sourcePath": "frontend/src/components/ui/FilterBar.vue"
+                    }
+                  ],
+                  "sourceFrameworkControl": "ELEMENT_PLUS_SELECT",
+                  "frameworkComponentType": "ELEMENT_PLUS_SELECT",
+                  "sourceContainsElementPlusControl": true,
+                  "confidence": "HIGH"
+                },
+                "rank": 1,
+                "selectionReason": "selected"
+              },
+              {
+                "path": "frontend/src/views/user/ResourcesView.vue",
+                "candidateType": "PAGE_ROUTE_COMPONENT",
+                "evidenceSources": [
+                  "P7_ROUTE_FALLBACK:/resources"
+                ],
+                "ownershipScore": 12,
+                "scopeScore": 15,
+                "riskScore": 1,
+                "score": 37,
+                "confidence": "MEDIUM",
+                "ownershipTrace": {
+                  "entrySourcePath": "frontend/src/views/user/ResourcesView.vue",
+                  "sourcePath": "frontend/src/components/ui/FilterBar.vue",
+                  "componentName": "FilterBar",
+                  "exists": true,
+                  "ownsLogicalElement": true,
+                  "ownershipDepth": 1,
+                  "maxOwnershipTraceDepth": 3,
+                  "tracePath": [
+                    "frontend/src/views/user/ResourcesView.vue",
+                    "frontend/src/components/ui/FilterBar.vue"
+                  ],
+                  "ownershipEvidence": [
+                    {
+                      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                      "sourceFrameworkControl": "el-select",
+                      "sourcePath": "frontend/src/components/ui/FilterBar.vue"
+                    }
+                  ],
+                  "sourceFrameworkControl": "ELEMENT_PLUS_SELECT",
+                  "frameworkComponentType": "ELEMENT_PLUS_SELECT",
+                  "sourceContainsElementPlusControl": true,
+                  "confidence": "HIGH",
+                  "delegationEvidence": [
+                    {
+                      "parent": "frontend/src/views/user/ResourcesView.vue",
+                      "child": "frontend/src/components/ui/FilterBar.vue",
+                      "importedAs": "FilterBar",
+                      "templateUsage": "<FilterBar>",
+                      "childOwnsLogicalElement": true,
+                      "childFrameworkComponentType": "ELEMENT_PLUS_SELECT"
+                    }
+                  ]
+                },
+                "rank": 2,
+                "selectionReason": "lower ranked evidence"
+              }
+            ]
+          },
+          "patchIntentContracts": [
+            {
+              "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+              "sourceRepairTarget": {
+                "file": "frontend/src/components/ui/FilterBar.vue",
+                "frameworkComponent": "ELEMENT_PLUS_SELECT"
+              },
+              "domVerificationTarget": {
+                "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                "expectedSelector": "#el-id-6265-11",
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input",
+                "frameworkGenerated": true,
+                "frameworkComponent": "ELEMENT_PLUS_SELECT",
+                "expectedAccessibilityMechanism": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+                "intendedProperty": "aria-label",
+                "sourceFindingId": "P6-ACCESSIBILITY-BASIC-67DA99C2",
+                "contextId": "P6-ACCESSIBILITY-BASIC-67DA99C2-CHECK-1",
+                "route": "/resources",
+                "role": "OWNER",
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                }
+              },
+              "intendedDomTarget": "#el-id-6265-11",
+              "intendedProperty": "aria-label",
+              "intendedValueClass": "NON_EMPTY_P6_RECOGNIZED_ACCESSIBLE_NAME",
+              "sourceMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT",
+              "expectedPropagationPath": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+              "strategyId": "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME",
+              "proofStatus": "PROVEN",
+              "proofReference": "element-plus-accessible-name-proof:EL_SELECT_ARIA_LABEL_ATTR",
+              "safetyRequirements": [
+                "do not use disproven title-only or nearby text variants"
+              ],
+              "verificationRequirements": [
+                "fresh P6 BrowserSample replay",
+                "DOM target propagation VERIFIED",
+                "P6 exact check PASS"
+              ]
+            }
+          ]
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 3,
+      "validatorCheckContexts": [
+        {
+          "contextId": "P6-ACCESSIBILITY-BASIC-67DA99C2-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-67DA99C2",
+          "findingFingerprint": "67da99c2f146d4d7",
+          "role": "OWNER",
+          "route": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-6265-11",
+          "elementIdentity": "#el-id-6265-11",
+          "browserState": "AUTHENTICATED",
+          "authState": "OWNER",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "ACCESSIBILITY"
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actual": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-6265-11",
+              "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-6265-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-6265-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/resources",
+              "role": "OWNER",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "actual": {
+                "control": {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-6265-11",
+                  "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": "",
+                  "componentHint": "FilterBar.vue",
+                  "failureReason": "NO_ASSOCIATED_LABEL"
+                },
+                "accessibility": {
+                  "missingControlNames": [
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-input__inner",
+                      "selector": "#el-id-6265-10",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    },
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-select__input",
+                      "selector": "#el-id-6265-11",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "domVerificationTargets": [
+        {
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "expectedSelector": "#el-id-6265-11",
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input",
+          "frameworkGenerated": true,
+          "frameworkComponent": "ELEMENT_PLUS_SELECT",
+          "expectedAccessibilityMechanism": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+          "intendedProperty": "aria-label",
+          "sourceFindingId": "P6-ACCESSIBILITY-BASIC-67DA99C2",
+          "contextId": "P6-ACCESSIBILITY-BASIC-67DA99C2-CHECK-1",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        }
+      ],
+      "patchIntentContracts": [
+        {
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "sourceRepairTarget": {
+            "file": "frontend/src/components/ui/FilterBar.vue",
+            "frameworkComponent": "ELEMENT_PLUS_SELECT"
+          },
+          "domVerificationTarget": {
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "expectedSelector": "#el-id-6265-11",
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "frameworkGenerated": true,
+            "frameworkComponent": "ELEMENT_PLUS_SELECT",
+            "expectedAccessibilityMechanism": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+            "intendedProperty": "aria-label",
+            "sourceFindingId": "P6-ACCESSIBILITY-BASIC-67DA99C2",
+            "contextId": "P6-ACCESSIBILITY-BASIC-67DA99C2-CHECK-1",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            }
+          },
+          "intendedDomTarget": "#el-id-6265-11",
+          "intendedProperty": "aria-label",
+          "intendedValueClass": "NON_EMPTY_P6_RECOGNIZED_ACCESSIBLE_NAME",
+          "sourceMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT",
+          "expectedPropagationPath": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+          "strategyId": "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME",
+          "proofStatus": "PROVEN",
+          "proofReference": "element-plus-accessible-name-proof:EL_SELECT_ARIA_LABEL_ATTR",
+          "safetyRequirements": [
+            "do not use disproven title-only or nearby text variants"
+          ],
+          "verificationRequirements": [
+            "fresh P6 BrowserSample replay",
+            "DOM target propagation VERIFIED",
+            "P6 exact check PASS"
+          ]
+        }
+      ],
+      "validationFidelityPlan": {
+        "preferredFidelity": "EXACT_CHECK_REPLAY",
+        "fallbackFidelity": "APPROXIMATE_LOCAL_CHECK",
+        "keepPolicy": "EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE",
+        "postPatchEvidencePolicy": "FRESH_CURRENT_ATTEMPT_EVIDENCE_REQUIRED",
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "contextCount": 1
+      },
+      "requiredReplayChecks": [
+        "P6-ACCESSIBILITY-BASIC"
+      ],
+      "freshEvidenceCapturePlan": {
+        "mode": "CURRENT_RUNTIME_FRESH_BROWSER_EVIDENCE",
+        "required": true,
+        "contexts": [
+          {
+            "checkId": "P6-ACCESSIBILITY-BASIC",
+            "role": "OWNER",
+            "route": "/resources",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": "#el-id-6265-11"
+          }
+        ],
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "failurePolicy": "DO_NOT_KEEP_AND_DO_NOT_FALL_BACK_TO_HISTORICAL_EVIDENCE"
+      },
+      "runtimeRefreshPlan": {
+        "requiredBeforeFreshReplay": true,
+        "strategy": "DEPLOYMENT_MODEL_AWARE_REFRESH_BEFORE_AUTHORITATIVE_REPLAY",
+        "assetIdentityFiles": [
+          "frontend/src/components/ui/FilterBar.vue"
+        ],
+        "staleBundleDetection": "VERIFY_DIST_SERVED_AND_BROWSER_LOADED_ENTRY_ASSET_IDENTITY",
+        "restartAloneAssumedSufficient": false
+      },
+      "assetFreshnessPlan": {
+        "required": true,
+        "strategy": "PATCHED_SOURCE_BUILD_DIST_SERVED_AND_BROWSER_ASSET_IDENTITIES_MUST_AGREE",
+        "identityChain": [
+          "sourceIdentity",
+          "buildIdentity",
+          "distAssetIdentity",
+          "servedAssetIdentity",
+          "browserLoadedAssetIdentity"
+        ],
+        "rejectStatuses": [
+          "ASSET_IDENTITY_MISMATCH",
+          "BROWSER_UNAVAILABLE",
+          "CAPTURE_FAILED",
+          "CONTAINER_HTTP_MISMATCH",
+          "CONTEXT_MISMATCH",
+          "FULL_FIDELITY_SAMPLE_REQUIRED",
+          "HTTP_BROWSER_MISMATCH",
+          "IMAGE_PROVENANCE_MISMATCH",
+          "MISSING_BASE_URL",
+          "MISSING_ROLE_ACCOUNT",
+          "RUNNING_IMAGE_MISMATCH",
+          "RUNTIME_FRESHNESS_FAILED",
+          "STALE_BROWSER_ASSET",
+          "STALE_DIST_NOT_DEPLOYED",
+          "STALE_REPLAY_EVIDENCE",
+          "STALE_RUNTIME_BUNDLE",
+          "STALE_RUNTIME_HTML",
+          "STALE_SERVED_ASSET",
+          "UNVERIFIABLE"
+        ],
+        "baselineEvidenceUse": "CONTEXT_ONLY"
+      },
+      "snapshot": {
+        "frontend/src/components/ui/FilterBar.vue": {
+          "exists": true,
+          "hash": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+          "content": "<script setup lang=\"ts\">\nimport SearchInput from './SearchInput.vue'\nimport { t } from '../../locales'\nimport { term } from '../../config/terminology'\ndefineProps<{ search: string; category?: string }>()\ndefineEmits<{ 'update:search': [value: string]; 'update:category': [value: string]; apply: []; reset: [] }>()\n</script>\n<template>\n  <div class=\"filter-bar\">\n    <SearchInput :model-value=\"search\" @update:model-value=\"$emit('update:search', $event)\" @search=\"$emit('apply')\" />\n    <el-select :model-value=\"category\" :placeholder=\"term('category')\" clearable @update:model-value=\"$emit('update:category', String($event || ''))\">\n      <el-option :label=\"term('catalog')\" value=\"Equipment\" />\n      <el-option :label=\"t('admin.media')\" value=\"Venue\" />\n      <el-option :label=\"term('reservation')\" value=\"Service\" />\n    </el-select>\n    <el-button @click=\"$emit('reset')\">{{ t('actions.reset') }}</el-button>\n    <el-button type=\"primary\" @click=\"$emit('apply')\">{{ t('actions.apply') }}</el-button>\n  </div>\n</template>\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": "",
+      "targetOwnershipHypothesis": {
+        "logicalElements": [
+          "RESOURCES_FILTER_SELECT_INPUT"
+        ],
+        "componentHints": [
+          "FilterBar.vue"
+        ],
+        "selectors": [
+          "#el-id-6265-11"
+        ],
+        "selectedTarget": "frontend/src/components/ui/FilterBar.vue",
+        "selectedCandidateType": "DIRECT_COMPONENT_HINT",
+        "owningComponent": "FilterBar",
+        "owningSource": "frontend/src/components/ui/FilterBar.vue",
+        "ownershipDepth": 0,
+        "tracePath": [
+          "frontend/src/components/ui/FilterBar.vue"
+        ],
+        "sourceFrameworkControl": "ELEMENT_PLUS_SELECT",
+        "frameworkComponentType": "ELEMENT_PLUS_SELECT",
+        "delegationEvidence": [],
+        "ownershipEvidence": [
+          {
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "sourceFrameworkControl": "el-select",
+            "sourcePath": "frontend/src/components/ui/FilterBar.vue"
+          }
+        ],
+        "confidence": "HIGH",
+        "rankedTargetCandidates": [
+          {
+            "path": "frontend/src/components/ui/FilterBar.vue",
+            "candidateType": "DIRECT_COMPONENT_HINT",
+            "evidenceSources": [
+              "P6_COMPONENT_OR_SOURCE_HINT:FilterBar.vue",
+              "P7_ROUTE_FALLBACK:/resources",
+              "P7_V1_8_SHARED_CHILD_TRACE:frontend/src/views/user/ResourcesView.vue->frontend/src/components/ui/FilterBar.vue"
+            ],
+            "ownershipScore": 40,
+            "scopeScore": 0,
+            "riskScore": 1,
+            "score": 95,
+            "confidence": "HIGH",
+            "ownershipTrace": {
+              "entrySourcePath": "frontend/src/components/ui/FilterBar.vue",
+              "sourcePath": "frontend/src/components/ui/FilterBar.vue",
+              "componentName": "FilterBar",
+              "exists": true,
+              "ownsLogicalElement": true,
+              "ownershipDepth": 0,
+              "maxOwnershipTraceDepth": 3,
+              "tracePath": [
+                "frontend/src/components/ui/FilterBar.vue"
+              ],
+              "ownershipEvidence": [
+                {
+                  "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                  "sourceFrameworkControl": "el-select",
+                  "sourcePath": "frontend/src/components/ui/FilterBar.vue"
+                }
+              ],
+              "sourceFrameworkControl": "ELEMENT_PLUS_SELECT",
+              "frameworkComponentType": "ELEMENT_PLUS_SELECT",
+              "sourceContainsElementPlusControl": true,
+              "confidence": "HIGH"
+            },
+            "rank": 1,
+            "selectionReason": "selected"
+          },
+          {
+            "path": "frontend/src/views/user/ResourcesView.vue",
+            "candidateType": "PAGE_ROUTE_COMPONENT",
+            "evidenceSources": [
+              "P7_ROUTE_FALLBACK:/resources"
+            ],
+            "ownershipScore": 12,
+            "scopeScore": 15,
+            "riskScore": 1,
+            "score": 37,
+            "confidence": "MEDIUM",
+            "ownershipTrace": {
+              "entrySourcePath": "frontend/src/views/user/ResourcesView.vue",
+              "sourcePath": "frontend/src/components/ui/FilterBar.vue",
+              "componentName": "FilterBar",
+              "exists": true,
+              "ownsLogicalElement": true,
+              "ownershipDepth": 1,
+              "maxOwnershipTraceDepth": 3,
+              "tracePath": [
+                "frontend/src/views/user/ResourcesView.vue",
+                "frontend/src/components/ui/FilterBar.vue"
+              ],
+              "ownershipEvidence": [
+                {
+                  "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                  "sourceFrameworkControl": "el-select",
+                  "sourcePath": "frontend/src/components/ui/FilterBar.vue"
+                }
+              ],
+              "sourceFrameworkControl": "ELEMENT_PLUS_SELECT",
+              "frameworkComponentType": "ELEMENT_PLUS_SELECT",
+              "sourceContainsElementPlusControl": true,
+              "confidence": "HIGH",
+              "delegationEvidence": [
+                {
+                  "parent": "frontend/src/views/user/ResourcesView.vue",
+                  "child": "frontend/src/components/ui/FilterBar.vue",
+                  "importedAs": "FilterBar",
+                  "templateUsage": "<FilterBar>",
+                  "childOwnsLogicalElement": true,
+                  "childFrameworkComponentType": "ELEMENT_PLUS_SELECT"
+                }
+              ]
+            },
+            "rank": 2,
+            "selectionReason": "lower ranked evidence"
+          }
+        ]
+      }
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-7C4EC973"
+      ],
+      "targetFiles": [
+        "frontend/src/components/ui/SearchInput.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/components/ui/SearchInput.vue"
+      ],
+      "plannedActions": [
+        "Improve target page control accessibility without changing workflow semantics."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "MEDIUM",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/components/ui/SearchInput.vue"
+        ],
+        "targetComponents": [
+          "SearchInput"
+        ],
+        "targetRoutes": [
+          "/resources"
+        ],
+        "targetRoles": [
+          "OWNER"
+        ],
+        "targetViewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "sharedComponentImpact": true,
+        "knownSharedComponentUsage": {
+          "frontend/src/components/ui/SearchInput.vue": [
+            "frontend/src/components/ui/FilterBar.vue",
+            "frontend/src/views/user/ResourcesView.vue"
+          ]
+        },
+        "globalStyleImpact": false,
+        "riskLevel": "MEDIUM"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-7C4EC973-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-7C4EC973",
+          "checkType": "ACCESSIBILITY",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actualBefore": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-6265-10",
+              "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-6265-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-6265-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-002-GUARD-resources",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/resources",
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": false
+      },
+      "repairStrategy": {
+        "repairClass": "LAYOUT_REPAIR",
+        "requiredEvidence": [
+          "DOM selector",
+          "computed geometry",
+          "rendered element ancestry",
+          "route",
+          "viewport"
+        ],
+        "rootCauseProcedure": "Map the failing rendered element to the Vue source or scoped CSS rule before changing layout.",
+        "preferredRepairTargets": [
+          "hinted source owner",
+          "logical control component",
+          "page component",
+          "scoped component class",
+          "small CSS rule"
+        ],
+        "forbiddenShortcutPatterns": [
+          "display:none",
+          "visibility:hidden",
+          "overflow:hidden masking",
+          "large fixed height",
+          "transform hack",
+          "!important proliferation"
+        ],
+        "validationProcedure": "Re-check target geometry and impacted sibling surfaces.",
+        "retryAdaptationRules": [
+          "switch selector after a rendered-path miss",
+          "switch file after wrong target evidence"
+        ],
+        "componentApiStrategies": [
+          "ACCESSIBLE_NAME_NATIVE_INPUT",
+          "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME",
+          "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME",
+          "ELEMENT_PLUS_UPLOAD_FILE_INPUT_ACCESSIBLE_NAME"
+        ],
+        "strategyProofPolicy": "ONLY_PROVEN_ELEMENT_PLUS_ACCESSIBILITY_STRATEGIES",
+        "domTargetPropagationPolicy": "KEEP_REQUIRES_TARGET_DOM_PROPAGATION_VERIFIED_AND_P6_PASS"
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-002-H1",
+          "findingIds": [
+            "P6-ACCESSIBILITY-BASIC-7C4EC973"
+          ],
+          "suspectedFiles": [
+            "frontend/src/components/ui/SearchInput.vue",
+            "frontend/src/views/user/ResourcesView.vue"
+          ],
+          "suspectedComponents": [
+            "ResourcesView",
+            "ResourceCard"
+          ],
+          "suspectedSelectors": [
+            "#el-id-6265-10"
+          ],
+          "suspectedRuntimePath": "/resources",
+          "evidence": {
+            "routes": [
+              "/resources"
+            ],
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "domSelectors": [
+              "#el-id-6265-10"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "ResourcesView",
+                "ResourceCard"
+              ],
+              "files": [
+                "frontend/src/views/user/ResourcesView.vue"
+              ],
+              "selectors": [
+                ".resource-grid",
+                ".resource-card",
+                ".el-select__input",
+                ".media-box"
+              ],
+              "runtimePath": "/resources"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to #el-id-6265-10 on /resources, so the first repair should target the rendered source path rather than unrelated global markup.",
+          "targetOwnershipHypothesis": {
+            "logicalElements": [
+              "RESOURCES_SEARCH_TEXT_INPUT"
+            ],
+            "componentHints": [
+              "FilterBar.vue"
+            ],
+            "selectors": [
+              "#el-id-6265-10"
+            ],
+            "selectedTarget": "frontend/src/components/ui/SearchInput.vue",
+            "selectedCandidateType": "SHARED_CHILD_OWNERSHIP_TRACE",
+            "owningComponent": "SearchInput",
+            "owningSource": "frontend/src/components/ui/SearchInput.vue",
+            "ownershipDepth": 1,
+            "tracePath": [
+              "frontend/src/components/ui/FilterBar.vue",
+              "frontend/src/components/ui/SearchInput.vue"
+            ],
+            "sourceFrameworkControl": "ELEMENT_PLUS_INPUT",
+            "frameworkComponentType": "ELEMENT_PLUS_INPUT",
+            "delegationEvidence": [
+              {
+                "parent": "frontend/src/components/ui/FilterBar.vue",
+                "child": "frontend/src/components/ui/SearchInput.vue",
+                "importedAs": "SearchInput",
+                "templateUsage": "<SearchInput>",
+                "childOwnsLogicalElement": true,
+                "childFrameworkComponentType": "ELEMENT_PLUS_INPUT"
+              }
+            ],
+            "ownershipEvidence": [
+              {
+                "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                "sourceFrameworkControl": "el-input",
+                "sourcePath": "frontend/src/components/ui/SearchInput.vue"
+              }
+            ],
+            "confidence": "HIGH",
+            "rankedTargetCandidates": [
+              {
+                "path": "frontend/src/components/ui/SearchInput.vue",
+                "candidateType": "SHARED_CHILD_OWNERSHIP_TRACE",
+                "evidenceSources": [
+                  "P6_COMPONENT_OR_SOURCE_HINT:FilterBar.vue",
+                  "P7_V1_8_SHARED_CHILD_TRACE:frontend/src/components/ui/FilterBar.vue->frontend/src/components/ui/SearchInput.vue",
+                  "P7_ROUTE_FALLBACK:/resources",
+                  "P7_V1_8_SHARED_CHILD_TRACE:frontend/src/views/user/ResourcesView.vue->frontend/src/components/ui/SearchInput.vue"
+                ],
+                "ownershipScore": 50,
+                "scopeScore": 5,
+                "riskScore": 1,
+                "score": 135,
+                "confidence": "HIGH",
+                "ownershipTrace": {
+                  "entrySourcePath": "frontend/src/components/ui/FilterBar.vue",
+                  "sourcePath": "frontend/src/components/ui/SearchInput.vue",
+                  "componentName": "SearchInput",
+                  "exists": true,
+                  "ownsLogicalElement": true,
+                  "ownershipDepth": 1,
+                  "maxOwnershipTraceDepth": 3,
+                  "tracePath": [
+                    "frontend/src/components/ui/FilterBar.vue",
+                    "frontend/src/components/ui/SearchInput.vue"
+                  ],
+                  "ownershipEvidence": [
+                    {
+                      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                      "sourceFrameworkControl": "el-input",
+                      "sourcePath": "frontend/src/components/ui/SearchInput.vue"
+                    }
+                  ],
+                  "sourceFrameworkControl": "ELEMENT_PLUS_INPUT",
+                  "frameworkComponentType": "ELEMENT_PLUS_INPUT",
+                  "sourceContainsElementPlusControl": true,
+                  "confidence": "HIGH",
+                  "delegationEvidence": [
+                    {
+                      "parent": "frontend/src/components/ui/FilterBar.vue",
+                      "child": "frontend/src/components/ui/SearchInput.vue",
+                      "importedAs": "SearchInput",
+                      "templateUsage": "<SearchInput>",
+                      "childOwnsLogicalElement": true,
+                      "childFrameworkComponentType": "ELEMENT_PLUS_INPUT"
+                    }
+                  ],
+                  "ownershipResolvedFromParent": "frontend/src/components/ui/FilterBar.vue"
+                },
+                "rank": 1,
+                "selectionReason": "selected"
+              },
+              {
+                "path": "frontend/src/components/ui/FilterBar.vue",
+                "candidateType": "DIRECT_COMPONENT_HINT",
+                "evidenceSources": [
+                  "P6_COMPONENT_OR_SOURCE_HINT:FilterBar.vue"
+                ],
+                "ownershipScore": 12,
+                "scopeScore": 0,
+                "riskScore": 1,
+                "score": 67,
+                "confidence": "MEDIUM",
+                "ownershipTrace": {
+                  "entrySourcePath": "frontend/src/components/ui/FilterBar.vue",
+                  "sourcePath": "frontend/src/components/ui/SearchInput.vue",
+                  "componentName": "SearchInput",
+                  "exists": true,
+                  "ownsLogicalElement": true,
+                  "ownershipDepth": 1,
+                  "maxOwnershipTraceDepth": 3,
+                  "tracePath": [
+                    "frontend/src/components/ui/FilterBar.vue",
+                    "frontend/src/components/ui/SearchInput.vue"
+                  ],
+                  "ownershipEvidence": [
+                    {
+                      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                      "sourceFrameworkControl": "el-input",
+                      "sourcePath": "frontend/src/components/ui/SearchInput.vue"
+                    }
+                  ],
+                  "sourceFrameworkControl": "ELEMENT_PLUS_INPUT",
+                  "frameworkComponentType": "ELEMENT_PLUS_INPUT",
+                  "sourceContainsElementPlusControl": true,
+                  "confidence": "HIGH",
+                  "delegationEvidence": [
+                    {
+                      "parent": "frontend/src/components/ui/FilterBar.vue",
+                      "child": "frontend/src/components/ui/SearchInput.vue",
+                      "importedAs": "SearchInput",
+                      "templateUsage": "<SearchInput>",
+                      "childOwnsLogicalElement": true,
+                      "childFrameworkComponentType": "ELEMENT_PLUS_INPUT"
+                    }
+                  ]
+                },
+                "rank": 2,
+                "selectionReason": "lower ranked evidence"
+              },
+              {
+                "path": "frontend/src/views/user/ResourcesView.vue",
+                "candidateType": "PAGE_ROUTE_COMPONENT",
+                "evidenceSources": [
+                  "P7_ROUTE_FALLBACK:/resources"
+                ],
+                "ownershipScore": 12,
+                "scopeScore": 15,
+                "riskScore": 1,
+                "score": 37,
+                "confidence": "MEDIUM",
+                "ownershipTrace": {
+                  "entrySourcePath": "frontend/src/views/user/ResourcesView.vue",
+                  "sourcePath": "frontend/src/components/ui/SearchInput.vue",
+                  "componentName": "SearchInput",
+                  "exists": true,
+                  "ownsLogicalElement": true,
+                  "ownershipDepth": 2,
+                  "maxOwnershipTraceDepth": 3,
+                  "tracePath": [
+                    "frontend/src/views/user/ResourcesView.vue",
+                    "frontend/src/components/ui/FilterBar.vue",
+                    "frontend/src/components/ui/SearchInput.vue"
+                  ],
+                  "ownershipEvidence": [
+                    {
+                      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                      "sourceFrameworkControl": "el-input",
+                      "sourcePath": "frontend/src/components/ui/SearchInput.vue"
+                    }
+                  ],
+                  "sourceFrameworkControl": "ELEMENT_PLUS_INPUT",
+                  "frameworkComponentType": "ELEMENT_PLUS_INPUT",
+                  "sourceContainsElementPlusControl": true,
+                  "confidence": "HIGH",
+                  "delegationEvidence": [
+                    {
+                      "parent": "frontend/src/views/user/ResourcesView.vue",
+                      "child": "frontend/src/components/ui/FilterBar.vue",
+                      "importedAs": "FilterBar",
+                      "templateUsage": "<FilterBar>",
+                      "childOwnsLogicalElement": true,
+                      "childFrameworkComponentType": "ELEMENT_PLUS_INPUT"
+                    },
+                    {
+                      "parent": "frontend/src/components/ui/FilterBar.vue",
+                      "child": "frontend/src/components/ui/SearchInput.vue",
+                      "importedAs": "SearchInput",
+                      "templateUsage": "<SearchInput>",
+                      "childOwnsLogicalElement": true,
+                      "childFrameworkComponentType": "ELEMENT_PLUS_INPUT"
+                    }
+                  ]
+                },
+                "rank": 3,
+                "selectionReason": "lower ranked evidence"
+              }
+            ]
+          },
+          "patchIntentContracts": [
+            {
+              "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+              "sourceRepairTarget": {
+                "file": "frontend/src/components/ui/SearchInput.vue",
+                "frameworkComponent": "ELEMENT_PLUS_INPUT"
+              },
+              "domVerificationTarget": {
+                "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                "expectedSelector": "#el-id-6265-10",
+                "tag": "input",
+                "type": "text",
+                "className": "el-input__inner",
+                "frameworkGenerated": true,
+                "frameworkComponent": "ELEMENT_PLUS_INPUT",
+                "expectedAccessibilityMechanism": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+                "intendedProperty": "aria-label",
+                "sourceFindingId": "P6-ACCESSIBILITY-BASIC-7C4EC973",
+                "contextId": "P6-ACCESSIBILITY-BASIC-7C4EC973-CHECK-1",
+                "route": "/resources",
+                "role": "OWNER",
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                }
+              },
+              "intendedDomTarget": "#el-id-6265-10",
+              "intendedProperty": "aria-label",
+              "intendedValueClass": "NON_EMPTY_P6_RECOGNIZED_ACCESSIBLE_NAME",
+              "sourceMechanic": "EL_INPUT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_INPUT",
+              "expectedPropagationPath": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+              "strategyId": "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME",
+              "proofStatus": "PROVEN",
+              "proofReference": "element-plus-accessible-name-proof:EL_INPUT_ARIA_LABEL_ATTR",
+              "safetyRequirements": [
+                "no speculative parent-only call-site patch when wrapper drops attrs"
+              ],
+              "verificationRequirements": [
+                "fresh P6 BrowserSample replay",
+                "DOM target propagation VERIFIED",
+                "P6 exact check PASS"
+              ]
+            }
+          ]
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 3,
+      "validatorCheckContexts": [
+        {
+          "contextId": "P6-ACCESSIBILITY-BASIC-7C4EC973-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-7C4EC973",
+          "findingFingerprint": "7c4ec97380d732c6",
+          "role": "OWNER",
+          "route": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-6265-10",
+          "elementIdentity": "#el-id-6265-10",
+          "browserState": "AUTHENTICATED",
+          "authState": "OWNER",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "ACCESSIBILITY"
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actual": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-6265-10",
+              "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-6265-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-6265-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/resources",
+              "role": "OWNER",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "actual": {
+                "control": {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-6265-10",
+                  "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": "",
+                  "componentHint": "FilterBar.vue",
+                  "failureReason": "NO_ASSOCIATED_LABEL"
+                },
+                "accessibility": {
+                  "missingControlNames": [
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-input__inner",
+                      "selector": "#el-id-6265-10",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    },
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-select__input",
+                      "selector": "#el-id-6265-11",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "domVerificationTargets": [
+        {
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "expectedSelector": "#el-id-6265-10",
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner",
+          "frameworkGenerated": true,
+          "frameworkComponent": "ELEMENT_PLUS_INPUT",
+          "expectedAccessibilityMechanism": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+          "intendedProperty": "aria-label",
+          "sourceFindingId": "P6-ACCESSIBILITY-BASIC-7C4EC973",
+          "contextId": "P6-ACCESSIBILITY-BASIC-7C4EC973-CHECK-1",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        }
+      ],
+      "patchIntentContracts": [
+        {
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "sourceRepairTarget": {
+            "file": "frontend/src/components/ui/SearchInput.vue",
+            "frameworkComponent": "ELEMENT_PLUS_INPUT"
+          },
+          "domVerificationTarget": {
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "expectedSelector": "#el-id-6265-10",
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "frameworkGenerated": true,
+            "frameworkComponent": "ELEMENT_PLUS_INPUT",
+            "expectedAccessibilityMechanism": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+            "intendedProperty": "aria-label",
+            "sourceFindingId": "P6-ACCESSIBILITY-BASIC-7C4EC973",
+            "contextId": "P6-ACCESSIBILITY-BASIC-7C4EC973-CHECK-1",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            }
+          },
+          "intendedDomTarget": "#el-id-6265-10",
+          "intendedProperty": "aria-label",
+          "intendedValueClass": "NON_EMPTY_P6_RECOGNIZED_ACCESSIBLE_NAME",
+          "sourceMechanic": "EL_INPUT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_INPUT",
+          "expectedPropagationPath": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+          "strategyId": "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME",
+          "proofStatus": "PROVEN",
+          "proofReference": "element-plus-accessible-name-proof:EL_INPUT_ARIA_LABEL_ATTR",
+          "safetyRequirements": [
+            "no speculative parent-only call-site patch when wrapper drops attrs"
+          ],
+          "verificationRequirements": [
+            "fresh P6 BrowserSample replay",
+            "DOM target propagation VERIFIED",
+            "P6 exact check PASS"
+          ]
+        }
+      ],
+      "validationFidelityPlan": {
+        "preferredFidelity": "EXACT_CHECK_REPLAY",
+        "fallbackFidelity": "APPROXIMATE_LOCAL_CHECK",
+        "keepPolicy": "EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE",
+        "postPatchEvidencePolicy": "FRESH_CURRENT_ATTEMPT_EVIDENCE_REQUIRED",
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "contextCount": 1
+      },
+      "requiredReplayChecks": [
+        "P6-ACCESSIBILITY-BASIC"
+      ],
+      "freshEvidenceCapturePlan": {
+        "mode": "CURRENT_RUNTIME_FRESH_BROWSER_EVIDENCE",
+        "required": true,
+        "contexts": [
+          {
+            "checkId": "P6-ACCESSIBILITY-BASIC",
+            "role": "OWNER",
+            "route": "/resources",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": "#el-id-6265-10"
+          }
+        ],
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "failurePolicy": "DO_NOT_KEEP_AND_DO_NOT_FALL_BACK_TO_HISTORICAL_EVIDENCE"
+      },
+      "runtimeRefreshPlan": {
+        "requiredBeforeFreshReplay": true,
+        "strategy": "DEPLOYMENT_MODEL_AWARE_REFRESH_BEFORE_AUTHORITATIVE_REPLAY",
+        "assetIdentityFiles": [
+          "frontend/src/components/ui/SearchInput.vue"
+        ],
+        "staleBundleDetection": "VERIFY_DIST_SERVED_AND_BROWSER_LOADED_ENTRY_ASSET_IDENTITY",
+        "restartAloneAssumedSufficient": false
+      },
+      "assetFreshnessPlan": {
+        "required": true,
+        "strategy": "PATCHED_SOURCE_BUILD_DIST_SERVED_AND_BROWSER_ASSET_IDENTITIES_MUST_AGREE",
+        "identityChain": [
+          "sourceIdentity",
+          "buildIdentity",
+          "distAssetIdentity",
+          "servedAssetIdentity",
+          "browserLoadedAssetIdentity"
+        ],
+        "rejectStatuses": [
+          "ASSET_IDENTITY_MISMATCH",
+          "BROWSER_UNAVAILABLE",
+          "CAPTURE_FAILED",
+          "CONTAINER_HTTP_MISMATCH",
+          "CONTEXT_MISMATCH",
+          "FULL_FIDELITY_SAMPLE_REQUIRED",
+          "HTTP_BROWSER_MISMATCH",
+          "IMAGE_PROVENANCE_MISMATCH",
+          "MISSING_BASE_URL",
+          "MISSING_ROLE_ACCOUNT",
+          "RUNNING_IMAGE_MISMATCH",
+          "RUNTIME_FRESHNESS_FAILED",
+          "STALE_BROWSER_ASSET",
+          "STALE_DIST_NOT_DEPLOYED",
+          "STALE_REPLAY_EVIDENCE",
+          "STALE_RUNTIME_BUNDLE",
+          "STALE_RUNTIME_HTML",
+          "STALE_SERVED_ASSET",
+          "UNVERIFIABLE"
+        ],
+        "baselineEvidenceUse": "CONTEXT_ONLY"
+      },
+      "snapshot": {
+        "frontend/src/components/ui/SearchInput.vue": {
+          "exists": true,
+          "hash": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+          "content": "<script setup lang=\"ts\">\nimport { t } from '../../locales'\ndefineProps<{ modelValue: string; placeholder?: string }>()\ndefineEmits<{ 'update:modelValue': [value: string]; search: [] }>()\n</script>\n<template>\n  <el-input :model-value=\"modelValue\" :placeholder=\"placeholder || t('actions.search')\" clearable @update:model-value=\"$emit('update:modelValue', String($event))\" @keyup.enter=\"$emit('search')\" />\n</template>\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": "",
+      "targetOwnershipHypothesis": {
+        "logicalElements": [
+          "RESOURCES_SEARCH_TEXT_INPUT"
+        ],
+        "componentHints": [
+          "FilterBar.vue"
+        ],
+        "selectors": [
+          "#el-id-6265-10"
+        ],
+        "selectedTarget": "frontend/src/components/ui/SearchInput.vue",
+        "selectedCandidateType": "SHARED_CHILD_OWNERSHIP_TRACE",
+        "owningComponent": "SearchInput",
+        "owningSource": "frontend/src/components/ui/SearchInput.vue",
+        "ownershipDepth": 1,
+        "tracePath": [
+          "frontend/src/components/ui/FilterBar.vue",
+          "frontend/src/components/ui/SearchInput.vue"
+        ],
+        "sourceFrameworkControl": "ELEMENT_PLUS_INPUT",
+        "frameworkComponentType": "ELEMENT_PLUS_INPUT",
+        "delegationEvidence": [
+          {
+            "parent": "frontend/src/components/ui/FilterBar.vue",
+            "child": "frontend/src/components/ui/SearchInput.vue",
+            "importedAs": "SearchInput",
+            "templateUsage": "<SearchInput>",
+            "childOwnsLogicalElement": true,
+            "childFrameworkComponentType": "ELEMENT_PLUS_INPUT"
+          }
+        ],
+        "ownershipEvidence": [
+          {
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "sourceFrameworkControl": "el-input",
+            "sourcePath": "frontend/src/components/ui/SearchInput.vue"
+          }
+        ],
+        "confidence": "HIGH",
+        "rankedTargetCandidates": [
+          {
+            "path": "frontend/src/components/ui/SearchInput.vue",
+            "candidateType": "SHARED_CHILD_OWNERSHIP_TRACE",
+            "evidenceSources": [
+              "P6_COMPONENT_OR_SOURCE_HINT:FilterBar.vue",
+              "P7_V1_8_SHARED_CHILD_TRACE:frontend/src/components/ui/FilterBar.vue->frontend/src/components/ui/SearchInput.vue",
+              "P7_ROUTE_FALLBACK:/resources",
+              "P7_V1_8_SHARED_CHILD_TRACE:frontend/src/views/user/ResourcesView.vue->frontend/src/components/ui/SearchInput.vue"
+            ],
+            "ownershipScore": 50,
+            "scopeScore": 5,
+            "riskScore": 1,
+            "score": 135,
+            "confidence": "HIGH",
+            "ownershipTrace": {
+              "entrySourcePath": "frontend/src/components/ui/FilterBar.vue",
+              "sourcePath": "frontend/src/components/ui/SearchInput.vue",
+              "componentName": "SearchInput",
+              "exists": true,
+              "ownsLogicalElement": true,
+              "ownershipDepth": 1,
+              "maxOwnershipTraceDepth": 3,
+              "tracePath": [
+                "frontend/src/components/ui/FilterBar.vue",
+                "frontend/src/components/ui/SearchInput.vue"
+              ],
+              "ownershipEvidence": [
+                {
+                  "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                  "sourceFrameworkControl": "el-input",
+                  "sourcePath": "frontend/src/components/ui/SearchInput.vue"
+                }
+              ],
+              "sourceFrameworkControl": "ELEMENT_PLUS_INPUT",
+              "frameworkComponentType": "ELEMENT_PLUS_INPUT",
+              "sourceContainsElementPlusControl": true,
+              "confidence": "HIGH",
+              "delegationEvidence": [
+                {
+                  "parent": "frontend/src/components/ui/FilterBar.vue",
+                  "child": "frontend/src/components/ui/SearchInput.vue",
+                  "importedAs": "SearchInput",
+                  "templateUsage": "<SearchInput>",
+                  "childOwnsLogicalElement": true,
+                  "childFrameworkComponentType": "ELEMENT_PLUS_INPUT"
+                }
+              ],
+              "ownershipResolvedFromParent": "frontend/src/components/ui/FilterBar.vue"
+            },
+            "rank": 1,
+            "selectionReason": "selected"
+          },
+          {
+            "path": "frontend/src/components/ui/FilterBar.vue",
+            "candidateType": "DIRECT_COMPONENT_HINT",
+            "evidenceSources": [
+              "P6_COMPONENT_OR_SOURCE_HINT:FilterBar.vue"
+            ],
+            "ownershipScore": 12,
+            "scopeScore": 0,
+            "riskScore": 1,
+            "score": 67,
+            "confidence": "MEDIUM",
+            "ownershipTrace": {
+              "entrySourcePath": "frontend/src/components/ui/FilterBar.vue",
+              "sourcePath": "frontend/src/components/ui/SearchInput.vue",
+              "componentName": "SearchInput",
+              "exists": true,
+              "ownsLogicalElement": true,
+              "ownershipDepth": 1,
+              "maxOwnershipTraceDepth": 3,
+              "tracePath": [
+                "frontend/src/components/ui/FilterBar.vue",
+                "frontend/src/components/ui/SearchInput.vue"
+              ],
+              "ownershipEvidence": [
+                {
+                  "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                  "sourceFrameworkControl": "el-input",
+                  "sourcePath": "frontend/src/components/ui/SearchInput.vue"
+                }
+              ],
+              "sourceFrameworkControl": "ELEMENT_PLUS_INPUT",
+              "frameworkComponentType": "ELEMENT_PLUS_INPUT",
+              "sourceContainsElementPlusControl": true,
+              "confidence": "HIGH",
+              "delegationEvidence": [
+                {
+                  "parent": "frontend/src/components/ui/FilterBar.vue",
+                  "child": "frontend/src/components/ui/SearchInput.vue",
+                  "importedAs": "SearchInput",
+                  "templateUsage": "<SearchInput>",
+                  "childOwnsLogicalElement": true,
+                  "childFrameworkComponentType": "ELEMENT_PLUS_INPUT"
+                }
+              ]
+            },
+            "rank": 2,
+            "selectionReason": "lower ranked evidence"
+          },
+          {
+            "path": "frontend/src/views/user/ResourcesView.vue",
+            "candidateType": "PAGE_ROUTE_COMPONENT",
+            "evidenceSources": [
+              "P7_ROUTE_FALLBACK:/resources"
+            ],
+            "ownershipScore": 12,
+            "scopeScore": 15,
+            "riskScore": 1,
+            "score": 37,
+            "confidence": "MEDIUM",
+            "ownershipTrace": {
+              "entrySourcePath": "frontend/src/views/user/ResourcesView.vue",
+              "sourcePath": "frontend/src/components/ui/SearchInput.vue",
+              "componentName": "SearchInput",
+              "exists": true,
+              "ownsLogicalElement": true,
+              "ownershipDepth": 2,
+              "maxOwnershipTraceDepth": 3,
+              "tracePath": [
+                "frontend/src/views/user/ResourcesView.vue",
+                "frontend/src/components/ui/FilterBar.vue",
+                "frontend/src/components/ui/SearchInput.vue"
+              ],
+              "ownershipEvidence": [
+                {
+                  "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                  "sourceFrameworkControl": "el-input",
+                  "sourcePath": "frontend/src/components/ui/SearchInput.vue"
+                }
+              ],
+              "sourceFrameworkControl": "ELEMENT_PLUS_INPUT",
+              "frameworkComponentType": "ELEMENT_PLUS_INPUT",
+              "sourceContainsElementPlusControl": true,
+              "confidence": "HIGH",
+              "delegationEvidence": [
+                {
+                  "parent": "frontend/src/views/user/ResourcesView.vue",
+                  "child": "frontend/src/components/ui/FilterBar.vue",
+                  "importedAs": "FilterBar",
+                  "templateUsage": "<FilterBar>",
+                  "childOwnsLogicalElement": true,
+                  "childFrameworkComponentType": "ELEMENT_PLUS_INPUT"
+                },
+                {
+                  "parent": "frontend/src/components/ui/FilterBar.vue",
+                  "child": "frontend/src/components/ui/SearchInput.vue",
+                  "importedAs": "SearchInput",
+                  "templateUsage": "<SearchInput>",
+                  "childOwnsLogicalElement": true,
+                  "childFrameworkComponentType": "ELEMENT_PLUS_INPUT"
+                }
+              ]
+            },
+            "rank": 3,
+            "selectionReason": "lower ranked evidence"
+          }
+        ]
+      }
+    }
+  ]
+}

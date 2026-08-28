@@ -1,0 +1,1698 @@
+{
+  "generatedAt": "2026-08-27T21:53:27.529459+00:00",
+  "diagnosticMode": "READ_ONLY",
+  "frameworkSource": "/Users/liuchenghan/Desktop/canonical-business-template",
+  "runDir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-final-p7-v1.14-acceptance",
+  "customerTarget": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.14",
+  "invariants": {
+    "Diagnostic Mode": "READ_ONLY",
+    "P7 V1.14 Modified": "NO",
+    "P6 V1.1 Modified": "NO",
+    "Orchestrator V1.0 Modified": "NO",
+    "Customer Functional Source Changes": 0,
+    "Additional Repair Rounds Executed": 0,
+    "Additional Full Acceptance Runs": 0,
+    "Upload Used As Success Control": "YES",
+    "ACCOUNT_PET_UPLOAD_INPUT Final Status": "RESOLVED",
+    "RESOURCES_SEARCH_TEXT_INPUT Final Status": "STILL_OPEN",
+    "RESOURCES_FILTER_SELECT_INPUT Final Status": "STILL_OPEN",
+    "V1.14 Final Transaction Consistency": "CONSISTENT",
+    "Running Image Observation Failures": 0,
+    "Search First Divergence From Upload Success Path": "DOM_PROPAGATION",
+    "Select First Divergence From Upload Success Path": "DOM_PROPAGATION",
+    "Search Patch Matches Proven Strategy": "PARTIAL",
+    "Select Patch Matches Proven Strategy": "SEMANTIC",
+    "Search Accessibility Semantic Reached Native Input": "NO",
+    "Select Accessibility Semantic Reached P6 Target": "NO",
+    "Original ElSelect Proof Target Matches V1.14 P6 Target": "PARTIAL",
+    "Search P6 Target Assessment": "STABLE_LOGICAL_TARGET_DYNAMIC_SELECTOR_UNAFFECTED_BY_PATCH",
+    "Select P6 Target Assessment": "STABLE_LOGICAL_TARGET_DYNAMIC_SELECTOR_UNAFFECTED_BY_PATCH",
+    "Search Round 2 Materially Different": "NO",
+    "Select Round 2 Materially Different": "NO",
+    "RESOURCES_SEARCH_TEXT_INPUT Primary Root Cause": "Declarative wrapper/ElInput API patch did not propagate an accessible name to the generated native input observed by P6; retry repeated identical source mechanics.",
+    "RESOURCES_FILTER_SELECT_INPUT Primary Root Cause": "Declarative aria-label on ElSelect did not propagate an accessible name to the generated internal select input observed by P6; retry repeated identical source mechanics.",
+    "Global Root Cause Classification": "PROOF_TO_RUNTIME_DOM_PROPAGATION_GAP_NOT_DOCKER_NOT_BUILD",
+    "Search Architectural Owner": "P7 Element Plus input repair strategy and wrapper propagation proof contract",
+    "Select Architectural Owner": "P7 Element Plus select repair strategy and P6 target/proof contract",
+    "Recommended Next Action": "B"
+  },
+  "stageMatrix": {
+    "ACCOUNT_PET_UPLOAD_INPUT": {
+      "OWNER_SELECTION": "PASS: selected frontend/src/components/ui/EntityMediaEditor.vue owning Element Plus upload root",
+      "STRATEGY_SELECTION": "PASS: ELEMENT_PLUS_UPLOAD_FILE_INPUT_ACCESSIBLE_NAME / PROVEN",
+      "SOURCE_PATCH_GENERATION": "PASS: scoped wrapper and onMounted/onUpdated generated-file-input aria setter",
+      "PATCH_MATCHES_PROOF": "SEMANTIC: matches scoped imperative upload proof mechanic",
+      "LOCAL_BUILD": "PASS",
+      "DOCKER_BUILD_PROVENANCE": "PASS: DOCKER_INTERNAL_BUILD, image observation matched",
+      "RUNNING_IMAGE": "PASS",
+      "RUNTIME_FRESHNESS": "FRESH",
+      "DOM_TARGET_RESOLUTION": "PASS: input.el-upload__input[type=file]",
+      "DOM_PROPAGATION": "VERIFIED",
+      "P6_SINGLE_CHECK": "PASS",
+      "REGRESSION_GUARD": "PASS",
+      "GROUP_OUTCOME": "KEPT_PENDING_FULL_REVALIDATION",
+      "FULL_P6": "RESOLVED after round 1 and absent from final P6"
+    },
+    "RESOURCES_SEARCH_TEXT_INPUT": {
+      "OWNER_SELECTION": "PASS/PARTIAL: selected SearchInput.vue via shared child trace although P6 componentHint remains FilterBar.vue",
+      "STRATEGY_SELECTION": "PASS: ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME / PROVEN",
+      "SOURCE_PATCH_GENERATION": "PASS: SearchInput.vue prop + :aria-label generated",
+      "PATCH_MATCHES_PROOF": "PARTIAL: resembles wrapper-explicit-prop proof but does not demonstrate native input propagation in the customer SFC/template path",
+      "LOCAL_BUILD": "PASS",
+      "DOCKER_BUILD_PROVENANCE": "PASS: DOCKER_INTERNAL_BUILD, image observation matched",
+      "RUNNING_IMAGE": "PASS",
+      "RUNTIME_FRESHNESS": "FRESH",
+      "DOM_TARGET_RESOLUTION": "FAIL: P6 replay target #el-id-* remained in missingControlNames with no ariaLabel",
+      "DOM_PROPAGATION": "TARGET_NOT_FOUND",
+      "P6_SINGLE_CHECK": "FAIL",
+      "REGRESSION_GUARD": "PASS",
+      "GROUP_OUTCOME": "ROLLED_BACK_INEFFECTIVE",
+      "FULL_P6": "STILL_OPEN"
+    },
+    "RESOURCES_FILTER_SELECT_INPUT": {
+      "OWNER_SELECTION": "PASS: selected FilterBar.vue direct component hint owning el-select",
+      "STRATEGY_SELECTION": "PASS: ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME / PROVEN",
+      "SOURCE_PATCH_GENERATION": "PASS: aria-label added to owned <el-select>",
+      "PATCH_MATCHES_PROOF": "SEMANTIC: matches aria-label-on-ElSelect proof mechanic, but customer runtime proof did not reach P6 target",
+      "LOCAL_BUILD": "PASS",
+      "DOCKER_BUILD_PROVENANCE": "PASS: DOCKER_INTERNAL_BUILD, image observation matched",
+      "RUNNING_IMAGE": "PASS",
+      "RUNTIME_FRESHNESS": "FRESH",
+      "DOM_TARGET_RESOLUTION": "FAIL: P6 replay target #el-id-* remained in missingControlNames with no ariaLabel",
+      "DOM_PROPAGATION": "TARGET_NOT_FOUND",
+      "P6_SINGLE_CHECK": "FAIL",
+      "REGRESSION_GUARD": "PASS",
+      "GROUP_OUTCOME": "ROLLED_BACK_INEFFECTIVE",
+      "FULL_P6": "STILL_OPEN"
+    }
+  },
+  "lineages": {
+    "ACCOUNT_PET_UPLOAD_INPUT": [
+      {
+        "round": 1,
+        "repairGroupId": "P6-RG-001",
+        "attempt": 1,
+        "transactionId": "P6-RG-001-attempt-1",
+        "findingIds": [
+          "P6-ACCESSIBILITY-BASIC-854982B3"
+        ],
+        "owner": "frontend/src/components/ui/EntityMediaEditor.vue",
+        "frameworkComponent": "ELEMENT_PLUS_UPLOAD",
+        "strategyId": "ELEMENT_PLUS_UPLOAD_FILE_INPUT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "proofReference": "element-plus-accessible-name-proof:EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA",
+        "sourceMechanic": "EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA",
+        "expectedPropagationPath": "SCOPED_FILE_INPUT_ARIA_LABEL_FOR_GENERATED_FILE_INPUT",
+        "patchSignature": "48c6806281f3daffbe4e102f7dab30a54f507e78396cb5edd300bae70ed87ec5",
+        "semanticPatchSignature": "9099df390130c77b7fc2edc0eded34f768a79b60fb35a04bc171db688596b050",
+        "patchEffect": {
+          "patchClass": "FUNCTIONAL_SOURCE_PATCH",
+          "functional": true,
+          "notes": "relevant source control declaration changed",
+          "changedControls": [
+            {
+              "file": "frontend/src/components/ui/EntityMediaEditor.vue",
+              "sourceFrameworkControl": "ELEMENT_PLUS_UPLOAD",
+              "repairMechanic": "EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA"
+            }
+          ]
+        },
+        "actualSourceDiff": [
+          {
+            "file": "frontend/src/components/ui/EntityMediaEditor.vue",
+            "changed": true,
+            "beforeHash": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0",
+            "afterHash": "8be57f542ea1e0a340c50d92cb60ecbbbf507e6b02302e6aa03a59bf3dc5126c"
+          }
+        ],
+        "buildStatus": "PASS",
+        "localValidation": {
+          "exitCode": 0,
+          "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.14/frontend",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "docker": {
+          "observationStatus": "OBSERVED",
+          "comparisonStatus": "MATCH",
+          "runningImageMatchesIntended": true,
+          "runningImageId": "sha256:773e04290c2a38e447573f60d28d8453680198bf7aadb02deada89fb99161692",
+          "intendedImageId": "773e04290c2a38e447573f60d28d8453680198bf7aadb02deada89fb99161692",
+          "buildInputHash": "114789194ad6ad540168fd068252082653523f8020bcdae2ab18754edc99d755",
+          "deploymentModel": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+          "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+          "runtimeFreshnessStatus": "FRESH",
+          "freshEvidenceStatus": "PASS"
+        },
+        "domTarget": {
+          "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+          "expectedSelector": "input.el-upload__input[type=file]",
+          "tag": "input",
+          "type": "file",
+          "className": "el-upload__input",
+          "frameworkGenerated": true,
+          "frameworkComponent": "ELEMENT_PLUS_UPLOAD",
+          "expectedAccessibilityMechanism": "SCOPED_FILE_INPUT_ARIA_LABEL_FOR_GENERATED_FILE_INPUT",
+          "intendedProperty": "aria-label",
+          "sourceFindingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+          "contextId": "P6-ACCESSIBILITY-BASIC-854982B3-CHECK-1",
+          "route": "/account",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "domPropagationStatus": "VERIFIED",
+        "domPropagation": {
+          "status": "VERIFIED",
+          "target": {
+            "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+            "expectedSelector": "input.el-upload__input[type=file]",
+            "tag": "input",
+            "type": "file",
+            "className": "el-upload__input",
+            "frameworkGenerated": true,
+            "frameworkComponent": "ELEMENT_PLUS_UPLOAD",
+            "expectedAccessibilityMechanism": "SCOPED_FILE_INPUT_ARIA_LABEL_FOR_GENERATED_FILE_INPUT",
+            "intendedProperty": "aria-label",
+            "sourceFindingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+            "contextId": "P6-ACCESSIBILITY-BASIC-854982B3-CHECK-1",
+            "route": "/account",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            }
+          },
+          "actualDomTarget": {
+            "selector": "input.el-upload__input[type=file]",
+            "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT"
+          },
+          "actualProperty": "P6_REPLAY_PASS_TARGET_NOT_MISSING",
+          "notes": "P6 replay passed and the target no longer appears in missingControlNames"
+        },
+        "singleP6Status": "PASS",
+        "singleP6Replay": {
+          "status": "PASS",
+          "replayStatus": "PASS",
+          "validationFidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true,
+          "freshEvidenceUsed": true,
+          "actualControl": {
+            "tag": "input",
+            "type": "file",
+            "className": "el-upload__input",
+            "selector": "input.el-upload__input[type=file]",
+            "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "AccountCenterView.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "file",
+              "className": "el-upload__input",
+              "selector": "input.el-upload__input[type=file]",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            }
+          ]
+        },
+        "regressionGuard": {
+          "status": "PASS",
+          "route": "/account",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900
+            }
+          ]
+        },
+        "groupOutcome": "KEPT_PENDING_FULL_REVALIDATION",
+        "failureReason": "",
+        "rollbackReason": "",
+        "fullP6OutcomeAfterRound": "ROUND_REVALIDATION_DEPENDENT",
+        "materiallyDifferentFromPrevious": true,
+        "transactionConsistency": "CONSISTENT"
+      }
+    ],
+    "RESOURCES_FILTER_SELECT_INPUT": [
+      {
+        "round": 1,
+        "repairGroupId": "P6-RG-002",
+        "attempt": 1,
+        "transactionId": "P6-RG-002-attempt-1",
+        "findingIds": [
+          "P6-ACCESSIBILITY-BASIC-E6F8A542"
+        ],
+        "owner": "frontend/src/components/ui/FilterBar.vue",
+        "frameworkComponent": "ELEMENT_PLUS_SELECT",
+        "strategyId": "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "proofReference": "element-plus-accessible-name-proof:EL_SELECT_ARIA_LABEL_ATTR",
+        "sourceMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT",
+        "expectedPropagationPath": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+        "patchSignature": "43a9b4e2c9bc9c535d2f6a2a0082a1254d1cc83ebce76e44d4eed8911a70ccb7",
+        "semanticPatchSignature": "249468a7d6296ec43c909ca16d664df1960fbfea2f1482157039631139577a63",
+        "patchEffect": {
+          "patchClass": "FUNCTIONAL_SOURCE_PATCH",
+          "functional": true,
+          "notes": "relevant source control declaration changed",
+          "changedControls": [
+            {
+              "file": "frontend/src/components/ui/FilterBar.vue",
+              "sourceFrameworkControl": "ELEMENT_PLUS_SELECT",
+              "repairMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT"
+            }
+          ]
+        },
+        "actualSourceDiff": [
+          {
+            "file": "frontend/src/components/ui/FilterBar.vue",
+            "changed": true,
+            "beforeHash": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+            "afterHash": "1fb9873b8c7fd1c397ed49a19819181d3ac4f13dcebfafabb5c6a2d52a933862"
+          }
+        ],
+        "buildStatus": "PASS",
+        "localValidation": {
+          "exitCode": 0,
+          "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.14/frontend",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "docker": {
+          "observationStatus": "OBSERVED",
+          "comparisonStatus": "MATCH",
+          "runningImageMatchesIntended": true,
+          "runningImageId": "sha256:a09d4f2c54223cf9d09f3b7c551233232ebae0fec4fd88a22f5eb9c93624245f",
+          "intendedImageId": "a09d4f2c54223cf9d09f3b7c551233232ebae0fec4fd88a22f5eb9c93624245f",
+          "buildInputHash": "c6109c8cd573e89877f5777e5710b2803fc8c9da97882285dbdd5a6eefd6ec9a",
+          "deploymentModel": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+          "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+          "runtimeFreshnessStatus": "FRESH",
+          "freshEvidenceStatus": "PASS"
+        },
+        "domTarget": {
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "expectedSelector": "#el-id-9951-11",
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input",
+          "frameworkGenerated": true,
+          "frameworkComponent": "ELEMENT_PLUS_SELECT",
+          "expectedAccessibilityMechanism": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+          "intendedProperty": "aria-label",
+          "sourceFindingId": "P6-ACCESSIBILITY-BASIC-E6F8A542",
+          "contextId": "P6-ACCESSIBILITY-BASIC-E6F8A542-CHECK-1",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "domPropagationStatus": "TARGET_NOT_FOUND",
+        "domPropagation": {
+          "status": "TARGET_NOT_FOUND",
+          "target": {
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "expectedSelector": "#el-id-9951-11",
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "frameworkGenerated": true,
+            "frameworkComponent": "ELEMENT_PLUS_SELECT",
+            "expectedAccessibilityMechanism": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+            "intendedProperty": "aria-label",
+            "sourceFindingId": "P6-ACCESSIBILITY-BASIC-E6F8A542",
+            "contextId": "P6-ACCESSIBILITY-BASIC-E6F8A542-CHECK-1",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            }
+          },
+          "actualDomTarget": null,
+          "actualProperty": null,
+          "notes": "expected target selector was not found in replay accessibility evidence"
+        },
+        "singleP6Status": "FAIL",
+        "singleP6Replay": {
+          "status": "FAIL",
+          "replayStatus": "FAIL",
+          "validationFidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true,
+          "freshEvidenceUsed": true,
+          "actualControl": {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "selector": "#el-id-9951-11",
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-9951-10",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-9951-11",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            }
+          ]
+        },
+        "regressionGuard": {
+          "status": "PASS",
+          "route": "/resources",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900
+            }
+          ]
+        },
+        "groupOutcome": "ROLLED_BACK_INEFFECTIVE",
+        "failureReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "rollbackReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH,ROOT_CAUSE_MISIDENTIFIED",
+        "fullP6OutcomeAfterRound": "REPAIR_REQUIRED",
+        "materiallyDifferentFromPrevious": true,
+        "transactionConsistency": "CONSISTENT"
+      },
+      {
+        "round": 1,
+        "repairGroupId": "P6-RG-002",
+        "attempt": 2,
+        "transactionId": "P6-RG-002-attempt-2",
+        "findingIds": [
+          "P6-ACCESSIBILITY-BASIC-E6F8A542"
+        ],
+        "owner": "frontend/src/components/ui/FilterBar.vue",
+        "frameworkComponent": "ELEMENT_PLUS_SELECT",
+        "strategyId": "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "proofReference": "element-plus-accessible-name-proof:EL_SELECT_ARIA_LABEL_ATTR",
+        "sourceMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT",
+        "expectedPropagationPath": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+        "patchSignature": "43a9b4e2c9bc9c535d2f6a2a0082a1254d1cc83ebce76e44d4eed8911a70ccb7",
+        "semanticPatchSignature": "249468a7d6296ec43c909ca16d664df1960fbfea2f1482157039631139577a63",
+        "patchEffect": {
+          "patchClass": "FUNCTIONAL_SOURCE_PATCH",
+          "functional": true,
+          "notes": "relevant source control declaration changed",
+          "changedControls": [
+            {
+              "file": "frontend/src/components/ui/FilterBar.vue",
+              "sourceFrameworkControl": "ELEMENT_PLUS_SELECT",
+              "repairMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT"
+            }
+          ]
+        },
+        "actualSourceDiff": [
+          {
+            "file": "frontend/src/components/ui/FilterBar.vue",
+            "changed": true,
+            "beforeHash": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+            "afterHash": "1fb9873b8c7fd1c397ed49a19819181d3ac4f13dcebfafabb5c6a2d52a933862"
+          }
+        ],
+        "buildStatus": "PASS",
+        "localValidation": {
+          "exitCode": 0,
+          "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.14/frontend",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "docker": {
+          "observationStatus": "OBSERVED",
+          "comparisonStatus": "MATCH",
+          "runningImageMatchesIntended": true,
+          "runningImageId": "sha256:86e6569d2ba98d5e490f742577bde72e8de111dd6663616a7f1dcbb31fc2db23",
+          "intendedImageId": "86e6569d2ba98d5e490f742577bde72e8de111dd6663616a7f1dcbb31fc2db23",
+          "buildInputHash": "c6109c8cd573e89877f5777e5710b2803fc8c9da97882285dbdd5a6eefd6ec9a",
+          "deploymentModel": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+          "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+          "runtimeFreshnessStatus": "FRESH",
+          "freshEvidenceStatus": "PASS"
+        },
+        "domTarget": {
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "expectedSelector": "#el-id-9951-11",
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input",
+          "frameworkGenerated": true,
+          "frameworkComponent": "ELEMENT_PLUS_SELECT",
+          "expectedAccessibilityMechanism": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+          "intendedProperty": "aria-label",
+          "sourceFindingId": "P6-ACCESSIBILITY-BASIC-E6F8A542",
+          "contextId": "P6-ACCESSIBILITY-BASIC-E6F8A542-CHECK-1",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "domPropagationStatus": "TARGET_NOT_FOUND",
+        "domPropagation": {
+          "status": "TARGET_NOT_FOUND",
+          "target": {
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "expectedSelector": "#el-id-9951-11",
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "frameworkGenerated": true,
+            "frameworkComponent": "ELEMENT_PLUS_SELECT",
+            "expectedAccessibilityMechanism": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+            "intendedProperty": "aria-label",
+            "sourceFindingId": "P6-ACCESSIBILITY-BASIC-E6F8A542",
+            "contextId": "P6-ACCESSIBILITY-BASIC-E6F8A542-CHECK-1",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            }
+          },
+          "actualDomTarget": null,
+          "actualProperty": null,
+          "notes": "expected target selector was not found in replay accessibility evidence"
+        },
+        "singleP6Status": "FAIL",
+        "singleP6Replay": {
+          "status": "FAIL",
+          "replayStatus": "FAIL",
+          "validationFidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true,
+          "freshEvidenceUsed": true,
+          "actualControl": {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "selector": "#el-id-9951-11",
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-9951-10",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-9951-11",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            }
+          ]
+        },
+        "regressionGuard": {
+          "status": "PASS",
+          "route": "/resources",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900
+            }
+          ]
+        },
+        "groupOutcome": "ROLLED_BACK_INEFFECTIVE",
+        "failureReason": "ROOT_CAUSE_MISIDENTIFIED",
+        "rollbackReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH,ROOT_CAUSE_MISIDENTIFIED",
+        "fullP6OutcomeAfterRound": "REPAIR_REQUIRED",
+        "materiallyDifferentFromPrevious": false,
+        "transactionConsistency": "CONSISTENT"
+      },
+      {
+        "round": 2,
+        "repairGroupId": "P6-RG-001",
+        "attempt": 1,
+        "transactionId": "P6-RG-001-attempt-1",
+        "findingIds": [
+          "P6-ACCESSIBILITY-BASIC-67DA99C2"
+        ],
+        "owner": "frontend/src/components/ui/FilterBar.vue",
+        "frameworkComponent": "ELEMENT_PLUS_SELECT",
+        "strategyId": "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "proofReference": "element-plus-accessible-name-proof:EL_SELECT_ARIA_LABEL_ATTR",
+        "sourceMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT",
+        "expectedPropagationPath": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+        "patchSignature": "43a9b4e2c9bc9c535d2f6a2a0082a1254d1cc83ebce76e44d4eed8911a70ccb7",
+        "semanticPatchSignature": "4050466aa9af0ab5e2b60e3f2ba0a75ee6b9cbda236ba3483675446a09e78a6a",
+        "patchEffect": {
+          "patchClass": "FUNCTIONAL_SOURCE_PATCH",
+          "functional": true,
+          "notes": "relevant source control declaration changed",
+          "changedControls": [
+            {
+              "file": "frontend/src/components/ui/FilterBar.vue",
+              "sourceFrameworkControl": "ELEMENT_PLUS_SELECT",
+              "repairMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT"
+            }
+          ]
+        },
+        "actualSourceDiff": [
+          {
+            "file": "frontend/src/components/ui/FilterBar.vue",
+            "changed": true,
+            "beforeHash": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+            "afterHash": "1fb9873b8c7fd1c397ed49a19819181d3ac4f13dcebfafabb5c6a2d52a933862"
+          }
+        ],
+        "buildStatus": "PASS",
+        "localValidation": {
+          "exitCode": 0,
+          "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.14/frontend",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "docker": {
+          "observationStatus": "OBSERVED",
+          "comparisonStatus": "MATCH",
+          "runningImageMatchesIntended": true,
+          "runningImageId": "sha256:22ed18ad765cfe4ec3b340650dcc0ab21191abc162d31fae26405f5751d46654",
+          "intendedImageId": "22ed18ad765cfe4ec3b340650dcc0ab21191abc162d31fae26405f5751d46654",
+          "buildInputHash": "c6109c8cd573e89877f5777e5710b2803fc8c9da97882285dbdd5a6eefd6ec9a",
+          "deploymentModel": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+          "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+          "runtimeFreshnessStatus": "FRESH",
+          "freshEvidenceStatus": "PASS"
+        },
+        "domTarget": {
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "expectedSelector": "#el-id-6265-11",
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input",
+          "frameworkGenerated": true,
+          "frameworkComponent": "ELEMENT_PLUS_SELECT",
+          "expectedAccessibilityMechanism": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+          "intendedProperty": "aria-label",
+          "sourceFindingId": "P6-ACCESSIBILITY-BASIC-67DA99C2",
+          "contextId": "P6-ACCESSIBILITY-BASIC-67DA99C2-CHECK-1",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "domPropagationStatus": "TARGET_NOT_FOUND",
+        "domPropagation": {
+          "status": "TARGET_NOT_FOUND",
+          "target": {
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "expectedSelector": "#el-id-6265-11",
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "frameworkGenerated": true,
+            "frameworkComponent": "ELEMENT_PLUS_SELECT",
+            "expectedAccessibilityMechanism": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+            "intendedProperty": "aria-label",
+            "sourceFindingId": "P6-ACCESSIBILITY-BASIC-67DA99C2",
+            "contextId": "P6-ACCESSIBILITY-BASIC-67DA99C2-CHECK-1",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            }
+          },
+          "actualDomTarget": null,
+          "actualProperty": null,
+          "notes": "expected target selector was not found in replay accessibility evidence"
+        },
+        "singleP6Status": "FAIL",
+        "singleP6Replay": {
+          "status": "FAIL",
+          "replayStatus": "FAIL",
+          "validationFidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true,
+          "freshEvidenceUsed": true,
+          "actualControl": {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "selector": "#el-id-6265-11",
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-6265-10",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-6265-11",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            }
+          ]
+        },
+        "regressionGuard": {
+          "status": "PASS",
+          "route": "/resources",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900
+            }
+          ]
+        },
+        "groupOutcome": "ROLLED_BACK_INEFFECTIVE",
+        "failureReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "rollbackReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH,ROOT_CAUSE_MISIDENTIFIED",
+        "fullP6OutcomeAfterRound": "REPAIR_REQUIRED",
+        "materiallyDifferentFromPrevious": true,
+        "transactionConsistency": "CONSISTENT"
+      },
+      {
+        "round": 2,
+        "repairGroupId": "P6-RG-001",
+        "attempt": 2,
+        "transactionId": "P6-RG-001-attempt-2",
+        "findingIds": [
+          "P6-ACCESSIBILITY-BASIC-67DA99C2"
+        ],
+        "owner": "frontend/src/components/ui/FilterBar.vue",
+        "frameworkComponent": "ELEMENT_PLUS_SELECT",
+        "strategyId": "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "proofReference": "element-plus-accessible-name-proof:EL_SELECT_ARIA_LABEL_ATTR",
+        "sourceMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT",
+        "expectedPropagationPath": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+        "patchSignature": "43a9b4e2c9bc9c535d2f6a2a0082a1254d1cc83ebce76e44d4eed8911a70ccb7",
+        "semanticPatchSignature": "4050466aa9af0ab5e2b60e3f2ba0a75ee6b9cbda236ba3483675446a09e78a6a",
+        "patchEffect": {
+          "patchClass": "FUNCTIONAL_SOURCE_PATCH",
+          "functional": true,
+          "notes": "relevant source control declaration changed",
+          "changedControls": [
+            {
+              "file": "frontend/src/components/ui/FilterBar.vue",
+              "sourceFrameworkControl": "ELEMENT_PLUS_SELECT",
+              "repairMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT"
+            }
+          ]
+        },
+        "actualSourceDiff": [
+          {
+            "file": "frontend/src/components/ui/FilterBar.vue",
+            "changed": true,
+            "beforeHash": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+            "afterHash": "1fb9873b8c7fd1c397ed49a19819181d3ac4f13dcebfafabb5c6a2d52a933862"
+          }
+        ],
+        "buildStatus": "PASS",
+        "localValidation": {
+          "exitCode": 0,
+          "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.14/frontend",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "docker": {
+          "observationStatus": "OBSERVED",
+          "comparisonStatus": "MATCH",
+          "runningImageMatchesIntended": true,
+          "runningImageId": "sha256:fbd26af629564e0dde1419aaca1f9a31c5ac53efb4066215e8a9966dbe11c182",
+          "intendedImageId": "fbd26af629564e0dde1419aaca1f9a31c5ac53efb4066215e8a9966dbe11c182",
+          "buildInputHash": "c6109c8cd573e89877f5777e5710b2803fc8c9da97882285dbdd5a6eefd6ec9a",
+          "deploymentModel": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+          "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+          "runtimeFreshnessStatus": "FRESH",
+          "freshEvidenceStatus": "PASS"
+        },
+        "domTarget": {
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "expectedSelector": "#el-id-6265-11",
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input",
+          "frameworkGenerated": true,
+          "frameworkComponent": "ELEMENT_PLUS_SELECT",
+          "expectedAccessibilityMechanism": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+          "intendedProperty": "aria-label",
+          "sourceFindingId": "P6-ACCESSIBILITY-BASIC-67DA99C2",
+          "contextId": "P6-ACCESSIBILITY-BASIC-67DA99C2-CHECK-1",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "domPropagationStatus": "TARGET_NOT_FOUND",
+        "domPropagation": {
+          "status": "TARGET_NOT_FOUND",
+          "target": {
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "expectedSelector": "#el-id-6265-11",
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "frameworkGenerated": true,
+            "frameworkComponent": "ELEMENT_PLUS_SELECT",
+            "expectedAccessibilityMechanism": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+            "intendedProperty": "aria-label",
+            "sourceFindingId": "P6-ACCESSIBILITY-BASIC-67DA99C2",
+            "contextId": "P6-ACCESSIBILITY-BASIC-67DA99C2-CHECK-1",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            }
+          },
+          "actualDomTarget": null,
+          "actualProperty": null,
+          "notes": "expected target selector was not found in replay accessibility evidence"
+        },
+        "singleP6Status": "FAIL",
+        "singleP6Replay": {
+          "status": "FAIL",
+          "replayStatus": "FAIL",
+          "validationFidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true,
+          "freshEvidenceUsed": true,
+          "actualControl": {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "selector": "#el-id-6265-11",
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-6265-10",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-6265-11",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            }
+          ]
+        },
+        "regressionGuard": {
+          "status": "PASS",
+          "route": "/resources",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900
+            }
+          ]
+        },
+        "groupOutcome": "ROLLED_BACK_INEFFECTIVE",
+        "failureReason": "ROOT_CAUSE_MISIDENTIFIED",
+        "rollbackReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH,ROOT_CAUSE_MISIDENTIFIED",
+        "fullP6OutcomeAfterRound": "REPAIR_REQUIRED",
+        "materiallyDifferentFromPrevious": false,
+        "transactionConsistency": "CONSISTENT"
+      }
+    ],
+    "RESOURCES_SEARCH_TEXT_INPUT": [
+      {
+        "round": 1,
+        "repairGroupId": "P6-RG-003",
+        "attempt": 1,
+        "transactionId": "P6-RG-003-attempt-1",
+        "findingIds": [
+          "P6-ACCESSIBILITY-BASIC-2B803402"
+        ],
+        "owner": "frontend/src/components/ui/SearchInput.vue",
+        "frameworkComponent": "ELEMENT_PLUS_INPUT",
+        "strategyId": "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "proofReference": "element-plus-accessible-name-proof:EL_INPUT_ARIA_LABEL_ATTR",
+        "sourceMechanic": "EL_INPUT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_INPUT",
+        "expectedPropagationPath": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+        "patchSignature": "34b110a3be276569a875aad99183c3b5411c95a9de125489c835c437c594b0ae",
+        "semanticPatchSignature": "63d6057095c0982cea2a49272d27886fa1c2ba53ced7961224dcdba00ef8d893",
+        "patchEffect": {
+          "patchClass": "FUNCTIONAL_SOURCE_PATCH",
+          "functional": true,
+          "notes": "relevant source control declaration changed",
+          "changedControls": [
+            {
+              "file": "frontend/src/components/ui/SearchInput.vue",
+              "sourceFrameworkControl": "ELEMENT_PLUS_INPUT",
+              "repairMechanic": "SEARCHINPUT_WRAPPER_EXPLICIT_PROP"
+            }
+          ]
+        },
+        "actualSourceDiff": [
+          {
+            "file": "frontend/src/components/ui/SearchInput.vue",
+            "changed": true,
+            "beforeHash": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+            "afterHash": "e8016bf862394784331475ed33da7ba2d539963babf3dd9d9114b0baafa068fe"
+          }
+        ],
+        "buildStatus": "PASS",
+        "localValidation": {
+          "exitCode": 0,
+          "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.14/frontend",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "docker": {
+          "observationStatus": "OBSERVED",
+          "comparisonStatus": "MATCH",
+          "runningImageMatchesIntended": true,
+          "runningImageId": "sha256:a8a65ef2541b89e45806e3e562903cc44f343d831d98972514b267861111e0aa",
+          "intendedImageId": "a8a65ef2541b89e45806e3e562903cc44f343d831d98972514b267861111e0aa",
+          "buildInputHash": "a85a87dafb30b6065bda41c2f6d8aba0e99e7d63d1e22dc867b264704e60ed44",
+          "deploymentModel": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+          "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+          "runtimeFreshnessStatus": "FRESH",
+          "freshEvidenceStatus": "PASS"
+        },
+        "domTarget": {
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "expectedSelector": "#el-id-9951-10",
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner",
+          "frameworkGenerated": true,
+          "frameworkComponent": "ELEMENT_PLUS_INPUT",
+          "expectedAccessibilityMechanism": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+          "intendedProperty": "aria-label",
+          "sourceFindingId": "P6-ACCESSIBILITY-BASIC-2B803402",
+          "contextId": "P6-ACCESSIBILITY-BASIC-2B803402-CHECK-1",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "domPropagationStatus": "TARGET_NOT_FOUND",
+        "domPropagation": {
+          "status": "TARGET_NOT_FOUND",
+          "target": {
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "expectedSelector": "#el-id-9951-10",
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "frameworkGenerated": true,
+            "frameworkComponent": "ELEMENT_PLUS_INPUT",
+            "expectedAccessibilityMechanism": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+            "intendedProperty": "aria-label",
+            "sourceFindingId": "P6-ACCESSIBILITY-BASIC-2B803402",
+            "contextId": "P6-ACCESSIBILITY-BASIC-2B803402-CHECK-1",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            }
+          },
+          "actualDomTarget": null,
+          "actualProperty": null,
+          "notes": "expected target selector was not found in replay accessibility evidence"
+        },
+        "singleP6Status": "FAIL",
+        "singleP6Replay": {
+          "status": "FAIL",
+          "replayStatus": "FAIL",
+          "validationFidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true,
+          "freshEvidenceUsed": true,
+          "actualControl": {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-9951-10",
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-9951-10",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-9951-11",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            }
+          ]
+        },
+        "regressionGuard": {
+          "status": "PASS",
+          "route": "/resources",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900
+            }
+          ]
+        },
+        "groupOutcome": "ROLLED_BACK_INEFFECTIVE",
+        "failureReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "rollbackReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH,ROOT_CAUSE_MISIDENTIFIED",
+        "fullP6OutcomeAfterRound": "REPAIR_REQUIRED",
+        "materiallyDifferentFromPrevious": true,
+        "transactionConsistency": "CONSISTENT"
+      },
+      {
+        "round": 1,
+        "repairGroupId": "P6-RG-003",
+        "attempt": 2,
+        "transactionId": "P6-RG-003-attempt-2",
+        "findingIds": [
+          "P6-ACCESSIBILITY-BASIC-2B803402"
+        ],
+        "owner": "frontend/src/components/ui/SearchInput.vue",
+        "frameworkComponent": "ELEMENT_PLUS_INPUT",
+        "strategyId": "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "proofReference": "element-plus-accessible-name-proof:EL_INPUT_ARIA_LABEL_ATTR",
+        "sourceMechanic": "EL_INPUT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_INPUT",
+        "expectedPropagationPath": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+        "patchSignature": "34b110a3be276569a875aad99183c3b5411c95a9de125489c835c437c594b0ae",
+        "semanticPatchSignature": "63d6057095c0982cea2a49272d27886fa1c2ba53ced7961224dcdba00ef8d893",
+        "patchEffect": {
+          "patchClass": "FUNCTIONAL_SOURCE_PATCH",
+          "functional": true,
+          "notes": "relevant source control declaration changed",
+          "changedControls": [
+            {
+              "file": "frontend/src/components/ui/SearchInput.vue",
+              "sourceFrameworkControl": "ELEMENT_PLUS_INPUT",
+              "repairMechanic": "SEARCHINPUT_WRAPPER_EXPLICIT_PROP"
+            }
+          ]
+        },
+        "actualSourceDiff": [
+          {
+            "file": "frontend/src/components/ui/SearchInput.vue",
+            "changed": true,
+            "beforeHash": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+            "afterHash": "e8016bf862394784331475ed33da7ba2d539963babf3dd9d9114b0baafa068fe"
+          }
+        ],
+        "buildStatus": "PASS",
+        "localValidation": {
+          "exitCode": 0,
+          "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.14/frontend",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "docker": {
+          "observationStatus": "OBSERVED",
+          "comparisonStatus": "MATCH",
+          "runningImageMatchesIntended": true,
+          "runningImageId": "sha256:7903b4ebb7d65cdaeba2ac3d90849e1d0e357b075fdc5b4dfaf3db93b99a5f11",
+          "intendedImageId": "7903b4ebb7d65cdaeba2ac3d90849e1d0e357b075fdc5b4dfaf3db93b99a5f11",
+          "buildInputHash": "a85a87dafb30b6065bda41c2f6d8aba0e99e7d63d1e22dc867b264704e60ed44",
+          "deploymentModel": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+          "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+          "runtimeFreshnessStatus": "FRESH",
+          "freshEvidenceStatus": "PASS"
+        },
+        "domTarget": {
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "expectedSelector": "#el-id-9951-10",
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner",
+          "frameworkGenerated": true,
+          "frameworkComponent": "ELEMENT_PLUS_INPUT",
+          "expectedAccessibilityMechanism": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+          "intendedProperty": "aria-label",
+          "sourceFindingId": "P6-ACCESSIBILITY-BASIC-2B803402",
+          "contextId": "P6-ACCESSIBILITY-BASIC-2B803402-CHECK-1",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "domPropagationStatus": "TARGET_NOT_FOUND",
+        "domPropagation": {
+          "status": "TARGET_NOT_FOUND",
+          "target": {
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "expectedSelector": "#el-id-9951-10",
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "frameworkGenerated": true,
+            "frameworkComponent": "ELEMENT_PLUS_INPUT",
+            "expectedAccessibilityMechanism": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+            "intendedProperty": "aria-label",
+            "sourceFindingId": "P6-ACCESSIBILITY-BASIC-2B803402",
+            "contextId": "P6-ACCESSIBILITY-BASIC-2B803402-CHECK-1",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            }
+          },
+          "actualDomTarget": null,
+          "actualProperty": null,
+          "notes": "expected target selector was not found in replay accessibility evidence"
+        },
+        "singleP6Status": "FAIL",
+        "singleP6Replay": {
+          "status": "FAIL",
+          "replayStatus": "FAIL",
+          "validationFidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true,
+          "freshEvidenceUsed": true,
+          "actualControl": {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-9951-10",
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-9951-10",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-9951-11",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            }
+          ]
+        },
+        "regressionGuard": {
+          "status": "PASS",
+          "route": "/resources",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900
+            }
+          ]
+        },
+        "groupOutcome": "ROLLED_BACK_INEFFECTIVE",
+        "failureReason": "ROOT_CAUSE_MISIDENTIFIED",
+        "rollbackReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH,ROOT_CAUSE_MISIDENTIFIED",
+        "fullP6OutcomeAfterRound": "REPAIR_REQUIRED",
+        "materiallyDifferentFromPrevious": false,
+        "transactionConsistency": "CONSISTENT"
+      },
+      {
+        "round": 2,
+        "repairGroupId": "P6-RG-002",
+        "attempt": 1,
+        "transactionId": "P6-RG-002-attempt-1",
+        "findingIds": [
+          "P6-ACCESSIBILITY-BASIC-7C4EC973"
+        ],
+        "owner": "frontend/src/components/ui/SearchInput.vue",
+        "frameworkComponent": "ELEMENT_PLUS_INPUT",
+        "strategyId": "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "proofReference": "element-plus-accessible-name-proof:EL_INPUT_ARIA_LABEL_ATTR",
+        "sourceMechanic": "EL_INPUT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_INPUT",
+        "expectedPropagationPath": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+        "patchSignature": "34b110a3be276569a875aad99183c3b5411c95a9de125489c835c437c594b0ae",
+        "semanticPatchSignature": "c7b05ba7680d0a5a0c6212c96de7df23a2e746e9f5afcc0f2dd6998335489813",
+        "patchEffect": {
+          "patchClass": "FUNCTIONAL_SOURCE_PATCH",
+          "functional": true,
+          "notes": "relevant source control declaration changed",
+          "changedControls": [
+            {
+              "file": "frontend/src/components/ui/SearchInput.vue",
+              "sourceFrameworkControl": "ELEMENT_PLUS_INPUT",
+              "repairMechanic": "SEARCHINPUT_WRAPPER_EXPLICIT_PROP"
+            }
+          ]
+        },
+        "actualSourceDiff": [
+          {
+            "file": "frontend/src/components/ui/SearchInput.vue",
+            "changed": true,
+            "beforeHash": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+            "afterHash": "e8016bf862394784331475ed33da7ba2d539963babf3dd9d9114b0baafa068fe"
+          }
+        ],
+        "buildStatus": "PASS",
+        "localValidation": {
+          "exitCode": 0,
+          "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.14/frontend",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "docker": {
+          "observationStatus": "OBSERVED",
+          "comparisonStatus": "MATCH",
+          "runningImageMatchesIntended": true,
+          "runningImageId": "sha256:6e3a7d43dc01847c5f9571004fb25d8c773ce6f2516f6c99729891c83f6bc832",
+          "intendedImageId": "6e3a7d43dc01847c5f9571004fb25d8c773ce6f2516f6c99729891c83f6bc832",
+          "buildInputHash": "a85a87dafb30b6065bda41c2f6d8aba0e99e7d63d1e22dc867b264704e60ed44",
+          "deploymentModel": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+          "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+          "runtimeFreshnessStatus": "FRESH",
+          "freshEvidenceStatus": "PASS"
+        },
+        "domTarget": {
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "expectedSelector": "#el-id-6265-10",
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner",
+          "frameworkGenerated": true,
+          "frameworkComponent": "ELEMENT_PLUS_INPUT",
+          "expectedAccessibilityMechanism": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+          "intendedProperty": "aria-label",
+          "sourceFindingId": "P6-ACCESSIBILITY-BASIC-7C4EC973",
+          "contextId": "P6-ACCESSIBILITY-BASIC-7C4EC973-CHECK-1",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "domPropagationStatus": "TARGET_NOT_FOUND",
+        "domPropagation": {
+          "status": "TARGET_NOT_FOUND",
+          "target": {
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "expectedSelector": "#el-id-6265-10",
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "frameworkGenerated": true,
+            "frameworkComponent": "ELEMENT_PLUS_INPUT",
+            "expectedAccessibilityMechanism": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+            "intendedProperty": "aria-label",
+            "sourceFindingId": "P6-ACCESSIBILITY-BASIC-7C4EC973",
+            "contextId": "P6-ACCESSIBILITY-BASIC-7C4EC973-CHECK-1",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            }
+          },
+          "actualDomTarget": null,
+          "actualProperty": null,
+          "notes": "expected target selector was not found in replay accessibility evidence"
+        },
+        "singleP6Status": "FAIL",
+        "singleP6Replay": {
+          "status": "FAIL",
+          "replayStatus": "FAIL",
+          "validationFidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true,
+          "freshEvidenceUsed": true,
+          "actualControl": {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-6265-10",
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-6265-10",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-6265-11",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            }
+          ]
+        },
+        "regressionGuard": {
+          "status": "PASS",
+          "route": "/resources",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900
+            }
+          ]
+        },
+        "groupOutcome": "ROLLED_BACK_INEFFECTIVE",
+        "failureReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "rollbackReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH,ROOT_CAUSE_MISIDENTIFIED",
+        "fullP6OutcomeAfterRound": "REPAIR_REQUIRED",
+        "materiallyDifferentFromPrevious": true,
+        "transactionConsistency": "CONSISTENT"
+      },
+      {
+        "round": 2,
+        "repairGroupId": "P6-RG-002",
+        "attempt": 2,
+        "transactionId": "P6-RG-002-attempt-2",
+        "findingIds": [
+          "P6-ACCESSIBILITY-BASIC-7C4EC973"
+        ],
+        "owner": "frontend/src/components/ui/SearchInput.vue",
+        "frameworkComponent": "ELEMENT_PLUS_INPUT",
+        "strategyId": "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "proofReference": "element-plus-accessible-name-proof:EL_INPUT_ARIA_LABEL_ATTR",
+        "sourceMechanic": "EL_INPUT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_INPUT",
+        "expectedPropagationPath": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+        "patchSignature": "34b110a3be276569a875aad99183c3b5411c95a9de125489c835c437c594b0ae",
+        "semanticPatchSignature": "c7b05ba7680d0a5a0c6212c96de7df23a2e746e9f5afcc0f2dd6998335489813",
+        "patchEffect": {
+          "patchClass": "FUNCTIONAL_SOURCE_PATCH",
+          "functional": true,
+          "notes": "relevant source control declaration changed",
+          "changedControls": [
+            {
+              "file": "frontend/src/components/ui/SearchInput.vue",
+              "sourceFrameworkControl": "ELEMENT_PLUS_INPUT",
+              "repairMechanic": "SEARCHINPUT_WRAPPER_EXPLICIT_PROP"
+            }
+          ]
+        },
+        "actualSourceDiff": [
+          {
+            "file": "frontend/src/components/ui/SearchInput.vue",
+            "changed": true,
+            "beforeHash": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+            "afterHash": "e8016bf862394784331475ed33da7ba2d539963babf3dd9d9114b0baafa068fe"
+          }
+        ],
+        "buildStatus": "PASS",
+        "localValidation": {
+          "exitCode": 0,
+          "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.14/frontend",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "docker": {
+          "observationStatus": "OBSERVED",
+          "comparisonStatus": "MATCH",
+          "runningImageMatchesIntended": true,
+          "runningImageId": "sha256:ada9f621a1e91cfc1dd0f2b1bd535476f63c8efb822d4b696a7b26e273722dc9",
+          "intendedImageId": "ada9f621a1e91cfc1dd0f2b1bd535476f63c8efb822d4b696a7b26e273722dc9",
+          "buildInputHash": "a85a87dafb30b6065bda41c2f6d8aba0e99e7d63d1e22dc867b264704e60ed44",
+          "deploymentModel": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+          "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+          "runtimeFreshnessStatus": "FRESH",
+          "freshEvidenceStatus": "PASS"
+        },
+        "domTarget": {
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "expectedSelector": "#el-id-6265-10",
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner",
+          "frameworkGenerated": true,
+          "frameworkComponent": "ELEMENT_PLUS_INPUT",
+          "expectedAccessibilityMechanism": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+          "intendedProperty": "aria-label",
+          "sourceFindingId": "P6-ACCESSIBILITY-BASIC-7C4EC973",
+          "contextId": "P6-ACCESSIBILITY-BASIC-7C4EC973-CHECK-1",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "domPropagationStatus": "TARGET_NOT_FOUND",
+        "domPropagation": {
+          "status": "TARGET_NOT_FOUND",
+          "target": {
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "expectedSelector": "#el-id-6265-10",
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "frameworkGenerated": true,
+            "frameworkComponent": "ELEMENT_PLUS_INPUT",
+            "expectedAccessibilityMechanism": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+            "intendedProperty": "aria-label",
+            "sourceFindingId": "P6-ACCESSIBILITY-BASIC-7C4EC973",
+            "contextId": "P6-ACCESSIBILITY-BASIC-7C4EC973-CHECK-1",
+            "route": "/resources",
+            "role": "OWNER",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            }
+          },
+          "actualDomTarget": null,
+          "actualProperty": null,
+          "notes": "expected target selector was not found in replay accessibility evidence"
+        },
+        "singleP6Status": "FAIL",
+        "singleP6Replay": {
+          "status": "FAIL",
+          "replayStatus": "FAIL",
+          "validationFidelity": "EXACT_CHECK_REPLAY",
+          "contextMatched": true,
+          "freshEvidenceUsed": true,
+          "actualControl": {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-6265-10",
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "missingControlNames": [
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-6265-10",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-6265-11",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": ""
+            }
+          ]
+        },
+        "regressionGuard": {
+          "status": "PASS",
+          "route": "/resources",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900
+            }
+          ]
+        },
+        "groupOutcome": "ROLLED_BACK_INEFFECTIVE",
+        "failureReason": "ROOT_CAUSE_MISIDENTIFIED",
+        "rollbackReason": "PATCH_DID_NOT_AFFECT_RENDERED_PATH,ROOT_CAUSE_MISIDENTIFIED",
+        "fullP6OutcomeAfterRound": "REPAIR_REQUIRED",
+        "materiallyDifferentFromPrevious": false,
+        "transactionConsistency": "CONSISTENT"
+      }
+    ]
+  },
+  "exactPatches": {
+    "RESOURCES_SEARCH_TEXT_INPUT": {
+      "file": "frontend/src/components/ui/SearchInput.vue",
+      "controlType": "ELEMENT_PLUS_INPUT",
+      "label": "Search resources",
+      "beforeHash": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+      "afterHash": "e8016bf862394784331475ed33da7ba2d539963babf3dd9d9114b0baafa068fe",
+      "unifiedDiff": "--- before/frontend/src/components/ui/SearchInput.vue\n+++ patched/frontend/src/components/ui/SearchInput.vue\n@@ -1,8 +1,8 @@\n <script setup lang=\"ts\">\n import { t } from '../../locales'\n-defineProps<{ modelValue: string; placeholder?: string }>()\n+defineProps<{ modelValue: string; placeholder?: string; ariaLabel?: string }>()\n defineEmits<{ 'update:modelValue': [value: string]; search: [] }>()\n </script>\n <template>\n-  <el-input :model-value=\"modelValue\" :placeholder=\"placeholder || t('actions.search')\" clearable @update:model-value=\"$emit('update:modelValue', String($event))\" @keyup.enter=\"$emit('search')\" />\n+  <el-input :aria-label=\"ariaLabel || 'Search resources'\" :model-value=\"modelValue\" :placeholder=\"placeholder || t('actions.search')\" clearable @update:model-value=\"$emit('update:modelValue', String($event))\" @keyup.enter=\"$emit('search')\" />\n </template>\n"
+    },
+    "RESOURCES_FILTER_SELECT_INPUT": {
+      "file": "frontend/src/components/ui/FilterBar.vue",
+      "controlType": "ELEMENT_PLUS_SELECT",
+      "label": "Filter resources",
+      "beforeHash": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+      "afterHash": "1fb9873b8c7fd1c397ed49a19819181d3ac4f13dcebfafabb5c6a2d52a933862",
+      "unifiedDiff": "--- before/frontend/src/components/ui/FilterBar.vue\n+++ patched/frontend/src/components/ui/FilterBar.vue\n@@ -8,7 +8,7 @@\n <template>\n   <div class=\"filter-bar\">\n     <SearchInput :model-value=\"search\" @update:model-value=\"$emit('update:search', $event)\" @search=\"$emit('apply')\" />\n-    <el-select :model-value=\"category\" :placeholder=\"term('category')\" clearable @update:model-value=\"$emit('update:category', String($event || ''))\">\n+    <el-select aria-label=\"Filter resources\" :model-value=\"category\" :placeholder=\"term('category')\" clearable @update:model-value=\"$emit('update:category', String($event || ''))\">\n       <el-option :label=\"term('catalog')\" value=\"Equipment\" />\n       <el-option :label=\"t('admin.media')\" value=\"Venue\" />\n       <el-option :label=\"term('reservation')\" value=\"Service\" />\n"
+    }
+  },
+  "sourceTrace": {
+    "SearchInput.vue": "FilterBar line 10 renders <SearchInput>; SearchInput line 7 renders <el-input>. V1.14 patch added ariaLabel prop and :aria-label on <el-input>, but replay still saw input.el-input__inner/#el-id-* with empty ariaLabel/accessibility fields.",
+    "FilterBar.vue": "FilterBar line 11 owns <el-select>. V1.14 patch added aria-label=\"Filter resources\" to that tag, but replay still saw input.el-select__input/#el-id-* with empty ariaLabel/accessibility fields.",
+    "EntityMediaEditor.vue": "Upload repair lines 104-131 imperatively labels the generated input[type=file].el-upload__input inside a scoped root; lines 146-161 wrap the owned upload component. Replay verified the target no longer appeared in missingControlNames."
+  },
+  "hardDiagnosticGateQuestions": [
+    {
+      "question": "Was P7 V1.14 modified?",
+      "answer": "NO"
+    },
+    {
+      "question": "Was P6 V1.1 modified?",
+      "answer": "NO"
+    },
+    {
+      "question": "Was Orchestrator V1.0 modified?",
+      "answer": "NO"
+    },
+    {
+      "question": "Were customer functional sources changed during this diagnostic?",
+      "answer": "NO"
+    },
+    {
+      "question": "Were extra repair rounds executed?",
+      "answer": "NO"
+    },
+    {
+      "question": "Were extra full acceptance runs executed?",
+      "answer": "NO"
+    },
+    {
+      "question": "Did Docker/runtime freshness explain the failures?",
+      "answer": "NO; all observed post-patch runtime checks were FRESH and running image observations matched intended images."
+    },
+    {
+      "question": "What is the first Search divergence from Upload?",
+      "answer": "DOM_PROPAGATION: Search source/build/runtime passed, but native input remained unnamed in exact P6 replay."
+    },
+    {
+      "question": "What is the first Select divergence from Upload?",
+      "answer": "DOM_PROPAGATION: Select source/build/runtime passed, but internal select input remained unnamed in exact P6 replay."
+    },
+    {
+      "question": "Did Search round 2 differ materially from round 1?",
+      "answer": "NO; same patchSignature 34b110a3be276569a875aad99183c3b5411c95a9de125489c835c437c594b0ae."
+    },
+    {
+      "question": "Did Select round 2 differ materially from round 1?",
+      "answer": "NO; same patchSignature 43a9b4e2c9bc9c535d2f6a2a0082a1254d1cc83ebce76e44d4eed8911a70ccb7."
+    },
+    {
+      "question": "Did Search accessibility semantic reach the native input?",
+      "answer": "NO; P6 replay actualControl ariaLabel/accessibility fields stayed empty."
+    },
+    {
+      "question": "Did Select accessibility semantic reach the P6 target?",
+      "answer": "NO; P6 replay actualControl ariaLabel/accessibility fields stayed empty."
+    },
+    {
+      "question": "Does the original ElSelect proof target match V1.14 P6 target?",
+      "answer": "PARTIAL; both concern generated input.el-select__input, but V1.14 P6 targets dynamic #el-id-* controls and evidence lacks a matching proof target id."
+    },
+    {
+      "question": "Was owner selection globally wrong?",
+      "answer": "NO; Search owner was partial/shared-wrapper, Select owner was direct, Upload owner was correct."
+    },
+    {
+      "question": "Was strategy selection unproven?",
+      "answer": "NO; all three selected Element Plus strategies recorded PROVEN."
+    },
+    {
+      "question": "Was source patch generation non-functional?",
+      "answer": "NO; patchEffect was FUNCTIONAL_SOURCE_PATCH for all attempts."
+    },
+    {
+      "question": "Was local build failing?",
+      "answer": "NO; npm run build exitCode 0 for all attempts."
+    },
+    {
+      "question": "Were failures correctly rolled back?",
+      "answer": "YES; Search and Select were ROLLED_BACK_INEFFECTIVE and final source contains only the kept Upload repair."
+    },
+    {
+      "question": "What is the recommended next action?",
+      "answer": "B: implement a bounded P7 V1.15 proof/runtime strategy correction for Element Plus Input/Select propagation or P6 target interpretation before attempting further repairs."
+    }
+  ],
+  "verdict": "V1.14 was transactionally consistent and correctly refused to keep ineffective Search/Select repairs. The remaining gap is the proven-strategy-to-customer-runtime DOM propagation contract for Element Plus Input/Select, not Docker freshness, build provenance, or rollback."
+}

@@ -1,0 +1,144 @@
+runId: pet-clinic-final-p7-v1.11-acceptance
+acceptanceStatus: FAILED
+generatedAt: "2026-08-27T08:54:15Z"
+frameworkSource: /Users/liuchenghan/Desktop/canonical-business-template
+freshEndToEndCustomerTarget: YES
+customerProject: /Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.11
+deliveryProject: /Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.11-delivery
+requirementsInput: /Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-final-p7-v1.10-acceptance/input/pet-clinic-materialization-v1-raw-requirements.md
+phaseVersions:
+  P1: 1
+  P2: 1.1
+  P3: 1.1
+  P4: 1.7
+  P5: 1.1
+  P6: 1.1
+  P7: 1.11
+  P8: 1.0
+phaseStatuses:
+  P1: PASS
+  P2: PASS
+  P3: PASS
+  P4: PASS
+  P5-round-0: PASS
+  P6-round-0: REPAIR_REQUIRED
+  P7-round-1: PARTIAL
+  P5-round-1: PASS
+  P6-round-1: REPAIR_REQUIRED
+  P7-round-2: PARTIAL
+  P5-round-2: PASS
+  P6-round-2: REPAIR_REQUIRED
+phaseInvoked:
+  P1: "True"
+  P2: "True"
+  P3: "True"
+  P4: "True"
+  P5: "True"
+  P6: "True"
+  P7: "True"
+  P8: "False"
+orchestratorVersion: 1.0
+p6Version: 1.1
+p7Version: 1.11
+p8Version: 1.0
+repairRoundsExecuted: 2
+maxRepairRounds: 2
+thirdRepairRoundExecuted: NO
+repairBudgetExhausted: "True"
+finalP5Status: PASS
+finalP6Status: REPAIR_REQUIRED
+finalP6Findings: 2
+p8Invoked: NO
+p8OverallStatus: NOT_RUN
+finalDeliveryArchive: NONE
+remainingFindings:
+  - findingId: P6-ACCESSIBILITY-BASIC-854982B3
+    logicalElement: ACCOUNT_PET_UPLOAD_INPUT
+    route: /account
+    selector: "input.el-upload__input[type=file]"
+    severity: LOW
+    repairScope: CUSTOMER_CODE
+    title: Control is missing an accessible name
+  - findingId: P6-ACCESSIBILITY-BASIC-26B842DB
+    logicalElement: RESOURCES_SEARCH_TEXT_INPUT
+    route: /resources
+    selector: "#el-id-6496-10"
+    severity: LOW
+    repairScope: CUSTOMER_CODE
+    title: Control is missing an accessible name
+p7Aggregates:
+  provenElementPlusStrategiesSelected: 5
+  speculativeElementPlusAccessibilityStrategiesSelected: 0
+  uploadPatchBuildTypeError: NO
+  runtimeFreshnessChecks: 5
+  runtimeFreshnessPassed: 0
+  runtimeFreshnessFailed: 5
+  runtimeRefreshAttempts: 5
+  runtimeRefreshSuccesses: 5
+  staleRuntimeDetections: 5
+  domPropagationChecks: 5
+  domPropagationVerified: 0
+  domPropagationNotPropagated: 0
+  domPropagationBlocked: 5
+  functionalSourcePatchAloneAuthorizedKeep: 0
+  buildPassAloneAuthorizedKeep: 0
+  staleRuntimeEvidenceAuthorizedKeep: 0
+  unsafeIneffectivePatchesKept: 0
+  falsePositiveLocalEffectivenessPredictions: 0
+  trueRegressionsCausedByP7: 0
+  historicalEvidenceUsedAsPostPatchActual: 0
+  diagnosticOnlySamplesUsedToAuthorizeKeep: 0
+  staleRuntimeEvidenceUsedToAuthorizeKeep: 0
+  frameworkChangesByP7: 0
+  upstreamArtifactChangesByP7: 0
+  customerFilesChangedKeptByP7: 0
+  manualBypass: 0
+  giantFallbackCount: 0
+logicalElementFinalStatus:
+  ACCOUNT_PET_UPLOAD_INPUT: STILL_OPEN
+  RESOURCES_SEARCH_TEXT_INPUT: STILL_OPEN
+  RESOURCES_FILTER_SELECT_INPUT: RESOLVED
+fixedTruths:
+  freshBrowserAloneProvesFreshApplicationBundle: NO
+  patchedSourceHashAloneProvesFreshRuntime: NO
+  buildPassAloneProvesFreshRuntime: NO
+  unsafeGlobalFileInputQueryUsed: NO
+  frameworkChangesDuringAcceptance: 0
+  customerManualFunctionalPatches: 0
+  manualBypass: 0
+  giantBespokeImplementationPromptFallbackCount: 0
+validation:
+  backendTests:
+    status: PASS
+    testFiles: 15
+    tests: 40
+    failures: 0
+    errors: 0
+    skipped: 0
+  backendPackage: "PASS (P4 BUILD_BACKEND: mvn package; jar present)"
+  frontendBuild: "PASS (P4 BUILD_FRONTEND and P7 refresh builds: npm run build)"
+  docker: "HEALTHY: mysql healthy, backend healthy, frontend running on :8094"
+  browserQa: "REPAIR_REQUIRED (P6 round 2: 2 low accessibility findings; console/network findings 0)"
+  consoleNetworkQa: PASS for console/network categories in P6 summary
+  persistence: NOT_APPLICABLE/NOT_REACHED for P8 delivery persistence because workflow stopped before delivery
+materialImprovement:
+  uploadTypeIntegration: PARTIAL
+  runtimeFreshness: PARTIAL
+  endToEnd: NO
+frameworkExecutableHashesAfter:
+  requirement-workflow/orchestrator/workflow_orchestrator.py: c5f61e45e1c011f162a67b947dadde8c68663485f99964adc1986c06289ad09a
+  requirement-workflow/compiler/requirement_compiler.py: 5ab5f1ec9f59b1c2b44858c931d1b5c07e8a52c2cb5586d517fcffe136b534be
+  requirement-workflow/mapper/canonical_mapper.py: 41c15adb44d2cd68af7abd972d85d004ed0b72538392b0ee69266d7b37eaa444
+  requirement-workflow/planner/product_planner.py: 60eb7145c96bd9eca3211c7a058ae9df6e9e69f5971a70ec0ada070dd1686870
+  requirement-workflow/executor/conversion_executor.py: 0ead6fb8ce8575ef250b8dbb966c549cd58a4d84b7d46513624f476fe5e557b2
+  requirement-workflow/validator/validation_agent.py: 85a73bffc640d81b792bc31a12d166b23b7d3fc11cda91a9430047fff8d26428
+  requirement-workflow/visual-validator/visual_qa_agent.py: 5f47e03ff595228a214a58181cbc66648bea47358c465a6622aef1ace7ee3950
+  requirement-workflow/repair/repair_agent.py: 87561173aea438d018554efd3f547f90178c469cad5229704c12c276622c5553
+  requirement-workflow/delivery/delivery_agent.py: de821f9d91a39e1623d84c440a9931542cb9b5a5b20a1c8938ba12b329725ea6
+frameworkChangesDuringAcceptance: 0
+customerManualFunctionalPatches: 0
+manualBypass: 0
+giantBespokeImplementationPromptFallbackCount: 0
+recommendedNextAction: B HARDEN_P7_RUNTIME_DEPLOYMENT_MODEL
+finalWorkflowStatus: REPAIR_REQUIRED
+acceptanceConclusion: P7 V1.11 final end-to-end acceptance did not converge within the frozen two-round cap because final P6 remained REPAIR_REQUIRED.

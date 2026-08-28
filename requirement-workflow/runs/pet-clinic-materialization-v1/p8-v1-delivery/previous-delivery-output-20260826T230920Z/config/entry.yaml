@@ -1,0 +1,22 @@
+{
+  "rootBehavior": "LOGIN_FIRST",
+  "anonymousAccess": "LOGIN",
+  "postLogin": [
+    {
+      "role": "OWNER",
+      "landing": "ACCOUNT_CENTER"
+    },
+    {
+      "role": "VET",
+      "landing": "PERSONAL_WORKSPACE"
+    },
+    {
+      "role": "RECEPTION",
+      "landing": "OPERATIONAL"
+    },
+    {
+      "role": "ADMIN",
+      "landing": "EXECUTIVE"
+    }
+  ]
+}

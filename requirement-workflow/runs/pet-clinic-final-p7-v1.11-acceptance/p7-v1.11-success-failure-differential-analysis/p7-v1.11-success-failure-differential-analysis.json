@@ -1,0 +1,718 @@
+{
+  "runId": "pet-clinic-final-p7-v1.11-acceptance",
+  "mode": "READ_ONLY",
+  "generatedAt": "2026-08-27T09:09:02Z",
+  "selectSuccessControl": {
+    "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+    "status": "RESOLVED_IN_FINAL_P6_RUNTIME_ONLY",
+    "successMechanism": "TRANSACTIONAL_RUNTIME_STATE_DRIFT_LEFT_SELECT_PATCHED_BUNDLE_SERVED",
+    "whySelectSucceeded": "The final/full P6 browser runtime loaded a bundle containing the select aria-label semantic patch, so the select missing-name finding disappeared. P7 did not keep the patch in source; final source is rolled back to d18153 and lacks aria-label.",
+    "exactSourceDiff": "<el-select ...> gained aria-label=\"Filter resources\" in the P7 attempted patch; final source no longer contains it.",
+    "generatedDomState": "No final P6 sample captured the select node. Served bundle VNode contains W(i,{\"aria-label\":\"Filter resources\", ...}); V1.10 proof showed native input.el-select__input role=combobox aria-label=\"Filter resources\". Direct final DOM capture unavailable.",
+    "resolvedRound": "Full P6 round 2; P7 round 2 still marked group ROLLED_BACK_UNVERIFIABLE.",
+    "p7KeptLocallyBeforeFullP6": "NO",
+    "localReplayAndFullP6Agreed": "NO; P7 local replay was NOT_REPLAYABLE/blocked by runtime freshness, full P6 no longer reported select."
+  },
+  "searchFailureAnalysis": {
+    "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+    "firstDivergenceStage": "RUNTIME_REFRESH/SERVED_ASSET",
+    "primaryRootCause": "TRANSACTIONAL_RUNTIME_STATE_DRIFT",
+    "secondaryRootCause": "RUNTIME_ASSET_FRESHNESS_GAP",
+    "wrapperSemantics": {
+      "finalDefineProps": "defineProps<{ modelValue: string; placeholder?: string }>()",
+      "withDefaults": "ABSENT",
+      "defineOptions": "ABSENT",
+      "inheritAttrs": "DEFAULT_TRUE_NOT_EXPLICIT",
+      "useAttrs": "ABSENT",
+      "vBind": "ABSENT",
+      "ariaLabelPropDeclaration": "ABSENT_IN_FINAL_SOURCE_AND_SERVED_RUNTIME",
+      "actualElInputBinding": "ABSENT_IN_FINAL_SOURCE_AND_SERVED_RUNTIME",
+      "parentCallSiteBinding": "ABSENT; <SearchInput :model-value=\"search\" ... /> passes no ariaLabel"
+    },
+    "accessibilityValueTrace": {
+      "FilterBar call site": "ABSENT in final source and served DoUM bundle",
+      "SearchInput props/attrs": "ABSENT in final source and served DoUM bundle; PRESENT only in attempted SearchInput patch hash e8016b",
+      "SearchInput compiled VNode": "ABSENT in served DoUM bundle; UNKNOWN for discarded DQPeo dist beyond P7 build identity",
+      "ElInput props": "ABSENT in served DoUM bundle",
+      "generated native input": "ABSENT; final P6 #el-id-6496-10 accessibleName/ariaLabel/title/associatedLabel/visibleText empty"
+    },
+    "classification": "TRANSACTIONAL_RUNTIME_STATE_DRIFT"
+  },
+  "uploadFailureAnalysis": {
+    "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+    "firstDivergenceStage": "DIST_ASSET/SERVED_ASSET",
+    "primaryRootCause": "TRANSACTIONAL_RUNTIME_STATE_DRIFT",
+    "secondaryRootCause": "RUNTIME_ASSET_FRESHNESS_GAP",
+    "v110TypeErrorResolvedInV111": "YES",
+    "v110BuildResult": "FAIL under vue-tsc TS2345 Element | ComponentPublicInstance | null not assignable to Element | null",
+    "v111BuildResult": "PASS; npm run build exitCode 0 in both rounds for EntityMediaEditor upload patch",
+    "vueTscResult": "PASS as part of npm run build",
+    "templateRefCallbackType": "V1.11 helper accepts value: unknown",
+    "narrowingLogic": "p7UploadScopeRoot(value: unknown) returns HTMLElement for native value or narrows object.$el to HTMLElement",
+    "runtimeOwnershipScopedImplementation": {
+      "callbackRefExecutes": "NO in served/final runtime; p7RegisterUploadScope not present in served DoUM bundle",
+      "ownedRootResolves": "NO in served/final runtime; helper absent",
+      "$elNarrowingResolves": "NOT_EXECUTED in served/final runtime",
+      "generatedFileInputExists": "YES; P6 final sample sees input.el-upload__input[type=file]",
+      "queryScopedToCorrectRoot": "NOT_EXECUTED in served/final runtime; intended patch uses scoped root, not document.querySelector",
+      "accessibilityAssignmentExecutes": "NO in served/final runtime",
+      "elementPlusReplacement": "UNKNOWN for patched bundle because it was not served/observed",
+      "labelLifecycle": "NEVER_APPLIED in served/final runtime; patched lifecycle not observable"
+    },
+    "classification": "TRANSACTIONAL_RUNTIME_STATE_DRIFT"
+  },
+  "lineages": {
+    "ACCOUNT_PET_UPLOAD_INPUT": [
+      {
+        "round": 1,
+        "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+        "repairGroupId": "P6-RG-001",
+        "sourceOwner": "frontend/src/components/ui/EntityMediaEditor.vue",
+        "frameworkComponent": "ELEMENT_PLUS_UPLOAD",
+        "strategyId": "ELEMENT_PLUS_UPLOAD_FILE_INPUT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "sourceMechanic": "EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA",
+        "patchClassification": "FUNCTIONAL_SOURCE_PATCH",
+        "semanticPatchSignature": "9099df390130c77b7fc2edc0eded34f768a79b60fb35a04bc171db688596b050",
+        "buildStatus": "PASS",
+        "runtimeRefreshAction": "PASS",
+        "runtimeFreshnessStatus": "STALE_RUNTIME_HTML",
+        "distAssetIdentity": {
+          "status": "PASS",
+          "entryScripts": [
+            "/assets/index-Cj92kk3G.js"
+          ],
+          "assetHashes": [
+            "883b3c7f9cb3d0b0adc2e1c54189b7a71cb8da36c65b8874b8e29f8d0f62b45d"
+          ]
+        },
+        "servedAssetIdentity": {
+          "status": "UNVERIFIABLE",
+          "entryScripts": [],
+          "assetHashes": [],
+          "notes": "[Errno 54] Connection reset by peer"
+        },
+        "servedAssetIdentityBeforeRefresh": {
+          "status": "PASS",
+          "entryScripts": [
+            "/assets/index-BOaW6a17.js"
+          ],
+          "assetHashes": [
+            "d068ac1fb9d580bc5652c607f0e079024232e4785ea6c8430f8f26fba527a147"
+          ]
+        },
+        "browserLoadedAssetIdentity": "NOT_REPLAYED_BY_P7; full P6 browser samples recorded separately",
+        "domTarget": "input.el-upload__input[type=file]",
+        "domPropagationStatus": "BLOCKED_ENVIRONMENT",
+        "singleP6CheckStatus": "RUNTIME_FRESHNESS_FAILED",
+        "regressionGuardStatus": "PASS",
+        "groupOutcome": "ROLLED_BACK_UNVERIFIABLE",
+        "fullP6RevalidationStatus": "REPAIR_REQUIRED"
+      },
+      {
+        "round": 2,
+        "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+        "repairGroupId": "P6-RG-001",
+        "sourceOwner": "frontend/src/components/ui/EntityMediaEditor.vue",
+        "frameworkComponent": "ELEMENT_PLUS_UPLOAD",
+        "strategyId": "ELEMENT_PLUS_UPLOAD_FILE_INPUT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "sourceMechanic": "EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA",
+        "patchClassification": "FUNCTIONAL_SOURCE_PATCH",
+        "semanticPatchSignature": "9099df390130c77b7fc2edc0eded34f768a79b60fb35a04bc171db688596b050",
+        "buildStatus": "PASS",
+        "runtimeRefreshAction": "PASS",
+        "runtimeFreshnessStatus": "STALE_RUNTIME_HTML",
+        "distAssetIdentity": {
+          "status": "PASS",
+          "entryScripts": [
+            "/assets/index-Cj92kk3G.js"
+          ],
+          "assetHashes": [
+            "883b3c7f9cb3d0b0adc2e1c54189b7a71cb8da36c65b8874b8e29f8d0f62b45d"
+          ]
+        },
+        "servedAssetIdentity": {
+          "status": "PASS",
+          "entryScripts": [
+            "/assets/index-T3RUUwNb.js"
+          ],
+          "assetHashes": [
+            "7283b3deed548049dcfd874a026dc1024e5135fa51a67f00b59bb82bb8327135"
+          ],
+          "notes": null
+        },
+        "servedAssetIdentityBeforeRefresh": {
+          "status": "PASS",
+          "entryScripts": [
+            "/assets/index-CgI-NFq2.js"
+          ],
+          "assetHashes": [
+            "5a168b7f8c9474ee516945ee7fdec6cda59f54a54a7d6bcc950b455baf2be34b"
+          ]
+        },
+        "browserLoadedAssetIdentity": "NOT_REPLAYED_BY_P7; full P6 browser samples recorded separately",
+        "domTarget": "input.el-upload__input[type=file]",
+        "domPropagationStatus": "BLOCKED_ENVIRONMENT",
+        "singleP6CheckStatus": "RUNTIME_FRESHNESS_FAILED",
+        "regressionGuardStatus": "PASS",
+        "groupOutcome": "ROLLED_BACK_UNVERIFIABLE",
+        "fullP6RevalidationStatus": "REPAIR_REQUIRED"
+      }
+    ],
+    "RESOURCES_FILTER_SELECT_INPUT": [
+      {
+        "round": 1,
+        "findingId": "P6-ACCESSIBILITY-BASIC-60E6CB46",
+        "repairGroupId": "P6-RG-002",
+        "sourceOwner": "frontend/src/components/ui/FilterBar.vue",
+        "frameworkComponent": "ELEMENT_PLUS_SELECT",
+        "strategyId": "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "sourceMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT",
+        "patchClassification": "FUNCTIONAL_SOURCE_PATCH",
+        "semanticPatchSignature": "492e5b07761c9dc7fdb7ad191d376577945077efff7164d91dc14cd43eb94008",
+        "buildStatus": "PASS",
+        "runtimeRefreshAction": "PASS",
+        "runtimeFreshnessStatus": "STALE_RUNTIME_HTML",
+        "distAssetIdentity": {
+          "status": "PASS",
+          "entryScripts": [
+            "/assets/index-BRm6SAMv.js"
+          ],
+          "assetHashes": [
+            "9c420d52fd2f7e7069560aa857fec35aa392abac5327feb32206a2bf64a816ae"
+          ]
+        },
+        "servedAssetIdentity": {
+          "status": "PASS",
+          "entryScripts": [
+            "/assets/index-DoUMwQsS.js"
+          ],
+          "assetHashes": [
+            "5c942831304011eddaeac3d743b78db75bc7b3a57586fdb3d0a2d378839f3ad5"
+          ],
+          "notes": null
+        },
+        "servedAssetIdentityBeforeRefresh": {
+          "status": "PASS",
+          "entryScripts": [
+            "/assets/index-T3RUUwNb.js"
+          ],
+          "assetHashes": [
+            "7283b3deed548049dcfd874a026dc1024e5135fa51a67f00b59bb82bb8327135"
+          ]
+        },
+        "browserLoadedAssetIdentity": "NOT_REPLAYED_BY_P7; full P6 browser samples recorded separately",
+        "domTarget": "#el-id-3532-11",
+        "domPropagationStatus": "BLOCKED_ENVIRONMENT",
+        "singleP6CheckStatus": "RUNTIME_FRESHNESS_FAILED",
+        "regressionGuardStatus": "PASS",
+        "groupOutcome": "ROLLED_BACK_UNVERIFIABLE",
+        "fullP6RevalidationStatus": "REPAIR_REQUIRED"
+      },
+      {
+        "round": 2,
+        "findingId": "P6-ACCESSIBILITY-BASIC-3C6F9E56",
+        "repairGroupId": "P6-RG-002",
+        "sourceOwner": "frontend/src/components/ui/FilterBar.vue",
+        "frameworkComponent": "ELEMENT_PLUS_SELECT",
+        "strategyId": "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "sourceMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT",
+        "patchClassification": "FUNCTIONAL_SOURCE_PATCH",
+        "semanticPatchSignature": "d8ba1917f8a714a223dec2dd506adc4fe91f705083259d14ac9723695643ed1f",
+        "buildStatus": "PASS",
+        "runtimeRefreshAction": "PASS",
+        "runtimeFreshnessStatus": "STALE_RUNTIME_HTML",
+        "distAssetIdentity": {
+          "status": "PASS",
+          "entryScripts": [
+            "/assets/index-BRm6SAMv.js"
+          ],
+          "assetHashes": [
+            "9c420d52fd2f7e7069560aa857fec35aa392abac5327feb32206a2bf64a816ae"
+          ]
+        },
+        "servedAssetIdentity": {
+          "status": "UNVERIFIABLE",
+          "entryScripts": [],
+          "assetHashes": [],
+          "notes": "[Errno 54] Connection reset by peer"
+        },
+        "servedAssetIdentityBeforeRefresh": {
+          "status": "PASS",
+          "entryScripts": [
+            "/assets/index-T3RUUwNb.js"
+          ],
+          "assetHashes": [
+            "7283b3deed548049dcfd874a026dc1024e5135fa51a67f00b59bb82bb8327135"
+          ]
+        },
+        "browserLoadedAssetIdentity": "NOT_REPLAYED_BY_P7; full P6 browser samples recorded separately",
+        "domTarget": "#el-id-4426-11",
+        "domPropagationStatus": "BLOCKED_ENVIRONMENT",
+        "singleP6CheckStatus": "RUNTIME_FRESHNESS_FAILED",
+        "regressionGuardStatus": "PASS",
+        "groupOutcome": "ROLLED_BACK_UNVERIFIABLE",
+        "fullP6RevalidationStatus": "REPAIR_REQUIRED"
+      }
+    ],
+    "RESOURCES_SEARCH_TEXT_INPUT": [
+      {
+        "round": 1,
+        "findingId": "P6-ACCESSIBILITY-BASIC-3F7957C4",
+        "repairGroupId": "P6-RG-003",
+        "sourceOwner": "frontend/src/components/ui/SearchInput.vue",
+        "frameworkComponent": "ELEMENT_PLUS_INPUT",
+        "strategyId": "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME",
+        "proofStatus": "PROVEN",
+        "sourceMechanic": "EL_INPUT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_INPUT",
+        "patchClassification": "FUNCTIONAL_SOURCE_PATCH",
+        "semanticPatchSignature": "57404155294b7057f321ee73806d9353ad08ed062daab2112d6471a4c7c7e4c7",
+        "buildStatus": "PASS",
+        "runtimeRefreshAction": "PASS",
+        "runtimeFreshnessStatus": "STALE_RUNTIME_HTML",
+        "distAssetIdentity": {
+          "status": "PASS",
+          "entryScripts": [
+            "/assets/index-DQPeoKDV.js"
+          ],
+          "assetHashes": [
+            "57d8eed314d4407c976dad6c273e51140fb75a16fab5c10e492a318388493d54"
+          ]
+        },
+        "servedAssetIdentity": {
+          "status": "UNVERIFIABLE",
+          "entryScripts": [],
+          "assetHashes": [],
+          "notes": "[Errno 54] Connection reset by peer"
+        },
+        "servedAssetIdentityBeforeRefresh": {
+          "status": "PASS",
+          "entryScripts": [
+            "/assets/index-DoUMwQsS.js"
+          ],
+          "assetHashes": [
+            "5c942831304011eddaeac3d743b78db75bc7b3a57586fdb3d0a2d378839f3ad5"
+          ]
+        },
+        "browserLoadedAssetIdentity": "NOT_REPLAYED_BY_P7; full P6 browser samples recorded separately",
+        "domTarget": "#el-id-3532-10",
+        "domPropagationStatus": "BLOCKED_ENVIRONMENT",
+        "singleP6CheckStatus": "RUNTIME_FRESHNESS_FAILED",
+        "regressionGuardStatus": "PASS",
+        "groupOutcome": "ROLLED_BACK_UNVERIFIABLE",
+        "fullP6RevalidationStatus": "REPAIR_REQUIRED"
+      }
+    ]
+  },
+  "stageComparison": {
+    "searchVsSelect": [
+      {
+        "stage": "OWNER_SELECTION",
+        "select": "FilterBar.vue owns el-select",
+        "search": "SearchInput.vue owns el-input wrapper; FilterBar call-site delegates",
+        "firstDifference": false
+      },
+      {
+        "stage": "STRATEGY_SELECTION",
+        "select": "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME / PROVEN",
+        "search": "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME / PROVEN",
+        "firstDifference": false
+      },
+      {
+        "stage": "SOURCE_PATCH",
+        "select": "FilterBar.vue changed from d18153 to 1fb987; adds aria-label=\"Filter resources\" to el-select",
+        "search": "SearchInput.vue changed from 9e52f7 to e8016b; adds ariaLabel prop and :aria-label fallback to el-input",
+        "firstDifference": false
+      },
+      {
+        "stage": "SOURCE_EFFECT",
+        "select": "Compiled/served bundle contains el-select aria-label",
+        "search": "Intended source patch not present in final served bundle; FilterBar call-site in served bundle passes no ariaLabel to SearchInput",
+        "firstDifference": false
+      },
+      {
+        "stage": "BUILD",
+        "select": "npm run build PASS; dist /assets/index-BRm6SAMv.js",
+        "search": "npm run build PASS; dist /assets/index-DQPeoKDV.js",
+        "firstDifference": false
+      },
+      {
+        "stage": "DIST_ASSET",
+        "select": "BRm6 dist created with select aria-label semantics",
+        "search": "DQPeo dist created for SearchInput patch, but not retained/served",
+        "firstDifference": false
+      },
+      {
+        "stage": "RUNTIME_REFRESH",
+        "select": "Refresh PASS but P7 freshness marked STALE_RUNTIME_HTML",
+        "search": "Refresh PASS but served asset after refresh UNVERIFIABLE; before refresh was select bundle",
+        "firstDifference": true
+      },
+      {
+        "stage": "SERVED_ASSET",
+        "select": "Served DoUM/BRm6-like bundle contains select aria-label",
+        "search": "Served DoUM bundle does not contain SearchInput ariaLabel binding",
+        "firstDifference": true
+      },
+      {
+        "stage": "BROWSER_LOADED_ASSET",
+        "select": "Full P6 round 2 loaded DoUM bundle",
+        "search": "Same DoUM bundle loaded, but it lacks SearchInput patch",
+        "firstDifference": true
+      },
+      {
+        "stage": "RUNTIME_FRESHNESS",
+        "select": "Strict identity failed though semantic select patch was present",
+        "search": "Strict identity failed and semantic search patch absent",
+        "firstDifference": true
+      },
+      {
+        "stage": "DOM_TARGET_RESOLUTION",
+        "select": "Final P6 did not report select target; not directly captured",
+        "search": "Final P6 resolved #el-id-6496-10 input.el-input__inner",
+        "firstDifference": true
+      },
+      {
+        "stage": "DOM_PROPAGATION",
+        "select": "No final finding; direct DOM capture unavailable",
+        "search": "ariaLabel/title/label/name all empty",
+        "firstDifference": true
+      },
+      {
+        "stage": "P6_SINGLE_CHECK",
+        "select": "P7 local replay not replayable; full P6 later no finding",
+        "search": "P7 local replay not replayable; full P6 still finding",
+        "firstDifference": true
+      },
+      {
+        "stage": "REGRESSION_GUARD",
+        "select": "PASS",
+        "search": "PASS",
+        "firstDifference": false
+      },
+      {
+        "stage": "FULL_P6",
+        "select": "RESOLVED by runtime bundle state, not final source",
+        "search": "STILL_OPEN",
+        "firstDifference": true
+      }
+    ],
+    "uploadVsSelect": [
+      {
+        "stage": "OWNER_SELECTION",
+        "select": "FilterBar owns el-select",
+        "upload": "EntityMediaEditor owns el-upload generated file input through AccountCenter delegation",
+        "firstDifference": false
+      },
+      {
+        "stage": "STRATEGY_SELECTION",
+        "select": "PROVEN el-select aria-label attr",
+        "upload": "PROVEN scoped imperative generated file-input aria",
+        "firstDifference": false
+      },
+      {
+        "stage": "SOURCE_PATCH",
+        "select": "Direct aria-label on el-select",
+        "upload": "Adds p7UploadScopeRoot(value: unknown), p7RegisterUploadScope, nextTick/onUpdated mutation, wrapper div ref",
+        "firstDifference": false
+      },
+      {
+        "stage": "TYPECHECK",
+        "select": "PASS",
+        "upload": "PASS in V1.11; V1.10 TS2345 fixed by unknown + HTMLElement/$el narrowing",
+        "firstDifference": false
+      },
+      {
+        "stage": "BUILD",
+        "select": "PASS BRm6",
+        "upload": "PASS Cj92",
+        "firstDifference": false
+      },
+      {
+        "stage": "DIST_ASSET",
+        "select": "BRm6/DoUM-like runtime contained select semantics",
+        "upload": "Cj92 upload-patch dist created but not served in final/current runtime",
+        "firstDifference": true
+      },
+      {
+        "stage": "RUNTIME_REFRESH",
+        "select": "Eventual running bundle contains select semantic patch despite strict stale status",
+        "upload": "Refresh did not produce served Cj92; final bundle lacks upload helper",
+        "firstDifference": true
+      },
+      {
+        "stage": "SERVED_ASSET",
+        "select": "DoUM served with select aria-label",
+        "upload": "DoUM served without p7RegisterUploadScope/querySelector upload patch",
+        "firstDifference": true
+      },
+      {
+        "stage": "BROWSER_ASSET",
+        "select": "P6 loaded DoUM",
+        "upload": "P6 loaded DoUM without upload helper",
+        "firstDifference": true
+      },
+      {
+        "stage": "RUNTIME_FRESHNESS",
+        "select": "PARTIAL/FALSE_STALE semantic case",
+        "upload": "Correctly not fresh for upload patch",
+        "firstDifference": true
+      },
+      {
+        "stage": "OWNED_ROOT_RESOLUTION",
+        "select": "N/A",
+        "upload": "No callback/helper in served bundle; root resolution did not execute",
+        "firstDifference": true
+      },
+      {
+        "stage": "FILE_INPUT_RESOLUTION",
+        "select": "N/A",
+        "upload": "File input exists in P6 sample, but no patch code queried it",
+        "firstDifference": true
+      },
+      {
+        "stage": "DOM_MUTATION",
+        "select": "Component prop path",
+        "upload": "No mutation code in served bundle; label NEVER_APPLIED",
+        "firstDifference": true
+      },
+      {
+        "stage": "DOM_PROPAGATION",
+        "select": "Select finding absent in final P6",
+        "upload": "File input aria/name fields empty in final P6",
+        "firstDifference": true
+      },
+      {
+        "stage": "P6_SINGLE_CHECK",
+        "select": "Not replayable locally, no final full-P6 finding",
+        "upload": "Not replayable locally, final full-P6 finding remains",
+        "firstDifference": true
+      },
+      {
+        "stage": "FULL_P6",
+        "select": "RESOLVED by runtime bundle state",
+        "upload": "STILL_OPEN",
+        "firstDifference": true
+      }
+    ]
+  },
+  "runtimeFreshnessAnalysis": {
+    "selectRuntimeAssetFresh": "NO by strict hash, PARTIAL semantically because served bundle contains select aria-label while not matching BRm6 hash",
+    "searchRuntimeAssetFresh": "NO",
+    "uploadRuntimeAssetFresh": "NO",
+    "attestationCorrect": "PARTIAL",
+    "attestationExplanation": "V1.11 correctly identified exact asset hash mismatches and stale/unverifiable states. It was incomplete as a semantic control because the select semantic patch appeared in a mismatched served bundle, while search/upload semantic patches did not."
+  },
+  "transactionalRuntimeAnalysis": {
+    "transactionalRuntimeStateDriftDetected": "YES",
+    "sourceRollbackWithoutRuntimeRollbackRedeploy": "YES",
+    "runtimeFromPreviousGroupAttempt": "YES",
+    "groupTransitions": [
+      {
+        "round": 1,
+        "group": "UPLOAD",
+        "dist": "Cj92kk3G",
+        "servedAfter": "UNVERIFIABLE",
+        "sourceRolledBack": "YES",
+        "postRollbackRuntimeRefresh": "NO evidence"
+      },
+      {
+        "round": 1,
+        "group": "SELECT",
+        "dist": "BRm6SAMv",
+        "servedAfter": "DoUMwQsS",
+        "sourceRolledBack": "YES",
+        "postRollbackRuntimeRefresh": "NO evidence; later search starts from DoUM"
+      },
+      {
+        "round": 1,
+        "group": "SEARCH",
+        "dist": "DQPeoKDV",
+        "servedBefore": "DoUMwQsS",
+        "servedAfter": "UNVERIFIABLE",
+        "sourceRolledBack": "YES",
+        "postRollbackRuntimeRefresh": "NO evidence"
+      },
+      {
+        "round": 2,
+        "group": "UPLOAD",
+        "dist": "Cj92kk3G",
+        "servedAfter": "T3RUUwNb",
+        "sourceRolledBack": "YES",
+        "postRollbackRuntimeRefresh": "NO evidence"
+      },
+      {
+        "round": 2,
+        "group": "SELECT",
+        "dist": "BRm6SAMv",
+        "servedAfter": "UNVERIFIABLE during P7; final/current served DoUMwQsS",
+        "sourceRolledBack": "YES",
+        "postRollbackRuntimeRefresh": "NO evidence"
+      }
+    ]
+  },
+  "roundComparison": {
+    "searchRound1VsRound2": "Search was attempted only in round 1; it disappeared in P6 round 1, then reappeared in final P6 round 2 after upload/select processing changed runtime bundle state.",
+    "uploadRound1VsRound2": "Same semantic strategy; V1.11 build passed both times; same freshness failure pattern; final runtime did not contain helper.",
+    "round2TestingCurrentSourcePatch": "NO for final runtime; P7 strict freshness failed and final source/runtime drift remained."
+  },
+  "finalSourceRuntimeConsistency": {
+    "classification": "DRIFT",
+    "finalSourceHashes": {
+      "FilterBar.vue": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+      "SearchInput.vue": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+      "EntityMediaEditor.vue": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0"
+    },
+    "finalLocalDist": {
+      "indexHtmlHash": "f4613edd65e4f493ffecb330a0c15e5de0ad9bd72e54d047befc6886b2feb044",
+      "entryScript": "/assets/index-BRm6SAMv.js",
+      "entryScriptHash": "9c420d52fd2f7e7069560aa857fec35aa392abac5327feb32206a2bf64a816ae"
+    },
+    "finalServedRuntime": {
+      "indexHtmlHash": "393d0e1c6216bb3dfe6a23701d8430793049c0f648818f737c29122490301d48",
+      "entryScript": "/assets/index-DoUMwQsS.js",
+      "entryScriptHash": "5c942831304011eddaeac3d743b78db75bc7b3a57586fdb3d0a2d378839f3ad5"
+    },
+    "explanation": "Final source is original/rolled back, local dist references BRm6 select-patched bundle, and container serves DoUM select-patched bundle. These three states are not identical."
+  },
+  "p6FinalFindings": [
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+      "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+      "route": "/account",
+      "role": "OWNER",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "selector": "input.el-upload__input[type=file]",
+      "actualAccessibleNameFields": {
+        "accessibleName": "",
+        "ariaLabel": "",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "componentHint": "AccountCenterView.vue",
+        "failureReason": "NO_ASSOCIATED_LABEL"
+      }
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-26B842DB",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "route": "/resources",
+      "role": "OWNER",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "selector": "#el-id-6496-10",
+      "actualAccessibleNameFields": {
+        "accessibleName": "",
+        "ariaLabel": "",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "componentHint": "FilterBar.vue",
+        "failureReason": "NO_ASSOCIATED_LABEL"
+      }
+    }
+  ],
+  "p6FindingHistory": [
+    {
+      "round": 0,
+      "status": "REPAIR_REQUIRED",
+      "findings": [
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+          "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+          "selector": "input.el-upload__input[type=file]",
+          "route": "/account"
+        },
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-3F7957C4",
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "selector": "#el-id-3532-10",
+          "route": "/resources"
+        },
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-60E6CB46",
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "selector": "#el-id-3532-11",
+          "route": "/resources"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "status": "REPAIR_REQUIRED",
+      "findings": [
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+          "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+          "selector": "input.el-upload__input[type=file]",
+          "route": "/account"
+        },
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-3C6F9E56",
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "selector": "#el-id-4426-11",
+          "route": "/resources"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "status": "REPAIR_REQUIRED",
+      "findings": [
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+          "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+          "selector": "input.el-upload__input[type=file]",
+          "route": "/account"
+        },
+        {
+          "findingId": "P6-ACCESSIBILITY-BASIC-26B842DB",
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "selector": "#el-id-6496-10",
+          "route": "/resources"
+        }
+      ]
+    }
+  ],
+  "hardGateAnswers": {
+    "1 Why did Select succeed?": "Because the final P6 runtime bundle contained the select aria-label semantic patch even though P7 rolled back source and did not keep the group.",
+    "2 First Search divergence": "RUNTIME_REFRESH/SERVED_ASSET: the SearchInput patched dist was not the served/browser bundle.",
+    "3 First Upload divergence": "DIST_ASSET/SERVED_ASSET: the upload patched dist was not the served/browser bundle.",
+    "4 V1.10 upload TS fixed?": "YES, V1.11 build passed with unknown + HTMLElement/$el narrowing.",
+    "5 Search value reach SearchInput?": "NO in served/final runtime; only intended attempted patch.",
+    "6 Search value reach ElInput VNode props?": "NO in served/final runtime.",
+    "7 Search value reach browser input?": "NO, final P6 fields empty.",
+    "8 Upload ref callback execute?": "NO in served/final runtime; helper absent.",
+    "9 Upload correct owned root?": "NO/NOT_EXECUTED in served/final runtime.",
+    "10 Upload generated file input found?": "File input exists, but patch query did not execute in served/final runtime.",
+    "11 Was upload label ever applied?": "NEVER_APPLIED in served/final runtime.",
+    "12 Was label later lost?": "UNKNOWN for patched bundle; not observable because patch bundle was not served.",
+    "13 Same current runtime bundle?": "Final P6 used one DoUM bundle for select/search/upload observations, but that bundle represented only select semantics, not final source or search/upload patches.",
+    "14 Freshness attestation truthful?": "PARTIAL: true for exact hash mismatch, incomplete for semantic select case.",
+    "15 Runtime redeployed after rollback?": "NO evidence; drift indicates source rollback without matching runtime rollback/redeploy.",
+    "16 Can group-by-group repair create drift?": "YES, observed.",
+    "17 Was round 2 testing current source patch?": "NO for final runtime consistency; P7 freshness failed.",
+    "18 Final runtime correspond to final source?": "NO, DRIFT.",
+    "19 Are remaining failures deployment-model problems?": "More precise: transactional runtime state drift plus freshness attestation gap, not generic deployment alone.",
+    "20 Exact bounded next change": "A. HARDEN_P7_TRANSACTIONAL_RUNTIME_STATE"
+  },
+  "searchPrimaryRootCause": "TRANSACTIONAL_RUNTIME_STATE_DRIFT",
+  "uploadPrimaryRootCause": "TRANSACTIONAL_RUNTIME_STATE_DRIFT",
+  "globalRootCause": "TRANSACTIONAL_RUNTIME_STATE_DRIFT",
+  "recommendedNextAction": "A",
+  "recommendedScope": "HARDEN_P7_TRANSACTIONAL_RUNTIME_STATE: after each keep/rollback, rebuild/redeploy or restore runtime to the exact source state being validated; bind P7 validation to final served/browser asset identity for that group.",
+  "confidence": "HIGH for runtime/source drift and upload type fix; MEDIUM for select DOM state because direct final DOM capture of select node was unavailable.",
+  "frameworkChanges": 0,
+  "customerFunctionalSourceChanges": 0,
+  "repairRoundsExecutedDuringDiagnosis": 0,
+  "fullAcceptanceRunsDuringDiagnosis": 0,
+  "p6AccessibilityContractImplicated": "PARTIAL"
+}

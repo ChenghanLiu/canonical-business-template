@@ -1,0 +1,659 @@
+{
+  "schemaVersion": 1,
+  "phase": "P6",
+  "validatorVersion": "1.1",
+  "status": "REPAIR_REQUIRED",
+  "project": {
+    "path": "/Users/liuchenghan/Desktop/pet-clinic-orchestrated-p6-v1.1",
+    "identity": {
+      "name": "宠康家宠物医院预约与就诊管理系统",
+      "shortName": "宠康家宠物医院预约与就诊管理系统",
+      "positioning": "宠康家宠物医院预约与就诊管理系统",
+      "taglineDirection": "trusted care operations"
+    }
+  },
+  "lineage": {
+    "p1Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-p6-v1.1-acceptance/p1",
+    "p2Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-p6-v1.1-acceptance/p2",
+    "p3Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-p6-v1.1-acceptance/p3",
+    "p4Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-p6-v1.1-acceptance/p4",
+    "p5Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-p6-v1.1-acceptance/p5-round-0"
+  },
+  "environment": {
+    "workspaceFreeBytes": 21989912576,
+    "workspaceTotalBytes": 245107195904,
+    "workspaceFreePercent": 8.9715,
+    "dockerAvailable": true,
+    "dockerVersion": "28.3.3",
+    "dockerError": "",
+    "dockerProbeSeconds": 0.107,
+    "frontendReachable": true,
+    "frontendStatus": 200,
+    "backendHealthStatus": 200,
+    "browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+    "browserEvidencePages": 5,
+    "minFreeBytesRequired": 67108864
+  },
+  "browser": {
+    "baseUrl": "http://localhost:8094",
+    "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+    "assetIdentity": {
+      "scripts": [
+        "http://localhost:8094/assets/index-BOaW6a17.js"
+      ],
+      "styles": 1
+    },
+    "pagesChecked": 5,
+    "viewportsChecked": [
+      [
+        1440,
+        900
+      ]
+    ],
+    "rolesChecked": [
+      "OWNER",
+      "RECEPTION",
+      "VET"
+    ]
+  },
+  "summary": {
+    "checksRun": 14,
+    "checksSkipped": 0,
+    "findingCount": 2,
+    "actionableFindingCount": 2,
+    "repairGroupCount": 2,
+    "environmentBlockerCount": 0,
+    "lowCount": 2,
+    "highCount": 0,
+    "mediumCount": 0,
+    "blockerCount": 0,
+    "infoCount": 0
+  },
+  "metrics": {
+    "p5InputStatus": "PASS",
+    "horizontalOverflowFindings": 0,
+    "visualLayoutFindings": 0,
+    "mediaPresentationFindings": 0,
+    "customerCopyFindings": 0,
+    "customerIdentityFindings": 0,
+    "deadSurfaceFindings": 0,
+    "mediaSemanticMismatchFindings": 0,
+    "chartRenderingFindings": 0,
+    "browserConsoleFindings": 0,
+    "browserNetworkFindings": 0,
+    "accessibilityFindings": 2,
+    "viewportsChecked": 1,
+    "rolesChecked": 3,
+    "screenshotsGenerated": 0,
+    "customerFunctionalChangesByP6": 0,
+    "responsiveFindings": 0
+  },
+  "checks": [
+    {
+      "checkId": "P6-ENVIRONMENT",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "summary": "Environment preflight complete",
+      "executionMode": "STATIC",
+      "severityOnFailure": "BLOCKER",
+      "evidence": [
+        {
+          "type": "RUNTIME",
+          "source": "environment",
+          "actual": {
+            "workspaceFreeBytes": 21989912576,
+            "workspaceTotalBytes": 245107195904,
+            "workspaceFreePercent": 8.9715,
+            "dockerAvailable": true,
+            "dockerVersion": "28.3.3",
+            "dockerError": "",
+            "dockerProbeSeconds": 0.107,
+            "frontendReachable": true,
+            "frontendStatus": 200,
+            "backendHealthStatus": 200,
+            "browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+            "browserEvidencePages": 5,
+            "minFreeBytesRequired": 67108864
+          }
+        }
+      ],
+      "metrics": {
+        "workspaceFreeBytes": 21989912576,
+        "workspaceTotalBytes": 245107195904,
+        "workspaceFreePercent": 8.9715,
+        "dockerAvailable": true,
+        "dockerVersion": "28.3.3",
+        "dockerError": "",
+        "dockerProbeSeconds": 0.107,
+        "frontendReachable": true,
+        "frontendStatus": 200,
+        "backendHealthStatus": 200,
+        "browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+        "browserEvidencePages": 5,
+        "minFreeBytesRequired": 67108864
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P6-P5-INPUT",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "summary": "P5 input status loaded",
+      "executionMode": "STATIC",
+      "severityOnFailure": "BLOCKER",
+      "evidence": [
+        {
+          "type": "ARTIFACT",
+          "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-orchestrated-p6-v1.1-acceptance/p5-round-0/validation-result.json",
+          "actual": "PASS"
+        }
+      ],
+      "metrics": {
+        "p5InputStatus": "PASS"
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P6-ROUTE-RENDERING",
+      "category": "ROUTE_RENDERING",
+      "status": "PASS",
+      "summary": "Route rendering checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "routeRenderingFailures": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "ROUTE_REPAIR"
+    },
+    {
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "status": "PASS",
+      "summary": "Horizontal overflow checked",
+      "executionMode": "GEOMETRY",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "horizontalOverflowFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "RESPONSIVE_REPAIR"
+    },
+    {
+      "checkId": "P6-GUTTER-CENTERING",
+      "category": "VISUAL_LAYOUT",
+      "status": "PASS",
+      "summary": "Gutter/centering checked",
+      "executionMode": "GEOMETRY",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "visualLayoutFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LAYOUT_REPAIR"
+    },
+    {
+      "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+      "category": "MEDIA_PRESENTATION",
+      "status": "PASS",
+      "summary": "Card/media consistency checked",
+      "executionMode": "GEOMETRY",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "cardMediaFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "MEDIA_PRESENTATION_REPAIR"
+    },
+    {
+      "checkId": "P6-LOGIN-UX",
+      "category": "LOGIN_UX",
+      "status": "PASS",
+      "summary": "Login UX checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "loginUxFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LOGIN_UX_REPAIR"
+    },
+    {
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "status": "PASS",
+      "summary": "Customer identity/copy checked",
+      "executionMode": "DOM",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "customerCopyFindings": 0,
+        "customerIdentityFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "CUSTOMER_COPY_REPAIR"
+    },
+    {
+      "checkId": "P6-ROLE-SURFACE",
+      "category": "SURFACE_UX",
+      "status": "PASS",
+      "summary": "Role surface UX checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "roleSurfaceFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "SURFACE_POLICY_REPAIR"
+    },
+    {
+      "checkId": "P6-MEDIA-PRESENTATION",
+      "category": "MEDIA_PRESENTATION",
+      "status": "PASS",
+      "summary": "Media presentation checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "brokenImageCount": 0,
+        "mediaSemanticMismatchFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "MEDIA_PRESENTATION_REPAIR"
+    },
+    {
+      "checkId": "P6-CHART-RENDERING",
+      "category": "CHART_RENDERING",
+      "status": "PASS",
+      "summary": "Chart rendering checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "chartRenderingFindings": 0,
+        "chartRequired": true
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "CHART_RENDERING_REPAIR"
+    },
+    {
+      "checkId": "P6-CONSOLE",
+      "category": "BROWSER_CONSOLE",
+      "status": "PASS",
+      "summary": "Console errors checked",
+      "executionMode": "CONSOLE",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "browserConsoleFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "UNKNOWN_REPAIR"
+    },
+    {
+      "checkId": "P6-NETWORK",
+      "category": "BROWSER_NETWORK",
+      "status": "PASS",
+      "summary": "Network failures checked",
+      "executionMode": "NETWORK",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "browserNetworkFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "UNKNOWN_REPAIR"
+    },
+    {
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "category": "ACCESSIBILITY_BASIC",
+      "status": "FAIL",
+      "summary": "Basic accessibility checked",
+      "executionMode": "DOM",
+      "severityOnFailure": "LOW",
+      "evidence": [],
+      "metrics": {
+        "accessibilityFindings": 2
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LAYOUT_REPAIR"
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-5B7F2B9D",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "category": "ACCESSIBILITY_BASIC",
+      "severity": "LOW",
+      "title": "Control is missing an accessible name",
+      "description": "A primary page control is visible but lacks a text, aria-label, title, or associated input label.",
+      "expected": "visible controls have a programmatic accessible name",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner",
+          "selector": "#el-id-9566-10",
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "actual": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-9566-10",
+              "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-9566-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-9566-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "OWNER"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "5b7f2b9df6f13db2",
+      "priority": "P3",
+      "checkVersion": "1.1",
+      "role": "OWNER",
+      "route": "/resources",
+      "finalRoute": "/resources",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "selector": "#el-id-9566-10",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue",
+      "sourceHintConfidence": "MEDIUM",
+      "expectedStructured": {
+        "accessibleNameRequired": true,
+        "allowedSources": [
+          "visible text",
+          "aria-label",
+          "title",
+          "associated label"
+        ]
+      },
+      "actualStructured": {
+        "missingControls": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-9566-10",
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          }
+        ],
+        "failingContextCount": 1
+      },
+      "failureSemantics": "NO_ASSOCIATED_LABEL",
+      "evidenceRefs": [
+        "067b3abdc2c2be2a"
+      ],
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "repairGroupKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "contexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-9566-10",
+          "sampleId": "067b3abdc2c2be2a"
+        }
+      ]
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-A6A9E792",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "category": "ACCESSIBILITY_BASIC",
+      "severity": "LOW",
+      "title": "Control is missing an accessible name",
+      "description": "A primary page control is visible but lacks a text, aria-label, title, or associated input label.",
+      "expected": "visible controls have a programmatic accessible name",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input",
+          "selector": "#el-id-9566-11",
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "actual": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-9566-11",
+              "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-9566-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-9566-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "OWNER"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "a6a9e792324f033e",
+      "priority": "P3",
+      "checkVersion": "1.1",
+      "role": "OWNER",
+      "route": "/resources",
+      "finalRoute": "/resources",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "selector": "#el-id-9566-11",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue",
+      "sourceHintConfidence": "MEDIUM",
+      "expectedStructured": {
+        "accessibleNameRequired": true,
+        "allowedSources": [
+          "visible text",
+          "aria-label",
+          "title",
+          "associated label"
+        ]
+      },
+      "actualStructured": {
+        "missingControls": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "selector": "#el-id-9566-11",
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          }
+        ],
+        "failingContextCount": 1
+      },
+      "failureSemantics": "NO_ASSOCIATED_LABEL",
+      "evidenceRefs": [
+        "067b3abdc2c2be2a"
+      ],
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "repairGroupKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "contexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-9566-11",
+          "sampleId": "067b3abdc2c2be2a"
+        }
+      ]
+    }
+  ],
+  "screenshots": [],
+  "customerFunctionalChangesByP6": 0,
+  "schemaValidation": {
+    "findingSchemaValidation": "PASS",
+    "visualValidationResultSchemaValidation": "PASS",
+    "repairHandoffSchemaValidation": "PASS"
+  }
+}

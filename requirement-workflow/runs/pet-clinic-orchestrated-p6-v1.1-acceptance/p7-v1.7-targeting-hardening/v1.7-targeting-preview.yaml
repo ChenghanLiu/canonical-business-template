@@ -1,0 +1,150 @@
+{
+  "p7Version": "1.7",
+  "mode": "TARGETING_PREVIEW_ONLY_NO_REPAIR_EXECUTION",
+  "customerFunctionalSourceModified": false,
+  "groupsPreviewed": 2,
+  "groups": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "targetLogicalElements": [
+        "RESOURCES_FILTER_SELECT_INPUT"
+      ],
+      "componentHints": [
+        "FilterBar.vue"
+      ],
+      "v16TargetFiles": [
+        "frontend/src/views/user/ResourcesView.vue"
+      ],
+      "v17SelectedTarget": "frontend/src/components/ui/FilterBar.vue",
+      "v17SelectedCandidateType": "DIRECT_COMPONENT_HINT",
+      "v17OwningComponent": "FilterBar",
+      "v17Confidence": "HIGH",
+      "rankedTargetCandidates": [
+        {
+          "path": "frontend/src/components/ui/FilterBar.vue",
+          "candidateType": "DIRECT_COMPONENT_HINT",
+          "evidenceSources": [
+            "P6_COMPONENT_OR_SOURCE_HINT:FilterBar.vue"
+          ],
+          "ownershipScore": 40,
+          "scopeScore": 0,
+          "riskScore": 1,
+          "score": 95,
+          "confidence": "HIGH",
+          "ownershipTrace": {
+            "sourcePath": "frontend/src/components/ui/FilterBar.vue",
+            "componentName": "FilterBar",
+            "exists": true,
+            "ownsLogicalElement": true,
+            "ownershipEvidence": [
+              {
+                "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                "sourceAnchor": "el-select"
+              },
+              {
+                "selector": ".el-select__input",
+                "generatedBy": "el-select"
+              }
+            ],
+            "sourceContainsElementPlusControl": true
+          },
+          "rank": 1,
+          "selectionReason": "selected"
+        },
+        {
+          "path": "frontend/src/views/user/ResourcesView.vue",
+          "candidateType": "PAGE_ROUTE_COMPONENT",
+          "evidenceSources": [
+            "P7_ROUTE_FALLBACK:/resources"
+          ],
+          "ownershipScore": 0,
+          "scopeScore": 15,
+          "riskScore": 1,
+          "score": 25,
+          "confidence": "LOW",
+          "ownershipTrace": {
+            "sourcePath": "frontend/src/views/user/ResourcesView.vue",
+            "componentName": "ResourcesView",
+            "exists": true,
+            "ownsLogicalElement": false,
+            "ownershipEvidence": [],
+            "sourceContainsElementPlusControl": false
+          },
+          "rank": 2,
+          "selectionReason": "lower ranked evidence"
+        }
+      ]
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "targetLogicalElements": [
+        "RESOURCES_SEARCH_TEXT_INPUT"
+      ],
+      "componentHints": [
+        "FilterBar.vue"
+      ],
+      "v16TargetFiles": [
+        "frontend/src/views/user/ResourcesView.vue"
+      ],
+      "v17SelectedTarget": "frontend/src/components/ui/FilterBar.vue",
+      "v17SelectedCandidateType": "DIRECT_COMPONENT_HINT",
+      "v17OwningComponent": "FilterBar",
+      "v17Confidence": "HIGH",
+      "rankedTargetCandidates": [
+        {
+          "path": "frontend/src/components/ui/FilterBar.vue",
+          "candidateType": "DIRECT_COMPONENT_HINT",
+          "evidenceSources": [
+            "P6_COMPONENT_OR_SOURCE_HINT:FilterBar.vue"
+          ],
+          "ownershipScore": 40,
+          "scopeScore": 0,
+          "riskScore": 1,
+          "score": 95,
+          "confidence": "HIGH",
+          "ownershipTrace": {
+            "sourcePath": "frontend/src/components/ui/FilterBar.vue",
+            "componentName": "FilterBar",
+            "exists": true,
+            "ownsLogicalElement": true,
+            "ownershipEvidence": [
+              {
+                "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                "sourceAnchor": "SearchInput/el-input"
+              },
+              {
+                "selector": ".el-select__input",
+                "generatedBy": "el-select"
+              }
+            ],
+            "sourceContainsElementPlusControl": true
+          },
+          "rank": 1,
+          "selectionReason": "selected"
+        },
+        {
+          "path": "frontend/src/views/user/ResourcesView.vue",
+          "candidateType": "PAGE_ROUTE_COMPONENT",
+          "evidenceSources": [
+            "P7_ROUTE_FALLBACK:/resources"
+          ],
+          "ownershipScore": 0,
+          "scopeScore": 15,
+          "riskScore": 1,
+          "score": 25,
+          "confidence": "LOW",
+          "ownershipTrace": {
+            "sourcePath": "frontend/src/views/user/ResourcesView.vue",
+            "componentName": "ResourcesView",
+            "exists": true,
+            "ownsLogicalElement": false,
+            "ownershipEvidence": [],
+            "sourceContainsElementPlusControl": false
+          },
+          "rank": 2,
+          "selectionReason": "lower ranked evidence"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "executiveDashboardRequired": true,
+  "kpis": [
+    {
+      "id": "KPI-RESERVATION-COUNT",
+      "sourceModule": "RESERVATION",
+      "semantic": "appointment volume"
+    }
+  ],
+  "charts": [
+    {
+      "id": "CHART-RESERVATION-TREND",
+      "sectionType": "TREND_CHART",
+      "metric": "COUNT_OVER_TIME",
+      "sourceModule": "RESERVATION",
+      "semantic": "appointment reservation trend"
+    },
+    {
+      "id": "CHART-RESERVATION-STATUS",
+      "sectionType": "DISTRIBUTION_CHART",
+      "metric": "STATUS_DISTRIBUTION",
+      "sourceModule": "RESERVATION",
+      "semantic": "appointment status distribution"
+    }
+  ],
+  "noFakeDatasets": true,
+  "hardcodedChartDatasets": 0
+}

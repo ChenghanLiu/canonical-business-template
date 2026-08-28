@@ -1,0 +1,105 @@
+{
+  "sourceEvidenceKind": "FRESH_ORCHESTRATED_FULL_P6_EVIDENCE",
+  "browserCacheStrategy": "NO_BROWSER_EVIDENCE",
+  "assetIdentity": {},
+  "generatedAt": "2026-08-27T05:02:01Z",
+  "pages": [],
+  "collectorFailures": [
+    {
+      "route": {
+        "role": "ANONYMOUS",
+        "path": "/login",
+        "kind": "login",
+        "account": {}
+      },
+      "status": "BROWSER_UNAVAILABLE",
+      "notes": "DevToolsActivePort was not created",
+      "timeoutStage": "browserLaunch"
+    },
+    {
+      "route": {
+        "role": "OWNER",
+        "path": "/account",
+        "kind": "landing",
+        "account": {
+          "username": "owner1",
+          "password": "user123",
+          "enabled": true,
+          "displayName": "宠物主人",
+          "role": "OWNER"
+        }
+      },
+      "status": "BROWSER_UNAVAILABLE",
+      "notes": "DevToolsActivePort was not created",
+      "timeoutStage": "browserLaunch"
+    },
+    {
+      "route": {
+        "role": "VET",
+        "path": "/tasks",
+        "kind": "landing",
+        "account": {
+          "username": "vet1",
+          "password": "user123",
+          "enabled": true,
+          "displayName": "兽医",
+          "role": "VET"
+        }
+      },
+      "status": "BROWSER_UNAVAILABLE",
+      "notes": "DevToolsActivePort was not created",
+      "timeoutStage": "browserLaunch"
+    },
+    {
+      "route": {
+        "role": "RECEPTION",
+        "path": "/admin",
+        "kind": "landing",
+        "account": {
+          "username": "reception1",
+          "password": "user123",
+          "enabled": true,
+          "displayName": "前台",
+          "role": "RECEPTION"
+        }
+      },
+      "status": "BROWSER_UNAVAILABLE",
+      "notes": "DevToolsActivePort was not created",
+      "timeoutStage": "browserLaunch"
+    },
+    {
+      "route": {
+        "role": "ADMIN",
+        "path": "/admin",
+        "kind": "landing",
+        "account": {
+          "username": "admin1",
+          "password": "user123",
+          "enabled": true,
+          "displayName": "系统管理员",
+          "role": "ADMIN"
+        }
+      },
+      "status": "BROWSER_UNAVAILABLE",
+      "notes": "DevToolsActivePort was not created",
+      "timeoutStage": "browserLaunch"
+    },
+    {
+      "route": {
+        "role": "OWNER",
+        "path": "/resources",
+        "kind": "owner-business",
+        "account": {
+          "username": "owner1",
+          "password": "user123",
+          "enabled": true,
+          "displayName": "宠物主人",
+          "role": "OWNER"
+        }
+      },
+      "status": "BROWSER_UNAVAILABLE",
+      "notes": "DevToolsActivePort was not created",
+      "timeoutStage": "browserLaunch"
+    }
+  ]
+}

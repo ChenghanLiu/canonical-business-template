@@ -1,0 +1,317 @@
+{
+  "runId": "pet-clinic-orchestrated-p6-v1.1-acceptance",
+  "orchestratorVersion": "1.0",
+  "p6Version": "1.1",
+  "p7Version": "1.6",
+  "p8Version": "1.0",
+  "freshEndToEndCustomerTarget": true,
+  "customerTarget": "/Users/liuchenghan/Desktop/pet-clinic-orchestrated-p6-v1.1",
+  "deliveryTarget": "/Users/liuchenghan/Desktop/pet-clinic-orchestrated-p6-v1.1-delivery",
+  "sameRawRequirementsSha256": "c01c52f58bd54859ccc6c3b574a59dc114d844a4cae4b092fc565dcaa36949c6",
+  "frameworkHashBefore": "7d2b317a22daff2634f5f3ae442743380a65aacc9a0c101b41191370cd62a73a",
+  "frameworkHashAfter": "7d2b317a22daff2634f5f3ae442743380a65aacc9a0c101b41191370cd62a73a",
+  "frameworkChangesDuringAcceptance": 0,
+  "initialP5Status": "PASS",
+  "initialP6Status": "REPAIR_REQUIRED",
+  "initialFindings": [
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-5B7F2B9D",
+      "fingerprint": "5b7f2b9df6f13db2",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "failureSemantics": "NO_ASSOCIATED_LABEL",
+      "repairClass": "LAYOUT_REPAIR",
+      "repairScope": "CUSTOMER_CODE",
+      "componentHint": "FilterBar.vue",
+      "selector": "#el-id-9566-10",
+      "contexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-9566-10",
+          "sampleId": "067b3abdc2c2be2a"
+        }
+      ]
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-A6A9E792",
+      "fingerprint": "a6a9e792324f033e",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "failureSemantics": "NO_ASSOCIATED_LABEL",
+      "repairClass": "LAYOUT_REPAIR",
+      "repairScope": "CUSTOMER_CODE",
+      "componentHint": "FilterBar.vue",
+      "selector": "#el-id-9566-11",
+      "contexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-9566-11",
+          "sampleId": "067b3abdc2c2be2a"
+        }
+      ]
+    }
+  ],
+  "initialRepairGroups": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-A6A9E792"
+      ],
+      "logicalElements": [
+        "RESOURCES_FILTER_SELECT_INPUT"
+      ],
+      "rootCauseKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "repairClass": "LAYOUT_REPAIR",
+      "componentHints": [
+        "FilterBar.vue"
+      ],
+      "groupingConfidence": "HIGH"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-5B7F2B9D"
+      ],
+      "logicalElements": [
+        "RESOURCES_SEARCH_TEXT_INPUT"
+      ],
+      "rootCauseKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "repairClass": "LAYOUT_REPAIR",
+      "componentHints": [
+        "FilterBar.vue"
+      ],
+      "groupingConfidence": "HIGH"
+    }
+  ],
+  "initialP6FindingCount": 2,
+  "initialP6RepairGroupCount": 2,
+  "repairRoundsExecuted": 2,
+  "maxRepairRounds": 2,
+  "rounds": [
+    {
+      "round": 1,
+      "status": "PARTIAL",
+      "groupsAttempted": 2,
+      "groupsKept": 0,
+      "groupsRolledBackIneffective": 2,
+      "groupsRolledBackRegression": 0,
+      "groupsRolledBackUnverifiable": 0,
+      "liveBrowserSampleCollectorInvocations": 4,
+      "liveBrowserSampleCollectorSuccesses": 4,
+      "liveBrowserSampleCollectorFailures": 0,
+      "fullFidelitySamplesCollected": 2,
+      "singleChecksExecutedFromFullFidelitySamples": 2,
+      "groupOutcomes": []
+    },
+    {
+      "round": 2,
+      "status": "PARTIAL",
+      "groupsAttempted": 2,
+      "groupsKept": 0,
+      "groupsRolledBackIneffective": 2,
+      "groupsRolledBackRegression": 0,
+      "groupsRolledBackUnverifiable": 0,
+      "liveBrowserSampleCollectorInvocations": 4,
+      "liveBrowserSampleCollectorSuccesses": 4,
+      "liveBrowserSampleCollectorFailures": 0,
+      "fullFidelitySamplesCollected": 2,
+      "singleChecksExecutedFromFullFidelitySamples": 2,
+      "groupOutcomes": []
+    }
+  ],
+  "round1Resolved": [],
+  "round1Remaining": [
+    "RESOURCES_SEARCH_TEXT_INPUT",
+    "RESOURCES_FILTER_SELECT_INPUT"
+  ],
+  "round2Resolved": [],
+  "round2Remaining": [
+    "RESOURCES_SEARCH_TEXT_INPUT",
+    "RESOURCES_FILTER_SELECT_INPUT"
+  ],
+  "finalP5Status": "PASS",
+  "finalP6Status": "REPAIR_REQUIRED",
+  "finalFindings": [
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-7032AEFD",
+      "fingerprint": "7032aefd2469d6ad",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "failureSemantics": "NO_ASSOCIATED_LABEL",
+      "repairClass": "LAYOUT_REPAIR",
+      "repairScope": "CUSTOMER_CODE",
+      "componentHint": "FilterBar.vue",
+      "selector": "#el-id-4644-10",
+      "contexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-4644-10",
+          "sampleId": "067b3abdc2c2be2a"
+        }
+      ]
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-0D612EFD",
+      "fingerprint": "0d612efdd8346d90",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "failureSemantics": "NO_ASSOCIATED_LABEL",
+      "repairClass": "LAYOUT_REPAIR",
+      "repairScope": "CUSTOMER_CODE",
+      "componentHint": "FilterBar.vue",
+      "selector": "#el-id-4644-11",
+      "contexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-4644-11",
+          "sampleId": "067b3abdc2c2be2a"
+        }
+      ]
+    }
+  ],
+  "finalRepairGroups": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-0D612EFD"
+      ],
+      "logicalElements": [
+        "RESOURCES_FILTER_SELECT_INPUT"
+      ],
+      "rootCauseKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "repairClass": "LAYOUT_REPAIR",
+      "componentHints": [
+        "FilterBar.vue"
+      ],
+      "groupingConfidence": "HIGH"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-7032AEFD"
+      ],
+      "logicalElements": [
+        "RESOURCES_SEARCH_TEXT_INPUT"
+      ],
+      "rootCauseKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "repairClass": "LAYOUT_REPAIR",
+      "componentHints": [
+        "FilterBar.vue"
+      ],
+      "groupingConfidence": "HIGH"
+    }
+  ],
+  "finalP6FindingCount": 2,
+  "finalP6RepairGroupCount": 2,
+  "overgroupedRepairGroups": 0,
+  "unsafeIneffectivePatchesKept": 0,
+  "falsePositiveLocalPredictions": 0,
+  "trueRegressions": 0,
+  "diagnosticOnlySamplesUsedToAuthorizeKeep": 0,
+  "historicalEvidenceUsedAsPostPatchActual": 0,
+  "manualBypass": 0,
+  "giantFallbackCount": 0,
+  "deliveryRun": false,
+  "p8Status": "NOT_RUN",
+  "workflowStatus": "REPAIR_REQUIRED",
+  "stopReason": "REPAIR_BUDGET_EXHAUSTED",
+  "round2UsedFreshP6V11Handoff": "YES",
+  "round2UsedFreshFailureEvidence": "YES",
+  "p6ContractMaterialImprovement": "PARTIAL",
+  "nextArchitecturalDecision": "HARDEN_P7_REPAIR_STRATEGY",
+  "loginOutcome": {
+    "initialLoginFindingPresent": false,
+    "badCredentialInteractionModeled": true,
+    "visibleFeedbackState": "BAD_CREDENTIAL_MESSAGE_RENDERED",
+    "frontendClassification": "BAD_CREDENTIALS",
+    "feedbackTextObserved": "Username or password is incorrect",
+    "route": "/login",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "accessibilityOutcome": {
+    "atomicFindings": [
+      "RESOURCES_SEARCH_TEXT_INPUT",
+      "RESOURCES_FILTER_SELECT_INPUT"
+    ],
+    "notMergedByCheckId": true,
+    "componentHint": "FilterBar.vue",
+    "p7TargetedComponentHint": false,
+    "p7TargetedFiles": [
+      "frontend/src/views/user/ResourcesView.vue"
+    ]
+  },
+  "lineage": {
+    "fingerprintsByRound": {
+      "RESOURCES_SEARCH_TEXT_INPUT": [
+        "5b7f2b9df6f13db2",
+        "e12d9beae8bb8fd9",
+        "7032aefd2469d6ad"
+      ],
+      "RESOURCES_FILTER_SELECT_INPUT": [
+        "a6a9e792324f033e",
+        "c7c0ab5c7f8e4d60",
+        "0d612efdd8346d90"
+      ]
+    },
+    "rootCauseKeysByRound": {
+      "RESOURCES_SEARCH_TEXT_INPUT": [
+        "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+        "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+        "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT"
+      ],
+      "RESOURCES_FILTER_SELECT_INPUT": [
+        "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+        "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+        "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT"
+      ]
+    },
+    "fingerprintStabilityObserved": "FAILED_DYNAMIC_SELECTOR_IDS",
+    "rootCauseKeyStabilityObserved": "PASS"
+  },
+  "oldVsNewComparison": {
+    "oldFinalWorkflowStatus": "REPAIR_REQUIRED",
+    "oldRepairRounds": 2,
+    "oldRemainingIssues": [
+      "login bad-credential UX",
+      "broad accessibility missing-name finding"
+    ],
+    "newFinalWorkflowStatus": "REPAIR_REQUIRED",
+    "newRepairRounds": 2,
+    "newRemainingIssues": [
+      "RESOURCES_SEARCH_TEXT_INPUT missing accessible name",
+      "RESOURCES_FILTER_SELECT_INPUT missing accessible name"
+    ],
+    "materialImprovementRationale": "Login defect no longer appears because P6 V1.1 models controlled invalid credentials; accessibility defects are now separate machine-readable groups with logical elements/root causes. P7 V1.6 still does not repair them."
+  }
+}

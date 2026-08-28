@@ -1,0 +1,853 @@
+{
+  "runId": "pet-clinic-final-p7-v1.14-acceptance/search-select-exact-dom-proof",
+  "mode": "CUSTOMER_SHAPE_ISOLATED_PROOF",
+  "generatedAt": "2026-08-27T22:30:28.694920+00:00",
+  "frameworkSource": "/Users/liuchenghan/Desktop/canonical-business-template",
+  "customerReference": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.14",
+  "experimentFixture": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/experiments/search-select-exact-dom-proof",
+  "outputDirectory": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-final-p7-v1.14-acceptance/search-select-exact-dom-proof",
+  "stackVersions": {
+    "vue": "3.5.41",
+    "elementPlus": "2.14.4",
+    "vite": "8.2.2",
+    "typescript": "5.9.3",
+    "vueTsc": "2.2.12"
+  },
+  "build": {
+    "command": "npm run build",
+    "status": "PASS",
+    "typeScriptVueTsc": "PASS",
+    "viteBuild": "PASS"
+  },
+  "p6Targets": {
+    "search": {
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "finalFindingId": "P6-ACCESSIBILITY-BASIC-73F53455",
+      "selector": "#el-id-1730-10",
+      "tag": "input",
+      "type": "text",
+      "className": "el-input__inner",
+      "expected": "visible controls have a programmatic accessible name",
+      "actualAccessibilityFields": {
+        "accessibleName": "",
+        "ariaLabel": "",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "failureReason": "NO_ASSOCIATED_LABEL"
+      },
+      "assessment": "P6_TARGET_CONFIRMED"
+    },
+    "select": {
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "finalFindingId": "P6-ACCESSIBILITY-BASIC-A171BEA5",
+      "selector": "#el-id-1730-11",
+      "tag": "input",
+      "type": "text",
+      "className": "el-select__input",
+      "expected": "visible controls have a programmatic accessible name",
+      "actualAccessibilityFields": {
+        "accessibleName": "",
+        "ariaLabel": "",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "failureReason": "NO_ASSOCIATED_LABEL"
+      },
+      "assessment": "P6_TARGET_CONFIRMED"
+    }
+  },
+  "uploadSuccessPrinciples": {
+    "ownershipScope": "EntityMediaEditor component root wrapper",
+    "ownedRoot": "div.p7-upload-accessible-scope with component-owned ref",
+    "exactNativeTarget": "input[type=\"file\"].el-upload__input",
+    "assignmentMechanism": "scope.querySelector inside owned root, then set aria-label and owner marker",
+    "lifecycleBehavior": "onMounted and onUpdated reapply after Element Plus renders generated file input",
+    "multiInstanceSafety": "scoped root query; no page-global first-match query",
+    "p6Result": "PASS/VERIFIED in V1.14 repair replay"
+  },
+  "searchBaseline": {
+    "reproduced": true,
+    "caseId": "search-baseline",
+    "target": {
+      "tag": "input",
+      "type": "text",
+      "role": "",
+      "className": "el-input__inner",
+      "id": "el-id-3730-25",
+      "selector": "#el-id-3730-25",
+      "ariaLabel": "",
+      "title": "",
+      "associatedLabel": "",
+      "visibleText": "",
+      "p6Name": "",
+      "p6EquivalentResult": "FAIL",
+      "dataProofOwner": "",
+      "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-25\">"
+    },
+    "domEvidence": "rendered-dom-evidence.json#initial-mount/search-baseline"
+  },
+  "searchDeclarativeControl": {
+    "sourceMechanic": "SearchInput-like wrapper forwards aria-label to ElInput declaratively",
+    "reachesExactP6NativeTarget": "YES",
+    "targetEffect": {
+      "tag": "input",
+      "type": "text",
+      "role": "",
+      "className": "el-input__inner",
+      "id": "el-id-3730-27",
+      "selector": "#el-id-3730-27",
+      "ariaLabel": "Search resources declarative",
+      "title": "",
+      "associatedLabel": "",
+      "visibleText": "",
+      "p6Name": "Search resources declarative",
+      "p6EquivalentResult": "PASS",
+      "dataProofOwner": "",
+      "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" aria-label=\"Search resources declarative\" placeholder=\"Search\" id=\"el-id-3730-27\">"
+    },
+    "p6EquivalentResult": "PASS",
+    "note": "In this isolated customer-shaped fixture the declarative strategy reaches the native input, unlike the V1.14 transaction replay result."
+  },
+  "searchExactDomExperiments": {
+    "sourceMechanic": "component-owned root ref -> root.querySelector(input.el-input__inner) -> set aria-label/data-proof-owner on owned native input",
+    "pageGlobalQueryUsed": false,
+    "hardCodedRouteOrNthChildUsed": false,
+    "targets": [
+      {
+        "tag": "input",
+        "type": "text",
+        "role": "",
+        "className": "el-input__inner",
+        "id": "el-id-3730-28",
+        "selector": "#el-id-3730-28",
+        "ariaLabel": "Search resources A updated",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "p6Name": "Search resources A updated",
+        "p6EquivalentResult": "PASS",
+        "dataProofOwner": "search-a",
+        "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-28\" aria-label=\"Search resources A updated\" data-proof-owner=\"search-a\">"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "role": "",
+        "className": "el-input__inner",
+        "id": "el-id-3730-29",
+        "selector": "#el-id-3730-29",
+        "ariaLabel": "Search resources B updated",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "p6Name": "Search resources B updated",
+        "p6EquivalentResult": "PASS",
+        "dataProofOwner": "search-b",
+        "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-29\" aria-label=\"Search resources B updated\" data-proof-owner=\"search-b\">"
+      }
+    ],
+    "proven": true
+  },
+  "searchMultiInstanceSafety": {
+    "status": "PASS",
+    "instanceA": {
+      "tag": "input",
+      "type": "text",
+      "role": "",
+      "className": "el-input__inner",
+      "id": "el-id-3730-28",
+      "selector": "#el-id-3730-28",
+      "ariaLabel": "Search resources A updated",
+      "title": "",
+      "associatedLabel": "",
+      "visibleText": "",
+      "p6Name": "Search resources A updated",
+      "p6EquivalentResult": "PASS",
+      "dataProofOwner": "search-a",
+      "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-28\" aria-label=\"Search resources A updated\" data-proof-owner=\"search-a\">"
+    },
+    "instanceB": {
+      "tag": "input",
+      "type": "text",
+      "role": "",
+      "className": "el-input__inner",
+      "id": "el-id-3730-29",
+      "selector": "#el-id-3730-29",
+      "ariaLabel": "Search resources B updated",
+      "title": "",
+      "associatedLabel": "",
+      "visibleText": "",
+      "p6Name": "Search resources B updated",
+      "p6EquivalentResult": "PASS",
+      "dataProofOwner": "search-b",
+      "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-29\" aria-label=\"Search resources B updated\" data-proof-owner=\"search-b\">"
+    },
+    "crossInstanceMutation": "NO"
+  },
+  "searchLifecycle": {
+    "status": "PASS",
+    "classification": "REQUIRES_REAPPLICATION",
+    "snapshots": [
+      {
+        "label": "initial-mount",
+        "searchExactA": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-28",
+          "selector": "#el-id-3730-28",
+          "ariaLabel": "Search resources A",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources A",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-a",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-28\" aria-label=\"Search resources A\" data-proof-owner=\"search-a\">"
+        },
+        "searchExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-29",
+          "selector": "#el-id-3730-29",
+          "ariaLabel": "Search resources B",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources B",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-b",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-29\" aria-label=\"Search resources B\" data-proof-owner=\"search-b\">"
+        }
+      },
+      {
+        "label": "after-reactive-label-update",
+        "searchExactA": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-28",
+          "selector": "#el-id-3730-28",
+          "ariaLabel": "Search resources A updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources A updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-a",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-28\" aria-label=\"Search resources A updated\" data-proof-owner=\"search-a\">"
+        },
+        "searchExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-29",
+          "selector": "#el-id-3730-29",
+          "ariaLabel": "Search resources B updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources B updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-b",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-29\" aria-label=\"Search resources B updated\" data-proof-owner=\"search-b\">"
+        }
+      },
+      {
+        "label": "after-conditional-unmount",
+        "searchExactA": {},
+        "searchExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-29",
+          "selector": "#el-id-3730-29",
+          "ariaLabel": "Search resources B updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources B updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-b",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-29\" aria-label=\"Search resources B updated\" data-proof-owner=\"search-b\">"
+        }
+      },
+      {
+        "label": "after-conditional-remount",
+        "searchExactA": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-40",
+          "selector": "#el-id-3730-40",
+          "ariaLabel": "Search resources A updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources A updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-a",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-40\" aria-label=\"Search resources A updated\" data-proof-owner=\"search-a\">"
+        },
+        "searchExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-29",
+          "selector": "#el-id-3730-29",
+          "ariaLabel": "Search resources B updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources B updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-b",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-29\" aria-label=\"Search resources B updated\" data-proof-owner=\"search-b\">"
+        }
+      },
+      {
+        "label": "after-select-open",
+        "searchExactA": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-40",
+          "selector": "#el-id-3730-40",
+          "ariaLabel": "Search resources A updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources A updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-a",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-40\" aria-label=\"Search resources A updated\" data-proof-owner=\"search-a\">"
+        },
+        "searchExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-29",
+          "selector": "#el-id-3730-29",
+          "ariaLabel": "Search resources B updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources B updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-b",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-29\" aria-label=\"Search resources B updated\" data-proof-owner=\"search-b\">"
+        }
+      },
+      {
+        "label": "after-select-close",
+        "searchExactA": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-40",
+          "selector": "#el-id-3730-40",
+          "ariaLabel": "Search resources A updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources A updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-a",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-40\" aria-label=\"Search resources A updated\" data-proof-owner=\"search-a\">"
+        },
+        "searchExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-29",
+          "selector": "#el-id-3730-29",
+          "ariaLabel": "Search resources B updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources B updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-b",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-29\" aria-label=\"Search resources B updated\" data-proof-owner=\"search-b\">"
+        }
+      },
+      {
+        "label": "after-select-value-change",
+        "searchExactA": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-40",
+          "selector": "#el-id-3730-40",
+          "ariaLabel": "Search resources A updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources A updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-a",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-40\" aria-label=\"Search resources A updated\" data-proof-owner=\"search-a\">"
+        },
+        "searchExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "",
+          "className": "el-input__inner",
+          "id": "el-id-3730-29",
+          "selector": "#el-id-3730-29",
+          "ariaLabel": "Search resources B updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Search resources B updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "search-b",
+          "outerHTML": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"Search\" id=\"el-id-3730-29\" aria-label=\"Search resources B updated\" data-proof-owner=\"search-b\">"
+        }
+      }
+    ],
+    "notes": "onMounted/onUpdated/watch reapply after reactive label update and after conditional remount; remount creates a new native input id and the semantic is restored."
+  },
+  "searchP6Result": {
+    "status": "PASS",
+    "exactTargetFound": true,
+    "accessibleSemanticPresent": true,
+    "p6EquivalentPass": true
+  },
+  "searchProofStatus": "PROVEN_EXACT_DOM_STRATEGY",
+  "selectBaseline": {
+    "reproduced": true,
+    "caseId": "select-baseline",
+    "target": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "className": "el-select__input",
+      "id": "el-id-3730-31",
+      "selector": "#el-id-3730-31",
+      "ariaLabel": "",
+      "title": "",
+      "associatedLabel": "",
+      "visibleText": "",
+      "p6Name": "",
+      "p6EquivalentResult": "FAIL",
+      "dataProofOwner": "",
+      "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-5\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-31\" style=\"min-width: 11px;\">"
+    },
+    "domEvidence": "rendered-dom-evidence.json#initial-mount/select-baseline"
+  },
+  "selectDeclarativeControl": {
+    "sourceMechanic": "FilterBar-owned ElSelect receives aria-label declaratively",
+    "reachesExactP6NativeTarget": "YES",
+    "targetEffect": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "className": "el-select__input",
+      "id": "el-id-3730-32",
+      "selector": "#el-id-3730-32",
+      "ariaLabel": "Filter resources",
+      "title": "",
+      "associatedLabel": "",
+      "visibleText": "",
+      "p6Name": "Filter resources",
+      "p6EquivalentResult": "PASS",
+      "dataProofOwner": "",
+      "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-10\" aria-expanded=\"false\" aria-label=\"Filter resources\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-32\" style=\"min-width: 11px;\">"
+    },
+    "p6EquivalentResult": "PASS",
+    "note": "In this isolated customer-shaped fixture the declarative strategy reaches the internal combobox input, unlike the V1.14 transaction replay result."
+  },
+  "selectExactDomExperiments": {
+    "sourceMechanic": "FilterBar/select-owned root ref -> root.querySelector(input.el-select__input[role=combobox]) -> set aria-label/data-proof-owner on owned native input",
+    "pageGlobalQueryUsed": false,
+    "hardCodedRouteOrNthChildUsed": false,
+    "targets": [
+      {
+        "tag": "input",
+        "type": "text",
+        "role": "combobox",
+        "className": "el-select__input",
+        "id": "el-id-3730-33",
+        "selector": "#el-id-3730-33",
+        "ariaLabel": "Filter resources A updated",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "p6Name": "Filter resources A updated",
+        "p6EquivalentResult": "PASS",
+        "dataProofOwner": "select-a",
+        "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-15\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-33\" aria-label=\"Filter resources A updated\" data-proof-owner=\"select-a\" style=\"min-width: 11px;\">"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "role": "combobox",
+        "className": "el-select__input",
+        "id": "el-id-3730-34",
+        "selector": "#el-id-3730-34",
+        "ariaLabel": "Filter resources B updated",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "p6Name": "Filter resources B updated",
+        "p6EquivalentResult": "PASS",
+        "dataProofOwner": "select-b",
+        "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-20\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-34\" aria-label=\"Filter resources B updated\" data-proof-owner=\"select-b\" style=\"min-width: 11px;\">"
+      }
+    ],
+    "proven": true
+  },
+  "selectMultiInstanceSafety": {
+    "status": "PASS",
+    "instanceA": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "className": "el-select__input",
+      "id": "el-id-3730-33",
+      "selector": "#el-id-3730-33",
+      "ariaLabel": "Filter resources A updated",
+      "title": "",
+      "associatedLabel": "",
+      "visibleText": "",
+      "p6Name": "Filter resources A updated",
+      "p6EquivalentResult": "PASS",
+      "dataProofOwner": "select-a",
+      "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-15\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-33\" aria-label=\"Filter resources A updated\" data-proof-owner=\"select-a\" style=\"min-width: 11px;\">"
+    },
+    "instanceB": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "className": "el-select__input",
+      "id": "el-id-3730-34",
+      "selector": "#el-id-3730-34",
+      "ariaLabel": "Filter resources B updated",
+      "title": "",
+      "associatedLabel": "",
+      "visibleText": "",
+      "p6Name": "Filter resources B updated",
+      "p6EquivalentResult": "PASS",
+      "dataProofOwner": "select-b",
+      "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-20\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-34\" aria-label=\"Filter resources B updated\" data-proof-owner=\"select-b\" style=\"min-width: 11px;\">"
+    },
+    "crossInstanceMutation": "NO"
+  },
+  "selectLifecycle": {
+    "status": "PASS",
+    "classification": "REQUIRES_REAPPLICATION",
+    "snapshots": [
+      {
+        "label": "initial-mount",
+        "selectExactA": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-33",
+          "selector": "#el-id-3730-33",
+          "ariaLabel": "Filter resources A",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources A",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-a",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-15\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-33\" aria-label=\"Filter resources A\" data-proof-owner=\"select-a\" style=\"min-width: 11px;\">"
+        },
+        "selectExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-34",
+          "selector": "#el-id-3730-34",
+          "ariaLabel": "Filter resources B",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources B",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-b",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-20\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-34\" aria-label=\"Filter resources B\" data-proof-owner=\"select-b\" style=\"min-width: 11px;\">"
+        }
+      },
+      {
+        "label": "after-reactive-label-update",
+        "selectExactA": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-33",
+          "selector": "#el-id-3730-33",
+          "ariaLabel": "Filter resources A updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources A updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-a",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-15\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-33\" aria-label=\"Filter resources A updated\" data-proof-owner=\"select-a\" style=\"min-width: 11px;\">"
+        },
+        "selectExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-34",
+          "selector": "#el-id-3730-34",
+          "ariaLabel": "Filter resources B updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources B updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-b",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-20\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-34\" aria-label=\"Filter resources B updated\" data-proof-owner=\"select-b\" style=\"min-width: 11px;\">"
+        }
+      },
+      {
+        "label": "after-conditional-unmount",
+        "selectExactA": {},
+        "selectExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-34",
+          "selector": "#el-id-3730-34",
+          "ariaLabel": "Filter resources B updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources B updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-b",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-20\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-34\" aria-label=\"Filter resources B updated\" data-proof-owner=\"select-b\" style=\"min-width: 11px;\">"
+        }
+      },
+      {
+        "label": "after-conditional-remount",
+        "selectExactA": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-41",
+          "selector": "#el-id-3730-41",
+          "ariaLabel": "Filter resources A updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources A updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-a",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-35\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-41\" aria-label=\"Filter resources A updated\" data-proof-owner=\"select-a\" style=\"min-width: 11px;\">"
+        },
+        "selectExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-34",
+          "selector": "#el-id-3730-34",
+          "ariaLabel": "Filter resources B updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources B updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-b",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-20\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-34\" aria-label=\"Filter resources B updated\" data-proof-owner=\"select-b\" style=\"min-width: 11px;\">"
+        }
+      },
+      {
+        "label": "after-select-open",
+        "selectExactA": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-41",
+          "selector": "#el-id-3730-41",
+          "ariaLabel": "Filter resources A updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources A updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-a",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-35\" aria-expanded=\"true\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-41\" aria-label=\"Filter resources A updated\" data-proof-owner=\"select-a\" style=\"min-width: 11px;\">"
+        },
+        "selectExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-34",
+          "selector": "#el-id-3730-34",
+          "ariaLabel": "Filter resources B updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources B updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-b",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-20\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-34\" aria-label=\"Filter resources B updated\" data-proof-owner=\"select-b\" style=\"min-width: 11px;\">"
+        }
+      },
+      {
+        "label": "after-select-close",
+        "selectExactA": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-41",
+          "selector": "#el-id-3730-41",
+          "ariaLabel": "Filter resources A updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources A updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-a",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-35\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-41\" aria-label=\"Filter resources A updated\" data-proof-owner=\"select-a\" style=\"min-width: 11px;\">"
+        },
+        "selectExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-34",
+          "selector": "#el-id-3730-34",
+          "ariaLabel": "Filter resources B updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources B updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-b",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-20\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-34\" aria-label=\"Filter resources B updated\" data-proof-owner=\"select-b\" style=\"min-width: 11px;\">"
+        }
+      },
+      {
+        "label": "after-select-value-change",
+        "selectExactA": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-41",
+          "selector": "#el-id-3730-41",
+          "ariaLabel": "Filter resources A updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources A updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-a",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-35\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-41\" aria-label=\"Filter resources A updated\" data-proof-owner=\"select-a\" style=\"min-width: 11px;\">"
+        },
+        "selectExactB": {
+          "tag": "input",
+          "type": "text",
+          "role": "combobox",
+          "className": "el-select__input",
+          "id": "el-id-3730-34",
+          "selector": "#el-id-3730-34",
+          "ariaLabel": "Filter resources B updated",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "p6Name": "Filter resources B updated",
+          "p6EquivalentResult": "PASS",
+          "dataProofOwner": "select-b",
+          "outerHTML": "<input type=\"text\" class=\"el-select__input\" autocomplete=\"off\" tabindex=\"0\" role=\"combobox\" readonly=\"\" spellcheck=\"false\" aria-activedescendant=\"\" aria-controls=\"el-id-3730-20\" aria-expanded=\"false\" aria-autocomplete=\"none\" aria-haspopup=\"listbox\" value=\"\" id=\"el-id-3730-34\" aria-label=\"Filter resources B updated\" data-proof-owner=\"select-b\" style=\"min-width: 11px;\">"
+        }
+      }
+    ],
+    "teleportPopperSafety": "PASS: strategy scopes to owned page root and never queries teleported popper/dropdown subtree."
+  },
+  "selectP6Result": {
+    "status": "PASS",
+    "exactTargetFound": true,
+    "accessibleSemanticPresent": true,
+    "p6EquivalentPass": true
+  },
+  "selectProofStatus": "PROVEN_EXACT_DOM_STRATEGY",
+  "declarativeVsExactDomMatrix": [
+    {
+      "control": "RESOURCES_SEARCH_TEXT_INPUT",
+      "declarativeSourceMechanic": "SearchInput wrapper -> ElInput aria-label",
+      "declarativeTargetEffect": "native input received aria-label in isolated fixture",
+      "declarativeP6Result": "PASS",
+      "exactDomSourceMechanic": "owned root -> input.el-input__inner -> set aria-label",
+      "exactDomTargetEffect": "owned native input receives distinct aria-label/data-proof-owner",
+      "exactDomP6Result": "PASS",
+      "ownershipSafe": "PASS",
+      "multiInstanceSafe": "PASS",
+      "lifecycleSafe": "PASS"
+    },
+    {
+      "control": "RESOURCES_FILTER_SELECT_INPUT",
+      "declarativeSourceMechanic": "FilterBar owned ElSelect aria-label",
+      "declarativeTargetEffect": "internal combobox input received aria-label in isolated fixture",
+      "declarativeP6Result": "PASS",
+      "exactDomSourceMechanic": "owned root -> input.el-select__input[role=combobox] -> set aria-label",
+      "exactDomTargetEffect": "owned internal input receives distinct aria-label/data-proof-owner",
+      "exactDomP6Result": "PASS",
+      "ownershipSafe": "PASS",
+      "multiInstanceSafe": "PASS",
+      "lifecycleSafe": "PASS"
+    }
+  ],
+  "proofRegistryAssessment": {
+    "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME": "RETAINED_WITH_CONTEXT_CONSTRAINTS",
+    "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME": "RETAINED_WITH_CONTEXT_CONSTRAINTS",
+    "reason": "The isolated customer-shaped fixture confirms public API propagation can work, but V1.14 transaction replay still failed; registry should distinguish public API capability from exact customer-runtime/P6-target proof.",
+    "existingProofRegistryScopeRequiresRefinement": "PARTIAL"
+  },
+  "p6TargetAssessment": {
+    "search": "P6_TARGET_CONFIRMED",
+    "select": "P6_TARGET_CONFIRMED",
+    "rationale": "Both P6 targets are visible/native Element Plus text inputs that are legitimate interactive controls and can be safely named directly."
+  },
+  "recommendedNextAction": "A",
+  "recommendedScope": "IMPLEMENT_P7_V1_15_SEARCH_SELECT_EXACT_DOM_STRATEGIES",
+  "confidence": "HIGH",
+  "frameworkChanges": 0,
+  "customerFunctionalSourceChanges": 0,
+  "repairRoundsExecuted": 0,
+  "acceptanceRunsExecuted": 0,
+  "sourceQuality": {
+    "experimentSourceHashes": {
+      "package.json": "17968b4cfa9c0f45a9de2cade107abf85dd83591d1e715ae9742c9ee3400c3bf",
+      "src/main.ts": "1fa521d4f4fbed59ce641f7138bc96d54cb140011df0e17cb689d91bd2081ebb",
+      "src/style.css": "539a0ccd5ef5e5b51e855e0629c03b7b4ee41c6a78748678a73c033c46c2a038"
+    },
+    "strategyUsesDocumentQuerySelector": false,
+    "strategyUsesArbitrarySleepTiming": false,
+    "strategyUsesPollingLoop": false,
+    "strategyUsesUnboundedObserver": false
+  },
+  "evidenceFiles": [
+    "rendered-dom-evidence.json"
+  ]
+}

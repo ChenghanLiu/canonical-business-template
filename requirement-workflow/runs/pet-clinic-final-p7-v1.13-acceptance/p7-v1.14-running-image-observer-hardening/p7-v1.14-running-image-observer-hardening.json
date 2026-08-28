@@ -1,0 +1,188 @@
+{
+  "artifact": "p7-v1.14-running-image-observer-hardening",
+  "generatedAt": "2026-08-27T21:23:33Z",
+  "frameworkSource": "/Users/liuchenghan/Desktop/canonical-business-template",
+  "customerReference": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.13",
+  "p7Version": "1.14",
+  "v13Diagnosis": {
+    "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-final-p7-v1.13-acceptance/running-image-identity-diagnosis/running-image-identity-diagnosis.json",
+    "primaryFailureClass": "RUNNING_IMAGE_LOOKUP_PARSER_BUG",
+    "fullDockerInspectLength": 9466,
+    "outputTailLength": 3000,
+    "tailJsonParseOk": false,
+    "exactBug": "helper parses truncated run_command outputTail instead of full docker inspect stdout",
+    "failClosedBehavior": "CORRECT"
+  },
+  "observerBefore": {
+    "version": "1.13",
+    "helper": "running_frontend_container_identity(project)",
+    "parserInput": "run_command([docker inspect containerId]).outputTail",
+    "machineParsingDependedOnOutputTail": true,
+    "outputTailBoundedBytes": 3000,
+    "v13HelperResult": {
+      "status": "PASS",
+      "containerId": "f9a1ef03a08eb81cb3cc031506869f2abdacdc4fc6f99bca16a1738e6dcf47db",
+      "image": "",
+      "composeImageId": "",
+      "labels": {}
+    },
+    "rawDockerInspectDotImage": "sha256:39c65dff2540745c226a9bdd5deff11a8ed2d46210d90bc8b57750c75bedd055",
+    "classification": "BUGGY_OBSERVER_EMPTY_IDENTITY_FROM_TRUNCATED_JSON"
+  },
+  "observerAfter": {
+    "version": "1.14",
+    "helper": "running_frontend_container_identity(project)",
+    "parserInput": "run_structured_command([docker inspect --format focused-json containerId]).stdout",
+    "machineParsingDependsOnOutputTail": false,
+    "humanReadableOutputTailRemainsBounded": true,
+    "liveObserver": {
+      "status": "PASS",
+      "observationStatus": "OBSERVED",
+      "observationFailureReason": "",
+      "containerId": "f9a1ef03a08eb81cb3cc031506869f2abdacdc4fc6f99bca16a1738e6dcf47db",
+      "image": "sha256:39c65dff2540745c226a9bdd5deff11a8ed2d46210d90bc8b57750c75bedd055",
+      "configImage": "canonical_business_template-frontend",
+      "composeImageId": "sha256:39c65dff2540745c226a9bdd5deff11a8ed2d46210d90bc8b57750c75bedd055",
+      "labels": {
+        "com.docker.compose.image": "sha256:39c65dff2540745c226a9bdd5deff11a8ed2d46210d90bc8b57750c75bedd055",
+        "com.docker.compose.project": "canonical_business_template",
+        "com.docker.compose.service": "frontend"
+      },
+      "inspectCommand": {
+        "command": [
+          "docker",
+          "inspect",
+          "--format",
+          "{\"image\":{{json .Image}},\"configImage\":{{json .Config.Image}},\"composeImageId\":{{json (index .Config.Labels \"com.docker.compose.image\")}},\"composeProject\":{{json (index .Config.Labels \"com.docker.compose.project\")}},\"composeService\":{{json (index .Config.Labels \"com.docker.compose.service\")}}}",
+          "f9a1ef03a08eb81cb3cc031506869f2abdacdc4fc6f99bca16a1738e6dcf47db"
+        ],
+        "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.13",
+        "exitCode": 0,
+        "durationSeconds": 0.021,
+        "outputTail": "{\"image\":\"sha256:39c65dff2540745c226a9bdd5deff11a8ed2d46210d90bc8b57750c75bedd055\",\"configImage\":\"canonical_business_template-frontend\",\"composeImageId\":\"sha256:39c65dff2540745c226a9bdd5deff11a8ed2d46210d90bc8b57750c75bedd055\",\"composeProject\":\"canonical_business_template\",\"composeService\":\"frontend\"}\n"
+      }
+    }
+  },
+  "structuredDockerInspectContract": {
+    "commandShape": [
+      "docker",
+      "inspect",
+      "--format",
+      "{\"image\":{{json .Image}},\"configImage\":{{json .Config.Image}},\"composeImageId\":{{json (index .Config.Labels \"com.docker.compose.image\")}},\"composeProject\":{{json (index .Config.Labels \"com.docker.compose.project\")}},\"composeService\":{{json (index .Config.Labels \"com.docker.compose.service\")}}}",
+      "<containerId>"
+    ],
+    "requiredFields": [
+      "image"
+    ],
+    "contextFields": [
+      "configImage",
+      "composeImageId",
+      "composeProject",
+      "composeService"
+    ],
+    "authoritativeRunningImageField": ".Image",
+    "nonAuthoritativeConfigReference": ".Config.Image",
+    "machineParserReadsCompleteStdout": true,
+    "humanTailForDiagnosticsOnly": true
+  },
+  "identityNormalization": {
+    "normalizesSha256Prefix": true,
+    "caseNormalizes64HexDigest": true,
+    "intendedFixture": "39c65dff2540745c226a9bdd5deff11a8ed2d46210d90bc8b57750c75bedd055",
+    "observedFixture": "sha256:39c65dff2540745c226a9bdd5deff11a8ed2d46210d90bc8b57750c75bedd055",
+    "fixtureComparison": {
+      "status": "MATCH",
+      "matches": true,
+      "normalizedIntendedImageId": "39c65dff2540745c226a9bdd5deff11a8ed2d46210d90bc8b57750c75bedd055",
+      "normalizedObservedImageId": "39c65dff2540745c226a9bdd5deff11a8ed2d46210d90bc8b57750c75bedd055"
+    }
+  },
+  "failureClassification": {
+    "observerParseFailure": "UNVERIFIABLE",
+    "observerFieldMissing": "UNVERIFIABLE",
+    "observerCommandFailed": "UNVERIFIABLE",
+    "emptyRunningImageIdentityClassifiedAsGenuineMismatch": false,
+    "nonEmptyObservedDifferentImage": "RUNNING_IMAGE_MISMATCH",
+    "observerFailureCanStillFailClosed": true
+  },
+  "v13LongInspectRegressionFixture": {
+    "fullDockerInspectLength": 9466,
+    "tailJsonParseOk": false,
+    "coveredByTest": "test_v114_long_inspect_tail_regression_uses_structured_identity_not_output_tail",
+    "v13IntendedObservedImageFixtureMatches": true
+  },
+  "liveObserverSmoke": {
+    "customer": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.13",
+    "containerId": "f9a1ef03a08eb81cb3cc031506869f2abdacdc4fc6f99bca16a1738e6dcf47db",
+    "rawDockerInspectExitCode": 0,
+    "rawDockerInspectDotImage": "sha256:39c65dff2540745c226a9bdd5deff11a8ed2d46210d90bc8b57750c75bedd055",
+    "rawDockerInspectStderr": "",
+    "observerReturnsNonEmptyIdentity": true,
+    "observerMatchesRawDockerInspectDotImage": true,
+    "status": "PASS"
+  },
+  "preservedRuntimeModel": {
+    "deploymentModelSemanticsChanged": false,
+    "transactionModelSemanticsChanged": false,
+    "provenElementPlusStrategySemanticsChanged": false,
+    "repairAttemptBudgetIncreased": false,
+    "thirdRepairRoundExecuted": false,
+    "fullOrchestratedAcceptancePerformed": false
+  },
+  "customerMutationCheck": {
+    "beforeHashManifest": "/tmp/pet-clinic-final-p7-v1.13-functional-before-v114.sha256",
+    "afterHashManifest": "/tmp/pet-clinic-final-p7-v1.13-functional-after-v114.sha256",
+    "fileCount": 1606,
+    "functionalSourceChanged": false,
+    "customerFunctionalSourceChangesDuringHardening": 0
+  },
+  "validation": {
+    "p7FocusedTests": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest requirement-workflow/repair/tests/test_repair_agent.py",
+      "result": "PASS",
+      "tests": 67
+    },
+    "p6CompatibilityTests": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest requirement-workflow/visual-validator/tests/test_visual_qa_agent.py",
+      "result": "PASS",
+      "tests": 36
+    },
+    "orchestratorCompatibilityTests": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest requirement-workflow/orchestrator/tests/test_workflow_orchestrator.py",
+      "result": "PASS",
+      "tests": 14
+    },
+    "workflowArtifactSchemaTests": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest requirement-workflow/tests/test_validate_workflow_artifacts.py",
+      "result": "PASS",
+      "tests": 12
+    },
+    "pyCompile": {
+      "result": "PASS"
+    }
+  },
+  "requiredLines": {
+    "P7 Version": "1.14",
+    "P6 V1.1 Modified": "NO",
+    "Orchestrator V1.0 Modified": "NO",
+    "P8 V1.0 Modified": "NO",
+    "Customer Functional Source Changes During Hardening": 0,
+    "Deployment Model Semantics Changed": "NO",
+    "Transaction Model Semantics Changed": "NO",
+    "Proven Element Plus Strategy Semantics Changed": "NO",
+    "Structured Machine Parsing Depends On outputTail": "NO",
+    "Human-Readable outputTail Remains Bounded": "YES",
+    "Docker Running Image Observer Uses Structured Complete Output": "YES",
+    "Container .Image Is Primary Immutable Running Image Identity": "YES",
+    "Container .Config.Image Treated As Immutable Image ID": "NO",
+    "Empty Running Image Identity Classified As Genuine Mismatch": "NO",
+    "Observer Failure Can Still Fail Closed": "YES",
+    "V1.13 9466-Character Inspect Regression Covered": "YES",
+    "V1.13 Intended/Observed Image Fixture Matches": "YES",
+    "Live Current-Container Observer Returns Non-Empty Identity": "YES",
+    "Live Observer Matches Raw docker inspect .Image": "YES",
+    "Repair Attempt Budget Increased": "NO",
+    "Third Repair Round Executed": "NO",
+    "Full Orchestrated Acceptance Performed": "NO"
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "generatedAt": "2026-08-28T02:14:53Z",
+  "p7Version": "1.16",
+  "p6Version": "1.1",
+  "v15Diagnosis": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-final-p7-v1.15-acceptance/exact-dom-target-resolution-diagnosis",
+  "targetIdentityModel": [
+    "checkId",
+    "findingId",
+    "contextId",
+    "logicalElement",
+    "role",
+    "route",
+    "viewport",
+    "selector",
+    "className",
+    "tag",
+    "type",
+    "expectedAccessibilityMechanism",
+    "intendedProperty"
+  ],
+  "targetSpecificEvidenceModel": [
+    "targetEvidence",
+    "targetFound",
+    "targetStatus",
+    "accessibleNameEvidence",
+    "p6SemanticResult",
+    "overallCheckStatus",
+    "siblingFailuresRemaining"
+  ],
+  "p6SemanticReuse": {
+    "source": "visual_qa_agent.evaluate_accessibility_target + accessibility_semantic_name",
+    "fields": [
+      "accessibleName",
+      "ariaLabel",
+      "title",
+      "associatedLabel",
+      "visibleText",
+      "value"
+    ],
+    "overallSemanticsChanged": false,
+    "findingGenerationChanged": false
+  },
+  "searchSiblingFailureFixture": {
+    "overallCheckStatus": "FAIL",
+    "targetStatus": "TARGET_FOUND_PASS",
+    "siblingFailures": [
+      {
+        "tag": "input",
+        "type": "text",
+        "className": "el-select__input",
+        "selector": ".el-select__input",
+        "ariaLabel": "",
+        "evidenceList": "missingControlNames",
+        "logicalElement": "RESOURCES_FILTER_SELECT_INPUT"
+      }
+    ]
+  },
+  "selectSiblingFailureFixture": {
+    "overallCheckStatus": "FAIL",
+    "targetStatus": "TARGET_FOUND_PASS",
+    "siblingFailures": [
+      {
+        "tag": "input",
+        "type": "text",
+        "className": "el-input__inner",
+        "selector": ".el-input__inner",
+        "ariaLabel": "",
+        "evidenceList": "missingControlNames",
+        "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT"
+      }
+    ]
+  },
+  "targetFailureClassifications": {
+    "missing": "TARGET_NOT_FOUND",
+    "ambiguous": "TARGET_AMBIGUOUS",
+    "contextMismatch": "CONTEXT_MISMATCH",
+    "evidenceUnavailable": "EVIDENCE_UNAVAILABLE",
+    "foundFail": "TARGET_FOUND_FAIL"
+  },
+  "p7KeepPolicyChange": "P6 accessibility broad FAIL no longer blocks KEEP when targetVerification.targetStatus is TARGET_FOUND_PASS and all existing build/runtime/regression gates pass.",
+  "v15DryReplay": {
+    "generatedAt": "2026-08-28T02:14:53Z",
+    "mode": "DRY_REINTERPRETATION_ONLY",
+    "historicalOutcomesRewritten": false,
+    "source": "V1.15 stored live browser samples",
+    "attempts": [
+      {
+        "round": 1,
+        "attemptId": "P6-RG-001-attempt-1-0f1fd6b6108b",
+        "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+        "historicalOverallCheckStatus": "FAIL",
+        "samplePath": "p7-round-1/live-browser-samples/P6-RG-001/P6-RG-001-attempt-1-0f1fd6b6108b/P6-RG-001-P6-RG-001-attempt-1-0f1fd6b6108b-d5306bb9d1eed28c-sample.json",
+        "siblingFailures": [
+          {
+            "logicalElement": null,
+            "selector": "#el-id-8726-10",
+            "className": "el-input__inner",
+            "type": "text",
+            "ariaLabel": "",
+            "visibleText": ""
+          }
+        ],
+        "targetEvidence": null,
+        "targetSpecificStatus": "EVIDENCE_UNAVAILABLE",
+        "v15Disposition": "TARGET_NOT_FOUND",
+        "v16ExpectedDisposition": "EVIDENCE_UNAVAILABLE_UNTIL_ALLCONTROLS_TARGET_EVIDENCE_EXISTS",
+        "notes": "matched page exposes only negative accessibility evidence for other controls"
+      },
+      {
+        "round": 1,
+        "attemptId": "P6-RG-001-attempt-2-0f1fd6b6108b",
+        "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+        "historicalOverallCheckStatus": "FAIL",
+        "samplePath": "p7-round-1/live-browser-samples/P6-RG-001/P6-RG-001-attempt-2-0f1fd6b6108b/P6-RG-001-P6-RG-001-attempt-2-0f1fd6b6108b-74a2983e488bc8bb-sample.json",
+        "siblingFailures": [
+          {
+            "logicalElement": null,
+            "selector": "#el-id-6844-10",
+            "className": "el-input__inner",
+            "type": "text",
+            "ariaLabel": "",
+            "visibleText": ""
+          }
+        ],
+        "targetEvidence": null,
+        "targetSpecificStatus": "EVIDENCE_UNAVAILABLE",
+        "v15Disposition": "TARGET_NOT_FOUND",
+        "v16ExpectedDisposition": "EVIDENCE_UNAVAILABLE_UNTIL_ALLCONTROLS_TARGET_EVIDENCE_EXISTS",
+        "notes": "matched page exposes only negative accessibility evidence for other controls"
+      },
+      {
+        "round": 1,
+        "attemptId": "P6-RG-002-attempt-1-369b2854dc78",
+        "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+        "historicalOverallCheckStatus": "FAIL",
+        "samplePath": "p7-round-1/live-browser-samples/P6-RG-002/P6-RG-002-attempt-1-369b2854dc78/P6-RG-002-P6-RG-002-attempt-1-369b2854dc78-7ead3fc5da7cae89-sample.json",
+        "siblingFailures": [
+          {
+            "logicalElement": null,
+            "selector": "#el-id-4649-11",
+            "className": "el-select__input",
+            "type": "text",
+            "ariaLabel": "",
+            "visibleText": ""
+          }
+        ],
+        "targetEvidence": null,
+        "targetSpecificStatus": "EVIDENCE_UNAVAILABLE",
+        "v15Disposition": "TARGET_NOT_FOUND",
+        "v16ExpectedDisposition": "EVIDENCE_UNAVAILABLE_UNTIL_ALLCONTROLS_TARGET_EVIDENCE_EXISTS",
+        "notes": "matched page exposes only negative accessibility evidence for other controls"
+      },
+      {
+        "round": 1,
+        "attemptId": "P6-RG-002-attempt-2-369b2854dc78",
+        "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+        "historicalOverallCheckStatus": "FAIL",
+        "samplePath": "p7-round-1/live-browser-samples/P6-RG-002/P6-RG-002-attempt-2-369b2854dc78/P6-RG-002-P6-RG-002-attempt-2-369b2854dc78-2ae7273ae69e7f10-sample.json",
+        "siblingFailures": [
+          {
+            "logicalElement": null,
+            "selector": "#el-id-7819-11",
+            "className": "el-select__input",
+            "type": "text",
+            "ariaLabel": "",
+            "visibleText": ""
+          }
+        ],
+        "targetEvidence": null,
+        "targetSpecificStatus": "EVIDENCE_UNAVAILABLE",
+        "v15Disposition": "TARGET_NOT_FOUND",
+        "v16ExpectedDisposition": "EVIDENCE_UNAVAILABLE_UNTIL_ALLCONTROLS_TARGET_EVIDENCE_EXISTS",
+        "notes": "matched page exposes only negative accessibility evidence for other controls"
+      },
+      {
+        "round": 2,
+        "attemptId": "P6-RG-002-attempt-1-0f1fd6b6108b",
+        "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+        "historicalOverallCheckStatus": "FAIL",
+        "samplePath": "p7-round-2/live-browser-samples/P6-RG-002/P6-RG-002-attempt-1-0f1fd6b6108b/P6-RG-002-P6-RG-002-attempt-1-0f1fd6b6108b-8924274233ced875-sample.json",
+        "siblingFailures": [
+          {
+            "logicalElement": null,
+            "selector": "#el-id-4174-10",
+            "className": "el-input__inner",
+            "type": "text",
+            "ariaLabel": "",
+            "visibleText": ""
+          }
+        ],
+        "targetEvidence": null,
+        "targetSpecificStatus": "EVIDENCE_UNAVAILABLE",
+        "v15Disposition": "TARGET_NOT_FOUND",
+        "v16ExpectedDisposition": "EVIDENCE_UNAVAILABLE_UNTIL_ALLCONTROLS_TARGET_EVIDENCE_EXISTS",
+        "notes": "matched page exposes only negative accessibility evidence for other controls"
+      },
+      {
+        "round": 2,
+        "attemptId": "P6-RG-002-attempt-2-0f1fd6b6108b",
+        "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+        "historicalOverallCheckStatus": "FAIL",
+        "samplePath": "p7-round-2/live-browser-samples/P6-RG-002/P6-RG-002-attempt-2-0f1fd6b6108b/P6-RG-002-P6-RG-002-attempt-2-0f1fd6b6108b-439daf248cd1b481-sample.json",
+        "siblingFailures": [
+          {
+            "logicalElement": null,
+            "selector": "#el-id-6606-10",
+            "className": "el-input__inner",
+            "type": "text",
+            "ariaLabel": "",
+            "visibleText": ""
+          }
+        ],
+        "targetEvidence": null,
+        "targetSpecificStatus": "EVIDENCE_UNAVAILABLE",
+        "v15Disposition": "TARGET_NOT_FOUND",
+        "v16ExpectedDisposition": "EVIDENCE_UNAVAILABLE_UNTIL_ALLCONTROLS_TARGET_EVIDENCE_EXISTS",
+        "notes": "matched page exposes only negative accessibility evidence for other controls"
+      },
+      {
+        "round": 2,
+        "attemptId": "P6-RG-003-attempt-1-369b2854dc78",
+        "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+        "historicalOverallCheckStatus": "FAIL",
+        "samplePath": "p7-round-2/live-browser-samples/P6-RG-003/P6-RG-003-attempt-1-369b2854dc78/P6-RG-003-P6-RG-003-attempt-1-369b2854dc78-d9f6c31afbfbff8b-sample.json",
+        "siblingFailures": [
+          {
+            "logicalElement": null,
+            "selector": "#el-id-6448-11",
+            "className": "el-select__input",
+            "type": "text",
+            "ariaLabel": "",
+            "visibleText": ""
+          }
+        ],
+        "targetEvidence": null,
+        "targetSpecificStatus": "EVIDENCE_UNAVAILABLE",
+        "v15Disposition": "TARGET_NOT_FOUND",
+        "v16ExpectedDisposition": "EVIDENCE_UNAVAILABLE_UNTIL_ALLCONTROLS_TARGET_EVIDENCE_EXISTS",
+        "notes": "matched page exposes only negative accessibility evidence for other controls"
+      },
+      {
+        "round": 2,
+        "attemptId": "P6-RG-003-attempt-2-369b2854dc78",
+        "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+        "historicalOverallCheckStatus": "FAIL",
+        "samplePath": "p7-round-2/live-browser-samples/P6-RG-003/P6-RG-003-attempt-2-369b2854dc78/P6-RG-003-P6-RG-003-attempt-2-369b2854dc78-7f34e444349db6c4-sample.json",
+        "siblingFailures": [
+          {
+            "logicalElement": null,
+            "selector": "#el-id-4887-11",
+            "className": "el-select__input",
+            "type": "text",
+            "ariaLabel": "",
+            "visibleText": ""
+          }
+        ],
+        "targetEvidence": null,
+        "targetSpecificStatus": "EVIDENCE_UNAVAILABLE",
+        "v15Disposition": "TARGET_NOT_FOUND",
+        "v16ExpectedDisposition": "EVIDENCE_UNAVAILABLE_UNTIL_ALLCONTROLS_TARGET_EVIDENCE_EXISTS",
+        "notes": "matched page exposes only negative accessibility evidence for other controls"
+      }
+    ]
+  },
+  "preservedInfrastructure": {
+    "searchExactDomStrategyChanged": false,
+    "selectExactDomStrategyChanged": false,
+    "uploadStrategyChanged": false,
+    "dockerRuntimeIdentityChanged": false,
+    "transactionSemanticsChanged": false,
+    "runningImageObserverChanged": false,
+    "repairAttemptBudgetIncreased": false,
+    "thirdRepairRoundExecuted": false,
+    "fullOrchestratedAcceptancePerformed": false
+  },
+  "customerMutationCheck": {
+    "referenceCustomerPath": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.15",
+    "functionalSourceChangesDuringHardening": 0
+  },
+  "fixtureStatuses": {
+    "searchPassSelectFail": "TARGET_FOUND_PASS",
+    "selectPassSearchFail": "TARGET_FOUND_PASS",
+    "bothPass": "TARGET_FOUND_PASS",
+    "bothFail": "TARGET_FOUND_FAIL",
+    "targetMissing": "TARGET_NOT_FOUND",
+    "targetAmbiguous": "TARGET_AMBIGUOUS",
+    "contextMismatch": "CONTEXT_MISMATCH",
+    "evidenceUnavailable": "EVIDENCE_UNAVAILABLE"
+  }
+}

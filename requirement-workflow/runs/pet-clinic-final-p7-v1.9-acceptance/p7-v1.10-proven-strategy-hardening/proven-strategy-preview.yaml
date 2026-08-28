@@ -1,0 +1,52 @@
+p7Version: "1.10"
+mode: DRY_STRATEGY_PREVIEW
+customerReference: /Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.9
+customerMutation: false
+proofArtifacts:
+  - requirement-workflow/runs/pet-clinic-final-p7-v1.9-acceptance/element-plus-accessible-name-proof/element-plus-accessible-name-proof.json
+  - requirement-workflow/runs/pet-clinic-final-p7-v1.9-acceptance/element-plus-accessible-name-proof/element-plus-accessible-name-proof.yaml
+  - requirement-workflow/runs/pet-clinic-final-p7-v1.9-acceptance/element-plus-accessible-name-proof/ELEMENT_PLUS_ACCESSIBLE_NAME_PROOF_REPORT.md
+  - requirement-workflow/runs/pet-clinic-final-p7-v1.9-acceptance/element-plus-accessible-name-proof/rendered-dom-capture.json
+proofStack:
+  vue: 3.5.41
+  elementPlus: 2.14.4
+  vite: 8.2.2
+policy:
+  speculativeElementPlusFallbackAllowed: false
+  functionalSourcePatchAloneCanAuthorizeKeep: false
+  domTargetPropagationRequired: true
+  p6BrowserSampleReplayRequired: true
+strategySelections:
+  - logicalElement: ACCOUNT_PET_UPLOAD_INPUT
+    owner: frontend/src/components/ui/EntityMediaEditor.vue
+    frameworkComponent: ELEMENT_PLUS_UPLOAD
+    strategyId: ELEMENT_PLUS_UPLOAD_FILE_INPUT_ACCESSIBLE_NAME
+    sourceMechanic: EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA
+    proofStatus: PROVEN
+    proofReference: element-plus-accessible-name-proof:EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA
+    domTarget: input.el-upload__input[type=file]
+    outerElUploadAriaLabel: DISPROVEN_NOT_SELECTED
+    normalRepairEffect: owner-scoped component root query labels the generated file input
+    domVerification: required during real repair
+    multipleInstanceSafety: preserved by per-instance component root scopes
+  - logicalElement: RESOURCES_SEARCH_TEXT_INPUT
+    owner: frontend/src/components/ui/SearchInput.vue
+    frameworkComponent: ELEMENT_PLUS_INPUT
+    strategyId: ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME
+    sourceMechanic: EL_INPUT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_INPUT
+    proofStatus: PROVEN
+    proofReference: element-plus-accessible-name-proof:EL_INPUT_ARIA_LABEL_ATTR
+    domTarget: input.el-input__inner
+    wrapperStrategy: SearchInput declares ariaLabel and forwards it to ElInput
+    domVerification: required during real repair
+  - logicalElement: RESOURCES_FILTER_SELECT_INPUT
+    owner: frontend/src/components/ui/FilterBar.vue
+    frameworkComponent: ELEMENT_PLUS_SELECT
+    strategyId: ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME
+    sourceMechanic: EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT
+    proofStatus: PROVEN
+    proofReference: element-plus-accessible-name-proof:EL_SELECT_ARIA_LABEL_ATTR
+    domTarget: input.el-select__input
+    disprovenMechanics:
+      - EL_SELECT_TITLE_ATTR
+    domVerification: required during real repair

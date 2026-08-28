@@ -1,0 +1,184 @@
+{
+  "runId": "pet-clinic-final-p7-v1.14-acceptance/p7-v1.15-search-select-exact-dom-hardening",
+  "generatedAt": "2026-08-27T23:17:28.995528+00:00",
+  "frameworkSource": "/Users/liuchenghan/Desktop/canonical-business-template",
+  "customerReference": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.14",
+  "p7Version": "1.15",
+  "scope": "P7_REPAIR_AGENT_ONLY",
+  "constraints": {
+    "p6Modified": false,
+    "orchestratorModified": false,
+    "p8Modified": false,
+    "customerFunctionalSourceChangesDuringHardening": 0,
+    "dockerRuntimeIdentitySemanticsChanged": false,
+    "transactionalRuntimeSemanticsChanged": false,
+    "runningImageObserverSemanticsChanged": false,
+    "uploadProvenStrategySemanticsChanged": false,
+    "repairAttemptBudgetIncreased": false,
+    "thirdRepairRoundExecuted": false,
+    "fullOrchestratedAcceptancePerformed": false
+  },
+  "proofInput": {
+    "proofDirectory": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-final-p7-v1.14-acceptance/search-select-exact-dom-proof",
+    "proofReport": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-final-p7-v1.14-acceptance/search-select-exact-dom-proof/SEARCH_SELECT_EXACT_DOM_ACCESSIBILITY_PROOF_REPORT.md",
+    "searchProofStatus": "PROVEN_EXACT_DOM_STRATEGY",
+    "selectProofStatus": "PROVEN_EXACT_DOM_STRATEGY",
+    "searchBaselineFailureReproduced": true,
+    "selectBaselineFailureReproduced": true,
+    "searchExactDomStrategyProven": true,
+    "selectExactDomStrategyProven": true,
+    "searchP6EquivalentFixture": "PASS",
+    "selectP6EquivalentFixture": "PASS",
+    "multiInstanceSafety": "PASS",
+    "lifecycleSafety": "PASS",
+    "declarativeFinding": "Declarative Search/Select also reached exact native targets in the isolated fixture, but V1.14 transaction replay failed; therefore generic declarative entries remain context-constrained and customer-shape repairs prefer exact-DOM.",
+    "stackVersions": {
+      "vue": "3.5.41",
+      "elementPlus": "2.14.4",
+      "vite": "8.2.2",
+      "typescript": "5.9.3",
+      "vueTsc": "2.2.12"
+    }
+  },
+  "strategyApplicationMatrix": [
+    {
+      "control": "RESOURCES_SEARCH_TEXT_INPUT",
+      "p6FindingId": "P6-ACCESSIBILITY-BASIC-73F53455",
+      "selectedOwner": "frontend/src/components/ui/SearchInput.vue",
+      "frameworkComponent": "ELEMENT_PLUS_INPUT",
+      "strategyId": "SEARCH_INPUT_EXACT_DOM_ACCESSIBLE_NAME",
+      "sourceMechanic": "SEARCH_INPUT_OWNERSHIP_SCOPED_EXACT_DOM_ARIA",
+      "expectedNativeTarget": "input.el-input__inner",
+      "ownerScope": "SearchInput-like component root wrapper",
+      "pageGlobalQuery": false,
+      "status": "INTEGRATED"
+    },
+    {
+      "control": "RESOURCES_FILTER_SELECT_INPUT",
+      "p6FindingId": "P6-ACCESSIBILITY-BASIC-A171BEA5",
+      "selectedOwner": "frontend/src/components/ui/FilterBar.vue",
+      "frameworkComponent": "ELEMENT_PLUS_SELECT",
+      "strategyId": "ELEMENT_PLUS_SELECT_EXACT_DOM_ACCESSIBLE_NAME",
+      "sourceMechanic": "EL_SELECT_OWNERSHIP_SCOPED_EXACT_DOM_ARIA",
+      "expectedNativeTarget": "input.el-select__input",
+      "ownerScope": "FilterBar-like component root wrapper around owned ElSelect",
+      "pageGlobalQuery": false,
+      "status": "INTEGRATED"
+    }
+  ],
+  "registryChanges": {
+    "added": [
+      "SEARCH_INPUT_EXACT_DOM_ACCESSIBLE_NAME",
+      "ELEMENT_PLUS_SELECT_EXACT_DOM_ACCESSIBLE_NAME"
+    ],
+    "retainedContextConstrained": [
+      "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME",
+      "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME"
+    ],
+    "selectionGate": "exact_dom_strategy_for_target requires logical search/select semantics plus SearchInput.vue or FilterBar.vue ownership shape.",
+    "sourceEvidence": [
+      {
+        "file": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/repair/repair_agent.py",
+        "lines": "180-199",
+        "evidence": "Search exact-DOM strategy registry entry"
+      },
+      {
+        "file": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/repair/repair_agent.py",
+        "lines": "219-238",
+        "evidence": "Select exact-DOM strategy registry entry"
+      },
+      {
+        "file": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/repair/repair_agent.py",
+        "lines": "1273-1282",
+        "evidence": "ownership-scoped exact-DOM strategy selector"
+      },
+      {
+        "file": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/repair/repair_agent.py",
+        "lines": "3335-3480",
+        "evidence": "exact-DOM helper, scoped wrapper, and applicability gate"
+      },
+      {
+        "file": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/repair/repair_agent.py",
+        "lines": "1665-1701",
+        "evidence": "unsafe global input query rejection and exact-DOM functional classification"
+      }
+    ]
+  },
+  "dryStrategyPreview": {
+    "customerSourceWritten": false,
+    "search": {
+      "beforeSha256": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+      "previewSha256": "8f16c2aa1b567548521fe7a72958f51d8d7a44cdc2f1af608dc22bb55c1887fb",
+      "containsExactMechanic": true,
+      "containsNativeSelector": true,
+      "containsDocumentQuerySelector": false,
+      "containsAnyType": false,
+      "previewExcerpt": "const p7ExactDomAccessibleScopes = ref<HTMLElement[]>([])\nconst p7ExactDomAccessibleTargets = [\n  { selector: 'input.el-input__inner', label: 'Search resources', mechanic: 'SEARCH_INPUT_OWNERSHIP_SCOPED_EXACT_DOM_ARIA' }\nfunction p7ExactDomScopeRoot(value: unknown): HTMLElement | null {\nfunction p7RegisterExactDomScope(value: unknown, index: number) {\n  const scope = p7ExactDomScopeRoot(value)\n  if (scope) p7ExactDomAccessibleScopes.value[index] = scope\nfunction p7ExactDomLabel(base: string, index: number) {\n    p7ExactDomAccessibleScopes.value.forEach((scope, index) => {\n      const config = p7ExactDomAccessibleTargets[index]\n        target.setAttribute('aria-label', p7ExactDomLabel(config.label, index))\n  <div class=\"p7-exact-dom-accessible-scope\" data-p7-a11y-mechanic=\"SEARCH_INPUT_OWNERSHIP_SCOPED_EXACT_DOM_ARIA\" :ref=\"value => p7RegisterExactDomScope(value, 0)\">\n<el-input :model-value=\"modelValue\" :placeholder=\"placeholder || t('actions.search')\" clearable @update:model-value=\"$emit('update:modelValue', String($event))\" @keyup.enter=\"$emit('search')\" />"
+    },
+    "select": {
+      "beforeSha256": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+      "previewSha256": "f345e8ad2f1be69b858aaf35c6f6ce0a97b72d4f6973c0180902b7ec576458fb",
+      "containsExactMechanic": true,
+      "containsNativeSelector": true,
+      "containsDocumentQuerySelector": false,
+      "scopeWrapperCount": 1,
+      "previewExcerpt": "const p7ExactDomAccessibleScopes = ref<HTMLElement[]>([])\nconst p7ExactDomAccessibleTargets = [\n  { selector: 'input.el-select__input[role=\"combobox\"], input.el-select__input', label: 'Filter resources', mechanic: 'EL_SELECT_OWNERSHIP_SCOPED_EXACT_DOM_ARIA' }\nfunction p7ExactDomScopeRoot(value: unknown): HTMLElement | null {\nfunction p7RegisterExactDomScope(value: unknown, index: number) {\n  const scope = p7ExactDomScopeRoot(value)\n  if (scope) p7ExactDomAccessibleScopes.value[index] = scope\nfunction p7ExactDomLabel(base: string, index: number) {\n    p7ExactDomAccessibleScopes.value.forEach((scope, index) => {\n      const config = p7ExactDomAccessibleTargets[index]\n        target.setAttribute('aria-label', p7ExactDomLabel(config.label, index))\n    <div class=\"p7-exact-dom-accessible-scope\" data-p7-a11y-mechanic=\"EL_SELECT_OWNERSHIP_SCOPED_EXACT_DOM_ARIA\" :ref=\"value => p7RegisterExactDomScope(value, 0)\">\n<el-select :model-value=\"category\" :placeholder=\"term('category')\" clearable @update:model-value=\"$emit('update:category', String($event || ''))\">\n    </el-select>"
+    }
+  },
+  "customerMutationCheck": {
+    "customerReferenceHashesAfterHardening": {
+      "frontend/src/components/ui/SearchInput.vue": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+      "frontend/src/components/ui/FilterBar.vue": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+      "frontend/src/components/ui/EntityMediaEditor.vue": "8be57f542ea1e0a340c50d92cb60ecbbbf507e6b02302e6aa03a59bf3dc5126c"
+    },
+    "matchesRecordedPreHardeningHashes": true
+  },
+  "tests": {
+    "pyCompile": {
+      "command": "python3 -m py_compile requirement-workflow/repair/repair_agent.py",
+      "status": "PASS"
+    },
+    "repairAgentUnitSuite": {
+      "command": "python3 -m unittest requirement-workflow/repair/tests/test_repair_agent.py",
+      "status": "PASS",
+      "tests": 71
+    },
+    "p6OrchestratorCompatibilitySuites": {
+      "command": "python3 -m unittest requirement-workflow/visual-validator/tests/test_visual_qa_agent.py requirement-workflow/orchestrator/tests/test_workflow_orchestrator.py",
+      "status": "PASS",
+      "tests": 50
+    }
+  },
+  "workflowRuleChanges": false,
+  "frameworkChangedFiles": [
+    "requirement-workflow/repair/repair_agent.py",
+    "requirement-workflow/repair/tests/test_repair_agent.py"
+  ],
+  "artifactHashes": {
+    "repairAgentSha256": "2711495411067d331032e4d005c80a28da4d869746fb9022d0addbf1bd41d4fd",
+    "repairAgentTestsSha256": "de072eea5804c688052cda7cb86ee08ff5adcbe1258d61d0ebdd0598f631e50e"
+  },
+  "statusLines": {
+    "P7 Version": "1.15",
+    "P6 V1.1 Modified": "NO",
+    "Orchestrator V1.0 Modified": "NO",
+    "P8 V1.0 Modified": "NO",
+    "Customer Functional Source Changes During Hardening": "0",
+    "Docker Runtime Identity Semantics Changed": "NO",
+    "Transactional Runtime Semantics Changed": "NO",
+    "Running Image Observer Semantics Changed": "NO",
+    "Upload Proven Strategy Semantics Changed": "NO",
+    "Search Exact-DOM Strategy Integrated": "YES",
+    "Select Exact-DOM Strategy Integrated": "YES",
+    "Search/Select Strategy Proof Status": "PROVEN",
+    "Search/Select Exact-DOM Strategy Uses Page-Global Query": "NO",
+    "Search/Select Multi-Instance Safety Preserved": "YES",
+    "Search/Select Lifecycle Safety Preserved": "YES",
+    "Search/Select P6-Equivalent Fixture": "PASS",
+    "Old Search/Select Declarative Strategy Preferred For Customer Shape": "NO",
+    "Speculative Accessibility Strategy Fallback Allowed": "NO",
+    "Repair Attempt Budget Increased": "NO",
+    "Third Repair Round Executed": "NO",
+    "Full Orchestrated Acceptance Performed": "NO"
+  }
+}

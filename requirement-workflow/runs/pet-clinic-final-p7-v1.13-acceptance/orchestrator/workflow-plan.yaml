@@ -1,0 +1,202 @@
+{
+  "orchestratorVersion": "1.0",
+  "runId": "pet-clinic-final-p7-v1.13-acceptance",
+  "phaseRegistry": [
+    {
+      "phaseId": "P1",
+      "phaseName": "Requirement Compiler",
+      "entryPoint": "requirement-workflow/compiler/requirement_compiler.py",
+      "inputArtifacts": [
+        "raw requirements"
+      ],
+      "outputArtifacts": [
+        "p1/customer-requirements.yaml",
+        "p1/compilation-result.yaml"
+      ],
+      "successStatuses": [
+        "PASS"
+      ],
+      "routingStatuses": [
+        "MANUAL_REVIEW_REQUIRED",
+        "FAIL"
+      ],
+      "mutationScope": "internal artifacts only",
+      "resumePolicy": "reuse if input hash and outputs match"
+    },
+    {
+      "phaseId": "P2",
+      "phaseName": "Canonical Mapper",
+      "entryPoint": "requirement-workflow/mapper/canonical_mapper.py",
+      "inputArtifacts": [
+        "p1/customer-requirements.yaml"
+      ],
+      "outputArtifacts": [
+        "p2/canonical-mapping.yaml",
+        "p2/mapping-result.yaml"
+      ],
+      "successStatuses": [
+        "PASS"
+      ],
+      "routingStatuses": [
+        "MANUAL_REVIEW_REQUIRED",
+        "FAIL"
+      ],
+      "mutationScope": "internal artifacts only",
+      "resumePolicy": "reuse if P1 hash and outputs match"
+    },
+    {
+      "phaseId": "P3",
+      "phaseName": "Product Planner",
+      "entryPoint": "requirement-workflow/planner/product_planner.py",
+      "inputArtifacts": [
+        "p1/customer-requirements.yaml",
+        "p2/*.yaml"
+      ],
+      "outputArtifacts": [
+        "p3/product-plan.yaml",
+        "p3/customer-build-spec.yaml",
+        "p3/planning-result.yaml"
+      ],
+      "successStatuses": [
+        "PASS"
+      ],
+      "routingStatuses": [
+        "MANUAL_REVIEW_REQUIRED",
+        "FAIL"
+      ],
+      "mutationScope": "internal artifacts only",
+      "resumePolicy": "reuse if P1/P2 hashes and outputs match"
+    },
+    {
+      "phaseId": "P4",
+      "phaseName": "Conversion Executor",
+      "entryPoint": "requirement-workflow/executor/conversion_executor.py",
+      "inputArtifacts": [
+        "p3/customer-build-spec.yaml",
+        "p1/p2/p3 results"
+      ],
+      "outputArtifacts": [
+        "p4/execution-result.yaml",
+        "customer project"
+      ],
+      "successStatuses": [
+        "PASS"
+      ],
+      "routingStatuses": [
+        "BLOCKED_ENVIRONMENT",
+        "FAIL"
+      ],
+      "mutationScope": "creates/materializes customer target",
+      "resumePolicy": "resume blocked runtime verification without rerunning P1-P3"
+    },
+    {
+      "phaseId": "P5",
+      "phaseName": "Validation Agent",
+      "entryPoint": "requirement-workflow/validator/validation_agent.py",
+      "inputArtifacts": [
+        "customer project",
+        "p1/p2/p3/p4 artifacts"
+      ],
+      "outputArtifacts": [
+        "p5-round-N/validation-result.json",
+        "p5-round-N/repair-handoff.json"
+      ],
+      "successStatuses": [
+        "PASS"
+      ],
+      "routingStatuses": [
+        "REPAIR_REQUIRED",
+        "BLOCKED"
+      ],
+      "mutationScope": "read-only customer",
+      "resumePolicy": "rerun after P7 or invalidated customer hash"
+    },
+    {
+      "phaseId": "P6",
+      "phaseName": "Visual + Browser QA Agent",
+      "entryPoint": "requirement-workflow/visual-validator/visual_qa_agent.py",
+      "inputArtifacts": [
+        "customer project",
+        "p1/p2/p3/p4/p5 artifacts"
+      ],
+      "outputArtifacts": [
+        "p6-round-N/visual-validation-result.json",
+        "p6-round-N/repair-handoff.json"
+      ],
+      "successStatuses": [
+        "PASS"
+      ],
+      "routingStatuses": [
+        "REPAIR_REQUIRED",
+        "BLOCKED"
+      ],
+      "mutationScope": "read-only customer",
+      "resumePolicy": "rerun after P7 or invalidated customer hash"
+    },
+    {
+      "phaseId": "P7",
+      "phaseName": "Repair Agent V1.6",
+      "entryPoint": "requirement-workflow/repair/repair_agent.py",
+      "inputArtifacts": [
+        "p5/p6 repair handoffs"
+      ],
+      "outputArtifacts": [
+        "p7-round-N/repair-result.json",
+        "p7-round-N/revalidation-handoff.json"
+      ],
+      "successStatuses": [
+        "PASS"
+      ],
+      "routingStatuses": [
+        "BLOCKED",
+        "FAIL"
+      ],
+      "mutationScope": "bounded CUSTOMER_CODE repair only",
+      "resumePolicy": "resume at P5/P6 revalidation after completed P7"
+    },
+    {
+      "phaseId": "P8",
+      "phaseName": "Delivery Agent V1",
+      "entryPoint": "requirement-workflow/delivery/delivery_agent.py",
+      "inputArtifacts": [
+        "validated customer project"
+      ],
+      "outputArtifacts": [
+        "p8/delivery-result.json",
+        "delivery copy/archive"
+      ],
+      "successStatuses": [
+        "PASS"
+      ],
+      "routingStatuses": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "mutationScope": "separate delivery copy only",
+      "resumePolicy": "reuse only if source hash and delivery result are current"
+    }
+  ],
+  "stateMachine": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7?",
+    "P5/P6 revalidation",
+    "P8",
+    "COMPLETE"
+  ],
+  "maxRepairRounds": 2,
+  "mutationMatrix": {
+    "P1": "internal artifacts only",
+    "P2": "internal artifacts only",
+    "P3": "internal artifacts only",
+    "P4": "creates/materializes customer target",
+    "P5": "read-only customer",
+    "P6": "read-only customer",
+    "P7": "bounded CUSTOMER_CODE repair only",
+    "P8": "separate delivery copy only"
+  }
+}

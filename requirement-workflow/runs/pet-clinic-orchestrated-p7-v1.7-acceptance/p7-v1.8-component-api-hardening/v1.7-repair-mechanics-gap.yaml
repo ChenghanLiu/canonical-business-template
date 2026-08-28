@@ -1,0 +1,68 @@
+sourceAnalysis:
+  path: requirement-workflow/runs/pet-clinic-orchestrated-p7-v1.7-acceptance/p7-v1.7-post-targeting-failure-analysis/
+  mode: READ_ONLY
+  confidence: HIGH
+findings:
+  - findingId: P6-ACCESSIBILITY-BASIC-854982B3
+    logicalElement: ACCOUNT_PET_UPLOAD_INPUT
+    renderedSelector: input.el-upload__input[type=file]
+    p6Hint:
+      componentHint: AccountCenterView.vue
+      route: /account
+      role: OWNER
+      checkId: P6-ACCESSIBILITY-BASIC
+    v17SelectedTarget: AccountCenterView.vue
+    actualOwningComponent: EntityMediaEditor.vue
+    frameworkComponentType: ELEMENT_PLUS_UPLOAD
+    v17PatchType: MARKER_ONLY
+    v17PatchFunctional: false
+    whyPatchDidNotAffectInteractiveElement: V1.7 inserted only a template comment in the account page while the generated file input is created by the delegated EntityMediaEditor el-upload source control.
+    requiredOwnershipDepth: 1
+    requiredRepairMechanic: ACCESSIBLE_NAME_ELEMENT_PLUS_UPLOAD on the el-upload source declaration in EntityMediaEditor.vue.
+    confidence: HIGH
+  - findingId: P6-ACCESSIBILITY-BASIC-C0FD40BD
+    logicalElement: RESOURCES_SEARCH_TEXT_INPUT
+    renderedSelector: '#el-id-4126-10 / input.el-input__inner'
+    p6Hint:
+      componentHint: FilterBar.vue
+      route: /resources
+      role: OWNER
+      checkId: P6-ACCESSIBILITY-BASIC
+    v17SelectedTarget: FilterBar.vue
+    actualOwningComponent: SearchInput.vue
+    frameworkComponentType: ELEMENT_PLUS_INPUT
+    v17PatchType: MARKER_ONLY
+    v17PatchFunctional: false
+    whyPatchDidNotAffectInteractiveElement: V1.7 patched FilterBar.vue with a comment, but FilterBar only instantiates SearchInput; the actual generated text input originates from SearchInput.vue el-input.
+    requiredOwnershipDepth: 1
+    requiredRepairMechanic: ACCESSIBLE_NAME_ELEMENT_PLUS_INPUT on the SearchInput.vue el-input declaration, with a component prop/API path where available.
+    confidence: HIGH
+  - findingId: P6-ACCESSIBILITY-BASIC-48985976
+    logicalElement: RESOURCES_FILTER_SELECT_INPUT
+    renderedSelector: '#el-id-4126-11 / input.el-select__input'
+    p6Hint:
+      componentHint: FilterBar.vue
+      route: /resources
+      role: OWNER
+      checkId: P6-ACCESSIBILITY-BASIC
+    v17SelectedTarget: FilterBar.vue
+    actualOwningComponent: FilterBar.vue
+    frameworkComponentType: ELEMENT_PLUS_SELECT
+    v17PatchType: MARKER_ONLY
+    v17PatchFunctional: false
+    whyPatchDidNotAffectInteractiveElement: V1.7 selected the correct file but still inserted only a comment; the el-select source declaration did not receive an accessible-name API.
+    requiredOwnershipDepth: 0
+    requiredRepairMechanic: ACCESSIBLE_NAME_ELEMENT_PLUS_SELECT on the FilterBar.vue el-select declaration.
+    confidence: HIGH
+v18HardeningTargets:
+  maxOwnershipTraceDepth: 3
+  patchClassesRejectedBeforeReplay:
+    - COMMENT_ONLY
+    - MARKER_ONLY
+    - WHITESPACE_ONLY
+    - NO_EFFECT
+  preservedPolicies:
+    - V1.7 component/source hint ranking
+    - V1.6 authoritative P6 BrowserSample replay
+    - V1.4 fresh current-attempt evidence policy
+    - transactional rollback

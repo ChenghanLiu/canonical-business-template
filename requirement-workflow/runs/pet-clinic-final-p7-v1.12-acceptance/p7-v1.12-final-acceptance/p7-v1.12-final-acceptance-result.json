@@ -1,0 +1,1566 @@
+{
+  "runId": "pet-clinic-final-p7-v1.12-acceptance",
+  "orchestratorVersion": "1.0",
+  "p6Version": "1.1",
+  "p7Version": "1.12",
+  "p8Version": "1.0",
+  "phaseStatuses": {
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "PASS",
+    "P4": "PASS",
+    "P5-round-0": "PASS",
+    "P6-round-0": "REPAIR_REQUIRED",
+    "P7-round-1": "FAIL"
+  },
+  "p1Status": "PASS",
+  "p2Status": "PASS",
+  "p3Status": "PASS",
+  "p4Status": "PASS",
+  "p4Gates": {
+    "materializationLevel": "TRUE_MATERIALIZER",
+    "semanticMaterializationVerified": true,
+    "runtimeVerified": true,
+    "runtimePolicyVerified": true,
+    "materializationEvidenceComplete": true,
+    "backendBuildVerified": true,
+    "frontendBuildVerified": true
+  },
+  "initialP5Status": "PASS",
+  "initialP6Status": "REPAIR_REQUIRED",
+  "initialFindings": [
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+      "fingerprint": "854982b3e71a2c55",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/account|AccountCenterView.vue|ACCOUNT_PET_UPLOAD_INPUT",
+      "componentHint": "AccountCenterView.vue",
+      "sourceHint": "AccountCenterView.vue",
+      "expected": "visible controls have a programmatic accessible name",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "file",
+          "className": "el-upload__input",
+          "selector": "input.el-upload__input[type=file]",
+          "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "AccountCenterView.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ],
+      "affectedRoutes": [
+        "/account"
+      ],
+      "affectedRoles": [
+        "OWNER"
+      ]
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-478DC413",
+      "fingerprint": "478dc41343a15da0",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue",
+      "expected": "visible controls have a programmatic accessible name",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner",
+          "selector": "#el-id-9593-10",
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "affectedRoles": [
+        "OWNER"
+      ]
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-E4B7FAD1",
+      "fingerprint": "e4b7fad1afeed91e",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue",
+      "expected": "visible controls have a programmatic accessible name",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input",
+          "selector": "#el-id-9593-11",
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "affectedRoles": [
+        "OWNER"
+      ]
+    }
+  ],
+  "initialRepairGroups": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-854982B3"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/account"
+      ],
+      "summary": "CUSTOMER_CODE / LAYOUT_REPAIR (1 finding)",
+      "groupRootCause": "P6|ACCESSIBILITY_BASIC|/account|AccountCenterView.vue|ACCOUNT_PET_UPLOAD_INPUT",
+      "groupComponentHints": [
+        "AccountCenterView.vue"
+      ],
+      "targetFindingIds": [
+        "P6-ACCESSIBILITY-BASIC-854982B3"
+      ],
+      "targetLogicalElements": [
+        "ACCOUNT_PET_UPLOAD_INPUT"
+      ],
+      "targetContexts": [
+        {
+          "role": "OWNER",
+          "route": "/account",
+          "finalRoute": "/account",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "input.el-upload__input[type=file]",
+          "sampleId": "1656e08a48546ab9"
+        }
+      ],
+      "allowedPathHints": [
+        "AccountCenterView.vue"
+      ],
+      "groupingConfidence": "HIGH",
+      "repairGroupKey": "P6|ACCESSIBILITY_BASIC|/account|AccountCenterView.vue|ACCOUNT_PET_UPLOAD_INPUT"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-E4B7FAD1"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "summary": "CUSTOMER_CODE / LAYOUT_REPAIR (1 finding)",
+      "groupRootCause": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "groupComponentHints": [
+        "FilterBar.vue"
+      ],
+      "targetFindingIds": [
+        "P6-ACCESSIBILITY-BASIC-E4B7FAD1"
+      ],
+      "targetLogicalElements": [
+        "RESOURCES_FILTER_SELECT_INPUT"
+      ],
+      "targetContexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-9593-11",
+          "sampleId": "067b3abdc2c2be2a"
+        }
+      ],
+      "allowedPathHints": [
+        "FilterBar.vue"
+      ],
+      "groupingConfidence": "HIGH",
+      "repairGroupKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT"
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-478DC413"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "summary": "CUSTOMER_CODE / LAYOUT_REPAIR (1 finding)",
+      "groupRootCause": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "groupComponentHints": [
+        "FilterBar.vue"
+      ],
+      "targetFindingIds": [
+        "P6-ACCESSIBILITY-BASIC-478DC413"
+      ],
+      "targetLogicalElements": [
+        "RESOURCES_SEARCH_TEXT_INPUT"
+      ],
+      "targetContexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-9593-10",
+          "sampleId": "067b3abdc2c2be2a"
+        }
+      ],
+      "allowedPathHints": [
+        "FilterBar.vue"
+      ],
+      "groupingConfidence": "HIGH",
+      "repairGroupKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT"
+    }
+  ],
+  "initialP6Findings": 3,
+  "browserHealth": {
+    "requiredBrowserSamples": 6,
+    "successfulBrowserSamples": 6,
+    "browserSampleFailures": 0,
+    "browserLaunchFailures": 0,
+    "ownedOrphanAutomationChromeProcesses": "NOT_REPORTED_BY_P6_ARTIFACT",
+    "browserEvidencePages": 6
+  },
+  "trackedControls": {
+    "ACCOUNT_PET_UPLOAD_INPUT": {
+      "initialStatus": "PRESENT",
+      "finalStatus": "STILL_OPEN",
+      "findingId": "P6-ACCESSIBILITY-BASIC-854982B3"
+    },
+    "RESOURCES_SEARCH_TEXT_INPUT": {
+      "initialStatus": "PRESENT",
+      "finalStatus": "STILL_OPEN",
+      "findingId": "P6-ACCESSIBILITY-BASIC-478DC413"
+    },
+    "RESOURCES_FILTER_SELECT_INPUT": {
+      "initialStatus": "PRESENT",
+      "finalStatus": "STILL_OPEN",
+      "findingId": "P6-ACCESSIBILITY-BASIC-E4B7FAD1"
+    }
+  },
+  "repairRoundsExecuted": 1,
+  "maxRepairRounds": 2,
+  "thirdRepairRoundExecuted": "NO",
+  "transactionSummary": {
+    "repairTransactionsStarted": 6,
+    "repairTransactionsCommitted": 0,
+    "repairTransactionsRolledBack": 0,
+    "repairTransactionRollbackFailures": 3,
+    "repairTransactionDriftDetections": 3,
+    "runtimeRollbackBuilds": 3,
+    "runtimeRollbackDeployments": 3,
+    "runtimeRollbackVerifications": 3,
+    "groupsTransactionStateDrift": 3,
+    "finalTransactionConsistency": "DRIFT"
+  },
+  "transactionBaselines": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "transactionId": "P6-RG-001-attempt-1",
+      "label": "P6-RG-001-attempt-1-baseline",
+      "capturedAt": "2026-08-27T09:27:29Z",
+      "sourceIdentity": {
+        "strategy": "CURRENT_SOURCE_HASH",
+        "files": {
+          "frontend/src/components/ui/EntityMediaEditor.vue": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0"
+        }
+      },
+      "distAssetIdentity": {
+        "status": "PASS",
+        "indexHtmlHash": "953cc4b9e7e42be637927a9b73256b0106719568847208638e08137caff7f873",
+        "entryScripts": [
+          "/assets/index-HIKwe_ZQ.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-HIKwe_ZQ.js",
+            "normalizedPath": "/assets/index-HIKwe_ZQ.js",
+            "exists": true,
+            "bytes": 1411630,
+            "sha256": "a7f7748d3a536cdd171b1e62acef53901d93ed2f3275a709651ba4f13df004ce"
+          }
+        ]
+      },
+      "servedAssetIdentity": {
+        "status": "PASS",
+        "rootHtmlHash": "e64a7088b10f47ff7e63e37235c857ca2ddcd5b2429c8fbac0a5c099c42f8169",
+        "rootContentType": "text/html",
+        "entryScripts": [
+          "/assets/index-BOaW6a17.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-BOaW6a17.js",
+            "url": "http://localhost:8094/assets/index-BOaW6a17.js",
+            "normalizedPath": "/assets/index-BOaW6a17.js",
+            "status": 200,
+            "contentType": "application/javascript",
+            "bytes": 1411647,
+            "sha256": "d068ac1fb9d580bc5652c607f0e079024232e4785ea6c8430f8f26fba527a147",
+            "ok": true
+          }
+        ]
+      },
+      "deploymentModel": {
+        "model": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+        "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+        "composeFile": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/docker-compose.yml",
+        "frontendDockerfile": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/frontend/Dockerfile",
+        "restartAloneSufficient": false
+      },
+      "transactionConsistency": "DIST_RUNTIME_DRIFT"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "transactionId": "P6-RG-002-attempt-1",
+      "label": "P6-RG-002-attempt-1-baseline",
+      "capturedAt": "2026-08-27T09:27:54Z",
+      "sourceIdentity": {
+        "strategy": "CURRENT_SOURCE_HASH",
+        "files": {
+          "frontend/src/components/ui/FilterBar.vue": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8"
+        }
+      },
+      "distAssetIdentity": {
+        "status": "PASS",
+        "indexHtmlHash": "953cc4b9e7e42be637927a9b73256b0106719568847208638e08137caff7f873",
+        "entryScripts": [
+          "/assets/index-HIKwe_ZQ.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-HIKwe_ZQ.js",
+            "normalizedPath": "/assets/index-HIKwe_ZQ.js",
+            "exists": true,
+            "bytes": 1411630,
+            "sha256": "a7f7748d3a536cdd171b1e62acef53901d93ed2f3275a709651ba4f13df004ce"
+          }
+        ]
+      },
+      "servedAssetIdentity": {
+        "status": "PASS",
+        "rootHtmlHash": "e64a7088b10f47ff7e63e37235c857ca2ddcd5b2429c8fbac0a5c099c42f8169",
+        "rootContentType": "text/html",
+        "entryScripts": [
+          "/assets/index-BOaW6a17.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-BOaW6a17.js",
+            "url": "http://localhost:8094/assets/index-BOaW6a17.js",
+            "normalizedPath": "/assets/index-BOaW6a17.js",
+            "status": 200,
+            "contentType": "application/javascript",
+            "bytes": 1411647,
+            "sha256": "d068ac1fb9d580bc5652c607f0e079024232e4785ea6c8430f8f26fba527a147",
+            "ok": true
+          }
+        ]
+      },
+      "deploymentModel": {
+        "model": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+        "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+        "composeFile": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/docker-compose.yml",
+        "frontendDockerfile": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/frontend/Dockerfile",
+        "restartAloneSufficient": false
+      },
+      "transactionConsistency": "DIST_RUNTIME_DRIFT"
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "transactionId": "P6-RG-003-attempt-1",
+      "label": "P6-RG-003-attempt-1-baseline",
+      "capturedAt": "2026-08-27T09:28:16Z",
+      "sourceIdentity": {
+        "strategy": "CURRENT_SOURCE_HASH",
+        "files": {
+          "frontend/src/components/ui/SearchInput.vue": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970"
+        }
+      },
+      "distAssetIdentity": {
+        "status": "PASS",
+        "indexHtmlHash": "953cc4b9e7e42be637927a9b73256b0106719568847208638e08137caff7f873",
+        "entryScripts": [
+          "/assets/index-HIKwe_ZQ.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-HIKwe_ZQ.js",
+            "normalizedPath": "/assets/index-HIKwe_ZQ.js",
+            "exists": true,
+            "bytes": 1411630,
+            "sha256": "a7f7748d3a536cdd171b1e62acef53901d93ed2f3275a709651ba4f13df004ce"
+          }
+        ]
+      },
+      "servedAssetIdentity": {
+        "status": "UNVERIFIABLE",
+        "notes": "[Errno 54] Connection reset by peer",
+        "root": {
+          "ok": false,
+          "url": "http://localhost:8094/",
+          "status": 0,
+          "contentType": "",
+          "bytes": 0,
+          "sha256": "",
+          "text": "",
+          "error": "[Errno 54] Connection reset by peer"
+        },
+        "entryScripts": [],
+        "assets": []
+      },
+      "deploymentModel": {
+        "model": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+        "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+        "composeFile": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/docker-compose.yml",
+        "frontendDockerfile": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/frontend/Dockerfile",
+        "restartAloneSufficient": false
+      },
+      "transactionConsistency": "UNVERIFIABLE"
+    }
+  ],
+  "transactionCommits": [],
+  "transactionRollbacks": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "transactionId": "P6-RG-001-attempt-1",
+      "action": "ROLLBACK",
+      "reason": "attempt outcome ROLLED_BACK_UNVERIFIABLE rejected patch",
+      "status": "ROLLBACK_FAILED",
+      "restoredFiles": [
+        {
+          "file": "frontend/src/components/ui/EntityMediaEditor.vue",
+          "beforeRollbackHash": "8be57f542ea1e0a340c50d92cb60ecbbbf507e6b02302e6aa03a59bf3dc5126c",
+          "afterRollbackHash": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0"
+        }
+      ],
+      "baselineSourceIdentity": {
+        "strategy": "SNAPSHOT_SOURCE_HASH",
+        "files": {
+          "frontend/src/components/ui/EntityMediaEditor.vue": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0"
+        }
+      },
+      "restoredSourceIdentity": {
+        "strategy": "CURRENT_SOURCE_HASH",
+        "files": {
+          "frontend/src/components/ui/EntityMediaEditor.vue": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0"
+        }
+      },
+      "sourceRestoreCheck": {
+        "matches": true,
+        "expected": {
+          "frontend/src/components/ui/EntityMediaEditor.vue": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0"
+        },
+        "actual": {
+          "frontend/src/components/ui/EntityMediaEditor.vue": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0"
+        },
+        "mismatches": []
+      },
+      "rollbackBuild": {
+        "attempted": true,
+        "status": "PASS",
+        "reason": "attempt outcome ROLLED_BACK_UNVERIFIABLE rejected patch",
+        "commands": [
+          {
+            "command": [
+              "npm",
+              "run",
+              "build"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/frontend",
+            "exitCode": 0,
+            "durationSeconds": 7.102,
+            "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.33 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-HIKwe_ZQ.js   1,411.63 kB │ gzip: 454.92 kB\n\n✓ built in 478ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+          }
+        ]
+      },
+      "deploymentModel": {
+        "model": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+        "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+        "composeFile": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/docker-compose.yml",
+        "frontendDockerfile": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/frontend/Dockerfile",
+        "restartAloneSufficient": false
+      },
+      "runtimeRefresh": {
+        "attempted": true,
+        "status": "PASS",
+        "commands": [
+          {
+            "command": [
+              "docker",
+              "compose",
+              "build",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 1.195,
+            "outputTail": "#1 [internal] load local bake definitions\n#1 reading from stdin 1.32kB done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 621B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/nginx:1.27-alpine\n#3 DONE 0.0s\n\n#4 [internal] load metadata for docker.io/library/node:22-alpine\n#4 DONE 0.0s\n\n#5 [internal] load .dockerignore\n#5 transferring context: 66B done\n#5 DONE 0.0s\n\n#6 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32\n#6 resolve docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 0.0s done\n#6 DONE 0.0s\n\n#7 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10\n#7 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done\n#7 DONE 0.0s\n\n#8 [internal] load build context\n#8 transferring context: 13.57kB done\n#8 DONE 0.0s\n\n#9 [stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#9 CACHED\n\n#10 [build 3/6] COPY package*.json ./\n#10 CACHED\n\n#11 [build 2/6] WORKDIR /workspace\n#11 CACHED\n\n#12 [build 6/6] RUN npm run build\n#12 CACHED\n\n#13 [build 4/6] RUN npm ci\n#13 CACHED\n\n#14 [build 5/6] COPY . .\n#14 CACHED\n\n#15 [stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#15 CACHED\n\n#16 exporting to image\n#16 exporting layers done\n#16 exporting manifest sha256:44087652fc67ad7bec1254f7568f3eaf0563071ba18a0462e5b5f1c192bfd756 done\n#16 exporting config sha256:8f40b8c69b01b4298405f6bf6d8b86b64d23a9487a1632039de57a4731e3db99 done\n#16 exporting attestation manifest sha256:c4d6d34d9f9385a71096fce79b7e09c06765bb7d5f300251c6e4bc3ab922980f done\n#16 exporting manifest list sha256:a2f5e5be80ccc696ee19191144079b006bc48de8585bac10d2d13b4d2aafea9c done\n#16 naming to docker.io/library/canonical_business_template-frontend:latest done\n#16 unpacking to docker.io/library/canonical_business_template-frontend:latest 0.0s done\n#16 DONE 0.1s\n\n#17 resolving provenance for metadata file\n#17 DONE 0.0s\n canonical_business_template-frontend  Built\n"
+          },
+          {
+            "command": [
+              "docker",
+              "compose",
+              "up",
+              "-d",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 1.945,
+            "outputTail": " Container canonical_business_template-mysql-1  Running\n Container canonical_business_template-backend-1  Running\n Container canonical_business_template-frontend-1  Recreate\n Container canonical_business_template-frontend-1  Recreated\n Container canonical_business_template-mysql-1  Waiting\n Container canonical_business_template-mysql-1  Healthy\n Container canonical_business_template-backend-1  Waiting\n Container canonical_business_template-backend-1  Healthy\n Container canonical_business_template-frontend-1  Starting\n Container canonical_business_template-frontend-1  Started\n"
+          }
+        ],
+        "notes": "docker compose build frontend && docker compose up -d frontend"
+      },
+      "distAssetIdentity": {
+        "status": "PASS",
+        "indexHtmlHash": "953cc4b9e7e42be637927a9b73256b0106719568847208638e08137caff7f873",
+        "entryScripts": [
+          "/assets/index-HIKwe_ZQ.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-HIKwe_ZQ.js",
+            "normalizedPath": "/assets/index-HIKwe_ZQ.js",
+            "exists": true,
+            "bytes": 1411630,
+            "sha256": "a7f7748d3a536cdd171b1e62acef53901d93ed2f3275a709651ba4f13df004ce"
+          }
+        ]
+      },
+      "servedAssetIdentity": {
+        "status": "PASS",
+        "rootHtmlHash": "e64a7088b10f47ff7e63e37235c857ca2ddcd5b2429c8fbac0a5c099c42f8169",
+        "rootContentType": "text/html",
+        "entryScripts": [
+          "/assets/index-BOaW6a17.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-BOaW6a17.js",
+            "url": "http://localhost:8094/assets/index-BOaW6a17.js",
+            "normalizedPath": "/assets/index-BOaW6a17.js",
+            "status": 200,
+            "contentType": "application/javascript",
+            "bytes": 1411647,
+            "sha256": "d068ac1fb9d580bc5652c607f0e079024232e4785ea6c8430f8f26fba527a147",
+            "ok": true
+          }
+        ]
+      },
+      "transactionConsistency": "DIST_RUNTIME_DRIFT",
+      "transactionFailureReason": "DIST_RUNTIME_DRIFT",
+      "completedAt": "2026-08-27T09:27:54Z"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "transactionId": "P6-RG-002-attempt-1",
+      "action": "ROLLBACK",
+      "reason": "attempt outcome ROLLED_BACK_UNVERIFIABLE rejected patch",
+      "status": "ROLLBACK_FAILED",
+      "restoredFiles": [
+        {
+          "file": "frontend/src/components/ui/FilterBar.vue",
+          "beforeRollbackHash": "1fb9873b8c7fd1c397ed49a19819181d3ac4f13dcebfafabb5c6a2d52a933862",
+          "afterRollbackHash": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8"
+        }
+      ],
+      "baselineSourceIdentity": {
+        "strategy": "SNAPSHOT_SOURCE_HASH",
+        "files": {
+          "frontend/src/components/ui/FilterBar.vue": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8"
+        }
+      },
+      "restoredSourceIdentity": {
+        "strategy": "CURRENT_SOURCE_HASH",
+        "files": {
+          "frontend/src/components/ui/FilterBar.vue": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8"
+        }
+      },
+      "sourceRestoreCheck": {
+        "matches": true,
+        "expected": {
+          "frontend/src/components/ui/FilterBar.vue": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8"
+        },
+        "actual": {
+          "frontend/src/components/ui/FilterBar.vue": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8"
+        },
+        "mismatches": []
+      },
+      "rollbackBuild": {
+        "attempted": true,
+        "status": "PASS",
+        "reason": "attempt outcome ROLLED_BACK_UNVERIFIABLE rejected patch",
+        "commands": [
+          {
+            "command": [
+              "npm",
+              "run",
+              "build"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/frontend",
+            "exitCode": 0,
+            "durationSeconds": 5.249,
+            "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.33 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-HIKwe_ZQ.js   1,411.63 kB │ gzip: 454.92 kB\n\n✓ built in 475ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+          }
+        ]
+      },
+      "deploymentModel": {
+        "model": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+        "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+        "composeFile": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/docker-compose.yml",
+        "frontendDockerfile": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/frontend/Dockerfile",
+        "restartAloneSufficient": false
+      },
+      "runtimeRefresh": {
+        "attempted": true,
+        "status": "PASS",
+        "commands": [
+          {
+            "command": [
+              "docker",
+              "compose",
+              "build",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 0.985,
+            "outputTail": "#1 [internal] load local bake definitions\n#1 reading from stdin 1.32kB done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 621B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:22-alpine\n#3 DONE 0.0s\n\n#4 [internal] load metadata for docker.io/library/nginx:1.27-alpine\n#4 DONE 0.0s\n\n#5 [internal] load .dockerignore\n#5 transferring context: 66B done\n#5 DONE 0.0s\n\n#6 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32\n#6 resolve docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 done\n#6 DONE 0.0s\n\n#7 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10\n#7 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done\n#7 DONE 0.0s\n\n#8 [internal] load build context\n#8 transferring context: 8.33kB done\n#8 DONE 0.0s\n\n#9 [build 5/6] COPY . .\n#9 CACHED\n\n#10 [build 6/6] RUN npm run build\n#10 CACHED\n\n#11 [build 3/6] COPY package*.json ./\n#11 CACHED\n\n#12 [build 4/6] RUN npm ci\n#12 CACHED\n\n#13 [stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#13 CACHED\n\n#14 [build 2/6] WORKDIR /workspace\n#14 CACHED\n\n#15 [stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#15 CACHED\n\n#16 exporting to image\n#16 exporting layers done\n#16 exporting manifest sha256:44087652fc67ad7bec1254f7568f3eaf0563071ba18a0462e5b5f1c192bfd756 done\n#16 exporting config sha256:8f40b8c69b01b4298405f6bf6d8b86b64d23a9487a1632039de57a4731e3db99 done\n#16 exporting attestation manifest sha256:d85cc7efb41c48bb831e225ae29c0dcc85a3064dd45cd3134c49251eb5efc7a6 done\n#16 exporting manifest list sha256:95e500f500a7a34f16bd6373cf79e3434e8e3c183c49548113e6cd8d5645ec05 done\n#16 naming to docker.io/library/canonical_business_template-frontend:latest done\n#16 unpacking to docker.io/library/canonical_business_template-frontend:latest done\n#16 DONE 0.1s\n\n#17 resolving provenance for metadata file\n#17 DONE 0.0s\n canonical_business_template-frontend  Built\n"
+          },
+          {
+            "command": [
+              "docker",
+              "compose",
+              "up",
+              "-d",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 1.868,
+            "outputTail": " Container canonical_business_template-mysql-1  Running\n Container canonical_business_template-backend-1  Running\n Container canonical_business_template-frontend-1  Recreate\n Container canonical_business_template-frontend-1  Recreated\n Container canonical_business_template-mysql-1  Waiting\n Container canonical_business_template-mysql-1  Healthy\n Container canonical_business_template-backend-1  Waiting\n Container canonical_business_template-backend-1  Healthy\n Container canonical_business_template-frontend-1  Starting\n Container canonical_business_template-frontend-1  Started\n"
+          }
+        ],
+        "notes": "docker compose build frontend && docker compose up -d frontend"
+      },
+      "distAssetIdentity": {
+        "status": "PASS",
+        "indexHtmlHash": "953cc4b9e7e42be637927a9b73256b0106719568847208638e08137caff7f873",
+        "entryScripts": [
+          "/assets/index-HIKwe_ZQ.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-HIKwe_ZQ.js",
+            "normalizedPath": "/assets/index-HIKwe_ZQ.js",
+            "exists": true,
+            "bytes": 1411630,
+            "sha256": "a7f7748d3a536cdd171b1e62acef53901d93ed2f3275a709651ba4f13df004ce"
+          }
+        ]
+      },
+      "servedAssetIdentity": {
+        "status": "UNVERIFIABLE",
+        "notes": "[Errno 54] Connection reset by peer",
+        "root": {
+          "ok": false,
+          "url": "http://localhost:8094/",
+          "status": 0,
+          "contentType": "",
+          "bytes": 0,
+          "sha256": "",
+          "text": "",
+          "error": "[Errno 54] Connection reset by peer"
+        },
+        "entryScripts": [],
+        "assets": []
+      },
+      "transactionConsistency": "UNVERIFIABLE",
+      "transactionFailureReason": "UNVERIFIABLE",
+      "completedAt": "2026-08-27T09:28:16Z"
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "transactionId": "P6-RG-003-attempt-1",
+      "action": "ROLLBACK",
+      "reason": "attempt outcome ROLLED_BACK_UNVERIFIABLE rejected patch",
+      "status": "ROLLBACK_FAILED",
+      "restoredFiles": [
+        {
+          "file": "frontend/src/components/ui/SearchInput.vue",
+          "beforeRollbackHash": "e8016bf862394784331475ed33da7ba2d539963babf3dd9d9114b0baafa068fe",
+          "afterRollbackHash": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970"
+        }
+      ],
+      "baselineSourceIdentity": {
+        "strategy": "SNAPSHOT_SOURCE_HASH",
+        "files": {
+          "frontend/src/components/ui/SearchInput.vue": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970"
+        }
+      },
+      "restoredSourceIdentity": {
+        "strategy": "CURRENT_SOURCE_HASH",
+        "files": {
+          "frontend/src/components/ui/SearchInput.vue": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970"
+        }
+      },
+      "sourceRestoreCheck": {
+        "matches": true,
+        "expected": {
+          "frontend/src/components/ui/SearchInput.vue": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970"
+        },
+        "actual": {
+          "frontend/src/components/ui/SearchInput.vue": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970"
+        },
+        "mismatches": []
+      },
+      "rollbackBuild": {
+        "attempted": true,
+        "status": "PASS",
+        "reason": "attempt outcome ROLLED_BACK_UNVERIFIABLE rejected patch",
+        "commands": [
+          {
+            "command": [
+              "npm",
+              "run",
+              "build"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/frontend",
+            "exitCode": 0,
+            "durationSeconds": 5.967,
+            "outputTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.33 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-HIKwe_ZQ.js   1,411.63 kB │ gzip: 454.92 kB\n\n✓ built in 481ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+          }
+        ]
+      },
+      "deploymentModel": {
+        "model": "DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS",
+        "minimumRefresh": "docker compose build frontend && docker compose up -d frontend",
+        "composeFile": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/docker-compose.yml",
+        "frontendDockerfile": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12/frontend/Dockerfile",
+        "restartAloneSufficient": false
+      },
+      "runtimeRefresh": {
+        "attempted": true,
+        "status": "PASS",
+        "commands": [
+          {
+            "command": [
+              "docker",
+              "compose",
+              "build",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 0.953,
+            "outputTail": "#1 [internal] load local bake definitions\n#1 reading from stdin 1.32kB done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 621B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:22-alpine\n#3 DONE 0.0s\n\n#4 [internal] load metadata for docker.io/library/nginx:1.27-alpine\n#4 DONE 0.0s\n\n#5 [internal] load .dockerignore\n#5 transferring context: 66B done\n#5 DONE 0.0s\n\n#6 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32\n#6 resolve docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 0.0s done\n#6 DONE 0.0s\n\n#7 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10\n#7 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done\n#7 DONE 0.0s\n\n#8 [internal] load build context\n#8 transferring context: 7.72kB done\n#8 DONE 0.0s\n\n#9 [build 2/6] WORKDIR /workspace\n#9 CACHED\n\n#10 [build 5/6] COPY . .\n#10 CACHED\n\n#11 [build 4/6] RUN npm ci\n#11 CACHED\n\n#12 [build 3/6] COPY package*.json ./\n#12 CACHED\n\n#13 [stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#13 CACHED\n\n#14 [build 6/6] RUN npm run build\n#14 CACHED\n\n#15 [stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#15 CACHED\n\n#16 exporting to image\n#16 exporting layers done\n#16 exporting manifest sha256:44087652fc67ad7bec1254f7568f3eaf0563071ba18a0462e5b5f1c192bfd756 done\n#16 exporting config sha256:8f40b8c69b01b4298405f6bf6d8b86b64d23a9487a1632039de57a4731e3db99 done\n#16 exporting attestation manifest sha256:6fada1502cbb799c0a0f0ead6ea6b2e6bafeb788d688cda37f975ccb7d2d5545 done\n#16 exporting manifest list sha256:31ddd5bfb4acc64c5015528f92b12a657425503d91e9b7448a036a5e134ed2a9\n#16 exporting manifest list sha256:31ddd5bfb4acc64c5015528f92b12a657425503d91e9b7448a036a5e134ed2a9 done\n#16 naming to docker.io/library/canonical_business_template-frontend:latest done\n#16 unpacking to docker.io/library/canonical_business_template-frontend:latest done\n#16 DONE 0.1s\n\n#17 resolving provenance for metadata file\n#17 DONE 0.0s\n canonical_business_template-frontend  Built\n"
+          },
+          {
+            "command": [
+              "docker",
+              "compose",
+              "up",
+              "-d",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 1.907,
+            "outputTail": " Container canonical_business_template-mysql-1  Running\n Container canonical_business_template-backend-1  Running\n Container canonical_business_template-frontend-1  Recreate\n Container canonical_business_template-frontend-1  Recreated\n Container canonical_business_template-mysql-1  Waiting\n Container canonical_business_template-mysql-1  Healthy\n Container canonical_business_template-backend-1  Waiting\n Container canonical_business_template-backend-1  Healthy\n Container canonical_business_template-frontend-1  Starting\n Container canonical_business_template-frontend-1  Started\n"
+          }
+        ],
+        "notes": "docker compose build frontend && docker compose up -d frontend"
+      },
+      "distAssetIdentity": {
+        "status": "PASS",
+        "indexHtmlHash": "953cc4b9e7e42be637927a9b73256b0106719568847208638e08137caff7f873",
+        "entryScripts": [
+          "/assets/index-HIKwe_ZQ.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-HIKwe_ZQ.js",
+            "normalizedPath": "/assets/index-HIKwe_ZQ.js",
+            "exists": true,
+            "bytes": 1411630,
+            "sha256": "a7f7748d3a536cdd171b1e62acef53901d93ed2f3275a709651ba4f13df004ce"
+          }
+        ]
+      },
+      "servedAssetIdentity": {
+        "status": "PASS",
+        "rootHtmlHash": "e64a7088b10f47ff7e63e37235c857ca2ddcd5b2429c8fbac0a5c099c42f8169",
+        "rootContentType": "text/html",
+        "entryScripts": [
+          "/assets/index-BOaW6a17.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-BOaW6a17.js",
+            "url": "http://localhost:8094/assets/index-BOaW6a17.js",
+            "normalizedPath": "/assets/index-BOaW6a17.js",
+            "status": 200,
+            "contentType": "application/javascript",
+            "bytes": 1411647,
+            "sha256": "d068ac1fb9d580bc5652c607f0e079024232e4785ea6c8430f8f26fba527a147",
+            "ok": true
+          }
+        ]
+      },
+      "transactionConsistency": "DIST_RUNTIME_DRIFT",
+      "transactionFailureReason": "DIST_RUNTIME_DRIFT",
+      "completedAt": "2026-08-27T09:28:38Z"
+    }
+  ],
+  "transactionDrift": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "transactionId": "P6-RG-001-attempt-1",
+      "reason": "DIST_RUNTIME_DRIFT",
+      "consistency": "DIST_RUNTIME_DRIFT"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "transactionId": "P6-RG-002-attempt-1",
+      "reason": "UNVERIFIABLE",
+      "consistency": "UNVERIFIABLE"
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "transactionId": "P6-RG-003-attempt-1",
+      "reason": "DIST_RUNTIME_DRIFT",
+      "consistency": "DIST_RUNTIME_DRIFT"
+    }
+  ],
+  "provenStrategiesSelected": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+      "sourceOwner": "frontend/src/components/ui/EntityMediaEditor.vue",
+      "frameworkComponent": "ELEMENT_PLUS_UPLOAD",
+      "strategyId": "ELEMENT_PLUS_UPLOAD_FILE_INPUT_ACCESSIBLE_NAME",
+      "proofStatus": "PROVEN",
+      "sourceMechanic": "EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA",
+      "domTarget": "input.el-upload__input[type=file]",
+      "expectedPropagationPath": "SCOPED_FILE_INPUT_ARIA_LABEL_FOR_GENERATED_FILE_INPUT"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "sourceOwner": "frontend/src/components/ui/FilterBar.vue",
+      "frameworkComponent": "ELEMENT_PLUS_SELECT",
+      "strategyId": "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME",
+      "proofStatus": "PROVEN",
+      "sourceMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT",
+      "domTarget": "#el-id-9593-11",
+      "expectedPropagationPath": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT"
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "sourceOwner": "frontend/src/components/ui/SearchInput.vue",
+      "frameworkComponent": "ELEMENT_PLUS_INPUT",
+      "strategyId": "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME",
+      "proofStatus": "PROVEN",
+      "sourceMechanic": "EL_INPUT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_INPUT",
+      "domTarget": "#el-id-9593-10",
+      "expectedPropagationPath": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT"
+    }
+  ],
+  "speculativeStrategiesSelected": [],
+  "speculativeElementPlusAccessibilityStrategiesSelected": 0,
+  "uploadTypeIntegration": {
+    "present": true,
+    "patchReachedBuild": true,
+    "vueTscStatus": "COVERED_BY_FRONTEND_BUILD_PASS_IN_P7_TRANSACTION",
+    "frontendBuildStatus": "PASS",
+    "templateRefNarrowingMechanism": "p7UploadScopeRoot(value: unknown): HTMLElement | null with $el narrowing",
+    "uploadPatchBuildTypeError": "NO",
+    "unsafeGlobalFileInputQueryUsed": "NO"
+  },
+  "runtimeFreshnessResults": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "attempt": 1,
+      "status": "STALE_RUNTIME_HTML",
+      "refreshAction": {
+        "attempted": true,
+        "status": "PASS",
+        "commands": [
+          {
+            "command": [
+              "docker",
+              "compose",
+              "build",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 1.052,
+            "outputTail": "#1 [internal] load local bake definitions\n#1 reading from stdin 1.32kB done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 621B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:22-alpine\n#3 DONE 0.0s\n\n#4 [internal] load metadata for docker.io/library/nginx:1.27-alpine\n#4 DONE 0.0s\n\n#5 [internal] load .dockerignore\n#5 transferring context: 66B done\n#5 DONE 0.0s\n\n#6 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32\n#6 resolve docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 0.0s done\n#6 DONE 0.0s\n\n#7 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10\n#7 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done\n#7 DONE 0.0s\n\n#8 [internal] load build context\n#8 transferring context: 14.83kB done\n#8 DONE 0.0s\n\n#9 [build 5/6] COPY . .\n#9 CACHED\n\n#10 [build 6/6] RUN npm run build\n#10 CACHED\n\n#11 [build 4/6] RUN npm ci\n#11 CACHED\n\n#12 [build 3/6] COPY package*.json ./\n#12 CACHED\n\n#13 [stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#13 CACHED\n\n#14 [build 2/6] WORKDIR /workspace\n#14 CACHED\n\n#15 [stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#15 CACHED\n\n#16 exporting to image\n#16 exporting layers done\n#16 exporting manifest sha256:23ec47161abf22b643d9037c37ef0ed9a36fc98dc3a20a7dbbe786660f18b472 done\n#16 exporting config sha256:8a145a64f8ce6714fa1b84a53eca0224b97ef6ce0dd33af057b038aacf0158e4 done\n#16 exporting attestation manifest sha256:0ac367be3b6acf20d6626f4aed547beb7100062541be85908fa81a45bf51c3b9 done\n#16 exporting manifest list sha256:75993553b8c7cc680b0405bb2f463727b4f078bcd2621ddb6e5de22cc7e383b4 done\n#16 naming to docker.io/library/canonical_business_template-frontend:latest done\n#16 unpacking to docker.io/library/canonical_business_template-frontend:latest 0.0s done\n#16 DONE 0.1s\n\n#17 resolving provenance for metadata file\n#17 DONE 0.0s\n canonical_business_template-frontend  Built\n"
+          },
+          {
+            "command": [
+              "docker",
+              "compose",
+              "up",
+              "-d",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 1.908,
+            "outputTail": " Container canonical_business_template-mysql-1  Running\n Container canonical_business_template-backend-1  Running\n Container canonical_business_template-frontend-1  Recreate\n Container canonical_business_template-frontend-1  Recreated\n Container canonical_business_template-mysql-1  Waiting\n Container canonical_business_template-mysql-1  Healthy\n Container canonical_business_template-backend-1  Waiting\n Container canonical_business_template-backend-1  Healthy\n Container canonical_business_template-frontend-1  Starting\n Container canonical_business_template-frontend-1  Started\n"
+          }
+        ],
+        "notes": "docker compose build frontend && docker compose up -d frontend"
+      }
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "attempt": 1,
+      "status": "STALE_RUNTIME_HTML",
+      "refreshAction": {
+        "attempted": true,
+        "status": "PASS",
+        "commands": [
+          {
+            "command": [
+              "docker",
+              "compose",
+              "build",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 0.789,
+            "outputTail": "#1 [internal] load local bake definitions\n#1 reading from stdin 1.32kB done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 621B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/nginx:1.27-alpine\n#3 DONE 0.0s\n\n#4 [internal] load metadata for docker.io/library/node:22-alpine\n#4 DONE 0.0s\n\n#5 [internal] load .dockerignore\n#5 transferring context: 66B done\n#5 DONE 0.0s\n\n#6 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32\n#6 resolve docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 0.0s done\n#6 DONE 0.0s\n\n#7 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10\n#7 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done\n#7 DONE 0.0s\n\n#8 [internal] load build context\n#8 transferring context: 8.36kB done\n#8 DONE 0.0s\n\n#9 [build 2/6] WORKDIR /workspace\n#9 CACHED\n\n#10 [build 6/6] RUN npm run build\n#10 CACHED\n\n#11 [build 5/6] COPY . .\n#11 CACHED\n\n#12 [build 4/6] RUN npm ci\n#12 CACHED\n\n#13 [build 3/6] COPY package*.json ./\n#13 CACHED\n\n#14 [stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#14 CACHED\n\n#15 [stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#15 CACHED\n\n#16 exporting to image\n#16 exporting layers done\n#16 exporting manifest sha256:33aeb71068515a33b09dbdbea6e41af88e91f3090bdad45f0cbf431cc23166fe done\n#16 exporting config sha256:b796538a3638759fc5432fc5206dfd7051d0c985101ac287c6f276999061052d done\n#16 exporting attestation manifest sha256:123b753385c2bea3cdc8efe029ba4b8a9285dc692428e22e0ce5dc38d8e5646a done\n#16 exporting manifest list sha256:1cb93cd2ced48b6f89ca53ab73fb6f7c7e8b092e1e8772770da384237f8cd54b done\n#16 naming to docker.io/library/canonical_business_template-frontend:latest done\n#16 unpacking to docker.io/library/canonical_business_template-frontend:latest 0.0s done\n#16 DONE 0.1s\n\n#17 resolving provenance for metadata file\n#17 DONE 0.0s\n canonical_business_template-frontend  Built\n"
+          },
+          {
+            "command": [
+              "docker",
+              "compose",
+              "up",
+              "-d",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 1.752,
+            "outputTail": " Container canonical_business_template-mysql-1  Running\n Container canonical_business_template-backend-1  Running\n Container canonical_business_template-frontend-1  Recreate\n Container canonical_business_template-frontend-1  Recreated\n Container canonical_business_template-mysql-1  Waiting\n Container canonical_business_template-mysql-1  Healthy\n Container canonical_business_template-backend-1  Waiting\n Container canonical_business_template-backend-1  Healthy\n Container canonical_business_template-frontend-1  Starting\n Container canonical_business_template-frontend-1  Started\n"
+          }
+        ],
+        "notes": "docker compose build frontend && docker compose up -d frontend"
+      }
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "attempt": 1,
+      "status": "STALE_RUNTIME_HTML",
+      "refreshAction": {
+        "attempted": true,
+        "status": "PASS",
+        "commands": [
+          {
+            "command": [
+              "docker",
+              "compose",
+              "build",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 0.793,
+            "outputTail": "#1 [internal] load local bake definitions\n#1 reading from stdin 1.32kB done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 621B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:22-alpine\n#3 DONE 0.0s\n\n#4 [internal] load metadata for docker.io/library/nginx:1.27-alpine\n#4 DONE 0.0s\n\n#5 [internal] load .dockerignore\n#5 transferring context: 66B done\n#5 DONE 0.0s\n\n#6 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32\n#6 resolve docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 done\n#6 DONE 0.0s\n\n#7 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10\n#7 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 done\n#7 DONE 0.0s\n\n#8 [internal] load build context\n#8 transferring context: 7.78kB done\n#8 DONE 0.0s\n\n#9 [build 6/6] RUN npm run build\n#9 CACHED\n\n#10 [build 5/6] COPY . .\n#10 CACHED\n\n#11 [build 3/6] COPY package*.json ./\n#11 CACHED\n\n#12 [build 4/6] RUN npm ci\n#12 CACHED\n\n#13 [stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#13 CACHED\n\n#14 [build 2/6] WORKDIR /workspace\n#14 CACHED\n\n#15 [stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#15 CACHED\n\n#16 exporting to image\n#16 exporting layers done\n#16 exporting manifest sha256:69e25036a25cbbd816966c85c5b2afab2ccdce6d2197fbf04ce3b7ff4fe36b80 done\n#16 exporting config sha256:d407912132a21174d80630273d5fa5ddfe2969f09164875ba4940fe50b325c53 done\n#16 exporting attestation manifest sha256:4ae9ae174ea076ab6a0a09dcfae59e6dc11583345b7930c131623dc3e239d314 done\n#16 exporting manifest list sha256:a88dca350461a4812d2a8421952dd41d487ce42c5b76d992015962eadf2b7a15 done\n#16 naming to docker.io/library/canonical_business_template-frontend:latest done\n#16 unpacking to docker.io/library/canonical_business_template-frontend:latest 0.0s done\n#16 DONE 0.1s\n\n#17 resolving provenance for metadata file\n#17 DONE 0.0s\n canonical_business_template-frontend  Built\n"
+          },
+          {
+            "command": [
+              "docker",
+              "compose",
+              "up",
+              "-d",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 1.865,
+            "outputTail": " Container canonical_business_template-mysql-1  Running\n Container canonical_business_template-backend-1  Running\n Container canonical_business_template-frontend-1  Recreate\n Container canonical_business_template-frontend-1  Recreated\n Container canonical_business_template-mysql-1  Waiting\n Container canonical_business_template-mysql-1  Healthy\n Container canonical_business_template-backend-1  Waiting\n Container canonical_business_template-backend-1  Healthy\n Container canonical_business_template-frontend-1  Starting\n Container canonical_business_template-frontend-1  Started\n"
+          }
+        ],
+        "notes": "docker compose build frontend && docker compose up -d frontend"
+      }
+    }
+  ],
+  "assetIdentityChains": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "transactionId": "P6-RG-001-attempt-1",
+      "rollbackSourceIdentity": {
+        "strategy": "CURRENT_SOURCE_HASH",
+        "files": {
+          "frontend/src/components/ui/EntityMediaEditor.vue": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0"
+        }
+      },
+      "rollbackBuildStatus": "PASS",
+      "rollbackDistIdentity": {
+        "status": "PASS",
+        "indexHtmlHash": "953cc4b9e7e42be637927a9b73256b0106719568847208638e08137caff7f873",
+        "entryScripts": [
+          "/assets/index-HIKwe_ZQ.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-HIKwe_ZQ.js",
+            "normalizedPath": "/assets/index-HIKwe_ZQ.js",
+            "exists": true,
+            "bytes": 1411630,
+            "sha256": "a7f7748d3a536cdd171b1e62acef53901d93ed2f3275a709651ba4f13df004ce"
+          }
+        ]
+      },
+      "rollbackDeployAction": {
+        "attempted": true,
+        "status": "PASS",
+        "commands": [
+          {
+            "command": [
+              "docker",
+              "compose",
+              "build",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 1.195,
+            "outputTail": "#1 [internal] load local bake definitions\n#1 reading from stdin 1.32kB done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 621B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/nginx:1.27-alpine\n#3 DONE 0.0s\n\n#4 [internal] load metadata for docker.io/library/node:22-alpine\n#4 DONE 0.0s\n\n#5 [internal] load .dockerignore\n#5 transferring context: 66B done\n#5 DONE 0.0s\n\n#6 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32\n#6 resolve docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 0.0s done\n#6 DONE 0.0s\n\n#7 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10\n#7 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done\n#7 DONE 0.0s\n\n#8 [internal] load build context\n#8 transferring context: 13.57kB done\n#8 DONE 0.0s\n\n#9 [stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#9 CACHED\n\n#10 [build 3/6] COPY package*.json ./\n#10 CACHED\n\n#11 [build 2/6] WORKDIR /workspace\n#11 CACHED\n\n#12 [build 6/6] RUN npm run build\n#12 CACHED\n\n#13 [build 4/6] RUN npm ci\n#13 CACHED\n\n#14 [build 5/6] COPY . .\n#14 CACHED\n\n#15 [stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#15 CACHED\n\n#16 exporting to image\n#16 exporting layers done\n#16 exporting manifest sha256:44087652fc67ad7bec1254f7568f3eaf0563071ba18a0462e5b5f1c192bfd756 done\n#16 exporting config sha256:8f40b8c69b01b4298405f6bf6d8b86b64d23a9487a1632039de57a4731e3db99 done\n#16 exporting attestation manifest sha256:c4d6d34d9f9385a71096fce79b7e09c06765bb7d5f300251c6e4bc3ab922980f done\n#16 exporting manifest list sha256:a2f5e5be80ccc696ee19191144079b006bc48de8585bac10d2d13b4d2aafea9c done\n#16 naming to docker.io/library/canonical_business_template-frontend:latest done\n#16 unpacking to docker.io/library/canonical_business_template-frontend:latest 0.0s done\n#16 DONE 0.1s\n\n#17 resolving provenance for metadata file\n#17 DONE 0.0s\n canonical_business_template-frontend  Built\n"
+          },
+          {
+            "command": [
+              "docker",
+              "compose",
+              "up",
+              "-d",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 1.945,
+            "outputTail": " Container canonical_business_template-mysql-1  Running\n Container canonical_business_template-backend-1  Running\n Container canonical_business_template-frontend-1  Recreate\n Container canonical_business_template-frontend-1  Recreated\n Container canonical_business_template-mysql-1  Waiting\n Container canonical_business_template-mysql-1  Healthy\n Container canonical_business_template-backend-1  Waiting\n Container canonical_business_template-backend-1  Healthy\n Container canonical_business_template-frontend-1  Starting\n Container canonical_business_template-frontend-1  Started\n"
+          }
+        ],
+        "notes": "docker compose build frontend && docker compose up -d frontend"
+      },
+      "rollbackServedRuntimeIdentity": {
+        "status": "PASS",
+        "rootHtmlHash": "e64a7088b10f47ff7e63e37235c857ca2ddcd5b2429c8fbac0a5c099c42f8169",
+        "rootContentType": "text/html",
+        "entryScripts": [
+          "/assets/index-BOaW6a17.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-BOaW6a17.js",
+            "url": "http://localhost:8094/assets/index-BOaW6a17.js",
+            "normalizedPath": "/assets/index-BOaW6a17.js",
+            "status": 200,
+            "contentType": "application/javascript",
+            "bytes": 1411647,
+            "sha256": "d068ac1fb9d580bc5652c607f0e079024232e4785ea6c8430f8f26fba527a147",
+            "ok": true
+          }
+        ]
+      },
+      "rollbackConsistency": "DIST_RUNTIME_DRIFT"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "transactionId": "P6-RG-002-attempt-1",
+      "rollbackSourceIdentity": {
+        "strategy": "CURRENT_SOURCE_HASH",
+        "files": {
+          "frontend/src/components/ui/FilterBar.vue": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8"
+        }
+      },
+      "rollbackBuildStatus": "PASS",
+      "rollbackDistIdentity": {
+        "status": "PASS",
+        "indexHtmlHash": "953cc4b9e7e42be637927a9b73256b0106719568847208638e08137caff7f873",
+        "entryScripts": [
+          "/assets/index-HIKwe_ZQ.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-HIKwe_ZQ.js",
+            "normalizedPath": "/assets/index-HIKwe_ZQ.js",
+            "exists": true,
+            "bytes": 1411630,
+            "sha256": "a7f7748d3a536cdd171b1e62acef53901d93ed2f3275a709651ba4f13df004ce"
+          }
+        ]
+      },
+      "rollbackDeployAction": {
+        "attempted": true,
+        "status": "PASS",
+        "commands": [
+          {
+            "command": [
+              "docker",
+              "compose",
+              "build",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 0.985,
+            "outputTail": "#1 [internal] load local bake definitions\n#1 reading from stdin 1.32kB done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 621B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:22-alpine\n#3 DONE 0.0s\n\n#4 [internal] load metadata for docker.io/library/nginx:1.27-alpine\n#4 DONE 0.0s\n\n#5 [internal] load .dockerignore\n#5 transferring context: 66B done\n#5 DONE 0.0s\n\n#6 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32\n#6 resolve docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 done\n#6 DONE 0.0s\n\n#7 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10\n#7 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done\n#7 DONE 0.0s\n\n#8 [internal] load build context\n#8 transferring context: 8.33kB done\n#8 DONE 0.0s\n\n#9 [build 5/6] COPY . .\n#9 CACHED\n\n#10 [build 6/6] RUN npm run build\n#10 CACHED\n\n#11 [build 3/6] COPY package*.json ./\n#11 CACHED\n\n#12 [build 4/6] RUN npm ci\n#12 CACHED\n\n#13 [stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#13 CACHED\n\n#14 [build 2/6] WORKDIR /workspace\n#14 CACHED\n\n#15 [stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#15 CACHED\n\n#16 exporting to image\n#16 exporting layers done\n#16 exporting manifest sha256:44087652fc67ad7bec1254f7568f3eaf0563071ba18a0462e5b5f1c192bfd756 done\n#16 exporting config sha256:8f40b8c69b01b4298405f6bf6d8b86b64d23a9487a1632039de57a4731e3db99 done\n#16 exporting attestation manifest sha256:d85cc7efb41c48bb831e225ae29c0dcc85a3064dd45cd3134c49251eb5efc7a6 done\n#16 exporting manifest list sha256:95e500f500a7a34f16bd6373cf79e3434e8e3c183c49548113e6cd8d5645ec05 done\n#16 naming to docker.io/library/canonical_business_template-frontend:latest done\n#16 unpacking to docker.io/library/canonical_business_template-frontend:latest done\n#16 DONE 0.1s\n\n#17 resolving provenance for metadata file\n#17 DONE 0.0s\n canonical_business_template-frontend  Built\n"
+          },
+          {
+            "command": [
+              "docker",
+              "compose",
+              "up",
+              "-d",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 1.868,
+            "outputTail": " Container canonical_business_template-mysql-1  Running\n Container canonical_business_template-backend-1  Running\n Container canonical_business_template-frontend-1  Recreate\n Container canonical_business_template-frontend-1  Recreated\n Container canonical_business_template-mysql-1  Waiting\n Container canonical_business_template-mysql-1  Healthy\n Container canonical_business_template-backend-1  Waiting\n Container canonical_business_template-backend-1  Healthy\n Container canonical_business_template-frontend-1  Starting\n Container canonical_business_template-frontend-1  Started\n"
+          }
+        ],
+        "notes": "docker compose build frontend && docker compose up -d frontend"
+      },
+      "rollbackServedRuntimeIdentity": {
+        "status": "UNVERIFIABLE",
+        "notes": "[Errno 54] Connection reset by peer",
+        "root": {
+          "ok": false,
+          "url": "http://localhost:8094/",
+          "status": 0,
+          "contentType": "",
+          "bytes": 0,
+          "sha256": "",
+          "text": "",
+          "error": "[Errno 54] Connection reset by peer"
+        },
+        "entryScripts": [],
+        "assets": []
+      },
+      "rollbackConsistency": "UNVERIFIABLE"
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "transactionId": "P6-RG-003-attempt-1",
+      "rollbackSourceIdentity": {
+        "strategy": "CURRENT_SOURCE_HASH",
+        "files": {
+          "frontend/src/components/ui/SearchInput.vue": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970"
+        }
+      },
+      "rollbackBuildStatus": "PASS",
+      "rollbackDistIdentity": {
+        "status": "PASS",
+        "indexHtmlHash": "953cc4b9e7e42be637927a9b73256b0106719568847208638e08137caff7f873",
+        "entryScripts": [
+          "/assets/index-HIKwe_ZQ.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-HIKwe_ZQ.js",
+            "normalizedPath": "/assets/index-HIKwe_ZQ.js",
+            "exists": true,
+            "bytes": 1411630,
+            "sha256": "a7f7748d3a536cdd171b1e62acef53901d93ed2f3275a709651ba4f13df004ce"
+          }
+        ]
+      },
+      "rollbackDeployAction": {
+        "attempted": true,
+        "status": "PASS",
+        "commands": [
+          {
+            "command": [
+              "docker",
+              "compose",
+              "build",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 0.953,
+            "outputTail": "#1 [internal] load local bake definitions\n#1 reading from stdin 1.32kB done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 621B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:22-alpine\n#3 DONE 0.0s\n\n#4 [internal] load metadata for docker.io/library/nginx:1.27-alpine\n#4 DONE 0.0s\n\n#5 [internal] load .dockerignore\n#5 transferring context: 66B done\n#5 DONE 0.0s\n\n#6 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32\n#6 resolve docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 0.0s done\n#6 DONE 0.0s\n\n#7 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10\n#7 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done\n#7 DONE 0.0s\n\n#8 [internal] load build context\n#8 transferring context: 7.72kB done\n#8 DONE 0.0s\n\n#9 [build 2/6] WORKDIR /workspace\n#9 CACHED\n\n#10 [build 5/6] COPY . .\n#10 CACHED\n\n#11 [build 4/6] RUN npm ci\n#11 CACHED\n\n#12 [build 3/6] COPY package*.json ./\n#12 CACHED\n\n#13 [stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#13 CACHED\n\n#14 [build 6/6] RUN npm run build\n#14 CACHED\n\n#15 [stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#15 CACHED\n\n#16 exporting to image\n#16 exporting layers done\n#16 exporting manifest sha256:44087652fc67ad7bec1254f7568f3eaf0563071ba18a0462e5b5f1c192bfd756 done\n#16 exporting config sha256:8f40b8c69b01b4298405f6bf6d8b86b64d23a9487a1632039de57a4731e3db99 done\n#16 exporting attestation manifest sha256:6fada1502cbb799c0a0f0ead6ea6b2e6bafeb788d688cda37f975ccb7d2d5545 done\n#16 exporting manifest list sha256:31ddd5bfb4acc64c5015528f92b12a657425503d91e9b7448a036a5e134ed2a9\n#16 exporting manifest list sha256:31ddd5bfb4acc64c5015528f92b12a657425503d91e9b7448a036a5e134ed2a9 done\n#16 naming to docker.io/library/canonical_business_template-frontend:latest done\n#16 unpacking to docker.io/library/canonical_business_template-frontend:latest done\n#16 DONE 0.1s\n\n#17 resolving provenance for metadata file\n#17 DONE 0.0s\n canonical_business_template-frontend  Built\n"
+          },
+          {
+            "command": [
+              "docker",
+              "compose",
+              "up",
+              "-d",
+              "frontend"
+            ],
+            "cwd": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+            "exitCode": 0,
+            "durationSeconds": 1.907,
+            "outputTail": " Container canonical_business_template-mysql-1  Running\n Container canonical_business_template-backend-1  Running\n Container canonical_business_template-frontend-1  Recreate\n Container canonical_business_template-frontend-1  Recreated\n Container canonical_business_template-mysql-1  Waiting\n Container canonical_business_template-mysql-1  Healthy\n Container canonical_business_template-backend-1  Waiting\n Container canonical_business_template-backend-1  Healthy\n Container canonical_business_template-frontend-1  Starting\n Container canonical_business_template-frontend-1  Started\n"
+          }
+        ],
+        "notes": "docker compose build frontend && docker compose up -d frontend"
+      },
+      "rollbackServedRuntimeIdentity": {
+        "status": "PASS",
+        "rootHtmlHash": "e64a7088b10f47ff7e63e37235c857ca2ddcd5b2429c8fbac0a5c099c42f8169",
+        "rootContentType": "text/html",
+        "entryScripts": [
+          "/assets/index-BOaW6a17.js"
+        ],
+        "assets": [
+          {
+            "src": "/assets/index-BOaW6a17.js",
+            "url": "http://localhost:8094/assets/index-BOaW6a17.js",
+            "normalizedPath": "/assets/index-BOaW6a17.js",
+            "status": 200,
+            "contentType": "application/javascript",
+            "bytes": 1411647,
+            "sha256": "d068ac1fb9d580bc5652c607f0e079024232e4785ea6c8430f8f26fba527a147",
+            "ok": true
+          }
+        ]
+      },
+      "rollbackConsistency": "DIST_RUNTIME_DRIFT"
+    }
+  ],
+  "domPropagationResults": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "attempt": 1,
+      "required": true,
+      "status": "BLOCKED_ENVIRONMENT",
+      "domVerificationTarget": {
+        "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+        "expectedSelector": "input.el-upload__input[type=file]",
+        "tag": "input",
+        "type": "file",
+        "className": "el-upload__input",
+        "frameworkGenerated": true,
+        "frameworkComponent": "ELEMENT_PLUS_UPLOAD",
+        "expectedAccessibilityMechanism": "SCOPED_FILE_INPUT_ARIA_LABEL_FOR_GENERATED_FILE_INPUT",
+        "intendedProperty": "aria-label",
+        "sourceFindingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+        "contextId": "P6-ACCESSIBILITY-BASIC-854982B3-CHECK-1",
+        "route": "/account",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "notes": "RUNTIME_FRESHNESS_FAILED"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "attempt": 1,
+      "required": true,
+      "status": "BLOCKED_ENVIRONMENT",
+      "domVerificationTarget": {
+        "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+        "expectedSelector": "#el-id-9593-11",
+        "tag": "input",
+        "type": "text",
+        "className": "el-select__input",
+        "frameworkGenerated": true,
+        "frameworkComponent": "ELEMENT_PLUS_SELECT",
+        "expectedAccessibilityMechanism": "EL_SELECT_ARIA_LABEL_API_TO_INTERNAL_COMBOBOX_INPUT",
+        "intendedProperty": "aria-label",
+        "sourceFindingId": "P6-ACCESSIBILITY-BASIC-E4B7FAD1",
+        "contextId": "P6-ACCESSIBILITY-BASIC-E4B7FAD1-CHECK-1",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "notes": "RUNTIME_FRESHNESS_FAILED"
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "attempt": 1,
+      "required": true,
+      "status": "BLOCKED_ENVIRONMENT",
+      "domVerificationTarget": {
+        "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+        "expectedSelector": "#el-id-9593-10",
+        "tag": "input",
+        "type": "text",
+        "className": "el-input__inner",
+        "frameworkGenerated": true,
+        "frameworkComponent": "ELEMENT_PLUS_INPUT",
+        "expectedAccessibilityMechanism": "EL_INPUT_ARIA_LABEL_API_TO_INTERNAL_INPUT",
+        "intendedProperty": "aria-label",
+        "sourceFindingId": "P6-ACCESSIBILITY-BASIC-478DC413",
+        "contextId": "P6-ACCESSIBILITY-BASIC-478DC413-CHECK-1",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "notes": "RUNTIME_FRESHNESS_FAILED"
+    }
+  ],
+  "round1FinalConsistency": "DRIFT",
+  "round2StartConsistency": "NOT_RUN",
+  "finalP7TransactionConsistency": "DRIFT",
+  "round1Resolved": [],
+  "round1Remaining": [
+    "ACCOUNT_PET_UPLOAD_INPUT",
+    "RESOURCES_SEARCH_TEXT_INPUT",
+    "RESOURCES_FILTER_SELECT_INPUT"
+  ],
+  "round2Resolved": [],
+  "round2Remaining": "NOT_RUN",
+  "finalP5Status": "PASS",
+  "finalP6Status": "REPAIR_REQUIRED",
+  "finalFindings": [
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+      "fingerprint": "854982b3e71a2c55",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/account|AccountCenterView.vue|ACCOUNT_PET_UPLOAD_INPUT",
+      "componentHint": "AccountCenterView.vue",
+      "sourceHint": "AccountCenterView.vue",
+      "expected": "visible controls have a programmatic accessible name",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "file",
+          "className": "el-upload__input",
+          "selector": "input.el-upload__input[type=file]",
+          "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "AccountCenterView.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ],
+      "affectedRoutes": [
+        "/account"
+      ],
+      "affectedRoles": [
+        "OWNER"
+      ]
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-478DC413",
+      "fingerprint": "478dc41343a15da0",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue",
+      "expected": "visible controls have a programmatic accessible name",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner",
+          "selector": "#el-id-9593-10",
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "affectedRoles": [
+        "OWNER"
+      ]
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-E4B7FAD1",
+      "fingerprint": "e4b7fad1afeed91e",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue",
+      "expected": "visible controls have a programmatic accessible name",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input",
+          "selector": "#el-id-9593-11",
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "affectedRoles": [
+        "OWNER"
+      ]
+    }
+  ],
+  "controlFinalStatuses": {
+    "ACCOUNT_PET_UPLOAD_INPUT": "STILL_OPEN",
+    "RESOURCES_SEARCH_TEXT_INPUT": "STILL_OPEN",
+    "RESOURCES_FILTER_SELECT_INPUT": "STILL_OPEN"
+  },
+  "replayFullAgreement": {
+    "replayFullP6ComparableContexts": 0,
+    "replayFullP6Agreements": 0,
+    "replayFullP6Disagreements": 0,
+    "replayFullP6AgreementRate": "NOT_COMPARABLE_P7_REPLAY_BLOCKED_BY_RUNTIME_FRESHNESS"
+  },
+  "unsafeIneffectivePatchesKept": 0,
+  "falsePositiveLocalEffectivenessPredictions": 0,
+  "trueRegressionsCausedByP7": 0,
+  "historicalEvidenceUsedAsPostPatchActual": 0,
+  "diagnosticOnlySamplesUsedToAuthorizeKeep": 0,
+  "staleRuntimeEvidenceUsedToAuthorizeKeep": 0,
+  "sourceOnlyRollbacks": 0,
+  "rollbackConsideredCompleteBeforeRuntimeRestoration": 0,
+  "committedRepairsLostByLaterRollback": 0,
+  "rejectedRepairsRemainingInRuntime": "UNVERIFIED_DUE_TRANSACTION_STATE_DRIFT",
+  "retriesStartedFromDriftedRuntimeState": 0,
+  "rejectedPreviousAttemptBundlePresentDuringRetry": 0,
+  "functionallyIdenticalFailedRetriesAccepted": 0,
+  "freshBrowserAloneProvesFreshApplicationBundle": "NO",
+  "patchedSourceHashAloneProvesFreshRuntime": "NO",
+  "buildPassAloneProvesFreshRuntime": "NO",
+  "sourceDistDriftDetections": 0,
+  "distRuntimeDriftDetections": 2,
+  "sourceRuntimeDriftDetections": 0,
+  "p8OverallStatus": "NOT_RUN",
+  "p8Invoked": false,
+  "deliveryTarget": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12-delivery",
+  "deliveryArchive": "",
+  "workflowStatus": "REPAIR_REQUIRED",
+  "workflowReason": "P7 did not produce a revalidation-ready repair result.",
+  "frameworkHashesBefore": {
+    "requirement-workflow/orchestrator/workflow_orchestrator.py": "c5f61e45e1c011f162a67b947dadde8c68663485f99964adc1986c06289ad09a",
+    "requirement-workflow/compiler/requirement_compiler.py": "5ab5f1ec9f59b1c2b44858c931d1b5c07e8a52c2cb5586d517fcffe136b534be",
+    "requirement-workflow/mapper/canonical_mapper.py": "41c15adb44d2cd68af7abd972d85d004ed0b72538392b0ee69266d7b37eaa444",
+    "requirement-workflow/planner/product_planner.py": "60eb7145c96bd9eca3211c7a058ae9df6e9e69f5971a70ec0ada070dd1686870",
+    "requirement-workflow/executor/conversion_executor.py": "0ead6fb8ce8575ef250b8dbb966c549cd58a4d84b7d46513624f476fe5e557b2",
+    "requirement-workflow/validator/validation_agent.py": "85a73bffc640d81b792bc31a12d166b23b7d3fc11cda91a9430047fff8d26428",
+    "requirement-workflow/visual-validator/visual_qa_agent.py": "5f47e03ff595228a214a58181cbc66648bea47358c465a6622aef1ace7ee3950",
+    "requirement-workflow/repair/repair_agent.py": "8a30d2b89639f7b838dad7aa558005e28b7921888dd4a4b5d45b8227b1759db3",
+    "requirement-workflow/delivery/delivery_agent.py": "de821f9d91a39e1623d84c440a9931542cb9b5a5b20a1c8938ba12b329725ea6"
+  },
+  "frameworkHashesAfter": {
+    "requirement-workflow/orchestrator/workflow_orchestrator.py": "c5f61e45e1c011f162a67b947dadde8c68663485f99964adc1986c06289ad09a",
+    "requirement-workflow/compiler/requirement_compiler.py": "5ab5f1ec9f59b1c2b44858c931d1b5c07e8a52c2cb5586d517fcffe136b534be",
+    "requirement-workflow/mapper/canonical_mapper.py": "41c15adb44d2cd68af7abd972d85d004ed0b72538392b0ee69266d7b37eaa444",
+    "requirement-workflow/planner/product_planner.py": "60eb7145c96bd9eca3211c7a058ae9df6e9e69f5971a70ec0ada070dd1686870",
+    "requirement-workflow/executor/conversion_executor.py": "0ead6fb8ce8575ef250b8dbb966c549cd58a4d84b7d46513624f476fe5e557b2",
+    "requirement-workflow/validator/validation_agent.py": "85a73bffc640d81b792bc31a12d166b23b7d3fc11cda91a9430047fff8d26428",
+    "requirement-workflow/visual-validator/visual_qa_agent.py": "5f47e03ff595228a214a58181cbc66648bea47358c465a6622aef1ace7ee3950",
+    "requirement-workflow/repair/repair_agent.py": "8a30d2b89639f7b838dad7aa558005e28b7921888dd4a4b5d45b8227b1759db3",
+    "requirement-workflow/delivery/delivery_agent.py": "de821f9d91a39e1623d84c440a9931542cb9b5a5b20a1c8938ba12b329725ea6"
+  },
+  "frameworkChangesDuringAcceptance": 0,
+  "frameworkChangedFilesDuringAcceptance": [],
+  "customerFinalSourceHashes": {
+    "frontend/src/components/ui/FilterBar.vue": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+    "frontend/src/components/ui/SearchInput.vue": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+    "frontend/src/components/ui/EntityMediaEditor.vue": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0"
+  },
+  "v111Baseline": {
+    "finalSourceRuntimeConsistency": "DRIFT",
+    "selectAppearedResolvedFromRepairedRuntimeAfterSourceRollback": true,
+    "searchFirstDivergence": "RUNTIME_REFRESH / SERVED_ASSET",
+    "uploadFirstDivergence": "DIST_ASSET / SERVED_ASSET",
+    "primaryRootCause": "TRANSACTIONAL_RUNTIME_STATE_DRIFT"
+  },
+  "v112Comparison": {
+    "sourceOnlyRollbackEliminated": "YES",
+    "runtimeRollbackRedeployExecuted": "YES",
+    "commitStateConsistent": "NO_COMMITS",
+    "rollbackStateConsistent": "NO",
+    "groupIsolationCorrect": "NOT_REACHED_AFTER_ROUND1_TRANSACTION_FAILURE",
+    "roundIsolationCorrect": "NOT_REACHED_AFTER_ROUND1_TRANSACTION_FAILURE",
+    "finalSourceRuntimeConsistent": "NO",
+    "findingsActuallyResolved": "NO",
+    "p8Reached": "NO"
+  },
+  "transactionalRuntimeStateMaterialImprovement": "PARTIAL",
+  "repairResultTrustworthinessImprovement": "YES",
+  "endToEndMaterialImprovement": "PARTIAL",
+  "acceptanceVerdict": "FROZEN_ACCEPTANCE_DID_NOT_REACH_COMPLETE_P7_V112_FAILED_CLOSED_ON_TRANSACTION_DRIFT"
+}

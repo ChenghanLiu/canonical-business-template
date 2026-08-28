@@ -1,0 +1,322 @@
+[
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-D9E0FFB6",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Control is missing an accessible name",
+    "description": "A primary page control is visible but lacks a text, aria-label, title, or associated input label.",
+    "expected": "visible controls have a programmatic accessible name",
+    "actual": [
+      {
+        "tag": "input",
+        "type": "text",
+        "className": "el-input__inner",
+        "selector": "#el-id-1552-10",
+        "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+        "accessibleName": "",
+        "ariaLabel": "",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "componentHint": "FilterBar.vue",
+        "failureReason": "NO_ASSOCIATED_LABEL"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "control": {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-1552-10",
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "accessibility": {
+            "missingControlNames": [
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-input__inner",
+                "selector": "#el-id-1552-10",
+                "accessibleName": "",
+                "ariaLabel": "",
+                "title": "",
+                "associatedLabel": "",
+                "visibleText": ""
+              },
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input",
+                "selector": "#el-id-1552-11",
+                "accessibleName": "",
+                "ariaLabel": "",
+                "title": "",
+                "associatedLabel": "",
+                "visibleText": ""
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/resources"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "d9e0ffb6db2cb72e",
+    "priority": "P3",
+    "checkVersion": "1.1",
+    "role": "OWNER",
+    "route": "/resources",
+    "finalRoute": "/resources",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+    "selector": "#el-id-1552-10",
+    "componentHint": "FilterBar.vue",
+    "sourceHint": "FilterBar.vue",
+    "sourceHintConfidence": "MEDIUM",
+    "expectedStructured": {
+      "accessibleNameRequired": true,
+      "allowedSources": [
+        "visible text",
+        "aria-label",
+        "title",
+        "associated label"
+      ]
+    },
+    "actualStructured": {
+      "missingControls": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner",
+          "selector": "#el-id-1552-10",
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ],
+      "failingContextCount": 1
+    },
+    "failureSemantics": "NO_ASSOCIATED_LABEL",
+    "evidenceRefs": [
+      "067b3abdc2c2be2a"
+    ],
+    "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+    "repairGroupKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+    "contexts": [
+      {
+        "role": "OWNER",
+        "route": "/resources",
+        "finalRoute": "/resources",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "selector": "#el-id-1552-10",
+        "sampleId": "067b3abdc2c2be2a"
+      }
+    ]
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-52BC0EB3",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Control is missing an accessible name",
+    "description": "A primary page control is visible but lacks a text, aria-label, title, or associated input label.",
+    "expected": "visible controls have a programmatic accessible name",
+    "actual": [
+      {
+        "tag": "input",
+        "type": "text",
+        "className": "el-select__input",
+        "selector": "#el-id-1552-11",
+        "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+        "accessibleName": "",
+        "ariaLabel": "",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "componentHint": "FilterBar.vue",
+        "failureReason": "NO_ASSOCIATED_LABEL"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "control": {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "selector": "#el-id-1552-11",
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "accessibility": {
+            "missingControlNames": [
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-input__inner",
+                "selector": "#el-id-1552-10",
+                "accessibleName": "",
+                "ariaLabel": "",
+                "title": "",
+                "associatedLabel": "",
+                "visibleText": ""
+              },
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input",
+                "selector": "#el-id-1552-11",
+                "accessibleName": "",
+                "ariaLabel": "",
+                "title": "",
+                "associatedLabel": "",
+                "visibleText": ""
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/resources"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "52bc0eb3366f8bb5",
+    "priority": "P3",
+    "checkVersion": "1.1",
+    "role": "OWNER",
+    "route": "/resources",
+    "finalRoute": "/resources",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+    "selector": "#el-id-1552-11",
+    "componentHint": "FilterBar.vue",
+    "sourceHint": "FilterBar.vue",
+    "sourceHintConfidence": "MEDIUM",
+    "expectedStructured": {
+      "accessibleNameRequired": true,
+      "allowedSources": [
+        "visible text",
+        "aria-label",
+        "title",
+        "associated label"
+      ]
+    },
+    "actualStructured": {
+      "missingControls": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input",
+          "selector": "#el-id-1552-11",
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ],
+      "failingContextCount": 1
+    },
+    "failureSemantics": "NO_ASSOCIATED_LABEL",
+    "evidenceRefs": [
+      "067b3abdc2c2be2a"
+    ],
+    "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+    "repairGroupKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+    "contexts": [
+      {
+        "role": "OWNER",
+        "route": "/resources",
+        "finalRoute": "/resources",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "selector": "#el-id-1552-11",
+        "sampleId": "067b3abdc2c2be2a"
+      }
+    ]
+  }
+]

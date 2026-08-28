@@ -1,0 +1,203 @@
+{
+  "runId": "pet-clinic-orchestrated-p7-v1.7-acceptance",
+  "analysisMode": "READ_ONLY",
+  "codeChangesPerformed": 0,
+  "customerFunctionalSourceChanges": 0,
+  "thirdRepairRoundExecuted": false,
+  "finalAccessibilityFindingsAnalyzed": 3,
+  "finalFindings": [
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+      "findingFingerprint": "854982b3e71a2c55",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+      "route": "/account",
+      "role": "OWNER",
+      "viewportContexts": [{"width": 1440, "height": 900}],
+      "selector": "input.el-upload__input[type=file]",
+      "renderedControl": "input.el-upload__input[type=file]",
+      "componentHint": "AccountCenterView.vue",
+      "sourceHint": "AccountCenterView.vue",
+      "sourceHintConfidence": "MEDIUM",
+      "rootCauseKey": "ACCESSIBLE_NAME|/account|AccountCenterView.vue|ACCOUNT_PET_UPLOAD_INPUT",
+      "repairClass": "LAYOUT_REPAIR",
+      "actualFailureSemantic": "NO_ASSOCIATED_LABEL"
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-C0FD40BD",
+      "findingFingerprint": "c0fd40bd22c18e65",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "route": "/resources",
+      "role": "OWNER",
+      "viewportContexts": [{"width": 1440, "height": 900}],
+      "selector": "#el-id-4126-10",
+      "renderedControl": "input.el-input__inner",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue",
+      "sourceHintConfidence": "MEDIUM",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "repairClass": "LAYOUT_REPAIR",
+      "actualFailureSemantic": "NO_ASSOCIATED_LABEL"
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-48985976",
+      "findingFingerprint": "48985976b512a1a0",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "route": "/resources",
+      "role": "OWNER",
+      "viewportContexts": [{"width": 1440, "height": 900}],
+      "selector": "#el-id-4126-11",
+      "renderedControl": "input.el-select__input",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue",
+      "sourceHintConfidence": "MEDIUM",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "repairClass": "LAYOUT_REPAIR",
+      "actualFailureSemantic": "NO_ASSOCIATED_LABEL"
+    }
+  ],
+  "findingLineages": [
+    {
+      "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+      "origin": "ORIGINAL",
+      "firstObserved": "p6-round-0",
+      "presentInInitialP6": true,
+      "createdAfterRound1": false,
+      "createdAfterRound2": false,
+      "identityAcrossRounds": "stable findingId and fingerprint: P6-ACCESSIBILITY-BASIC-854982B3 / 854982b3e71a2c55"
+    },
+    {
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "origin": "SAME_ROOT_REEXPRESSED",
+      "firstObserved": "p6-round-0",
+      "presentInInitialP6": true,
+      "createdAfterRound1": false,
+      "createdAfterRound2": false,
+      "identityAcrossRounds": "stable rootCauseKey; findingId/fingerprint changed because Element Plus runtime ids changed: 64D6CE02 -> 483D15D0 -> C0FD40BD"
+    },
+    {
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "origin": "SAME_ROOT_REEXPRESSED",
+      "firstObserved": "p6-round-0",
+      "presentInInitialP6": true,
+      "createdAfterRound1": false,
+      "createdAfterRound2": false,
+      "identityAcrossRounds": "stable rootCauseKey; findingId/fingerprint changed because Element Plus runtime ids changed: 3B85CF11 -> 5EEEED9B -> 48985976"
+    }
+  ],
+  "targetSelectionResults": [
+    {
+      "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+      "selectedRepairTarget": "frontend/src/views/user/AccountCenterView.vue",
+      "actualOwningComponent": "frontend/src/components/ui/EntityMediaEditor.vue",
+      "targetingResult": "PARTIAL_TARGET",
+      "candidateRanking": [{"rank": 1, "path": "frontend/src/views/user/AccountCenterView.vue", "candidateType": "DIRECT_COMPONENT_HINT", "ownershipScore": 0, "score": 70, "confidence": "LOW"}],
+      "classification": ["COMPONENT_HINT_STILL_INCORRECT", "SOURCE_OWNERSHIP_TRACE_INCOMPLETE", "P7_ALLOWED_PATH_SCOPE_TOO_RESTRICTIVE"]
+    },
+    {
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "selectedRepairTarget": "frontend/src/components/ui/FilterBar.vue",
+      "actualOwningComponent": "frontend/src/components/ui/SearchInput.vue, invoked by FilterBar.vue",
+      "targetingResult": "PARTIAL_TARGET",
+      "candidateRanking": [{"rank": 1, "path": "frontend/src/components/ui/FilterBar.vue", "candidateType": "DIRECT_COMPONENT_HINT", "ownershipScore": 40, "score": 95, "confidence": "HIGH"}],
+      "classification": ["CORRECT_TARGET_WRONG_COMPONENT_API", "SOURCE_OWNERSHIP_TRACE_INCOMPLETE", "P7_PATCH_PATTERN_TOO_GENERIC"]
+    },
+    {
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "selectedRepairTarget": "frontend/src/components/ui/FilterBar.vue",
+      "actualOwningComponent": "frontend/src/components/ui/FilterBar.vue",
+      "targetingResult": "CORRECT_TARGET",
+      "candidateRanking": [{"rank": 1, "path": "frontend/src/components/ui/FilterBar.vue", "candidateType": "DIRECT_COMPONENT_HINT", "ownershipScore": 40, "score": 95, "confidence": "HIGH"}],
+      "classification": ["CORRECT_TARGET_WRONG_ATTRIBUTE_LOCATION", "GENERATED_INTERACTIVE_ELEMENT_NOT_AFFECTED", "P7_PATCH_PATTERN_TOO_GENERIC"]
+    }
+  ],
+  "componentOwnership": {
+    "ACCOUNT_PET_UPLOAD_INPUT": "Rendered by Element Plus el-upload inside EntityMediaEditor.vue; AccountCenterView.vue only instantiates EntityMediaEditor.",
+    "RESOURCES_SEARCH_TEXT_INPUT": "Rendered by Element Plus el-input inside SearchInput.vue; FilterBar.vue instantiates SearchInput without an accessible-name prop.",
+    "RESOURCES_FILTER_SELECT_INPUT": "Rendered by Element Plus el-select in FilterBar.vue."
+  },
+  "round1Patches": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "file": "frontend/src/views/user/AccountCenterView.vue",
+      "patchSignature": "a8f59a75d0497e87acd5f272a6312cc7f965ac6469db6eef79a2636ebf10125a",
+      "beforeHash": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720",
+      "afterHash": "6f513637116f1db0a18e97b20b09cbe72f150a72b4d611a6ec45fde416e29e49",
+      "actualPatch": "Inserted <!-- P7-V1.2-accessible-control-fix --> immediately after <template>.",
+      "attributeLocation": "page template marker only",
+      "affectedGeneratedControl": "NO"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "file": "frontend/src/components/ui/FilterBar.vue",
+      "patchSignature": "d6318a9bdaa6317381668a86b7d6a12310b511e1aca8a85743bf9fdd0faf41bd",
+      "beforeHash": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+      "afterHash": "a9b368f6f0c895a0b41800643676c07ee2eb08f80a0fedf94a9bdb0f55e24d6e",
+      "actualPatch": "Inserted <!-- P7-V1.2-accessible-control-fix --> immediately after <template>.",
+      "attributeLocation": "component template marker only",
+      "affectedGeneratedControl": "NO"
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "file": "frontend/src/components/ui/FilterBar.vue",
+      "patchSignature": "d6318a9bdaa6317381668a86b7d6a12310b511e1aca8a85743bf9fdd0faf41bd",
+      "beforeHash": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+      "afterHash": "a9b368f6f0c895a0b41800643676c07ee2eb08f80a0fedf94a9bdb0f55e24d6e",
+      "actualPatch": "Inserted <!-- P7-V1.2-accessible-control-fix --> immediately after <template>.",
+      "attributeLocation": "component template marker only",
+      "affectedGeneratedControl": "NO"
+    }
+  ],
+  "round1ReplayResults": {
+    "localSourceCriteria": "PASS for all three because source-only validation accepts the marker/aria-label presence.",
+    "authoritativeLiveReplay": "FAIL for all three; exact P6 BrowserSample replay used fresh evidence and contextMatched=true.",
+    "failureReasons": ["PATCH_DID_NOT_AFFECT_RENDERED_PATH", "ROOT_CAUSE_MISIDENTIFIED"]
+  },
+  "round1FullP6Results": {
+    "status": "REPAIR_REQUIRED",
+    "remainingAccessibilityFindings": 3,
+    "browserEvidencePages": 6,
+    "collectorFailures": 0
+  },
+  "round2Patches": "Same patch signatures and same inserted marker comments as round 1 for all groups.",
+  "round2ReplayResults": {
+    "localSourceCriteria": "PASS for all three",
+    "authoritativeLiveReplay": "FAIL for all three",
+    "notes": "repair-result notes say identical failed retry rejected"
+  },
+  "round2FullP6Results": {
+    "status": "REPAIR_REQUIRED",
+    "remainingAccessibilityFindings": 3,
+    "browserEvidencePages": 6,
+    "collectorFailures": 0
+  },
+  "round2StrategyDifference": "NO; attempt 2 in both P7 rounds has materiallyDifferentFromPrevious=false and identical patch signatures.",
+  "componentApiRequirements": {
+    "ACCOUNT_PET_UPLOAD_INPUT": "Fix must be applied through EntityMediaEditor/el-upload so the generated input.el-upload__input receives an accessible name, or through the upload component API that propagates to the hidden file input.",
+    "RESOURCES_SEARCH_TEXT_INPUT": "Fix must be applied through SearchInput.vue and/or its el-input API, likely by adding a prop for an accessible name and passing it to the underlying input-specific attribute path.",
+    "RESOURCES_FILTER_SELECT_INPUT": "Fix must use the Element Plus el-select API/attrs path that affects input.el-select__input, not a marker comment or generic wrapper/source check."
+  },
+  "thirdFindingOrigin": "PREEXISTING_BUT_PREVIOUSLY_NOT_DETECTED",
+  "allowedPathAnalysis": {
+    "ACCOUNT_PET_UPLOAD_INPUT": "Correct shared owner EntityMediaEditor.vue was not in P7 CUSTOMER_WRITE_ALLOWLIST, so the repair scope forced AccountCenterView.vue.",
+    "RESOURCES_SEARCH_TEXT_INPUT": "SearchInput.vue is the direct el-input owner but was not selected/allowed; FilterBar.vue was only the parent caller.",
+    "RESOURCES_FILTER_SELECT_INPUT": "FilterBar.vue was editable and is the owning source for el-select."
+  },
+  "runtimeFreshness": {
+    "status": "CONFIRMED",
+    "evidence": "Live BrowserSample assetIdentity hashes match post-patch afterHash values: AccountCenterView 6f513637..., FilterBar a9b368f6...."
+  },
+  "localFullAgreement": "CONSISTENT",
+  "p7LocalReplayFullP6Agreement": "CONSISTENT",
+  "componentApiAwarenessGap": "YES",
+  "p7SelectedCorrectOwningComponent": "MIXED",
+  "filterBarSelectedWhereOwnershipConfirmed": "YES",
+  "patchesAppliedToNonOwningComponents": 2,
+  "round2UsedFreshP6FailureEvidence": true,
+  "round2RepairStrategyMateriallyDifferent": "NO",
+  "globalRootCause": "MIXED_P7_REPAIR_MECHANICS: selector/control identity was lost in P7 validatorCheckContexts, source-only local validation accepted marker comments, and P7 did not apply component-library API-aware repairs to the generated Element Plus inputs. Upload/search also require shared component ownership beyond the selected parent page/component.",
+  "recommendedNextStep": "OTHER: HARDEN_P7_COMPONENT_API_AWARE_REPAIR_STRATEGY_AND_SHARED_COMPONENT_OWNERSHIP",
+  "confidence": "HIGH"
+}

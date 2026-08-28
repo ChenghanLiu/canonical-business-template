@@ -1,0 +1,437 @@
+[
+  {
+    "findingId": "P6-LOGIN-UX-2FD54BE0",
+    "checkId": "P6-LOGIN-UX",
+    "category": "LOGIN_UX",
+    "severity": "MEDIUM",
+    "title": "Bad credential feedback contract failed",
+    "description": "The login check models an invalid credential submit and requires visible bad-credential feedback on the login surface.",
+    "expected": "visible bad-credential feedback after invalid credential submit, without session-expired semantics",
+    "actual": {
+      "interactionModeled": false,
+      "requestAttempted": false,
+      "httpStatus": null,
+      "responseClassification": null,
+      "frontendClassification": null,
+      "redirectOccurred": false,
+      "routeAfterSubmit": "/login",
+      "badCredentialFeedbackVisible": false,
+      "sessionExpiredFeedbackVisible": false,
+      "visibleFeedbackText": "",
+      "environmentFailure": false,
+      "failureSemantics": "UNKNOWN_LOGIN_FEEDBACK_FAILURE",
+      "rootCauseKey": "LOGIN_INTERACTION_EVIDENCE"
+    },
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/login",
+        "role": "ANONYMOUS",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "expected": {
+          "interaction": "invalid credentials submit"
+        },
+        "actual": {
+          "loginUx": {
+            "formVisible": true,
+            "formClipped": false,
+            "badCredentialFeedbackVisible": false
+          },
+          "semantics": {
+            "interactionModeled": false,
+            "requestAttempted": false,
+            "httpStatus": null,
+            "responseClassification": null,
+            "frontendClassification": null,
+            "redirectOccurred": false,
+            "routeAfterSubmit": "/login",
+            "badCredentialFeedbackVisible": false,
+            "sessionExpiredFeedbackVisible": false,
+            "visibleFeedbackText": "",
+            "environmentFailure": false,
+            "failureSemantics": "UNKNOWN_LOGIN_FEEDBACK_FAILURE",
+            "rootCauseKey": "LOGIN_INTERACTION_EVIDENCE"
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LOGIN_UX_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/login"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ANONYMOUS"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "2fd54be0d3658051",
+    "priority": "P2",
+    "checkVersion": "1.1",
+    "role": "ANONYMOUS",
+    "route": "/login",
+    "finalRoute": "/login",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "logicalElement": "LOGIN_BAD_CREDENTIAL_FEEDBACK",
+    "selector": "[role=\"alert\"], .el-message, .el-alert",
+    "componentHint": "LoginView.vue",
+    "sourceHint": "LoginView.vue",
+    "sourceHintConfidence": "MEDIUM",
+    "expectedStructured": {
+      "interaction": [
+        "open /login anonymously",
+        "enter invalid credentials",
+        "submit",
+        "receive auth response",
+        "render bad-credential feedback"
+      ],
+      "badCredentialFeedbackVisible": true,
+      "sessionExpiredFeedbackVisible": false
+    },
+    "actualStructured": {
+      "interactionModeled": false,
+      "requestAttempted": false,
+      "httpStatus": null,
+      "responseClassification": null,
+      "frontendClassification": null,
+      "redirectOccurred": false,
+      "routeAfterSubmit": "/login",
+      "badCredentialFeedbackVisible": false,
+      "sessionExpiredFeedbackVisible": false,
+      "visibleFeedbackText": "",
+      "environmentFailure": false,
+      "failureSemantics": "UNKNOWN_LOGIN_FEEDBACK_FAILURE",
+      "rootCauseKey": "LOGIN_INTERACTION_EVIDENCE"
+    },
+    "failureSemantics": "UNKNOWN_LOGIN_FEEDBACK_FAILURE",
+    "evidenceRefs": [
+      "1e0bbd914d71f008"
+    ],
+    "rootCauseKey": "LOGIN_INTERACTION_EVIDENCE",
+    "repairGroupKey": "P6|LOGIN_UX|/login|LOGIN_BAD_CREDENTIAL_FEEDBACK|LOGIN_INTERACTION_EVIDENCE",
+    "contexts": [
+      {
+        "role": "ANONYMOUS",
+        "route": "/login",
+        "finalRoute": "/login",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sampleId": "1e0bbd914d71f008"
+      }
+    ]
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-96FE55D3",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Control is missing an accessible name",
+    "description": "A primary page control is visible but lacks a text, aria-label, title, or associated input label.",
+    "expected": "visible controls have a programmatic accessible name",
+    "actual": [
+      {
+        "tag": "input",
+        "type": "text",
+        "className": "el-input__inner",
+        "selector": "input.el-input__inner[type=text]",
+        "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+        "accessibleName": "",
+        "ariaLabel": "",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "componentHint": "FilterBar.vue",
+        "failureReason": "NO_ASSOCIATED_LABEL"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "control": {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "input.el-input__inner[type=text]",
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "accessibility": {
+            "missingControlNames": [
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-input__inner"
+              },
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/resources"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "96fe55d347bd4120",
+    "priority": "P3",
+    "checkVersion": "1.1",
+    "role": "OWNER",
+    "route": "/resources",
+    "finalRoute": "/resources",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+    "selector": "input.el-input__inner[type=text]",
+    "componentHint": "FilterBar.vue",
+    "sourceHint": "FilterBar.vue",
+    "sourceHintConfidence": "MEDIUM",
+    "expectedStructured": {
+      "accessibleNameRequired": true,
+      "allowedSources": [
+        "visible text",
+        "aria-label",
+        "title",
+        "associated label"
+      ]
+    },
+    "actualStructured": {
+      "missingControls": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner",
+          "selector": "input.el-input__inner[type=text]",
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ],
+      "failingContextCount": 1
+    },
+    "failureSemantics": "NO_ASSOCIATED_LABEL",
+    "evidenceRefs": [
+      "067b3abdc2c2be2a"
+    ],
+    "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+    "repairGroupKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+    "contexts": [
+      {
+        "role": "OWNER",
+        "route": "/resources",
+        "finalRoute": "/resources",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "selector": "input.el-input__inner[type=text]",
+        "sampleId": "067b3abdc2c2be2a"
+      }
+    ]
+  },
+  {
+    "findingId": "P6-ACCESSIBILITY-BASIC-CF751D2F",
+    "checkId": "P6-ACCESSIBILITY-BASIC",
+    "category": "ACCESSIBILITY_BASIC",
+    "severity": "LOW",
+    "title": "Control is missing an accessible name",
+    "description": "A primary page control is visible but lacks a text, aria-label, title, or associated input label.",
+    "expected": "visible controls have a programmatic accessible name",
+    "actual": [
+      {
+        "tag": "input",
+        "type": "text",
+        "className": "el-select__input",
+        "selector": "input.el-select__input[type=text]",
+        "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+        "accessibleName": "",
+        "ariaLabel": "",
+        "title": "",
+        "associatedLabel": "",
+        "visibleText": "",
+        "componentHint": "FilterBar.vue",
+        "failureReason": "NO_ASSOCIATED_LABEL"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/resources",
+        "role": "OWNER",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "actual": {
+          "control": {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "selector": "input.el-select__input[type=text]",
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          },
+          "accessibility": {
+            "missingControlNames": [
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-input__inner"
+              },
+              {
+                "tag": "input",
+                "type": "text",
+                "className": "el-select__input"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "LAYOUT_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/resources"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "cf751d2f07e50c0a",
+    "priority": "P3",
+    "checkVersion": "1.1",
+    "role": "OWNER",
+    "route": "/resources",
+    "finalRoute": "/resources",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+    "selector": "input.el-select__input[type=text]",
+    "componentHint": "FilterBar.vue",
+    "sourceHint": "FilterBar.vue",
+    "sourceHintConfidence": "MEDIUM",
+    "expectedStructured": {
+      "accessibleNameRequired": true,
+      "allowedSources": [
+        "visible text",
+        "aria-label",
+        "title",
+        "associated label"
+      ]
+    },
+    "actualStructured": {
+      "missingControls": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input",
+          "selector": "input.el-select__input[type=text]",
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ],
+      "failingContextCount": 1
+    },
+    "failureSemantics": "NO_ASSOCIATED_LABEL",
+    "evidenceRefs": [
+      "067b3abdc2c2be2a"
+    ],
+    "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+    "repairGroupKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+    "contexts": [
+      {
+        "role": "OWNER",
+        "route": "/resources",
+        "finalRoute": "/resources",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "selector": "input.el-select__input[type=text]",
+        "sampleId": "067b3abdc2c2be2a"
+      }
+    ]
+  }
+]

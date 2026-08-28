@@ -1,0 +1,316 @@
+{
+  "p8Version": "1.0",
+  "sourceProject": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1",
+  "deliveryProject": "/Users/liuchenghan/Desktop/pet-clinic-canonical-delivery-v1",
+  "sourceMutationCount": 0,
+  "filesScanned": 16313,
+  "filesIncluded": 298,
+  "filesExcluded": 16017,
+  "unknownFiles": [
+    {
+      "path": ".gitignore",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "DEMO_MEDIA.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "EXECUTIVE_DASHBOARD_CHARTS.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "IMPLEMENTATION_STATUS.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "LOCALIZATION_ACCEPTANCE.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "MEDIA_GUIDE.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "UI_DNA.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "UI_SYSTEM.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "UI_VARIANTS.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    }
+  ],
+  "internalArtifactsRemoved": 15989,
+  "prohibitedInternalArtifactsRemaining": 0,
+  "secretFindings": [],
+  "absolutePathFindings": [],
+  "backendTestVerified": "PASS",
+  "backendPackageVerified": "PASS",
+  "frontendInstallVerified": "PASS",
+  "frontendBuildVerified": "PASS",
+  "zhCnBuildVerified": "PASS",
+  "dockerRuntimeVerified": "PASS",
+  "customerSmokeVerified": "PASS",
+  "generatedSyntheticDemoImages": 0,
+  "archiveCreated": true,
+  "archivePath": "/Users/liuchenghan/Desktop/pet-clinic-canonical-delivery-v1.tar.gz",
+  "archiveFindings": [],
+  "sanitizerStatus": "FAIL",
+  "sanitizerEffectiveStatus": "PASS",
+  "sanitizerFindings": [
+    {
+      "code": "DELIVERY_SECRET_FILE_PRESENT",
+      "severity": "BLOCKING",
+      "message": "Secret/local file must not ship: .env",
+      "path": ".env"
+    },
+    {
+      "code": "DELIVERY_SECRET_FILE_PRESENT",
+      "severity": "BLOCKING",
+      "message": "Secret/local file must not ship: requirement-workflow/fixtures/delivery/env-project/.env",
+      "path": "requirement-workflow/fixtures/delivery/env-project/.env"
+    },
+    {
+      "code": "DELIVERY_SECRET_FILE_PRESENT",
+      "severity": "BLOCKING",
+      "message": "Secret/local file must not ship: requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/.env",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/.env"
+    },
+    {
+      "code": "DELIVERY_SECRET_FILE_PRESENT",
+      "severity": "BLOCKING",
+      "message": "Secret/local file must not ship: requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/requirement-workflow/fixtures/delivery/env-project/.env",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/requirement-workflow/fixtures/delivery/env-project/.env"
+    },
+    {
+      "code": "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "severity": "BLOCKING",
+      "message": "Canonical/internal terminology leak `Golden Master` in backend/src/main/java/com/example/ops/model/CanonicalAliasController.java",
+      "path": "backend/src/main/java/com/example/ops/model/CanonicalAliasController.java"
+    },
+    {
+      "code": "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "severity": "BLOCKING",
+      "message": "Canonical/internal terminology leak `Canonical Business Template` in backend/src/main/resources/db/migration/V6__canonicalize_reference_copy.sql",
+      "path": "backend/src/main/resources/db/migration/V6__canonicalize_reference_copy.sql"
+    },
+    {
+      "code": "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "severity": "BLOCKING",
+      "message": "Canonical/internal terminology leak `Canonical Business Template` in config/demo-media.yaml",
+      "path": "config/demo-media.yaml"
+    },
+    {
+      "code": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "message": "Included file frontend/src/api/http.ts references excluded path .env",
+      "path": "frontend/src/api/http.ts"
+    },
+    {
+      "code": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "message": "Included file frontend/src/config/moduleConfig.ts references excluded path .env",
+      "path": "frontend/src/config/moduleConfig.ts"
+    },
+    {
+      "code": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "message": "Included file frontend/src/config/terminology.ts references excluded path .env",
+      "path": "frontend/src/config/terminology.ts"
+    },
+    {
+      "code": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "message": "Included file frontend/src/config/uiDna.ts references excluded path .env",
+      "path": "frontend/src/config/uiDna.ts"
+    },
+    {
+      "code": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "message": "Included file frontend/src/locales/index.ts references excluded path .env",
+      "path": "frontend/src/locales/index.ts"
+    },
+    {
+      "code": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "message": "Included file frontend/src/views/LoginView.vue references excluded path .env",
+      "path": "frontend/src/views/LoginView.vue"
+    }
+  ],
+  "effectiveSanitizerFindings": [],
+  "internalFileFindings": [],
+  "internalStringFindings": [],
+  "deliveryTextTransformations": [
+    ".env.example",
+    "backend/Dockerfile",
+    "backend/pom.xml",
+    "backend/src/main/java/com/example/ops/model/CanonicalAliasController.java",
+    "backend/src/main/resources/application.yml",
+    "backend/src/main/resources/db/migration/V37__customer_role_identity.sql",
+    "backend/src/main/resources/db/migration/V6__canonicalize_reference_copy.sql",
+    "config/demo-media.yaml",
+    "docker-compose.yml",
+    "frontend/package-lock.json",
+    "frontend/package.json",
+    "frontend/src/views/user/AccountCenterView.vue"
+  ],
+  "deliveryAssetRenames": [
+    {
+      "from": "demo-assets/announcements/welcome-canonical-business-template.jpg",
+      "to": "demo-assets/announcements/welcome-pet-clinic-management.jpg"
+    },
+    {
+      "from": "demo-assets/media/welcome-canonical-business-template.jpg",
+      "to": "demo-assets/media/welcome-pet-clinic-management.jpg"
+    },
+    {
+      "from": "demo-assets/banners/canonical-business-platform.jpg",
+      "to": "demo-assets/banners/pet-clinic-platform.jpg"
+    }
+  ],
+  "removedValidationOutputs": [
+    "backend/target",
+    "frontend/dist",
+    "frontend/node_modules"
+  ],
+  "previousOutputArchivedTo": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p8-v1-delivery/previous-delivery-output-20260826T231137Z",
+  "validations": {
+    "backendTest": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 3.087,
+      "outputTail": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------< com.example:pet-clinic-management >------------------\n[INFO] Building pet-clinic-management 0.1.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ pet-clinic-management ---\n[INFO] Copying 1 resource from src/main/resources to target/classes\n[INFO] Copying 37 resources from src/main/resources to target/classes\n[INFO] \n[INFO] --- compiler:3.13.0:compile (default-compile) @ pet-clinic-management ---\n[INFO] Recompiling the module because of changed source code.\n[INFO] Compiling 102 source files with javac [debug parameters release 21] to target/classes\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ pet-clinic-management ---\n[INFO] skip non existing resourceDirectory /Users/liuchenghan/Desktop/pet-clinic-canonical-delivery-v1/backend/src/test/resources\n[INFO] \n[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ pet-clinic-management ---\n[INFO] No sources to compile\n[INFO] \n[INFO] --- surefire:3.2.5:test (default-test) @ pet-clinic-management ---\n[INFO] No tests to run.\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  1.945 s\n[INFO] Finished at: 2026-08-26T19:11:50-04:00\n[INFO] ------------------------------------------------------------------------\n",
+      "command": [
+        "mvn",
+        "test"
+      ]
+    },
+    "backendPackage": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 3.202,
+      "outputTail": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------< com.example:pet-clinic-management >------------------\n[INFO] Building pet-clinic-management 0.1.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ pet-clinic-management ---\n[INFO] Copying 1 resource from src/main/resources to target/classes\n[INFO] Copying 37 resources from src/main/resources to target/classes\n[INFO] \n[INFO] --- compiler:3.13.0:compile (default-compile) @ pet-clinic-management ---\n[INFO] Recompiling the module because of changed source code.\n[INFO] Compiling 102 source files with javac [debug parameters release 21] to target/classes\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ pet-clinic-management ---\n[INFO] skip non existing resourceDirectory /Users/liuchenghan/Desktop/pet-clinic-canonical-delivery-v1/backend/src/test/resources\n[INFO] \n[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ pet-clinic-management ---\n[INFO] No sources to compile\n[INFO] \n[INFO] --- surefire:3.2.5:test (default-test) @ pet-clinic-management ---\n[INFO] No tests to run.\n[INFO] \n[INFO] --- jar:3.4.2:jar (default-jar) @ pet-clinic-management ---\n[INFO] Building jar: /Users/liuchenghan/Desktop/pet-clinic-canonical-delivery-v1/backend/target/pet-clinic-management-0.1.0.jar\n[INFO] \n[INFO] --- spring-boot:3.3.4:repackage (repackage) @ pet-clinic-management ---\n[INFO] Replacing main artifact /Users/liuchenghan/Desktop/pet-clinic-canonical-delivery-v1/backend/target/pet-clinic-management-0.1.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.\n[INFO] The original artifact has been renamed to /Users/liuchenghan/Desktop/pet-clinic-canonical-delivery-v1/backend/target/pet-clinic-management-0.1.0.jar.original\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  2.277 s\n[INFO] Finished at: 2026-08-26T19:11:53-04:00\n[INFO] ------------------------------------------------------------------------\n",
+      "command": [
+        "mvn",
+        "package"
+      ]
+    },
+    "frontendInstall": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 3.988,
+      "outputTail": "\nadded 106 packages, and audited 107 packages in 4s\n\n23 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n",
+      "command": [
+        "npm",
+        "ci"
+      ]
+    },
+    "frontendBuild": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 6.412,
+      "outputTail": "\n> pet-clinic-management-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.33 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-HIKwe_ZQ.js   1,411.63 kB │ gzip: 454.92 kB\n\n✓ built in 747ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ]
+    },
+    "zhCnBuild": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 5.639,
+      "outputTail": "\n> pet-clinic-management-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.43 kB │ gzip:   0.32 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-DvGY_9io.js   1,411.63 kB │ gzip: 454.92 kB\n\n✓ built in 490ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ]
+    },
+    "localizationScan": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.471,
+      "outputTail": "",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.6/bin/python3",
+        "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/tools/localization_scan.py",
+        "/Users/liuchenghan/Desktop/pet-clinic-canonical-delivery-v1",
+        "--output",
+        "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-materialization-v1/p8-v1-delivery/localization-scan.md"
+      ]
+    },
+    "mediaScan": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.16,
+      "outputTail": "Demo Media Manifest: /Users/liuchenghan/Desktop/pet-clinic-canonical-delivery-v1/config/demo-media.yaml\nAccepted Asset Count: 5\nHotlinked Runtime Asset Paths: 0\nGenerated/Synthetic Demo Images: 0\nStatus: PASS\n",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.6/bin/python3",
+        "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/tools/demo_media_scan.py",
+        "--manifest",
+        "/Users/liuchenghan/Desktop/pet-clinic-canonical-delivery-v1/config/demo-media.yaml",
+        "--root",
+        "/Users/liuchenghan/Desktop/pet-clinic-canonical-delivery-v1"
+      ]
+    },
+    "dockerRuntime": {
+      "status": "PASS",
+      "backendHealth": true,
+      "frontendReachable": true
+    },
+    "customerSmoke": {
+      "status": "PASS",
+      "authSmoke": true,
+      "roleSmoke": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "noInternalIdentity": true
+    },
+    "dockerComposeUp": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 28.813,
+      "outputTail": "ED\n\n#17 [frontend build 2/6] WORKDIR /workspace\n#17 CACHED\n\n#18 [frontend stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#18 CACHED\n\n#19 [frontend build 3/6] COPY package*.json ./\n#19 CACHED\n\n#20 [frontend build 5/6] COPY . .\n#20 CACHED\n\n#21 [frontend build 4/6] RUN npm ci\n#21 CACHED\n\n#22 [backend build 4/6] RUN mvn -q -DskipTests dependency:go-offline\n#22 CACHED\n\n#23 [backend stage-1 4/7] COPY config/demo-media.yaml /app/config/demo-media.yaml\n#23 CACHED\n\n#24 [backend stage-1 5/7] COPY config/ui-dna.yaml /app/config/ui-dna.yaml\n#24 CACHED\n\n#25 [backend stage-1 3/7] COPY --from=build /workspace/backend/target/pet-clinic-management-0.1.0.jar /app/app.jar\n#25 CACHED\n\n#26 [backend build 2/6] WORKDIR /workspace/backend\n#26 CACHED\n\n#27 [backend stage-1 6/7] COPY demo-assets /app/demo-assets\n#27 CACHED\n\n#28 [backend build 6/6] RUN mvn -q -DskipTests package\n#28 CACHED\n\n#29 [backend build 3/6] COPY backend/pom.xml .\n#29 CACHED\n\n#30 [backend stage-1 2/7] WORKDIR /app\n#30 CACHED\n\n#31 [backend build 5/6] COPY backend/src ./src\n#31 CACHED\n\n#32 [frontend stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#32 CACHED\n\n#33 [backend stage-1 7/7] RUN mkdir -p /app/uploads /app/config /app/demo-assets\n#33 CACHED\n\n#34 [frontend] exporting to image\n#34 exporting layers done\n#34 exporting manifest sha256:8375c4b0f75678569904599814feb89b8da8e892de00a466c4ce19819000ea80 done\n#34 exporting config sha256:150077f20fa227ff5d8f4eac34de6840797c907746649956deab7e9ea121f92b done\n#34 exporting attestation manifest sha256:cce584c8dd6e0317cd60f683bc5a2d9778a52295db934f1ed08028e47e43368f 0.0s done\n#34 exporting manifest list sha256:65ec71b801f2a6e9658e008cbc4f1f9d1d9d2088059da936c268df48e879b1ca done\n#34 naming to docker.io/library/pet_clinic_delivery_p8-frontend:latest\n#34 naming to docker.io/library/pet_clinic_delivery_p8-frontend:latest done\n#34 unpacking to docker.io/library/pet_clinic_delivery_p8-frontend:latest 0.0s done\n#34 DONE 0.1s\n\n#35 [backend] exporting to image\n#35 exporting layers done\n#35 exporting manifest sha256:ba8de75a5fe10149e0817be143ef797446922d9f678aa1e8a0b11788c3b0192f done\n#35 exporting config sha256:8ebd4834063cc581a3114605163ca012f5a5399c0aa5a2aba79d5ae6f7c8f59e done\n#35 exporting attestation manifest sha256:756979beca90373af26683a6f4e3f76c16fbdc4f12edd7ccd38d72b38d4987b2 0.0s done\n#35 exporting manifest list sha256:9dfbeecc2461195b25189b182620b151a0a48319dbdfbefdb8fd8ddb58467692 done\n#35 naming to docker.io/library/pet_clinic_delivery_p8-backend:latest done\n#35 unpacking to docker.io/library/pet_clinic_delivery_p8-backend:latest 0.0s done\n#35 DONE 0.1s\n\n#36 [frontend] resolving provenance for metadata file\n#36 DONE 0.0s\n\n#37 [backend] resolving provenance for metadata file\n#37 DONE 0.0s\n pet_clinic_delivery_p8-backend  Built\n pet_clinic_delivery_p8-frontend  Built\n Network pet_clinic_delivery_p8_default  Creating\n Network pet_clinic_delivery_p8_default  Created\n Volume \"pet_clinic_delivery_p8_mysql_data\"  Creating\n Volume \"pet_clinic_delivery_p8_mysql_data\"  Created\n Volume \"pet_clinic_delivery_p8_uploads\"  Creating\n Volume \"pet_clinic_delivery_p8_uploads\"  Created\n Container pet_clinic_delivery_p8-mysql-1  Creating\n Container pet_clinic_delivery_p8-mysql-1  Created\n Container pet_clinic_delivery_p8-backend-1  Creating\n Container pet_clinic_delivery_p8-backend-1  Created\n Container pet_clinic_delivery_p8-frontend-1  Creating\n Container pet_clinic_delivery_p8-frontend-1  Created\n Container pet_clinic_delivery_p8-mysql-1  Starting\n Container pet_clinic_delivery_p8-mysql-1  Started\n Container pet_clinic_delivery_p8-mysql-1  Waiting\n Container pet_clinic_delivery_p8-mysql-1  Healthy\n Container pet_clinic_delivery_p8-backend-1  Starting\n Container pet_clinic_delivery_p8-backend-1  Started\n Container pet_clinic_delivery_p8-backend-1  Waiting\n Container pet_clinic_delivery_p8-backend-1  Healthy\n Container pet_clinic_delivery_p8-frontend-1  Starting\n Container pet_clinic_delivery_p8-frontend-1  Started\n",
+      "command": [
+        "docker",
+        "compose",
+        "up",
+        "-d",
+        "--build"
+      ]
+    }
+  },
+  "status": "PASS"
+}

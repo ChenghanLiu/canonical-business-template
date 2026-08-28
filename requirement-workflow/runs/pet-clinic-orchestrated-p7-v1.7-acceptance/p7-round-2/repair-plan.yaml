@@ -1,0 +1,1597 @@
+{
+  "p7Version": "1.7",
+  "groups": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-854982B3"
+      ],
+      "targetFiles": [
+        "frontend/src/views/user/AccountCenterView.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/views/user/AccountCenterView.vue"
+      ],
+      "plannedActions": [
+        "Improve target page control accessibility without changing workflow semantics."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/views/user/AccountCenterView.vue"
+        ],
+        "targetComponents": [
+          "AccountCenterView"
+        ],
+        "targetRoutes": [
+          "/account"
+        ],
+        "targetRoles": [
+          "OWNER"
+        ],
+        "targetViewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "sharedComponentImpact": false,
+        "globalStyleImpact": false,
+        "riskLevel": "LOW"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-854982B3-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+          "checkType": "ACCESSIBILITY",
+          "route": "/account",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actualBefore": {
+            "control": {
+              "tag": "input",
+              "type": "file",
+              "className": "el-upload__input",
+              "selector": "input.el-upload__input[type=file]",
+              "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "AccountCenterView.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "file",
+                  "className": "el-upload__input",
+                  "selector": "input.el-upload__input[type=file]",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-001-GUARD-account",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/account",
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": false
+      },
+      "repairStrategy": {
+        "repairClass": "LAYOUT_REPAIR",
+        "requiredEvidence": [
+          "DOM selector",
+          "computed geometry",
+          "rendered element ancestry",
+          "route",
+          "viewport"
+        ],
+        "rootCauseProcedure": "Map the failing rendered element to the Vue source or scoped CSS rule before changing layout.",
+        "preferredRepairTargets": [
+          "hinted source owner",
+          "logical control component",
+          "page component",
+          "scoped component class",
+          "small CSS rule"
+        ],
+        "forbiddenShortcutPatterns": [
+          "display:none",
+          "visibility:hidden",
+          "overflow:hidden masking",
+          "large fixed height",
+          "transform hack",
+          "!important proliferation"
+        ],
+        "validationProcedure": "Re-check target geometry and impacted sibling surfaces.",
+        "retryAdaptationRules": [
+          "switch selector after a rendered-path miss",
+          "switch file after wrong target evidence"
+        ]
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-001-H1",
+          "findingIds": [
+            "P6-ACCESSIBILITY-BASIC-854982B3"
+          ],
+          "suspectedFiles": [
+            "frontend/src/views/user/AccountCenterView.vue"
+          ],
+          "suspectedComponents": [
+            "AccountCenterView",
+            "EntityMediaEditor"
+          ],
+          "suspectedSelectors": [
+            ".profile-avatar",
+            ".entity-media-editor",
+            ".el-upload__input",
+            "button"
+          ],
+          "suspectedRuntimePath": "/account",
+          "evidence": {
+            "routes": [
+              "/account"
+            ],
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "domSelectors": [
+              ".profile-avatar",
+              ".entity-media-editor",
+              ".el-upload__input",
+              "button"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "AccountCenterView",
+                "EntityMediaEditor"
+              ],
+              "files": [
+                "frontend/src/views/user/AccountCenterView.vue"
+              ],
+              "selectors": [
+                ".profile-avatar",
+                ".entity-media-editor",
+                ".el-upload__input",
+                "button"
+              ],
+              "runtimePath": "/account"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .profile-avatar, .entity-media-editor on /account, so the first repair should target the rendered source path rather than unrelated global markup.",
+          "targetOwnershipHypothesis": {
+            "logicalElements": [
+              "ACCOUNT_PET_UPLOAD_INPUT"
+            ],
+            "componentHints": [
+              "AccountCenterView.vue"
+            ],
+            "selectors": [],
+            "selectedTarget": "frontend/src/views/user/AccountCenterView.vue",
+            "selectedCandidateType": "DIRECT_COMPONENT_HINT",
+            "owningComponent": "AccountCenterView",
+            "owningSource": "frontend/src/views/user/AccountCenterView.vue",
+            "ownershipEvidence": [],
+            "confidence": "LOW",
+            "rankedTargetCandidates": [
+              {
+                "path": "frontend/src/views/user/AccountCenterView.vue",
+                "candidateType": "DIRECT_COMPONENT_HINT",
+                "evidenceSources": [
+                  "P6_COMPONENT_OR_SOURCE_HINT:AccountCenterView.vue",
+                  "P7_ROUTE_FALLBACK:/account"
+                ],
+                "ownershipScore": 0,
+                "scopeScore": 15,
+                "riskScore": 1,
+                "score": 70,
+                "confidence": "LOW",
+                "ownershipTrace": {
+                  "sourcePath": "frontend/src/views/user/AccountCenterView.vue",
+                  "componentName": "AccountCenterView",
+                  "exists": true,
+                  "ownsLogicalElement": false,
+                  "ownershipEvidence": [],
+                  "sourceContainsElementPlusControl": true
+                },
+                "rank": 1,
+                "selectionReason": "selected"
+              }
+            ]
+          }
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 3,
+      "validatorCheckContexts": [
+        {
+          "contextId": "P6-ACCESSIBILITY-BASIC-854982B3-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+          "findingFingerprint": "854982b3e71a2c55",
+          "role": "OWNER",
+          "route": "/account",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "OWNER",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "ACCESSIBILITY"
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actual": {
+            "control": {
+              "tag": "input",
+              "type": "file",
+              "className": "el-upload__input",
+              "selector": "input.el-upload__input[type=file]",
+              "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "AccountCenterView.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "file",
+                  "className": "el-upload__input",
+                  "selector": "input.el-upload__input[type=file]",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/account",
+              "role": "OWNER",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "actual": {
+                "control": {
+                  "tag": "input",
+                  "type": "file",
+                  "className": "el-upload__input",
+                  "selector": "input.el-upload__input[type=file]",
+                  "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": "",
+                  "componentHint": "AccountCenterView.vue",
+                  "failureReason": "NO_ASSOCIATED_LABEL"
+                },
+                "accessibility": {
+                  "missingControlNames": [
+                    {
+                      "tag": "input",
+                      "type": "file",
+                      "className": "el-upload__input",
+                      "selector": "input.el-upload__input[type=file]",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "validationFidelityPlan": {
+        "preferredFidelity": "EXACT_CHECK_REPLAY",
+        "fallbackFidelity": "APPROXIMATE_LOCAL_CHECK",
+        "keepPolicy": "EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE",
+        "postPatchEvidencePolicy": "FRESH_CURRENT_ATTEMPT_EVIDENCE_REQUIRED",
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "contextCount": 1
+      },
+      "requiredReplayChecks": [
+        "P6-ACCESSIBILITY-BASIC"
+      ],
+      "freshEvidenceCapturePlan": {
+        "mode": "CURRENT_RUNTIME_FRESH_BROWSER_EVIDENCE",
+        "required": true,
+        "contexts": [
+          {
+            "checkId": "P6-ACCESSIBILITY-BASIC",
+            "role": "OWNER",
+            "route": "/account",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": ""
+          }
+        ],
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "failurePolicy": "DO_NOT_KEEP_AND_DO_NOT_FALL_BACK_TO_HISTORICAL_EVIDENCE"
+      },
+      "runtimeRefreshPlan": {
+        "requiredBeforeFreshReplay": true,
+        "strategy": "REBUILD_OR_REFRESH_CURRENT_CUSTOMER_RUNTIME_BEFORE_CAPTURE",
+        "assetIdentityFiles": [
+          "frontend/src/views/user/AccountCenterView.vue"
+        ],
+        "staleBundleDetection": "VERIFY_CURRENT_ATTEMPT_PATCH_HASH_AND_ASSET_IDENTITY"
+      },
+      "assetFreshnessPlan": {
+        "required": true,
+        "strategy": "EVIDENCE_MUST_MATCH_REPAIR_GROUP_ATTEMPT_AND_CURRENT_PATCH_HASH",
+        "rejectStatuses": [
+          "BROWSER_UNAVAILABLE",
+          "CAPTURE_FAILED",
+          "CONTEXT_MISMATCH",
+          "FULL_FIDELITY_SAMPLE_REQUIRED",
+          "MISSING_BASE_URL",
+          "MISSING_ROLE_ACCOUNT",
+          "STALE_REPLAY_EVIDENCE",
+          "STALE_RUNTIME_BUNDLE"
+        ],
+        "baselineEvidenceUse": "CONTEXT_ONLY"
+      },
+      "snapshot": {
+        "frontend/src/views/user/AccountCenterView.vue": {
+          "exists": true,
+          "hash": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720",
+          "content": "<script setup lang=\"ts\">\nimport { onMounted, reactive, ref } from 'vue'\nimport { ElMessage } from 'element-plus'\nimport { http } from '../../api/http'\nimport { useAuthStore } from '../../stores/auth'\nimport PageHeader from '../../components/ui/PageHeader.vue'\nimport MetricCard from '../../components/ui/MetricCard.vue'\nimport StatusBadge from '../../components/ui/StatusBadge.vue'\nimport EmptyState from '../../components/ui/EmptyState.vue'\nimport LoadingState from '../../components/ui/LoadingState.vue'\nimport ErrorState from '../../components/ui/ErrorState.vue'\nimport WorkflowTimeline from '../../components/ui/WorkflowTimeline.vue'\nimport FormSection from '../../components/ui/FormSection.vue'\nimport { apiMessage, money, pageContent, shortDate } from '../../utils/presentation'\nimport EntityMediaEditor from '../../components/ui/EntityMediaEditor.vue'\nimport { firstImage, listOwnedMedia, type MediaAsset } from '../../utils/media'\nimport { statusLabel, t } from '../../locales'\nimport { term } from '../../config/terminology'\nconst auth = useAuthStore()\nconst loading = ref(true)\nconst error = ref('')\nconst wallet = ref<any>(null)\nconst bookings = ref<any[]>([])\nconst orders = ref<any[]>([])\nconst rentals = ref<any[]>([])\nconst transactions = ref<any[]>([])\nconst feedback = ref<any[]>([])\nconst avatar = ref<MediaAsset[]>([])\nconst walletForm = reactive({ amount: 25, note: '' })\nconst passwordForm = reactive({ oldPassword: '', newPassword: '' })\nfunction timeline(status: string) {\n  const current = status || 'CREATED'\n  return ['CREATED', 'PENDING', 'APPROVED', 'PROCESSING', 'COMPLETED'].map((label) => ({\n    label,\n    time: label === current ? t('common.recent') : '',\n    detail: statusLabel(label),\n    state: label === current ? 'current' : 'done'\n  }))\n}\nasync function load() {\n  loading.value = true\n  error.value = ''\n  try {\n    const [walletRes, txRes, bookingRes, orderRes, rentalRes, feedbackRes] = await Promise.all([\n      http.get<any, any>('/api/wallet'),\n      http.get<any, any>('/api/wallet/transactions'),\n      http.get<any, any>('/api/bookings/mine'),\n      http.get<any, any>('/api/orders/mine'),\n      http.get<any, any>('/api/rentals/mine'),\n      http.get<any, any>('/api/feedback/mine')\n    ])\n    wallet.value = walletRes.data\n    transactions.value = pageContent(txRes.data)\n    bookings.value = pageContent(bookingRes.data)\n    orders.value = pageContent(orderRes.data)\n    rentals.value = pageContent(rentalRes.data)\n    feedback.value = pageContent(feedbackRes.data)\n    if (auth.user?.id) avatar.value = await listOwnedMedia('USER', auth.user.id, 'AVATAR').catch(() => [])\n  } catch (e) {\n    error.value = apiMessage(e)\n  } finally {\n    loading.value = false\n  }\n}\nfunction avatarImage() { return firstImage(avatar.value) }\nasync function mutateWallet(type: 'recharge' | 'debit' | 'refund') {\n  if (walletForm.amount <= 0) return ElMessage.error(t('errors.badRequest'))\n  try {\n    await http.post(`/api/wallet/${type}`, walletForm)\n    ElMessage.success(t('actions.update'))\n    await load()\n  } catch (e) { ElMessage.error(apiMessage(e)) }\n}\nasync function cancelBooking(id: number) {\n  try { await http.post(`/api/bookings/${id}/cancel`); ElMessage.success(t('actions.cancel')); await load() }\n  catch (e) { ElMessage.error(apiMessage(e)) }\n}\nasync function payOrder(id: number) {\n  try { await http.post(`/api/orders/${id}/pay-demo`); ElMessage.success(statusLabel('PAID')); await load() }\n  catch (e) { ElMessage.error(apiMessage(e)) }\n}\nasync function changePassword() {\n  if (!passwordForm.oldPassword || passwordForm.newPassword.length < 6) return ElMessage.error(t('auth.registrationRequired'))\n  try {\n    await http.put('/api/auth/password', passwordForm)\n    passwordForm.oldPassword = ''\n    passwordForm.newPassword = ''\n    ElMessage.success(t('actions.update'))\n  } catch (e) { ElMessage.error(apiMessage(e)) }\n}\nonMounted(load)\n</script>\n<template>\n  <section>\n    <PageHeader :title=\"t('account.title')\" :description=\"t('account.description')\" />\n    <LoadingState v-if=\"loading\" />\n    <ErrorState v-else-if=\"error\" :message=\"error\" />\n    <template v-else>\n      <div class=\"metric-grid\">\n        <MetricCard :label=\"t('admin.wallet')\" :value=\"money(wallet?.balance || 0)\" />\n        <MetricCard :label=\"term('reservation', 'plural')\" :value=\"bookings.length\" />\n        <MetricCard :label=\"term('order', 'plural')\" :value=\"orders.length\" />\n        <MetricCard :label=\"term('task', 'plural')\" :value=\"rentals.length\" />\n      </div>\n      <div class=\"detail-grid\">\n        <FormSection :title=\"t('account.profile')\">\n          <div class=\"profile-avatar\">\n            <img v-if=\"avatarImage()\" :src=\"avatarImage()?.publicUrl\" :alt=\"avatarImage()?.altText || auth.user?.displayName\" />\n            <span v-else>{{ auth.user?.displayName?.slice(0, 1) || auth.user?.username?.slice(0, 1) }}</span>\n          </div>\n          <p><strong>{{ t('auth.displayName') }}:</strong> {{ auth.user?.displayName }}</p>\n          <p><strong>{{ t('auth.username') }}:</strong> {{ auth.user?.username }}</p>\n          <p><strong>{{ t('auth.email') }}:</strong> {{ auth.user?.email }}</p>\n          <p><strong>{{ t('admin.rolesColumn') }}:</strong> {{ auth.user?.roles.join(', ') }}</p>\n          <EntityMediaEditor v-if=\"auth.user?.id\" owner-type=\"USER\" :owner-id=\"auth.user.id\" slot-name=\"AVATAR\" :title=\"t('account.avatar')\" :description=\"t('media.boundToRecord')\" @changed=\"avatar = $event\" />\n        </FormSection>\n        <FormSection :title=\"t('admin.wallet')\">\n          <el-form label-position=\"top\">\n            <el-form-item :label=\"t('admin.amount')\"><el-input-number v-model=\"walletForm.amount\" :min=\"0.01\" :precision=\"2\" /></el-form-item>\n            <el-form-item :label=\"t('admin.note')\"><el-input v-model=\"walletForm.note\" /></el-form-item>\n            <el-button type=\"primary\" @click=\"mutateWallet('recharge')\">{{ t('actions.recharge') }}</el-button>\n            <el-button @click=\"mutateWallet('debit')\">{{ t('admin.debit') }}</el-button>\n            <el-button @click=\"mutateWallet('refund')\">{{ t('actions.refund') }}</el-button>\n          </el-form>\n        </FormSection>\n        <FormSection :title=\"t('account.security')\">\n          <el-form label-position=\"top\">\n            <el-form-item :label=\"t('admin.currentPassword')\"><el-input v-model=\"passwordForm.oldPassword\" type=\"password\" show-password /></el-form-item>\n            <el-form-item :label=\"t('admin.newPassword')\"><el-input v-model=\"passwordForm.newPassword\" type=\"password\" show-password /></el-form-item>\n            <el-button type=\"primary\" @click=\"changePassword\">{{ t('account.changePassword') }}</el-button>\n          </el-form>\n        </FormSection>\n      </div>\n      <el-tabs class=\"ops-tabs\">\n        <el-tab-pane :label=\"term('reservation', 'plural')\">\n          <article v-for=\"b in bookings\" :key=\"b.id\" class=\"thin-card\">\n            <div class=\"row-between\"><strong>{{ b.resource?.name }}</strong><StatusBadge :status=\"b.status\" /></div>\n            <p>{{ shortDate(b.startTime) }} - {{ shortDate(b.endTime) }} · {{ money(b.amount) }}</p>\n            <WorkflowTimeline :items=\"timeline(b.status)\" />\n            <el-button v-if=\"!['COMPLETED','CANCELLED'].includes(b.status)\" @click=\"cancelBooking(b.id)\">{{ t('actions.cancel') }}</el-button>\n          </article>\n          <EmptyState v-if=\"!bookings.length\" :title=\"t('states.noData')\" :description=\"t('states.emptyDescription')\" />\n        </el-tab-pane>\n        <el-tab-pane :label=\"term('order', 'plural')\">\n          <article v-for=\"o in orders\" :key=\"o.id\" class=\"thin-card\">\n            <div class=\"row-between\"><strong>{{ o.orderNumber }}</strong><StatusBadge :status=\"o.paymentStatus\" /></div>\n            <p>{{ money(o.totalAmount) }} · {{ o.businessStatus }}</p>\n            <p v-for=\"item in o.items\" :key=\"item.id\">{{ item.itemName }} × {{ item.quantity }}</p>\n            <el-button v-if=\"o.paymentStatus === 'UNPAID'\" @click=\"payOrder(o.id)\">{{ statusLabel('PAID') }}</el-button>\n          </article>\n          <EmptyState v-if=\"!orders.length\" :title=\"t('states.noData')\" :description=\"t('states.emptyDescription')\" />\n        </el-tab-pane>\n        <el-tab-pane :label=\"term('task', 'plural')\">\n          <article v-for=\"r in rentals\" :key=\"r.id\" class=\"thin-card\">\n            <div class=\"row-between\"><strong>{{ r.resource?.name }}</strong><StatusBadge :status=\"r.status\" /></div>\n            <p>{{ shortDate(r.rentalStart) }} - {{ shortDate(r.expectedEnd) }} · {{ money(r.rentalPrice) }}</p>\n          </article>\n          <EmptyState v-if=\"!rentals.length\" :title=\"t('states.noData')\" :description=\"t('states.emptyDescription')\" />\n        </el-tab-pane>\n        <el-tab-pane :label=\"t('dashboard.walletLedger')\">\n          <article v-for=\"tx in transactions\" :key=\"tx.id\" class=\"thin-card\">\n            <div class=\"row-between\"><strong>{{ tx.type }}</strong><span>{{ money(tx.amount) }}</span></div>\n            <p>{{ tx.note || t('common.notSet') }} · {{ shortDate(tx.createdAt) }}</p>\n          </article>\n          <EmptyState v-if=\"!transactions.length\" :title=\"t('dashboard.noLedgerActivity')\" :description=\"t('dashboard.noLedgerActivityDescription')\" />\n        </el-tab-pane>\n        <el-tab-pane :label=\"term('feedback')\">\n          <article v-for=\"item in feedback\" :key=\"item.id\" class=\"thin-card\">\n            <div class=\"row-between\"><strong>{{ item.subject }}</strong><StatusBadge :status=\"item.status\" /></div>\n            <p>{{ item.message }}</p>\n            <p v-if=\"item.reply\"><strong>{{ t('actions.reply') }}:</strong> {{ item.reply }}</p>\n          </article>\n          <EmptyState v-if=\"!feedback.length\" :title=\"t('states.noData')\" :description=\"t('states.emptyDescription')\" />\n        </el-tab-pane>\n      </el-tabs>\n    </template>\n  </section>\n</template>\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": "",
+      "targetOwnershipHypothesis": {
+        "logicalElements": [
+          "ACCOUNT_PET_UPLOAD_INPUT"
+        ],
+        "componentHints": [
+          "AccountCenterView.vue"
+        ],
+        "selectors": [],
+        "selectedTarget": "frontend/src/views/user/AccountCenterView.vue",
+        "selectedCandidateType": "DIRECT_COMPONENT_HINT",
+        "owningComponent": "AccountCenterView",
+        "owningSource": "frontend/src/views/user/AccountCenterView.vue",
+        "ownershipEvidence": [],
+        "confidence": "LOW",
+        "rankedTargetCandidates": [
+          {
+            "path": "frontend/src/views/user/AccountCenterView.vue",
+            "candidateType": "DIRECT_COMPONENT_HINT",
+            "evidenceSources": [
+              "P6_COMPONENT_OR_SOURCE_HINT:AccountCenterView.vue",
+              "P7_ROUTE_FALLBACK:/account"
+            ],
+            "ownershipScore": 0,
+            "scopeScore": 15,
+            "riskScore": 1,
+            "score": 70,
+            "confidence": "LOW",
+            "ownershipTrace": {
+              "sourcePath": "frontend/src/views/user/AccountCenterView.vue",
+              "componentName": "AccountCenterView",
+              "exists": true,
+              "ownsLogicalElement": false,
+              "ownershipEvidence": [],
+              "sourceContainsElementPlusControl": true
+            },
+            "rank": 1,
+            "selectionReason": "selected"
+          }
+        ]
+      }
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-5EEEED9B"
+      ],
+      "targetFiles": [
+        "frontend/src/components/ui/FilterBar.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/components/ui/FilterBar.vue"
+      ],
+      "plannedActions": [
+        "Improve target page control accessibility without changing workflow semantics."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/components/ui/FilterBar.vue"
+        ],
+        "targetComponents": [
+          "FilterBar"
+        ],
+        "targetRoutes": [
+          "/resources"
+        ],
+        "targetRoles": [
+          "OWNER"
+        ],
+        "targetViewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "sharedComponentImpact": false,
+        "globalStyleImpact": false,
+        "riskLevel": "LOW"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-5EEEED9B-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-5EEEED9B",
+          "checkType": "ACCESSIBILITY",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actualBefore": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-4650-11",
+              "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-4650-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-4650-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-002-GUARD-resources",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/resources",
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": false
+      },
+      "repairStrategy": {
+        "repairClass": "LAYOUT_REPAIR",
+        "requiredEvidence": [
+          "DOM selector",
+          "computed geometry",
+          "rendered element ancestry",
+          "route",
+          "viewport"
+        ],
+        "rootCauseProcedure": "Map the failing rendered element to the Vue source or scoped CSS rule before changing layout.",
+        "preferredRepairTargets": [
+          "hinted source owner",
+          "logical control component",
+          "page component",
+          "scoped component class",
+          "small CSS rule"
+        ],
+        "forbiddenShortcutPatterns": [
+          "display:none",
+          "visibility:hidden",
+          "overflow:hidden masking",
+          "large fixed height",
+          "transform hack",
+          "!important proliferation"
+        ],
+        "validationProcedure": "Re-check target geometry and impacted sibling surfaces.",
+        "retryAdaptationRules": [
+          "switch selector after a rendered-path miss",
+          "switch file after wrong target evidence"
+        ]
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-002-H1",
+          "findingIds": [
+            "P6-ACCESSIBILITY-BASIC-5EEEED9B"
+          ],
+          "suspectedFiles": [
+            "frontend/src/components/ui/FilterBar.vue",
+            "frontend/src/views/user/ResourcesView.vue"
+          ],
+          "suspectedComponents": [
+            "ResourcesView",
+            "ResourceCard"
+          ],
+          "suspectedSelectors": [
+            ".resource-grid",
+            ".resource-card",
+            ".el-select__input",
+            ".media-box"
+          ],
+          "suspectedRuntimePath": "/resources",
+          "evidence": {
+            "routes": [
+              "/resources"
+            ],
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "domSelectors": [
+              ".resource-grid",
+              ".resource-card",
+              ".el-select__input",
+              ".media-box"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "ResourcesView",
+                "ResourceCard"
+              ],
+              "files": [
+                "frontend/src/views/user/ResourcesView.vue"
+              ],
+              "selectors": [
+                ".resource-grid",
+                ".resource-card",
+                ".el-select__input",
+                ".media-box"
+              ],
+              "runtimePath": "/resources"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .resource-grid, .resource-card on /resources, so the first repair should target the rendered source path rather than unrelated global markup.",
+          "targetOwnershipHypothesis": {
+            "logicalElements": [
+              "RESOURCES_FILTER_SELECT_INPUT"
+            ],
+            "componentHints": [
+              "FilterBar.vue"
+            ],
+            "selectors": [],
+            "selectedTarget": "frontend/src/components/ui/FilterBar.vue",
+            "selectedCandidateType": "DIRECT_COMPONENT_HINT",
+            "owningComponent": "FilterBar",
+            "owningSource": "frontend/src/components/ui/FilterBar.vue",
+            "ownershipEvidence": [
+              {
+                "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                "sourceAnchor": "el-select"
+              },
+              {
+                "selector": ".el-select__input",
+                "generatedBy": "el-select"
+              }
+            ],
+            "confidence": "HIGH",
+            "rankedTargetCandidates": [
+              {
+                "path": "frontend/src/components/ui/FilterBar.vue",
+                "candidateType": "DIRECT_COMPONENT_HINT",
+                "evidenceSources": [
+                  "P6_COMPONENT_OR_SOURCE_HINT:FilterBar.vue"
+                ],
+                "ownershipScore": 40,
+                "scopeScore": 0,
+                "riskScore": 1,
+                "score": 95,
+                "confidence": "HIGH",
+                "ownershipTrace": {
+                  "sourcePath": "frontend/src/components/ui/FilterBar.vue",
+                  "componentName": "FilterBar",
+                  "exists": true,
+                  "ownsLogicalElement": true,
+                  "ownershipEvidence": [
+                    {
+                      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                      "sourceAnchor": "el-select"
+                    },
+                    {
+                      "selector": ".el-select__input",
+                      "generatedBy": "el-select"
+                    }
+                  ],
+                  "sourceContainsElementPlusControl": true
+                },
+                "rank": 1,
+                "selectionReason": "selected"
+              },
+              {
+                "path": "frontend/src/views/user/ResourcesView.vue",
+                "candidateType": "PAGE_ROUTE_COMPONENT",
+                "evidenceSources": [
+                  "P7_ROUTE_FALLBACK:/resources"
+                ],
+                "ownershipScore": 0,
+                "scopeScore": 15,
+                "riskScore": 1,
+                "score": 25,
+                "confidence": "LOW",
+                "ownershipTrace": {
+                  "sourcePath": "frontend/src/views/user/ResourcesView.vue",
+                  "componentName": "ResourcesView",
+                  "exists": true,
+                  "ownsLogicalElement": false,
+                  "ownershipEvidence": [],
+                  "sourceContainsElementPlusControl": false
+                },
+                "rank": 2,
+                "selectionReason": "lower ranked evidence"
+              }
+            ]
+          }
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 3,
+      "validatorCheckContexts": [
+        {
+          "contextId": "P6-ACCESSIBILITY-BASIC-5EEEED9B-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-5EEEED9B",
+          "findingFingerprint": "5eeeed9ba313a5c7",
+          "role": "OWNER",
+          "route": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "OWNER",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "ACCESSIBILITY"
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actual": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-4650-11",
+              "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-4650-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-4650-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/resources",
+              "role": "OWNER",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "actual": {
+                "control": {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-4650-11",
+                  "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": "",
+                  "componentHint": "FilterBar.vue",
+                  "failureReason": "NO_ASSOCIATED_LABEL"
+                },
+                "accessibility": {
+                  "missingControlNames": [
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-input__inner",
+                      "selector": "#el-id-4650-10",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    },
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-select__input",
+                      "selector": "#el-id-4650-11",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "validationFidelityPlan": {
+        "preferredFidelity": "EXACT_CHECK_REPLAY",
+        "fallbackFidelity": "APPROXIMATE_LOCAL_CHECK",
+        "keepPolicy": "EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE",
+        "postPatchEvidencePolicy": "FRESH_CURRENT_ATTEMPT_EVIDENCE_REQUIRED",
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "contextCount": 1
+      },
+      "requiredReplayChecks": [
+        "P6-ACCESSIBILITY-BASIC"
+      ],
+      "freshEvidenceCapturePlan": {
+        "mode": "CURRENT_RUNTIME_FRESH_BROWSER_EVIDENCE",
+        "required": true,
+        "contexts": [
+          {
+            "checkId": "P6-ACCESSIBILITY-BASIC",
+            "role": "OWNER",
+            "route": "/resources",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": ""
+          }
+        ],
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "failurePolicy": "DO_NOT_KEEP_AND_DO_NOT_FALL_BACK_TO_HISTORICAL_EVIDENCE"
+      },
+      "runtimeRefreshPlan": {
+        "requiredBeforeFreshReplay": true,
+        "strategy": "REBUILD_OR_REFRESH_CURRENT_CUSTOMER_RUNTIME_BEFORE_CAPTURE",
+        "assetIdentityFiles": [
+          "frontend/src/components/ui/FilterBar.vue"
+        ],
+        "staleBundleDetection": "VERIFY_CURRENT_ATTEMPT_PATCH_HASH_AND_ASSET_IDENTITY"
+      },
+      "assetFreshnessPlan": {
+        "required": true,
+        "strategy": "EVIDENCE_MUST_MATCH_REPAIR_GROUP_ATTEMPT_AND_CURRENT_PATCH_HASH",
+        "rejectStatuses": [
+          "BROWSER_UNAVAILABLE",
+          "CAPTURE_FAILED",
+          "CONTEXT_MISMATCH",
+          "FULL_FIDELITY_SAMPLE_REQUIRED",
+          "MISSING_BASE_URL",
+          "MISSING_ROLE_ACCOUNT",
+          "STALE_REPLAY_EVIDENCE",
+          "STALE_RUNTIME_BUNDLE"
+        ],
+        "baselineEvidenceUse": "CONTEXT_ONLY"
+      },
+      "snapshot": {
+        "frontend/src/components/ui/FilterBar.vue": {
+          "exists": true,
+          "hash": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+          "content": "<script setup lang=\"ts\">\nimport SearchInput from './SearchInput.vue'\nimport { t } from '../../locales'\nimport { term } from '../../config/terminology'\ndefineProps<{ search: string; category?: string }>()\ndefineEmits<{ 'update:search': [value: string]; 'update:category': [value: string]; apply: []; reset: [] }>()\n</script>\n<template>\n  <div class=\"filter-bar\">\n    <SearchInput :model-value=\"search\" @update:model-value=\"$emit('update:search', $event)\" @search=\"$emit('apply')\" />\n    <el-select :model-value=\"category\" :placeholder=\"term('category')\" clearable @update:model-value=\"$emit('update:category', String($event || ''))\">\n      <el-option :label=\"term('catalog')\" value=\"Equipment\" />\n      <el-option :label=\"t('admin.media')\" value=\"Venue\" />\n      <el-option :label=\"term('reservation')\" value=\"Service\" />\n    </el-select>\n    <el-button @click=\"$emit('reset')\">{{ t('actions.reset') }}</el-button>\n    <el-button type=\"primary\" @click=\"$emit('apply')\">{{ t('actions.apply') }}</el-button>\n  </div>\n</template>\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": "",
+      "targetOwnershipHypothesis": {
+        "logicalElements": [
+          "RESOURCES_FILTER_SELECT_INPUT"
+        ],
+        "componentHints": [
+          "FilterBar.vue"
+        ],
+        "selectors": [],
+        "selectedTarget": "frontend/src/components/ui/FilterBar.vue",
+        "selectedCandidateType": "DIRECT_COMPONENT_HINT",
+        "owningComponent": "FilterBar",
+        "owningSource": "frontend/src/components/ui/FilterBar.vue",
+        "ownershipEvidence": [
+          {
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "sourceAnchor": "el-select"
+          },
+          {
+            "selector": ".el-select__input",
+            "generatedBy": "el-select"
+          }
+        ],
+        "confidence": "HIGH",
+        "rankedTargetCandidates": [
+          {
+            "path": "frontend/src/components/ui/FilterBar.vue",
+            "candidateType": "DIRECT_COMPONENT_HINT",
+            "evidenceSources": [
+              "P6_COMPONENT_OR_SOURCE_HINT:FilterBar.vue"
+            ],
+            "ownershipScore": 40,
+            "scopeScore": 0,
+            "riskScore": 1,
+            "score": 95,
+            "confidence": "HIGH",
+            "ownershipTrace": {
+              "sourcePath": "frontend/src/components/ui/FilterBar.vue",
+              "componentName": "FilterBar",
+              "exists": true,
+              "ownsLogicalElement": true,
+              "ownershipEvidence": [
+                {
+                  "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                  "sourceAnchor": "el-select"
+                },
+                {
+                  "selector": ".el-select__input",
+                  "generatedBy": "el-select"
+                }
+              ],
+              "sourceContainsElementPlusControl": true
+            },
+            "rank": 1,
+            "selectionReason": "selected"
+          },
+          {
+            "path": "frontend/src/views/user/ResourcesView.vue",
+            "candidateType": "PAGE_ROUTE_COMPONENT",
+            "evidenceSources": [
+              "P7_ROUTE_FALLBACK:/resources"
+            ],
+            "ownershipScore": 0,
+            "scopeScore": 15,
+            "riskScore": 1,
+            "score": 25,
+            "confidence": "LOW",
+            "ownershipTrace": {
+              "sourcePath": "frontend/src/views/user/ResourcesView.vue",
+              "componentName": "ResourcesView",
+              "exists": true,
+              "ownsLogicalElement": false,
+              "ownershipEvidence": [],
+              "sourceContainsElementPlusControl": false
+            },
+            "rank": 2,
+            "selectionReason": "lower ranked evidence"
+          }
+        ]
+      }
+    },
+    {
+      "repairGroupId": "P6-RG-003",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-483D15D0"
+      ],
+      "targetFiles": [
+        "frontend/src/components/ui/FilterBar.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/components/ui/FilterBar.vue"
+      ],
+      "plannedActions": [
+        "Improve target page control accessibility without changing workflow semantics."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/components/ui/FilterBar.vue"
+        ],
+        "targetComponents": [
+          "FilterBar"
+        ],
+        "targetRoutes": [
+          "/resources"
+        ],
+        "targetRoles": [
+          "OWNER"
+        ],
+        "targetViewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "sharedComponentImpact": false,
+        "globalStyleImpact": false,
+        "riskLevel": "LOW"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-483D15D0-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-483D15D0",
+          "checkType": "ACCESSIBILITY",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actualBefore": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-4650-10",
+              "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-4650-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-4650-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-003-GUARD-resources",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/resources",
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": false
+      },
+      "repairStrategy": {
+        "repairClass": "LAYOUT_REPAIR",
+        "requiredEvidence": [
+          "DOM selector",
+          "computed geometry",
+          "rendered element ancestry",
+          "route",
+          "viewport"
+        ],
+        "rootCauseProcedure": "Map the failing rendered element to the Vue source or scoped CSS rule before changing layout.",
+        "preferredRepairTargets": [
+          "hinted source owner",
+          "logical control component",
+          "page component",
+          "scoped component class",
+          "small CSS rule"
+        ],
+        "forbiddenShortcutPatterns": [
+          "display:none",
+          "visibility:hidden",
+          "overflow:hidden masking",
+          "large fixed height",
+          "transform hack",
+          "!important proliferation"
+        ],
+        "validationProcedure": "Re-check target geometry and impacted sibling surfaces.",
+        "retryAdaptationRules": [
+          "switch selector after a rendered-path miss",
+          "switch file after wrong target evidence"
+        ]
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-003-H1",
+          "findingIds": [
+            "P6-ACCESSIBILITY-BASIC-483D15D0"
+          ],
+          "suspectedFiles": [
+            "frontend/src/components/ui/FilterBar.vue",
+            "frontend/src/views/user/ResourcesView.vue"
+          ],
+          "suspectedComponents": [
+            "ResourcesView",
+            "ResourceCard"
+          ],
+          "suspectedSelectors": [
+            ".resource-grid",
+            ".resource-card",
+            ".el-select__input",
+            ".media-box"
+          ],
+          "suspectedRuntimePath": "/resources",
+          "evidence": {
+            "routes": [
+              "/resources"
+            ],
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "domSelectors": [
+              ".resource-grid",
+              ".resource-card",
+              ".el-select__input",
+              ".media-box"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "ResourcesView",
+                "ResourceCard"
+              ],
+              "files": [
+                "frontend/src/views/user/ResourcesView.vue"
+              ],
+              "selectors": [
+                ".resource-grid",
+                ".resource-card",
+                ".el-select__input",
+                ".media-box"
+              ],
+              "runtimePath": "/resources"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .resource-grid, .resource-card on /resources, so the first repair should target the rendered source path rather than unrelated global markup.",
+          "targetOwnershipHypothesis": {
+            "logicalElements": [
+              "RESOURCES_SEARCH_TEXT_INPUT"
+            ],
+            "componentHints": [
+              "FilterBar.vue"
+            ],
+            "selectors": [],
+            "selectedTarget": "frontend/src/components/ui/FilterBar.vue",
+            "selectedCandidateType": "DIRECT_COMPONENT_HINT",
+            "owningComponent": "FilterBar",
+            "owningSource": "frontend/src/components/ui/FilterBar.vue",
+            "ownershipEvidence": [
+              {
+                "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                "sourceAnchor": "SearchInput/el-input"
+              },
+              {
+                "selector": ".el-select__input",
+                "generatedBy": "el-select"
+              }
+            ],
+            "confidence": "HIGH",
+            "rankedTargetCandidates": [
+              {
+                "path": "frontend/src/components/ui/FilterBar.vue",
+                "candidateType": "DIRECT_COMPONENT_HINT",
+                "evidenceSources": [
+                  "P6_COMPONENT_OR_SOURCE_HINT:FilterBar.vue"
+                ],
+                "ownershipScore": 40,
+                "scopeScore": 0,
+                "riskScore": 1,
+                "score": 95,
+                "confidence": "HIGH",
+                "ownershipTrace": {
+                  "sourcePath": "frontend/src/components/ui/FilterBar.vue",
+                  "componentName": "FilterBar",
+                  "exists": true,
+                  "ownsLogicalElement": true,
+                  "ownershipEvidence": [
+                    {
+                      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                      "sourceAnchor": "SearchInput/el-input"
+                    },
+                    {
+                      "selector": ".el-select__input",
+                      "generatedBy": "el-select"
+                    }
+                  ],
+                  "sourceContainsElementPlusControl": true
+                },
+                "rank": 1,
+                "selectionReason": "selected"
+              },
+              {
+                "path": "frontend/src/views/user/ResourcesView.vue",
+                "candidateType": "PAGE_ROUTE_COMPONENT",
+                "evidenceSources": [
+                  "P7_ROUTE_FALLBACK:/resources"
+                ],
+                "ownershipScore": 0,
+                "scopeScore": 15,
+                "riskScore": 1,
+                "score": 25,
+                "confidence": "LOW",
+                "ownershipTrace": {
+                  "sourcePath": "frontend/src/views/user/ResourcesView.vue",
+                  "componentName": "ResourcesView",
+                  "exists": true,
+                  "ownsLogicalElement": false,
+                  "ownershipEvidence": [],
+                  "sourceContainsElementPlusControl": false
+                },
+                "rank": 2,
+                "selectionReason": "lower ranked evidence"
+              }
+            ]
+          }
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 3,
+      "validatorCheckContexts": [
+        {
+          "contextId": "P6-ACCESSIBILITY-BASIC-483D15D0-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-483D15D0",
+          "findingFingerprint": "483d15d006a4b020",
+          "role": "OWNER",
+          "route": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "OWNER",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "ACCESSIBILITY"
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actual": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-4650-10",
+              "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-4650-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-4650-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/resources",
+              "role": "OWNER",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "actual": {
+                "control": {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-4650-10",
+                  "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": "",
+                  "componentHint": "FilterBar.vue",
+                  "failureReason": "NO_ASSOCIATED_LABEL"
+                },
+                "accessibility": {
+                  "missingControlNames": [
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-input__inner",
+                      "selector": "#el-id-4650-10",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    },
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-select__input",
+                      "selector": "#el-id-4650-11",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "validationFidelityPlan": {
+        "preferredFidelity": "EXACT_CHECK_REPLAY",
+        "fallbackFidelity": "APPROXIMATE_LOCAL_CHECK",
+        "keepPolicy": "EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE",
+        "postPatchEvidencePolicy": "FRESH_CURRENT_ATTEMPT_EVIDENCE_REQUIRED",
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "contextCount": 1
+      },
+      "requiredReplayChecks": [
+        "P6-ACCESSIBILITY-BASIC"
+      ],
+      "freshEvidenceCapturePlan": {
+        "mode": "CURRENT_RUNTIME_FRESH_BROWSER_EVIDENCE",
+        "required": true,
+        "contexts": [
+          {
+            "checkId": "P6-ACCESSIBILITY-BASIC",
+            "role": "OWNER",
+            "route": "/resources",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": ""
+          }
+        ],
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "failurePolicy": "DO_NOT_KEEP_AND_DO_NOT_FALL_BACK_TO_HISTORICAL_EVIDENCE"
+      },
+      "runtimeRefreshPlan": {
+        "requiredBeforeFreshReplay": true,
+        "strategy": "REBUILD_OR_REFRESH_CURRENT_CUSTOMER_RUNTIME_BEFORE_CAPTURE",
+        "assetIdentityFiles": [
+          "frontend/src/components/ui/FilterBar.vue"
+        ],
+        "staleBundleDetection": "VERIFY_CURRENT_ATTEMPT_PATCH_HASH_AND_ASSET_IDENTITY"
+      },
+      "assetFreshnessPlan": {
+        "required": true,
+        "strategy": "EVIDENCE_MUST_MATCH_REPAIR_GROUP_ATTEMPT_AND_CURRENT_PATCH_HASH",
+        "rejectStatuses": [
+          "BROWSER_UNAVAILABLE",
+          "CAPTURE_FAILED",
+          "CONTEXT_MISMATCH",
+          "FULL_FIDELITY_SAMPLE_REQUIRED",
+          "MISSING_BASE_URL",
+          "MISSING_ROLE_ACCOUNT",
+          "STALE_REPLAY_EVIDENCE",
+          "STALE_RUNTIME_BUNDLE"
+        ],
+        "baselineEvidenceUse": "CONTEXT_ONLY"
+      },
+      "snapshot": {
+        "frontend/src/components/ui/FilterBar.vue": {
+          "exists": true,
+          "hash": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+          "content": "<script setup lang=\"ts\">\nimport SearchInput from './SearchInput.vue'\nimport { t } from '../../locales'\nimport { term } from '../../config/terminology'\ndefineProps<{ search: string; category?: string }>()\ndefineEmits<{ 'update:search': [value: string]; 'update:category': [value: string]; apply: []; reset: [] }>()\n</script>\n<template>\n  <div class=\"filter-bar\">\n    <SearchInput :model-value=\"search\" @update:model-value=\"$emit('update:search', $event)\" @search=\"$emit('apply')\" />\n    <el-select :model-value=\"category\" :placeholder=\"term('category')\" clearable @update:model-value=\"$emit('update:category', String($event || ''))\">\n      <el-option :label=\"term('catalog')\" value=\"Equipment\" />\n      <el-option :label=\"t('admin.media')\" value=\"Venue\" />\n      <el-option :label=\"term('reservation')\" value=\"Service\" />\n    </el-select>\n    <el-button @click=\"$emit('reset')\">{{ t('actions.reset') }}</el-button>\n    <el-button type=\"primary\" @click=\"$emit('apply')\">{{ t('actions.apply') }}</el-button>\n  </div>\n</template>\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": "",
+      "targetOwnershipHypothesis": {
+        "logicalElements": [
+          "RESOURCES_SEARCH_TEXT_INPUT"
+        ],
+        "componentHints": [
+          "FilterBar.vue"
+        ],
+        "selectors": [],
+        "selectedTarget": "frontend/src/components/ui/FilterBar.vue",
+        "selectedCandidateType": "DIRECT_COMPONENT_HINT",
+        "owningComponent": "FilterBar",
+        "owningSource": "frontend/src/components/ui/FilterBar.vue",
+        "ownershipEvidence": [
+          {
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "sourceAnchor": "SearchInput/el-input"
+          },
+          {
+            "selector": ".el-select__input",
+            "generatedBy": "el-select"
+          }
+        ],
+        "confidence": "HIGH",
+        "rankedTargetCandidates": [
+          {
+            "path": "frontend/src/components/ui/FilterBar.vue",
+            "candidateType": "DIRECT_COMPONENT_HINT",
+            "evidenceSources": [
+              "P6_COMPONENT_OR_SOURCE_HINT:FilterBar.vue"
+            ],
+            "ownershipScore": 40,
+            "scopeScore": 0,
+            "riskScore": 1,
+            "score": 95,
+            "confidence": "HIGH",
+            "ownershipTrace": {
+              "sourcePath": "frontend/src/components/ui/FilterBar.vue",
+              "componentName": "FilterBar",
+              "exists": true,
+              "ownsLogicalElement": true,
+              "ownershipEvidence": [
+                {
+                  "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                  "sourceAnchor": "SearchInput/el-input"
+                },
+                {
+                  "selector": ".el-select__input",
+                  "generatedBy": "el-select"
+                }
+              ],
+              "sourceContainsElementPlusControl": true
+            },
+            "rank": 1,
+            "selectionReason": "selected"
+          },
+          {
+            "path": "frontend/src/views/user/ResourcesView.vue",
+            "candidateType": "PAGE_ROUTE_COMPONENT",
+            "evidenceSources": [
+              "P7_ROUTE_FALLBACK:/resources"
+            ],
+            "ownershipScore": 0,
+            "scopeScore": 15,
+            "riskScore": 1,
+            "score": 25,
+            "confidence": "LOW",
+            "ownershipTrace": {
+              "sourcePath": "frontend/src/views/user/ResourcesView.vue",
+              "componentName": "ResourcesView",
+              "exists": true,
+              "ownsLogicalElement": false,
+              "ownershipEvidence": [],
+              "sourceContainsElementPlusControl": false
+            },
+            "rank": 2,
+            "selectionReason": "lower ranked evidence"
+          }
+        ]
+      }
+    }
+  ]
+}

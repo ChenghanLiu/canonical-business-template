@@ -1,0 +1,247 @@
+{
+  "diagnosticMode": "READ_ONLY",
+  "runId": "pet-clinic-final-p7-v1.10-acceptance",
+  "frameworkSource": "/Users/liuchenghan/Desktop/canonical-business-template",
+  "customerTarget": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.10",
+  "artifactsInspected": [
+    "requirement-workflow/runs/pet-clinic-final-p7-v1.10-acceptance/p7-v1.10-final-acceptance/P7_V1_10_FINAL_END_TO_END_ACCEPTANCE_REPORT.md",
+    "requirement-workflow/runs/pet-clinic-final-p7-v1.10-acceptance/p7-v1.10-final-acceptance/p7-v1.10-final-acceptance-result.json",
+    "requirement-workflow/runs/pet-clinic-final-p7-v1.10-acceptance/p7-round-1/repair-result.json",
+    "requirement-workflow/runs/pet-clinic-final-p7-v1.10-acceptance/p7-round-2/repair-result.json",
+    "requirement-workflow/runs/pet-clinic-final-p7-v1.9-acceptance/element-plus-accessible-name-proof/element-plus-accessible-name-proof.json",
+    "requirement-workflow/runs/pet-clinic-final-p7-v1.9-acceptance/element-plus-accessible-name-proof/rendered-dom-capture.json",
+    "requirement-workflow/experiments/element-plus-accessible-name-proof/src/main.js",
+    "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.10/frontend/src/components/ui/SearchInput.vue",
+    "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.10/frontend/src/components/ui/FilterBar.vue",
+    "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.10/frontend/src/components/ui/EntityMediaEditor.vue"
+  ],
+  "modificationControls": {
+    "p7V110Modified": false,
+    "p6V11Modified": false,
+    "orchestratorV10Modified": false,
+    "customerFunctionalSourceChanges": 0,
+    "additionalRepairRoundsExecuted": 0,
+    "additionalFullOrchestratedAcceptanceRuns": 0
+  },
+  "acceptanceFacts": {
+    "p7Version": "1.10",
+    "repairRoundsExecuted": 2,
+    "domPropagationChecks": 6,
+    "domPropagationVerified": 0,
+    "domPropagationNotPropagated": 6,
+    "finalP5Status": "PASS",
+    "finalP6Status": "REPAIR_REQUIRED",
+    "finalP6Findings": 3,
+    "p8Invoked": false,
+    "frameworkChangesDuringAcceptance": 0,
+    "customerManualFunctionalPatches": 0,
+    "trackedStatuses": {
+      "ACCOUNT_PET_UPLOAD_INPUT": "STILL_OPEN",
+      "RESOURCES_SEARCH_TEXT_INPUT": "STILL_OPEN",
+      "RESOURCES_FILTER_SELECT_INPUT": "STILL_OPEN"
+    }
+  },
+  "environmentComparison": {
+    "proof": {
+      "vue": "3.5.41",
+      "elementPlus": "2.14.4",
+      "vite": "8.2.2",
+      "typescript": "5.9.3",
+      "vueTsc": "2.2.12 available in installed tree but not used by fixture script",
+      "compilerSfc": "3.5.41",
+      "scriptContract": "dev only",
+      "tsconfig": "none found in proof fixture"
+    },
+    "customer": {
+      "vue": "3.5.41",
+      "elementPlus": "2.14.4",
+      "vite": "8.2.2",
+      "typescript": "5.9.3",
+      "vueTsc": "2.2.12",
+      "compilerSfc": "3.5.41",
+      "scriptContract": "npm run build = vue-tsc --noEmit && vite build",
+      "tsconfig": {
+        "target": "ES2022",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "strict": true,
+        "isolatedModules": true,
+        "noEmit": true,
+        "lib": ["ES2022", "DOM", "DOM.Iterable"],
+        "skipLibCheck": true,
+        "types": ["vite/client"]
+      }
+    },
+    "classification": "DEPENDENCY_DIVERGENCE_RELEVANT",
+    "reason": "Runtime libraries are equivalent, but the isolated proof did not exercise the customer strict vue-tsc build contract that rejected the upload callback-ref patch."
+  },
+  "patches": [
+    {
+      "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+      "rounds": [1, 2],
+      "repairGroupId": "P6-RG-001",
+      "ownerFile": "frontend/src/components/ui/EntityMediaEditor.vue",
+      "beforeHash": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0",
+      "afterHash": "ec6933b05953739bdef35c680da7258457609ca08ce1561bbb51d7f6b5004d2b",
+      "strategyId": "ELEMENT_PLUS_UPLOAD_FILE_INPUT_ACCESSIBLE_NAME",
+      "sourceMechanic": "EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA",
+      "semanticPatchSignature": "27f7fb7db5dbf8e3381fb4a5d96eaaa747a1303aa0d59f35792550ceb7ea752d",
+      "sourcePatchHash": "fd238e9de62bb05db1f2f6a2a9eb438842ebae68a1d1e86db360d421772924a3",
+      "proofMatch": "SEMANTIC_MATCH",
+      "actualSourceDiffSummary": "Import nextTick/onUpdated; add scoped HTMLElement ref array and p7ApplyUploadAccessibleNames; wrap el-upload in div.p7-upload-accessible-scope with callback ref; set aria-label/data-p7-a11y-owner-scope on owned input.el-upload__input.",
+      "diagnosis": "Build failed before a valid customer bundle could be produced because the template ref callback could receive Element | ComponentPublicInstance | null while p7RegisterUploadScope accepted Element | null.",
+      "verdict": "TYPE_SYSTEM_INTEGRATION_GAP"
+    },
+    {
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "rounds": [1, 2],
+      "repairGroupId": "P6-RG-003",
+      "ownerFile": "frontend/src/components/ui/SearchInput.vue",
+      "beforeHash": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+      "afterHash": "e8016bf862394784331475ed33da7ba2d539963babf3dd9d9114b0baafa068fe",
+      "strategyId": "ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME",
+      "sourceMechanic": "SEARCHINPUT_WRAPPER_EXPLICIT_PROP",
+      "semanticPatchSignatureRound1": "c7141b7060a522130258d06240b34b8d6cb1bc21ad87720ad59a53852ee5f1df",
+      "semanticPatchSignatureRound2": "0073514576430fc6d52d31310ce620a09c3ef16adfff270b424495dc59f3ed07",
+      "sourcePatchHash": "34b110a3be276569a875aad99183c3b5411c95a9de125489c835c437c594b0ae",
+      "proofMatch": "SEMANTIC_MATCH",
+      "actualSourceDiffSummary": "Add ariaLabel?: string to SearchInput props and pass :aria-label=\"ariaLabel || 'Search resources'\" to the owned el-input.",
+      "propagationTrace": [
+        {"stage": "FilterBar call site", "sourceValuePresent": false, "notes": "No ariaLabel is passed by parent; patched child owns a fallback value."},
+        {"stage": "SearchInput props/template", "sourceValuePresent": true, "keyNames": ["ariaLabel", "aria-label"], "notes": "Prop exists and template fallback literal exists."},
+        {"stage": "compiled ElInput VNode props", "sourceValuePresent": true, "keyNames": ["aria-label"], "notes": "compiler-sfc output contains aria-label bound to ariaLabel || 'Search resources'."},
+        {"stage": "served runtime JS asset", "sourceValuePresent": false, "notes": "Browser served index-BOaW6a17.js, which does not contain Search resources."},
+        {"stage": "native input DOM", "sourceValuePresent": false, "notes": "P6 sample still saw input.el-input__inner with empty ariaLabel/accessibility fields."}
+      ],
+      "firstBreak": "source patch/build output -> served runtime JS asset",
+      "verdict": "RUNTIME_STALE_BUNDLE"
+    },
+    {
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "rounds": [1, 2],
+      "repairGroupId": "P6-RG-002",
+      "ownerFile": "frontend/src/components/ui/FilterBar.vue",
+      "beforeHash": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+      "afterHash": "1fb9873b8c7fd1c397ed49a19819181d3ac4f13dcebfafabb5c6a2d52a933862",
+      "strategyId": "ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME",
+      "sourceMechanic": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT",
+      "semanticPatchSignatureRound1": "48de2866b1b68ba2d0db8a78d733631d79714e392105c391285d51ecf4638777",
+      "semanticPatchSignatureRound2": "c61219550f169ee7cf1949c97545d5a0377db0e02509929cb1afa15a1095dea6",
+      "sourcePatchHash": "43a9b4e2c9bc9c535d2f6a2a0082a1254d1cc83ebce76e44d4eed8911a70ccb7",
+      "proofMatch": "EXACT_MATCH",
+      "actualSourceDiffSummary": "Add aria-label=\"Filter resources\" to the owned el-select in FilterBar.vue.",
+      "propagationTrace": [
+        {"stage": "FilterBar template source", "sourceValuePresent": true, "keyNames": ["aria-label"]},
+        {"stage": "compiled ElSelect VNode props", "sourceValuePresent": true, "keyNames": ["aria-label"]},
+        {"stage": "served runtime JS asset", "sourceValuePresent": false, "notes": "Browser served index-BOaW6a17.js; patched select build asset was not the active page asset."},
+        {"stage": "native input.el-select__input DOM", "sourceValuePresent": false, "notes": "P6 sample still saw empty ariaLabel/title/label fields."}
+      ],
+      "firstBreak": "source patch/build output -> served runtime JS asset",
+      "p6TargetContract": "P6_TARGET_CONFIRMED_CORRECT",
+      "verdict": "OTHER"
+    }
+  ],
+  "runtimeFreshness": {
+    "verdict": "STALE_RUNTIME_CONFIRMED",
+    "servedHtmlScript": "http://localhost:8094/assets/index-BOaW6a17.js",
+    "servedAssetHash": "d068ac1fb9d580bc5652c607f0e079024232e4785ea6c8430f8f26fba527a147",
+    "servedAssetBytes": 1411647,
+    "currentDistScript": "/assets/index-DQPeoKDV.js",
+    "currentDistHash": "57d8eed314d4407c976dad6c273e51140fb75a16fab5c10e492a318388493d54",
+    "currentDistBytes": 1411701,
+    "servedCurrentDistAssetResponse": {
+      "url": "http://localhost:8094/assets/index-DQPeoKDV.js",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 432,
+      "interpretation": "nginx fallback HTML, not the built JS asset"
+    },
+    "browserAssetIdentityInP6Rounds": [
+      "http://localhost:8094/assets/index-BOaW6a17.js"
+    ],
+    "stringEvidence": {
+      "servedIndexBO": {
+        "Search resources": 0,
+        "Filter resources": 0,
+        "p7UploadAccessibleScopes": 0,
+        "EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA": 0
+      },
+      "localDistIndexDQ": {
+        "Search resources": 1,
+        "Filter resources": 0,
+        "p7UploadAccessibleScopes": 0,
+        "EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA": 0
+      }
+    }
+  },
+  "proofValidityMatrix": [
+    {
+      "strategy": "EL_INPUT_ARIA_LABEL_ATTR / SEARCHINPUT_WRAPPER_EXPLICIT_PROP",
+      "proofTarget": "input.el-input__inner",
+      "customerP6Target": "input.el-input__inner",
+      "sameElementPlusMode": true,
+      "sameWrapperDepth": "partial: customer wrapper is SFC script setup; proof wrapper is render-function component",
+      "sameLifecycle": true,
+      "sameTypeContext": "partial",
+      "samePropForwarding": true,
+      "generalizable": true,
+      "note": "The source-to-VNode path is valid; observed failure came from stale runtime serving."
+    },
+    {
+      "strategy": "EL_SELECT_ARIA_LABEL_ATTR",
+      "proofTarget": "input.el-select__input",
+      "customerP6Target": "input.el-select__input",
+      "sameElementPlusMode": true,
+      "sameWrapperDepth": true,
+      "sameLifecycle": true,
+      "sameTypeContext": true,
+      "samePropForwarding": true,
+      "generalizable": true,
+      "note": "The proof target and P6 target are the same native input. Observed failure came from stale runtime serving."
+    },
+    {
+      "strategy": "EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA",
+      "proofTarget": "input[type=file].el-upload__input",
+      "customerP6Target": "input[type=file].el-upload__input",
+      "sameElementPlusMode": true,
+      "sameWrapperDepth": true,
+      "sameLifecycle": "partial: customer patch added SFC onMounted/onUpdated plus callback ref",
+      "sameTypeContext": false,
+      "samePropForwarding": "not applicable",
+      "generalizable": "partial",
+      "note": "The DOM mechanic is sound, but the proof was too narrow because it did not cover strict SFC template-ref callback typing."
+    }
+  ],
+  "targetMatches": {
+    "elInputProofTargetMatchesCustomerP6Target": "YES",
+    "elSelectProofTargetMatchesCustomerP6Target": "YES",
+    "elUploadProofTargetMatchesCustomerP6Target": "YES"
+  },
+  "rootCauses": {
+    "ACCOUNT_PET_UPLOAD_INPUT": "TYPE_SYSTEM_INTEGRATION_GAP",
+    "RESOURCES_SEARCH_TEXT_INPUT": "RUNTIME_STALE_BUNDLE",
+    "RESOURCES_FILTER_SELECT_INPUT": "RUNTIME_STALE_BUNDLE"
+  },
+  "globalRootCauseClassification": "MIXED",
+  "confidence": "HIGH",
+  "ownership": {
+    "ACCOUNT_PET_UPLOAD_INPUT": ["P7_PATCH_GENERATOR", "TYPE_INTEGRATION"],
+    "RESOURCES_SEARCH_TEXT_INPUT": ["P7_COMPONENT_API_MODEL", "OTHER: runtime bundle freshness validation"],
+    "RESOURCES_FILTER_SELECT_INPUT": ["OTHER: runtime bundle freshness validation"]
+  },
+  "architecturalAnswers": {
+    "strategySelectionWasPrimaryFailure": "NO",
+    "strategyIntegrationWasPrimaryFailure": "PARTIAL",
+    "isolatedProofTooNarrow": "PARTIAL",
+    "p6ObservedDifferentDomTargetThanProof": "NO",
+    "p6TargetContractImplicated": "PARTIAL"
+  },
+  "recommendedNextStep": {
+    "choice": "E",
+    "name": "MULTI_PART_HARDENING_REQUIRED",
+    "boundedScope": [
+      "Add type-aware integration for scoped upload callback refs in P7 patch generation.",
+      "Add runtime asset freshness verification to P7/P6 replay handoff so browser evidence must prove it loaded the patched bundle, not merely patched source hashes."
+    ]
+  }
+}

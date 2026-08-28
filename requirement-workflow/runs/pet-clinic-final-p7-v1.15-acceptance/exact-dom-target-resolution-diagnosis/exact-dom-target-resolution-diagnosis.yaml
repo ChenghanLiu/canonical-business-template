@@ -1,0 +1,513 @@
+diagnosticMode: READ_ONLY
+generatedAt: "2026-08-28T02:00:03Z"
+paths:
+  frameworkSource: "/Users/liuchenghan/Desktop/canonical-business-template"
+  customerRuntime: "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.15"
+  acceptanceRun: "requirement-workflow/runs/pet-clinic-final-p7-v1.15-acceptance"
+  outputDirectory: "requirement-workflow/runs/pet-clinic-final-p7-v1.15-acceptance/exact-dom-target-resolution-diagnosis"
+modificationStatus:
+  P7V115Modified: false
+  P6V11Modified: false
+  orchestratorV10Modified: false
+  customerFunctionalSourceChanges: 0
+  additionalRepairRoundsExecuted: 0
+  additionalFullAcceptanceRuns: 0
+requiredStatusLines:
+  Diagnostic Mode: READ_ONLY
+  P7 V1.15 Modified: NO
+  P6 V1.1 Modified: NO
+  Orchestrator V1.0 Modified: NO
+  Customer Functional Source Changes: 0
+  Additional Repair Rounds Executed: 0
+  Additional Full Acceptance Runs: 0
+  ACCOUNT_PET_UPLOAD_INPUT Control Status: RESOLVED
+  RESOURCES_SEARCH_TEXT_INPUT Control Status: STILL_OPEN
+  RESOURCES_FILTER_SELECT_INPUT Control Status: STILL_OPEN
+  V1.15 Final Transaction Consistency: CONSISTENT
+  Running Image Observation Failures: 0
+  Search Global Native Target Exists: YES
+  Search P7 Owned Root Resolved: YES
+  Search P7 Owned Root Runtime Type: HTMLElement
+  Search Native Target Is Descendant Of P7 Owned Root: YES
+  Search Target Present When Resolver Executes: YES
+  Search Target Selector Correct: YES
+  Search TARGET_NOT_FOUND Actual Subtype: TARGET_FIXED_OR_UNREPORTED_IN_FAILURE_ONLY_EVIDENCE_WHILE_SIBLING_CONTROL_STILL_FAILS
+  Search Proof Matches Real Component Shape: PARTIAL
+  Search Primary Root Cause: P7_VERIFIER_USES_FAILURE_ONLY_P6_EVIDENCE_AND_STALE_DYNAMIC_ID_CONTEXT_FOR_PER_TARGET_SUCCESS
+  Select Global Native Target Exists: YES
+  Select P7 Owned Root Resolved: YES
+  Select P7 Owned Root Runtime Type: HTMLElement
+  Select Native Target Is Descendant Of P7 Owned Root: YES
+  Select Target Present When Resolver Executes: YES
+  Select Target Selector Correct: YES
+  Select TARGET_NOT_FOUND Actual Subtype: TARGET_FIXED_OR_UNREPORTED_IN_FAILURE_ONLY_EVIDENCE_WHILE_SIBLING_CONTROL_STILL_FAILS
+  Select Proof Matches Real Component Shape: PARTIAL
+  Select Primary Root Cause: P7_VERIFIER_USES_FAILURE_ONLY_P6_EVIDENCE_AND_STALE_DYNAMIC_ID_CONTEXT_FOR_PER_TARGET_SUCCESS
+  P7 TARGET_NOT_FOUND Distinguishes Root-Missing From Target-Missing: NO
+  Upload Success Root Resolution Mechanism Differs From Search/Select: PARTIAL
+  Shared Bounded Fix Possible: YES
+  Global Root Cause Classification: P7_EXACT_DOM_TARGET_VERIFICATION_EVIDENCE_GRANULARITY_GAP
+  Search Architectural Owner: P7_TARGET_RESOLUTION_AND_P6_EVIDENCE_CONTRACT
+  Select Architectural Owner: P7_TARGET_RESOLUTION_AND_P6_EVIDENCE_CONTRACT
+  Recommended Next Action: B
+summary:
+  verdict: "V1.15 exact-DOM customer patches for search/select are plausibly valid, but P7 cannot prove them because P6 live samples only include missing controls. When one target is repaired independently, the replay still fails on the sibling and the repaired target is absent from missingControlNames, so verify_dom_target_propagation reports TARGET_NOT_FOUND."
+  hardStop: "Do not perform more customer repair rounds until P7 can distinguish target fixed/not reported from root missing, target missing, stale selector, and sibling-only failure."
+acceptance:
+  overallStatus: null
+  finalP5Status: PASS
+  finalP6Status: REPAIR_REQUIRED
+  finalTransactionConsistency: CONSISTENT
+  repairRoundsExecutedByAcceptance: 2
+  diagnosticAdditionalRepairRounds: 0
+runtimeDomProbe:
+  resourcesUrl: "http://localhost:8094/resources"
+  observedAt: "2026-08-28T02:00:03Z"
+  globalSearchTarget:
+    exists: true
+    selectorObserved: "#el-id-7150-5"
+    className: "el-input__inner"
+    placeholder: Search
+    ariaLabel: ""
+  globalSelectTarget:
+    exists: true
+    selectorObserved: "#el-id-7150-6"
+    className: "el-select__input"
+    role: combobox
+    ariaLabel: ""
+  filterBarRoot:
+    exists: true
+    runtimeType: HTMLElement
+    containsSearchTarget: true
+    containsSelectTarget: true
+  componentRootApproximation:
+    search:
+      selector: ".filter-bar .el-input"
+      runtimeType: HTMLElement
+      containsTarget: true
+    select:
+      selector: ".filter-bar .el-select"
+      runtimeType: HTMLElement
+      containsTarget: true
+  p7ExactDomScopesInFinalRolledBackRuntime: 0
+  elementPlusIdVolatilityEvidence:
+    - "#el-id-1552-10/#el-id-1552-11 from P6 round 0"
+    - "#el-id-2578-10/#el-id-2578-11 from P6 round 1"
+    - "#el-id-1177-10/#el-id-1177-11 from final P6"
+    - "#el-id-7150-5/#el-id-7150-6 from current read-only browser probe"
+p7DomTargetPropagationChecks:
+  round1:
+    -
+      path: "/groupResults[0]/attemptHistory[0]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-52BC0EB3-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-52BC0EB3"
+      logicalElement: RESOURCES_FILTER_SELECT_INPUT
+      expectedSelector: "#el-id-1552-11"
+      className: "el-select__input"
+      route: /resources
+      role: OWNER
+      replayStatus: FAIL
+      domTargetPropagationStatus: TARGET_NOT_FOUND
+      notes: expected target selector was not found in replay accessibility evidence
+      actualDomTarget: null
+    -
+      path: "/groupResults[0]/attemptHistory[1]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-52BC0EB3-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-52BC0EB3"
+      logicalElement: RESOURCES_FILTER_SELECT_INPUT
+      expectedSelector: "#el-id-1552-11"
+      className: "el-select__input"
+      route: /resources
+      role: OWNER
+      replayStatus: FAIL
+      domTargetPropagationStatus: TARGET_NOT_FOUND
+      notes: expected target selector was not found in replay accessibility evidence
+      actualDomTarget: null
+    -
+      path: "/groupResults[0]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-52BC0EB3-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-52BC0EB3"
+      logicalElement: RESOURCES_FILTER_SELECT_INPUT
+      expectedSelector: "#el-id-1552-11"
+      className: "el-select__input"
+      route: /resources
+      role: OWNER
+      replayStatus: FAIL
+      domTargetPropagationStatus: TARGET_NOT_FOUND
+      notes: expected target selector was not found in replay accessibility evidence
+      actualDomTarget: null
+    -
+      path: "/groupResults[1]/attemptHistory[0]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-D9E0FFB6-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-D9E0FFB6"
+      logicalElement: RESOURCES_SEARCH_TEXT_INPUT
+      expectedSelector: "#el-id-1552-10"
+      className: "el-input__inner"
+      route: /resources
+      role: OWNER
+      replayStatus: FAIL
+      domTargetPropagationStatus: TARGET_NOT_FOUND
+      notes: expected target selector was not found in replay accessibility evidence
+      actualDomTarget: null
+    -
+      path: "/groupResults[1]/attemptHistory[1]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-D9E0FFB6-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-D9E0FFB6"
+      logicalElement: RESOURCES_SEARCH_TEXT_INPUT
+      expectedSelector: "#el-id-1552-10"
+      className: "el-input__inner"
+      route: /resources
+      role: OWNER
+      replayStatus: FAIL
+      domTargetPropagationStatus: TARGET_NOT_FOUND
+      notes: expected target selector was not found in replay accessibility evidence
+      actualDomTarget: null
+    -
+      path: "/groupResults[1]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-D9E0FFB6-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-D9E0FFB6"
+      logicalElement: RESOURCES_SEARCH_TEXT_INPUT
+      expectedSelector: "#el-id-1552-10"
+      className: "el-input__inner"
+      route: /resources
+      role: OWNER
+      replayStatus: FAIL
+      domTargetPropagationStatus: TARGET_NOT_FOUND
+      notes: expected target selector was not found in replay accessibility evidence
+      actualDomTarget: null
+  round2:
+    -
+      path: "/groupResults[0]/attemptHistory[0]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-854982B3-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-854982B3"
+      logicalElement: ACCOUNT_PET_UPLOAD_INPUT
+      expectedSelector: "input.el-upload__input[type=file]"
+      className: "el-upload__input"
+      route: /account
+      role: OWNER
+      replayStatus: PASS
+      domTargetPropagationStatus: VERIFIED
+      notes: P6 replay passed and the target no longer appears in missingControlNames
+      actualDomTarget:
+        selector: "input.el-upload__input[type=file]"
+        logicalElement: ACCOUNT_PET_UPLOAD_INPUT
+    -
+      path: "/groupResults[0]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-854982B3-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-854982B3"
+      logicalElement: ACCOUNT_PET_UPLOAD_INPUT
+      expectedSelector: "input.el-upload__input[type=file]"
+      className: "el-upload__input"
+      route: /account
+      role: OWNER
+      replayStatus: PASS
+      domTargetPropagationStatus: VERIFIED
+      notes: P6 replay passed and the target no longer appears in missingControlNames
+      actualDomTarget:
+        selector: "input.el-upload__input[type=file]"
+        logicalElement: ACCOUNT_PET_UPLOAD_INPUT
+    -
+      path: "/groupResults[1]/attemptHistory[0]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-937E1856-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-937E1856"
+      logicalElement: RESOURCES_FILTER_SELECT_INPUT
+      expectedSelector: "#el-id-2578-11"
+      className: "el-select__input"
+      route: /resources
+      role: OWNER
+      replayStatus: FAIL
+      domTargetPropagationStatus: TARGET_NOT_FOUND
+      notes: expected target selector was not found in replay accessibility evidence
+      actualDomTarget: null
+    -
+      path: "/groupResults[1]/attemptHistory[1]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-937E1856-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-937E1856"
+      logicalElement: RESOURCES_FILTER_SELECT_INPUT
+      expectedSelector: "#el-id-2578-11"
+      className: "el-select__input"
+      route: /resources
+      role: OWNER
+      replayStatus: FAIL
+      domTargetPropagationStatus: TARGET_NOT_FOUND
+      notes: expected target selector was not found in replay accessibility evidence
+      actualDomTarget: null
+    -
+      path: "/groupResults[1]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-937E1856-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-937E1856"
+      logicalElement: RESOURCES_FILTER_SELECT_INPUT
+      expectedSelector: "#el-id-2578-11"
+      className: "el-select__input"
+      route: /resources
+      role: OWNER
+      replayStatus: FAIL
+      domTargetPropagationStatus: TARGET_NOT_FOUND
+      notes: expected target selector was not found in replay accessibility evidence
+      actualDomTarget: null
+    -
+      path: "/groupResults[2]/attemptHistory[0]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-64315AD9-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-64315AD9"
+      logicalElement: RESOURCES_SEARCH_TEXT_INPUT
+      expectedSelector: "#el-id-2578-10"
+      className: "el-input__inner"
+      route: /resources
+      role: OWNER
+      replayStatus: FAIL
+      domTargetPropagationStatus: TARGET_NOT_FOUND
+      notes: expected target selector was not found in replay accessibility evidence
+      actualDomTarget: null
+    -
+      path: "/groupResults[2]/attemptHistory[1]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-64315AD9-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-64315AD9"
+      logicalElement: RESOURCES_SEARCH_TEXT_INPUT
+      expectedSelector: "#el-id-2578-10"
+      className: "el-input__inner"
+      route: /resources
+      role: OWNER
+      replayStatus: FAIL
+      domTargetPropagationStatus: TARGET_NOT_FOUND
+      notes: expected target selector was not found in replay accessibility evidence
+      actualDomTarget: null
+    -
+      path: "/groupResults[2]/validatorReplayChecks[0]"
+      contextId: "P6-ACCESSIBILITY-BASIC-64315AD9-CHECK-1"
+      sourceFindingId: "P6-ACCESSIBILITY-BASIC-64315AD9"
+      logicalElement: RESOURCES_SEARCH_TEXT_INPUT
+      expectedSelector: "#el-id-2578-10"
+      className: "el-input__inner"
+      route: /resources
+      role: OWNER
+      replayStatus: FAIL
+      domTargetPropagationStatus: TARGET_NOT_FOUND
+      notes: expected target selector was not found in replay accessibility evidence
+      actualDomTarget: null
+p7LiveBrowserMissingControlSamples:
+  -
+    sample: "p7-round-1/live-browser-samples/P6-RG-001/P6-RG-001-attempt-1-0f1fd6b6108b/P6-RG-001-P6-RG-001-attempt-1-0f1fd6b6108b-d5306bb9d1eed28c-sample.json"
+    missingControlNames:
+      -
+        selector: "#el-id-8726-10"
+        className: "el-input__inner"
+        type: text
+        role: null
+        accessibleName: ""
+        ariaLabel: ""
+        logicalElement: null
+  -
+    sample: "p7-round-1/live-browser-samples/P6-RG-001/P6-RG-001-attempt-2-0f1fd6b6108b/P6-RG-001-P6-RG-001-attempt-2-0f1fd6b6108b-74a2983e488bc8bb-sample.json"
+    missingControlNames:
+      -
+        selector: "#el-id-6844-10"
+        className: "el-input__inner"
+        type: text
+        role: null
+        accessibleName: ""
+        ariaLabel: ""
+        logicalElement: null
+  -
+    sample: "p7-round-1/live-browser-samples/P6-RG-002/P6-RG-002-attempt-1-369b2854dc78/P6-RG-002-P6-RG-002-attempt-1-369b2854dc78-7ead3fc5da7cae89-sample.json"
+    missingControlNames:
+      -
+        selector: "#el-id-4649-11"
+        className: "el-select__input"
+        type: text
+        role: null
+        accessibleName: ""
+        ariaLabel: ""
+        logicalElement: null
+  -
+    sample: "p7-round-1/live-browser-samples/P6-RG-002/P6-RG-002-attempt-2-369b2854dc78/P6-RG-002-P6-RG-002-attempt-2-369b2854dc78-2ae7273ae69e7f10-sample.json"
+    missingControlNames:
+      -
+        selector: "#el-id-7819-11"
+        className: "el-select__input"
+        type: text
+        role: null
+        accessibleName: ""
+        ariaLabel: ""
+        logicalElement: null
+  -
+    sample: "p7-round-2/live-browser-samples/P6-RG-002/P6-RG-002-attempt-1-0f1fd6b6108b/P6-RG-002-P6-RG-002-attempt-1-0f1fd6b6108b-8924274233ced875-sample.json"
+    missingControlNames:
+      -
+        selector: "#el-id-4174-10"
+        className: "el-input__inner"
+        type: text
+        role: null
+        accessibleName: ""
+        ariaLabel: ""
+        logicalElement: null
+  -
+    sample: "p7-round-2/live-browser-samples/P6-RG-002/P6-RG-002-attempt-2-0f1fd6b6108b/P6-RG-002-P6-RG-002-attempt-2-0f1fd6b6108b-439daf248cd1b481-sample.json"
+    missingControlNames:
+      -
+        selector: "#el-id-6606-10"
+        className: "el-input__inner"
+        type: text
+        role: null
+        accessibleName: ""
+        ariaLabel: ""
+        logicalElement: null
+  -
+    sample: "p7-round-2/live-browser-samples/P6-RG-003/P6-RG-003-attempt-1-369b2854dc78/P6-RG-003-P6-RG-003-attempt-1-369b2854dc78-d9f6c31afbfbff8b-sample.json"
+    missingControlNames:
+      -
+        selector: "#el-id-6448-11"
+        className: "el-select__input"
+        type: text
+        role: null
+        accessibleName: ""
+        ariaLabel: ""
+        logicalElement: null
+  -
+    sample: "p7-round-2/live-browser-samples/P6-RG-003/P6-RG-003-attempt-2-369b2854dc78/P6-RG-003-P6-RG-003-attempt-2-369b2854dc78-7f34e444349db6c4-sample.json"
+    missingControlNames:
+      -
+        selector: "#el-id-4887-11"
+        className: "el-select__input"
+        type: text
+        role: null
+        accessibleName: ""
+        ariaLabel: ""
+        logicalElement: null
+sourceEvidence:
+  SearchInput.vue:
+    path: "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.15/frontend/src/components/ui/SearchInput.vue"
+    lines: "1-8"
+    evidence: "Single el-input component exposes Element Plus internal input.el-input__inner at runtime."
+  FilterBar.vue:
+    path: "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.15/frontend/src/components/ui/FilterBar.vue"
+    lines: "9-15"
+    evidence: "SearchInput and el-select are sibling controls under .filter-bar."
+  EntityMediaEditor.vue:
+    path: "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.15/frontend/src/components/ui/EntityMediaEditor.vue"
+    lines: "104-131,146-160"
+    evidence: "Committed upload fix uses a scoped native wrapper and querySelector for input[type=file].el-upload__input."
+  repair_agent.py:
+    path: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/repair/repair_agent.py"
+    lines: "2654-2775"
+    evidence: Target matching uses selector/class fallbacks; TARGET_NOT_FOUND is returned when expected target is absent from failure evidence and replay status is not PASS.
+answersTo30HardGates:
+  -
+    id: 1
+    question: "Was P7 V1.15 modified?"
+    answer: NO
+  -
+    id: 2
+    question: "Was P6 V1.1 modified?"
+    answer: NO
+  -
+    id: 3
+    question: "Was orchestrator V1.0 modified?"
+    answer: NO
+  -
+    id: 4
+    question: "Were customer functional source changes made by this diagnostic?"
+    answer: 0
+  -
+    id: 5
+    question: "Were additional repair rounds executed?"
+    answer: 0
+  -
+    id: 6
+    question: "Were additional full acceptance runs executed?"
+    answer: 0
+  -
+    id: 7
+    question: "Is upload still resolved?"
+    answer: YES
+  -
+    id: 8
+    question: "Is search still open?"
+    answer: YES
+  -
+    id: 9
+    question: "Is select still open?"
+    answer: YES
+  -
+    id: 10
+    question: "Is transaction consistency preserved?"
+    answer: "YES, CONSISTENT"
+  -
+    id: 11
+    question: "Were running image observations failing?"
+    answer: "NO, 0 failures"
+  -
+    id: 12
+    question: "Does global search native target exist?"
+    answer: YES
+  -
+    id: 13
+    question: "Does global select native target exist?"
+    answer: YES
+  -
+    id: 14
+    question: "Is search root resolution plausible?"
+    answer: "YES, generated root is native HTMLElement wrapper; current component root also contains target."
+  -
+    id: 15
+    question: "Is select root resolution plausible?"
+    answer: "YES, generated root is native HTMLElement wrapper; current component root also contains target."
+  -
+    id: 16
+    question: "Are targets descendants of owned roots?"
+    answer: YES for both by component structure and DOM probe.
+  -
+    id: 17
+    question: "Are selectors correct?"
+    answer: YES semantically by class; dynamic id selectors are unstable.
+  -
+    id: 18
+    question: "Were targets present when resolver executes?"
+    answer: YES by live sample sibling pattern and DOM shape; the repaired target disappears from missingControlNames while the sibling remains.
+  -
+    id: 19
+    question: "What is search TARGET_NOT_FOUND subtype?"
+    answer: TARGET_FIXED_OR_UNREPORTED_IN_FAILURE_ONLY_EVIDENCE_WHILE_SIBLING_CONTROL_STILL_FAILS
+  -
+    id: 20
+    question: "What is select TARGET_NOT_FOUND subtype?"
+    answer: TARGET_FIXED_OR_UNREPORTED_IN_FAILURE_ONLY_EVIDENCE_WHILE_SIBLING_CONTROL_STILL_FAILS
+  -
+    id: 21
+    question: "Does P7 distinguish root-missing from target-missing?"
+    answer: NO
+  -
+    id: 22
+    question: "Does upload resolution differ?"
+    answer: "PARTIAL: upload got a full replay PASS, while search/select had sibling-only failure evidence."
+  -
+    id: 23
+    question: "Does proof match real component shape?"
+    answer: "PARTIAL: same scoped query idea and selectors; proof has richer lifecycle hooks than generated search/select patch."
+  -
+    id: 24
+    question: "Are stale IDs involved?"
+    answer: "YES, Element Plus generated ids vary across captures."
+  -
+    id: 25
+    question: "Is P6 evidence complete enough for per-target success?"
+    answer: "NO, samples expose missingControlNames only for these captures."
+  -
+    id: 26
+    question: "Is this a customer runtime incompleteness finding?"
+    answer: INCONCLUSIVE/UNPROVEN; evidence favors validator evidence granularity gap.
+  -
+    id: 27
+    question: "Is this a validator false positive?"
+    answer: "PARTIAL: hard TARGET_NOT_FOUND overstates what the evidence proves."
+  -
+    id: 28
+    question: "Is a shared bounded fix possible?"
+    answer: YES
+  -
+    id: 29
+    question: "Who owns next fix?"
+    answer: "P7 target-resolution/P6 evidence contract, not customer business code."
+  -
+    id: 30
+    question: "Recommended next action?"
+    answer: B

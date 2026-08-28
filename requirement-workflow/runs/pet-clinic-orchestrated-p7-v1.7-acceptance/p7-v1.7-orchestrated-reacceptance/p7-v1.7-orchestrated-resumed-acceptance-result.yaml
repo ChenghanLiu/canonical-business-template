@@ -1,0 +1,86 @@
+{
+  "runId": "pet-clinic-orchestrated-p7-v1.7-acceptance",
+  "existingBlockedRunResumed": true,
+  "newEndToEndRunStarted": false,
+  "p1ReexecutedDuringResume": false,
+  "p2ReexecutedDuringResume": false,
+  "p3ReexecutedDuringResume": false,
+  "p4ReexecutedDuringResume": false,
+  "p5ReexecutedDuringResume": false,
+  "p6ReexecutedDuringResume": true,
+  "p7V17InvokedAfterResume": true,
+  "repairRoundsExecutedAfterResume": 2,
+  "p8InvokedAfterResume": false,
+  "finalWorkflowStatusAfterResume": "REPAIR_REQUIRED",
+  "finalWorkflowReason": "Repair budget exhausted before convergence.",
+  "p6BrowserLaunchStability": {
+    "originalCollectorFailures": 6,
+    "originalPages": 0,
+    "originalFailure": "DevToolsActivePort was not created",
+    "originalTimeoutStage": "browserLaunch",
+    "diagnosisSuccessfulSamples": 6,
+    "diagnosisFailedSamples": 0,
+    "diagnosisBrowserLaunchFailures": 0,
+    "ownedOrphanAutomationChromeProcessesAfterTest": 0,
+    "resumedP6CollectorFailuresByRound": {
+      "round0": 0,
+      "round1": 0,
+      "round2": 0
+    }
+  },
+  "phaseStatusesAfterResume": {
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "PASS",
+    "P4": "PASS",
+    "P5-round-0": "PASS",
+    "P6-round-0": "REPAIR_REQUIRED",
+    "P7-round-1": "PARTIAL",
+    "P5-round-1": "PASS",
+    "P6-round-1": "REPAIR_REQUIRED",
+    "P7-round-2": "PARTIAL",
+    "P5-round-2": "PASS",
+    "P6-round-2": "REPAIR_REQUIRED"
+  },
+  "p7RoundResults": {
+    "round1": {
+      "status": "PARTIAL",
+      "groupsAttempted": 3,
+      "groupsRepaired": 0,
+      "groupsRolledBackIneffective": 3,
+      "repairAttemptsTotal": 6,
+      "frameworkChangesByP7": 0,
+      "upstreamArtifactChangesByP7": 0,
+      "manualBypassCount": 0,
+      "giantFallbackCount": 0,
+      "liveBrowserSampleCollectorFailures": 0,
+      "customerFilesChanged": 0
+    },
+    "round2": {
+      "status": "PARTIAL",
+      "groupsAttempted": 3,
+      "groupsRepaired": 0,
+      "groupsRolledBackIneffective": 3,
+      "repairAttemptsTotal": 6,
+      "frameworkChangesByP7": 0,
+      "upstreamArtifactChangesByP7": 0,
+      "manualBypassCount": 0,
+      "giantFallbackCount": 0,
+      "liveBrowserSampleCollectorFailures": 0,
+      "customerFilesChanged": 0
+    }
+  },
+  "finalP5Status": "PASS",
+  "finalP6Status": "REPAIR_REQUIRED",
+  "remainingFindingCount": 3,
+  "remainingFindings": [
+    "ACCESSIBLE_NAME|/account|AccountCenterView.vue|ACCOUNT_PET_UPLOAD_INPUT",
+    "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+    "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT"
+  ],
+  "manualBypassCount": 0,
+  "giantFallbackCount": 0,
+  "p8Status": "NOT_RUN",
+  "workflowResumable": true,
+  "verdict": "P7 V1.7 ORCHESTRATED RESUMED ACCEPTANCE FAILED"
+}

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "phase": "P7",
+  "p7Version": "1.13",
+  "createdAt": "2026-08-27T20:22:21Z",
+  "customerReference": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.12",
+  "v12Diagnosis": {
+    "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-final-p7-v1.12-acceptance/runtime-deployment-path-diagnosis/",
+    "primaryRootCause": "MULTIPLE_DEPLOYMENT_PATH_ERRORS",
+    "secondaryRootCauses": [
+      "DIST_NOT_INCLUDED_IN_IMAGE",
+      "DOCKER_BUILD_CACHE_STALE"
+    ],
+    "firstDivergenceStage": "DIST_TO_IMAGE",
+    "localDistEntry": "/assets/index-HIKwe_ZQ.js",
+    "containerHttpBrowserEntry": "/assets/index-BOaW6a17.js",
+    "v12DriftDetection": "CORRECT_TRUE_POSITIVE_FOR_V12_MODEL_FALSE_AUTHORITY_FOR_DOCKER_INTERNAL_BUILD"
+  },
+  "deploymentBuildMode": {
+    "mode": "DOCKER_INTERNAL_BUILD",
+    "frontendBuildOccursInsideDocker": true,
+    "frontendImageCopiesDockerBuiltDist": true,
+    "frontendImageCopiesHostDist": false,
+    "hostDistExcludedFromDockerContext": true,
+    "hostDistIsDeploymentAuthority": false
+  },
+  "hostBuildRole": "DIAGNOSTIC_ONLY when Docker builds dist inside frontend image",
+  "sourceIdentityModel": "P7 still hashes repaired CUSTOMER_CODE source paths for transaction source restore checks.",
+  "dockerBuildInputIdentityModel": {
+    "strategy": "DOCKER_BUILD_CONTEXT_SOURCE_HASH",
+    "excludes": [
+      "frontend/node_modules",
+      "frontend/dist",
+      "frontend/.git",
+      "frontend/.dockerignore patterns"
+    ],
+    "referenceCustomerBuildInputHash": "eb70234fd365f98e8464b5dd999ee40cf799664dbe677b6766284bb971f0bc1e",
+    "referenceCustomerBuildInputFileCount": 128
+  },
+  "dockerCacheAnalysis": {
+    "hostDistChangesInvalidateDockerImage": false,
+    "sourceContextChangesInvalidateDockerCopyLayer": true,
+    "v12Problem": "P7 compared host frontend/dist to nginx-served bundle even though host dist is excluded and not copied into the image.",
+    "v13Policy": "Do not compare host dist as deployed authority in DOCKER_INTERNAL_BUILD mode."
+  },
+  "cacheInvalidationMechanism": {
+    "randomTimestampCacheBusting": false,
+    "globalNoCache": false,
+    "permanentNoCacheDeployment": false,
+    "mechanism": "Docker content-addressed build-context cache keys; optional inert CANONICAL_FRONTEND_BUILD_INPUT_ID build arg only if future Dockerfile declares it.",
+    "referenceCustomerInertBuildArgPresent": false
+  },
+  "buildProvenanceModel": {
+    "strategy": "DOCKER_BUILD_INPUT_HASH_AND_RUNTIME_IMAGE",
+    "refreshRecordsBuildInputHash": true,
+    "refreshRecordsIntendedImageId": true,
+    "functionalViteArgsNotRepurposedForProvenance": true
+  },
+  "imageIdentityModel": "docker compose images -q frontend after bounded build is recorded as intendedImageId.",
+  "containerIdentityModel": "docker compose ps -q frontend plus docker inspect labels/image identify the running frontend container.",
+  "servedIdentityModel": "HTTP root index and entry JS asset are fetched with no-cache headers and hashed.",
+  "browserIdentityModel": "Fresh P6 BrowserSample asset scripts must match served HTTP entry scripts; skip-validation fixtures short-circuit only in test mode.",
+  "transactionConsistencyModel": "DOCKER_INTERNAL_BUILD consistency is source restored plus container filesystem assets matching HTTP served assets and browser loaded served asset; host dist mismatch alone is not drift.",
+  "v12RegressionFixture": {
+    "unitTestsAdded": [
+      "test_v113_detects_docker_internal_build_mode_and_dist_exclusion",
+      "test_v113_docker_internal_runtime_ignores_host_dist_when_container_http_browser_match",
+      "test_v113_docker_internal_detects_container_http_and_browser_drift",
+      "test_v113_docker_internal_provenance_and_running_image_mismatch_fail_closed",
+      "test_v113_runtime_refresh_uses_deterministic_arg_only_when_inert_contract_exists"
+    ],
+    "hostDistMismatchCase": "host /assets/index-HOST.js may differ while container/http/browser /assets/index-DOCKER.js match and freshness is FRESH."
+  },
+  "boundedDockerSmoke": {
+    "status": "PASS",
+    "fixture": "temporary p7-v113-docker-smoke-* project outside repository",
+    "firstAsset": "/assets/index-9d8940c2.js",
+    "secondAsset": "/assets/index-33263b04.js",
+    "assetChangedAfterSourceChange": true,
+    "distExcludedByDockerignore": true,
+    "noCacheUsed": false,
+    "randomTimestampUsed": false,
+    "cleanup": "docker compose down -v --rmi local completed"
+  },
+  "preservedSafety": {
+    "p6AccessibilitySemanticsChanged": false,
+    "elementPlusRepairStrategySemanticsChanged": false,
+    "orchestratorChanged": false,
+    "p1ToP6Changed": false,
+    "p8Changed": false,
+    "manualBypass": 0,
+    "giantBespokeImplementationPromptFallbackCount": 0
+  },
+  "customerMutationCheck": {
+    "referenceCustomerFunctionalSourceBeforeHashList": "/tmp/pet-clinic-final-p7-v1.12-functional-before.sha256",
+    "afterVerification": "reference customer functional source unchanged",
+    "customerFunctionalSourceMutatedByHardening": false,
+    "referenceCustomerFunctionalSourceAfterHashList": "/tmp/pet-clinic-final-p7-v1.12-functional-after.sha256",
+    "beforeAfterHashListSha256": "c497a953db6688fc4680e4d00f6c4f2608bdae1b06c5e524d7b06a42634403ec"
+  },
+  "validation": {
+    "p7FocusedTests": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest requirement-workflow/repair/tests/test_repair_agent.py -> 60 tests OK",
+    "p6CompatibilityTests": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest requirement-workflow/visual-validator/tests/test_visual_qa_agent.py -> 36 tests OK",
+    "orchestratorCompatibilityTests": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest requirement-workflow/orchestrator/tests/test_workflow_orchestrator.py -> 14 tests OK",
+    "pyCompile": "repair_agent.py, repair tests, visual_qa_agent.py, workflow_orchestrator.py -> OK",
+    "fullAcceptanceRunExecuted": false,
+    "additionalRepairRoundExecuted": false
+  }
+}

@@ -1,0 +1,114 @@
+diagnosticMode: READ_ONLY
+runId: pet-clinic-final-p7-v1.10-acceptance
+frameworkSource: /Users/liuchenghan/Desktop/canonical-business-template
+customerTarget: /Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.10
+modificationControls:
+  p7V110Modified: false
+  p6V11Modified: false
+  orchestratorV10Modified: false
+  customerFunctionalSourceChanges: 0
+  additionalRepairRoundsExecuted: 0
+  additionalFullOrchestratedAcceptanceRuns: 0
+acceptanceFacts:
+  p7Version: "1.10"
+  repairRoundsExecuted: 2
+  domPropagationChecks: 6
+  domPropagationVerified: 0
+  domPropagationNotPropagated: 6
+  finalP5Status: PASS
+  finalP6Status: REPAIR_REQUIRED
+  finalP6Findings: 3
+  p8Invoked: false
+  frameworkChangesDuringAcceptance: 0
+  customerManualFunctionalPatches: 0
+  trackedStatuses:
+    ACCOUNT_PET_UPLOAD_INPUT: STILL_OPEN
+    RESOURCES_SEARCH_TEXT_INPUT: STILL_OPEN
+    RESOURCES_FILTER_SELECT_INPUT: STILL_OPEN
+environmentComparison:
+  classification: DEPENDENCY_DIVERGENCE_RELEVANT
+  proof:
+    vue: 3.5.41
+    elementPlus: 2.14.4
+    vite: 8.2.2
+    typescript: 5.9.3
+    vueTsc: 2.2.12 available in installed tree but not used by proof fixture script
+    compilerSfc: 3.5.41
+    tsconfig: none found
+    scriptContract: dev only
+  customer:
+    vue: 3.5.41
+    elementPlus: 2.14.4
+    vite: 8.2.2
+    typescript: 5.9.3
+    vueTsc: 2.2.12
+    compilerSfc: 3.5.41
+    scriptContract: npm run build = vue-tsc --noEmit && vite build
+    strict: true
+patches:
+  - logicalElement: ACCOUNT_PET_UPLOAD_INPUT
+    rounds: [1, 2]
+    repairGroupId: P6-RG-001
+    ownerFile: frontend/src/components/ui/EntityMediaEditor.vue
+    beforeHash: 7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0
+    afterHash: ec6933b05953739bdef35c680da7258457609ca08ce1561bbb51d7f6b5004d2b
+    strategyId: ELEMENT_PLUS_UPLOAD_FILE_INPUT_ACCESSIBLE_NAME
+    sourceMechanic: EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA
+    semanticPatchSignature: 27f7fb7db5dbf8e3381fb4a5d96eaaa747a1303aa0d59f35792550ceb7ea752d
+    sourcePatchHash: fd238e9de62bb05db1f2f6a2a9eb438842ebae68a1d1e86db360d421772924a3
+    proofMatch: SEMANTIC_MATCH
+    verdict: TYPE_SYSTEM_INTEGRATION_GAP
+    firstBreak: strict vue-tsc template-ref callback type validation
+  - logicalElement: RESOURCES_SEARCH_TEXT_INPUT
+    rounds: [1, 2]
+    repairGroupId: P6-RG-003
+    ownerFile: frontend/src/components/ui/SearchInput.vue
+    beforeHash: 9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970
+    afterHash: e8016bf862394784331475ed33da7ba2d539963babf3dd9d9114b0baafa068fe
+    strategyId: ELEMENT_PLUS_INPUT_ACCESSIBLE_NAME
+    sourceMechanic: SEARCHINPUT_WRAPPER_EXPLICIT_PROP
+    semanticPatchSignatureRound1: c7141b7060a522130258d06240b34b8d6cb1bc21ad87720ad59a53852ee5f1df
+    semanticPatchSignatureRound2: 0073514576430fc6d52d31310ce620a09c3ef16adfff270b424495dc59f3ed07
+    sourcePatchHash: 34b110a3be276569a875aad99183c3b5411c95a9de125489c835c437c594b0ae
+    proofMatch: SEMANTIC_MATCH
+    verdict: RUNTIME_STALE_BUNDLE
+    firstBreak: source patch/build output to served runtime JS asset
+  - logicalElement: RESOURCES_FILTER_SELECT_INPUT
+    rounds: [1, 2]
+    repairGroupId: P6-RG-002
+    ownerFile: frontend/src/components/ui/FilterBar.vue
+    beforeHash: d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8
+    afterHash: 1fb9873b8c7fd1c397ed49a19819181d3ac4f13dcebfafabb5c6a2d52a933862
+    strategyId: ELEMENT_PLUS_SELECT_ACCESSIBLE_NAME
+    sourceMechanic: EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT
+    semanticPatchSignatureRound1: 48de2866b1b68ba2d0db8a78d733631d79714e392105c391285d51ecf4638777
+    semanticPatchSignatureRound2: c61219550f169ee7cf1949c97545d5a0377db0e02509929cb1afa15a1095dea6
+    sourcePatchHash: 43a9b4e2c9bc9c535d2f6a2a0082a1254d1cc83ebce76e44d4eed8911a70ccb7
+    proofMatch: EXACT_MATCH
+    verdict: OTHER
+    firstBreak: source patch/build output to served runtime JS asset
+runtimeFreshness:
+  verdict: STALE_RUNTIME_CONFIRMED
+  servedHtmlScript: http://localhost:8094/assets/index-BOaW6a17.js
+  servedAssetHash: d068ac1fb9d580bc5652c607f0e079024232e4785ea6c8430f8f26fba527a147
+  servedAssetBytes: 1411647
+  currentDistScript: /assets/index-DQPeoKDV.js
+  currentDistHash: 57d8eed314d4407c976dad6c273e51140fb75a16fab5c10e492a318388493d54
+  currentDistBytes: 1411701
+  currentDistServedAsJs: false
+proofTargetMatches:
+  elInput: YES
+  elSelect: YES
+  elUpload: YES
+rootCauses:
+  ACCOUNT_PET_UPLOAD_INPUT: TYPE_SYSTEM_INTEGRATION_GAP
+  RESOURCES_SEARCH_TEXT_INPUT: RUNTIME_STALE_BUNDLE
+  RESOURCES_FILTER_SELECT_INPUT: RUNTIME_STALE_BUNDLE
+globalRootCauseClassification: MIXED
+confidence: HIGH
+recommendedNextStep:
+  choice: E
+  name: MULTI_PART_HARDENING_REQUIRED
+  boundedScope:
+    - Add type-aware integration for scoped upload callback refs in P7 patch generation.
+    - Add runtime asset freshness verification to P7/P6 replay handoff.

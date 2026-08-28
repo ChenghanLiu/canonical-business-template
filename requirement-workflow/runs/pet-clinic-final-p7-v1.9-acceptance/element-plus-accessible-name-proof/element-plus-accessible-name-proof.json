@@ -1,0 +1,80 @@
+{
+  "runId": "pet-clinic-final-p7-v1.9-acceptance",
+  "experimentMode": "ISOLATED_PROOF",
+  "frameworkLogicChanges": 0,
+  "customerFunctionalSourceChanges": 0,
+  "thirdRepairRoundExecuted": false,
+  "fullOrchestratedAcceptancePerformed": false,
+  "vueVersion": "3.5.41",
+  "elementPlusVersion": "2.14.4",
+  "viteVersion": "8.2.2",
+  "declaredVersions": {
+    "vue": "^3.5.12",
+    "elementPlus": "^2.8.4",
+    "vite": "^8.2.2"
+  },
+  "p6Contract": {
+    "selector": "button,input,select,textarea,[role=\"button\"]",
+    "recognizedNameSources": [
+      "aria-label",
+      "title",
+      "associated label via label[for=id]",
+      "associated label via closest label ancestor",
+      "innerText",
+      "value"
+    ],
+    "notRecognizedByCurrentContract": [
+      "placeholder",
+      "aria-labelledby"
+    ],
+    "sourceFile": "requirement-workflow/visual-validator/visual_qa_agent.py"
+  },
+  "renderedDomCapture": "rendered-dom-capture.json",
+  "inputStrategiesTested": [
+    {"strategyId": "EL_INPUT_BASELINE", "sourceMechanic": "placeholder only", "renderedTarget": "input.el-input__inner", "propagated": false, "p6Pass": false, "status": "DISPROVEN"},
+    {"strategyId": "EL_INPUT_ARIA_LABEL_ATTR", "sourceMechanic": "<el-input aria-label=\"Search resources\">", "renderedTarget": "input.el-input__inner[aria-label=\"Search resources\"]", "propagated": true, "p6Pass": true, "status": "PROVEN"},
+    {"strategyId": "EL_INPUT_ARIA_LABEL_PROP", "sourceMechanic": "<el-input :ariaLabel=\"...\">", "renderedTarget": "input.el-input__inner[aria-label=\"Search via prop\"]", "propagated": true, "p6Pass": true, "status": "PROVEN"},
+    {"strategyId": "EL_INPUT_TITLE_ATTR", "sourceMechanic": "<el-input title=\"Search title\">", "renderedTarget": "input.el-input__inner[title=\"Search title\"]", "propagated": true, "p6Pass": true, "status": "PROVEN"},
+    {"strategyId": "EL_INPUT_NATIVE_LABEL_ANCESTOR", "sourceMechanic": "<label>Search label <el-input /></label>", "renderedTarget": "input.el-input__inner with closest label", "propagated": true, "p6Pass": true, "status": "PROVEN"},
+    {"strategyId": "SEARCHINPUT_WRAPPER_NO_FORWARD", "sourceMechanic": "SearchInput-like wrapper drops attrs", "renderedTarget": "input.el-input__inner", "propagated": false, "p6Pass": false, "status": "DISPROVEN"},
+    {"strategyId": "SEARCHINPUT_WRAPPER_EXPLICIT_PROP", "sourceMechanic": "SearchInput-like wrapper declares/forwards ariaLabel", "renderedTarget": "input.el-input__inner[aria-label=\"Forwarded wrapper label\"]", "propagated": true, "p6Pass": true, "status": "PROVEN"}
+  ],
+  "selectStrategiesTested": [
+    {"strategyId": "EL_SELECT_BASELINE", "sourceMechanic": "placeholder only", "renderedTarget": "input.el-select__input", "propagated": false, "p6Pass": false, "status": "DISPROVEN"},
+    {"strategyId": "EL_SELECT_ARIA_LABEL_ATTR", "sourceMechanic": "<el-select aria-label=\"Filter resources\">", "renderedTarget": "input.el-select__input[aria-label=\"Filter resources\"]", "propagated": true, "p6Pass": true, "status": "PROVEN"},
+    {"strategyId": "EL_SELECT_ARIA_LABEL_PROP", "sourceMechanic": "<el-select :ariaLabel=\"...\">", "renderedTarget": "input.el-select__input[aria-label=\"Filter via prop\"]", "propagated": true, "p6Pass": true, "status": "PROVEN"},
+    {"strategyId": "EL_SELECT_TITLE_ATTR", "sourceMechanic": "<el-select title=\"Filter title\">", "renderedTarget": "input.el-select__input without title", "propagated": false, "p6Pass": false, "status": "DISPROVEN"},
+    {"strategyId": "EL_SELECT_NATIVE_LABEL_ANCESTOR", "sourceMechanic": "<label>Filter label <el-select /></label>", "renderedTarget": "input.el-select__input with closest label", "propagated": true, "p6Pass": true, "status": "PROVEN"}
+  ],
+  "uploadStrategiesTested": [
+    {"strategyId": "EL_UPLOAD_BASELINE", "sourceMechanic": "drag upload only", "renderedTarget": "input.el-upload__input[type=file]", "propagated": false, "p6Pass": false, "status": "DISPROVEN"},
+    {"strategyId": "EL_UPLOAD_OUTER_ARIA_LABEL", "sourceMechanic": "<el-upload aria-label=\"Upload profile image\">", "renderedTarget": "input.el-upload__input[type=file] without aria-label", "propagated": false, "p6Pass": false, "status": "DISPROVEN"},
+    {"strategyId": "EL_UPLOAD_NATIVE_LABEL_ANCESTOR", "sourceMechanic": "<label>Upload profile image <el-upload /></label>", "renderedTarget": "input.el-upload__input[type=file] with closest label", "propagated": true, "p6Pass": true, "ownershipSafe": true, "lifecycleSafe": true, "status": "PROVEN"},
+    {"strategyId": "EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA", "sourceMechanic": "component root ref -> root.querySelector('input[type=file].el-upload__input') -> set aria-label", "renderedTarget": "owned input.el-upload__input[type=file][aria-label]", "propagated": true, "p6Pass": true, "ownershipSafe": true, "lifecycleSafe": true, "status": "PROVEN"}
+  ],
+  "provenInputStrategy": "EL_INPUT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_INPUT",
+  "provenSelectStrategy": "EL_SELECT_ARIA_LABEL_ATTR_OR_PROP_ON_OWNED_EL_SELECT",
+  "provenUploadStrategy": "EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA",
+  "elUploadOuterAriaLabelReachesGeneratedFileInput": false,
+  "wrapperForwardingResults": {
+    "SearchInputWrapperWithoutForwarding": "FAIL",
+    "SearchInputWrapperWithExplicitAriaLabelProp": "PASS",
+    "wrapperPropsOrAttrsNeedExplicitForwarding": true
+  },
+  "multipleInstanceSafety": {
+    "twoInputInstances": "not needed for global query safety; declarative per-instance attrs proven",
+    "twoUploadInstances": "PASS",
+    "uploadA": {"targetAriaLabel": "Upload scoped A", "dataProofOwner": "A", "p6Pass": true},
+    "uploadB": {"targetAriaLabel": "Upload scoped B", "dataProofOwner": "B", "p6Pass": true},
+    "globalFirstMatchHackUsed": false
+  },
+  "recommendedP7StrategyRegistryEntries": [
+    {"componentType": "ELEMENT_PLUS_INPUT", "strategy": "patch the owning ElInput source node with aria-label/ariaLabel and require DOM target verification"},
+    {"componentType": "ELEMENT_PLUS_SELECT", "strategy": "patch the owning ElSelect source node with aria-label/ariaLabel and require DOM target verification"},
+    {"componentType": "ELEMENT_PLUS_UPLOAD", "strategy": "prefer ownership-scoped root-ref imperative aria-label on the generated file input; native label ancestor also passes P6 but may alter component structure more broadly"}
+  ],
+  "globalVerdict": "PROVEN_STRATEGIES_AVAILABLE",
+  "codeChangesPerformed": "isolated experiment fixture and proof artifacts only",
+  "customerSourceChanges": 0,
+  "recommendedNextStep": "IMPLEMENT_P7_V1_10_PROVEN_ELEMENT_PLUS_STRATEGIES"
+}

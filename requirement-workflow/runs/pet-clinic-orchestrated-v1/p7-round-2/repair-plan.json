@@ -1,0 +1,285 @@
+{
+  "p7Version": "1.6",
+  "groups": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LOGIN_UX_REPAIR",
+      "priority": "P2",
+      "findingIds": [
+        "P6-LOGIN-UX-B2027AC4"
+      ],
+      "targetFiles": [
+        "frontend/src/views/LoginView.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/views/LoginView.vue"
+      ],
+      "plannedActions": [
+        "Ensure bad credential feedback is visible in normal login DOM."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/views/LoginView.vue"
+        ],
+        "targetComponents": [
+          "LoginView"
+        ],
+        "targetRoutes": [
+          "/login"
+        ],
+        "targetRoles": [],
+        "targetViewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "sharedComponentImpact": false,
+        "globalStyleImpact": false,
+        "riskLevel": "LOW"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-LOGIN-UX-B2027AC4-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-LOGIN-UX",
+          "findingId": "P6-LOGIN-UX-B2027AC4",
+          "checkType": "VISIBILITY",
+          "route": "/login",
+          "role": null,
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "expected": "visible bad-credential feedback",
+          "actualBefore": {
+            "formVisible": true,
+            "formClipped": false,
+            "badCredentialFeedbackVisible": false
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-001-GUARD-login",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/login",
+            "roles": [
+              "ANONYMOUS"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": false
+      },
+      "repairStrategy": {
+        "repairClass": "LOGIN_UX_REPAIR",
+        "requiredEvidence": [
+          "failed auth class",
+          "DOM alert selector",
+          "route",
+          "role"
+        ],
+        "rootCauseProcedure": "Persist login error state in the rendered form instead of relying only on transient toast.",
+        "preferredRepairTargets": [
+          "LoginView.vue"
+        ],
+        "forbiddenShortcutPatterns": [
+          "hard-coded successful login",
+          "disabling auth",
+          "toast-only message"
+        ],
+        "validationProcedure": "Bad credentials render role=alert without changing auth flow.",
+        "retryAdaptationRules": [
+          "move alert inside active form",
+          "ensure state resets before login"
+        ]
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-001-H1",
+          "findingIds": [
+            "P6-LOGIN-UX-B2027AC4"
+          ],
+          "suspectedFiles": [
+            "frontend/src/views/LoginView.vue"
+          ],
+          "suspectedComponents": [
+            "LoginView"
+          ],
+          "suspectedSelectors": [
+            ".login-page",
+            ".login-panel",
+            "[role=alert]"
+          ],
+          "suspectedRuntimePath": "/login",
+          "evidence": {
+            "routes": [
+              "/login"
+            ],
+            "roles": [],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "domSelectors": [
+              ".login-page",
+              ".login-panel",
+              "[role=alert]"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "LoginView"
+              ],
+              "files": [
+                "frontend/src/views/LoginView.vue"
+              ],
+              "selectors": [
+                ".login-page",
+                ".login-panel",
+                "[role=alert]"
+              ],
+              "runtimePath": "/login"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .login-page, .login-panel on /login, so the first repair should target the rendered source path rather than unrelated global markup."
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 3,
+      "validatorCheckContexts": [
+        {
+          "contextId": "P6-LOGIN-UX-B2027AC4-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.0",
+          "checkId": "P6-LOGIN-UX",
+          "findingId": "P6-LOGIN-UX-B2027AC4",
+          "findingFingerprint": "b2027ac48632b909",
+          "role": null,
+          "route": "/login",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "ANONYMOUS",
+          "authState": "ANONYMOUS",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "VISIBILITY"
+          },
+          "expected": "visible bad-credential feedback",
+          "actual": {
+            "formVisible": true,
+            "formClipped": false,
+            "badCredentialFeedbackVisible": false
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/login",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "actual": {
+                "formVisible": true,
+                "formClipped": false,
+                "badCredentialFeedbackVisible": false
+              }
+            }
+          ]
+        }
+      ],
+      "validationFidelityPlan": {
+        "preferredFidelity": "EXACT_CHECK_REPLAY",
+        "fallbackFidelity": "APPROXIMATE_LOCAL_CHECK",
+        "keepPolicy": "EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE",
+        "postPatchEvidencePolicy": "FRESH_CURRENT_ATTEMPT_EVIDENCE_REQUIRED",
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "contextCount": 1
+      },
+      "requiredReplayChecks": [
+        "P6-LOGIN-UX"
+      ],
+      "freshEvidenceCapturePlan": {
+        "mode": "CURRENT_RUNTIME_FRESH_BROWSER_EVIDENCE",
+        "required": true,
+        "contexts": [
+          {
+            "checkId": "P6-LOGIN-UX",
+            "role": null,
+            "route": "/login",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": ""
+          }
+        ],
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "failurePolicy": "DO_NOT_KEEP_AND_DO_NOT_FALL_BACK_TO_HISTORICAL_EVIDENCE"
+      },
+      "runtimeRefreshPlan": {
+        "requiredBeforeFreshReplay": true,
+        "strategy": "REBUILD_OR_REFRESH_CURRENT_CUSTOMER_RUNTIME_BEFORE_CAPTURE",
+        "assetIdentityFiles": [
+          "frontend/src/views/LoginView.vue"
+        ],
+        "staleBundleDetection": "VERIFY_CURRENT_ATTEMPT_PATCH_HASH_AND_ASSET_IDENTITY"
+      },
+      "assetFreshnessPlan": {
+        "required": true,
+        "strategy": "EVIDENCE_MUST_MATCH_REPAIR_GROUP_ATTEMPT_AND_CURRENT_PATCH_HASH",
+        "rejectStatuses": [
+          "BROWSER_UNAVAILABLE",
+          "CAPTURE_FAILED",
+          "CONTEXT_MISMATCH",
+          "FULL_FIDELITY_SAMPLE_REQUIRED",
+          "MISSING_BASE_URL",
+          "MISSING_ROLE_ACCOUNT",
+          "STALE_REPLAY_EVIDENCE",
+          "STALE_RUNTIME_BUNDLE"
+        ],
+        "baselineEvidenceUse": "CONTEXT_ONLY"
+      },
+      "snapshot": {
+        "frontend/src/views/LoginView.vue": {
+          "exists": true,
+          "hash": "bbadad2cc07aa6e54f67e3e430ac321cb608cf546efa2533502c145c9c6f089f",
+          "content": "<script setup lang=\"ts\">\nimport { computed, reactive, ref } from 'vue'\nimport { useRouter } from 'vue-router'\nimport { ElMessage } from 'element-plus'\nimport { useAuthStore } from '../stores/auth'\nimport { classifyAuthError, http } from '../api/http'\nimport { appMeta } from '../appMeta'\nimport { t } from '../locales'\nimport { apiMessage } from '../utils/presentation'\nimport { activeUiDna, mediaEnabled } from '../config/uiDna'\nimport { defaultRouteFor } from '../config/surfacePolicy'\nimport { generatedDemoAccounts } from '../config/generatedRolePolicy'\nconst auth = useAuthStore()\nconst router = useRouter()\nconst dna = activeUiDna\nconst splitAuth = computed(() => dna.auth.archetype === 'SPLIT_MEDIA')\nconst authMediaUrl = import.meta.env.VITE_AUTH_LOGIN_MEDIA_URL || dna.auth.mediaUrl || ''\nconst form = reactive({ username: 'admin', password: 'admin123' })\nconst registerMode = ref(false)\nconst loginErrorMessage = ref('')\nconst register = reactive({ username: '', email: '', password: '', displayName: '' })\nasync function submit() {\n  try { loginErrorMessage.value = ''; await auth.login(form.username, form.password); router.push(defaultRouteFor(auth)) }\n  catch (e: any) {\n    const authClass = e?.authErrorClass || classifyAuthError(e, 'LOGIN')\n    loginErrorMessage.value = authClass === 'BAD_CREDENTIALS' ? t('auth.badCredentials') : (apiMessage(e) || t('auth.loginFailed'))\n    ElMessage.error(loginErrorMessage.value)\n  }\n}\nasync function submitRegister() {\n  if (!register.username || !register.email || register.password.length < 6 || !register.displayName) return ElMessage.error(t('auth.registrationRequired'))\n  try {\n    await http.post('/api/auth/register', register)\n    ElMessage.success(t('auth.accountCreated'))\n    form.username = register.username\n    form.password = register.password\n    registerMode.value = false\n  } catch (e: any) { ElMessage.error(apiMessage(e) || t('auth.registrationFailed')) }\n}\n</script>\n<template>\n  <main class=\"login-page\" :class=\"{ 'login-page--split': splitAuth }\">\n    <section v-if=\"splitAuth\" class=\"login-media-panel\">\n      <img v-if=\"authMediaUrl && mediaEnabled(dna.auth.mediaIntensity)\" :src=\"authMediaUrl\" :alt=\"t('auth.mediaAlt')\" />\n      <div v-else class=\"placeholder placeholder--hero\">{{ t('auth.mediaAlt') }}</div>\n      <div class=\"login-media-panel__copy\">\n        <span>{{ t('auth.mediaEyebrow') }}</span>\n        <strong>{{ t('auth.mediaStatement') }}</strong>\n      </div>\n    </section>\n    <section class=\"login-panel\">\n      <h1>{{ appMeta.name }}</h1>\n      <p>{{ appMeta.subtitle }}</p>\n      <el-form v-if=\"!registerMode\" label-position=\"top\" @submit.prevent=\"submit\">\n        <p v-if=\"loginErrorMessage\" class=\"login-error\" role=\"alert\">{{ loginErrorMessage }}</p>\n        <el-form-item :label=\"t('auth.username')\"><el-input v-model=\"form.username\" /></el-form-item>\n        <el-form-item :label=\"t('auth.password')\"><el-input v-model=\"form.password\" type=\"password\" show-password /></el-form-item>\n        <div class=\"demo-accounts\">\n          <strong>{{ t('auth.localDemoAccounts') }}</strong>\n          <template v-if=\"generatedDemoAccounts.length\">\n            <span v-for=\"account in generatedDemoAccounts\" :key=\"account.role\">{{ account.displayName }}: {{ account.username }} / {{ account.password }}</span>\n          </template>\n          <template v-else>\n            <span>admin / admin123</span>\n            <span>staff / staff123</span>\n            <span>user / user123</span>\n          </template>\n        </div>\n        <el-button type=\"primary\" size=\"large\" @click=\"submit\">{{ t('auth.login') }}</el-button>\n        <el-button text @click=\"registerMode = true\">{{ t('auth.createLocalAccount') }}</el-button>\n      </el-form>\n      <el-form v-else label-position=\"top\" @submit.prevent=\"submitRegister\">\n        <el-form-item :label=\"t('auth.username')\"><el-input v-model=\"register.username\" /></el-form-item>\n        <el-form-item :label=\"t('auth.email')\"><el-input v-model=\"register.email\" /></el-form-item>\n        <el-form-item :label=\"t('auth.displayName')\"><el-input v-model=\"register.displayName\" /></el-form-item>\n        <el-form-item :label=\"t('auth.password')\"><el-input v-model=\"register.password\" type=\"password\" show-password /></el-form-item>\n        <el-button type=\"primary\" size=\"large\" @click=\"submitRegister\">{{ t('auth.register') }}</el-button>\n        <el-button text @click=\"registerMode = false\">{{ t('auth.backToLogin') }}</el-button>\n      </el-form>\n    </section>\n  </main>\n</template>\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": ""
+    }
+  ]
+}

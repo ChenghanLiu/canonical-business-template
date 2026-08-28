@@ -1,0 +1,819 @@
+{
+  "p7Version": "1.6",
+  "groups": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-C7C0AB5C"
+      ],
+      "targetFiles": [
+        "frontend/src/views/user/ResourcesView.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/views/user/ResourcesView.vue"
+      ],
+      "plannedActions": [
+        "Improve target page control accessibility without changing workflow semantics."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/views/user/ResourcesView.vue"
+        ],
+        "targetComponents": [
+          "ResourcesView"
+        ],
+        "targetRoutes": [
+          "/resources"
+        ],
+        "targetRoles": [
+          "OWNER"
+        ],
+        "targetViewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "sharedComponentImpact": false,
+        "globalStyleImpact": false,
+        "riskLevel": "LOW"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-C7C0AB5C-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-C7C0AB5C",
+          "checkType": "ACCESSIBILITY",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actualBefore": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-4457-11",
+              "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-4457-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-4457-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-001-GUARD-resources",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/resources",
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": false
+      },
+      "repairStrategy": {
+        "repairClass": "LAYOUT_REPAIR",
+        "requiredEvidence": [
+          "DOM selector",
+          "computed geometry",
+          "rendered element ancestry",
+          "route",
+          "viewport"
+        ],
+        "rootCauseProcedure": "Map the failing rendered element to the Vue source or scoped CSS rule before changing layout.",
+        "preferredRepairTargets": [
+          "page component",
+          "scoped component class",
+          "small CSS rule"
+        ],
+        "forbiddenShortcutPatterns": [
+          "display:none",
+          "visibility:hidden",
+          "overflow:hidden masking",
+          "large fixed height",
+          "transform hack",
+          "!important proliferation"
+        ],
+        "validationProcedure": "Re-check target geometry and impacted sibling surfaces.",
+        "retryAdaptationRules": [
+          "switch selector after a rendered-path miss",
+          "switch file after wrong target evidence"
+        ]
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-001-H1",
+          "findingIds": [
+            "P6-ACCESSIBILITY-BASIC-C7C0AB5C"
+          ],
+          "suspectedFiles": [
+            "frontend/src/views/user/ResourcesView.vue"
+          ],
+          "suspectedComponents": [
+            "ResourcesView",
+            "ResourceCard"
+          ],
+          "suspectedSelectors": [
+            ".resource-grid",
+            ".resource-card",
+            ".el-select__input",
+            ".media-box"
+          ],
+          "suspectedRuntimePath": "/resources",
+          "evidence": {
+            "routes": [
+              "/resources"
+            ],
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "domSelectors": [
+              ".resource-grid",
+              ".resource-card",
+              ".el-select__input",
+              ".media-box"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "ResourcesView",
+                "ResourceCard"
+              ],
+              "files": [
+                "frontend/src/views/user/ResourcesView.vue"
+              ],
+              "selectors": [
+                ".resource-grid",
+                ".resource-card",
+                ".el-select__input",
+                ".media-box"
+              ],
+              "runtimePath": "/resources"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .resource-grid, .resource-card on /resources, so the first repair should target the rendered source path rather than unrelated global markup."
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 3,
+      "validatorCheckContexts": [
+        {
+          "contextId": "P6-ACCESSIBILITY-BASIC-C7C0AB5C-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-C7C0AB5C",
+          "findingFingerprint": "c7c0ab5c7f8e4d60",
+          "role": "OWNER",
+          "route": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "OWNER",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "ACCESSIBILITY"
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actual": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-select__input",
+              "selector": "#el-id-4457-11",
+              "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-4457-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-4457-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/resources",
+              "role": "OWNER",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "actual": {
+                "control": {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-4457-11",
+                  "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": "",
+                  "componentHint": "FilterBar.vue",
+                  "failureReason": "NO_ASSOCIATED_LABEL"
+                },
+                "accessibility": {
+                  "missingControlNames": [
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-input__inner",
+                      "selector": "#el-id-4457-10",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    },
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-select__input",
+                      "selector": "#el-id-4457-11",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "validationFidelityPlan": {
+        "preferredFidelity": "EXACT_CHECK_REPLAY",
+        "fallbackFidelity": "APPROXIMATE_LOCAL_CHECK",
+        "keepPolicy": "EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE",
+        "postPatchEvidencePolicy": "FRESH_CURRENT_ATTEMPT_EVIDENCE_REQUIRED",
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "contextCount": 1
+      },
+      "requiredReplayChecks": [
+        "P6-ACCESSIBILITY-BASIC"
+      ],
+      "freshEvidenceCapturePlan": {
+        "mode": "CURRENT_RUNTIME_FRESH_BROWSER_EVIDENCE",
+        "required": true,
+        "contexts": [
+          {
+            "checkId": "P6-ACCESSIBILITY-BASIC",
+            "role": "OWNER",
+            "route": "/resources",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": ""
+          }
+        ],
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "failurePolicy": "DO_NOT_KEEP_AND_DO_NOT_FALL_BACK_TO_HISTORICAL_EVIDENCE"
+      },
+      "runtimeRefreshPlan": {
+        "requiredBeforeFreshReplay": true,
+        "strategy": "REBUILD_OR_REFRESH_CURRENT_CUSTOMER_RUNTIME_BEFORE_CAPTURE",
+        "assetIdentityFiles": [
+          "frontend/src/views/user/ResourcesView.vue"
+        ],
+        "staleBundleDetection": "VERIFY_CURRENT_ATTEMPT_PATCH_HASH_AND_ASSET_IDENTITY"
+      },
+      "assetFreshnessPlan": {
+        "required": true,
+        "strategy": "EVIDENCE_MUST_MATCH_REPAIR_GROUP_ATTEMPT_AND_CURRENT_PATCH_HASH",
+        "rejectStatuses": [
+          "BROWSER_UNAVAILABLE",
+          "CAPTURE_FAILED",
+          "CONTEXT_MISMATCH",
+          "FULL_FIDELITY_SAMPLE_REQUIRED",
+          "MISSING_BASE_URL",
+          "MISSING_ROLE_ACCOUNT",
+          "STALE_REPLAY_EVIDENCE",
+          "STALE_RUNTIME_BUNDLE"
+        ],
+        "baselineEvidenceUse": "CONTEXT_ONLY"
+      },
+      "snapshot": {
+        "frontend/src/views/user/ResourcesView.vue": {
+          "exists": true,
+          "hash": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+          "content": "<script setup lang=\"ts\">\nimport { computed, onMounted, reactive, ref } from 'vue'\nimport { useRouter } from 'vue-router'\nimport { http } from '../../api/http'\nimport PageHeader from '../../components/ui/PageHeader.vue'\nimport FilterBar from '../../components/ui/FilterBar.vue'\nimport EntityCard from '../../components/ui/EntityCard.vue'\nimport EmptyState from '../../components/ui/EmptyState.vue'\nimport LoadingState from '../../components/ui/LoadingState.vue'\nimport ErrorState from '../../components/ui/ErrorState.vue'\nimport PaginationBar from '../../components/ui/PaginationBar.vue'\nimport MediaPlaceholder from '../../components/ui/MediaPlaceholder.vue'\nimport { pageContent, pageTotal, apiMessage } from '../../utils/presentation'\nimport { firstImage, listPublicMedia, type MediaAsset } from '../../utils/media'\nimport { t } from '../../locales'\nimport { term } from '../../config/terminology'\nimport { activeUiDna, mediaEnabled } from '../../config/uiDna'\nconst router = useRouter()\nconst dna = activeUiDna\nconst rows = ref<any[]>([])\nconst loading = ref(false)\nconst error = ref('')\nconst page = ref(1)\nconst total = ref(0)\nconst media = ref<Record<number, MediaAsset[]>>({})\nconst query = reactive({ q: '', category: '' })\nconst pageSize = computed(() => dna.catalog.archetype === 'DENSE_LIST' ? 12 : dna.catalog.archetype === 'SPLIT_LIST_DETAIL' ? 8 : 9)\nconst categories = computed(() => Array.from(new Set(rows.value.map((row) => row.category).filter(Boolean))))\nconst preview = computed(() => rows.value[0])\nasync function load() {\n  loading.value = true\n  error.value = ''\n  try {\n    const res = await http.get<any, any>('/api/public/resources', { params: { ...query, page: page.value - 1, size: pageSize.value } })\n    rows.value = pageContent(res.data)\n    total.value = pageTotal(res.data)\n    const pairs = mediaEnabled(dna.media.catalog) ? await Promise.all(rows.value.map(async (row) => {\n      const [cover, gallery] = await Promise.all([\n        listPublicMedia('RESOURCE', row.id, 'COVER').catch(() => []),\n        ['high', 'very-high'].includes(dna.media.catalog) ? listPublicMedia('RESOURCE', row.id, 'GALLERY').catch(() => []) : Promise.resolve([])\n      ])\n      return [row.id, [...cover, ...gallery]] as const\n    })) : []\n    media.value = Object.fromEntries(pairs)\n  } catch (e) {\n    error.value = apiMessage(e)\n  } finally {\n    loading.value = false\n  }\n}\nfunction reset() { query.q = ''; query.category = ''; load() }\nfunction resourceImage(resource: any) { return firstImage(media.value[resource.id] || []) }\nonMounted(load)\n</script>\n<template>\n  <section class=\"ui-dna-listing\">\n    <PageHeader :title=\"term('catalog', 'plural')\" :description=\"t('home.catalogListDescription')\" />\n    <FilterBar :search=\"query.q\" :category=\"query.category\" @update:search=\"query.q = $event\" @update:category=\"query.category = $event\" @apply=\"load\" @reset=\"reset\" />\n    <LoadingState v-if=\"loading\" />\n    <ErrorState v-else-if=\"error\" :message=\"error\" />\n    <div v-else-if=\"rows.length\" class=\"listing-shell\" :class=\"`listing-shell--${dna.catalog.archetype}`\">\n      <aside v-if=\"dna.catalog.archetype === 'CATEGORY_EXPLORER'\" class=\"category-rail\">\n        <strong>{{ term('category', 'plural') }}</strong>\n        <button v-for=\"category in categories\" :key=\"category\" @click=\"query.category = category; load()\">{{ category }}</button>\n      </aside>\n      <div class=\"entity-grid\">\n        <EntityCard v-for=\"r in rows\" :key=\"r.id\" :entity=\"{ ...r, rate: t('home.configuredRate'), availability: `${r.availableQuantity} / ${r.totalQuantity}` }\" :variant=\"dna.catalog.archetype\" @action=\"router.push(`/resources/${r.id}`)\">\n          <template #media>\n            <img v-if=\"resourceImage(r) && mediaEnabled(dna.media.catalog)\" class=\"hero-image\" :src=\"resourceImage(r)?.publicUrl\" :alt=\"resourceImage(r)?.altText || r.name\" />\n            <MediaPlaceholder v-else-if=\"mediaEnabled(dna.media.catalog)\" type=\"card\" :label=\"t('media.mediaSlot')\" />\n          </template>\n        </EntityCard>\n      </div>\n      <aside v-if=\"dna.catalog.archetype === 'SPLIT_LIST_DETAIL' && preview\" class=\"split-preview\">\n        <h2>{{ preview.name }}</h2>\n        <p>{{ preview.description || preview.summary }}</p>\n        <div class=\"entity-meta\"><span>{{ preview.category }}</span><span>{{ preview.availableQuantity }} / {{ preview.totalQuantity }}</span></div>\n        <el-button type=\"primary\" @click=\"router.push(`/resources/${preview.id}`)\">{{ t('actions.details') }}</el-button>\n      </aside>\n    </div>\n    <EmptyState v-else :title=\"t('states.noData')\" :description=\"t('states.emptyDescription')\" />\n    <PaginationBar v-if=\"total > pageSize\" :page=\"page\" :total=\"total\" :size=\"pageSize\" @change=\"page = $event; load()\" />\n  </section>\n</template>\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": ""
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-E12D9BEA"
+      ],
+      "targetFiles": [
+        "frontend/src/views/user/ResourcesView.vue"
+      ],
+      "allowedPaths": [
+        "frontend/src/views/user/ResourcesView.vue"
+      ],
+      "plannedActions": [
+        "Improve target page control accessibility without changing workflow semantics."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "LOW",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/views/user/ResourcesView.vue"
+        ],
+        "targetComponents": [
+          "ResourcesView"
+        ],
+        "targetRoutes": [
+          "/resources"
+        ],
+        "targetRoles": [
+          "OWNER"
+        ],
+        "targetViewports": [
+          {
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "sharedComponentImpact": false,
+        "globalStyleImpact": false,
+        "riskLevel": "LOW"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-ACCESSIBILITY-BASIC-E12D9BEA-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-E12D9BEA",
+          "checkType": "ACCESSIBILITY",
+          "route": "/resources",
+          "role": "OWNER",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actualBefore": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-4457-10",
+              "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-4457-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-4457-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-002-GUARD-resources",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/resources",
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": false
+      },
+      "repairStrategy": {
+        "repairClass": "LAYOUT_REPAIR",
+        "requiredEvidence": [
+          "DOM selector",
+          "computed geometry",
+          "rendered element ancestry",
+          "route",
+          "viewport"
+        ],
+        "rootCauseProcedure": "Map the failing rendered element to the Vue source or scoped CSS rule before changing layout.",
+        "preferredRepairTargets": [
+          "page component",
+          "scoped component class",
+          "small CSS rule"
+        ],
+        "forbiddenShortcutPatterns": [
+          "display:none",
+          "visibility:hidden",
+          "overflow:hidden masking",
+          "large fixed height",
+          "transform hack",
+          "!important proliferation"
+        ],
+        "validationProcedure": "Re-check target geometry and impacted sibling surfaces.",
+        "retryAdaptationRules": [
+          "switch selector after a rendered-path miss",
+          "switch file after wrong target evidence"
+        ]
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-002-H1",
+          "findingIds": [
+            "P6-ACCESSIBILITY-BASIC-E12D9BEA"
+          ],
+          "suspectedFiles": [
+            "frontend/src/views/user/ResourcesView.vue"
+          ],
+          "suspectedComponents": [
+            "ResourcesView",
+            "ResourceCard"
+          ],
+          "suspectedSelectors": [
+            ".resource-grid",
+            ".resource-card",
+            ".el-select__input",
+            ".media-box"
+          ],
+          "suspectedRuntimePath": "/resources",
+          "evidence": {
+            "routes": [
+              "/resources"
+            ],
+            "roles": [
+              "OWNER"
+            ],
+            "viewports": [
+              {
+                "width": 1440,
+                "height": 900
+              }
+            ],
+            "domSelectors": [
+              ".resource-grid",
+              ".resource-card",
+              ".el-select__input",
+              ".media-box"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "ResourcesView",
+                "ResourceCard"
+              ],
+              "files": [
+                "frontend/src/views/user/ResourcesView.vue"
+              ],
+              "selectors": [
+                ".resource-grid",
+                ".resource-card",
+                ".el-select__input",
+                ".media-box"
+              ],
+              "runtimePath": "/resources"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .resource-grid, .resource-card on /resources, so the first repair should target the rendered source path rather than unrelated global markup."
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 3,
+      "validatorCheckContexts": [
+        {
+          "contextId": "P6-ACCESSIBILITY-BASIC-E12D9BEA-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-ACCESSIBILITY-BASIC",
+          "findingId": "P6-ACCESSIBILITY-BASIC-E12D9BEA",
+          "findingFingerprint": "e12d9beae8bb8fd9",
+          "role": "OWNER",
+          "route": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "OWNER",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "ACCESSIBILITY"
+          },
+          "expected": "visible controls have a programmatic accessible name",
+          "actual": {
+            "control": {
+              "tag": "input",
+              "type": "text",
+              "className": "el-input__inner",
+              "selector": "#el-id-4457-10",
+              "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+              "accessibleName": "",
+              "ariaLabel": "",
+              "title": "",
+              "associatedLabel": "",
+              "visibleText": "",
+              "componentHint": "FilterBar.vue",
+              "failureReason": "NO_ASSOCIATED_LABEL"
+            },
+            "accessibility": {
+              "missingControlNames": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-4457-10",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-select__input",
+                  "selector": "#el-id-4457-11",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": ""
+                }
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/resources",
+              "role": "OWNER",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "actual": {
+                "control": {
+                  "tag": "input",
+                  "type": "text",
+                  "className": "el-input__inner",
+                  "selector": "#el-id-4457-10",
+                  "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+                  "accessibleName": "",
+                  "ariaLabel": "",
+                  "title": "",
+                  "associatedLabel": "",
+                  "visibleText": "",
+                  "componentHint": "FilterBar.vue",
+                  "failureReason": "NO_ASSOCIATED_LABEL"
+                },
+                "accessibility": {
+                  "missingControlNames": [
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-input__inner",
+                      "selector": "#el-id-4457-10",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    },
+                    {
+                      "tag": "input",
+                      "type": "text",
+                      "className": "el-select__input",
+                      "selector": "#el-id-4457-11",
+                      "accessibleName": "",
+                      "ariaLabel": "",
+                      "title": "",
+                      "associatedLabel": "",
+                      "visibleText": ""
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "validationFidelityPlan": {
+        "preferredFidelity": "EXACT_CHECK_REPLAY",
+        "fallbackFidelity": "APPROXIMATE_LOCAL_CHECK",
+        "keepPolicy": "EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE",
+        "postPatchEvidencePolicy": "FRESH_CURRENT_ATTEMPT_EVIDENCE_REQUIRED",
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "contextCount": 1
+      },
+      "requiredReplayChecks": [
+        "P6-ACCESSIBILITY-BASIC"
+      ],
+      "freshEvidenceCapturePlan": {
+        "mode": "CURRENT_RUNTIME_FRESH_BROWSER_EVIDENCE",
+        "required": true,
+        "contexts": [
+          {
+            "checkId": "P6-ACCESSIBILITY-BASIC",
+            "role": "OWNER",
+            "route": "/resources",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": ""
+          }
+        ],
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "failurePolicy": "DO_NOT_KEEP_AND_DO_NOT_FALL_BACK_TO_HISTORICAL_EVIDENCE"
+      },
+      "runtimeRefreshPlan": {
+        "requiredBeforeFreshReplay": true,
+        "strategy": "REBUILD_OR_REFRESH_CURRENT_CUSTOMER_RUNTIME_BEFORE_CAPTURE",
+        "assetIdentityFiles": [
+          "frontend/src/views/user/ResourcesView.vue"
+        ],
+        "staleBundleDetection": "VERIFY_CURRENT_ATTEMPT_PATCH_HASH_AND_ASSET_IDENTITY"
+      },
+      "assetFreshnessPlan": {
+        "required": true,
+        "strategy": "EVIDENCE_MUST_MATCH_REPAIR_GROUP_ATTEMPT_AND_CURRENT_PATCH_HASH",
+        "rejectStatuses": [
+          "BROWSER_UNAVAILABLE",
+          "CAPTURE_FAILED",
+          "CONTEXT_MISMATCH",
+          "FULL_FIDELITY_SAMPLE_REQUIRED",
+          "MISSING_BASE_URL",
+          "MISSING_ROLE_ACCOUNT",
+          "STALE_REPLAY_EVIDENCE",
+          "STALE_RUNTIME_BUNDLE"
+        ],
+        "baselineEvidenceUse": "CONTEXT_ONLY"
+      },
+      "snapshot": {
+        "frontend/src/views/user/ResourcesView.vue": {
+          "exists": true,
+          "hash": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+          "content": "<script setup lang=\"ts\">\nimport { computed, onMounted, reactive, ref } from 'vue'\nimport { useRouter } from 'vue-router'\nimport { http } from '../../api/http'\nimport PageHeader from '../../components/ui/PageHeader.vue'\nimport FilterBar from '../../components/ui/FilterBar.vue'\nimport EntityCard from '../../components/ui/EntityCard.vue'\nimport EmptyState from '../../components/ui/EmptyState.vue'\nimport LoadingState from '../../components/ui/LoadingState.vue'\nimport ErrorState from '../../components/ui/ErrorState.vue'\nimport PaginationBar from '../../components/ui/PaginationBar.vue'\nimport MediaPlaceholder from '../../components/ui/MediaPlaceholder.vue'\nimport { pageContent, pageTotal, apiMessage } from '../../utils/presentation'\nimport { firstImage, listPublicMedia, type MediaAsset } from '../../utils/media'\nimport { t } from '../../locales'\nimport { term } from '../../config/terminology'\nimport { activeUiDna, mediaEnabled } from '../../config/uiDna'\nconst router = useRouter()\nconst dna = activeUiDna\nconst rows = ref<any[]>([])\nconst loading = ref(false)\nconst error = ref('')\nconst page = ref(1)\nconst total = ref(0)\nconst media = ref<Record<number, MediaAsset[]>>({})\nconst query = reactive({ q: '', category: '' })\nconst pageSize = computed(() => dna.catalog.archetype === 'DENSE_LIST' ? 12 : dna.catalog.archetype === 'SPLIT_LIST_DETAIL' ? 8 : 9)\nconst categories = computed(() => Array.from(new Set(rows.value.map((row) => row.category).filter(Boolean))))\nconst preview = computed(() => rows.value[0])\nasync function load() {\n  loading.value = true\n  error.value = ''\n  try {\n    const res = await http.get<any, any>('/api/public/resources', { params: { ...query, page: page.value - 1, size: pageSize.value } })\n    rows.value = pageContent(res.data)\n    total.value = pageTotal(res.data)\n    const pairs = mediaEnabled(dna.media.catalog) ? await Promise.all(rows.value.map(async (row) => {\n      const [cover, gallery] = await Promise.all([\n        listPublicMedia('RESOURCE', row.id, 'COVER').catch(() => []),\n        ['high', 'very-high'].includes(dna.media.catalog) ? listPublicMedia('RESOURCE', row.id, 'GALLERY').catch(() => []) : Promise.resolve([])\n      ])\n      return [row.id, [...cover, ...gallery]] as const\n    })) : []\n    media.value = Object.fromEntries(pairs)\n  } catch (e) {\n    error.value = apiMessage(e)\n  } finally {\n    loading.value = false\n  }\n}\nfunction reset() { query.q = ''; query.category = ''; load() }\nfunction resourceImage(resource: any) { return firstImage(media.value[resource.id] || []) }\nonMounted(load)\n</script>\n<template>\n  <section class=\"ui-dna-listing\">\n    <PageHeader :title=\"term('catalog', 'plural')\" :description=\"t('home.catalogListDescription')\" />\n    <FilterBar :search=\"query.q\" :category=\"query.category\" @update:search=\"query.q = $event\" @update:category=\"query.category = $event\" @apply=\"load\" @reset=\"reset\" />\n    <LoadingState v-if=\"loading\" />\n    <ErrorState v-else-if=\"error\" :message=\"error\" />\n    <div v-else-if=\"rows.length\" class=\"listing-shell\" :class=\"`listing-shell--${dna.catalog.archetype}`\">\n      <aside v-if=\"dna.catalog.archetype === 'CATEGORY_EXPLORER'\" class=\"category-rail\">\n        <strong>{{ term('category', 'plural') }}</strong>\n        <button v-for=\"category in categories\" :key=\"category\" @click=\"query.category = category; load()\">{{ category }}</button>\n      </aside>\n      <div class=\"entity-grid\">\n        <EntityCard v-for=\"r in rows\" :key=\"r.id\" :entity=\"{ ...r, rate: t('home.configuredRate'), availability: `${r.availableQuantity} / ${r.totalQuantity}` }\" :variant=\"dna.catalog.archetype\" @action=\"router.push(`/resources/${r.id}`)\">\n          <template #media>\n            <img v-if=\"resourceImage(r) && mediaEnabled(dna.media.catalog)\" class=\"hero-image\" :src=\"resourceImage(r)?.publicUrl\" :alt=\"resourceImage(r)?.altText || r.name\" />\n            <MediaPlaceholder v-else-if=\"mediaEnabled(dna.media.catalog)\" type=\"card\" :label=\"t('media.mediaSlot')\" />\n          </template>\n        </EntityCard>\n      </div>\n      <aside v-if=\"dna.catalog.archetype === 'SPLIT_LIST_DETAIL' && preview\" class=\"split-preview\">\n        <h2>{{ preview.name }}</h2>\n        <p>{{ preview.description || preview.summary }}</p>\n        <div class=\"entity-meta\"><span>{{ preview.category }}</span><span>{{ preview.availableQuantity }} / {{ preview.totalQuantity }}</span></div>\n        <el-button type=\"primary\" @click=\"router.push(`/resources/${preview.id}`)\">{{ t('actions.details') }}</el-button>\n      </aside>\n    </div>\n    <EmptyState v-else :title=\"t('states.noData')\" :description=\"t('states.emptyDescription')\" />\n    <PaginationBar v-if=\"total > pageSize\" :page=\"page\" :total=\"total\" :size=\"pageSize\" @change=\"page = $event; load()\" />\n  </section>\n</template>\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": ""
+    }
+  ]
+}

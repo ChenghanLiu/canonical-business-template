@@ -1,0 +1,49 @@
+{
+  "p7Version": "1.12",
+  "analysisType": "TRANSACTIONAL_RUNTIME_STATE_HARDENING",
+  "sourceDiagnosis": "requirement-workflow/runs/pet-clinic-final-p7-v1.11-acceptance/p7-v1.11-success-failure-differential-analysis/",
+  "customerReference": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.11",
+  "frameworkChangesByHardening": 0,
+  "customerFunctionalSourceChangesDuringHardening": 0,
+  "p6V11Modified": false,
+  "orchestratorV10Modified": false,
+  "p8V10Modified": false,
+  "provenElementPlusStrategySemanticsChanged": false,
+  "transactionInvariant": "After every P7 repair attempt terminal outcome, source state, built/dist state, and deployed runtime state represent the same committed or rolled-back revision.",
+  "controls": [
+    {
+      "logicalControl": "RESOURCES_FILTER_SELECT_INPUT",
+      "v111ObservedDrift": "Source was rolled back while served runtime evidence still reflected a filter select repair bundle.",
+      "v112ExpectedBehavior": "Rejected filter select attempts invoke rollback_repair_transaction, restore the source snapshot, rebuild frontend dist, refresh runtime when bounded, and verify dist/served identity before retrying or finishing.",
+      "terminalIfUnresolved": "TRANSACTION_STATE_DRIFT"
+    },
+    {
+      "logicalControl": "RESOURCES_SEARCH_TEXT_INPUT",
+      "v111ObservedDrift": "Final source hash was rolled back, but the build/runtime lineage used for replay did not reliably represent that source revision.",
+      "v112ExpectedBehavior": "Search input rollback is treated as a source/dist/runtime transaction. The next attempt cannot begin unless rollback consistency is clean or the group reports hard drift.",
+      "terminalIfUnresolved": "TRANSACTION_STATE_DRIFT"
+    },
+    {
+      "logicalControl": "ACCOUNT_PET_UPLOAD_INPUT",
+      "v111ObservedDrift": "Upload source could be restored after failed or unverified evidence while deployed runtime remained out of step with restored source.",
+      "v112ExpectedBehavior": "Upload rollback rebuilds and refreshes the deployed frontend before declaring the upload attempt rolled back. A stale served bundle becomes hard transaction evidence, not a clean rollback.",
+      "terminalIfUnresolved": "TRANSACTION_STATE_DRIFT"
+    }
+  ],
+  "expectedCounters": {
+    "repairTransactionsStarted": ">= attempted repair transactions",
+    "repairTransactionsCommitted": "kept transactions only",
+    "repairTransactionsRolledBack": "clean rollback transactions only",
+    "repairTransactionRollbackFailures": "hard failures when rollback cannot align source/dist/runtime",
+    "repairTransactionDriftDetections": "hard drift detections",
+    "runtimeRollbackBuilds": "rollback frontend builds attempted",
+    "runtimeRollbackDeployments": "bounded runtime refreshes attempted during rollback",
+    "runtimeRollbackVerifications": "post-rollback dist/served checks attempted"
+  },
+  "expectedFinalState": {
+    "cleanRollback": "CONSISTENT",
+    "unverifiedRuntime": "UNVERIFIABLE but explicit",
+    "runtimeDrift": "TRANSACTION_STATE_DRIFT",
+    "sourceRestoreDrift": "TRANSACTION_STATE_DRIFT"
+  }
+}

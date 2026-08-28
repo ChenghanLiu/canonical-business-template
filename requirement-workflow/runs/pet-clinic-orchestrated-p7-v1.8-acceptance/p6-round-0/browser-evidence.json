@@ -1,0 +1,758 @@
+{
+  "sourceEvidenceKind": "FRESH_ORCHESTRATED_FULL_P6_EVIDENCE",
+  "browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+  "assetIdentity": {
+    "scripts": [
+      "http://localhost:8094/assets/index-BOaW6a17.js"
+    ],
+    "styles": 1
+  },
+  "generatedAt": "2026-08-27T06:17:24Z",
+  "pages": [
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "宠康家宠物医院预约与就诊管理系统\n\n宠康家宠物医院预约与就诊管理系统\n\nUsername\nPassword\nLocal demo accounts\n宠物主人: owner1 / user123\n兽医: vet1 / user123\n前台: reception1 / user123\n系统管理员: admin1 / user123\nLogin\nCreate local account\n\nUsername or password is incorrect",
+      "mainTextLength": 226,
+      "finalRoute": "/login",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 14,
+          "height": 14
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "loginUx": {
+        "formVisible": true,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": true,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "Username or password is incorrect",
+        "frontend": {
+          "classification": "BAD_CREDENTIALS",
+          "visibleFeedbackText": "Username or password is incorrect"
+        },
+        "badCredentialInteraction": {
+          "requestAttempted": true,
+          "testCredentialKind": "CONTROLLED_INVALID_CREDENTIAL"
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-BOaW6a17.js"
+        ],
+        "styles": 1
+      },
+      "route": "/login",
+      "role": "ANONYMOUS",
+      "kind": "login",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "ANONYMOUS",
+      "sampleId": "1e0bbd914d71f008",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 1,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 226,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "58894",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 8989,
+        "browserLaunchMs": 8997,
+        "browserConnectionMs": 584,
+        "contextCreateMs": 728,
+        "authMs": 0,
+        "navigationAndReadinessMs": 1639,
+        "evidenceCaptureMs": 19,
+        "totalMs": 12584
+      }
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\n宠物主人\nAccount Center\n\nProfile, reservations, orders, reviews, wallet activity, and notifications.\n\nWallet\nUS$0.00\nReservations\n0\nOrders\n0\nTasks\n0\nProfile\n宠\n\nDisplay name: 宠物主人\n\nUsername: owner1\n\nEmail: owner1@example.local\n\nRoles: OWNER\n\nAvatar\n\nFiles are bound to this business record.\n\nAlt text\nCaption\nDrop media here or click to uploadFiles are bound to this business record.\nNo media attached\nUpload media when this record needs imagery.\nWallet\nAmount\nNote\nRecharge\nDebit\nRefund\nSecurity\nCurrent password\nNew password\nChange Password\nReservations\nOrders\nTasks\nWallet Ledger\nFeedback\nNo data\nRecords will appear once data is available.",
+      "mainTextLength": 687,
+      "finalRoute": "/account",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 130,
+          "rightGutter": 130,
+          "width": 1180
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [
+          {
+            "tag": "input",
+            "type": "file",
+            "className": "el-upload__input",
+            "selector": "input.el-upload__input[type=file]",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 13,
+          "height": 13
+        },
+        {
+          "visible": true,
+          "width": 13,
+          "height": 13
+        }
+      ],
+      "loginUx": {
+        "formVisible": true,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-BOaW6a17.js"
+        ],
+        "styles": 1
+      },
+      "route": "/account",
+      "role": "OWNER",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "OWNER",
+      "sampleId": "1656e08a48546ab9",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 2,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 687,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "58975",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1228,
+        "browserLaunchMs": 1228,
+        "browserConnectionMs": 588,
+        "contextCreateMs": 610,
+        "authMs": 1186,
+        "navigationAndReadinessMs": 373,
+        "evidenceCaptureMs": 4,
+        "totalMs": 4154
+      }
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\n兽医\nMy Tasks\n\nOperational workspace for assigned work, notes, issues, media, and lifecycle actions.\n\nNo data\nRecords will appear once data is available.",
+      "mainTextLength": 200,
+      "finalRoute": "/tasks",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 130,
+          "rightGutter": 130,
+          "width": 1180
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-BOaW6a17.js"
+        ],
+        "styles": 1
+      },
+      "route": "/tasks",
+      "role": "VET",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "VET",
+      "sampleId": "4b4aa149e5fd99b1",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 3,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 200,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "59004",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1094,
+        "browserLaunchMs": 1094,
+        "browserConnectionMs": 554,
+        "contextCreateMs": 573,
+        "authMs": 1065,
+        "navigationAndReadinessMs": 373,
+        "evidenceCaptureMs": 2,
+        "totalMs": 3137
+      }
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统 管理端\n宠康家宠物医院预约与就诊管理系统\n前台\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 977,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-BOaW6a17.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "RECEPTION",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "RECEPTION",
+      "sampleId": "d95fe69b9a55c8c2",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 4,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 977,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "59023",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1046,
+        "browserLaunchMs": 1046,
+        "browserConnectionMs": 552,
+        "contextCreateMs": 568,
+        "authMs": 996,
+        "navigationAndReadinessMs": 387,
+        "evidenceCaptureMs": 4,
+        "totalMs": 3031
+      }
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统 管理端\n宠康家宠物医院预约与就诊管理系统\n系统管理员\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nAccount Center\nTotal Users\n7\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 995,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": []
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-BOaW6a17.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ADMIN",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "ADMIN",
+      "sampleId": "b42a1d513de17277",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 5,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 995,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "59042",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1377,
+        "browserLaunchMs": 1377,
+        "browserConnectionMs": 556,
+        "contextCreateMs": 575,
+        "authMs": 959,
+        "navigationAndReadinessMs": 361,
+        "evidenceCaptureMs": 3,
+        "totalMs": 3317
+      }
+    },
+    {
+      "title": "宠康家宠物医院预约与就诊管理系统",
+      "visibleText": "Menu\n宠\n宠康家宠物医院预约与就诊管理系统\n宠康家宠物医院预约与就诊管理系统\nExplore\n宠物主人\nCatalog\n\nBrowse persisted catalog items, availability, status, and workflow entry points.\n\nCategory\nReset\nApply\nShared Equipment Kit\nActive\n\nA reservable catalog item that demonstrates availability, reservation, task, and order workflows.\n\nEquipment\nConfigured per conversion\n8 / 10\nView details\nMedia slot\nFlexible Service Space\nActive\n\nA managed space-like catalog item suitable for future room, venue, service, course, or appointment conversions.\n\nFacility\nConfigured per conversion\n3 / 3\nView details\nGuided Service Session\nActive\n\nA service-oriented catalog item for testing orders, tasks, reservation queues, and user activity history.\n\nService\nConfigured per conversion\n5 / 6\nView details",
+      "mainTextLength": 749,
+      "finalRoute": "/resources",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 130,
+          "rightGutter": 130,
+          "width": 1180
+        }
+      },
+      "images": [
+        {
+          "src": "http://localhost:8094/uploads/2c497f3d-9a72-4425-acaa-612ee579f991-shared-equipment-kit-cover.jpg",
+          "naturalWidth": 1280,
+          "naturalHeight": 719,
+          "width": 236,
+          "height": 157.328125,
+          "intrinsicRatio": 1.7802503477051461,
+          "renderedRatio": 1.500049657364187,
+          "requestFailed": false
+        },
+        {
+          "src": "http://localhost:8094/uploads/e775fae5-91bc-4078-90b8-c0da86d38563-guided-service-session-cover.jpg",
+          "naturalWidth": 1280,
+          "naturalHeight": 960,
+          "width": 236,
+          "height": 157.328125,
+          "intrinsicRatio": 1.3333333333333333,
+          "renderedRatio": 1.500049657364187,
+          "requestFailed": false
+        }
+      ],
+      "accessibility": {
+        "missingControlNames": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-1732-10",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": ""
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "selector": "#el-id-1732-11",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 14,
+          "height": 14
+        },
+        {
+          "visible": true,
+          "width": 14,
+          "height": 14
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-BOaW6a17.js"
+        ],
+        "styles": 1
+      },
+      "route": "/resources",
+      "role": "OWNER",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "OWNER",
+      "sampleId": "067b3abdc2c2be2a",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 6,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 749,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "59062",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1063,
+        "browserLaunchMs": 1063,
+        "browserConnectionMs": 564,
+        "contextCreateMs": 583,
+        "authMs": 972,
+        "navigationAndReadinessMs": 388,
+        "evidenceCaptureMs": 4,
+        "totalMs": 3036
+      }
+    }
+  ],
+  "collectorFailures": []
+}

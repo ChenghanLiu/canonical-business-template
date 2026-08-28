@@ -1,0 +1,108 @@
+{
+  "roles": [
+    {
+      "id": "OWNER",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "宠物主人",
+      "persona": "customer",
+      "dataScope": "OWN",
+      "semanticCategory": "CUSTOMER_SELF_SERVICE",
+      "landingRoute": "ACCOUNT_CENTER",
+      "landingType": "ACCOUNT_CENTER",
+      "capabilityIds": [
+        "CAP-FUNC-004",
+        "CAP-FUNC-005",
+        "CAP-FUNC-006",
+        "CAP-FUNC-010"
+      ],
+      "dataScopes": [
+        "ASSIGNED",
+        "OWN",
+        "SCOPED"
+      ],
+      "visibleSurfaceGroups": [
+        "Identity Surface",
+        "Reservation Surface"
+      ],
+      "negativeCapabilityIds": [
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY"
+      ],
+      "prohibitedSurfaceIntents": []
+    },
+    {
+      "id": "VET",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "兽医",
+      "persona": "customer",
+      "dataScope": "OWN",
+      "semanticCategory": "WORKER_ASSIGNED_EXECUTION",
+      "landingRoute": "PERSONAL_WORKSPACE",
+      "landingType": "PERSONAL_WORKSPACE",
+      "capabilityIds": [],
+      "dataScopes": [],
+      "visibleSurfaceGroups": [],
+      "negativeCapabilityIds": [],
+      "prohibitedSurfaceIntents": []
+    },
+    {
+      "id": "RECEPTION",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "前台",
+      "persona": "customer",
+      "dataScope": "OWN",
+      "semanticCategory": "OPERATIONS_STAFF",
+      "landingRoute": "OPERATIONAL",
+      "landingType": "OPERATIONAL",
+      "capabilityIds": [],
+      "dataScopes": [],
+      "visibleSurfaceGroups": [],
+      "negativeCapabilityIds": [],
+      "prohibitedSurfaceIntents": []
+    },
+    {
+      "id": "ADMIN",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "系统管理员",
+      "persona": "admin",
+      "dataScope": "ALL",
+      "semanticCategory": "MANAGEMENT",
+      "landingRoute": "EXECUTIVE",
+      "landingType": "EXECUTIVE",
+      "capabilityIds": [
+        "CAP-FUNC-001",
+        "CAP-FUNC-002",
+        "CAP-FUNC-003",
+        "CAP-FUNC-007",
+        "CAP-FUNC-008",
+        "CAP-FUNC-009",
+        "CAP-FUNC-011",
+        "CAP-FUNC-012",
+        "CAP-FUNC-013",
+        "CAP-FUNC-014",
+        "CAP-FUNC-015",
+        "CAP-FUNC-016"
+      ],
+      "dataScopes": [
+        "OWN",
+        "SCOPED"
+      ],
+      "visibleSurfaceGroups": [
+        "Catalog Detail",
+        "Catalog Listing",
+        "Media Surface",
+        "Reservation Surface"
+      ],
+      "negativeCapabilityIds": [
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "EXPLICITLY_PROHIBITED_CAPABILITY"
+      ],
+      "prohibitedSurfaceIntents": []
+    }
+  ]
+}

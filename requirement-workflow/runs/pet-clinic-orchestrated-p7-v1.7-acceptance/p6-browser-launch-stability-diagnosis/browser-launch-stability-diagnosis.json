@@ -1,0 +1,465 @@
+{
+  "requestedSampleCount": 6,
+  "successfulSampleCount": 6,
+  "failedSampleCount": 0,
+  "browserLaunchFailures": 0,
+  "sampleOrder": [
+    {
+      "role": "ANONYMOUS",
+      "path": "/login",
+      "kind": "login",
+      "account": {}
+    },
+    {
+      "role": "OWNER",
+      "path": "/account",
+      "kind": "landing",
+      "account": {
+        "username": "owner1",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "宠物主人",
+        "role": "OWNER"
+      }
+    },
+    {
+      "role": "VET",
+      "path": "/tasks",
+      "kind": "landing",
+      "account": {
+        "username": "vet1",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "兽医",
+        "role": "VET"
+      }
+    },
+    {
+      "role": "RECEPTION",
+      "path": "/admin",
+      "kind": "landing",
+      "account": {
+        "username": "reception1",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "前台",
+        "role": "RECEPTION"
+      }
+    },
+    {
+      "role": "ADMIN",
+      "path": "/admin",
+      "kind": "landing",
+      "account": {
+        "username": "admin1",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "系统管理员",
+        "role": "ADMIN"
+      }
+    },
+    {
+      "role": "OWNER",
+      "path": "/resources",
+      "kind": "owner-business",
+      "account": {
+        "username": "owner1",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "宠物主人",
+        "role": "OWNER"
+      }
+    }
+  ],
+  "launchMode": "one Chrome process per BrowserSample",
+  "collectorConcurrency": "sequential",
+  "chromeExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+  "chromeVersion": "Google Chrome for Testing 151.0.7922.34",
+  "remoteDebuggingStrategy": "explicit free 127.0.0.1 port, /json/version readiness, DevToolsActivePort fallback",
+  "profileStrategy": "unique mkdtemp user-data-dir per sample",
+  "tempDirStrategy": "remove profile after owned process exits",
+  "timeoutPolicy": {
+    "devToolsEndpointSeconds": 18,
+    "browserConnectionSeconds": 8,
+    "pageReadinessSeconds": 15,
+    "shutdownSeconds": 5
+  },
+  "perAttempt": [
+    {
+      "sampleIndex": 1,
+      "sampleContext": {
+        "role": "ANONYMOUS",
+        "path": "/login",
+        "kind": "login",
+        "account": {}
+      },
+      "status": "PASS",
+      "profilePath": "/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/p6-chrome-profile-5ce5y31h",
+      "profileExistsAfterReturn": false,
+      "debuggingPort": "57137",
+      "launchPid": 28930,
+      "launchStart": 1787807686.5471208,
+      "devToolsReady": true,
+      "devToolsReadyStrategy": "jsonVersion",
+      "failureStage": "",
+      "failureNotes": "",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "launchArgs": [
+        "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+        "--headless=new",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-extensions",
+        "--disable-sync",
+        "--disable-default-apps",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-dev-shm-usage",
+        "--remote-debugging-port=57137",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-allow-origins=*",
+        "--window-size=1440,900",
+        "--user-data-dir=/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/p6-chrome-profile-5ce5y31h"
+      ],
+      "timings": {
+        "devToolsReadyMs": 3349,
+        "browserLaunchMs": 3350,
+        "browserConnectionMs": 551,
+        "contextCreateMs": 588,
+        "authMs": 0,
+        "navigationAndReadinessMs": 1034,
+        "evidenceCaptureMs": 7,
+        "totalMs": 6062
+      },
+      "totalMeasuredMs": 6667,
+      "sampleId": "1e0bbd914d71f008",
+      "finalRoute": "/login",
+      "fullFidelity": true,
+      "processesBefore": [],
+      "processesAfter": [],
+      "cleanupResult": {
+        "ownedAutomationProcessesAfterSample": 0,
+        "profileRemoved": true
+      }
+    },
+    {
+      "sampleIndex": 2,
+      "sampleContext": {
+        "role": "OWNER",
+        "path": "/account",
+        "kind": "landing",
+        "account": {
+          "username": "owner1",
+          "password": "user123",
+          "enabled": true,
+          "displayName": "宠物主人",
+          "role": "OWNER"
+        }
+      },
+      "status": "PASS",
+      "profilePath": "/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/p6-chrome-profile-3f6807vh",
+      "profileExistsAfterReturn": false,
+      "debuggingPort": "57175",
+      "launchPid": 28968,
+      "launchStart": 1787807694.708655,
+      "devToolsReady": true,
+      "devToolsReadyStrategy": "jsonVersion",
+      "failureStage": "",
+      "failureNotes": "",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "launchArgs": [
+        "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+        "--headless=new",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-extensions",
+        "--disable-sync",
+        "--disable-default-apps",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-dev-shm-usage",
+        "--remote-debugging-port=57175",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-allow-origins=*",
+        "--window-size=1440,900",
+        "--user-data-dir=/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/p6-chrome-profile-3f6807vh"
+      ],
+      "timings": {
+        "devToolsReadyMs": 2543,
+        "browserLaunchMs": 2544,
+        "browserConnectionMs": 553,
+        "contextCreateMs": 578,
+        "authMs": 1167,
+        "navigationAndReadinessMs": 382,
+        "evidenceCaptureMs": 12,
+        "totalMs": 4778
+      },
+      "totalMeasuredMs": 5091,
+      "sampleId": "1656e08a48546ab9",
+      "finalRoute": "/account",
+      "fullFidelity": true,
+      "processesBefore": [],
+      "processesAfter": [],
+      "cleanupResult": {
+        "ownedAutomationProcessesAfterSample": 0,
+        "profileRemoved": true
+      }
+    },
+    {
+      "sampleIndex": 3,
+      "sampleContext": {
+        "role": "VET",
+        "path": "/tasks",
+        "kind": "landing",
+        "account": {
+          "username": "vet1",
+          "password": "user123",
+          "enabled": true,
+          "displayName": "兽医",
+          "role": "VET"
+        }
+      },
+      "status": "PASS",
+      "profilePath": "/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/p6-chrome-profile-dk5o0h1h",
+      "profileExistsAfterReturn": false,
+      "debuggingPort": "57209",
+      "launchPid": 28994,
+      "launchStart": 1787807700.7544708,
+      "devToolsReady": true,
+      "devToolsReadyStrategy": "jsonVersion",
+      "failureStage": "",
+      "failureNotes": "",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "launchArgs": [
+        "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+        "--headless=new",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-extensions",
+        "--disable-sync",
+        "--disable-default-apps",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-dev-shm-usage",
+        "--remote-debugging-port=57209",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-allow-origins=*",
+        "--window-size=1440,900",
+        "--user-data-dir=/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/p6-chrome-profile-dk5o0h1h"
+      ],
+      "timings": {
+        "devToolsReadyMs": 2615,
+        "browserLaunchMs": 2615,
+        "browserConnectionMs": 554,
+        "contextCreateMs": 596,
+        "authMs": 1130,
+        "navigationAndReadinessMs": 375,
+        "evidenceCaptureMs": 6,
+        "totalMs": 4766
+      },
+      "totalMeasuredMs": 4968,
+      "sampleId": "4b4aa149e5fd99b1",
+      "finalRoute": "/tasks",
+      "fullFidelity": true,
+      "processesBefore": [],
+      "processesAfter": [],
+      "cleanupResult": {
+        "ownedAutomationProcessesAfterSample": 0,
+        "profileRemoved": true
+      }
+    },
+    {
+      "sampleIndex": 4,
+      "sampleContext": {
+        "role": "RECEPTION",
+        "path": "/admin",
+        "kind": "landing",
+        "account": {
+          "username": "reception1",
+          "password": "user123",
+          "enabled": true,
+          "displayName": "前台",
+          "role": "RECEPTION"
+        }
+      },
+      "status": "PASS",
+      "profilePath": "/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/p6-chrome-profile-gnjofbol",
+      "profileExistsAfterReturn": false,
+      "debuggingPort": "57240",
+      "launchPid": 29033,
+      "launchStart": 1787807707.015309,
+      "devToolsReady": true,
+      "devToolsReadyStrategy": "jsonVersion",
+      "failureStage": "",
+      "failureNotes": "",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "launchArgs": [
+        "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+        "--headless=new",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-extensions",
+        "--disable-sync",
+        "--disable-default-apps",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-dev-shm-usage",
+        "--remote-debugging-port=57240",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-allow-origins=*",
+        "--window-size=1440,900",
+        "--user-data-dir=/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/p6-chrome-profile-gnjofbol"
+      ],
+      "timings": {
+        "devToolsReadyMs": 1974,
+        "browserLaunchMs": 1974,
+        "browserConnectionMs": 561,
+        "contextCreateMs": 608,
+        "authMs": 1328,
+        "navigationAndReadinessMs": 463,
+        "evidenceCaptureMs": 4,
+        "totalMs": 4430
+      },
+      "totalMeasuredMs": 5001,
+      "sampleId": "d95fe69b9a55c8c2",
+      "finalRoute": "/admin",
+      "fullFidelity": true,
+      "processesBefore": [],
+      "processesAfter": [],
+      "cleanupResult": {
+        "ownedAutomationProcessesAfterSample": 0,
+        "profileRemoved": true
+      }
+    },
+    {
+      "sampleIndex": 5,
+      "sampleContext": {
+        "role": "ADMIN",
+        "path": "/admin",
+        "kind": "landing",
+        "account": {
+          "username": "admin1",
+          "password": "user123",
+          "enabled": true,
+          "displayName": "系统管理员",
+          "role": "ADMIN"
+        }
+      },
+      "status": "PASS",
+      "profilePath": "/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/p6-chrome-profile-j3z9xvxc",
+      "profileExistsAfterReturn": false,
+      "debuggingPort": "57268",
+      "launchPid": 29074,
+      "launchStart": 1787807713.40023,
+      "devToolsReady": true,
+      "devToolsReadyStrategy": "jsonVersion",
+      "failureStage": "",
+      "failureNotes": "",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "launchArgs": [
+        "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+        "--headless=new",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-extensions",
+        "--disable-sync",
+        "--disable-default-apps",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-dev-shm-usage",
+        "--remote-debugging-port=57268",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-allow-origins=*",
+        "--window-size=1440,900",
+        "--user-data-dir=/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/p6-chrome-profile-j3z9xvxc"
+      ],
+      "timings": {
+        "devToolsReadyMs": 2659,
+        "browserLaunchMs": 2659,
+        "browserConnectionMs": 556,
+        "contextCreateMs": 594,
+        "authMs": 1035,
+        "navigationAndReadinessMs": 377,
+        "evidenceCaptureMs": 7,
+        "totalMs": 4715
+      },
+      "totalMeasuredMs": 4935,
+      "sampleId": "b42a1d513de17277",
+      "finalRoute": "/admin",
+      "fullFidelity": true,
+      "processesBefore": [],
+      "processesAfter": [],
+      "cleanupResult": {
+        "ownedAutomationProcessesAfterSample": 0,
+        "profileRemoved": true
+      }
+    },
+    {
+      "sampleIndex": 6,
+      "sampleContext": {
+        "role": "OWNER",
+        "path": "/resources",
+        "kind": "owner-business",
+        "account": {
+          "username": "owner1",
+          "password": "user123",
+          "enabled": true,
+          "displayName": "宠物主人",
+          "role": "OWNER"
+        }
+      },
+      "status": "PASS",
+      "profilePath": "/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/p6-chrome-profile-b1t45pu7",
+      "profileExistsAfterReturn": false,
+      "debuggingPort": "57300",
+      "launchPid": 29100,
+      "launchStart": 1787807719.581193,
+      "devToolsReady": true,
+      "devToolsReadyStrategy": "jsonVersion",
+      "failureStage": "",
+      "failureNotes": "",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "launchArgs": [
+        "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+        "--headless=new",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-extensions",
+        "--disable-sync",
+        "--disable-default-apps",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-dev-shm-usage",
+        "--remote-debugging-port=57300",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-allow-origins=*",
+        "--window-size=1440,900",
+        "--user-data-dir=/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/p6-chrome-profile-b1t45pu7"
+      ],
+      "timings": {
+        "devToolsReadyMs": 1907,
+        "browserLaunchMs": 1907,
+        "browserConnectionMs": 556,
+        "contextCreateMs": 600,
+        "authMs": 1027,
+        "navigationAndReadinessMs": 377,
+        "evidenceCaptureMs": 5,
+        "totalMs": 3982
+      },
+      "totalMeasuredMs": 4200,
+      "sampleId": "067b3abdc2c2be2a",
+      "finalRoute": "/resources",
+      "fullFidelity": true,
+      "processesBefore": [],
+      "processesAfter": [],
+      "cleanupResult": {
+        "ownedAutomationProcessesAfterSample": 0,
+        "profileRemoved": true
+      }
+    }
+  ],
+  "orphanProcessesBefore": [],
+  "orphanProcessesAfter": [],
+  "rootCause": "P6 CDP fallback used macOS Google Chrome app with --remote-debugging-port=0 and waited only for DevToolsActivePort. On this host that Chrome app starts but never exposes a CDP endpoint or DevToolsActivePort. Chrome for Testing exposes CDP via /json/version on an explicit port.",
+  "confidence": "HIGH"
+}

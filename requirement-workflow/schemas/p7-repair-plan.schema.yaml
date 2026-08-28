@@ -1,6 +1,6 @@
 schemaVersion: 1
 phase: P7
-description: Canonical P7 V1.6 bounded root-cause-guided repair plan with live authoritative P6 BrowserSample invocation.
+description: Canonical P7 V1.12 proof-gated Element Plus accessibility repair plan with DOM-target verification, deployment-model-aware runtime refresh, asset freshness attestation before live authoritative P6 BrowserSample replay can authorize KEEP, and source/dist/runtime transaction consistency at terminal outcomes.
 required:
   - p7Version
   - groups
@@ -24,6 +24,8 @@ groupRequired:
   - strategyConfidence
   - attemptBudget
   - validatorCheckContexts
+  - domVerificationTargets
+  - patchIntentContracts
   - validationFidelityPlan
   - requiredReplayChecks
   - freshEvidenceCapturePlan

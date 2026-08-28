@@ -198,12 +198,12 @@ It consumes P1/P2/P3 PASS artifacts, requires an explicit safe `--output`, copie
 
 ## Automated P7
 
-Canonical P7 Repair Agent V1.5 now automates bounded customer-code repair only:
+Canonical P7 Repair Agent V1.10 now automates bounded customer-code repair only:
 
 - `requirement-workflow/repair/repair_agent.py`
 - `requirement-workflow/repair/README.md`
 
-It consumes structured P5/P6 repair handoffs, applies only authorized `CUSTOMER_CODE` repairs, preserves transactional rollback, and keeps repairs only pending full revalidation. V1.5 requires exact single-check replay evidence to flow through the same P6 BrowserSample pipeline used by full P6; source-derived `CURRENT_RUNTIME_SOURCE_COMPATIBILITY` observations are diagnostics only and cannot justify KEEP.
+It consumes structured P5/P6 repair handoffs, applies only authorized `CUSTOMER_CODE` repairs, preserves transactional rollback, and keeps repairs only pending full revalidation. V1.10 preserves exact single-check replay through the same P6 BrowserSample pipeline used by full P6, requires DOM target propagation for accessibility KEEP, and selects Element Plus input/select/upload accessible-name repairs only from rendered-DOM-proven strategies.
 
 ## Delivery Sanitization
 

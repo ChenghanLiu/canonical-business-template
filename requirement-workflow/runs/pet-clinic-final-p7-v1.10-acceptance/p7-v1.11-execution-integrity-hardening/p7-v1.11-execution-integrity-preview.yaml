@@ -1,0 +1,44 @@
+p7Version: "1.11"
+mode: DRY_PREVIEW
+customerReference: /Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.10
+customerFunctionalSourceChangesDuringHardening: 0
+uploadTypeSafeIntegration:
+  v110Failure: Generated helper accepted Element | null while Vue template ref callback may pass Element | ComponentPublicInstance | null.
+  v111Mechanic: Generated TypeScript helper accepts unknown, narrows HTMLElement directly, and safely resolves component instances through $el without any.
+  ownershipScoped: true
+  globalQueryAllowed: false
+  disposableCustomerShapeBuild:
+    command: npm run build
+    exitCode: 0
+    notes: Temporary copy of reference frontend patched with V1.11 upload helper passed vue-tsc --noEmit && vite build.
+runtimeFreshnessChains:
+  - logicalElement: RESOURCES_SEARCH_TEXT_INPUT
+    v110SourceStrategy: PROVEN
+    v110SourcePatchReachedCompiledVNode: true
+    v110RuntimeAssetFresh: false
+    distEntryAsset: /assets/index-DQPeoKDV.js
+    servedEntryAsset: /assets/index-BOaW6a17.js
+    v111ExpectedBehavior: Refresh runtime according to deployment model, attest dist/served/browser asset identity, and only then run P6 replay.
+  - logicalElement: RESOURCES_FILTER_SELECT_INPUT
+    v110SourceStrategy: PROVEN
+    v110SourcePatchReachedCompiledVNode: true
+    v110RuntimeAssetFresh: false
+    distEntryAsset: /assets/index-DQPeoKDV.js
+    servedEntryAsset: /assets/index-BOaW6a17.js
+    v111ExpectedBehavior: Refresh runtime according to deployment model, attest dist/served/browser asset identity, and only then run P6 replay.
+deploymentModel:
+  model: DOCKER_FRONTEND_IMAGE_COPIES_BUILD_ARTIFACTS
+  minimumRefresh: docker compose build frontend && docker compose up -d frontend
+  restartAloneSufficient: false
+keepGate:
+  buildPassAloneCanAuthorizeAccessibilityKeep: false
+  freshBrowserAloneProvesFreshApplicationBundle: false
+  patchedSourceHashAloneProvesFreshRuntime: false
+  required:
+    - functionalSourcePatch
+    - buildPass
+    - runtimeFreshnessFresh
+    - exactDomTargetResolved
+    - domPropagationVerified
+    - p6ExactCheckPass
+    - regressionGuardPass

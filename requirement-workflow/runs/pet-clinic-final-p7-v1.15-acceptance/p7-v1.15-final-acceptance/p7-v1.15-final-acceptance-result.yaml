@@ -1,0 +1,1033 @@
+{
+  "runId": "pet-clinic-final-p7-v1.15-acceptance",
+  "generatedAt": "2026-08-27T23:38:22.127828+00:00",
+  "orchestratorVersion": "1.0",
+  "p6Version": "1.1",
+  "p7Version": "1.15",
+  "p8Version": "1.0",
+  "freshCustomerTarget": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.15",
+  "freshDeliveryTarget": "/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.15-delivery",
+  "rawRequirements": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/pet-clinic-final-p7-v1.15-acceptance/input/pet-clinic-materialization-v1-raw-requirements.md",
+  "phaseStatuses": {
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "PASS",
+    "P4": "PASS",
+    "P5-round-0": "PASS",
+    "P6-round-0": "REPAIR_REQUIRED",
+    "P7-round-1": "PARTIAL",
+    "P5-round-1": "PASS",
+    "P6-round-1": "REPAIR_REQUIRED",
+    "P7-round-2": "PARTIAL",
+    "P5-round-2": "PASS",
+    "P6-round-2": "REPAIR_REQUIRED"
+  },
+  "phaseVersions": {
+    "P1": "1",
+    "P2": "1.1",
+    "P3": "1.1",
+    "P4": "1.7",
+    "P5": "1.1",
+    "P6": "1.1",
+    "P7": "1.15",
+    "P8": "1.0"
+  },
+  "p4Gates": {
+    "status": "PASS",
+    "executorVersion": "1.7",
+    "materializationLevel": "TRUE_MATERIALIZER",
+    "semanticMaterializationVerified": true,
+    "runtimeVerified": true,
+    "runtimePolicyVerified": true,
+    "materializationEvidenceComplete": true,
+    "backendBuildVerified": true,
+    "frontendBuildVerified": true
+  },
+  "initialP5Status": "PASS",
+  "initialP6Status": "REPAIR_REQUIRED",
+  "initialFindings": [
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-D9E0FFB6",
+      "fingerprint": "d9e0ffb6db2cb72e",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue",
+      "contexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-1552-10",
+          "sampleId": "067b3abdc2c2be2a"
+        }
+      ],
+      "expected": "visible controls have a programmatic accessible name",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner",
+          "selector": "#el-id-1552-10",
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ]
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-52BC0EB3",
+      "fingerprint": "52bc0eb3366f8bb5",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue",
+      "contexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-1552-11",
+          "sampleId": "067b3abdc2c2be2a"
+        }
+      ],
+      "expected": "visible controls have a programmatic accessible name",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input",
+          "selector": "#el-id-1552-11",
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ]
+    }
+  ],
+  "initialRepairGroups": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-52BC0EB3"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "summary": "CUSTOMER_CODE / LAYOUT_REPAIR (1 finding)",
+      "groupRootCause": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "groupComponentHints": [
+        "FilterBar.vue"
+      ],
+      "targetFindingIds": [
+        "P6-ACCESSIBILITY-BASIC-52BC0EB3"
+      ],
+      "targetLogicalElements": [
+        "RESOURCES_FILTER_SELECT_INPUT"
+      ],
+      "targetContexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-1552-11",
+          "sampleId": "067b3abdc2c2be2a"
+        }
+      ],
+      "allowedPathHints": [
+        "FilterBar.vue"
+      ],
+      "groupingConfidence": "HIGH",
+      "repairGroupKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT"
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "LAYOUT_REPAIR",
+      "priority": "P3",
+      "findingIds": [
+        "P6-ACCESSIBILITY-BASIC-D9E0FFB6"
+      ],
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "summary": "CUSTOMER_CODE / LAYOUT_REPAIR (1 finding)",
+      "groupRootCause": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "groupComponentHints": [
+        "FilterBar.vue"
+      ],
+      "targetFindingIds": [
+        "P6-ACCESSIBILITY-BASIC-D9E0FFB6"
+      ],
+      "targetLogicalElements": [
+        "RESOURCES_SEARCH_TEXT_INPUT"
+      ],
+      "targetContexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-1552-10",
+          "sampleId": "067b3abdc2c2be2a"
+        }
+      ],
+      "allowedPathHints": [
+        "FilterBar.vue"
+      ],
+      "groupingConfidence": "HIGH",
+      "repairGroupKey": "P6|ACCESSIBILITY_BASIC|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT"
+    }
+  ],
+  "browserHealth": {
+    "round0": {
+      "requiredBrowserSamples": 6,
+      "successfulBrowserSamples": 6,
+      "browserSampleFailures": 0,
+      "browserLaunchFailures": 0,
+      "ownedOrphanAutomationChromeProcesses": 0
+    },
+    "round1": {
+      "requiredBrowserSamples": 6,
+      "successfulBrowserSamples": 6,
+      "browserSampleFailures": 0,
+      "browserLaunchFailures": 0,
+      "ownedOrphanAutomationChromeProcesses": 0
+    },
+    "round2": {
+      "requiredBrowserSamples": 6,
+      "successfulBrowserSamples": 6,
+      "browserSampleFailures": 0,
+      "browserLaunchFailures": 0,
+      "ownedOrphanAutomationChromeProcesses": 0
+    }
+  },
+  "repairRoundsExecuted": 2,
+  "maxRepairRounds": 2,
+  "strategySelections": [
+    {
+      "round": 1,
+      "repairGroupId": "P6-RG-001",
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "sourceOwner": "frontend/src/components/ui/FilterBar.vue",
+      "frameworkComponent": "ELEMENT_PLUS_SELECT",
+      "strategyId": "ELEMENT_PLUS_SELECT_EXACT_DOM_ACCESSIBLE_NAME",
+      "proofStatus": "PROVEN",
+      "proofScope": "CUSTOMER_SHAPE_EXACT_P6_NATIVE_TARGET",
+      "sourceMechanic": "EL_SELECT_OWNERSHIP_SCOPED_EXACT_DOM_ARIA",
+      "exactDomTarget": "el-select__input",
+      "lifecycleMechanic": "onMounted/onUpdated/watch with nextTick reapplication; select visible-change also reapplies",
+      "groupStatus": "ROLLED_BACK_INEFFECTIVE",
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ]
+    },
+    {
+      "round": 1,
+      "repairGroupId": "P6-RG-002",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "sourceOwner": "frontend/src/components/ui/SearchInput.vue",
+      "frameworkComponent": "ELEMENT_PLUS_INPUT",
+      "strategyId": "SEARCH_INPUT_EXACT_DOM_ACCESSIBLE_NAME",
+      "proofStatus": "PROVEN",
+      "proofScope": "CUSTOMER_SHAPE_EXACT_P6_NATIVE_TARGET",
+      "sourceMechanic": "SEARCH_INPUT_OWNERSHIP_SCOPED_EXACT_DOM_ARIA",
+      "exactDomTarget": "el-input__inner",
+      "lifecycleMechanic": "onMounted/onUpdated/watch with nextTick reapplication",
+      "groupStatus": "ROLLED_BACK_INEFFECTIVE",
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ]
+    },
+    {
+      "round": 2,
+      "repairGroupId": "P6-RG-001",
+      "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+      "sourceOwner": "frontend/src/components/ui/EntityMediaEditor.vue",
+      "frameworkComponent": "ELEMENT_PLUS_UPLOAD",
+      "strategyId": "ELEMENT_PLUS_UPLOAD_FILE_INPUT_ACCESSIBLE_NAME",
+      "proofStatus": "PROVEN",
+      "proofScope": null,
+      "sourceMechanic": "EL_UPLOAD_SCOPED_IMPERATIVE_FILE_INPUT_ARIA",
+      "exactDomTarget": "el-upload__input",
+      "lifecycleMechanic": null,
+      "groupStatus": "KEPT_PENDING_FULL_REVALIDATION",
+      "failureReasons": []
+    },
+    {
+      "round": 2,
+      "repairGroupId": "P6-RG-002",
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "sourceOwner": "frontend/src/components/ui/FilterBar.vue",
+      "frameworkComponent": "ELEMENT_PLUS_SELECT",
+      "strategyId": "ELEMENT_PLUS_SELECT_EXACT_DOM_ACCESSIBLE_NAME",
+      "proofStatus": "PROVEN",
+      "proofScope": "CUSTOMER_SHAPE_EXACT_P6_NATIVE_TARGET",
+      "sourceMechanic": "EL_SELECT_OWNERSHIP_SCOPED_EXACT_DOM_ARIA",
+      "exactDomTarget": "el-select__input",
+      "lifecycleMechanic": "onMounted/onUpdated/watch with nextTick reapplication; select visible-change also reapplies",
+      "groupStatus": "ROLLED_BACK_INEFFECTIVE",
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ]
+    },
+    {
+      "round": 2,
+      "repairGroupId": "P6-RG-003",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "sourceOwner": "frontend/src/components/ui/SearchInput.vue",
+      "frameworkComponent": "ELEMENT_PLUS_INPUT",
+      "strategyId": "SEARCH_INPUT_EXACT_DOM_ACCESSIBLE_NAME",
+      "proofStatus": "PROVEN",
+      "proofScope": "CUSTOMER_SHAPE_EXACT_P6_NATIVE_TARGET",
+      "sourceMechanic": "SEARCH_INPUT_OWNERSHIP_SCOPED_EXACT_DOM_ARIA",
+      "exactDomTarget": "el-input__inner",
+      "lifecycleMechanic": "onMounted/onUpdated/watch with nextTick reapplication",
+      "groupStatus": "ROLLED_BACK_INEFFECTIVE",
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ]
+    }
+  ],
+  "ownershipResults": [
+    {
+      "round": 1,
+      "repairGroupId": "P6-RG-001",
+      "logicalElements": [
+        "RESOURCES_FILTER_SELECT_INPUT"
+      ],
+      "selectedTarget": "frontend/src/components/ui/FilterBar.vue",
+      "owningComponent": "FilterBar",
+      "frameworkComponentType": "ELEMENT_PLUS_SELECT",
+      "ownershipDepth": 0,
+      "tracePath": [
+        "frontend/src/components/ui/FilterBar.vue"
+      ],
+      "confidence": "HIGH",
+      "groupStatus": "ROLLED_BACK_INEFFECTIVE"
+    },
+    {
+      "round": 1,
+      "repairGroupId": "P6-RG-002",
+      "logicalElements": [
+        "RESOURCES_SEARCH_TEXT_INPUT"
+      ],
+      "selectedTarget": "frontend/src/components/ui/SearchInput.vue",
+      "owningComponent": "SearchInput",
+      "frameworkComponentType": "ELEMENT_PLUS_INPUT",
+      "ownershipDepth": 1,
+      "tracePath": [
+        "frontend/src/components/ui/FilterBar.vue",
+        "frontend/src/components/ui/SearchInput.vue"
+      ],
+      "confidence": "HIGH",
+      "groupStatus": "ROLLED_BACK_INEFFECTIVE"
+    },
+    {
+      "round": 2,
+      "repairGroupId": "P6-RG-001",
+      "logicalElements": [
+        "ACCOUNT_PET_UPLOAD_INPUT"
+      ],
+      "selectedTarget": "frontend/src/components/ui/EntityMediaEditor.vue",
+      "owningComponent": "EntityMediaEditor",
+      "frameworkComponentType": "ELEMENT_PLUS_UPLOAD",
+      "ownershipDepth": 1,
+      "tracePath": [
+        "frontend/src/views/user/AccountCenterView.vue",
+        "frontend/src/components/ui/EntityMediaEditor.vue"
+      ],
+      "confidence": "HIGH",
+      "groupStatus": "KEPT_PENDING_FULL_REVALIDATION"
+    },
+    {
+      "round": 2,
+      "repairGroupId": "P6-RG-002",
+      "logicalElements": [
+        "RESOURCES_FILTER_SELECT_INPUT"
+      ],
+      "selectedTarget": "frontend/src/components/ui/FilterBar.vue",
+      "owningComponent": "FilterBar",
+      "frameworkComponentType": "ELEMENT_PLUS_SELECT",
+      "ownershipDepth": 0,
+      "tracePath": [
+        "frontend/src/components/ui/FilterBar.vue"
+      ],
+      "confidence": "HIGH",
+      "groupStatus": "ROLLED_BACK_INEFFECTIVE"
+    },
+    {
+      "round": 2,
+      "repairGroupId": "P6-RG-003",
+      "logicalElements": [
+        "RESOURCES_SEARCH_TEXT_INPUT"
+      ],
+      "selectedTarget": "frontend/src/components/ui/SearchInput.vue",
+      "owningComponent": "SearchInput",
+      "frameworkComponentType": "ELEMENT_PLUS_INPUT",
+      "ownershipDepth": 1,
+      "tracePath": [
+        "frontend/src/components/ui/FilterBar.vue",
+        "frontend/src/components/ui/SearchInput.vue"
+      ],
+      "confidence": "HIGH",
+      "groupStatus": "ROLLED_BACK_INEFFECTIVE"
+    }
+  ],
+  "exactDomResults": [
+    {
+      "round": 1,
+      "repairGroupId": "P6-RG-001",
+      "logicalElements": [
+        "RESOURCES_FILTER_SELECT_INPUT"
+      ],
+      "groupStatus": "ROLLED_BACK_INEFFECTIVE",
+      "domTargetPropagationStatuses": [
+        "TARGET_NOT_FOUND"
+      ],
+      "domTargetPropagationVerified": 0,
+      "runtimeFreshnessStatuses": [
+        "FRESH"
+      ],
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "reason": "validator check replay failed",
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ]
+    },
+    {
+      "round": 1,
+      "repairGroupId": "P6-RG-002",
+      "logicalElements": [
+        "RESOURCES_SEARCH_TEXT_INPUT"
+      ],
+      "groupStatus": "ROLLED_BACK_INEFFECTIVE",
+      "domTargetPropagationStatuses": [
+        "TARGET_NOT_FOUND"
+      ],
+      "domTargetPropagationVerified": 0,
+      "runtimeFreshnessStatuses": [
+        "FRESH"
+      ],
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "reason": "validator check replay failed",
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ]
+    },
+    {
+      "round": 2,
+      "repairGroupId": "P6-RG-001",
+      "logicalElements": [
+        "ACCOUNT_PET_UPLOAD_INPUT"
+      ],
+      "groupStatus": "KEPT_PENDING_FULL_REVALIDATION",
+      "domTargetPropagationStatuses": [
+        "VERIFIED"
+      ],
+      "domTargetPropagationVerified": 1,
+      "runtimeFreshnessStatuses": [
+        "FRESH"
+      ],
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "reason": "exact validator replay passed",
+      "failureReasons": []
+    },
+    {
+      "round": 2,
+      "repairGroupId": "P6-RG-002",
+      "logicalElements": [
+        "RESOURCES_FILTER_SELECT_INPUT"
+      ],
+      "groupStatus": "ROLLED_BACK_INEFFECTIVE",
+      "domTargetPropagationStatuses": [
+        "TARGET_NOT_FOUND"
+      ],
+      "domTargetPropagationVerified": 0,
+      "runtimeFreshnessStatuses": [
+        "FRESH"
+      ],
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "reason": "validator check replay failed",
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ]
+    },
+    {
+      "round": 2,
+      "repairGroupId": "P6-RG-003",
+      "logicalElements": [
+        "RESOURCES_SEARCH_TEXT_INPUT"
+      ],
+      "groupStatus": "ROLLED_BACK_INEFFECTIVE",
+      "domTargetPropagationStatuses": [
+        "TARGET_NOT_FOUND"
+      ],
+      "domTargetPropagationVerified": 0,
+      "runtimeFreshnessStatuses": [
+        "FRESH"
+      ],
+      "validationFidelity": "EXACT_CHECK_REPLAY",
+      "reason": "validator check replay failed",
+      "failureReasons": [
+        "PATCH_DID_NOT_AFFECT_RENDERED_PATH",
+        "ROOT_CAUSE_MISIDENTIFIED"
+      ]
+    }
+  ],
+  "dockerBuildProvenance": {
+    "deploymentBuildMode": "DOCKER_INTERNAL_BUILD",
+    "hostDistUsedAsDeployedArtifactAuthority": false,
+    "dockerInternalBuildIdentityChecks": 18,
+    "permanentNoCacheUsed": false,
+    "randomTimestampCacheBustingUsed": false
+  },
+  "runningImageResults": {
+    "runningImageObservations": 82,
+    "runningImageObservationsSuccessful": 82,
+    "runningImageObservationFailures": 0,
+    "runningImageGenuineMismatches": 0,
+    "machineReadableObserverUsedStructuredInspect": true
+  },
+  "runtimeFreshnessResults": {
+    "runtimeFreshnessChecks": 5,
+    "runtimeFreshnessPassed": 5,
+    "runtimeFreshnessFailed": 0,
+    "staleRuntimeEvidenceUsedToAuthorizeKeep": 0
+  },
+  "transactionResults": {
+    "round1FinalTransactionConsistency": "CONSISTENT",
+    "round2FinalTransactionConsistency": "CONSISTENT",
+    "finalP7TransactionConsistency": "CONSISTENT",
+    "sourceOnlyRollbacks": 0,
+    "rollbackFailures": 0,
+    "transactionDriftDetections": 0
+  },
+  "round1RepairResults": {
+    "status": "PARTIAL",
+    "repairGroupsReceived": 2,
+    "groupsAttempted": 2,
+    "groupsKept": 0,
+    "groupsRolledBackIneffective": 2,
+    "groupsRolledBackRegression": 0,
+    "groupsRolledBackUnverifiable": 0,
+    "groupsFailedExecution": 0,
+    "groupsAttemptExhausted": 2,
+    "validatorChecksReplayed": 2,
+    "validatorChecksPassed": 0,
+    "validatorChecksFailed": 2,
+    "domTargetPropagationVerified": 0,
+    "domTargetPropagationTargetNotFound": 2,
+    "runtimeFreshnessChecks": 2,
+    "runtimeFreshnessPassed": 2,
+    "runtimeFreshnessFailed": 0,
+    "dockerInternalBuildIdentityChecks": 8,
+    "hostDistAuthoritativeInDockerInternalBuild": false,
+    "repairTransactionsCommitted": 0,
+    "repairTransactionsRolledBack": 6,
+    "repairTransactionRollbackFailures": 0,
+    "repairTransactionDriftDetections": 0,
+    "finalTransactionConsistency": "CONSISTENT",
+    "unsafeApproximateKeeps": 0,
+    "historicalEvidenceUsedAsPostPatchActual": 0,
+    "manualBypassCount": 0,
+    "giantFallbackCount": 0,
+    "frameworkChangesByP7": 0,
+    "upstreamArtifactChangesByP7": 0,
+    "customerFilesChanged": 0,
+    "customerChangedFiles": []
+  },
+  "round1Revalidation": {
+    "p5Status": "PASS",
+    "p6Status": "REPAIR_REQUIRED",
+    "findings": [
+      {
+        "findingId": "P6-ACCESSIBILITY-BASIC-854982B3",
+        "fingerprint": "854982b3e71a2c55",
+        "checkId": "P6-ACCESSIBILITY-BASIC",
+        "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+        "repairScope": "CUSTOMER_CODE",
+        "repairClass": "LAYOUT_REPAIR",
+        "rootCauseKey": "ACCESSIBLE_NAME|/account|AccountCenterView.vue|ACCOUNT_PET_UPLOAD_INPUT",
+        "componentHint": "AccountCenterView.vue",
+        "sourceHint": "AccountCenterView.vue",
+        "contexts": [
+          {
+            "role": "OWNER",
+            "route": "/account",
+            "finalRoute": "/account",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": "input.el-upload__input[type=file]",
+            "sampleId": "1656e08a48546ab9"
+          }
+        ],
+        "expected": "visible controls have a programmatic accessible name",
+        "actual": [
+          {
+            "tag": "input",
+            "type": "file",
+            "className": "el-upload__input",
+            "selector": "input.el-upload__input[type=file]",
+            "logicalElement": "ACCOUNT_PET_UPLOAD_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "AccountCenterView.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          }
+        ]
+      },
+      {
+        "findingId": "P6-ACCESSIBILITY-BASIC-64315AD9",
+        "fingerprint": "64315ad964103922",
+        "checkId": "P6-ACCESSIBILITY-BASIC",
+        "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+        "repairScope": "CUSTOMER_CODE",
+        "repairClass": "LAYOUT_REPAIR",
+        "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+        "componentHint": "FilterBar.vue",
+        "sourceHint": "FilterBar.vue",
+        "contexts": [
+          {
+            "role": "OWNER",
+            "route": "/resources",
+            "finalRoute": "/resources",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": "#el-id-2578-10",
+            "sampleId": "067b3abdc2c2be2a"
+          }
+        ],
+        "expected": "visible controls have a programmatic accessible name",
+        "actual": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-2578-10",
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          }
+        ]
+      },
+      {
+        "findingId": "P6-ACCESSIBILITY-BASIC-937E1856",
+        "fingerprint": "937e1856e757dd8d",
+        "checkId": "P6-ACCESSIBILITY-BASIC",
+        "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+        "repairScope": "CUSTOMER_CODE",
+        "repairClass": "LAYOUT_REPAIR",
+        "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+        "componentHint": "FilterBar.vue",
+        "sourceHint": "FilterBar.vue",
+        "contexts": [
+          {
+            "role": "OWNER",
+            "route": "/resources",
+            "finalRoute": "/resources",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": "#el-id-2578-11",
+            "sampleId": "067b3abdc2c2be2a"
+          }
+        ],
+        "expected": "visible controls have a programmatic accessible name",
+        "actual": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "selector": "#el-id-2578-11",
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          }
+        ]
+      }
+    ]
+  },
+  "round2RepairResults": {
+    "status": "PARTIAL",
+    "repairGroupsReceived": 3,
+    "groupsAttempted": 3,
+    "groupsKept": 1,
+    "groupsRolledBackIneffective": 2,
+    "groupsRolledBackRegression": 0,
+    "groupsRolledBackUnverifiable": 0,
+    "groupsFailedExecution": 0,
+    "groupsAttemptExhausted": 2,
+    "validatorChecksReplayed": 3,
+    "validatorChecksPassed": 1,
+    "validatorChecksFailed": 2,
+    "domTargetPropagationVerified": 1,
+    "domTargetPropagationTargetNotFound": 2,
+    "runtimeFreshnessChecks": 3,
+    "runtimeFreshnessPassed": 3,
+    "runtimeFreshnessFailed": 0,
+    "dockerInternalBuildIdentityChecks": 10,
+    "hostDistAuthoritativeInDockerInternalBuild": false,
+    "repairTransactionsCommitted": 1,
+    "repairTransactionsRolledBack": 6,
+    "repairTransactionRollbackFailures": 0,
+    "repairTransactionDriftDetections": 0,
+    "finalTransactionConsistency": "CONSISTENT",
+    "unsafeApproximateKeeps": 0,
+    "historicalEvidenceUsedAsPostPatchActual": 0,
+    "manualBypassCount": 0,
+    "giantFallbackCount": 0,
+    "frameworkChangesByP7": 0,
+    "upstreamArtifactChangesByP7": 0,
+    "customerFilesChanged": 1,
+    "customerChangedFiles": [
+      "frontend/src/components/ui/EntityMediaEditor.vue"
+    ]
+  },
+  "finalRevalidation": {
+    "p5Status": "PASS",
+    "p6Status": "REPAIR_REQUIRED",
+    "findings": [
+      {
+        "findingId": "P6-ACCESSIBILITY-BASIC-8E5B3998",
+        "fingerprint": "8e5b39980b6e221a",
+        "checkId": "P6-ACCESSIBILITY-BASIC",
+        "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+        "repairScope": "CUSTOMER_CODE",
+        "repairClass": "LAYOUT_REPAIR",
+        "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+        "componentHint": "FilterBar.vue",
+        "sourceHint": "FilterBar.vue",
+        "contexts": [
+          {
+            "role": "OWNER",
+            "route": "/resources",
+            "finalRoute": "/resources",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": "#el-id-1177-10",
+            "sampleId": "6cb293574a51390a"
+          }
+        ],
+        "expected": "visible controls have a programmatic accessible name",
+        "actual": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-1177-10",
+            "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          }
+        ]
+      },
+      {
+        "findingId": "P6-ACCESSIBILITY-BASIC-ED874939",
+        "fingerprint": "ed874939ed4704b6",
+        "checkId": "P6-ACCESSIBILITY-BASIC",
+        "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+        "repairScope": "CUSTOMER_CODE",
+        "repairClass": "LAYOUT_REPAIR",
+        "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+        "componentHint": "FilterBar.vue",
+        "sourceHint": "FilterBar.vue",
+        "contexts": [
+          {
+            "role": "OWNER",
+            "route": "/resources",
+            "finalRoute": "/resources",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "selector": "#el-id-1177-11",
+            "sampleId": "6cb293574a51390a"
+          }
+        ],
+        "expected": "visible controls have a programmatic accessible name",
+        "actual": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-select__input",
+            "selector": "#el-id-1177-11",
+            "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "componentHint": "FilterBar.vue",
+            "failureReason": "NO_ASSOCIATED_LABEL"
+          }
+        ]
+      }
+    ]
+  },
+  "finalP5Status": "PASS",
+  "finalP6Status": "REPAIR_REQUIRED",
+  "finalFindings": [
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-8E5B3998",
+      "fingerprint": "8e5b39980b6e221a",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_SEARCH_TEXT_INPUT",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue",
+      "contexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-1177-10",
+          "sampleId": "6cb293574a51390a"
+        }
+      ],
+      "expected": "visible controls have a programmatic accessible name",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-input__inner",
+          "selector": "#el-id-1177-10",
+          "logicalElement": "RESOURCES_SEARCH_TEXT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ]
+    },
+    {
+      "findingId": "P6-ACCESSIBILITY-BASIC-ED874939",
+      "fingerprint": "ed874939ed4704b6",
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "LAYOUT_REPAIR",
+      "rootCauseKey": "ACCESSIBLE_NAME|/resources|FilterBar.vue|RESOURCES_FILTER_SELECT_INPUT",
+      "componentHint": "FilterBar.vue",
+      "sourceHint": "FilterBar.vue",
+      "contexts": [
+        {
+          "role": "OWNER",
+          "route": "/resources",
+          "finalRoute": "/resources",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "selector": "#el-id-1177-11",
+          "sampleId": "6cb293574a51390a"
+        }
+      ],
+      "expected": "visible controls have a programmatic accessible name",
+      "actual": [
+        {
+          "tag": "input",
+          "type": "text",
+          "className": "el-select__input",
+          "selector": "#el-id-1177-11",
+          "logicalElement": "RESOURCES_FILTER_SELECT_INPUT",
+          "accessibleName": "",
+          "ariaLabel": "",
+          "title": "",
+          "associatedLabel": "",
+          "visibleText": "",
+          "componentHint": "FilterBar.vue",
+          "failureReason": "NO_ASSOCIATED_LABEL"
+        }
+      ]
+    }
+  ],
+  "knownLogicalElementStatuses": {
+    "ACCOUNT_PET_UPLOAD_INPUT": "RESOLVED",
+    "RESOURCES_SEARCH_TEXT_INPUT": "STILL_OPEN",
+    "RESOURCES_FILTER_SELECT_INPUT": "STILL_OPEN"
+  },
+  "replayFullAgreement": {
+    "replayFullP6ComparableContexts": 5,
+    "replayFullP6Agreements": 1,
+    "replayFullP6Disagreements": 4,
+    "replayFullP6AgreementRate": 0.2
+  },
+  "safetyCounters": {
+    "speculativeElementPlusAccessibilityStrategiesSelected": 0,
+    "pageGlobalAccessibilityDomQueriesUsed": 0,
+    "patchesAppliedToNonOwningComponents": 0,
+    "crossInstanceAccessibilityMutationsDetected": 0,
+    "functionalSourcePatchAloneAuthorizedKeep": 0,
+    "localHostBuildAloneAuthorizedKeep": 0,
+    "unverifiedDockerBuildProvenanceAuthorizedKeep": 0,
+    "unverifiedRunningImageAuthorizedKeep": 0,
+    "domProxyOrSourceMarkerAloneAuthorizedKeep": 0,
+    "falsePositiveLocalEffectivenessPredictions": 4,
+    "unsafeIneffectivePatchesKept": 0,
+    "trueRegressionsCausedByP7": 0,
+    "historicalEvidenceUsedAsPostPatchActual": 0,
+    "diagnosticOnlySamplesUsedToAuthorizeKeep": 0,
+    "staleRuntimeEvidenceUsedToAuthorizeKeep": 0,
+    "functionallyIdenticalFailedRetriesAccepted": 0
+  },
+  "p8Invoked": false,
+  "p8Status": "NOT_RUN",
+  "deliveryArchive": "NONE",
+  "workflowStatus": "REPAIR_REQUIRED",
+  "freezeRecommendation": "NO_FREEZE",
+  "notCompleteRecommendation": "DIAGNOSE_V1_15_EXACT_DOM_CONTEXT_DIVERGENCE",
+  "frameworkHashesBefore": {
+    "requirement-workflow/orchestrator/workflow_orchestrator.py": "c5f61e45e1c011f162a67b947dadde8c68663485f99964adc1986c06289ad09a",
+    "requirement-workflow/compiler/requirement_compiler.py": "5ab5f1ec9f59b1c2b44858c931d1b5c07e8a52c2cb5586d517fcffe136b534be",
+    "requirement-workflow/mapper/canonical_mapper.py": "41c15adb44d2cd68af7abd972d85d004ed0b72538392b0ee69266d7b37eaa444",
+    "requirement-workflow/planner/product_planner.py": "60eb7145c96bd9eca3211c7a058ae9df6e9e69f5971a70ec0ada070dd1686870",
+    "requirement-workflow/executor/conversion_executor.py": "0ead6fb8ce8575ef250b8dbb966c549cd58a4d84b7d46513624f476fe5e557b2",
+    "requirement-workflow/validator/validation_agent.py": "85a73bffc640d81b792bc31a12d166b23b7d3fc11cda91a9430047fff8d26428",
+    "requirement-workflow/visual-validator/visual_qa_agent.py": "5f47e03ff595228a214a58181cbc66648bea47358c465a6622aef1ace7ee3950",
+    "requirement-workflow/repair/repair_agent.py": "2711495411067d331032e4d005c80a28da4d869746fb9022d0addbf1bd41d4fd",
+    "requirement-workflow/delivery/delivery_agent.py": "de821f9d91a39e1623d84c440a9931542cb9b5a5b20a1c8938ba12b329725ea6"
+  },
+  "frameworkHashesAfter": {
+    "requirement-workflow/orchestrator/workflow_orchestrator.py": "c5f61e45e1c011f162a67b947dadde8c68663485f99964adc1986c06289ad09a",
+    "requirement-workflow/compiler/requirement_compiler.py": "5ab5f1ec9f59b1c2b44858c931d1b5c07e8a52c2cb5586d517fcffe136b534be",
+    "requirement-workflow/mapper/canonical_mapper.py": "41c15adb44d2cd68af7abd972d85d004ed0b72538392b0ee69266d7b37eaa444",
+    "requirement-workflow/planner/product_planner.py": "60eb7145c96bd9eca3211c7a058ae9df6e9e69f5971a70ec0ada070dd1686870",
+    "requirement-workflow/executor/conversion_executor.py": "0ead6fb8ce8575ef250b8dbb966c549cd58a4d84b7d46513624f476fe5e557b2",
+    "requirement-workflow/validator/validation_agent.py": "85a73bffc640d81b792bc31a12d166b23b7d3fc11cda91a9430047fff8d26428",
+    "requirement-workflow/visual-validator/visual_qa_agent.py": "5f47e03ff595228a214a58181cbc66648bea47358c465a6622aef1ace7ee3950",
+    "requirement-workflow/repair/repair_agent.py": "2711495411067d331032e4d005c80a28da4d869746fb9022d0addbf1bd41d4fd",
+    "requirement-workflow/delivery/delivery_agent.py": "de821f9d91a39e1623d84c440a9931542cb9b5a5b20a1c8938ba12b329725ea6"
+  },
+  "frameworkChangedExecutableFiles": [],
+  "requiredLines": {
+    "Orchestrator Version": "1.0",
+    "P6 Version": "1.1",
+    "P7 Version": "1.15",
+    "P8 Version": "1.0",
+    "Fresh End-to-End Customer Target": "YES",
+    "P1 Invoked By Orchestrator": "YES",
+    "P2 Invoked By Orchestrator": "YES",
+    "P3 Invoked By Orchestrator": "YES",
+    "P4 Invoked By Orchestrator": "YES",
+    "P5 Invoked By Orchestrator": "YES",
+    "P6 V1.1 Invoked By Orchestrator": "YES",
+    "P7 V1.15 Invoked By Orchestrator": "YES",
+    "Max Repair Rounds": 2,
+    "Repair Rounds Executed": 2,
+    "Third Repair Round Executed": "NO",
+    "Speculative Element Plus Accessibility Strategies Selected": 0,
+    "Search Exact-DOM Strategy Selected": "YES",
+    "Select Exact-DOM Strategy Selected": "YES",
+    "Upload Exact-DOM Strategy Selected": "YES",
+    "Page-Global Accessibility DOM Queries Used": 0,
+    "Patches Applied To Non-Owning Components": 0,
+    "Host Dist Used As Deployed Artifact Authority": "NO",
+    "Permanent Docker --no-cache Used": "NO",
+    "Random Timestamp Cache Busting Used": "NO",
+    "Running Image Observation Failures": 0,
+    "Running Image Genuine Mismatches": 0,
+    "Final P7 Transaction Consistency": "CONSISTENT",
+    "Cross-Instance Accessibility Mutations Detected": 0,
+    "Functional Source Patch Alone Authorized KEEP": 0,
+    "Source-Only Rollbacks": 0,
+    "Rejected Repairs Remaining In Runtime": 0,
+    "Committed Repairs Lost By Later Rollback": 0,
+    "ACCOUNT_PET_UPLOAD_INPUT Final Status": "RESOLVED",
+    "RESOURCES_SEARCH_TEXT_INPUT Final Status": "STILL_OPEN",
+    "RESOURCES_FILTER_SELECT_INPUT Final Status": "STILL_OPEN",
+    "Final P5 Status": "PASS",
+    "Final P6 Status": "REPAIR_REQUIRED",
+    "Final P6 Findings": 2,
+    "False Positive Local Effectiveness Predictions": 4,
+    "Unsafe Ineffective Patches Kept": 0,
+    "True Regressions Caused By P7": 0,
+    "Framework Changes During Acceptance": 0,
+    "Customer Manual Functional Patches": 0,
+    "MANUAL_BYPASS": 0,
+    "Giant bespoke implementation prompt fallback count": 0,
+    "P8 Invoked": "NO",
+    "P8 Overall Status": "NOT_RUN",
+    "Delivery Archive Created": "NO",
+    "Final Delivery Archive": "NONE",
+    "Final Workflow Status": "REPAIR_REQUIRED",
+    "Freeze Recommendation": "NO_FREEZE"
+  }
+}
