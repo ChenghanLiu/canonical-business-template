@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "extensions": [
+    {
+      "id": "ENT-001-D222B8",
+      "name": "Entity001",
+      "fields": [
+        {
+          "fieldId": "DET-003-FBBBA3",
+          "name": "简称：宠康家",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-007-AA3E7C",
+          "name": "系统包含四种角色：宠物主人、兽医、前台、系统管理员。",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-021-ED78F2",
+          "name": "系统需要展示兽医。兽医资料包括姓名、职称/岗位、擅长方向、简介、头像/照片、是否可预约。首页或医生列表中应该有真实兽医/宠物医院相关图片元素。",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-029-F89DF3",
+          "name": "医院可以发布营业时间调整、节假日安排、健康提醒、医院通知。",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-D222B8"
+        ],
+        "sourceRequirementRefs": [
+          "DET-003-FBBBA3",
+          "DET-005-4A3CB8",
+          "DET-007-AA3E7C",
+          "DET-009-4E0F20",
+          "DET-011-2E554A",
+          "DET-013-3D4735",
+          "DET-015-1CE247",
+          "DET-017-F5ADC4",
+          "DET-019-88FB4E",
+          "DET-021-ED78F2",
+          "DET-023-684B10",
+          "DET-025-8ADD31",
+          "DET-027-0F77B0",
+          "DET-029-F89DF3",
+          "DET-031-115F84",
+          "DET-033-E937CE",
+          "DET-035-AD58E9",
+          "DET-037-E98350",
+          "DET-039-20EB95",
+          "DET-041-2C7C07"
+        ]
+      }
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

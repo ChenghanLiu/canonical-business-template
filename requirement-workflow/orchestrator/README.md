@@ -6,8 +6,8 @@ The orchestrator coordinates the existing P1-P8 phase engines:
 python3 requirement-workflow/orchestrator/workflow_orchestrator.py \
   --requirements requirement-workflow/runs/pet-clinic-materialization-v1-raw-requirements.md \
   --run-id pet-clinic-orchestrated-v1 \
-  --customer-output /Users/liuchenghan/Desktop/pet-clinic-orchestrated-v1 \
-  --delivery-output /Users/liuchenghan/Desktop/pet-clinic-orchestrated-delivery-v1
+  --customer-output <customer-project-output> \
+  --delivery-output <delivery-project-output>
 ```
 
 It owns routing, checkpointing, bounded repair rounds, workflow state, and final

@@ -176,11 +176,14 @@ def contains_forbidden_value(value, forbidden):
 def validate_controlled_values(data, path):
     findings = []
 
+    def is_business_seed_value(trail):
+        return len(trail) >= 2 and trail[-2] == "values" and "seedManifest" in trail
+
     def walk(value, trail):
         if isinstance(value, dict):
             for key, child in value.items():
                 child_trail = trail + [str(key)]
-                if key == "status" and isinstance(child, str) and child not in CONTROLLED_STATUSES:
+                if key == "status" and isinstance(child, str) and not is_business_seed_value(child_trail) and child not in CONTROLLED_STATUSES:
                     findings.append(finding("UNKNOWN_STATUS", "BLOCKING", f"Unknown status: {child} at {'.'.join(child_trail)}", path))
                 if key == "severity" and isinstance(child, str) and child not in CONTROLLED_SEVERITIES:
                     findings.append(finding("UNKNOWN_SEVERITY", "BLOCKING", f"Unknown severity: {child} at {'.'.join(child_trail)}", path))
@@ -201,6 +204,10 @@ def validate_artifact(root, artifact_path):
     data = load_yaml(path)
     schema_data = load_yaml(schema_dir(root) / schema_name)
     findings = []
+    if schema_name == "delivery-manifest.schema.yaml" and data.get("deliveryManifestVersion") == 2:
+        findings.extend(validate_portable_delivery_manifest_values(data, schema_data, path))
+        findings.extend(validate_controlled_values(data, path))
+        return findings
     findings.extend(validate_required_top_level(data, schema_data, path))
     findings.extend(validate_item_required(data, schema_data, path))
     forbidden = schema_data.get("schema", {}).get("forbiddenValues", [])
@@ -540,6 +547,48 @@ def validate_delivery_manifest_values(data, schema_data, path):
     return findings
 
 
+def validate_portable_delivery_manifest_values(data, schema_data, path):
+    findings = []
+    portable = schema_data.get("schema", {}).get("portableManifestV2", {})
+    for key in portable.get("requiredTopLevel", []):
+        if key not in data:
+            findings.append(finding("SCHEMA_REQUIRED_FIELD_MISSING", "BLOCKING", f"Missing top-level field: {key}", path))
+    artifacts = data.get("artifacts")
+    if not isinstance(artifacts, list):
+        findings.append(finding("SCHEMA_LIST_EXPECTED", "BLOCKING", "artifacts must be a list", path))
+        return findings
+    required = portable.get("artifactItemRequired", [])
+    for index, item in enumerate(artifacts):
+        if not isinstance(item, dict):
+            findings.append(finding("SCHEMA_ITEM_MAP_EXPECTED", "BLOCKING", f"artifacts[{index}] must be a map", path))
+            continue
+        for key in required:
+            if key not in item:
+                findings.append(finding("SCHEMA_ITEM_FIELD_MISSING", "BLOCKING", f"artifacts[{index}] missing {key}", path))
+        rel_path = item.get("relativePath")
+        if isinstance(rel_path, str):
+            if rel_path.startswith("/") or re_windows_absolute_path(rel_path):
+                findings.append(finding("PORTABLE_MANIFEST_ABSOLUTE_PATH", "BLOCKING", f"Artifact path must be relative: {rel_path}", path))
+            if ".." in Path(rel_path).parts:
+                findings.append(finding("PORTABLE_MANIFEST_PARENT_TRAVERSAL", "BLOCKING", f"Artifact path must not traverse parents: {rel_path}", path))
+        sha = item.get("sha256")
+        if isinstance(sha, str) and not re_sha256(sha):
+            findings.append(finding("PORTABLE_MANIFEST_INVALID_HASH", "BLOCKING", f"Artifact {index} has invalid sha256", path))
+    if contains_forbidden_value(data, set(portable.get("forbiddenValues", []))):
+        findings.append(finding("PORTABLE_MANIFEST_INTERNAL_REFERENCE", "BLOCKING", "Portable manifest contains forbidden internal/local reference", path))
+    return findings
+
+
+def re_windows_absolute_path(value):
+    return len(value) > 2 and value[1:3] in {":\\", ":/"} and value[0].isalpha()
+
+
+def re_sha256(value):
+    if len(value) != 64:
+        return False
+    return all(char in "0123456789abcdefABCDEF" for char in value)
+
+
 def validate_manifest(root):
     path = workflow_manifest(root)
     data = load_yaml(path)
@@ -597,7 +646,10 @@ def validate_cross_artifacts(fixture_dir):
     for workflow in customer.get("workflows", []):
         requirement_ids.update(workflow.get("requirementIds", []))
     mapped_ids = {item.get("requirementId") for item in mapping.get("requirementMappings", [])}
-    missing = sorted(req for req in requirement_ids if req and req not in mapped_ids)
+    trace_requirements = mapping.get("traceabilityContract", {}).get("requirements", [])
+    mapping_ids = {item.get("mappingId") for item in mapping.get("requirementMappings", []) if item.get("mappingId")}
+    accounted_ids = p2_accounted_requirement_ids(trace_requirements, mapped_ids, mapping_ids)
+    missing = sorted(req for req in requirement_ids if req and req not in mapped_ids and req not in accounted_ids)
     for req in missing:
         findings.append(finding("UNMAPPED_REQUIREMENT", "BLOCKING", f"Requirement {req} is not mapped", mapping_path))
 
@@ -726,7 +778,10 @@ def validate_p2_cross_artifacts(root, customer, mapping, role_matrix, module_sel
         if item.get("id"):
             requirement_ids.add(item["id"])
     mapped_ids = {item.get("requirementId") for item in mapping.get("requirementMappings", [])}
-    for req in sorted(req for req in requirement_ids if req and req not in mapped_ids):
+    trace_requirements = mapping.get("traceabilityContract", {}).get("requirements", [])
+    mapping_ids = {item.get("mappingId") for item in mapping.get("requirementMappings", []) if item.get("mappingId")}
+    accounted_ids = p2_accounted_requirement_ids(trace_requirements, mapped_ids, mapping_ids)
+    for req in sorted(req for req in requirement_ids if req and req not in mapped_ids and req not in accounted_ids):
         findings.append(finding("UNMAPPED_REQUIREMENT", "BLOCKING", f"Requirement {req} is not mapped", p2 / "canonical-mapping.yaml"))
     selected = {item.get("module"): item.get("status") for item in module_selection.get("modules", [])}
     disabled = {module for module, status in selected.items() if status == "DISABLED"}
@@ -749,6 +804,22 @@ def validate_p2_cross_artifacts(root, customer, mapping, role_matrix, module_sel
         if item.get("referencedByCanonicalModule") not in module_ids:
             findings.append(finding("SUPPORTING_ENTITY_PARENT_INVALID", "BLOCKING", f"Unknown supporting entity parent {item.get('referencedByCanonicalModule')}", p2 / "domain-extension-plan.yaml"))
     return findings
+
+
+def p2_accounted_requirement_ids(trace_requirements, mapped_ids, mapping_ids):
+    accounted = set()
+    for item in trace_requirements:
+        if item.get("criticality") != "REQUIRED":
+            continue
+        state = item.get("state")
+        rid = item.get("requirementId")
+        if state in {"MAPPED", "DIRECTLY_MAPPED"} and rid in mapped_ids:
+            accounted.add(rid)
+        elif state == "ACCOUNTED_BY_PARENT_MAPPING" and (item.get("mappingId") in mapping_ids or item.get("parentRequirementId") in accounted):
+            accounted.add(rid)
+        elif state in {"CROSS_CUTTING_PASSTHROUGH", "NOT_APPLICABLE"}:
+            accounted.add(rid)
+    return accounted
 
 
 def transition_allowed(root, current, next_phase):

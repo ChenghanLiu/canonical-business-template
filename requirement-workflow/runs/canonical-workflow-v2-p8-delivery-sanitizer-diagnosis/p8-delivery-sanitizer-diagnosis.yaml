@@ -1,0 +1,1137 @@
+{
+  "runId": "canonical-workflow-v2-p8-delivery-sanitizer-diagnosis",
+  "mode": "READ_ONLY",
+  "stage4AcceptedCustomerIdentity": {
+    "path": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun",
+    "functionalSourceFileCount": 7472,
+    "functionalSourceTreeSha256": "f98e43b5cbe3b6dd656cb1ad442dada1eba6a612592d05ee385e9aa2bfb37bda",
+    "p5Status": "PASS",
+    "p6Status": "PASS"
+  },
+  "p8Sequence": [
+    {
+      "stage": "P8_START",
+      "status": "PASS"
+    },
+    {
+      "stage": "CUSTOMER_INPUT_RESOLUTION",
+      "status": "PASS",
+      "sourceProject": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun",
+      "deliveryProject": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery"
+    },
+    {
+      "stage": "SOURCE_HASH_CAPTURE",
+      "status": "PASS"
+    },
+    {
+      "stage": "DELIVERY_TARGET_PREP",
+      "status": "PASS",
+      "previousOutputArchivedTo": ""
+    },
+    {
+      "stage": "SOURCE_MANIFEST_CLASSIFICATION",
+      "status": "PASS",
+      "filesScanned": 20583
+    },
+    {
+      "stage": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "status": "FAIL",
+      "findingCount": 13
+    },
+    {
+      "stage": "SANITIZED_COPY_TEXT_TRANSFORM",
+      "status": "PASS",
+      "files": [
+        ".env.example",
+        "backend/Dockerfile",
+        "backend/pom.xml",
+        "backend/src/main/java/com/example/ops/model/CanonicalAliasController.java",
+        "backend/src/main/resources/application.yml",
+        "backend/src/main/resources/db/migration/V6__canonicalize_reference_copy.sql",
+        "config/demo-media.yaml",
+        "docker-compose.yml",
+        "frontend/package-lock.json",
+        "frontend/package.json"
+      ]
+    },
+    {
+      "stage": "DELIVERY_DOCS_AND_MANIFEST",
+      "status": "PASS"
+    },
+    {
+      "stage": "BACKEND_TESTS",
+      "status": "PASS"
+    },
+    {
+      "stage": "BACKEND_PACKAGE",
+      "status": "PASS"
+    },
+    {
+      "stage": "FRONTEND_INSTALL",
+      "status": "PASS"
+    },
+    {
+      "stage": "FRONTEND_BUILD",
+      "status": "PASS"
+    },
+    {
+      "stage": "LOCALE_BUILD",
+      "status": "PASS"
+    },
+    {
+      "stage": "LOCALIZATION_SCAN",
+      "status": "PASS"
+    },
+    {
+      "stage": "MEDIA_SCAN",
+      "status": "PASS"
+    },
+    {
+      "stage": "DOCKER_RUNTIME",
+      "status": "PASS"
+    },
+    {
+      "stage": "CUSTOMER_SMOKE",
+      "status": "PASS"
+    },
+    {
+      "stage": "VALIDATION_OUTPUT_CLEANUP",
+      "status": "PASS",
+      "removed": [
+        "backend/target",
+        "frontend/dist",
+        "frontend/node_modules"
+      ]
+    },
+    {
+      "stage": "POST_COPY_PROHIBITED_FILE_SCAN",
+      "status": "PASS"
+    },
+    {
+      "stage": "POST_COPY_INTERNAL_TERMINOLOGY_SCAN",
+      "status": "FAIL",
+      "findings": [
+        {
+          "path": "backend/src/main/resources/db/migration/V93__customer_role_identity.sql",
+          "term": "Canonical Conversion"
+        }
+      ]
+    },
+    {
+      "stage": "POST_COPY_ABSOLUTE_PATH_SCAN",
+      "status": "PASS",
+      "note": "Current scanner skips delivery-manifest.*; diagnostic found absolute paths there."
+    },
+    {
+      "stage": "POST_COPY_SECRET_PATTERN_SCAN",
+      "status": "PASS"
+    },
+    {
+      "stage": "ARCHIVE_CREATION",
+      "status": "NOT_EXECUTED",
+      "reason": "Archive condition failed before create_archive because internalStringFindings was non-empty."
+    },
+    {
+      "stage": "FINAL_DELIVERY",
+      "status": "FAIL"
+    }
+  ],
+  "firstFailureStage": "DELIVERY_SANITIZER_SOURCE_SCAN",
+  "firstArchiveBlockingFailureStage": "POST_COPY_INTERNAL_TERMINOLOGY_SCAN",
+  "allP8Failures": [
+    {
+      "findingId": "P8-SANITIZER-001",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_SECRET_FILE_PRESENT",
+      "severity": "BLOCKING",
+      "path": ".env",
+      "relativePath": ".env",
+      "fileType": ".env",
+      "reason": "Secret/local file must not ship: .env",
+      "matchedPattern": "DELIVERY_SECRET_FILE_PRESENT",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": false,
+      "generatedByFramework": false,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": false,
+      "runtimeOnly": false,
+      "classification": "TRUE_SECRET_RISK"
+    },
+    {
+      "findingId": "P8-SANITIZER-002",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_SECRET_FILE_PRESENT",
+      "severity": "BLOCKING",
+      "path": "requirement-workflow/fixtures/delivery/env-project/.env",
+      "relativePath": "requirement-workflow/fixtures/delivery/env-project/.env",
+      "fileType": ".env",
+      "reason": "Secret/local file must not ship: requirement-workflow/fixtures/delivery/env-project/.env",
+      "matchedPattern": "DELIVERY_SECRET_FILE_PRESENT",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": false,
+      "generatedByFramework": true,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": false,
+      "runtimeOnly": false,
+      "classification": "TRUE_INTERNAL_WORKFLOW_ARTIFACT"
+    },
+    {
+      "findingId": "P8-SANITIZER-003",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_SECRET_FILE_PRESENT",
+      "severity": "BLOCKING",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/.env",
+      "relativePath": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/.env",
+      "fileType": ".env",
+      "reason": "Secret/local file must not ship: requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/.env",
+      "matchedPattern": "DELIVERY_SECRET_FILE_PRESENT",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": false,
+      "generatedByFramework": true,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": true,
+      "runtimeOnly": false,
+      "classification": "TRUE_INTERNAL_WORKFLOW_ARTIFACT"
+    },
+    {
+      "findingId": "P8-SANITIZER-004",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_SECRET_FILE_PRESENT",
+      "severity": "BLOCKING",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/requirement-workflow/fixtures/delivery/env-project/.env",
+      "relativePath": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/requirement-workflow/fixtures/delivery/env-project/.env",
+      "fileType": ".env",
+      "reason": "Secret/local file must not ship: requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/requirement-workflow/fixtures/delivery/env-project/.env",
+      "matchedPattern": "DELIVERY_SECRET_FILE_PRESENT",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": false,
+      "generatedByFramework": true,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": true,
+      "runtimeOnly": false,
+      "classification": "TRUE_INTERNAL_WORKFLOW_ARTIFACT"
+    },
+    {
+      "findingId": "P8-SANITIZER-005",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "severity": "BLOCKING",
+      "path": "backend/src/main/java/com/example/ops/model/CanonicalAliasController.java",
+      "relativePath": "backend/src/main/java/com/example/ops/model/CanonicalAliasController.java",
+      "fileType": ".java",
+      "reason": "Canonical/internal terminology leak `Golden Master` in backend/src/main/java/com/example/ops/model/CanonicalAliasController.java",
+      "matchedPattern": "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": true,
+      "generatedByFramework": true,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": false,
+      "runtimeOnly": false,
+      "classification": "TRUE_INTERNAL_WORKFLOW_ARTIFACT"
+    },
+    {
+      "findingId": "P8-SANITIZER-006",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "severity": "BLOCKING",
+      "path": "backend/src/main/resources/db/migration/V6__canonicalize_reference_copy.sql",
+      "relativePath": "backend/src/main/resources/db/migration/V6__canonicalize_reference_copy.sql",
+      "fileType": ".sql",
+      "reason": "Canonical/internal terminology leak `Canonical Business Template` in backend/src/main/resources/db/migration/V6__canonicalize_reference_copy.sql",
+      "matchedPattern": "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": true,
+      "generatedByFramework": true,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": false,
+      "runtimeOnly": false,
+      "classification": "TRUE_INTERNAL_WORKFLOW_ARTIFACT"
+    },
+    {
+      "findingId": "P8-SANITIZER-007",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "severity": "BLOCKING",
+      "path": "config/demo-media.yaml",
+      "relativePath": "config/demo-media.yaml",
+      "fileType": ".yaml",
+      "reason": "Canonical/internal terminology leak `Canonical Business Template` in config/demo-media.yaml",
+      "matchedPattern": "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": true,
+      "generatedByFramework": true,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": false,
+      "runtimeOnly": false,
+      "classification": "TRUE_INTERNAL_WORKFLOW_ARTIFACT"
+    },
+    {
+      "findingId": "P8-SANITIZER-008",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "path": "frontend/src/api/http.ts",
+      "relativePath": "frontend/src/api/http.ts",
+      "fileType": ".ts",
+      "reason": "Included file frontend/src/api/http.ts references excluded path .env",
+      "matchedPattern": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": true,
+      "generatedByFramework": false,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": false,
+      "runtimeOnly": false,
+      "classification": "SAFE_RUNTIME_CONFIG_FALSE_POSITIVE"
+    },
+    {
+      "findingId": "P8-SANITIZER-009",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "path": "frontend/src/config/moduleConfig.ts",
+      "relativePath": "frontend/src/config/moduleConfig.ts",
+      "fileType": ".ts",
+      "reason": "Included file frontend/src/config/moduleConfig.ts references excluded path .env",
+      "matchedPattern": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": true,
+      "generatedByFramework": false,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": false,
+      "runtimeOnly": false,
+      "classification": "SAFE_RUNTIME_CONFIG_FALSE_POSITIVE"
+    },
+    {
+      "findingId": "P8-SANITIZER-010",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "path": "frontend/src/config/terminology.ts",
+      "relativePath": "frontend/src/config/terminology.ts",
+      "fileType": ".ts",
+      "reason": "Included file frontend/src/config/terminology.ts references excluded path .env",
+      "matchedPattern": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": true,
+      "generatedByFramework": false,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": false,
+      "runtimeOnly": false,
+      "classification": "SAFE_RUNTIME_CONFIG_FALSE_POSITIVE"
+    },
+    {
+      "findingId": "P8-SANITIZER-011",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "path": "frontend/src/config/uiDna.ts",
+      "relativePath": "frontend/src/config/uiDna.ts",
+      "fileType": ".ts",
+      "reason": "Included file frontend/src/config/uiDna.ts references excluded path .env",
+      "matchedPattern": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": true,
+      "generatedByFramework": false,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": false,
+      "runtimeOnly": false,
+      "classification": "SAFE_RUNTIME_CONFIG_FALSE_POSITIVE"
+    },
+    {
+      "findingId": "P8-SANITIZER-012",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "path": "frontend/src/locales/index.ts",
+      "relativePath": "frontend/src/locales/index.ts",
+      "fileType": ".ts",
+      "reason": "Included file frontend/src/locales/index.ts references excluded path .env",
+      "matchedPattern": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": true,
+      "generatedByFramework": false,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": false,
+      "runtimeOnly": false,
+      "classification": "SAFE_RUNTIME_CONFIG_FALSE_POSITIVE"
+    },
+    {
+      "findingId": "P8-SANITIZER-013",
+      "origin": "rawSourceSanitizer",
+      "gate": "DELIVERY_SANITIZER_SOURCE_SCAN",
+      "check": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "path": "frontend/src/views/LoginView.vue",
+      "relativePath": "frontend/src/views/LoginView.vue",
+      "fileType": ".vue",
+      "reason": "Included file frontend/src/views/LoginView.vue references excluded path .env",
+      "matchedPattern": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "sourceRule": "requirement-workflow/tools/prepare_customer_delivery.py: dangerous name, leak term, or excluded-path reference scan",
+      "blockingStatus": "RAW_BLOCKING_BUT_EFFECTIVE_FILTERED",
+      "insideIntendedDeliveryPayload": true,
+      "generatedByFramework": false,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": false,
+      "runtimeOnly": false,
+      "classification": "SAFE_RUNTIME_CONFIG_FALSE_POSITIVE"
+    },
+    {
+      "findingId": "P8-POSTCOPY-INTERNAL-001",
+      "origin": "postCopyDeliveryScan",
+      "gate": "POST_COPY_INTERNAL_TERMINOLOGY_SCAN",
+      "check": "PROHIBITED_TERMS",
+      "severity": "BLOCKING",
+      "path": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery/backend/src/main/resources/db/migration/V93__customer_role_identity.sql",
+      "relativePath": "backend/src/main/resources/db/migration/V93__customer_role_identity.sql",
+      "fileType": ".sql",
+      "reason": "Delivered file still contains internal term `Canonical Conversion`.",
+      "matchedPattern": "Canonical Conversion",
+      "sourceRule": "requirement-workflow/delivery/delivery_agent.py PROHIBITED_TERMS + scan_text()",
+      "blockingStatus": "EFFECTIVE_ARCHIVE_BLOCKING",
+      "insideIntendedDeliveryPayload": true,
+      "generatedByFramework": true,
+      "generatedByCustomerBuild": false,
+      "historicalRunArtifact": false,
+      "runtimeOnly": false,
+      "classification": "TRUE_INTERNAL_WORKFLOW_ARTIFACT"
+    }
+  ],
+  "sanitizerPolicyInventory": {
+    "secrets": {
+      "rules": [
+        "DANGEROUS_NAMES .env/.env.local in prepare_customer_delivery.py",
+        "SECRET_PATTERNS in delivery_agent.py scan_text"
+      ],
+      "behavior": "exclude and/or block fail-closed"
+    },
+    "envFiles": {
+      "rules": [
+        ".env and .env.local classified SECRET_OR_CREDENTIAL; .env.example included as CUSTOMER_CONFIGURATION"
+      ],
+      "behavior": "raw source .env blocks sanitizer report but is excluded from delivery"
+    },
+    "absoluteDeveloperPaths": {
+      "rules": [
+        "delivery_agent.py scan_text regex /Users/liuchenghan/..."
+      ],
+      "behavior": "post-copy scan excludes delivery-manifest.* from scanning"
+    },
+    "nodeModulesBuildCaches": {
+      "rules": [
+        "node_modules, target, dist, __pycache__, .pytest_cache, .idea, .vscode excluded"
+      ],
+      "behavior": "not delivered"
+    },
+    "runArtifactsLogsEvidence": {
+      "rules": [
+        "requirement-workflow/*, runs/*, reports/*, browser/validation/execution result patterns"
+      ],
+      "behavior": "not delivered"
+    },
+    "dockerDevConfig": {
+      "rules": [
+        "docker-compose.yml and Dockerfile included as deployment/runtime definitions"
+      ],
+      "behavior": "delivered"
+    },
+    "sourceMaps": {
+      "rules": [
+        "dist excluded as build output"
+      ],
+      "behavior": "not delivered"
+    },
+    "databaseFilesUploads": {
+      "rules": [
+        "uploads and mysql-data dangerous dirs in sanitizer defaults"
+      ],
+      "behavior": "runtime data not delivered"
+    },
+    "generatedDeliveryManifests": {
+      "rules": [
+        "P8 writes delivery-manifest.json/yaml; scan_prohibited_files and scan_text skip them"
+      ],
+      "behavior": "delivered but not absolute-path scanned"
+    },
+    "internalWorkflowMetadata": {
+      "rules": [
+        "requirement-workflow and CANONICAL_* excluded"
+      ],
+      "behavior": "not delivered"
+    }
+  },
+  "scanScopeAnalysis": {
+    "secretScanRoot": "delivery tree post-copy for regex scan; source customer for raw .env filename sanitizer",
+    "absolutePathScanRoot": "delivery tree post-copy, excluding delivery-manifest.*",
+    "sanitizerRoot": "source customer project, with output copy to delivery tree",
+    "archiveInputRoot": "delivery tree",
+    "secretScanScope": "CORRECT for payload regex scan; source .env fail-closed is noisy but safe",
+    "absolutePathScanScope": "TOO_NARROW because delivery-manifest.* is skipped while included in payload",
+    "sanitizerScope": "TOO_BROAD for raw status because source includes framework/run artifacts, but mitigated by effective filtering",
+    "archiveInputScope": "CORRECT",
+    "overall": "TOO_NARROW"
+  },
+  "envFileAnalysis": [
+    {
+      "tree": "sourceCustomer",
+      "path": ".env",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": true,
+      "envExampleExists": true,
+      "keyNames": [
+        "COMPOSE_PROJECT_NAME",
+        "MYSQL_DATABASE",
+        "MYSQL_USER",
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD",
+        "SERVER_PORT",
+        "FRONTEND_PORT",
+        "JWT_SECRET",
+        "JWT_EXPIRATION_MINUTES",
+        "REGISTRATION_ENABLED",
+        "TIMEZONE",
+        "PUBLIC_BASE_URL",
+        "CORS_ALLOWED_ORIGINS",
+        "MAX_UPLOAD_BYTES",
+        "VITE_APP_LOCALE"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": ".env.example",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": false,
+      "envExampleExists": true,
+      "keyNames": [
+        "COMPOSE_PROJECT_NAME",
+        "MYSQL_DATABASE",
+        "MYSQL_USER",
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD",
+        "SERVER_PORT",
+        "FRONTEND_PORT",
+        "JWT_SECRET",
+        "JWT_EXPIRATION_MINUTES",
+        "REGISTRATION_ENABLED",
+        "TIMEZONE",
+        "PUBLIC_BASE_URL",
+        "CORS_ALLOWED_ORIGINS",
+        "MAX_UPLOAD_BYTES",
+        "VITE_APP_LOCALE"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": "requirement-workflow/fixtures/delivery/env-project/.env",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": true,
+      "envExampleExists": true,
+      "keyNames": [
+        "SECRET_TOKEN"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": "requirement-workflow/fixtures/delivery/env-project/.env.example",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": false,
+      "envExampleExists": true,
+      "keyNames": [
+        "SECRET_TOKEN"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": "requirement-workflow/fixtures/delivery/valid-project/.env.example",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": false,
+      "blockedByFilenameAlone": false,
+      "envExampleExists": true,
+      "keyNames": [
+        "APP_PORT"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/.env",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": true,
+      "envExampleExists": true,
+      "keyNames": [
+        "COMPOSE_PROJECT_NAME",
+        "MYSQL_DATABASE",
+        "MYSQL_USER",
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD",
+        "SERVER_PORT",
+        "FRONTEND_PORT",
+        "JWT_SECRET",
+        "JWT_EXPIRATION_MINUTES",
+        "REGISTRATION_ENABLED",
+        "TIMEZONE",
+        "PUBLIC_BASE_URL",
+        "CORS_ALLOWED_ORIGINS",
+        "MAX_UPLOAD_BYTES"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/.env.example",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": false,
+      "envExampleExists": true,
+      "keyNames": [
+        "COMPOSE_PROJECT_NAME",
+        "MYSQL_DATABASE",
+        "MYSQL_USER",
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD",
+        "SERVER_PORT",
+        "FRONTEND_PORT",
+        "JWT_SECRET",
+        "JWT_EXPIRATION_MINUTES",
+        "REGISTRATION_ENABLED",
+        "TIMEZONE",
+        "PUBLIC_BASE_URL",
+        "CORS_ALLOWED_ORIGINS",
+        "MAX_UPLOAD_BYTES",
+        "VITE_APP_LOCALE"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/requirement-workflow/fixtures/delivery/env-project/.env",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": true,
+      "envExampleExists": true,
+      "keyNames": [
+        "SECRET_TOKEN"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/requirement-workflow/fixtures/delivery/env-project/.env.example",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": false,
+      "envExampleExists": true,
+      "keyNames": [
+        "SECRET_TOKEN"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/requirement-workflow/fixtures/delivery/valid-project/.env.example",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": false,
+      "blockedByFilenameAlone": false,
+      "envExampleExists": true,
+      "keyNames": [
+        "APP_PORT"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p8-v1-delivery/previous-delivery-output-20260826T230412Z/.env.example",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": false,
+      "envExampleExists": true,
+      "keyNames": [
+        "COMPOSE_PROJECT_NAME",
+        "MYSQL_DATABASE",
+        "MYSQL_USER",
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD",
+        "SERVER_PORT",
+        "FRONTEND_PORT",
+        "JWT_SECRET",
+        "JWT_EXPIRATION_MINUTES",
+        "REGISTRATION_ENABLED",
+        "TIMEZONE",
+        "PUBLIC_BASE_URL",
+        "CORS_ALLOWED_ORIGINS",
+        "MAX_UPLOAD_BYTES",
+        "VITE_APP_LOCALE"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p8-v1-delivery/previous-delivery-output-20260826T230510Z/.env.example",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": false,
+      "envExampleExists": true,
+      "keyNames": [
+        "COMPOSE_PROJECT_NAME",
+        "MYSQL_DATABASE",
+        "MYSQL_USER",
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD",
+        "SERVER_PORT",
+        "FRONTEND_PORT",
+        "JWT_SECRET",
+        "JWT_EXPIRATION_MINUTES",
+        "REGISTRATION_ENABLED",
+        "TIMEZONE",
+        "PUBLIC_BASE_URL",
+        "CORS_ALLOWED_ORIGINS",
+        "MAX_UPLOAD_BYTES",
+        "VITE_APP_LOCALE"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p8-v1-delivery/previous-delivery-output-20260826T230920Z/.env.example",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": false,
+      "envExampleExists": true,
+      "keyNames": [
+        "COMPOSE_PROJECT_NAME",
+        "MYSQL_DATABASE",
+        "MYSQL_USER",
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD",
+        "SERVER_PORT",
+        "FRONTEND_PORT",
+        "JWT_SECRET",
+        "JWT_EXPIRATION_MINUTES",
+        "REGISTRATION_ENABLED",
+        "TIMEZONE",
+        "PUBLIC_BASE_URL",
+        "CORS_ALLOWED_ORIGINS",
+        "MAX_UPLOAD_BYTES",
+        "VITE_APP_LOCALE"
+      ]
+    },
+    {
+      "tree": "sourceCustomer",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p8-v1-delivery/previous-delivery-output-20260826T231137Z/.env.example",
+      "intendedForDelivery": false,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": false,
+      "envExampleExists": true,
+      "keyNames": [
+        "COMPOSE_PROJECT_NAME",
+        "MYSQL_DATABASE",
+        "MYSQL_USER",
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD",
+        "SERVER_PORT",
+        "FRONTEND_PORT",
+        "JWT_SECRET",
+        "JWT_EXPIRATION_MINUTES",
+        "REGISTRATION_ENABLED",
+        "TIMEZONE",
+        "PUBLIC_BASE_URL",
+        "CORS_ALLOWED_ORIGINS",
+        "MAX_UPLOAD_BYTES",
+        "VITE_APP_LOCALE"
+      ]
+    },
+    {
+      "tree": "deliveryTree",
+      "path": ".env.example",
+      "intendedForDelivery": true,
+      "containsActualSecrets": "NO_PATTERN_DETECTED; values not printed",
+      "containsDemoDefaultValues": true,
+      "blockedByFilenameAlone": false,
+      "envExampleExists": true,
+      "keyNames": [
+        "COMPOSE_PROJECT_NAME",
+        "MYSQL_DATABASE",
+        "MYSQL_USER",
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD",
+        "SERVER_PORT",
+        "FRONTEND_PORT",
+        "JWT_SECRET",
+        "JWT_EXPIRATION_MINUTES",
+        "REGISTRATION_ENABLED",
+        "TIMEZONE",
+        "PUBLIC_BASE_URL",
+        "CORS_ALLOWED_ORIGINS",
+        "MAX_UPLOAD_BYTES",
+        "VITE_APP_LOCALE"
+      ]
+    }
+  ],
+  "secretScanAnalysis": {
+    "secretScanFailed": "NO",
+    "secretFindings": [],
+    "rawEnvFilenameFindings": [
+      {
+        "code": "DELIVERY_SECRET_FILE_PRESENT",
+        "severity": "BLOCKING",
+        "message": "Secret/local file must not ship: .env",
+        "path": ".env"
+      },
+      {
+        "code": "DELIVERY_SECRET_FILE_PRESENT",
+        "severity": "BLOCKING",
+        "message": "Secret/local file must not ship: requirement-workflow/fixtures/delivery/env-project/.env",
+        "path": "requirement-workflow/fixtures/delivery/env-project/.env"
+      },
+      {
+        "code": "DELIVERY_SECRET_FILE_PRESENT",
+        "severity": "BLOCKING",
+        "message": "Secret/local file must not ship: requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/.env",
+        "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/.env"
+      },
+      {
+        "code": "DELIVERY_SECRET_FILE_PRESENT",
+        "severity": "BLOCKING",
+        "message": "Secret/local file must not ship: requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/requirement-workflow/fixtures/delivery/env-project/.env",
+        "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/requirement-workflow/fixtures/delivery/env-project/.env"
+      }
+    ],
+    "classification": "Raw .env filename blocks are correct fail-closed source findings; no actual secret pattern remained in delivery."
+  },
+  "absolutePathAnalysis": {
+    "absolutePathScanFailed": "NO",
+    "p8AbsolutePathFindings": [],
+    "diagnosticOccurrencesInDelivery": [
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path",
+        "inDeliveryManifest": true,
+        "scannerSkippedByCurrentP8": true
+      }
+    ],
+    "classification": "Current P8 scan missed absolute paths in generated delivery manifests because scan_text skips delivery-manifest.*."
+  },
+  "internalArtifactAnalysis": {
+    "internalFileFindings": [],
+    "internalStringFindings": [
+      {
+        "path": "backend/src/main/resources/db/migration/V93__customer_role_identity.sql",
+        "term": "Canonical Conversion"
+      }
+    ],
+    "requirementWorkflowInSource": true,
+    "requirementWorkflowInDelivery": false,
+    "classification": "Only internal terminology remained in intended delivered runtime source; internal workflow directory was excluded."
+  },
+  "deliveryTreeAnalysis": {
+    "sourceProject": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun",
+    "deliveryProject": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery",
+    "filesScanned": 20583,
+    "filesIncluded": 611,
+    "filesExcluded": 19974,
+    "deliveryEnvPresent": false,
+    "deliveryEnvExamplePresent": true,
+    "buildArtifactsAfterCleanup": {
+      "backendTarget": false,
+      "frontendDist": false,
+      "frontendNodeModules": false
+    },
+    "constructionOrder": "source classification -> source sanitizer/copy -> move sanitizer delivery-report out -> text transformations -> asset renames -> docs/manifest -> validations on delivery -> cleanup build outputs -> post-copy scans -> archive if all clear"
+  },
+  "archiveCreationAnalysis": {
+    "archivePathExpected": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery.tar.gz",
+    "archiveExists": false,
+    "archiveCreationExecuted": false,
+    "archiveFindings": [],
+    "classification": "Archive creator did not fail; it was not reached because pre-archive safety conditions failed."
+  },
+  "sanitizerVsArchiver": "SANITIZER_BLOCKED_ARCHIVE",
+  "p8BehaviorClassification": "MULTIPLE",
+  "customerDeliverabilityAssessment": "YES_AFTER_GENERIC_SANITIZATION",
+  "petClinicComparison": {
+    "knownGoodResult": "requirement-workflow/runs/pet-clinic-materialization-v1/p8-v1-delivery/delivery-result.json",
+    "petStatus": "PASS",
+    "petSanitizerStatus": "FAIL",
+    "petSanitizerEffectiveStatus": "PASS",
+    "petArchiveCreated": true,
+    "difference": "Pet-clinic delivery had older V37 role identity migration text that P8 replacements covered; Stage 4 has V93 with Canonical Conversion Executor V1.9 text that remains unsanitized."
+  },
+  "genericityAssessment": "SYSTEMIC_P8_DELIVERY_BUG",
+  "minimumFixSurface": [
+    "DELIVERY_TREE_BUILDER",
+    "SANITIZER_FILTERING",
+    "ABSOLUTE_PATH_SCANNER"
+  ],
+  "requiredRegressionProof": [
+    "real .env remains blocked",
+    "safe .env.example allowed",
+    "internal workflow directory excluded from source copy",
+    "new and old generated role identity migration comments sanitized or generated customer-safe",
+    "delivery-manifest does not contain developer absolute paths or is excluded from archive",
+    "absolute path in executable source still blocks",
+    "safe delivery tree archives successfully",
+    "real secret prevents archive"
+  ],
+  "postFixReplayRecommendation": "B. P8 + archive replay with existing P5/P6 acceptance evidence",
+  "recommendedNextAction": "F",
+  "confidence": "HIGH",
+  "frameworkChanges": 0,
+  "customerChanges": 0,
+  "additionalPipelineRuns": 0,
+  "hardGateAnswers": {
+    "exactP8GateFailedFirst": "DELIVERY_SANITIZER_SOURCE_SCAN chronologically; POST_COPY_INTERNAL_TERMINOLOGY_SCAN was the first effective archive-blocking gate.",
+    "exactTrigger": ".env raw source filename first chronologically; delivery/backend/src/main/resources/db/migration/V93__customer_role_identity.sql line 1 term Canonical Conversion first effective archive blocker.",
+    "secretScanPassed": true,
+    "absolutePathScanPassedAccordingToP8": true,
+    "sanitizerScannedCorrectRoot": "INCONCLUSIVE/TOO_BROAD for raw status; it scans source, not only sanitized payload.",
+    "sanitizerInspectedOriginalOrSanitized": "prepare_customer_delivery scans original source and copies output; P8 post-copy scans sanitized delivery tree.",
+    "triggeringArtifactIntendedToShip": true,
+    "triggeringArtifactGenuinelyUnsafe": true,
+    "envInvolved": true,
+    "envRealSecretOrDemo": "Source .env contains local/demo runtime credential fields; no actual secret pattern reported; delivery contains only .env.example.",
+    "internalArtifactsInvolved": true,
+    "developerPathLeakIntoIntendedDelivery": true,
+    "sanitizerItselfPassed": false,
+    "archiveCreationExecuted": false,
+    "archiveFailureReason": "not executed because pre-archive safety gate failed",
+    "sanitizerOrArchiveProblem": "sanitizer/delivery-boundary problem, not archive writer problem",
+    "futureGeneratedDomainLikelyAffected": true,
+    "petClinicWhySucceeded": "older generated comment variant covered by P8 text replacement; no remaining internal strings",
+    "smallestGenericCorrection": "bounded multi-component P8 delivery fix: sanitize/avoid internal generator comments and remove/scan absolute paths in delivery manifests while preserving fail-closed secret/path gates",
+    "safetyFailClosedAfterCorrection": true,
+    "regressionFixture": "delivery fixture with .env, .env.example, excluded workflow artifacts, generated V1.9 role migration comment, delivery manifest path data, executable absolute path, and real secret",
+    "p8ReplayAgainstAcceptedCustomerValid": true,
+    "customerRemainedImmutable": true,
+    "fullBlueprintToP6RerunNecessary": false
+  },
+  "exactLines": {
+    "Diagnostic Mode": "READ_ONLY",
+    "Stage 4 Final P5 Status": "PASS",
+    "Stage 4 Final P6 Status": "PASS",
+    "P7 Invoked In Final Rerun": "NO",
+    "P8 Invoked": "YES",
+    "P8 Overall Status": "FAIL",
+    "P8 Backend Tests": "PASS",
+    "P8 Backend Package": "PASS",
+    "P8 Frontend Build": "PASS",
+    "P8 zh-CN Build": "PASS",
+    "P8 Docker Runtime": "PASS",
+    "P8 Customer Smoke": "PASS",
+    "Delivery Archive Created": "NO",
+    "First P8 Failure Stage": "DELIVERY_SANITIZER_SOURCE_SCAN",
+    "Secret Scan Failed": "NO",
+    "Absolute Path Scan Failed": "NO",
+    "Sanitizer Blocked Archive": "YES",
+    "Archive Creator Failed After Sanitizer Pass": "NO",
+    "P8 Scan Scope": "TOO_NARROW",
+    "Real Secret Risk Present": "NO",
+    "Real Developer Path Leak Present In Intended Delivery": "YES",
+    "Internal Workflow Artifact Leak Present": "YES",
+    "Customer Safely Deliverable After Correct Generic Sanitization": "YES",
+    "P8 Behavior Classification": "MULTIPLE",
+    "Failure Genericity": "SYSTEMIC_P8_DELIVERY_BUG",
+    "Stage 4 Customer Changed Since P5/P6 PASS": "NO",
+    "Post-Fix Full Stage 4 Rerun Required": "NO",
+    "Recommended Next Action": "F",
+    "Confidence": "HIGH",
+    "Framework Changes During Diagnosis": 0,
+    "Customer Functional Source Changes During Diagnosis": 0,
+    "Additional Full Pipeline Runs Executed": 0
+  }
+}

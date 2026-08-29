@@ -212,6 +212,7 @@ export const enUS = {
       countAxis: 'Count',
       amountAxis: 'Amount',
       categoryAxis: 'Category',
+      genericCategory: 'Category',
       statusAxis: 'Status',
       seriesCount: 'Records',
       seriesAmount: 'Amount',

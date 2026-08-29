@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "roles": [
+    {
+      "id": "ROLE-001-83DA98",
+      "name": "Intake Specialist",
+      "capabilities": [
+        {
+          "capability": "CAP-001-83DA98",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-002-5E7F89",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [
+        {
+          "navId": "NAV-001-83DA98",
+          "label": "Intake Specialist",
+          "targetPage": "PAGE-001-83DA98",
+          "routeExpectation": "/intake_specialist"
+        },
+        {
+          "navId": "NAV-002-5E7F89",
+          "label": "Quality Reviewer",
+          "targetPage": "PAGE-002-5E7F89",
+          "routeExpectation": "/quality_reviewer"
+        }
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ],
+        "sourceRequirementRefs": []
+      }
+    },
+    {
+      "id": "ROLE-002-5E7F89",
+      "name": "Quality Reviewer",
+      "capabilities": [
+        {
+          "capability": "CAP-001-83DA98",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-002-5E7F89",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ],
+        "sourceRequirementRefs": []
+      }
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

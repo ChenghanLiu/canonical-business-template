@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.7",
+  "runtime": {
+    "database": {
+      "dialect": "MYSQL",
+      "version": "8.4"
+    },
+    "testDatabase": {
+      "dialect": "H2"
+    }
+  },
+  "supportingEntities": [
+    {
+      "id": "PARENT-CATALOG-ITEM",
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "sourceRequirementId": null,
+      "sourceMappingId": "PARENT-CATALOG-ITEM",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "runtimeNamespace": "customer.parent.catalog_item",
+      "tableName": "catalog_item",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [
+        "REQ-INV-001"
+      ],
+      "referencedByCanonicalModule": "CATALOG",
+      "ownershipModel": "SCOPED",
+      "fields": [
+        {
+          "name": "demo_key",
+          "logicalType": "STRING",
+          "required": true
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "DEMO_SEED",
+        "TESTS"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": false,
+      "materializationReason": "REQUIRED_PARENT_RUNTIME_CLOSURE",
+      "surfacePolicy": "NO_CAPABILITY_NO_SURFACE",
+      "migrationVersions": {
+        "schema": 9,
+        "seed": 10
+      }
+    }
+  ],
+  "domainExtensions": [
+    {
+      "id": "EXT-REQ-INV-001",
+      "conceptId": "EXT-REQ-INV-001",
+      "sourceRequirementId": "REQ-INV-001",
+      "sourceMappingId": "EXT-REQ-INV-001",
+      "kind": "DOMAIN_EXTENSION",
+      "displayName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+      "tableName": "customer_requirements_catalog_item_detail",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [
+        "REQ-INV-001"
+      ],
+      "parentCanonicalModule": "CATALOG",
+      "parentCanonicalEntity": "CatalogItem",
+      "relationshipStyle": "ONE_TO_ONE_TYPED_EXTENSION",
+      "lifecycleOwnership": "CATALOG",
+      "fields": [
+        {
+          "name": "typed_customer_domain_attributes",
+          "logicalType": "STRING",
+          "required": false,
+          "relationTarget": null
+        }
+      ],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "PARENT_EXTENSION",
+        "DEMO_SEED",
+        "TESTS"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 11,
+        "seed": 12
+      }
+    }
+  ],
+  "ownershipPatterns": [
+    "OWN",
+    "ASSIGNED",
+    "ALL",
+    "SCOPED"
+  ],
+  "technicalNameCollisions": [],
+  "migrationAllocator": {
+    "existingVersions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "assignments": [
+      {
+        "conceptId": "PARENT-CATALOG-ITEM",
+        "version": 9
+      },
+      {
+        "conceptId": "PARENT-CATALOG-ITEM",
+        "version": 10
+      },
+      {
+        "conceptId": "EXT-REQ-INV-001",
+        "version": 11
+      },
+      {
+        "conceptId": "EXT-REQ-INV-001",
+        "version": 12
+      }
+    ],
+    "duplicateVersionCount": 0
+  }
+}

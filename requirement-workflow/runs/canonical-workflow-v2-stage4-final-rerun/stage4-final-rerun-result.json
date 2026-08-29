@@ -1,0 +1,130 @@
+{
+  "status": "FAILED",
+  "stage4FinalRerun": "YES",
+  "freshRawRequirementsUsed": "YES",
+  "freshCustomerTargetUsed": "YES",
+  "frameworkChangesDuringFinalRerun": 0,
+  "manualCustomerFunctionalPatchesDuringFinalRerun": 0,
+  "maxRepairRounds": 2,
+  "thirdRepairRoundExecuted": "NO",
+  "initialResponsiveFindings": 0,
+  "finalResponsiveFindings": 0,
+  "initialCustomerCopyFindings": 0,
+  "finalCustomerCopyFindings": 0,
+  "finalP5Status": "PASS",
+  "finalP6Status": "PASS",
+  "finalP6Findings": 0,
+  "p8Invoked": "YES",
+  "p8OverallStatus": "FAIL",
+  "deliveryArchiveCreated": "NO",
+  "finalWorkflowStatus": "FAILED",
+  "phaseStatuses": {
+    "P1": "PASS",
+    "ADAPTER": "PASS",
+    "P4": "PASS",
+    "P5": "PASS",
+    "P6": "PASS",
+    "P7": "NOT_RUN_NO_REPAIR_REQUIRED",
+    "P8": "FAIL"
+  },
+  "legacyHarnessAttemptArchivedTo": "canonical-workflow-v2-stage4-final-rerun-legacy-harness-failed-20260829-003850",
+  "environmentalP6NoEvidenceAttempt": {
+    "status": "BLOCKED",
+    "reason": "P6 CLI requires browser-evidence-file; no customer-code finding"
+  },
+  "browserEvidence": {
+    "pages": 18,
+    "mobilePages": 9,
+    "desktopPages": 9,
+    "collectorFailures": [
+      {
+        "role": "OWNER",
+        "route": "/resources",
+        "status": "MISSING_ROLE_ACCOUNT",
+        "notes": "enabled demo account is required for role OWNER",
+        "timeoutStage": null
+      },
+      {
+        "role": "VET",
+        "route": "/tasks",
+        "status": "MISSING_ROLE_ACCOUNT",
+        "notes": "enabled demo account is required for role VET",
+        "timeoutStage": null
+      },
+      {
+        "role": "ADMIN",
+        "route": "/admin",
+        "status": "MISSING_ROLE_ACCOUNT",
+        "notes": "enabled demo account is required for role ADMIN",
+        "timeoutStage": null
+      }
+    ]
+  },
+  "docker": [
+    "ERROR|__init__() got an unexpected keyword argument 'text'|"
+  ],
+  "p8Failure": {
+    "archiveCreated": false,
+    "sanitizerStatus": "FAIL",
+    "sanitizerEffectiveStatus": "PASS",
+    "prohibitedInternalArtifactsRemaining": 1,
+    "sanitizerCodes": [
+      "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "DELIVERY_SECRET_FILE_PRESENT"
+    ],
+    "internalStringFindings": [
+      {
+        "path": "backend/src/main/resources/db/migration/V93__customer_role_identity.sql",
+        "term": "Canonical Conversion"
+      }
+    ]
+  },
+  "validations": {
+    "backendTests": "PASS",
+    "backendPackage": "PASS",
+    "frontendBuild": "PASS",
+    "zhCnBuild": "PASS",
+    "dockerRuntime": "PASS",
+    "customerSmoke": "PASS",
+    "p5ChecksRun": 15,
+    "p6ChecksRun": 16
+  },
+  "localizationPrevention": {
+    "customerFacingLabelsRequested": 2,
+    "blueprintLocalizedLabelsUsed": 2,
+    "localizationCatalogLabelsUsed": 1,
+    "genericFallbackLabelsUsed": 0,
+    "unexpectedEnglishDefaultsUsed": 0,
+    "runtimeLocale": "zh-CN",
+    "requestedLocale": "zh-CN",
+    "sourceHierarchy": [
+      "explicit localized Blueprint/customer-facing label",
+      "Blueprint semantic/capability label in requested product language",
+      "current-run localization catalog/derived label",
+      "safe generic fallback only when no localized semantic source exists"
+    ]
+  },
+  "responsivePrevention": {
+    "responsivePrimitiveContractVersion": "P4_RESPONSIVE_PRIMITIVES_V1",
+    "responsiveGrids": true,
+    "responsiveTableListContainers": true,
+    "responsiveToolbars": true,
+    "mobileOverflowPreflightChecks": "P6_BROWSER_AUTHORITY",
+    "desktopContract": "cards/grids preserve multi-column hierarchy when width permits",
+    "tabletContract": "columns collapse before children exceed the canvas",
+    "mobileContract": "canvas, dashboard grids, cards, tabs, rows, and long labels remain bounded to viewport width",
+    "longLocalizedTextContract": "labels wrap or truncate inside their primitive instead of forcing page-level overflow"
+  },
+  "filesChangedInFixture": [],
+  "filesChangedInGoldenMasterTooling": [
+    ".env",
+    "frontend/src/styles.css",
+    "frontend/src/components/dashboard/DashboardChart.vue",
+    "frontend/src/locales/en-US.ts",
+    "frontend/src/locales/zh-CN.ts",
+    "requirement-workflow/executor/conversion_executor.py",
+    "requirement-workflow/executor/tests/test_conversion_executor.py"
+  ],
+  "workflowRulesChanged": "NO"
+}

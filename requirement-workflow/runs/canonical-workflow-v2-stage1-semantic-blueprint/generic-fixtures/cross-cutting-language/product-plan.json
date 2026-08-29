@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "productIdentity": {
+    "name": "Internal Review Tool",
+    "shortName": "Internal Review Tool",
+    "positioning": "Internal Review Tool",
+    "taglineDirection": "Blueprint-driven operational product."
+  },
+  "locale": {
+    "primary": "fr-FR",
+    "customerVisibleLanguages": [
+      "fr-FR"
+    ],
+    "elementPlusLocale": "fr-FR",
+    "statusLabelsRequired": true,
+    "dateNumberCurrencyFormatting": "locale-aware"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-A74F16",
+      "label": "Internal Review Tool",
+      "intent": "/internal_review_tool",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-A74F16",
+      "label": "Reviewer",
+      "intent": "/reviewer",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-A74F16",
+      "label": "Case Workflow",
+      "intent": "/case_workflow",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "roleLandingPages": [
+    {
+      "role": "ROLE-001-A74F16",
+      "landingType": "OPERATIONAL",
+      "route": "/internal_review_tool"
+    }
+  ],
+  "mediaPlan": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-A74F16",
+        "required": false
+      }
+    ]
+  },
+  "analyticsPlan": [],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

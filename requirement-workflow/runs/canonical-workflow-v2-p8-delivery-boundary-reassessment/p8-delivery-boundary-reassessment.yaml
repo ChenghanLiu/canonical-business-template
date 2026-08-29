@@ -1,0 +1,514 @@
+{
+  "mode": "READ_ONLY_DESIGN",
+  "controllingHistory": {
+    "blueprint": "PASS",
+    "adapter": "PASS",
+    "p4": "PASS",
+    "p5": "PASS",
+    "p6": "PASS",
+    "p7": "NOT_NEEDED",
+    "p8": "FAIL",
+    "diagnosis": "manifest/provenance boundary leak",
+    "hardeningAttempt": "P8 V1.2 fixed SQL comment but replay failed on manifest metadata"
+  },
+  "currentArtifactInventory": [
+    {
+      "path": "p8/CANONICAL_P8_DELIVERY_AGENT_V1_REPORT.md",
+      "classification": "INTERNAL_ONLY",
+      "reason": "P8 run evidence under requirement-workflow/runs is for framework/operator audit and is not copied to customer payload."
+    },
+    {
+      "path": "p8/classification-decisions.json",
+      "classification": "INTERNAL_ONLY",
+      "reason": "P8 run evidence under requirement-workflow/runs is for framework/operator audit and is not copied to customer payload."
+    },
+    {
+      "path": "p8/delivery-report.removed-from-delivery.json",
+      "classification": "INTERNAL_ONLY",
+      "reason": "P8 run evidence under requirement-workflow/runs is for framework/operator audit and is not copied to customer payload."
+    },
+    {
+      "path": "p8/delivery-result.json",
+      "classification": "INTERNAL_ONLY",
+      "reason": "P8 run evidence under requirement-workflow/runs is for framework/operator audit and is not copied to customer payload."
+    },
+    {
+      "path": "p8/delivery-result.yaml",
+      "classification": "INTERNAL_ONLY",
+      "reason": "P8 run evidence under requirement-workflow/runs is for framework/operator audit and is not copied to customer payload."
+    },
+    {
+      "path": "p8/localization-scan.md",
+      "classification": "INTERNAL_ONLY",
+      "reason": "P8 run evidence under requirement-workflow/runs is for framework/operator audit and is not copied to customer payload."
+    },
+    {
+      "path": "p8/sanitizer-report.json",
+      "classification": "INTERNAL_ONLY",
+      "reason": "P8 run evidence under requirement-workflow/runs is for framework/operator audit and is not copied to customer payload."
+    },
+    {
+      "path": "p8/source-delivery-manifest.yaml",
+      "classification": "INTERNAL_ONLY",
+      "reason": "P8 run evidence under requirement-workflow/runs is for framework/operator audit and is not copied to customer payload."
+    },
+    {
+      "path": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-delivery/delivery-manifest.json",
+      "classification": "DUAL_PURPOSE",
+      "reason": "Shipped in payload but contains validation/provenance/payload-root metadata."
+    },
+    {
+      "path": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-delivery/delivery-manifest.yaml",
+      "classification": "DUAL_PURPOSE",
+      "reason": "Shipped in payload but contains validation/provenance/payload-root metadata."
+    }
+  ],
+  "currentManifestPurpose": {
+    "represents": [
+      "customer product identity",
+      "source/delivery identity",
+      "relative file inventory",
+      "excluded artifact accounting",
+      "runtime/build/setup files",
+      "secret policy",
+      "build/run/validation commands",
+      "sanitization metrics",
+      "P8 validation checks",
+      "final payload identity"
+    ],
+    "internalFields": [
+      "sourceProject",
+      "excludedPathSummary",
+      "sanitizationSummary",
+      "deliveryChecks",
+      "finalPayloadIdentity.root"
+    ],
+    "portableFields": [
+      "deliveryVersion",
+      "projectIdentity",
+      "deliveryProject when relative",
+      "generatedAt",
+      "requiredRuntimeFiles",
+      "requiredDocs",
+      "configurationFiles",
+      "secretPolicy",
+      "portable commands",
+      "finalPayloadIdentity fileCount/sha256"
+    ],
+    "leakingValues": [
+      "includedPaths includes demo-assets/*canonical-business-template*",
+      "finalPayloadIdentity.root contains /Users/... path"
+    ],
+    "conclusion": "The manifest tries to serve both customer package metadata and framework delivery evidence."
+  },
+  "fieldPortabilityClassification": [
+    {
+      "field": "deliveryVersion",
+      "classification": "CUSTOMER_PORTABLE",
+      "belongsIn": "customer manifest",
+      "rationale": "Portable schema/version value."
+    },
+    {
+      "field": "projectIdentity.name/domain",
+      "classification": "CUSTOMER_PORTABLE",
+      "belongsIn": "customer manifest",
+      "rationale": "Customer-safe product identity."
+    },
+    {
+      "field": "sourceProject",
+      "classification": "INTERNAL_PROVENANCE",
+      "belongsIn": "internal evidence",
+      "rationale": "Even when currently tokenized, source identity is replay/audit evidence rather than customer value."
+    },
+    {
+      "field": "deliveryProject",
+      "classification": "CUSTOMER_PORTABLE",
+      "belongsIn": "both in transformed form",
+      "rationale": "Relative value is portable; absolute delivery path belongs internal only."
+    },
+    {
+      "field": "generatedAt",
+      "classification": "CUSTOMER_PORTABLE",
+      "belongsIn": "both in transformed form",
+      "rationale": "Build timestamp is safe if treated as delivery build metadata."
+    },
+    {
+      "field": "includedPaths",
+      "classification": "DUAL_PURPOSE",
+      "belongsIn": "customer manifest in reduced form",
+      "rationale": "Relative shipped file inventory has customer integrity value, but raw template asset provenance names can leak internal framework vocabulary."
+    },
+    {
+      "field": "excludedPaths",
+      "classification": "INTERNAL_PROVENANCE",
+      "belongsIn": "internal evidence",
+      "rationale": "Full exclusions reveal internal workflow/debug paths; should not ship."
+    },
+    {
+      "field": "excludedPathSummary",
+      "classification": "INTERNAL_PROVENANCE",
+      "belongsIn": "internal evidence",
+      "rationale": "Useful operator audit metric, not customer runtime/setup value."
+    },
+    {
+      "field": "requiredRuntimeFiles",
+      "classification": "CUSTOMER_PORTABLE",
+      "belongsIn": "customer manifest",
+      "rationale": "Small relative list helps customer verify deliverable shape."
+    },
+    {
+      "field": "requiredDocs",
+      "classification": "CUSTOMER_PORTABLE",
+      "belongsIn": "customer manifest",
+      "rationale": "Relative documentation list is safe."
+    },
+    {
+      "field": "configurationFiles",
+      "classification": "CUSTOMER_PORTABLE",
+      "belongsIn": "customer manifest",
+      "rationale": "Relative customer config inventory is useful if names are customer-safe."
+    },
+    {
+      "field": "secretPolicy",
+      "classification": "CUSTOMER_PORTABLE",
+      "belongsIn": "customer manifest",
+      "rationale": "Customer-facing safety declaration."
+    },
+    {
+      "field": "buildCommands/runCommands/validationCommands",
+      "classification": "CUSTOMER_PORTABLE",
+      "belongsIn": "customer manifest",
+      "rationale": "Portable commands are useful if they contain no local paths."
+    },
+    {
+      "field": "sanitizationSummary",
+      "classification": "INTERNAL_PROVENANCE",
+      "belongsIn": "internal evidence",
+      "rationale": "Explains source cleanup and excluded counts, operator-facing."
+    },
+    {
+      "field": "deliveryChecks",
+      "classification": "INTERNAL_PROVENANCE",
+      "belongsIn": "internal evidence",
+      "rationale": "Acceptance evidence belongs to framework/operator audit; customer may only need a pass summary or checksum."
+    },
+    {
+      "field": "status",
+      "classification": "AMBIGUOUS",
+      "belongsIn": "both in transformed form",
+      "rationale": "Customer-safe release status is useful; raw gate status belongs internal evidence."
+    },
+    {
+      "field": "finalPayloadIdentity.root",
+      "classification": "DEVELOPER_LOCAL",
+      "belongsIn": "internal evidence",
+      "rationale": "Absolute payload root leaks local filesystem and caused replay failure."
+    },
+    {
+      "field": "finalPayloadIdentity.fileCount/sha256",
+      "classification": "CUSTOMER_PORTABLE",
+      "belongsIn": "both in transformed form",
+      "rationale": "Digest and count are useful; no absolute root should be present in portable manifest."
+    }
+  ],
+  "internalEvidenceRequirements": [
+    "accepted customer absolute path",
+    "framework root/path",
+    "run id and output dirs",
+    "P8 version",
+    "source hash/replay authorization",
+    "P5/P6 evidence references",
+    "sanitizer raw findings",
+    "excluded artifact inventory",
+    "build/runtime output tails",
+    "tool command paths",
+    "template asset provenance",
+    "archive path on local machine",
+    "diagnostic findings"
+  ],
+  "customerManifestRequirements": [
+    "manifestVersion",
+    "product identity",
+    "primary language if known",
+    "portable relative artifact inventory or compact inventory hash",
+    "content hashes/file count",
+    "safe build date/version",
+    "runtime requirements",
+    "safe .env.example policy",
+    "portable build/run commands",
+    "generator name/version without filesystem path",
+    "demo mode metadata if customer-facing"
+  ],
+  "architectureOptions": [
+    {
+      "model": "A",
+      "name": "KEEP_ONE_MANIFEST_AND_SANITIZE_FIELDS",
+      "safety": "MEDIUM",
+      "portability": "MEDIUM",
+      "debuggability": "MEDIUM",
+      "auditability": "MEDIUM",
+      "implementationComplexity": "LOW_INITIAL_HIGH_ONGOING",
+      "futureExtensibility": "LOW",
+      "recurringLeakRisk": "HIGH",
+      "assessment": "Repeated field-level fixes already failed; structurally fragile."
+    },
+    {
+      "model": "B",
+      "name": "SPLIT_INTERNAL_EVIDENCE_AND_PORTABLE_CUSTOMER_MANIFEST",
+      "safety": "HIGH",
+      "portability": "HIGH",
+      "debuggability": "HIGH",
+      "auditability": "HIGH",
+      "implementationComplexity": "MEDIUM",
+      "futureExtensibility": "HIGH",
+      "recurringLeakRisk": "LOW",
+      "assessment": "Best fit: two audiences, two schemas, clear scan/archive boundary."
+    },
+    {
+      "model": "C",
+      "name": "NO_CUSTOMER_MANIFEST_INTERNAL_EVIDENCE_ONLY",
+      "safety": "HIGH",
+      "portability": "HIGH",
+      "debuggability": "MEDIUM",
+      "auditability": "HIGH",
+      "implementationComplexity": "LOW",
+      "futureExtensibility": "MEDIUM",
+      "recurringLeakRisk": "LOW",
+      "assessment": "Viable if customer has no manifest need, but loses portable integrity/setup metadata."
+    },
+    {
+      "model": "D",
+      "name": "OTHER_STAGING_ROOT_WITH_INTERNAL_AND_PAYLOAD_SUBTREES",
+      "safety": "MEDIUM",
+      "portability": "MEDIUM",
+      "debuggability": "HIGH",
+      "auditability": "HIGH",
+      "implementationComplexity": "HIGH",
+      "futureExtensibility": "MEDIUM",
+      "recurringLeakRisk": "MEDIUM",
+      "assessment": "More complex than needed; risks archive root mistakes."
+    }
+  ],
+  "recommendedArchitecture": {
+    "model": "A",
+    "label": "SPLIT_INTERNAL_EVIDENCE_AND_PORTABLE_DELIVERY_MANIFEST",
+    "decision": "Choose a two-artifact model: internal delivery evidence outside payload plus minimal portable delivery manifest inside payload. Continued one-manifest sanitization is structurally fragile."
+  },
+  "finalPayloadBoundary": {
+    "root": "final customer delivery directory only",
+    "contains": "customer source, runtime config, safe docs, safe assets, portable customer manifest",
+    "excludes": "P8 result artifacts, sanitizer raw evidence, source/run absolute paths, internal framework provenance",
+    "flow": [
+      "ACCEPTED_CUSTOMER_TREE",
+      "DELIVERY_STAGING",
+      "CUSTOMER_SAFE_TRANSFORMATIONS",
+      "PORTABLE_MANIFEST_GENERATION",
+      "FINAL_PAYLOAD_SCAN",
+      "PAYLOAD_FREEZE",
+      "ARCHIVE",
+      "ARCHIVE_VERIFICATION"
+    ]
+  },
+  "internalEvidenceBoundary": {
+    "root": "requirement-workflow/runs/<run>/p8/",
+    "contains": "internal-delivery-evidence.json/yaml, sanitizer report, classification decisions, raw validation outputs, replay authorization hashes, local paths, archive local path",
+    "delivered": false
+  },
+  "manifestGenerationOrder": [
+    "copy selected payload files",
+    "perform customer-safe transformations",
+    "generate portable customer manifest only",
+    "run final payload scans against all intended archive contents including manifest",
+    "compute payload identity without recursive self-hash",
+    "freeze payload",
+    "archive exact frozen payload",
+    "verify archive contents against payload identity"
+  ],
+  "payloadFreezeModel": "After final scans pass, compute a file-list digest over the final payload. No writes occur before archive creation except none; archive consumes that exact directory. Post-archive scan verifies archive membership and safety.",
+  "payloadIdentityModel": {
+    "portableManifest": "may include fileCount and contentDigest over payload excluding the manifest self-hash field, or include manifest hash separately in internal evidence",
+    "internalEvidence": "stores absolute final payload root, source root, archive path, full file hash list, P5/P6 evidence refs",
+    "avoid": "recursive manifest hash designs"
+  },
+  "portableManifestSchema": {
+    "deliveryManifestVersion": "2",
+    "product": {
+      "name": "string",
+      "primaryLanguage": "string optional"
+    },
+    "generator": {
+      "name": "Canonical Workflow",
+      "version": "P8 version only; no filesystem path"
+    },
+    "artifactInventory": {
+      "fileCount": "number",
+      "files": "optional relative path + sha256 list, all paths relative"
+    },
+    "runtime": {
+      "requirements": [
+        "JDK",
+        "Node",
+        "Docker"
+      ],
+      "commands": "relative portable commands"
+    },
+    "configuration": {
+      "envExampleFiles": [
+        ".env.example"
+      ],
+      "realEnvIncluded": false
+    },
+    "integrity": {
+      "payloadDigest": "string",
+      "manifestDigest": "optional internal evidence only"
+    },
+    "demoMode": "boolean or mode string"
+  },
+  "internalEvidenceSchema": {
+    "runId": "string",
+    "p8Version": "string",
+    "frameworkRoot": "absolute path allowed",
+    "sourceCustomerRoot": "absolute path allowed",
+    "deliveryOutputRoot": "absolute path allowed",
+    "stage4EvidenceRefs": "P5/P6 result refs",
+    "sourceIdentity": "hash/count",
+    "sanitizerReport": "raw findings",
+    "classificationDecisions": "full include/exclude list",
+    "validationEvidence": "commands/output tails/status",
+    "payloadIdentity": "full file list/hash/root",
+    "archive": "absolute local archive path/status"
+  },
+  "scannerBoundary": {
+    "secretScan": "final payload and archive; internal evidence can have separate repository safety scan",
+    "absolutePathScan": "all final payload text including portable manifest; allow URLs/API/container paths but block developer machine paths",
+    "internalTerminologyScan": "customer payload strict; internal evidence allowed to use framework terms",
+    "artifactScan": "only intended archive contents; source tree internal artifacts do not poison payload if excluded"
+  },
+  "compatibilityAssessment": {
+    "p8Tests": "need schema split and archive-boundary tests",
+    "orchestrator": "should keep consuming internal p8/delivery-result.json, not customer manifest",
+    "petClinic": "no evidence of dependency on rich delivered manifest; split model preserves archive and internal result semantics",
+    "currentEquipmentRental": "P8-only replay remains valid after implementation if customer hash unchanged",
+    "existingDeliveryConsumers": "repository search shows orchestrator consumes p8/delivery-result.json archivePath; P5 references delivery-manifest schema historically, so update schema/docs/tests coherently"
+  },
+  "migrationPlan": [
+    "Introduce internal-delivery-evidence.json/yaml as authoritative P8 operator artifact",
+    "Redefine delivered delivery-manifest.json/yaml as portable customer manifest v2 or omit rich fields",
+    "Move source paths, excluded inventories, validation outputs, and local archive paths to internal evidence",
+    "Generate portable manifest before final payload scan",
+    "Scan final payload including manifest",
+    "Compute and record payload identity",
+    "Archive exact verified payload",
+    "Verify archive safety and identity"
+  ],
+  "versionRecommendation": "P8 V2.0 is architecturally cleaner because the delivered manifest contract changes from dual-purpose evidence to portable customer metadata. If repository convention requires incremental versioning, use P8 V1.3 but treat it as a manifest-boundary contract change.",
+  "genericTestPlan": [
+    "internal evidence can contain developer source path but is never delivered",
+    "portable manifest contains only relative paths",
+    "final payload scanner sees portable manifest",
+    "portable manifest cannot reintroduce unsafe path after scan",
+    "real .env absent",
+    "safe .env.example allowed",
+    "real secret blocks",
+    "internal terminology in framework evidence allowed",
+    "internal terminology in customer payload blocked or neutralized safely",
+    "archive input identity equals verified payload identity",
+    "extracted archive portable on different filesystem root"
+  ],
+  "postImplementationReplayPlan": {
+    "p8OnlyReplayValid": "YES",
+    "requiredEvidence": [
+      "accepted customer hash equals P5/P6-pass hash",
+      "P5 status PASS",
+      "P6 status PASS",
+      "P7 NOT_NEEDED",
+      "framework changes limited to P8 delivery boundary",
+      "normal P8 replay passes all gates and creates verified archive"
+    ],
+    "fullStage4RerunRequired": "NO unless customer immutability fails or upstream phase semantics change"
+  },
+  "rootCause": "INTERNAL_AND_CUSTOMER_EVIDENCE_CONFLATION",
+  "secondaryRootCauses": [
+    "DUAL_PURPOSE_MANIFEST_ARCHITECTURE",
+    "FINAL_PAYLOAD_BOUNDARY_UNCLEAR",
+    "POST_VERIFICATION_METADATA_MUTATION"
+  ],
+  "architecturalOwner": "MULTIPLE_P8_COMPONENTS",
+  "recommendedNextAction": "IMPLEMENT_P8_PORTABLE_DELIVERY_BOUNDARY",
+  "patchHellAssessment": {
+    "currentP8PatchHellRisk": "HIGH",
+    "targetArchitecturePatchHellRisk": "LOW",
+    "reason": "Current design invites endless field sanitization because internal and customer metadata share one shipped artifact; split boundaries make unsafe classes non-deliverable by construction."
+  },
+  "frameworkChanges": 0,
+  "customerChanges": 0,
+  "pipelineRuns": 0,
+  "exactLines": {
+    "Architecture Task": "P8_DELIVERY_BOUNDARY_REASSESSMENT",
+    "Mode": "READ_ONLY_DESIGN",
+    "P8 Modified": "NO",
+    "Customer Functional Source Changes": 0,
+    "Additional P8 Replays Executed": 0,
+    "Additional Full Pipeline Runs Executed": 0,
+    "Current P8 Manifest Contains Internal Provenance": "YES",
+    "Current P8 Manifest Contains Developer Absolute Paths": "YES",
+    "Current P8 Manifest Is Dual-Purpose": "YES",
+    "Internal Framework Evidence Belongs In Customer Delivery": "NO",
+    "Customer Delivery Manifest Must Be Portable": "YES",
+    "Final Payload Must Be Verified After All Delivery Metadata Generation": "YES",
+    "Archive Input Must Equal Verified Final Payload": "YES",
+    "Framework Absolute Paths Allowed In Portable Delivery Manifest": "NO",
+    "Developer Absolute Paths Allowed In Portable Delivery Manifest": "NO",
+    "Internal Run Evidence Delivered To Customer": "NO",
+    "Recommended Delivery Model": "A",
+    "Primary Root Cause": "INTERNAL_AND_CUSTOMER_EVIDENCE_CONFLATION",
+    "Architectural Owner": "MULTIPLE_P8_COMPONENTS",
+    "Current P8 Patch-Hell Risk": "HIGH",
+    "Target Architecture Patch-Hell Risk": "LOW",
+    "P8-Only Replay Valid After Bounded Implementation": "YES",
+    "Recommended Next Action": "IMPLEMENT_P8_PORTABLE_DELIVERY_BOUNDARY",
+    "Confidence": "HIGH"
+  },
+  "hardGateAnswers": {
+    "whyCanonicalMetadata": "P8 builds the delivered manifest from sanitizer included paths and P8 validation/payload identity data; included asset names and source/runtime evidence retain canonical/template provenance vocabulary.",
+    "whyDeveloperPaths": "P8 validation commands/output tails and finalPayloadIdentity.root originate from local execution paths; P8 V1.2 reduced some fields but still writes local payload root and source-named asset paths into delivered metadata.",
+    "internalOnlyFields": [
+      "sourceProject",
+      "excludedPathSummary",
+      "sanitizationSummary",
+      "deliveryChecks",
+      "finalPayloadIdentity.root",
+      "archive path",
+      "raw sanitizer findings"
+    ],
+    "customerValueFields": [
+      "projectIdentity",
+      "relative requiredRuntimeFiles",
+      "relative configuration files",
+      "safe .env.example policy",
+      "portable commands",
+      "file count/hash"
+    ],
+    "oneManifestTwoAudiences": "YES",
+    "internalProvenanceInCustomerDelivery": "NO",
+    "customerNeedsManifest": "YES, minimally, for portable integrity/setup metadata; not for audit provenance.",
+    "minimalPortableSchema": "deliveryManifestVersion, product, generator name/version, relative artifact inventory/hash, runtime/config policy, payload digest.",
+    "fullProvenanceLocation": "requirement-workflow/runs/<run>/p8/internal-delivery-evidence.*",
+    "finalPayloadRoot": "the final customer delivery directory, not the framework run directory",
+    "portableManifestGenerated": "after customer-safe transformations and before final scans",
+    "finalScansExecuted": "after all customer metadata files are generated",
+    "payloadFrozen": "by computing file-list/content digest and forbidding further writes before archive",
+    "archiveProof": "archive scan plus archive file list/hash comparison to verified payload identity",
+    "metadataMayMutateAfterVerification": "NO",
+    "p8v12Logic": "keep SQL comment protection and stricter scans, but move provenance/debug metadata out of customer manifest",
+    "sqlTerminologyUseful": "YES as defense-in-depth for delivered customer source comments",
+    "localPathsForDebug": "retain only in internal evidence not archived",
+    "futureReplayAuthorization": "internal evidence records accepted customer hash and P5/P6 evidence refs",
+    "wouldPreventBothFailures": "YES",
+    "reducesFuturePatching": "YES",
+    "failClosed": "YES",
+    "petClinicCompatible": "YES; orchestrator consumes P8 result/archive path, not a rich delivered manifest",
+    "p8OnlyReplayValidAfterImplementation": "YES",
+    "oneImplementationTask": "IMPLEMENT_P8_PORTABLE_DELIVERY_BOUNDARY"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "requirementMappings": [
+    {
+      "mappingId": "BP-MAP-001",
+      "requirementId": "CAP-001-83DA98",
+      "classification": "DOMAIN_EXTENSION",
+      "module": "CATALOG",
+      "rationale": "Blueprint capability-level mapping; atomic details remain in Blueprint specifications.",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-E5D68A",
+          "DET-005-06942C"
+        ]
+      }
+    },
+    {
+      "mappingId": "BP-MAP-002",
+      "requirementId": "CAP-002-5E7F89",
+      "classification": "DOMAIN_EXTENSION",
+      "module": "CATALOG",
+      "rationale": "Blueprint capability-level mapping; atomic details remain in Blueprint specifications.",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ],
+        "sourceRequirementRefs": [
+          "DET-008-D8C4D7",
+          "DET-009-655F80"
+        ]
+      }
+    }
+  ],
+  "traceabilityContract": {
+    "majorSourceSections": [
+      {
+        "sectionId": "SEC-002-83DA98",
+        "title": "Intake Specialist"
+      },
+      {
+        "sectionId": "SEC-003-5E7F89",
+        "title": "Quality Reviewer"
+      }
+    ],
+    "capabilitySourceRefs": [
+      {
+        "capabilityId": "CAP-001-83DA98",
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ]
+      },
+      {
+        "capabilityId": "CAP-002-5E7F89",
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ]
+      }
+    ],
+    "atomicDetailRefs": [
+      {
+        "detailId": "DET-004-E5D68A",
+        "parentConstructId": "CAP-001-83DA98",
+        "sourceSectionId": "SEC-002-83DA98"
+      },
+      {
+        "detailId": "DET-005-06942C",
+        "parentConstructId": "CAP-001-83DA98",
+        "sourceSectionId": "SEC-002-83DA98"
+      },
+      {
+        "detailId": "DET-008-D8C4D7",
+        "parentConstructId": "CAP-002-5E7F89",
+        "sourceSectionId": "SEC-003-5E7F89"
+      },
+      {
+        "detailId": "DET-009-655F80",
+        "parentConstructId": "CAP-002-5E7F89",
+        "sourceSectionId": "SEC-003-5E7F89"
+      }
+    ],
+    "compressionEvidence": [
+      {
+        "capabilityId": "CAP-001-83DA98",
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ],
+        "includedAtomicDetailCount": 2,
+        "rationaleTags": [
+          "same-source-section",
+          "shared-business-surface"
+        ]
+      },
+      {
+        "capabilityId": "CAP-002-5E7F89",
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ],
+        "includedAtomicDetailCount": 2,
+        "rationaleTags": [
+          "same-source-section",
+          "shared-business-surface"
+        ]
+      }
+    ],
+    "coverage": {
+      "majorRawSectionsTotal": 2,
+      "majorRawSectionsAccounted": 2,
+      "capabilitiesTotal": 2,
+      "atomicDetailsTotal": 4,
+      "atomicDetailsAccounted": 4,
+      "atomicDetailsOrphaned": 0,
+      "crossCuttingRequirementsTotal": 1,
+      "crossCuttingRequirementsAccounted": 1
+    }
+  },
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

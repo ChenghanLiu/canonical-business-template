@@ -1,0 +1,1608 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.8",
+  "rows": [
+    {
+      "seedId": "SEED-ENT-001-0EFC2E",
+      "conceptId": "ENT-001-0EFC2E",
+      "table": "overview",
+      "seedKey": "overview-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det0013944d2": "demo-field_det0013944d2",
+        "field_det004_d666dd": "demo-field_det004_d666dd",
+        "field_det0071cd1a8": "demo-field_det0071cd1a8",
+        "field_det0114dbc58": "demo-field_det0114dbc58"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "overview.owner_id",
+          "childConceptId": "ENT-001-0EFC2E",
+          "childTable": "overview",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-002-BA87C4",
+      "conceptId": "ENT-002-BA87C4",
+      "table": "entity002",
+      "seedKey": "entity002-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det015_fcfe2f": "demo-field_det015_fcfe2f",
+        "field_det017_f04f71": "demo-field_det017_f04f71",
+        "field_det018904cf7": "demo-field_det018904cf7",
+        "field_det020_f35821": "demo-field_det020_f35821",
+        "field_det021_ad722f": "demo-field_det021_ad722f",
+        "field_det0226bb0db": "demo-field_det0226bb0db",
+        "field_det0234a4d8b": "demo-field_det0234a4d8b",
+        "field_det030247c9e": "demo-field_det030247c9e"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity002.owner_id",
+          "childConceptId": "ENT-002-BA87C4",
+          "childTable": "entity002",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-003-BDA177",
+      "conceptId": "ENT-003-BDA177",
+      "table": "entity003",
+      "seedKey": "entity003-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det039_eb9c57": "demo-field_det039_eb9c57"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity003.owner_id",
+          "childConceptId": "ENT-003-BDA177",
+          "childTable": "entity003",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-004-BDA177",
+      "conceptId": "ENT-004-BDA177",
+      "table": "entity004",
+      "seedKey": "entity004-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det056875379": "demo-field_det056875379"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity004.owner_id",
+          "childConceptId": "ENT-004-BDA177",
+          "childTable": "entity004",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-005-BDA177",
+      "conceptId": "ENT-005-BDA177",
+      "table": "entity005",
+      "seedKey": "entity005-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det069_b00d6e": "demo-field_det069_b00d6e",
+        "field_det07517f2c5": "demo-field_det07517f2c5",
+        "field_det0768f1f6d": "demo-field_det0768f1f6d"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity005.owner_id",
+          "childConceptId": "ENT-005-BDA177",
+          "childTable": "entity005",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-006-BDA177",
+      "conceptId": "ENT-006-BDA177",
+      "table": "entity006",
+      "seedKey": "entity006-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det082_d757a4": "demo-field_det082_d757a4",
+        "field_det083_d7801f": "demo-field_det083_d7801f",
+        "field_det0845591e1": "demo-field_det0845591e1",
+        "field_det085_b8c721": "demo-field_det085_b8c721",
+        "field_det0899ed3b1": "demo-field_det0899ed3b1",
+        "a": "demo-a"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity006.owner_id",
+          "childConceptId": "ENT-006-BDA177",
+          "childTable": "entity006",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-007-80AE70",
+      "conceptId": "ENT-007-80AE70",
+      "table": "entity007",
+      "seedKey": "entity007-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det096_d74d2a": "demo-field_det096_d74d2a",
+        "field_det097_c4e8ab": "demo-field_det097_c4e8ab",
+        "field_det098_c6835d": "demo-field_det098_c6835d",
+        "field_det0994ca201": "demo-field_det0994ca201",
+        "field_det1006ed757": "demo-field_det1006ed757",
+        "field_det1015449d2": "demo-field_det1015449d2",
+        "field_det1026d42a5": "demo-field_det1026d42a5",
+        "field_det104808695": "demo-field_det104808695",
+        "field_det105_f185e7": "demo-field_det105_f185e7",
+        "field_det106_f27b51": "demo-field_det106_f27b51",
+        "field_det107575223": "demo-field_det107575223"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity007.owner_id",
+          "childConceptId": "ENT-007-80AE70",
+          "childTable": "entity007",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-008-18AF04",
+      "conceptId": "ENT-008-18AF04",
+      "table": "entity008",
+      "seedKey": "entity008-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det1118581b4": "demo-field_det1118581b4",
+        "field_det115_d1e187": "demo-field_det115_d1e187"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity008.owner_id",
+          "childConceptId": "ENT-008-18AF04",
+          "childTable": "entity008",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-009-556B2F",
+      "conceptId": "ENT-009-556B2F",
+      "table": "entity009",
+      "seedKey": "entity009-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det119_f29ef9": "demo-field_det119_f29ef9",
+        "field_det1203adc1c": "demo-field_det1203adc1c",
+        "field_det121_eadf7e": "demo-field_det121_eadf7e",
+        "field_det1222cac18": "demo-field_det1222cac18",
+        "field_det12389171d": "demo-field_det12389171d",
+        "field_det1241b9ecc": "demo-field_det1241b9ecc",
+        "field_det1251ae071": "demo-field_det1251ae071",
+        "b": "demo-b"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity009.owner_id",
+          "childConceptId": "ENT-009-556B2F",
+          "childTable": "entity009",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-010-8ECC11",
+      "conceptId": "ENT-010-8ECC11",
+      "table": "entity010",
+      "seedKey": "entity010-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det133_dc0d60": "demo-field_det133_dc0d60",
+        "field_det134851a46": "demo-field_det134851a46",
+        "field_det135_b4c118": "demo-field_det135_b4c118",
+        "field_det1366da252": "demo-field_det1366da252",
+        "field_det1373b414f": "demo-field_det1373b414f",
+        "field_det138_abf7bc": "demo-field_det138_abf7bc"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity010.owner_id",
+          "childConceptId": "ENT-010-8ECC11",
+          "childTable": "entity010",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-011-7A667F",
+      "conceptId": "ENT-011-7A667F",
+      "table": "entity011",
+      "seedKey": "entity011-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det14302003d": "demo-field_det14302003d",
+        "field_det14470140e": "demo-field_det14470140e",
+        "field_det145_dc44a1": "demo-field_det145_dc44a1",
+        "field_det146_d66c94": "demo-field_det146_d66c94",
+        "field_det147_ac231f": "demo-field_det147_ac231f"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity011.owner_id",
+          "childConceptId": "ENT-011-7A667F",
+          "childTable": "entity011",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-012-A813AC",
+      "conceptId": "ENT-012-A813AC",
+      "table": "entity012",
+      "seedKey": "entity012-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det157_cb56d7": "demo-field_det157_cb56d7",
+        "demo": "demo-demo",
+        "c": "demo-c"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity012.owner_id",
+          "childConceptId": "ENT-012-A813AC",
+          "childTable": "entity012",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-013-B3A471",
+      "conceptId": "ENT-013-B3A471",
+      "table": "entity013",
+      "seedKey": "entity013-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det169_daa893": "demo-field_det169_daa893",
+        "field_det17070140e": "demo-field_det17070140e",
+        "field_det171_dc44a1": "demo-field_det171_dc44a1",
+        "field_det17282f436": "demo-field_det17282f436",
+        "field_det1756d42a5": "demo-field_det1756d42a5",
+        "field_det1768445ad": "demo-field_det1768445ad",
+        "field_det177825497": "demo-field_det177825497"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity013.owner_id",
+          "childConceptId": "ENT-013-B3A471",
+          "childTable": "entity013",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-014-C96D08",
+      "conceptId": "ENT-014-C96D08",
+      "table": "entity014",
+      "seedKey": "entity014-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "demo": "demo-demo"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity014.owner_id",
+          "childConceptId": "ENT-014-C96D08",
+          "childTable": "entity014",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-015-8FE351",
+      "conceptId": "ENT-015-8FE351",
+      "table": "entity015",
+      "seedKey": "entity015-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det203_c7726f": "demo-field_det203_c7726f"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity015.owner_id",
+          "childConceptId": "ENT-015-8FE351",
+          "childTable": "entity015",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-016-CD0A23",
+      "conceptId": "ENT-016-CD0A23",
+      "table": "entity016",
+      "seedKey": "entity016-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "e": "demo-e"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity016.owner_id",
+          "childConceptId": "ENT-016-CD0A23",
+          "childTable": "entity016",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-017-908FDB",
+      "conceptId": "ENT-017-908FDB",
+      "table": "entity017",
+      "seedKey": "entity017-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det217_f795e6": "demo-field_det217_f795e6",
+        "field_det218_dc44a1": "demo-field_det218_dc44a1",
+        "field_det2194b73f5": "demo-field_det2194b73f5",
+        "field_det2208fb0f3": "demo-field_det2208fb0f3",
+        "field_det221_ea9cd6": "demo-field_det221_ea9cd6",
+        "field_det22282f436": "demo-field_det22282f436",
+        "field_det22521af47": "demo-field_det22521af47"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity017.owner_id",
+          "childConceptId": "ENT-017-908FDB",
+          "childTable": "entity017",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-018-CFB199",
+      "conceptId": "ENT-018-CFB199",
+      "table": "entity018",
+      "seedKey": "entity018-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det2299a7aeb": "demo-field_det2299a7aeb",
+        "field_det23030909d": "demo-field_det23030909d",
+        "field_det231_c63f7f": "demo-field_det231_c63f7f",
+        "field_det23201777c": "demo-field_det23201777c"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity018.owner_id",
+          "childConceptId": "ENT-018-CFB199",
+          "childTable": "entity018",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-019-06A21F",
+      "conceptId": "ENT-019-06A21F",
+      "table": "entity019",
+      "seedKey": "entity019-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity019.owner_id",
+          "childConceptId": "ENT-019-06A21F",
+          "childTable": "entity019",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-020-E75D35",
+      "conceptId": "ENT-020-E75D35",
+      "table": "entity020",
+      "seedKey": "entity020-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity020.owner_id",
+          "childConceptId": "ENT-020-E75D35",
+          "childTable": "entity020",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-021-064F2B",
+      "conceptId": "ENT-021-064F2B",
+      "table": "entity021",
+      "seedKey": "entity021-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det246_a5cefe": "demo-field_det246_a5cefe",
+        "f": "demo-f"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity021.owner_id",
+          "childConceptId": "ENT-021-064F2B",
+          "childTable": "entity021",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-022-F29391",
+      "conceptId": "ENT-022-F29391",
+      "table": "entity022",
+      "seedKey": "entity022-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det2543198f1": "demo-field_det2543198f1",
+        "field_det2558e77b8": "demo-field_det2558e77b8",
+        "field_det256_ff77f4": "demo-field_det256_ff77f4",
+        "field_det257_f52aea": "demo-field_det257_f52aea",
+        "field_det258_c054a6": "demo-field_det258_c054a6"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity022.owner_id",
+          "childConceptId": "ENT-022-F29391",
+          "childTable": "entity022",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-023-781330",
+      "conceptId": "ENT-023-781330",
+      "table": "entity023",
+      "seedKey": "entity023-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det2622221a8": "demo-field_det2622221a8",
+        "field_det26337c9be": "demo-field_det26337c9be",
+        "field_det26472848f": "demo-field_det26472848f",
+        "g": "demo-g"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity023.owner_id",
+          "childConceptId": "ENT-023-781330",
+          "childTable": "entity023",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-024-CF5A43",
+      "conceptId": "ENT-024-CF5A43",
+      "table": "entity024",
+      "seedKey": "entity024-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det27297e15b": "demo-field_det27297e15b",
+        "field_det27303a671": "demo-field_det27303a671",
+        "field_det2766f5e6a": "demo-field_det2766f5e6a",
+        "field_det27791deeb": "demo-field_det27791deeb"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity024.owner_id",
+          "childConceptId": "ENT-024-CF5A43",
+          "childTable": "entity024",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-025-6FD72C",
+      "conceptId": "ENT-025-6FD72C",
+      "table": "entity025",
+      "seedKey": "entity025-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det283_d0c65e": "demo-field_det283_d0c65e",
+        "field_det284_dab5dd": "demo-field_det284_dab5dd",
+        "field_det28563d744": "demo-field_det28563d744",
+        "h": "demo-h"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity025.owner_id",
+          "childConceptId": "ENT-025-6FD72C",
+          "childTable": "entity025",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-026-8E0B67",
+      "conceptId": "ENT-026-8E0B67",
+      "table": "entity026",
+      "seedKey": "entity026-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det2951f0f92": "demo-field_det2951f0f92",
+        "field_det296_d72354": "demo-field_det296_d72354",
+        "field_det2978d44f8": "demo-field_det2978d44f8"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity026.owner_id",
+          "childConceptId": "ENT-026-8E0B67",
+          "childTable": "entity026",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-027-BBBC17",
+      "conceptId": "ENT-027-BBBC17",
+      "table": "entity027",
+      "seedKey": "entity027-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity027.owner_id",
+          "childConceptId": "ENT-027-BBBC17",
+          "childTable": "entity027",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-028-A7BAF1",
+      "conceptId": "ENT-028-A7BAF1",
+      "table": "blueprint_entity_e_n_t028_a7_b_a_f1",
+      "seedKey": "blueprint_entity_e_n_t028_a7_b_a_f1-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "blueprint_entity_e_n_t028_a7_b_a_f1.owner_id",
+          "childConceptId": "ENT-028-A7BAF1",
+          "childTable": "blueprint_entity_e_n_t028_a7_b_a_f1",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-029-31D1B2",
+      "conceptId": "ENT-029-31D1B2",
+      "table": "desired_visual_direction",
+      "seedKey": "desired_visual_direction-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "modern_business_saa_s": "demo-modern_business_saa_s",
+        "clean": "demo-clean",
+        "clear_hierarchy": "demo-clear_hierarchy",
+        "professional": "demo-professional",
+        "not_overly_decorative": "demo-not_overly_decorative",
+        "responsive_layouts": "demo-responsive_layouts"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "desired_visual_direction.owner_id",
+          "childConceptId": "ENT-029-31D1B2",
+          "childTable": "desired_visual_direction",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-030-33FC27",
+      "conceptId": "ENT-030-33FC27",
+      "table": "avoid",
+      "seedKey": "avoid-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "giant_empty_pages": "demo-giant_empty_pages",
+        "excessive_gradient": "demo-excessive_gradient",
+        "repeated_identical_page_structure_everywhere": "demo-repeated_identical_page_structure_everywhere",
+        "meaningless_hero_imagery": "demo-meaningless_hero_imagery",
+        "use_real_u_i_hierarchy": "demo-use_real_u_i_hierarchy"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "avoid.owner_id",
+          "childConceptId": "ENT-030-33FC27",
+          "childTable": "avoid",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-031-0E92D9",
+      "conceptId": "ENT-031-0E92D9",
+      "table": "blueprint_entity_e_n_t0310_e92_d9",
+      "seedKey": "blueprint_entity_e_n_t0310_e92_d9-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "blueprint_entity_e_n_t0310_e92_d9.owner_id",
+          "childConceptId": "ENT-031-0E92D9",
+          "childTable": "blueprint_entity_e_n_t0310_e92_d9",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-032-3CDE67",
+      "conceptId": "ENT-032-3CDE67",
+      "table": "example_customer_navigation",
+      "seedKey": "example_customer_navigation-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det3435ecea7": "demo-field_det3435ecea7",
+        "field_det345930bec": "demo-field_det345930bec",
+        "field_det34619f114": "demo-field_det34619f114"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "example_customer_navigation.owner_id",
+          "childConceptId": "ENT-032-3CDE67",
+          "childTable": "example_customer_navigation",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-033-745ACA",
+      "conceptId": "ENT-033-745ACA",
+      "table": "example_operations_navigation",
+      "seedKey": "example_operations_navigation-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det3516bb0db": "demo-field_det3516bb0db",
+        "field_det352106786": "demo-field_det352106786",
+        "field_det35362d371": "demo-field_det35362d371",
+        "field_det354904cf7": "demo-field_det354904cf7",
+        "field_det3569d94d6": "demo-field_det3569d94d6",
+        "field_det357_ec8a99": "demo-field_det357_ec8a99",
+        "field_det358206625": "demo-field_det358206625",
+        "field_det362_d757a4": "demo-field_det362_d757a4",
+        "field_det363_d7801f": "demo-field_det363_d7801f",
+        "field_det36432823b": "demo-field_det36432823b"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "example_operations_navigation.owner_id",
+          "childConceptId": "ENT-033-745ACA",
+          "childTable": "example_operations_navigation",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-034-44F450",
+      "conceptId": "ENT-034-44F450",
+      "table": "blueprint_entity_e_n_t03444_f450",
+      "seedKey": "blueprint_entity_e_n_t03444_f450-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det374_c70d1b": "demo-field_det374_c70d1b",
+        "field_det3761fa47f": "demo-field_det3761fa47f",
+        "field_det37836e3cd": "demo-field_det37836e3cd",
+        "field_det380026e26": "demo-field_det380026e26"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "blueprint_entity_e_n_t03444_f450.owner_id",
+          "childConceptId": "ENT-034-44F450",
+          "childTable": "blueprint_entity_e_n_t03444_f450",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-035-01F2C1",
+      "conceptId": "ENT-035-01F2C1",
+      "table": "entity035",
+      "seedKey": "entity035-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det3875ce21d": "demo-field_det3875ce21d",
+        "field_det3889c170c": "demo-field_det3889c170c"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity035.owner_id",
+          "childConceptId": "ENT-035-01F2C1",
+          "childTable": "entity035",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-036-81B379",
+      "conceptId": "ENT-036-81B379",
+      "table": "entity036",
+      "seedKey": "entity036-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det39370140e": "demo-field_det39370140e",
+        "field_det394_c1d6e5": "demo-field_det394_c1d6e5"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity036.owner_id",
+          "childConceptId": "ENT-036-81B379",
+          "childTable": "entity036",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-037-2B83A4",
+      "conceptId": "ENT-037-2B83A4",
+      "table": "entity037",
+      "seedKey": "entity037-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det3984b73f5": "demo-field_det3984b73f5",
+        "field_det399_dc44a1": "demo-field_det399_dc44a1"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity037.owner_id",
+          "childConceptId": "ENT-037-2B83A4",
+          "childTable": "entity037",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-038-FC8BAC",
+      "conceptId": "ENT-038-FC8BAC",
+      "table": "blueprint_entity_e_n_t038_f_c8_b_a_c",
+      "seedKey": "blueprint_entity_e_n_t038_f_c8_b_a_c-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "blueprint_entity_e_n_t038_f_c8_b_a_c.owner_id",
+          "childConceptId": "ENT-038-FC8BAC",
+          "childTable": "blueprint_entity_e_n_t038_f_c8_b_a_c",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-039-725784",
+      "conceptId": "ENT-039-725784",
+      "table": "examples_of_equipment",
+      "seedKey": "examples_of_equipment-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "s_y35_u": "demo-s_y35_u",
+        "field_det41225c6d3": "demo-field_det41225c6d3",
+        "field_det41318cdeb": "demo-field_det41318cdeb",
+        "field_det414_c512c1": "demo-field_det414_c512c1",
+        "field_det4152ef086": "demo-field_det4152ef086"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "examples_of_equipment.owner_id",
+          "childConceptId": "ENT-039-725784",
+          "childTable": "examples_of_equipment",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-040-6096F7",
+      "conceptId": "ENT-040-6096F7",
+      "table": "at_least_include_examples_of",
+      "seedKey": "at_least_include_examples_of-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det42329d84f": "demo-field_det42329d84f",
+        "field_det4277d9748": "demo-field_det4277d9748",
+        "field_det429037970": "demo-field_det429037970"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "at_least_include_examples_of.owner_id",
+          "childConceptId": "ENT-040-6096F7",
+          "childTable": "at_least_include_examples_of",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-041-B2E599",
+      "conceptId": "ENT-041-B2E599",
+      "table": "blueprint_entity_e_n_t041_b2_e599",
+      "seedKey": "blueprint_entity_e_n_t041_b2_e599-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "demo-name",
+        "notes": "demo-notes"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "blueprint_entity_e_n_t041_b2_e599.owner_id",
+          "childConceptId": "ENT-041-B2E599",
+          "childTable": "blueprint_entity_e_n_t041_b2_e599",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-042-F3FD1B",
+      "conceptId": "ENT-042-F3FD1B",
+      "table": "do_n_o_t_implement",
+      "seedKey": "do_n_o_t_implement-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "real_payment_gateway": "demo-real_payment_gateway",
+        "real_deposit_charging": "demo-real_deposit_charging",
+        "real_financial_settlement": "demo-real_financial_settlement",
+        "real_s_m_s_billing": "demo-real_s_m_s_billing",
+        "production_identity_verification": "demo-production_identity_verification"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "do_n_o_t_implement.owner_id",
+          "childConceptId": "ENT-042-F3FD1B",
+          "childTable": "do_n_o_t_implement",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    }
+  ],
+  "dependencyCount": 42,
+  "requiredRelationCount": 42,
+  "syntacticallyPopulatedRelationCount": 42,
+  "resolvedRelationCount": 42,
+  "semanticallyResolvedRelationCount": 42,
+  "unresolvedParentRuntimeRelations": [],
+  "unresolvedParentSeedRelations": [],
+  "magicLiteralRelationCount": 0,
+  "unresolvedRelations": [],
+  "semanticValidationStatus": "PASS",
+  "semanticMaterializationVerified": true,
+  "validationStatus": "PASS"
+}

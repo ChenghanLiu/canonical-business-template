@@ -1,0 +1,74 @@
+schemaVersion: 1
+name: business-blueprint-v1
+requiredTopLevel:
+  - blueprintVersion
+  - product
+  - roles
+  - capabilities
+  - entities
+  - workflows
+  - navigation
+  - ui
+  - demoData
+  - crossCutting
+  - traceability
+blueprintVersion: "1"
+product:
+  required:
+    - name
+    - description
+    - primaryLanguage
+    - productMode
+    - demoPolicy
+roles:
+  required:
+    - roleId
+    - name
+    - description
+    - capabilities
+    - authExpectation
+    - sourceRefs
+capabilities:
+  required:
+    - capabilityId
+    - name
+    - type
+    - description
+    - required
+    - roles
+    - entities
+    - actions
+    - workflows
+    - pages
+    - filters
+    - navigation
+    - validationExpectations
+    - templateHints
+    - sourceRefs
+    - includedAtomicDetails
+entities:
+  required:
+    - entityId
+    - name
+    - fields
+    - relationships
+    - lifecycle
+    - sourceRefs
+workflows:
+  required:
+    - workflowId
+    - name
+    - actors
+    - states
+    - transitions
+    - effects
+    - relatedEntities
+    - relatedCapabilities
+    - sourceRefs
+traceability:
+  required:
+    - majorSourceSections
+    - capabilitySourceRefs
+    - atomicDetailRefs
+    - compressionEvidence
+    - coverage

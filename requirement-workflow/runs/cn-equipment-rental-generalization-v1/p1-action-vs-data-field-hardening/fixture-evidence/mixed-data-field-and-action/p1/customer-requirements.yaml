@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "system": {
+    "id": "customer-system",
+    "name": "混合字段与动作",
+    "domain": "customer requirements",
+    "businessPurpose": "混合字段与动作"
+  },
+  "locale": {
+    "primary": "en-US",
+    "customerVisibleLanguages": [
+      "en-US"
+    ]
+  },
+  "actors": [
+    {
+      "id": "USER",
+      "name": "User",
+      "goals": [
+        "Use the requested system."
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-FUNC-001",
+      "actor": "USER",
+      "action": "可以确认维修完成",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ],
+      "source": {
+        "excerpt": "可以确认维修完成。"
+      }
+    }
+  ],
+  "negativeCapabilities": [],
+  "entities": [
+    {
+      "id": "BusinessItem",
+      "name": "Business item",
+      "purpose": "Primary customer business concept."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "USER"
+      ],
+      "states": [
+        "可以确认维修完成。"
+      ],
+      "transitions": [
+        "可以确认维修完成。"
+      ],
+      "requirementIds": [
+        "REQ-WF-001"
+      ],
+      "source": {
+        "excerpt": "可以确认维修完成。"
+      }
+    }
+  ],
+  "lifecycleExpectations": [],
+  "businessInvariants": [],
+  "nonFunctionalRequirements": [],
+  "technicalConstraints": [],
+  "presentationRequirements": [],
+  "integrations": [],
+  "mediaNeeds": [],
+  "reportingAnalytics": [],
+  "explicitExclusions": [],
+  "traceability": [
+    {
+      "sourceId": "SRC-001",
+      "excerpt": "# 混合字段与动作",
+      "line": 1
+    },
+    {
+      "sourceId": "SRC-002",
+      "excerpt": "维修记录包含：",
+      "line": 2
+    },
+    {
+      "sourceId": "SRC-003",
+      "excerpt": "- 负责人",
+      "line": 3
+    },
+    {
+      "sourceId": "SRC-004",
+      "excerpt": "- 状态",
+      "line": 4
+    },
+    {
+      "sourceId": "SRC-005",
+      "excerpt": "可以确认维修完成。",
+      "line": 5
+    }
+  ],
+  "unresolvedItems": [
+    {
+      "id": "UNR-001",
+      "question": "Which actor owns the referenced critical action?",
+      "severity": "HUMAN_REQUIRED",
+      "requirementId": "REQ-UNIT-005",
+      "sourceText": "可以确认维修完成。",
+      "semanticType": "HUMAN_ACTION",
+      "criticalAction": "可以确认维修完成",
+      "actorResolutionStatus": "UNRESOLVED",
+      "reason": "classified critical human action has no same-line or section actor"
+    }
+  ],
+  "conflicts": [],
+  "assumptions": []
+}

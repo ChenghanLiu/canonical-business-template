@@ -5,11 +5,18 @@ import os
 import re
 import urllib.request
 from pathlib import Path
+import sys
 
 from yaml_io import read_structured
 
 
-COMPILER_VERSION = "1"
+TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from traceability_contract import attach_p1_trace
+
+
+COMPILER_VERSION = "1.2"
 WORKFLOW_VERSION = "1"
 CONFIDENCE = {"HIGH", "MEDIUM", "LOW"}
 
@@ -166,10 +173,10 @@ class HeuristicModelClient(RequirementModelClient):
     def _capabilities(self, lines, roles):
         caps = []
         role_ids = [role["id"] for role in roles]
-        verbs = ["创建", "提交", "管理", "查看", "完成", "确认", "审核", "上传", "下单", "退款", "create", "manage", "view", "complete", "approve", "upload"]
-        for line in lines:
-            if any(verb in line for verb in verbs):
-                role = first_role_for_text(line, role_ids) or role_ids[0]
+        for unit in classify_requirement_units(lines, role_ids):
+            line = unit["text"]
+            if unit["semanticType"] == "HUMAN_ACTION":
+                role = unit.get("actor") or role_ids[0]
                 rid = req_id("FUNC", len(caps) + 1)
                 caps.append({"id": "CAP-" + rid[4:], "actor": role, "action": normalize_action(line), "object": infer_object(line), "dataScope": infer_scope(line), "requirementIds": [rid], "source": source_ref(line)})
         return caps or [{"id": "CAP-FUNC-001", "actor": role_ids[0], "action": "use requested capability", "object": "system", "requirementIds": ["REQ-FUNC-001"]}]
@@ -233,10 +240,40 @@ class HeuristicModelClient(RequirementModelClient):
 
     def _unresolved(self, text, roles):
         unresolved = []
-        if re.search(r"unclear|related staff|相关人员|负责人|处理人员|谁|待定|不确定", text, re.I):
-            unresolved.append({"id": "UNR-001", "question": "Which actor owns the referenced critical action?", "severity": "HUMAN_REQUIRED"})
-        elif re.search(r"相关人员|负责人|处理人员|staff|operator", text, re.I) and not roles:
-            unresolved.append({"id": "UNR-001", "question": "Which actor owns the referenced staff action?", "severity": "HUMAN_REQUIRED"})
+        role_ids = [role["id"] for role in roles]
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        for unit in classify_requirement_units(lines, role_ids):
+            if unit["semanticType"] != "HUMAN_ACTION":
+                continue
+            text_requires_clarification = unit["actor"] is None and (unit["critical"] or unit["ambiguousOwnership"])
+            if not text_requires_clarification:
+                continue
+            unresolved.append({
+                "id": "UNR-%03d" % (len(unresolved) + 1),
+                "question": "Which actor owns the referenced critical action?",
+                "severity": "HUMAN_REQUIRED",
+                "requirementId": unit["requirementId"],
+                "sourceText": unit["text"],
+                "semanticType": unit["semanticType"],
+                "criticalAction": normalize_action(unit["text"]),
+                "actorResolutionStatus": "UNRESOLVED",
+                "reason": "classified critical human action has no same-line or section actor",
+            })
+        if not unresolved and not roles:
+            for unit in classify_requirement_units(lines, []):
+                if unit["semanticType"] == "HUMAN_ACTION" and re.search(r"相关人员|处理人员|staff|operator", unit["text"], re.I):
+                    unresolved.append({
+                        "id": "UNR-001",
+                        "question": "Which actor owns the referenced staff action?",
+                        "severity": "HUMAN_REQUIRED",
+                        "requirementId": unit["requirementId"],
+                        "sourceText": unit["text"],
+                        "semanticType": unit["semanticType"],
+                        "criticalAction": normalize_action(unit["text"]),
+                        "actorResolutionStatus": "UNRESOLVED",
+                        "reason": "staff-like action has no recognized actor set",
+                    })
+                    break
         return unresolved
 
     def _assumptions(self, text, roles):
@@ -271,6 +308,139 @@ def first_role_for_text(text, role_ids):
         if any(word.lower() in low for word in role_words.get(role_id, [role_id])):
             return role_id
     return None
+
+
+ACTION_VERBS = [
+    "创建", "提交", "管理", "查看", "完成", "确认", "审核", "上传", "下单", "退款", "批准",
+    "处理", "更新", "编辑", "取消", "删除", "发起", "决定", "访问", "筛选", "选择", "填写",
+    "create", "manage", "view", "complete", "approve", "upload", "submit", "confirm",
+    "process", "update", "edit", "delete", "cancel",
+]
+
+DATA_CONTEXT_PATTERNS = [
+    r"至少包含[:：]?$",
+    r"需要包含[:：]?",
+    r"包含[:：]?$",
+    r"包括[:：]?$",
+    r"字段[:：]?$",
+    r"字段包括[:：]?$",
+    r"信息包括[:：]?$",
+    r"展示[:：]?$",
+    r"需要展示[:：]?$",
+    r"至少展示[:：]?$",
+    r"至少支持[:：]?$",
+    r"至少需要",
+    r"状态[:：]$",
+    r"类型示例[:：]?$",
+    r"类别示例[:：]?$",
+    r"示例[:：]?$",
+    r"navigation[:：]?$",
+    r"filters?[:：]?$",
+    r"examples?[:：]?$",
+    r"includes?[:：]?$",
+]
+
+
+def classify_requirement_units(lines, role_ids):
+    units = []
+    current_actor = None
+    data_context = False
+    for index, raw_line in enumerate(lines, 1):
+        line = raw_line.strip()
+        bare = normalize_action(line)
+        explicit_actor = first_role_for_text(line, role_ids)
+        section_actor = actor_from_section_lead(line, role_ids) or actor_from_role_heading(line, role_ids)
+        if section_actor:
+            current_actor = section_actor
+        ambiguous_ownership = bool(re.search(r"unclear|who owns|which actor|related staff|相关人员|处理人员|谁|待定|不确定", line, re.I))
+        semantic_type = classify_semantic_type(line, data_context, ambiguous_ownership=ambiguous_ownership)
+        actor = explicit_actor or (current_actor if semantic_type == "HUMAN_ACTION" else None)
+        units.append({
+            "requirementId": req_id("UNIT", index),
+            "text": line,
+            "normalizedText": bare,
+            "semanticType": semantic_type,
+            "actor": actor,
+            "actorSource": "SAME_LINE" if explicit_actor else "SECTION_CONTEXT" if actor else None,
+            "critical": semantic_type == "HUMAN_ACTION" and has_action_verb(line),
+            "ambiguousOwnership": ambiguous_ownership,
+            "dataContext": data_context,
+        })
+        if is_data_context_lead(line):
+            data_context = True
+        elif data_context and is_bullet(line):
+            data_context = True
+        else:
+            data_context = False
+        if is_major_heading(line) and section_actor:
+            current_actor = section_actor
+    return units
+
+
+def classify_semantic_type(line, data_context=False, ambiguous_ownership=False):
+    bare = normalize_action(line)
+    low = bare.lower()
+    if not bare or re.match(r"^-+$", bare) or is_major_heading(bare):
+        return "OTHER"
+    if is_system_title(bare):
+        return "OTHER"
+    if re.match(r"^(系统|system)\b", bare, re.I) or bare.startswith("系统"):
+        return "DISPLAY_REQUIREMENT" if re.search(r"展示|display|show|list", bare, re.I) else "SYSTEM_ACTION"
+    if data_context and is_bullet(line):
+        if has_action_verb(bare):
+            return "DISPLAY_REQUIREMENT"
+        return "DATA_FIELD"
+    if is_data_context_lead(bare):
+        return "DATA_REQUIREMENT"
+    if is_state_or_outcome(bare):
+        return "STATE_TRANSITION"
+    if ambiguous_ownership:
+        return "HUMAN_ACTION"
+    if has_action_verb(bare):
+        return "HUMAN_ACTION"
+    if re.search(r"owner|assignee|负责人|开始日期|完成日期|状态|客户|设备|项目名称|start date|status", low, re.I):
+        return "DATA_FIELD"
+    return "OTHER"
+
+
+def is_bullet(line):
+    return bool(re.match(r"^[-*]\s+", line.strip()))
+
+
+def is_data_context_lead(line):
+    bare = normalize_action(line)
+    return any(re.search(pattern, bare, re.I) for pattern in DATA_CONTEXT_PATTERNS)
+
+
+def is_major_heading(line):
+    bare = normalize_action(line)
+    return bool(re.match(r"^([A-Z]\.|\d+\.|#+\s)", bare))
+
+
+def is_state_or_outcome(line):
+    return bool(re.search(r"(后|after).*(可进入|可以恢复|形成|恢复|更新|becomes?|enter|return to)", line, re.I) or re.search(r"^(可租|已完成|待处理|处理中|维修中|停用|已取消|已逾期|待归还确认)$", line))
+
+
+def is_system_title(line):
+    return bool(re.search(r"(系统|平台|service)$", line, re.I) and not re.search(r"可以|需要|must|can|may|should", line, re.I))
+
+
+def has_action_verb(line):
+    return any(verb.lower() in line.lower() for verb in ACTION_VERBS)
+
+
+def actor_from_section_lead(line, role_ids):
+    if not re.search(r"(可以|主要能力|may|can|is able to)[:：]?$", line, re.I):
+        return None
+    return first_role_for_text(line, role_ids)
+
+
+def actor_from_role_heading(line, role_ids):
+    bare = normalize_action(line)
+    match = re.match(r"^\d+\.\s*(.+)$", bare)
+    if not match:
+        return None
+    return first_role_for_text(match.group(1), role_ids)
 
 
 def normalize_action(line):

@@ -212,6 +212,7 @@ export const zhCN = {
       countAxis: '数量',
       amountAxis: '金额',
       categoryAxis: '分类',
+      genericCategory: '分类项',
       statusAxis: '状态',
       seriesCount: '记录',
       seriesAmount: '金额',

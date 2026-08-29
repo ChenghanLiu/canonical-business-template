@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "extensions": [
+    {
+      "id": "ENT-001-0A4E22",
+      "name": "Warehouse_Clerk",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-0A4E22"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-12E091",
+          "DET-005-894BEF",
+          "DET-006-B6F993"
+        ]
+      }
+    },
+    {
+      "id": "ENT-002-72CFE5",
+      "name": "Operations_Manager",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-72CFE5"
+        ],
+        "sourceRequirementRefs": [
+          "DET-009-9DE6B3",
+          "DET-010-9CF4E8"
+        ]
+      }
+    },
+    {
+      "id": "ENT-003-7B3861",
+      "name": "Stock_Adjustment_Flow",
+      "fields": [
+        {
+          "fieldId": "DET-013-27FC3F",
+          "name": "draft",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-004-7B3861"
+        ],
+        "sourceRequirementRefs": [
+          "DET-013-27FC3F",
+          "DET-014-697F98",
+          "DET-015-F3C54B",
+          "DET-016-38F807",
+          "DET-017-79B212",
+          "DET-019-6C8B6E"
+        ]
+      }
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

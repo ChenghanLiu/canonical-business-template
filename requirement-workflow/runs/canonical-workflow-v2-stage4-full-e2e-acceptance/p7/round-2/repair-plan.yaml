@@ -1,0 +1,2010 @@
+{
+  "p7Version": "1.16",
+  "groups": [
+    {
+      "repairGroupId": "P6-RG-001",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "CUSTOMER_COPY_REPAIR",
+      "priority": "P1",
+      "findingIds": [
+        "P6-CUSTOMER-COPY-D2807D85",
+        "P6-CUSTOMER-COPY-E902EDDC",
+        "P6-CUSTOMER-COPY-15099C48",
+        "P6-CUSTOMER-COPY-F4725540",
+        "P6-CUSTOMER-COPY-D52E1090"
+      ],
+      "targetFiles": [
+        "frontend/src/appMeta.ts",
+        "frontend/src/locales/zh-CN.ts"
+      ],
+      "allowedPaths": [
+        "frontend/src/appMeta.ts",
+        "frontend/src/locales/zh-CN.ts"
+      ],
+      "plannedActions": [
+        "Replace generic/wrong customer-visible copy using approved customer terminology."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "MEDIUM",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/appMeta.ts",
+          "frontend/src/locales/zh-CN.ts"
+        ],
+        "targetComponents": [
+          "appMeta",
+          "zh-CN"
+        ],
+        "targetRoutes": [
+          "/admin"
+        ],
+        "targetRoles": [
+          "ROLE_002_053E91",
+          "ROLE_003_DEAE1A",
+          "ROLE_004_247C9E",
+          "ROLE_006_6FC2C5",
+          "ROLE_007_503639"
+        ],
+        "targetViewports": [
+          {
+            "width": 390,
+            "height": 844
+          }
+        ],
+        "sharedComponentImpact": false,
+        "knownSharedComponentUsage": {},
+        "globalStyleImpact": false,
+        "riskLevel": "MEDIUM"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-CUSTOMER-COPY-D2807D85-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-CUSTOMER-COPY",
+          "findingId": "P6-CUSTOMER-COPY-D2807D85",
+          "checkType": "COPY",
+          "route": "/admin",
+          "role": "ROLE_002_053E91",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "expected": "zh-CN",
+          "actualBefore": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户租赁申请\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\n"
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-CUSTOMER-COPY-E902EDDC-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-CUSTOMER-COPY",
+          "findingId": "P6-CUSTOMER-COPY-E902EDDC",
+          "checkType": "COPY",
+          "route": "/admin",
+          "role": "ROLE_003_DEAE1A",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "expected": "zh-CN",
+          "actualBefore": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户资料\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-CUSTOMER-COPY-15099C48-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-CUSTOMER-COPY",
+          "findingId": "P6-CUSTOMER-COPY-15099C48",
+          "checkType": "COPY",
+          "route": "/admin",
+          "role": "ROLE_004_247C9E",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "expected": "zh-CN",
+          "actualBefore": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n用户角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-CUSTOMER-COPY-F4725540-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-CUSTOMER-COPY",
+          "findingId": "P6-CUSTOMER-COPY-F4725540",
+          "checkType": "COPY",
+          "route": "/admin",
+          "role": "ROLE_006_6FC2C5",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "expected": "zh-CN",
+          "actualBefore": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n1. 客户\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nA"
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-CUSTOMER-COPY-D52E1090-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-CUSTOMER-COPY",
+          "findingId": "P6-CUSTOMER-COPY-D52E1090",
+          "checkType": "COPY",
+          "route": "/admin",
+          "role": "ROLE_007_503639",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "expected": "zh-CN",
+          "actualBefore": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n2. 运营员工\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n"
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-001-GUARD-admin",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/admin",
+            "roles": [
+              "ROLE_002_053E91",
+              "ROLE_003_DEAE1A",
+              "ROLE_004_247C9E",
+              "ROLE_006_6FC2C5",
+              "ROLE_007_503639"
+            ],
+            "viewports": [
+              {
+                "width": 390,
+                "height": 844
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": false
+      },
+      "repairStrategy": {
+        "repairClass": "CUSTOMER_COPY_REPAIR",
+        "requiredEvidence": [
+          "bad copy text",
+          "approved terminology",
+          "route",
+          "component/source mapping"
+        ],
+        "rootCauseProcedure": "Replace only the visible mismatched customer-facing term.",
+        "preferredRepairTargets": [
+          "locale entry",
+          "page copy constant"
+        ],
+        "forbiddenShortcutPatterns": [
+          "large copy rewrite",
+          "removing visible content"
+        ],
+        "validationProcedure": "Source text contains approved term and not rejected term on target route.",
+        "retryAdaptationRules": [
+          "switch from component literal to locale key or inverse"
+        ]
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-001-H1",
+          "findingIds": [
+            "P6-CUSTOMER-COPY-D2807D85",
+            "P6-CUSTOMER-COPY-E902EDDC",
+            "P6-CUSTOMER-COPY-15099C48",
+            "P6-CUSTOMER-COPY-F4725540",
+            "P6-CUSTOMER-COPY-D52E1090"
+          ],
+          "suspectedFiles": [
+            "frontend/src/appMeta.ts",
+            "frontend/src/locales/zh-CN.ts",
+            "frontend/src/styles.css",
+            "frontend/src/layouts/AdminLayout.vue"
+          ],
+          "suspectedComponents": [
+            "AdminLayout",
+            "Dashboard"
+          ],
+          "suspectedSelectors": [
+            ".admin-main",
+            ".dashboard-page",
+            ".el-table",
+            ".actual-overflow-source"
+          ],
+          "suspectedRuntimePath": "/admin",
+          "evidence": {
+            "routes": [
+              "/admin"
+            ],
+            "roles": [
+              "ROLE_002_053E91",
+              "ROLE_003_DEAE1A",
+              "ROLE_004_247C9E",
+              "ROLE_006_6FC2C5",
+              "ROLE_007_503639"
+            ],
+            "viewports": [
+              {
+                "width": 390,
+                "height": 844
+              }
+            ],
+            "domSelectors": [
+              ".admin-main",
+              ".dashboard-page",
+              ".el-table",
+              ".actual-overflow-source"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "AdminLayout",
+                "Dashboard"
+              ],
+              "files": [
+                "frontend/src/styles.css",
+                "frontend/src/layouts/AdminLayout.vue"
+              ],
+              "selectors": [
+                ".admin-main",
+                ".dashboard-page",
+                ".el-table",
+                ".actual-overflow-source"
+              ],
+              "runtimePath": "/admin"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .admin-main, .dashboard-page on /admin, so the first repair should target the rendered source path rather than unrelated global markup.",
+          "targetOwnershipHypothesis": {
+            "logicalElements": [],
+            "componentHints": [],
+            "selectors": [],
+            "selectedTarget": "frontend/src/appMeta.ts",
+            "selectedCandidateType": "CLASS_SPECIFIC_FALLBACK",
+            "owningComponent": "appMeta",
+            "owningSource": "frontend/src/appMeta.ts",
+            "ownershipDepth": 0,
+            "tracePath": [
+              "frontend/src/appMeta.ts"
+            ],
+            "sourceFrameworkControl": "",
+            "frameworkComponentType": "",
+            "delegationEvidence": [],
+            "ownershipEvidence": [],
+            "confidence": "LOW",
+            "rankedTargetCandidates": [
+              {
+                "path": "frontend/src/appMeta.ts",
+                "candidateType": "CLASS_SPECIFIC_FALLBACK",
+                "evidenceSources": [
+                  "P7_REPAIR_CLASS_FALLBACK:CUSTOMER_COPY_REPAIR"
+                ],
+                "ownershipScore": 0,
+                "scopeScore": 0,
+                "riskScore": 1,
+                "score": 30,
+                "confidence": "LOW",
+                "ownershipTrace": {
+                  "entrySourcePath": "frontend/src/appMeta.ts",
+                  "sourcePath": "frontend/src/appMeta.ts",
+                  "componentName": "appMeta",
+                  "exists": true,
+                  "ownsLogicalElement": false,
+                  "ownershipDepth": 0,
+                  "maxOwnershipTraceDepth": 3,
+                  "tracePath": [
+                    "frontend/src/appMeta.ts"
+                  ],
+                  "ownershipEvidence": [],
+                  "sourceFrameworkControl": "",
+                  "frameworkComponentType": "",
+                  "sourceContainsElementPlusControl": false,
+                  "confidence": "LOW"
+                },
+                "rank": 1,
+                "selectionReason": "selected"
+              },
+              {
+                "path": "frontend/src/locales/zh-CN.ts",
+                "candidateType": "CLASS_SPECIFIC_FALLBACK",
+                "evidenceSources": [
+                  "P7_REPAIR_CLASS_FALLBACK:CUSTOMER_COPY_REPAIR"
+                ],
+                "ownershipScore": 0,
+                "scopeScore": 0,
+                "riskScore": 1,
+                "score": 30,
+                "confidence": "LOW",
+                "ownershipTrace": {
+                  "entrySourcePath": "frontend/src/locales/zh-CN.ts",
+                  "sourcePath": "frontend/src/locales/zh-CN.ts",
+                  "componentName": "zh-CN",
+                  "exists": true,
+                  "ownsLogicalElement": false,
+                  "ownershipDepth": 0,
+                  "maxOwnershipTraceDepth": 3,
+                  "tracePath": [
+                    "frontend/src/locales/zh-CN.ts"
+                  ],
+                  "ownershipEvidence": [],
+                  "sourceFrameworkControl": "",
+                  "frameworkComponentType": "",
+                  "sourceContainsElementPlusControl": false,
+                  "confidence": "LOW"
+                },
+                "rank": 2,
+                "selectionReason": "lower ranked evidence"
+              },
+              {
+                "path": "frontend/src/layouts/AdminLayout.vue",
+                "candidateType": "PAGE_ROUTE_COMPONENT",
+                "evidenceSources": [
+                  "P7_ROUTE_FALLBACK:/admin"
+                ],
+                "ownershipScore": 0,
+                "scopeScore": 15,
+                "riskScore": 1,
+                "score": 25,
+                "confidence": "LOW",
+                "ownershipTrace": {
+                  "entrySourcePath": "frontend/src/layouts/AdminLayout.vue",
+                  "sourcePath": "frontend/src/layouts/AdminLayout.vue",
+                  "componentName": "AdminLayout",
+                  "exists": true,
+                  "ownsLogicalElement": false,
+                  "ownershipDepth": 0,
+                  "maxOwnershipTraceDepth": 3,
+                  "tracePath": [
+                    "frontend/src/layouts/AdminLayout.vue"
+                  ],
+                  "ownershipEvidence": [
+                    {
+                      "parent": "frontend/src/layouts/AdminLayout.vue",
+                      "child": "frontend/src/components/ui/AppHeader.vue",
+                      "importedAs": "AppHeader",
+                      "templateUsage": "<AppHeader>",
+                      "childOwnsLogicalElement": false,
+                      "childFrameworkComponentType": ""
+                    }
+                  ],
+                  "sourceFrameworkControl": "",
+                  "frameworkComponentType": "",
+                  "sourceContainsElementPlusControl": false,
+                  "confidence": "LOW"
+                },
+                "rank": 3,
+                "selectionReason": "lower ranked evidence"
+              },
+              {
+                "path": "frontend/src/styles.css",
+                "candidateType": "PAGE_ROUTE_COMPONENT",
+                "evidenceSources": [
+                  "P7_ROUTE_FALLBACK:/admin"
+                ],
+                "ownershipScore": 0,
+                "scopeScore": 15,
+                "riskScore": 5,
+                "score": 25,
+                "confidence": "LOW",
+                "ownershipTrace": {
+                  "entrySourcePath": "frontend/src/styles.css",
+                  "sourcePath": "frontend/src/styles.css",
+                  "componentName": "styles",
+                  "exists": true,
+                  "ownsLogicalElement": false,
+                  "ownershipDepth": 0,
+                  "maxOwnershipTraceDepth": 3,
+                  "tracePath": [
+                    "frontend/src/styles.css"
+                  ],
+                  "ownershipEvidence": [],
+                  "sourceFrameworkControl": "",
+                  "frameworkComponentType": "",
+                  "sourceContainsElementPlusControl": false,
+                  "confidence": "LOW"
+                },
+                "rank": 4,
+                "selectionReason": "lower ranked evidence"
+              }
+            ]
+          },
+          "patchIntentContracts": []
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 2,
+      "validatorCheckContexts": [
+        {
+          "contextId": "P6-CUSTOMER-COPY-D2807D85-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-CUSTOMER-COPY",
+          "findingId": "P6-CUSTOMER-COPY-D2807D85",
+          "findingFingerprint": "d2807d85a96ba7f5",
+          "role": "ROLE_002_053E91",
+          "route": "/admin",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "ROLE_002_053E91",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "COPY"
+          },
+          "expected": "zh-CN",
+          "actual": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户租赁申请\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\n"
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/admin",
+              "role": "ROLE_002_053E91",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "actual": {
+                "locale": "zh-CN",
+                "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户租赁申请\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\n"
+              }
+            }
+          ]
+        },
+        {
+          "contextId": "P6-CUSTOMER-COPY-E902EDDC-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-CUSTOMER-COPY",
+          "findingId": "P6-CUSTOMER-COPY-E902EDDC",
+          "findingFingerprint": "e902eddc9d986922",
+          "role": "ROLE_003_DEAE1A",
+          "route": "/admin",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "ROLE_003_DEAE1A",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "COPY"
+          },
+          "expected": "zh-CN",
+          "actual": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户资料\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/admin",
+              "role": "ROLE_003_DEAE1A",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "actual": {
+                "locale": "zh-CN",
+                "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户资料\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+              }
+            }
+          ]
+        },
+        {
+          "contextId": "P6-CUSTOMER-COPY-15099C48-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-CUSTOMER-COPY",
+          "findingId": "P6-CUSTOMER-COPY-15099C48",
+          "findingFingerprint": "15099c48ba70b25c",
+          "role": "ROLE_004_247C9E",
+          "route": "/admin",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "ROLE_004_247C9E",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "COPY"
+          },
+          "expected": "zh-CN",
+          "actual": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n用户角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/admin",
+              "role": "ROLE_004_247C9E",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "actual": {
+                "locale": "zh-CN",
+                "textSample": "Menu\n系\n系统用于展示和管理 管理端\n用户角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+              }
+            }
+          ]
+        },
+        {
+          "contextId": "P6-CUSTOMER-COPY-F4725540-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-CUSTOMER-COPY",
+          "findingId": "P6-CUSTOMER-COPY-F4725540",
+          "findingFingerprint": "f4725540ac5debf0",
+          "role": "ROLE_006_6FC2C5",
+          "route": "/admin",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "ROLE_006_6FC2C5",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "COPY"
+          },
+          "expected": "zh-CN",
+          "actual": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n1. 客户\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nA"
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/admin",
+              "role": "ROLE_006_6FC2C5",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "actual": {
+                "locale": "zh-CN",
+                "textSample": "Menu\n系\n系统用于展示和管理 管理端\n1. 客户\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nA"
+              }
+            }
+          ]
+        },
+        {
+          "contextId": "P6-CUSTOMER-COPY-D52E1090-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-CUSTOMER-COPY",
+          "findingId": "P6-CUSTOMER-COPY-D52E1090",
+          "findingFingerprint": "d52e1090f41d123b",
+          "role": "ROLE_007_503639",
+          "route": "/admin",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "ROLE_007_503639",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "COPY"
+          },
+          "expected": "zh-CN",
+          "actual": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n2. 运营员工\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n"
+          },
+          "evidence": [
+            {
+              "type": "DOM",
+              "route": "/admin",
+              "role": "ROLE_007_503639",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "actual": {
+                "locale": "zh-CN",
+                "textSample": "Menu\n系\n系统用于展示和管理 管理端\n2. 运营员工\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n"
+              }
+            }
+          ]
+        }
+      ],
+      "domVerificationTargets": [],
+      "patchIntentContracts": [],
+      "validationFidelityPlan": {
+        "preferredFidelity": "EXACT_CHECK_REPLAY",
+        "fallbackFidelity": "APPROXIMATE_LOCAL_CHECK",
+        "keepPolicy": "EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE",
+        "postPatchEvidencePolicy": "FRESH_CURRENT_ATTEMPT_EVIDENCE_REQUIRED",
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "contextCount": 5
+      },
+      "requiredReplayChecks": [
+        "P6-CUSTOMER-COPY"
+      ],
+      "freshEvidenceCapturePlan": {
+        "mode": "CURRENT_RUNTIME_FRESH_BROWSER_EVIDENCE",
+        "required": true,
+        "contexts": [
+          {
+            "checkId": "P6-CUSTOMER-COPY",
+            "role": "ROLE_002_053E91",
+            "route": "/admin",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "selector": ""
+          },
+          {
+            "checkId": "P6-CUSTOMER-COPY",
+            "role": "ROLE_003_DEAE1A",
+            "route": "/admin",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "selector": ""
+          },
+          {
+            "checkId": "P6-CUSTOMER-COPY",
+            "role": "ROLE_004_247C9E",
+            "route": "/admin",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "selector": ""
+          },
+          {
+            "checkId": "P6-CUSTOMER-COPY",
+            "role": "ROLE_006_6FC2C5",
+            "route": "/admin",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "selector": ""
+          },
+          {
+            "checkId": "P6-CUSTOMER-COPY",
+            "role": "ROLE_007_503639",
+            "route": "/admin",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "selector": ""
+          }
+        ],
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "failurePolicy": "DO_NOT_KEEP_AND_DO_NOT_FALL_BACK_TO_HISTORICAL_EVIDENCE"
+      },
+      "runtimeRefreshPlan": {
+        "requiredBeforeFreshReplay": true,
+        "strategy": "DEPLOYMENT_MODEL_AWARE_REFRESH_BEFORE_AUTHORITATIVE_REPLAY",
+        "assetIdentityFiles": [
+          "frontend/src/appMeta.ts",
+          "frontend/src/locales/zh-CN.ts"
+        ],
+        "staleBundleDetection": "VERIFY_DIST_SERVED_AND_BROWSER_LOADED_ENTRY_ASSET_IDENTITY",
+        "restartAloneAssumedSufficient": false
+      },
+      "assetFreshnessPlan": {
+        "required": true,
+        "strategy": "PATCHED_SOURCE_BUILD_DIST_SERVED_AND_BROWSER_ASSET_IDENTITIES_MUST_AGREE",
+        "identityChain": [
+          "sourceIdentity",
+          "buildIdentity",
+          "distAssetIdentity",
+          "servedAssetIdentity",
+          "browserLoadedAssetIdentity"
+        ],
+        "rejectStatuses": [
+          "ASSET_IDENTITY_MISMATCH",
+          "BROWSER_UNAVAILABLE",
+          "CAPTURE_FAILED",
+          "CONTAINER_HTTP_MISMATCH",
+          "CONTEXT_MISMATCH",
+          "FULL_FIDELITY_SAMPLE_REQUIRED",
+          "HTTP_BROWSER_MISMATCH",
+          "IMAGE_PROVENANCE_MISMATCH",
+          "MISSING_BASE_URL",
+          "MISSING_ROLE_ACCOUNT",
+          "RUNNING_IMAGE_MISMATCH",
+          "RUNTIME_FRESHNESS_FAILED",
+          "STALE_BROWSER_ASSET",
+          "STALE_DIST_NOT_DEPLOYED",
+          "STALE_REPLAY_EVIDENCE",
+          "STALE_RUNTIME_BUNDLE",
+          "STALE_RUNTIME_HTML",
+          "STALE_SERVED_ASSET",
+          "UNVERIFIABLE"
+        ],
+        "baselineEvidenceUse": "CONTEXT_ONLY"
+      },
+      "snapshot": {
+        "frontend/src/appMeta.ts": {
+          "exists": true,
+          "hash": "057116f29f8e1ddb7c5683588b487f4f6d42d14cc9c4dd25dec5e7a0691450ae",
+          "content": "export const appMeta = {\n  name: '系统用于展示和管理',\n  adminName: '系统用于展示和管理 管理端',\n  subtitle: '系统名称', \n  pageTitle: '系统用于展示和管理'\n}\n"
+        },
+        "frontend/src/locales/zh-CN.ts": {
+          "exists": true,
+          "hash": "ea77370e3c3e780d869bbb3adb75000ba1dfd88c1a20b19c65c86c20f015afdb",
+          "content": "export const zhCN = {\n  locale: 'zh-CN',\n  common: {\n    notSet: '未设置',\n    items: '条',\n    queued: '待处理',\n    recent: '近期',\n    visible: '可见',\n    by: '作者'\n  },\n  app: {\n    name: '标准业务模板',\n    adminName: '标准管理端',\n    subtitle: '可复用的业务系统能力演示集合。',\n    eyebrow: '标准模块模板',\n    footer: '本地标准演示应用。交付客户前请修改演示账号密码。'\n  },\n  actions: {\n    add: '新增',\n    apply: '应用',\n    approve: '通过',\n    assign: '分配',\n    back: '返回',\n    cancel: '取消',\n    close: '关闭',\n    complete: '完成',\n    confirm: '确认',\n    create: '新建',\n    delete: '删除',\n    disable: '停用',\n    edit: '编辑',\n    enable: '启用',\n    filter: '筛选',\n    publish: '发布',\n    refresh: '刷新',\n    refund: '退款',\n    reject: '拒绝',\n    recharge: '充值',\n    remove: '移除',\n    reply: '回复',\n    reset: '重置',\n    retry: '重新加载',\n    save: '保存',\n    search: '搜索',\n    start: '开始',\n    submit: '提交',\n    update: '更新',\n    upload: '上传',\n    view: '查看',\n    details: '查看详情',\n    previous: '上一页',\n    next: '下一页'\n  },\n  auth: {\n    login: '登录',\n    logout: '退出登录',\n    register: '注册',\n    username: '用户名',\n    password: '密码',\n    email: '邮箱',\n    displayName: '显示名称',\n    createLocalAccount: '创建本地账号',\n    localDemoAccounts: '本地演示账号',\n    backToLogin: '返回登录',\n    loginFailed: '登录失败',\n    registrationFailed: '注册失败',\n    accountCreated: '账号已创建，可以登录。',\n    registrationRequired: '请完整填写注册信息，密码至少 6 位。',\n    badCredentials: '用户名或密码错误',\n    sessionExpired: '登录状态已失效，请重新登录。',\n    sessionRequired: '登录后打开当前角色可用的工作区。',\n    mediaEyebrow: '安全工作区',\n    mediaStatement: '统一登录入口，按能力进入对应界面。',\n    mediaAlt: '工作区媒体'\n  },\n  navigation: {\n    menu: '菜单',\n    navigation: '导航菜单',\n    primaryNavigation: '主导航',\n    openMenu: '打开导航菜单',\n    home: '首页',\n    account: '账户中心',\n    operations: '运营工作台',\n    adminDashboard: '管理仪表盘',\n    assignedWorkspace: '分配工作台',\n    explore: '浏览',\n    profile: '个人资料',\n    notifications: '通知'\n  },\n  states: {\n    loading: '加载中…',\n    emptyTitle: '暂无内容',\n    emptyDescription: '有数据后会显示在这里。',\n    noData: '暂无数据',\n    failedTitle: '加载失败',\n    failedDescription: '请检查网络连接或稍后重试。',\n    accessDeniedTitle: '无权访问',\n    accessDeniedMessage: '您没有权限访问此页面。'\n  },\n  errors: {\n    badRequest: '请求信息有误，请检查后重试。',\n    unauthorized: '登录状态已失效，请重新登录。',\n    forbidden: '您没有权限执行此操作。',\n    notFound: '未找到请求的内容。',\n    conflict: '当前操作与现有数据冲突，请刷新后重试。',\n    unprocessable: '提交的数据无法处理，请检查填写内容。',\n    server: '系统暂时出现问题，请稍后重试。',\n    network: '网络连接异常，请稍后重试。',\n    timeout: '网络连接异常，请稍后重试。',\n    unknown: '系统暂时出现问题，请稍后重试。',\n    booked: '所选时间段已不可用，请重新选择。',\n    invalidTimeRange: '结束时间必须晚于开始时间。'\n  },\n  status: {\n    ACTIVE: '启用',\n    INACTIVE: '停用',\n    MAINTENANCE: '维护中',\n    PENDING: '待审核',\n    APPROVED: '已通过',\n    COMPLETED: '已完成',\n    REJECTED: '已拒绝',\n    CANCELLED: '已取消',\n    PROCESSING: '处理中',\n    OPEN: '待处理',\n    IN_PROGRESS: '进行中',\n    ISSUE_REPORTED: '已报告异常',\n    CREATED: '已创建',\n    PAID: '已支付',\n    FULFILLED: '已履约',\n    REFUNDED: '已退款',\n    RESOLVED: '已解决',\n    CLOSED: '已关闭',\n    VISIBLE: '可见',\n    HIDDEN: '已隐藏',\n    READ: '已读',\n    UNREAD: '未读',\n    LIVE: '实时',\n    LOW: '低',\n    NORMAL: '普通',\n    HIGH: '高',\n    URGENT: '紧急',\n    DAILY_INSPECTION: '日常检查',\n    PERIODIC_MAINTENANCE: '定期维护',\n    REPAIR: '维修',\n    CALIBRATION: '校准',\n    SAFETY_CHECK: '安全检查'\n  },\n  dashboard: {\n    title: '仪表盘',\n    description: '可复用的总览、运营、个人工作台和账户中心布局。',\n    overview: '总览',\n    operational: '运营',\n    personalWorkspace: '个人工作台',\n    accountCenter: '账户中心',\n    statusDistribution: '状态分布',\n    alerts: '提醒',\n    review: '待关注',\n    queueEmpty: '暂无待处理记录',\n    queueEmptyDescription: '当前没有需要处理的记录。',\n    nothingAssigned: '暂无分配事项',\n    nothingAssignedDescription: '与您相关的事项会显示在这里。',\n    noReviewActivity: '暂无评价动态',\n    noReviewActivityDescription: '近期评价记录会显示在这里。',\n    noLedgerActivity: '暂无账务动态',\n    noLedgerActivityDescription: '启用钱包后，账务动态会显示在这里。',\n    totalUsers: '用户总数',\n    activeUsers: '启用用户',\n    totalResources: '目录总数',\n    totalCatalogItems: '目录总数',\n    totalCategories: '分类总数',\n    totalOrders: '订单总数',\n    activeResources: '启用目录',\n    activeCatalogItems: '启用目录',\n    totalBookings: '预约总数',\n    totalReservations: '预约总数',\n    pendingBookings: '待审核预约',\n    pendingReservations: '待审核预约',\n    approvedBookings: '已通过预约',\n    activeBookings: '进行中预约',\n    completedBookings: '已完成预约',\n    totalTasks: '任务总数',\n    openTasks: '待处理任务',\n    issueTasks: '异常任务',\n    inProgressTasks: '进行中任务',\n    completedTasks: '已完成任务',\n    totalFeedback: '反馈总数',\n    openFeedback: '待处理反馈',\n    visibleReviews: '可见评价',\n    pendingReviews: '待审核评价',\n    forumPosts: '社区帖子',\n    unreadNotifications: '未读通知',\n    totalAnnouncements: '公告总数',\n    paidRevenue: '已支付收入',\n    reservations: '预约',\n    bookings: '预约',\n    orders: '订单',\n    tasks: '任务',\n    reviews: '评价',\n    feedback: '反馈',\n    resources: '目录',\n    categories: '分类',\n    notifications: '通知',\n    myTasks: '我的任务',\n    myReservations: '我的预约',\n    myOrders: '我的订单',\n    profile: '个人资料',\n    walletLedger: '钱包流水',\n    analytics: {\n      empty: '暂无统计数据',\n      emptyDescription: '启用模块中产生可统计的业务记录后，将显示图表。',\n      dateAxis: '日期',\n      countAxis: '数量',\n      amountAxis: '金额',\n      categoryAxis: '分类',\n      statusAxis: '状态',\n      seriesCount: '记录',\n      seriesAmount: '金额',\n      seriesReservations: '预约',\n      seriesTasks: '任务',\n      seriesCatalogItems: '目录项',\n      ordersAmountTrend: '订单金额趋势',\n      ordersAmountTrendDescription: '最近七天按创建日期汇总的订单金额。',\n      reservationsTrend: '预约趋势',\n      reservationsTrendDescription: '最近七天按天创建的预约记录。',\n      tasksTrend: '任务趋势',\n      tasksTrendDescription: '最近七天按天创建的任务记录。',\n      catalogCategoryComparison: '目录分类对比',\n      catalogCategoryComparisonDescription: '按业务分类汇总当前目录记录。',\n      catalogStatusDistribution: '目录状态分布',\n      catalogStatusDistributionDescription: '按状态汇总当前目录记录。',\n      ordersStatusDistribution: '订单状态分布',\n      ordersStatusDistributionDescription: '按业务状态汇总当前订单记录。',\n      reservationsStatusDistribution: '预约状态分布',\n      reservationsStatusDistributionDescription: '按状态汇总当前预约记录。',\n      tasksStatusDistribution: '任务状态分布',\n      tasksStatusDistributionDescription: '按状态汇总当前任务记录。',\n      reviewsStatusDistribution: '评价状态分布',\n      reviewsStatusDistributionDescription: '按状态汇总当前评价记录。',\n      sources: {\n        ORDER: '订单',\n        RESERVATION: '预约',\n        TASK: '任务',\n        CATALOG: '目录',\n        REVIEW: '评价'\n      }\n    }\n  },\n  account: {\n    title: '账户中心',\n    description: '查看个人资料、预约、订单、评价、钱包动态和通知。',\n    profile: '个人资料',\n    activity: '我的动态',\n    security: '安全设置',\n    changePassword: '修改密码',\n    avatar: '头像',\n    recentActivity: '近期动态',\n    saveChanges: '保存更改'\n  },\n  media: {\n    library: '媒体库',\n    uploadImage: '上传图片',\n    replaceImage: '替换图片',\n    deleteImage: '删除图片',\n    setAsCover: '设为封面',\n    gallery: '图片库',\n    coverImage: '封面图片',\n    dropHere: '拖拽媒体到此处或点击上传',\n    selectAfterSave: '选择媒体，保存后上传',\n    boundToRecord: '文件会绑定到当前业务记录。',\n    saveFirst: '请先保存记录，所选文件会自动关联。',\n    uploadFailed: '上传失败',\n    uploadSuccessful: '上传成功',\n    noMedia: '暂无媒体',\n    noMediaDescription: '需要展示图片时，可在这里上传媒体。',\n    removed: '媒体已移除',\n    pendingUpload: '待上传',\n    cover: '封面',\n    order: '排序',\n    moveUp: '上移',\n    moveDown: '下移',\n    altText: '替代文字',\n    caption: '说明',\n    altTextNotSet: '未设置替代文字',\n    uploadedMedia: '已上传媒体',\n    mediaSlot: '媒体槽位',\n    galleryItem: '图片项'\n  },\n  notification: {\n    title: '通知',\n    description: '持久化的站内流程通知。',\n    unread: '未读',\n    markRead: '标为已读',\n    markAllRead: '全部标为已读',\n    emptyTitle: '暂无通知',\n    emptyDescription: '流程更新会显示在这里。'\n  },\n  home: {\n    browseCatalog: '浏览目录',\n    heroMedia: '运营平台媒体',\n    exploreCatalog: '浏览目录',\n    exploreCatalogDescription: '浏览带可用数量的持久化目录项。',\n    accountDescription: '管理预约、订单、任务、钱包和支持事项。',\n    workspaceDescription: '打开当前角色可用的工作区。',\n    community: '社区',\n    communityDescription: '阅读并参与真实社区模块。',\n    browse: '浏览',\n    open: '打开',\n    visit: '访问',\n    featuredCatalog: '推荐目录',\n    featuredCatalogDescription: '来自 MySQL 的真实目录记录。',\n    configuredRate: '按转换配置',\n    catalogListDescription: '浏览目录项的可用数量、状态和流程入口。',\n    available: '可用',\n    catalogMedia: '目录媒体',\n    noCatalogItems: '暂无已发布目录项',\n    noCatalogItemsDescription: '授权员工可在管理工作台新增目录项。',\n    announcements: '公告',\n    announcementsDescription: '来自后端的已发布内容。',\n    communityPreview: '社区预览',\n    communityPreviewDescription: '真实社区模块中的近期帖子。'\n  },\n  uiDna: {\n    developmentRoute: '开发路由',\n    showcaseTitle: 'UI DNA 展示',\n    showcaseDescription: '运行时查看受控视觉语法、预设、令牌和页面原型。',\n    currentDna: '当前 UI DNA',\n    currentDnaDescription: '前端当前消费的机器可读运行时配置。',\n    presets: '预设',\n    presetsDescription: '调色板、视觉性格、页面原型、媒体和密度的完整组合。',\n    palettes: '调色板',\n    paletteDescription: '调色板会影响画布、页头、主视觉、卡片、选中状态、徽标和强调色。',\n    canvas: '画布',\n    header: '页头',\n    primary: '主色',\n    accent: '强调',\n    heroVariants: '主视觉变体',\n    heroDescription: '由 UI DNA 选择的可复用主视觉结构。',\n    homeSections: '首页区块',\n    maintainedSection: '可安全组合的维护区块。',\n    listingArchetypes: '列表原型',\n    listingMediaRatio: '列表媒体比例',\n    sharedDataDescription: '各原型共享相同数据和操作，只改变呈现方式。',\n    detailArchetypes: '详情原型',\n    detailDescription: '媒体、元数据、状态、关联记录和主操作会按原型重新组织。',\n    dashboardArchetypes: '仪表盘原型',\n    dashboardCharts: '仪表盘图表',\n    dashboardChartsDescription: '使用与管理仪表盘相同组件渲染的代表性图表 DTO。',\n    authArchetypes: '登录原型',\n    authMinimal: '适合工具型产品的简洁登录面板。',\n    authSplitMedia: '使用本地已验证素材的分屏媒体登录面板。',\n    states: '状态',\n    searchDiscovery: '搜索发现',\n    popularItems: '热门项目',\n    categoryExplorer: '分类探索',\n    capabilities: '能力',\n    capabilitiesDescription: '以产品化重点呈现可复用模块能力。',\n    howItWorks: '流程说明',\n    productHighlights: '产品亮点',\n    productHighlightsDescription: '通过所选媒体和组合策略呈现运行时数据。',\n    serviceProcess: '服务流程'\n  },\n  forum: {\n    title: '社区',\n    description: '真实帖子、评论、点赞和审核。',\n    newPost: '新帖子',\n    postImages: '帖子图片',\n    postImagesDescription: '帖子发布时可附加图片。',\n    titleRequired: '请填写标题和内容。',\n    commentRequired: '请填写评论内容。',\n    postPublished: '帖子已发布',\n    postRemoved: '帖子已移除',\n    publish: '发布',\n    like: '点赞',\n    moderate: '审核',\n    addComment: '添加评论',\n    noPosts: '暂无社区帖子。',\n    noPostsDescription: '登录后可发布第一篇帖子。'\n  },\n  reviews: {\n    title: '评价',\n    description: '为已完成的预约或订单创建和管理评价。',\n    moderationTitle: '评价审核',\n    moderationDescription: '审核客户评价、查看附件媒体并控制公开可见性。',\n    visibility: '可见性',\n    target: '目标',\n    stars: '星',\n    visibleMessage: '评价已设为可见',\n    hiddenMessage: '评价已隐藏',\n    noReviewsMatch: '没有匹配的评价',\n    noReviewsMatchDescription: '请清除筛选条件，或等待新的评价提交。',\n    reviewNumber: '评价',\n    reviewer: '评价人',\n    selectReview: '选择评价',\n    selectReviewDescription: '审核详情和媒体会显示在这里。',\n    editReview: '编辑评价',\n    writeReview: '撰写评价',\n    cancelEdit: '取消编辑',\n    completedItem: '已完成项目',\n    chooseCompletedItem: '选择已完成项目',\n    chooseCompletedItemError: '请选择要评价的已完成项目。',\n    reviewRequired: '请填写评价内容。',\n    reviewUpdated: '评价已更新',\n    reviewSubmitted: '评价已提交',\n    reviewDeleted: '评价已删除',\n    saveReview: '保存评价',\n    submitReview: '提交评价',\n    noEligible: '暂无可评价项目',\n    noEligibleDescription: '已完成的预约和订单会自动显示在这里。',\n    reviewImages: '评价图片',\n    reviewImagesDescription: '可为该评价附加图片。',\n    noReviews: '暂无评价',\n    noReviewsDescription: '预约或订单完成后可提交评价。',\n    catalogItem: '目录项'\n  },\n  detail: {\n    reservationDescription: '创建一条真实的待审核预约，供员工处理。',\n    orderDescription: '创建一条真实的本地订单。',\n    rentalDescription: '创建一条真实的租赁记录，用于生命周期处理。'\n  },\n  admin: {\n    users: '用户',\n    categories: '分类',\n    resources: '目录',\n    bookings: '预约',\n    tasks: '任务',\n    orders: '订单',\n    reviews: '评价',\n    feedback: '反馈',\n    content: '公告',\n    banners: '轮播',\n    notifications: '通知',\n    roles: '角色与权限',\n    media: '媒体库',\n    crudDescription: '标准管理界面：标题、主操作、筛选、结构化表格和抽屉编辑。',\n    mediaDescription: '上传、预览、排序、设置封面、编辑元数据并删除媒体资源。',\n    roleMatrixDescription: '数据库驱动的权限参考；角色和权限均为可配置数据。',\n    peopleAccess: '人员与权限',\n    contentMedia: '内容与媒体',\n    support: '支持',\n    forumModeration: '社区审核',\n    permissionCatalog: '权限目录',\n    code: '代码',\n    actions: '操作',\n    id: '编号',\n    username: '用户名',\n    email: '邮箱',\n    displayName: '显示名称',\n    enabled: '启用',\n    rolesColumn: '角色',\n    name: '名称',\n    category: '分类',\n    summary: '摘要',\n    description: '描述',\n    status: '状态',\n    amount: '金额',\n    note: '备注',\n    quantity: '数量',\n    unitPrice: '单价',\n    currentPassword: '当前密码',\n    newPassword: '新密码',\n    wallet: '钱包',\n    debit: '扣款',\n    ownerType: '归属类型',\n    ownerId: '归属编号',\n    slot: '槽位',\n    slotName: '槽位名称',\n    displayPrice: '展示价格',\n    capacity: '容量',\n    stock: '库存',\n    availableQuantity: '可用数量',\n    totalQuantity: '总数量',\n    password: '密码',\n    sortOrder: '排序',\n    user: '用户',\n    resource: '目录项',\n    startTime: '开始时间',\n    endTime: '结束时间',\n    title: '标题',\n    type: '类型',\n    assignee: '负责人',\n    priority: '优先级',\n    scheduledAt: '计划时间',\n    dueAt: '截止时间',\n    contentBody: '内容',\n    linkUrl: '链接地址',\n    owner: '归属',\n    targetType: '目标类型',\n    targetId: '目标编号',\n    rating: '评分',\n    text: '正文',\n    createdAt: '创建时间',\n    relatedEntityType: '关联实体类型',\n    assigneeId: '负责人编号',\n    rental: '租赁',\n    rentalStart: '租赁开始',\n    expectedEnd: '预计结束',\n    rentalPrice: '租赁金额',\n    deposit: '押金',\n    orderNumber: '订单号',\n    paymentStatus: '支付状态',\n    businessStatus: '业务状态',\n    totalAmount: '总金额',\n    published: '已发布',\n    read: '已读',\n    reply: '回复'\n  }\n} as const\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": "",
+      "targetOwnershipHypothesis": {
+        "logicalElements": [],
+        "componentHints": [],
+        "selectors": [],
+        "selectedTarget": "frontend/src/appMeta.ts",
+        "selectedCandidateType": "CLASS_SPECIFIC_FALLBACK",
+        "owningComponent": "appMeta",
+        "owningSource": "frontend/src/appMeta.ts",
+        "ownershipDepth": 0,
+        "tracePath": [
+          "frontend/src/appMeta.ts"
+        ],
+        "sourceFrameworkControl": "",
+        "frameworkComponentType": "",
+        "delegationEvidence": [],
+        "ownershipEvidence": [],
+        "confidence": "LOW",
+        "rankedTargetCandidates": [
+          {
+            "path": "frontend/src/appMeta.ts",
+            "candidateType": "CLASS_SPECIFIC_FALLBACK",
+            "evidenceSources": [
+              "P7_REPAIR_CLASS_FALLBACK:CUSTOMER_COPY_REPAIR"
+            ],
+            "ownershipScore": 0,
+            "scopeScore": 0,
+            "riskScore": 1,
+            "score": 30,
+            "confidence": "LOW",
+            "ownershipTrace": {
+              "entrySourcePath": "frontend/src/appMeta.ts",
+              "sourcePath": "frontend/src/appMeta.ts",
+              "componentName": "appMeta",
+              "exists": true,
+              "ownsLogicalElement": false,
+              "ownershipDepth": 0,
+              "maxOwnershipTraceDepth": 3,
+              "tracePath": [
+                "frontend/src/appMeta.ts"
+              ],
+              "ownershipEvidence": [],
+              "sourceFrameworkControl": "",
+              "frameworkComponentType": "",
+              "sourceContainsElementPlusControl": false,
+              "confidence": "LOW"
+            },
+            "rank": 1,
+            "selectionReason": "selected"
+          },
+          {
+            "path": "frontend/src/locales/zh-CN.ts",
+            "candidateType": "CLASS_SPECIFIC_FALLBACK",
+            "evidenceSources": [
+              "P7_REPAIR_CLASS_FALLBACK:CUSTOMER_COPY_REPAIR"
+            ],
+            "ownershipScore": 0,
+            "scopeScore": 0,
+            "riskScore": 1,
+            "score": 30,
+            "confidence": "LOW",
+            "ownershipTrace": {
+              "entrySourcePath": "frontend/src/locales/zh-CN.ts",
+              "sourcePath": "frontend/src/locales/zh-CN.ts",
+              "componentName": "zh-CN",
+              "exists": true,
+              "ownsLogicalElement": false,
+              "ownershipDepth": 0,
+              "maxOwnershipTraceDepth": 3,
+              "tracePath": [
+                "frontend/src/locales/zh-CN.ts"
+              ],
+              "ownershipEvidence": [],
+              "sourceFrameworkControl": "",
+              "frameworkComponentType": "",
+              "sourceContainsElementPlusControl": false,
+              "confidence": "LOW"
+            },
+            "rank": 2,
+            "selectionReason": "lower ranked evidence"
+          },
+          {
+            "path": "frontend/src/layouts/AdminLayout.vue",
+            "candidateType": "PAGE_ROUTE_COMPONENT",
+            "evidenceSources": [
+              "P7_ROUTE_FALLBACK:/admin"
+            ],
+            "ownershipScore": 0,
+            "scopeScore": 15,
+            "riskScore": 1,
+            "score": 25,
+            "confidence": "LOW",
+            "ownershipTrace": {
+              "entrySourcePath": "frontend/src/layouts/AdminLayout.vue",
+              "sourcePath": "frontend/src/layouts/AdminLayout.vue",
+              "componentName": "AdminLayout",
+              "exists": true,
+              "ownsLogicalElement": false,
+              "ownershipDepth": 0,
+              "maxOwnershipTraceDepth": 3,
+              "tracePath": [
+                "frontend/src/layouts/AdminLayout.vue"
+              ],
+              "ownershipEvidence": [
+                {
+                  "parent": "frontend/src/layouts/AdminLayout.vue",
+                  "child": "frontend/src/components/ui/AppHeader.vue",
+                  "importedAs": "AppHeader",
+                  "templateUsage": "<AppHeader>",
+                  "childOwnsLogicalElement": false,
+                  "childFrameworkComponentType": ""
+                }
+              ],
+              "sourceFrameworkControl": "",
+              "frameworkComponentType": "",
+              "sourceContainsElementPlusControl": false,
+              "confidence": "LOW"
+            },
+            "rank": 3,
+            "selectionReason": "lower ranked evidence"
+          },
+          {
+            "path": "frontend/src/styles.css",
+            "candidateType": "PAGE_ROUTE_COMPONENT",
+            "evidenceSources": [
+              "P7_ROUTE_FALLBACK:/admin"
+            ],
+            "ownershipScore": 0,
+            "scopeScore": 15,
+            "riskScore": 5,
+            "score": 25,
+            "confidence": "LOW",
+            "ownershipTrace": {
+              "entrySourcePath": "frontend/src/styles.css",
+              "sourcePath": "frontend/src/styles.css",
+              "componentName": "styles",
+              "exists": true,
+              "ownsLogicalElement": false,
+              "ownershipDepth": 0,
+              "maxOwnershipTraceDepth": 3,
+              "tracePath": [
+                "frontend/src/styles.css"
+              ],
+              "ownershipEvidence": [],
+              "sourceFrameworkControl": "",
+              "frameworkComponentType": "",
+              "sourceContainsElementPlusControl": false,
+              "confidence": "LOW"
+            },
+            "rank": 4,
+            "selectionReason": "lower ranked evidence"
+          }
+        ]
+      }
+    },
+    {
+      "repairGroupId": "P6-RG-002",
+      "sourcePhase": "P6",
+      "repairScope": "CUSTOMER_CODE",
+      "repairClass": "RESPONSIVE_REPAIR",
+      "priority": "P1",
+      "findingIds": [
+        "P6-HORIZONTAL-OVERFLOW-83628222",
+        "P6-HORIZONTAL-OVERFLOW-1EB8B007",
+        "P6-HORIZONTAL-OVERFLOW-DCDA6202",
+        "P6-HORIZONTAL-OVERFLOW-8A78C534",
+        "P6-HORIZONTAL-OVERFLOW-B15A42EB",
+        "P6-HORIZONTAL-OVERFLOW-86A0D740"
+      ],
+      "targetFiles": [
+        "frontend/src/styles.css"
+      ],
+      "allowedPaths": [
+        "frontend/src/styles.css"
+      ],
+      "plannedActions": [
+        "Apply scoped responsive overflow containment to customer frontend CSS."
+      ],
+      "validationCommands": [
+        [
+          "npm",
+          "run",
+          "build"
+        ]
+      ],
+      "riskLevel": "HIGH",
+      "impactAnalysis": {
+        "targetFiles": [
+          "frontend/src/styles.css"
+        ],
+        "targetComponents": [
+          "styles"
+        ],
+        "targetRoutes": [
+          "/admin"
+        ],
+        "targetRoles": [
+          "ROLE_002_053E91",
+          "ROLE_003_DEAE1A",
+          "ROLE_004_247C9E",
+          "ROLE_005_0B25BC",
+          "ROLE_006_6FC2C5",
+          "ROLE_007_503639"
+        ],
+        "targetViewports": [
+          {
+            "width": 390,
+            "height": 844
+          }
+        ],
+        "sharedComponentImpact": true,
+        "knownSharedComponentUsage": {},
+        "globalStyleImpact": true,
+        "riskLevel": "HIGH"
+      },
+      "successCriteria": [
+        {
+          "criterionId": "P6-HORIZONTAL-OVERFLOW-83628222-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-HORIZONTAL-OVERFLOW",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-83628222",
+          "checkType": "OVERFLOW",
+          "route": "/admin",
+          "role": "ROLE_002_053E91",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actualBefore": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-HORIZONTAL-OVERFLOW-1EB8B007-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-HORIZONTAL-OVERFLOW",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-1EB8B007",
+          "checkType": "OVERFLOW",
+          "route": "/admin",
+          "role": "ROLE_003_DEAE1A",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actualBefore": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-HORIZONTAL-OVERFLOW-DCDA6202-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-HORIZONTAL-OVERFLOW",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-DCDA6202",
+          "checkType": "OVERFLOW",
+          "route": "/admin",
+          "role": "ROLE_004_247C9E",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actualBefore": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-HORIZONTAL-OVERFLOW-8A78C534-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-HORIZONTAL-OVERFLOW",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-8A78C534",
+          "checkType": "OVERFLOW",
+          "route": "/admin",
+          "role": "ROLE_005_0B25BC",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actualBefore": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-HORIZONTAL-OVERFLOW-B15A42EB-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-HORIZONTAL-OVERFLOW",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-B15A42EB",
+          "checkType": "OVERFLOW",
+          "route": "/admin",
+          "role": "ROLE_006_6FC2C5",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actualBefore": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        },
+        {
+          "criterionId": "P6-HORIZONTAL-OVERFLOW-86A0D740-C1",
+          "criterionType": "VALIDATOR_CHECK_REPLAY",
+          "validator": "P6",
+          "validatorCheckId": "P6-HORIZONTAL-OVERFLOW",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-86A0D740",
+          "checkType": "OVERFLOW",
+          "route": "/admin",
+          "role": "ROLE_007_503639",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actualBefore": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          },
+          "evidenceSource": "P6_FINDING_EVIDENCE"
+        }
+      ],
+      "regressionGuardPlan": {
+        "scope": "BOUNDED_IMPACT_SURFACES",
+        "checks": [
+          {
+            "checkId": "P6-RG-002-GUARD-account",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/account",
+            "roles": [
+              "ADMIN",
+              "OWNER",
+              "ROLE_002_053E91",
+              "ROLE_003_DEAE1A",
+              "ROLE_004_247C9E",
+              "ROLE_005_0B25BC",
+              "ROLE_006_6FC2C5",
+              "ROLE_007_503639",
+              "VET"
+            ],
+            "viewports": [
+              {
+                "width": 390,
+                "height": 844
+              }
+            ]
+          },
+          {
+            "checkId": "P6-RG-002-GUARD-admin",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/admin",
+            "roles": [
+              "ADMIN",
+              "OWNER",
+              "ROLE_002_053E91",
+              "ROLE_003_DEAE1A",
+              "ROLE_004_247C9E",
+              "ROLE_005_0B25BC",
+              "ROLE_006_6FC2C5",
+              "ROLE_007_503639",
+              "VET"
+            ],
+            "viewports": [
+              {
+                "width": 390,
+                "height": 844
+              }
+            ]
+          },
+          {
+            "checkId": "P6-RG-002-GUARD-tasks",
+            "checkTypes": [
+              "OVERFLOW",
+              "VISIBILITY",
+              "CONSOLE"
+            ],
+            "route": "/tasks",
+            "roles": [
+              "ADMIN",
+              "OWNER",
+              "ROLE_002_053E91",
+              "ROLE_003_DEAE1A",
+              "ROLE_004_247C9E",
+              "ROLE_005_0B25BC",
+              "ROLE_006_6FC2C5",
+              "ROLE_007_503639",
+              "VET"
+            ],
+            "viewports": [
+              {
+                "width": 390,
+                "height": 844
+              }
+            ]
+          }
+        ],
+        "requiresBrowser": true
+      },
+      "repairStrategy": {
+        "repairClass": "RESPONSIVE_REPAIR",
+        "requiredEvidence": [
+          "viewport",
+          "overflowing selector",
+          "computed width",
+          "route",
+          "role",
+          "stylesheet rule"
+        ],
+        "rootCauseProcedure": "Identify the overflowing child or table wrapper; avoid global body clipping as a success substitute.",
+        "preferredRepairTargets": [
+          "overflowing child selector",
+          "table wrapper",
+          "responsive grid/container rule"
+        ],
+        "forbiddenShortcutPatterns": [
+          "body overflow-x:hidden only",
+          "global max-width clamp",
+          "transform scale",
+          "!important proliferation"
+        ],
+        "validationProcedure": "Confirm scrollWidth <= viewport width at the failing viewport and spot-check guard routes.",
+        "retryAdaptationRules": [
+          "move from broad container to child selector",
+          "refresh stale bundle before retry",
+          "reject identical CSS diff"
+        ]
+      },
+      "rootCauseHypotheses": [
+        {
+          "hypothesisId": "P6-RG-002-H1",
+          "findingIds": [
+            "P6-HORIZONTAL-OVERFLOW-83628222",
+            "P6-HORIZONTAL-OVERFLOW-1EB8B007",
+            "P6-HORIZONTAL-OVERFLOW-DCDA6202",
+            "P6-HORIZONTAL-OVERFLOW-8A78C534",
+            "P6-HORIZONTAL-OVERFLOW-B15A42EB",
+            "P6-HORIZONTAL-OVERFLOW-86A0D740"
+          ],
+          "suspectedFiles": [
+            "frontend/src/styles.css",
+            "frontend/src/layouts/AdminLayout.vue"
+          ],
+          "suspectedComponents": [
+            "AdminLayout",
+            "Dashboard"
+          ],
+          "suspectedSelectors": [
+            ".admin-main",
+            ".dashboard-page",
+            ".el-table",
+            ".actual-overflow-source"
+          ],
+          "suspectedRuntimePath": "/admin",
+          "evidence": {
+            "routes": [
+              "/admin"
+            ],
+            "roles": [
+              "ROLE_002_053E91",
+              "ROLE_003_DEAE1A",
+              "ROLE_004_247C9E",
+              "ROLE_005_0B25BC",
+              "ROLE_006_6FC2C5",
+              "ROLE_007_503639"
+            ],
+            "viewports": [
+              {
+                "width": 390,
+                "height": 844
+              }
+            ],
+            "domSelectors": [
+              ".admin-main",
+              ".dashboard-page",
+              ".el-table",
+              ".actual-overflow-source"
+            ],
+            "sourceComponentMapping": {
+              "components": [
+                "AdminLayout",
+                "Dashboard"
+              ],
+              "files": [
+                "frontend/src/styles.css",
+                "frontend/src/layouts/AdminLayout.vue"
+              ],
+              "selectors": [
+                ".admin-main",
+                ".dashboard-page",
+                ".el-table",
+                ".actual-overflow-source"
+              ],
+              "runtimePath": "/admin"
+            },
+            "consoleNetwork": "not captured in offline unit mode"
+          },
+          "confidence": "MEDIUM",
+          "whyThisExplainsFinding": "The failing evidence maps to .admin-main, .dashboard-page on /admin, so the first repair should target the rendered source path rather than unrelated global markup.",
+          "targetOwnershipHypothesis": {
+            "logicalElements": [],
+            "componentHints": [],
+            "selectors": [],
+            "selectedTarget": "frontend/src/layouts/AdminLayout.vue",
+            "selectedCandidateType": "PAGE_ROUTE_COMPONENT",
+            "owningComponent": "AdminLayout",
+            "owningSource": "frontend/src/layouts/AdminLayout.vue",
+            "ownershipDepth": 0,
+            "tracePath": [
+              "frontend/src/layouts/AdminLayout.vue"
+            ],
+            "sourceFrameworkControl": "",
+            "frameworkComponentType": "",
+            "delegationEvidence": [],
+            "ownershipEvidence": [
+              {
+                "parent": "frontend/src/layouts/AdminLayout.vue",
+                "child": "frontend/src/components/ui/AppHeader.vue",
+                "importedAs": "AppHeader",
+                "templateUsage": "<AppHeader>",
+                "childOwnsLogicalElement": false,
+                "childFrameworkComponentType": ""
+              }
+            ],
+            "confidence": "LOW",
+            "rankedTargetCandidates": [
+              {
+                "path": "frontend/src/layouts/AdminLayout.vue",
+                "candidateType": "PAGE_ROUTE_COMPONENT",
+                "evidenceSources": [
+                  "P7_ROUTE_FALLBACK:/admin"
+                ],
+                "ownershipScore": 0,
+                "scopeScore": 15,
+                "riskScore": 1,
+                "score": 25,
+                "confidence": "LOW",
+                "ownershipTrace": {
+                  "entrySourcePath": "frontend/src/layouts/AdminLayout.vue",
+                  "sourcePath": "frontend/src/layouts/AdminLayout.vue",
+                  "componentName": "AdminLayout",
+                  "exists": true,
+                  "ownsLogicalElement": false,
+                  "ownershipDepth": 0,
+                  "maxOwnershipTraceDepth": 3,
+                  "tracePath": [
+                    "frontend/src/layouts/AdminLayout.vue"
+                  ],
+                  "ownershipEvidence": [
+                    {
+                      "parent": "frontend/src/layouts/AdminLayout.vue",
+                      "child": "frontend/src/components/ui/AppHeader.vue",
+                      "importedAs": "AppHeader",
+                      "templateUsage": "<AppHeader>",
+                      "childOwnsLogicalElement": false,
+                      "childFrameworkComponentType": ""
+                    }
+                  ],
+                  "sourceFrameworkControl": "",
+                  "frameworkComponentType": "",
+                  "sourceContainsElementPlusControl": false,
+                  "confidence": "LOW"
+                },
+                "rank": 1,
+                "selectionReason": "selected"
+              },
+              {
+                "path": "frontend/src/styles.css",
+                "candidateType": "PAGE_ROUTE_COMPONENT",
+                "evidenceSources": [
+                  "P7_ROUTE_FALLBACK:/admin",
+                  "P7_REPAIR_CLASS_FALLBACK:RESPONSIVE_REPAIR"
+                ],
+                "ownershipScore": 0,
+                "scopeScore": 15,
+                "riskScore": 5,
+                "score": 25,
+                "confidence": "LOW",
+                "ownershipTrace": {
+                  "entrySourcePath": "frontend/src/styles.css",
+                  "sourcePath": "frontend/src/styles.css",
+                  "componentName": "styles",
+                  "exists": true,
+                  "ownsLogicalElement": false,
+                  "ownershipDepth": 0,
+                  "maxOwnershipTraceDepth": 3,
+                  "tracePath": [
+                    "frontend/src/styles.css"
+                  ],
+                  "ownershipEvidence": [],
+                  "sourceFrameworkControl": "",
+                  "frameworkComponentType": "",
+                  "sourceContainsElementPlusControl": false,
+                  "confidence": "LOW"
+                },
+                "rank": 2,
+                "selectionReason": "lower ranked evidence"
+              }
+            ]
+          },
+          "patchIntentContracts": []
+        }
+      ],
+      "strategyConfidence": "MEDIUM",
+      "attemptBudget": 2,
+      "validatorCheckContexts": [
+        {
+          "contextId": "P6-HORIZONTAL-OVERFLOW-83628222-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-HORIZONTAL-OVERFLOW",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-83628222",
+          "findingFingerprint": "83628222407f59f5",
+          "role": "ROLE_002_053E91",
+          "route": "/admin",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "ROLE_002_053E91",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "OVERFLOW"
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actual": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          },
+          "evidence": [
+            {
+              "type": "GEOMETRY",
+              "route": "/admin",
+              "role": "ROLE_002_053E91",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "actual": {
+                "clientWidth": 390,
+                "documentScrollWidth": 406,
+                "bodyScrollWidth": 406,
+                "mainContainer": {
+                  "leftGutter": 0,
+                  "rightGutter": 16,
+                  "width": 390
+                }
+              }
+            }
+          ]
+        },
+        {
+          "contextId": "P6-HORIZONTAL-OVERFLOW-1EB8B007-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-HORIZONTAL-OVERFLOW",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-1EB8B007",
+          "findingFingerprint": "1eb8b0070b0a790e",
+          "role": "ROLE_003_DEAE1A",
+          "route": "/admin",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "ROLE_003_DEAE1A",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "OVERFLOW"
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actual": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          },
+          "evidence": [
+            {
+              "type": "GEOMETRY",
+              "route": "/admin",
+              "role": "ROLE_003_DEAE1A",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "actual": {
+                "clientWidth": 390,
+                "documentScrollWidth": 406,
+                "bodyScrollWidth": 406,
+                "mainContainer": {
+                  "leftGutter": 0,
+                  "rightGutter": 16,
+                  "width": 390
+                }
+              }
+            }
+          ]
+        },
+        {
+          "contextId": "P6-HORIZONTAL-OVERFLOW-DCDA6202-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-HORIZONTAL-OVERFLOW",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-DCDA6202",
+          "findingFingerprint": "dcda62022d6d574f",
+          "role": "ROLE_004_247C9E",
+          "route": "/admin",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "ROLE_004_247C9E",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "OVERFLOW"
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actual": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          },
+          "evidence": [
+            {
+              "type": "GEOMETRY",
+              "route": "/admin",
+              "role": "ROLE_004_247C9E",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "actual": {
+                "clientWidth": 390,
+                "documentScrollWidth": 406,
+                "bodyScrollWidth": 406,
+                "mainContainer": {
+                  "leftGutter": 0,
+                  "rightGutter": 16,
+                  "width": 390
+                }
+              }
+            }
+          ]
+        },
+        {
+          "contextId": "P6-HORIZONTAL-OVERFLOW-8A78C534-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-HORIZONTAL-OVERFLOW",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-8A78C534",
+          "findingFingerprint": "8a78c5341580dfd2",
+          "role": "ROLE_005_0B25BC",
+          "route": "/admin",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "ROLE_005_0B25BC",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "OVERFLOW"
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actual": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          },
+          "evidence": [
+            {
+              "type": "GEOMETRY",
+              "route": "/admin",
+              "role": "ROLE_005_0B25BC",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "actual": {
+                "clientWidth": 390,
+                "documentScrollWidth": 406,
+                "bodyScrollWidth": 406,
+                "mainContainer": {
+                  "leftGutter": 0,
+                  "rightGutter": 16,
+                  "width": 390
+                }
+              }
+            }
+          ]
+        },
+        {
+          "contextId": "P6-HORIZONTAL-OVERFLOW-B15A42EB-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-HORIZONTAL-OVERFLOW",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-B15A42EB",
+          "findingFingerprint": "b15a42ebd7464df5",
+          "role": "ROLE_006_6FC2C5",
+          "route": "/admin",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "ROLE_006_6FC2C5",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "OVERFLOW"
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actual": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          },
+          "evidence": [
+            {
+              "type": "GEOMETRY",
+              "route": "/admin",
+              "role": "ROLE_006_6FC2C5",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "actual": {
+                "clientWidth": 390,
+                "documentScrollWidth": 406,
+                "bodyScrollWidth": 406,
+                "mainContainer": {
+                  "leftGutter": 0,
+                  "rightGutter": 16,
+                  "width": 390
+                }
+              }
+            }
+          ]
+        },
+        {
+          "contextId": "P6-HORIZONTAL-OVERFLOW-86A0D740-CHECK-1",
+          "validatorPhase": "P6",
+          "validatorVersion": "1.1",
+          "checkId": "P6-HORIZONTAL-OVERFLOW",
+          "findingId": "P6-HORIZONTAL-OVERFLOW-86A0D740",
+          "findingFingerprint": "86a0d740a501cd81",
+          "role": "ROLE_007_503639",
+          "route": "/admin",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "selector": "",
+          "elementIdentity": "",
+          "browserState": "AUTHENTICATED",
+          "authState": "ROLE_007_503639",
+          "fixtureDataState": "ORIGINAL_VALIDATOR_EVIDENCE",
+          "checkParameters": {
+            "checkType": "OVERFLOW"
+          },
+          "expected": "document scrollWidth <= clientWidth + tolerance",
+          "actual": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          },
+          "evidence": [
+            {
+              "type": "GEOMETRY",
+              "route": "/admin",
+              "role": "ROLE_007_503639",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "actual": {
+                "clientWidth": 390,
+                "documentScrollWidth": 406,
+                "bodyScrollWidth": 406,
+                "mainContainer": {
+                  "leftGutter": 0,
+                  "rightGutter": 16,
+                  "width": 390
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "domVerificationTargets": [],
+      "patchIntentContracts": [],
+      "validationFidelityPlan": {
+        "preferredFidelity": "EXACT_CHECK_REPLAY",
+        "fallbackFidelity": "APPROXIMATE_LOCAL_CHECK",
+        "keepPolicy": "EXACT_REPLAY_PASS_REQUIRED_WHEN_REPLAYABLE",
+        "postPatchEvidencePolicy": "FRESH_CURRENT_ATTEMPT_EVIDENCE_REQUIRED",
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "contextCount": 6
+      },
+      "requiredReplayChecks": [
+        "P6-HORIZONTAL-OVERFLOW"
+      ],
+      "freshEvidenceCapturePlan": {
+        "mode": "CURRENT_RUNTIME_FRESH_BROWSER_EVIDENCE",
+        "required": true,
+        "contexts": [
+          {
+            "checkId": "P6-HORIZONTAL-OVERFLOW",
+            "role": "ROLE_002_053E91",
+            "route": "/admin",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "selector": ""
+          },
+          {
+            "checkId": "P6-HORIZONTAL-OVERFLOW",
+            "role": "ROLE_003_DEAE1A",
+            "route": "/admin",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "selector": ""
+          },
+          {
+            "checkId": "P6-HORIZONTAL-OVERFLOW",
+            "role": "ROLE_004_247C9E",
+            "route": "/admin",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "selector": ""
+          },
+          {
+            "checkId": "P6-HORIZONTAL-OVERFLOW",
+            "role": "ROLE_005_0B25BC",
+            "route": "/admin",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "selector": ""
+          },
+          {
+            "checkId": "P6-HORIZONTAL-OVERFLOW",
+            "role": "ROLE_006_6FC2C5",
+            "route": "/admin",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "selector": ""
+          },
+          {
+            "checkId": "P6-HORIZONTAL-OVERFLOW",
+            "role": "ROLE_007_503639",
+            "route": "/admin",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "selector": ""
+          }
+        ],
+        "historicalEvidenceAllowedAsPostPatchActual": false,
+        "failurePolicy": "DO_NOT_KEEP_AND_DO_NOT_FALL_BACK_TO_HISTORICAL_EVIDENCE"
+      },
+      "runtimeRefreshPlan": {
+        "requiredBeforeFreshReplay": true,
+        "strategy": "DEPLOYMENT_MODEL_AWARE_REFRESH_BEFORE_AUTHORITATIVE_REPLAY",
+        "assetIdentityFiles": [
+          "frontend/src/styles.css"
+        ],
+        "staleBundleDetection": "VERIFY_DIST_SERVED_AND_BROWSER_LOADED_ENTRY_ASSET_IDENTITY",
+        "restartAloneAssumedSufficient": false
+      },
+      "assetFreshnessPlan": {
+        "required": true,
+        "strategy": "PATCHED_SOURCE_BUILD_DIST_SERVED_AND_BROWSER_ASSET_IDENTITIES_MUST_AGREE",
+        "identityChain": [
+          "sourceIdentity",
+          "buildIdentity",
+          "distAssetIdentity",
+          "servedAssetIdentity",
+          "browserLoadedAssetIdentity"
+        ],
+        "rejectStatuses": [
+          "ASSET_IDENTITY_MISMATCH",
+          "BROWSER_UNAVAILABLE",
+          "CAPTURE_FAILED",
+          "CONTAINER_HTTP_MISMATCH",
+          "CONTEXT_MISMATCH",
+          "FULL_FIDELITY_SAMPLE_REQUIRED",
+          "HTTP_BROWSER_MISMATCH",
+          "IMAGE_PROVENANCE_MISMATCH",
+          "MISSING_BASE_URL",
+          "MISSING_ROLE_ACCOUNT",
+          "RUNNING_IMAGE_MISMATCH",
+          "RUNTIME_FRESHNESS_FAILED",
+          "STALE_BROWSER_ASSET",
+          "STALE_DIST_NOT_DEPLOYED",
+          "STALE_REPLAY_EVIDENCE",
+          "STALE_RUNTIME_BUNDLE",
+          "STALE_RUNTIME_HTML",
+          "STALE_SERVED_ASSET",
+          "UNVERIFIABLE"
+        ],
+        "baselineEvidenceUse": "CONTEXT_ONLY"
+      },
+      "snapshot": {
+        "frontend/src/styles.css": {
+          "exists": true,
+          "hash": "68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694",
+          "content": ":root {\n  --ui-canvas: #f5f8fc;\n  --ui-surface: #ffffff;\n  --ui-surface-muted: #e9f0f8;\n  --ui-header: #10243f;\n  --ui-header-text: #f8fbff;\n  --ui-primary: #2454a6;\n  --ui-primary-hover: #1d4385;\n  --ui-accent: #2b8fb8;\n  --ui-accent-muted: #d7edf6;\n  --ui-text: #172033;\n  --ui-text-muted: #526071;\n  --ui-border: #d6e0ec;\n  --ui-border-strong: #8fa3bc;\n  --ui-hero-bg: #dfeaf6;\n  --ui-hero-text: #10243f;\n  --ui-selected: #cfe1f6;\n  --ui-success: #16805c;\n  --ui-warning: #a76416;\n  --ui-danger: #b63c3c;\n  --ui-info: #2454a6;\n  --ui-radius-card: 14px;\n  --ui-radius-control: 10px;\n  --ui-shadow-card: 0 18px 50px rgba(15, 23, 42, .06);\n  --ui-section-gap: clamp(24px, 5vw, 64px);\n  --ui-content-width: 1180px;\n  --color-primary: var(--ui-primary);\n  --color-secondary: var(--ui-header);\n  --color-accent: var(--ui-accent);\n  --color-page: var(--ui-canvas);\n  --color-surface: var(--ui-surface);\n  --color-subtle: var(--ui-surface-muted);\n  --color-text: var(--ui-text);\n  --color-text-secondary: var(--ui-text-muted);\n  --color-muted: color-mix(in srgb, var(--ui-text-muted), transparent 10%);\n  --color-border: var(--ui-border);\n  --color-success: var(--ui-success);\n  --color-warning: var(--ui-warning);\n  --color-danger: var(--ui-danger);\n  --color-info: var(--ui-info);\n  --radius-sm: 6px;\n  --radius-md: 10px;\n  --radius-lg: 18px;\n  --radius-card: var(--ui-radius-card);\n  --radius-modal: 18px;\n  --public-max-width: var(--ui-content-width);\n  --management-max-width: 1440px;\n  --page-padding: clamp(18px, 4vw, 44px);\n  --section-spacing: var(--ui-section-gap);\n  --nav-height: 74px;\n  --menu-panel-padding: clamp(20px, 4vw, 42px);\n  --listing-media-ratio: 3 / 2;\n  --font-display: 700 clamp(38px, 6vw, 74px)/1.02 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-hero: 700 clamp(32px, 5vw, 58px)/1.05 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-page-title: 700 clamp(26px, 3vw, 40px)/1.12 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-section-title: 700 24px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-card-title: 700 18px/1.25 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-body: 400 16px/1.6 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-secondary: 400 14px/1.55 Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-caption: 600 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;\n  color: var(--color-text);\n  background: var(--color-page);\n  font: var(--font-body);\n}\n\n:root[data-palette=\"INDUSTRIAL_DARK\"] {\n  --ui-canvas: #111416; --ui-surface: #1b2024; --ui-surface-muted: #252b30; --ui-header: #080a0c; --ui-header-text: #f4f6f7; --ui-primary: #d56b2c; --ui-primary-hover: #b95724; --ui-accent: #c6a15b; --ui-accent-muted: #3c3325; --ui-text: #f2f4f5; --ui-text-muted: #aeb7bd; --ui-border: #343c43; --ui-border-strong: #65717a; --ui-hero-bg: #1f252a; --ui-hero-text: #ffffff; --ui-selected: #3b2b20; --ui-success: #39a875; --ui-warning: #d4a245; --ui-danger: #e0574f; --ui-info: #5fa8d3;\n}\n:root[data-palette=\"OUTDOOR_ICE\"] {\n  --ui-canvas: #eef7f8; --ui-surface: #ffffff; --ui-surface-muted: #dcecee; --ui-header: #12353d; --ui-header-text: #f4fdff; --ui-primary: #0e6f7f; --ui-primary-hover: #0b5966; --ui-accent: #e4a629; --ui-accent-muted: #f6e8bf; --ui-text: #143038; --ui-text-muted: #557079; --ui-border: #c8dcdf; --ui-border-strong: #7ba3aa; --ui-hero-bg: #cfe7ec; --ui-hero-text: #0e2d34; --ui-selected: #b9dce3; --ui-success: #218865; --ui-warning: #b88213; --ui-danger: #c84b4b; --ui-info: #0e6f7f;\n}\n:root[data-palette=\"WARM_LIFESTYLE\"] {\n  --ui-canvas: #fff7f1; --ui-surface: #ffffff; --ui-surface-muted: #fee9dc; --ui-header: #543528; --ui-header-text: #fff9f4; --ui-primary: #cf6b3d; --ui-primary-hover: #a95631; --ui-accent: #bf4f75; --ui-accent-muted: #f9d9e4; --ui-text: #39251d; --ui-text-muted: #72584c; --ui-border: #efd5c5; --ui-border-strong: #c99d83; --ui-hero-bg: #f9dfcd; --ui-hero-text: #3d271e; --ui-selected: #f6d7c3; --ui-success: #337d5b; --ui-warning: #b97c25; --ui-danger: #ba4b45; --ui-info: #9a5cc0;\n}\n:root[data-palette=\"PREMIUM_NEUTRAL\"] {\n  --ui-canvas: #f5f2ee; --ui-surface: #fffdf9; --ui-surface-muted: #e9e2d9; --ui-header: #171514; --ui-header-text: #faf7f1; --ui-primary: #7a243f; --ui-primary-hover: #621d33; --ui-accent: #a9854f; --ui-accent-muted: #eadfc9; --ui-text: #26211d; --ui-text-muted: #645c53; --ui-border: #ddd2c4; --ui-border-strong: #a8957f; --ui-hero-bg: #e7ded1; --ui-hero-text: #201b18; --ui-selected: #ead8bd; --ui-success: #3d7c58; --ui-warning: #a06f22; --ui-danger: #a94442; --ui-info: #556b8e;\n}\n:root[data-palette=\"HEALTHCARE_CLEAN\"] {\n  --ui-canvas: #f7fbfb; --ui-surface: #ffffff; --ui-surface-muted: #e8f5f3; --ui-header: #0f3d46; --ui-header-text: #f6ffff; --ui-primary: #167c80; --ui-primary-hover: #116568; --ui-accent: #6bbf9d; --ui-accent-muted: #d8f2e8; --ui-text: #183134; --ui-text-muted: #597175; --ui-border: #d3e6e4; --ui-border-strong: #86aaa7; --ui-hero-bg: #dff3f0; --ui-hero-text: #14363c; --ui-selected: #c8ebe5; --ui-success: #20835f; --ui-warning: #b88720; --ui-danger: #bd4b4f; --ui-info: #167c80;\n}\n\n:root[data-density=\"compact\"] {\n  --page-padding: clamp(14px, 3vw, 30px);\n  --section-spacing: clamp(18px, 4vw, 44px);\n  --nav-height: 64px;\n  --radius-card: 10px;\n}\n:root[data-density=\"relaxed\"] { --font-body: 400 17px/1.68 Inter, ui-sans-serif, system-ui, sans-serif; }\n:root[data-whitespace=\"compact\"] { --ui-section-gap: clamp(18px, 3vw, 42px); --page-padding: clamp(14px, 3vw, 34px); }\n:root[data-whitespace=\"generous\"] { --ui-section-gap: clamp(42px, 7vw, 92px); --ui-content-width: 1240px; }\n:root[data-radius=\"small\"] { --ui-radius-card: 8px; --ui-radius-control: 6px; --radius-lg: 12px; --radius-md: 8px; }\n:root[data-radius=\"large\"] { --ui-radius-card: 22px; --ui-radius-control: 14px; --radius-lg: 30px; --radius-md: 16px; }\n:root[data-elevation=\"flat\"] { --ui-shadow-card: none; }\n:root[data-elevation=\"elevated\"] { --ui-shadow-card: 0 26px 70px rgba(15, 23, 42, .16); }\n\n:root[data-brand=\"professional\"] { --color-primary: #2454a6; --color-secondary: #1d2939; --color-accent: #64748b; --color-page: #f5f7fa; --color-subtle: #eef2f7; --radius-card: 8px; }\n:root[data-brand=\"outdoor\"] { --color-primary: #0f766e; --color-secondary: #1f3a2e; --color-accent: #f59e0b; --color-page: #f3f7f4; --color-subtle: #e2efe8; --radius-card: 16px; }\n:root[data-brand=\"warm\"] { --color-primary: #d97746; --color-secondary: #5c4033; --color-accent: #db6d8f; --color-page: #fff7f1; --color-subtle: #fee8d6; --radius-card: 20px; }\n:root[data-brand=\"natural\"] { --color-primary: #52734d; --color-secondary: #314128; --color-accent: #9a7b4f; --color-page: #f6f7ef; --color-subtle: #e9ecd9; --radius-card: 12px; }\n:root[data-brand=\"premium\"] { --color-primary: #7f1d3a; --color-secondary: #191315; --color-accent: #b08d57; --color-page: #f7f3ee; --color-subtle: #e8ded2; --radius-card: 6px; }\n:root[data-brand=\"minimal\"] { --color-primary: #111827; --color-secondary: #374151; --color-accent: #06b6d4; --color-page: #f8fafc; --color-subtle: #eef2f7; --radius-card: 10px; }\n\n* { box-sizing: border-box; }\nbody { margin: 0; min-width: 320px; background: var(--color-page); }\nbody.menu-open { overflow: hidden; }\na { color: inherit; text-decoration: none; }\nbutton { font: inherit; }\n.app-shell, .admin-shell-v2, .showcase-shell { min-height: 100vh; background: var(--color-page); }\n.canvas { width: min(100%, var(--public-max-width)); margin: 0 auto; padding: var(--page-padding); }\n.canvas--admin { width: min(100%, var(--management-max-width)); }\n\n.app-header {\n  position: sticky; top: 0; z-index: 30; min-height: var(--nav-height); padding: 12px var(--page-padding);\n  display: flex; align-items: center; gap: 16px; border-bottom: 1px solid color-mix(in srgb, var(--color-border), transparent 18%);\n  background: color-mix(in srgb, var(--color-surface), transparent 8%); backdrop-filter: blur(18px);\n}\n:root[data-nav=\"DARK_HEADER\"] .app-header, :root[data-nav-tone=\"dark\"] .app-header {\n  background: color-mix(in srgb, var(--ui-header), transparent 4%);\n  color: var(--ui-header-text);\n  border-bottom-color: color-mix(in srgb, var(--ui-header-text), transparent 82%);\n}\n:root[data-nav=\"TRANSPARENT_HERO_HEADER\"] .app-header {\n  position: sticky;\n  background: color-mix(in srgb, var(--ui-header), transparent 28%);\n  color: var(--ui-header-text);\n}\n:root[data-nav=\"COMPACT_APP_HEADER\"] .app-header { min-height: 58px; padding-block: 8px; }\n:root[data-nav-tone=\"dark\"] .app-identity small, :root[data-nav=\"DARK_HEADER\"] .app-identity small, :root[data-nav=\"TRANSPARENT_HERO_HEADER\"] .app-identity small { color: color-mix(in srgb, var(--ui-header-text), transparent 26%); }\n:root[data-nav-tone=\"dark\"] .menu-trigger, :root[data-nav-tone=\"dark\"] .icon-button, :root[data-nav-tone=\"dark\"] .account-chip {\n  background: color-mix(in srgb, var(--ui-header-text), transparent 90%);\n  color: var(--ui-header-text);\n  border-color: color-mix(in srgb, var(--ui-header-text), transparent 76%);\n}\n.app-identity { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }\n.identity-mark { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: white; background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); font-weight: 800; }\n.app-identity strong { display: block; font: var(--font-card-title); }\n.app-identity small { display: block; color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }\n.header-actions { display: flex; align-items: center; gap: 8px; }\n.menu-trigger, .icon-button, .account-chip, .text-button {\n  border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); border-radius: 999px; min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;\n}\n.icon-button { width: 40px; padding: 0; justify-content: center; }\n.text-button { border-color: transparent; color: var(--color-primary); }\n\n.mega-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, .22); padding: calc(var(--nav-height) + 10px) var(--page-padding) 24px; overflow: hidden; }\n.mega-panel { max-width: 1120px; max-height: calc(100vh - var(--nav-height) - 34px); margin: 0 auto; border-radius: var(--radius-modal); background: var(--color-surface); box-shadow: 0 30px 90px rgba(15, 23, 42, .22); padding: var(--menu-panel-padding); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }\n.mega-panel__head { position: sticky; top: calc(var(--menu-panel-padding) * -1); z-index: 2; display: flex; align-items: center; justify-content: space-between; margin: calc(var(--menu-panel-padding) * -1) calc(var(--menu-panel-padding) * -1) 22px; padding: var(--menu-panel-padding); color: var(--color-muted); text-transform: uppercase; letter-spacing: .08em; font: var(--font-caption); background: color-mix(in srgb, var(--color-surface), transparent 4%); backdrop-filter: blur(12px); border-bottom: 1px solid color-mix(in srgb, var(--color-border), transparent 35%); }\n.mega-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; padding-bottom: 4px; }\n.mega-group { padding: 16px; border-radius: var(--radius-card); background: var(--color-subtle); }\n.mega-group h3 { margin: 0 0 12px; font: var(--font-card-title); }\n.mega-link { width: 100%; border: 0; background: transparent; padding: 11px 0; text-align: left; display: block; cursor: pointer; border-top: 1px solid color-mix(in srgb, var(--color-border), transparent 20%); }\n.mega-link strong, .mega-link span { display: block; }\n.mega-link span { color: var(--color-text-secondary); font: var(--font-secondary); }\n.menu-fade-enter-active, .menu-fade-leave-active { transition: opacity .16s ease; }\n.menu-fade-enter-from, .menu-fade-leave-to { opacity: 0; }\n\n.page-header, .section-head, .section-header, .row-between { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }\n.page-header { margin-bottom: 28px; }\n.page-header h1 { margin: 4px 0 8px; font: var(--font-page-title); }\n.page-header p, .section-header p { margin: 0; color: var(--color-text-secondary); max-width: 760px; }\n.section-header { margin: 0 0 18px; }\n.section-header h2 { margin: 0; font: var(--font-section-title); }\n.eyebrow { color: var(--color-primary); text-transform: uppercase; letter-spacing: .08em; font: var(--font-caption); }\n\n.hero-section { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(20px, 4vw, 44px); align-items: center; padding: clamp(26px, 5vw, 62px); border-radius: var(--radius-lg); background: var(--color-surface); overflow: hidden; }\n.hero-section--visual { background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary), white 80%), var(--color-surface)); }\n.hero-section--portal { grid-template-columns: 1fr; }\n.hero-copy h1 { margin: 8px 0 14px; font: var(--font-hero); }\n.hero-copy p { color: var(--color-text-secondary); max-width: 720px; }\n\n.placeholder { min-height: 160px; width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-card); display: grid; place-items: center; color: var(--color-text-secondary); background:\n  radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--color-accent), transparent 70%), transparent 28%),\n  linear-gradient(135deg, color-mix(in srgb, var(--color-primary), white 86%), var(--color-subtle)); overflow: hidden; }\n.placeholder--hero { aspect-ratio: 16 / 7; min-height: 260px; }\n.placeholder--banner { aspect-ratio: 16 / 5; }\n.placeholder--card { aspect-ratio: 4 / 3; min-height: 150px; }\n.placeholder--avatar { aspect-ratio: 1; min-height: 96px; border-radius: 50%; }\n.placeholder--gallery { aspect-ratio: 16 / 9; }\n.placeholder--venue { aspect-ratio: 16 / 6; }\n\n.home-grid, .showcase, .variant-block, .listing-demo, .dashboard-demo, .activity-list { display: grid; gap: 18px; }\n.showcase { width: min(100%, 1360px); margin: 0 auto; padding: var(--page-padding); }\n.showcase-panel, .thin-card, .resource-card, .chart-panel, .form-card, .tool-card {\n  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 20px; box-shadow: var(--ui-shadow-card);\n}\n.preset-grid, .token-grid, .quick-grid, .entity-grid, .detail-grid, .user-center-grid, .metric-grid, .placeholder-grid, .state-grid, .content-grid {\n  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;\n}\n.preset-chip, .quick-action { text-align: left; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--radius-card); padding: 16px; cursor: pointer; }\n.preset-chip.active { outline: 3px solid color-mix(in srgb, var(--color-primary), transparent 65%); }\n.preset-chip span, .quick-action span, .quick-action em { display: block; color: var(--color-text-secondary); margin-top: 6px; }\n.quick-action em { color: var(--color-primary); font-style: normal; font-weight: 700; }\n.token-swatch { min-height: 84px; border-radius: var(--radius-card); color: white; padding: 12px; display: flex; align-items: end; font-weight: 800; }\n.token-primary { background: var(--color-primary); } .token-secondary { background: var(--color-secondary); } .token-accent { background: var(--color-accent); }\n.token-success { background: var(--color-success); } .token-warning { background: var(--color-warning); } .token-danger { background: var(--color-danger); } .token-info { background: var(--color-info); } .token-surface { background: var(--color-text-secondary); }\n\n.filter-bar { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(160px, 220px) auto auto; gap: 10px; align-items: center; margin-bottom: 14px; }\n.entity-card { overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); display: flex; flex-direction: column; min-width: 0; }\n.entity-card__media { padding: 12px 12px 0; min-height: 0; }\n.entity-card__media > img, .entity-card__media > .placeholder { width: 100%; aspect-ratio: var(--listing-media-ratio); object-fit: cover; }\n.entity-card__body { padding: 16px; display: grid; gap: 12px; flex: 1; min-width: 0; }\n.entity-card__body h3 { margin: 0; font: var(--font-card-title); }\n.entity-card__body p { margin: 0; color: var(--color-text-secondary); }\n.entity-meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--color-muted); font: var(--font-caption); }\n.entity-card--data_list { display: grid; grid-template-columns: 180px 1fr; }\n.ui-dna-page { display: grid; gap: var(--section-spacing); }\n.ui-dna-home { margin-top: calc(var(--page-padding) * -0.35); }\n.ui-dna-home--PREMIUM_VISUAL { width: 100%; margin-inline: auto; }\n.ui-dna-home--EDITORIAL .content-grid { grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); }\n.ui-dna-section { display: grid; gap: 16px; }\n.ui-dna-section--band { margin-inline: calc(var(--page-padding) * -1); padding: clamp(22px, 5vw, 58px) var(--page-padding); background: color-mix(in srgb, var(--ui-surface-muted), transparent 18%); border-block: 1px solid color-mix(in srgb, var(--ui-border), transparent 35%); }\n.ui-dna-section--accent { background: var(--ui-hero-bg); color: var(--ui-hero-text); border-radius: var(--radius-lg); padding: clamp(22px, 4vw, 48px); }\n.hero-section { color: var(--ui-hero-text); background: var(--ui-hero-bg); box-shadow: var(--ui-shadow-card); }\n.hero-section--FULL_BLEED_MEDIA { grid-template-columns: 1fr; min-height: clamp(390px, 72vh, 680px); align-items: end; color: var(--ui-header-text); background:\n  linear-gradient(0deg, color-mix(in srgb, var(--ui-header), transparent 10%), transparent 70%),\n  radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--ui-accent), transparent 55%), transparent 32%),\n  var(--ui-header); }\n.hero-section--FULL_BLEED_MEDIA .placeholder, .hero-section--FULL_BLEED_MEDIA img { min-height: 320px; }\n.hero-section--SEARCH_HERO { grid-template-columns: 1fr; text-align: center; }\n.hero-section--SERVICE_HERO { grid-template-columns: .82fr 1.18fr; border-left: 8px solid var(--ui-primary); }\n.hero-section--EDITORIAL_HERO { grid-template-columns: .9fr 1.1fr; background: linear-gradient(90deg, var(--ui-surface), var(--ui-hero-bg)); }\n.hero-section--MINIMAL_HERO { grid-template-columns: 1fr; padding-block: clamp(24px, 4vw, 42px); box-shadow: none; border: 1px solid var(--ui-border); }\n.hero-section--SPLIT_MEDIA { grid-template-columns: 1.05fr .95fr; }\n.search-discovery { display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 10px; max-width: 760px; }\n.capability-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }\n.capability-tile { border: 1px solid var(--ui-border); background: var(--ui-surface); border-radius: var(--radius-card); padding: 16px; }\n.capability-tile strong { display: block; margin-bottom: 6px; }\n.stats-band { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }\n.ui-dna-listing { display: grid; gap: 16px; }\n.listing-shell--VISUAL_GRID .entity-grid { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }\n.listing-shell--VISUAL_GRID .entity-card .placeholder, .listing-shell--VISUAL_GRID .entity-card img { aspect-ratio: var(--listing-media-ratio); }\n.listing-shell--SEARCH_DIRECTORY .entity-grid { grid-template-columns: 1fr; }\n.listing-shell--SEARCH_DIRECTORY .entity-card { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; }\n.listing-shell--DENSE_LIST .entity-grid { grid-template-columns: 1fr; gap: 8px; }\n.listing-shell--DENSE_LIST .entity-card { display: grid; grid-template-columns: 120px 1fr; border-radius: var(--radius-md); }\n.listing-shell--DENSE_LIST .entity-card__body { padding: 12px; gap: 6px; }\n.listing-shell--CATEGORY_EXPLORER { grid-template-columns: minmax(190px, 260px) 1fr; align-items: start; }\n.category-rail { position: sticky; top: calc(var(--nav-height) + 14px); display: grid; gap: 8px; padding: 14px; border: 1px solid var(--ui-border); border-radius: var(--radius-card); background: var(--ui-surface); }\n.category-rail button { border: 1px solid var(--ui-border); border-radius: var(--ui-radius-control); background: var(--ui-surface-muted); padding: 10px; text-align: left; cursor: pointer; }\n.listing-shell--SPLIT_LIST_DETAIL { grid-template-columns: minmax(280px, 430px) 1fr; align-items: start; }\n.split-preview { position: sticky; top: calc(var(--nav-height) + 14px); border: 1px solid var(--ui-border); border-radius: var(--radius-card); background: var(--ui-surface); padding: 20px; box-shadow: var(--ui-shadow-card); }\n.detail-shell { display: grid; gap: 18px; }\n.detail-shell--TECHNICAL_DETAIL .detail-grid { grid-template-columns: minmax(260px, 440px) 1fr; }\n.detail-shell--PRODUCT_DETAIL .detail-grid { grid-template-columns: minmax(340px, .95fr) 1.05fr; }\n.detail-shell--SERVICE_DETAIL .detail-grid { grid-template-columns: 1fr minmax(280px, 380px); }\n.detail-shell--SERVICE_DETAIL .form-section { border-style: solid; border-left: 6px solid var(--ui-primary); }\n.detail-shell--GALLERY_FIRST .detail-grid { grid-template-columns: 1fr; }\n.detail-shell--GALLERY_FIRST .detail-image, .detail-shell--GALLERY_FIRST .placeholder--venue { max-height: 560px; object-fit: cover; }\n.dashboard-shell { display: grid; gap: 18px; }\n.dashboard-shell--EXECUTIVE .metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }\n.dashboard-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }\n.dashboard-chart--wide { grid-column: 1 / -1; }\n.dashboard-shell--OPERATIONAL { grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); align-items: start; }\n.dashboard-shell--PERSONAL_WORKSPACE .dashboard-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }\n.dashboard-shell--ACCOUNT_CENTER .dashboard-grid { grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr); }\n.dashboard-board { display: grid; gap: 14px; }\n.dashboard-lane { display: grid; gap: 10px; padding: 16px; border-radius: var(--radius-card); background: var(--ui-surface-muted); border: 1px solid var(--ui-border); }\n.dna-report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }\n.dna-report-grid code { display: block; padding: 10px; border-radius: var(--radius-md); background: var(--ui-surface-muted); color: var(--ui-text); white-space: normal; }\n.status-badge { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; font: var(--font-caption); background: var(--color-subtle); color: var(--color-text-secondary); }\n.status-badge--success, .status-badge--active { background: color-mix(in srgb, var(--color-success), white 84%); color: var(--color-success); }\n.status-badge--warning, .status-badge--pending { background: color-mix(in srgb, var(--color-warning), white 82%); color: var(--color-warning); }\n.status-badge--danger, .status-badge--error { background: color-mix(in srgb, var(--color-danger), white 84%); color: var(--color-danger); }\n.status-badge--info { background: color-mix(in srgb, var(--color-info), white 84%); color: var(--color-info); }\n\n.stat-card, .metric-card-v2 { padding: 18px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }\n.stat-card span, .metric-card-v2 span { color: var(--color-muted); display: block; }\n.stat-card strong, .metric-card-v2 strong { display: block; font-size: 30px; margin: 8px 0; color: var(--color-primary); }\n.metric-card-v2 em { color: var(--color-text-secondary); font-style: normal; }\n.chart-placeholder { min-height: 240px; border-radius: var(--radius-card); display: grid; place-items: center; background: var(--color-subtle); color: var(--color-text-secondary); padding: 20px; text-align: center; }\n.detail-section h3 { margin-top: 0; font: var(--font-card-title); }\n.workflow-detail { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 20px; }\n.workflow-timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }\n.workflow-timeline li { border-left: 4px solid var(--color-border); padding: 8px 0 8px 14px; }\n.workflow-timeline .timeline-done { border-color: var(--color-success); }\n.workflow-timeline .timeline-current { border-color: var(--color-primary); }\n.workflow-timeline span { color: var(--color-muted); font: var(--font-caption); }\n.workflow-timeline strong, .workflow-timeline p { display: block; margin: 0; }\n\n.form-section { border: 1px dashed var(--color-border); border-radius: var(--radius-card); padding: 16px; margin-top: 14px; }\n.demo-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }\n.state-box { min-height: 140px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); display: grid; place-items: center; text-align: center; padding: 18px; }\n.state-box strong, .state-box span { display: block; }\n.state-box span { color: var(--color-text-secondary); }\n.state-box--error { border-color: color-mix(in srgb, var(--color-danger), white 50%); }\n.image-uploader { display: block; margin: 18px 0; }\n.image-uploader strong { margin-right: 4px; }\n.media-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }\n.media-tile { border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 12px; display: grid; gap: 10px; }\n.media-tile img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); }\n.hero-image, .detail-image { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-card); display: block; }\n.content-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 12px; }\n.dashboard-tabs { margin-top: 12px; }\n.dashboard-grid, .admin-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }\n.admin-split { grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); }\n.toolbar-panel { display: grid; grid-template-columns: repeat(3, minmax(160px, 220px)) auto auto; gap: 10px; align-items: center; margin-bottom: 14px; }\n.queue-list { display: grid; gap: 12px; }\n.detail-panel { position: sticky; top: calc(var(--nav-height) + 18px); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 20px; box-shadow: 0 18px 50px rgba(15, 23, 42, .06); }\n.review-row { cursor: pointer; }\n.review-row:hover { border-color: color-mix(in srgb, var(--color-primary), white 45%); }\n.row-actions, .status-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }\n.row-actions { margin-top: 12px; }\n.status-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }\n.status-row { justify-content: space-between; padding: 8px 0; border-top: 1px solid color-mix(in srgb, var(--color-border), transparent 30%); }\n.entity-media-editor { margin: 18px 0; padding: 16px; border: 1px dashed var(--color-border); border-radius: var(--radius-card); background: color-mix(in srgb, var(--color-surface), var(--color-subtle) 35%); }\n.profile-avatar { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 14px; overflow: hidden; color: white; background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); font-size: 34px; font-weight: 800; }\n.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }\n.media-tile span { display: block; color: var(--color-muted); }\n.tile-actions { display: flex; gap: 8px; }\n.sortable-list { display: grid; gap: 8px; margin-top: 14px; }\n.sortable-row { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: grab; background: var(--color-surface); }\n.sortable-row--dragging { opacity: .58; outline: 2px solid color-mix(in srgb, var(--color-primary), transparent 45%); }\n.pagination-bar { display: flex; justify-content: flex-end; margin-top: 14px; }\n\n.login-page { min-height: 100vh; display: grid; place-items: center; background: var(--color-page); padding: 20px; }\n.login-page--split { grid-template-columns: minmax(0, 1fr) minmax(360px, 500px); gap: clamp(18px, 4vw, 48px); align-items: stretch; place-items: stretch; padding: clamp(20px, 5vw, 64px); }\n.login-media-panel { position: relative; min-height: min(78vh, 720px); overflow: hidden; border-radius: var(--radius-card); background: var(--ui-hero-bg); color: var(--ui-hero-text); box-shadow: var(--ui-shadow-card); }\n.login-media-panel img, .login-media-panel .placeholder { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }\n.login-media-panel::after { content: \"\"; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--ui-header), transparent 18%), transparent 62%); pointer-events: none; }\n.login-media-panel__copy { position: absolute; inset-inline: clamp(22px, 4vw, 44px); bottom: clamp(22px, 4vw, 44px); display: grid; gap: 8px; color: var(--ui-header-text); z-index: 1; }\n.login-media-panel__copy span { font: var(--font-caption); text-transform: uppercase; }\n.login-media-panel__copy strong { font: var(--font-page-title); max-width: 760px; }\n.login-panel { width: min(440px, 100%); background: var(--color-surface); border-radius: var(--radius-card); padding: 32px; box-shadow: 0 18px 50px rgba(15, 23, 42, .12); }\n.login-page--split .login-panel { align-self: center; justify-self: center; }\n.login-panel h1 { margin: 0 0 8px; }\n.login-panel p, .card-meta { color: var(--color-text-secondary); }\n.split { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 16px; align-items: start; }\n.split--single { grid-template-columns: 1fr; }\n.site-footer { color: var(--color-muted); border-top: 1px solid var(--color-border); padding: 18px 0; }\n.demo-accounts { display: grid; gap: 4px; padding: 12px; margin-bottom: 14px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-subtle); color: var(--color-text-secondary); }\n.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }\n.comment-list { margin: 12px 0; padding: 12px; border-radius: var(--radius-md); background: var(--color-subtle); }\n.ops-tabs { margin-top: 18px; }\n.data-table-v2 { width: 100%; }\n\n@media (max-width: 860px) {\n  .app-header { flex-wrap: wrap; }\n  .app-identity small, .hide-sm, .icon-button { display: none; }\n  .header-actions { margin-left: auto; }\n  .mega-backdrop { padding: 0; z-index: 1000; background: var(--color-surface); }\n  .mega-panel { width: 100%; min-height: 100vh; max-height: 100vh; border-radius: 0; background: var(--color-surface); box-shadow: none; }\n  .mega-grid, .hero-section, .workflow-detail, .entity-card--data_list, .demo-form, .dashboard-grid, .dashboard-chart-grid, .admin-split, .toolbar-panel, .capability-grid, .stats-band, .login-page--split, .listing-shell--CATEGORY_EXPLORER, .listing-shell--SPLIT_LIST_DETAIL, .listing-shell--SEARCH_DIRECTORY .entity-card, .listing-shell--DENSE_LIST .entity-card, .detail-shell--TECHNICAL_DETAIL .detail-grid, .detail-shell--PRODUCT_DETAIL .detail-grid, .detail-shell--SERVICE_DETAIL .detail-grid, .dashboard-shell--OPERATIONAL, .dashboard-shell--PERSONAL_WORKSPACE .dashboard-grid, .dashboard-shell--ACCOUNT_CENTER .dashboard-grid { grid-template-columns: 1fr; }\n  .filter-bar { grid-template-columns: 1fr; }\n  .login-media-panel { min-height: 240px; }\n  .detail-panel, .category-rail, .split-preview { position: static; }\n  .page-header, .section-header { display: block; }\n  .hero-section--FULL_BLEED_MEDIA { min-height: 520px; }\n}\n@media (max-width: 520px) {\n  .app-identity { order: 3; flex-basis: 100%; }\n  .header-actions { order: 2; }\n  .account-chip { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n}\n"
+        }
+      },
+      "status": "AUTHORIZED",
+      "routeReason": "",
+      "targetOwnershipHypothesis": {
+        "logicalElements": [],
+        "componentHints": [],
+        "selectors": [],
+        "selectedTarget": "frontend/src/layouts/AdminLayout.vue",
+        "selectedCandidateType": "PAGE_ROUTE_COMPONENT",
+        "owningComponent": "AdminLayout",
+        "owningSource": "frontend/src/layouts/AdminLayout.vue",
+        "ownershipDepth": 0,
+        "tracePath": [
+          "frontend/src/layouts/AdminLayout.vue"
+        ],
+        "sourceFrameworkControl": "",
+        "frameworkComponentType": "",
+        "delegationEvidence": [],
+        "ownershipEvidence": [
+          {
+            "parent": "frontend/src/layouts/AdminLayout.vue",
+            "child": "frontend/src/components/ui/AppHeader.vue",
+            "importedAs": "AppHeader",
+            "templateUsage": "<AppHeader>",
+            "childOwnsLogicalElement": false,
+            "childFrameworkComponentType": ""
+          }
+        ],
+        "confidence": "LOW",
+        "rankedTargetCandidates": [
+          {
+            "path": "frontend/src/layouts/AdminLayout.vue",
+            "candidateType": "PAGE_ROUTE_COMPONENT",
+            "evidenceSources": [
+              "P7_ROUTE_FALLBACK:/admin"
+            ],
+            "ownershipScore": 0,
+            "scopeScore": 15,
+            "riskScore": 1,
+            "score": 25,
+            "confidence": "LOW",
+            "ownershipTrace": {
+              "entrySourcePath": "frontend/src/layouts/AdminLayout.vue",
+              "sourcePath": "frontend/src/layouts/AdminLayout.vue",
+              "componentName": "AdminLayout",
+              "exists": true,
+              "ownsLogicalElement": false,
+              "ownershipDepth": 0,
+              "maxOwnershipTraceDepth": 3,
+              "tracePath": [
+                "frontend/src/layouts/AdminLayout.vue"
+              ],
+              "ownershipEvidence": [
+                {
+                  "parent": "frontend/src/layouts/AdminLayout.vue",
+                  "child": "frontend/src/components/ui/AppHeader.vue",
+                  "importedAs": "AppHeader",
+                  "templateUsage": "<AppHeader>",
+                  "childOwnsLogicalElement": false,
+                  "childFrameworkComponentType": ""
+                }
+              ],
+              "sourceFrameworkControl": "",
+              "frameworkComponentType": "",
+              "sourceContainsElementPlusControl": false,
+              "confidence": "LOW"
+            },
+            "rank": 1,
+            "selectionReason": "selected"
+          },
+          {
+            "path": "frontend/src/styles.css",
+            "candidateType": "PAGE_ROUTE_COMPONENT",
+            "evidenceSources": [
+              "P7_ROUTE_FALLBACK:/admin",
+              "P7_REPAIR_CLASS_FALLBACK:RESPONSIVE_REPAIR"
+            ],
+            "ownershipScore": 0,
+            "scopeScore": 15,
+            "riskScore": 5,
+            "score": 25,
+            "confidence": "LOW",
+            "ownershipTrace": {
+              "entrySourcePath": "frontend/src/styles.css",
+              "sourcePath": "frontend/src/styles.css",
+              "componentName": "styles",
+              "exists": true,
+              "ownsLogicalElement": false,
+              "ownershipDepth": 0,
+              "maxOwnershipTraceDepth": 3,
+              "tracePath": [
+                "frontend/src/styles.css"
+              ],
+              "ownershipEvidence": [],
+              "sourceFrameworkControl": "",
+              "frameworkComponentType": "",
+              "sourceContainsElementPlusControl": false,
+              "confidence": "LOW"
+            },
+            "rank": 2,
+            "selectionReason": "lower ranked evidence"
+          }
+        ]
+      }
+    }
+  ]
+}

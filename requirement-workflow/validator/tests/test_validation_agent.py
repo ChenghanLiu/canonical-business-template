@@ -192,6 +192,94 @@ export const generatedDemoAccounts = [
         self.assertEqual([], agent.mutation_delta({"a": "1"}, {"a": "1"}))
         self.assertEqual(["a"], agent.mutation_delta({"a": "1"}, {"a": "2"}))
 
+    def _blueprint_ctx(self, root, blueprint, ir, source_text=""):
+        project = root / "customer"
+        project.mkdir()
+        (project / "source.java").write_text(source_text, encoding="utf-8")
+        expectations = agent.derive_validation_expectations(blueprint, root / "blueprint.json")
+        ctx = type("Ctx", (), {})()
+        ctx.validation_mode = agent.BLUEPRINT_MODE
+        ctx.artifacts = {
+            "semantic_blueprint": blueprint,
+            "semantic_blueprint_path": str(root / "blueprint.json"),
+            "blueprint_expectations": expectations,
+            "p4_materialization_ir": ir,
+            "p4_roles": {"roles": [{"p1RoleId": role["roleId"], "runtimeRoleId": agent.normalize_expected_role_id(role["roleId"])} for role in blueprint.get("roles", [])]},
+            "paths": {"p4_materialization_ir": str(root / "materialization-ir.yaml"), "p4_roles": str(root / "roles.yaml")},
+        }
+        ctx.project = project
+        ctx.metrics = {}
+        ctx.findings = []
+        ctx.finding_fingerprints = set()
+        ctx.current_check_id = "P5-BLUEPRINT-CONTRACT"
+        ctx.add_finding = agent.Context.add_finding.__get__(ctx, type(ctx))
+        return ctx
+
+    def _sample_blueprint(self, stateful=False, relationships=None):
+        workflow = {"workflowId": "WF-1", "name": "Flow", "actors": ["ROLE-A"], "states": ["NEW", "DONE"] if stateful else ["NEW"], "transitions": ["complete"] if stateful else [], "effects": [], "relatedEntities": ["ENT-1"], "relatedCapabilities": ["CAP-1"]}
+        return {
+            "blueprintVersion": "1",
+            "product": {"name": "Fixture", "language": "en-US"},
+            "roles": [{"roleId": "ROLE-A", "name": "Operator", "capabilities": ["CAP-1"]}],
+            "entities": [{"entityId": "ENT-1", "name": "Thing", "fields": [{"name": "Name"}], "relationships": relationships or []}],
+            "workflows": [workflow],
+            "capabilities": [{"capabilityId": "CAP-1", "name": "Thing management", "required": True, "entities": ["ENT-1"], "workflows": ["WF-1"], "roles": ["ROLE-A"], "includedAtomicDetails": [{"detailId": "D1", "sourceText": "Name"}]}],
+            "navigation": [],
+        }
+
+    def test_generic_complete_capability_p5_fixture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            blueprint = self._sample_blueprint(stateful=True)
+            ir = {"supportingEntities": [{"id": "ENT-1", "technicalName": "Thing", "fields": [{"label": "Name"}], "roleActions": [{"name": "complete"}], "workflows": [{"workflowId": "WF-1"}]}]}
+            ctx = self._blueprint_ctx(root, blueprint, ir, "CAP-1 Thing Name complete NEW DONE")
+            status, _, _, metrics = agent.blueprint_contract_check(ctx)
+        self.assertEqual("PASS", status)
+        self.assertEqual(1, metrics["blueprintCapabilityPass"])
+
+    def test_generic_missing_capability_p5_fixture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctx = self._blueprint_ctx(root, self._sample_blueprint(), {"supportingEntities": []}, "")
+            status, _, _, metrics = agent.blueprint_contract_check(ctx)
+        self.assertEqual("FAIL", status)
+        self.assertEqual(1, metrics["blueprintCapabilityFail"])
+        self.assertEqual("UNSUPPORTED_SEMANTIC_CAPABILITY", ctx.findings[0].repairScope)
+
+    def test_generic_partial_workflow_p5_fixture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            blueprint = self._sample_blueprint(stateful=True)
+            ir = {"supportingEntities": [{"id": "ENT-1", "technicalName": "Thing", "fields": [{"label": "Name"}], "workflows": []}]}
+            ctx = self._blueprint_ctx(root, blueprint, ir, "CAP-1 Thing Name")
+            status, _, _, metrics = agent.blueprint_contract_check(ctx)
+        self.assertEqual("FAIL", status)
+        self.assertEqual(1, metrics["blueprintCapabilityPartial"])
+        self.assertEqual("CRUD_WITH_STATUS_ONLY", metrics["blueprintCapabilityResults"][0]["status"])
+
+    def test_generic_relationship_p5_fixture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            blueprint = self._sample_blueprint(relationships=[{"targetEntityId": "ENT-2"}])
+            ir = {"supportingEntities": [{"id": "ENT-1", "technicalName": "Thing", "fields": [{"label": "Name"}]}]}
+            ctx = self._blueprint_ctx(root, blueprint, ir, "CAP-1 Thing Name")
+            _, _, _, metrics = agent.blueprint_contract_check(ctx)
+        self.assertEqual(1, metrics["blueprintRelationshipChecks"])
+
+    def test_generic_role_fidelity_fixture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            blueprint = self._sample_blueprint()
+            ctx = self._blueprint_ctx(root, blueprint, {"supportingEntities": [{"id": "ENT-1", "technicalName": "Thing", "fields": [{"label": "Name"}]}]}, "CAP-1 Thing Name")
+            ctx.artifacts["p4_roles"] = {"roles": []}
+            status, _, _, metrics = agent.blueprint_contract_check(ctx)
+        self.assertEqual("FAIL", status)
+        self.assertEqual(1, metrics["blueprintMissingRoleCount"])
+
+    def test_generic_p7_boundary_classification_fixture(self):
+        self.assertEqual("UNSUPPORTED_SEMANTIC_CAPABILITY", agent.classify_repair_scope_for_capability({"status": "MISSING_CAPABILITY"}))
+        self.assertEqual("CUSTOMER_CODE", agent.classify_repair_scope_for_capability({"status": "CRUD_WITH_STATUS_ONLY"}))
+
 
 if __name__ == "__main__":
     unittest.main()

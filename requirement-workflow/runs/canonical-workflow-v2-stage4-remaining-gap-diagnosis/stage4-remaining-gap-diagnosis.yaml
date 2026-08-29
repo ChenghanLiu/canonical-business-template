@@ -1,0 +1,1091 @@
+{
+  "runId": "canonical-workflow-v2-stage4-remaining-gap-diagnosis",
+  "sourceAcceptanceRun": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance",
+  "createdAt": "2026-08-29T03:54:22.416603+00:00",
+  "mode": "READ_ONLY_DIAGNOSIS",
+  "modificationsMade": false,
+  "p7Invoked": false,
+  "p8Invoked": false,
+  "stage4AcceptanceRemainsAuthoritative": true,
+  "controllingResult": {
+    "P5": "PASS",
+    "P6": "REPAIR_REQUIRED",
+    "P7Rounds": 2,
+    "finalP6Findings": 12,
+    "P8": "NOT_RUN",
+    "frameworkChangesDuringAcceptance": 0,
+    "manualCustomerFunctionalPatches": 0
+  },
+  "systemicDefectFamilies": 2,
+  "sporadicDefectFamilies": 0,
+  "findingInventory": [
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-74EDE6AB",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "repairScope": "CUSTOMER_CODE",
+      "capabilityId": null,
+      "role": "ROLE_001_8B5397",
+      "roleDisplayName": "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的",
+      "context": "BPCTX-ROLE-ROLE_001_8B5397",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "domTarget": null,
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "sourceHint": "frontend/src/layouts/AdminLayout.vue:7; frontend/src/styles.css:108-110,249-255,336-348",
+      "componentHint": "AdminLayout canvas + DashboardView dashboard-shell/metric-grid/tabs",
+      "sourceOwner": "shared admin shell/dashboard layout primitive",
+      "family": "RESPONSIVE_CONTAINER_OVERFLOW",
+      "P6Evidence": {
+        "actual": "16 overflow px on ROLE_001_8B5397 /admin 390x844",
+        "expected": "document scrollWidth <= clientWidth + tolerance",
+        "geometry": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        },
+        "geometryDebug": {
+          "windowInnerWidth": null,
+          "documentElementClientWidth": 390,
+          "documentElementScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "overflowAmount": 16,
+          "devicePixelRatio": null,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "p7Round1Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-002",
+        "repairClass": "RESPONSIVE_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "runtime asset freshness attestation did not pass"
+      },
+      "p7Round2Disposition": {
+        "planned": false,
+        "repairGroupId": null,
+        "repairClass": null,
+        "status": null,
+        "keepDecision": null,
+        "filesChanged": null,
+        "reason": null
+      },
+      "finalStatus": "OPEN_IN_FINAL_P6",
+      "preventability": "PREVENTABLE_BY_SHARED_PRIMITIVE",
+      "truePositiveAssessment": "LIKELY_TRUE_POSITIVE_BUT_DOM_TARGET_NOT_PROVEN"
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-83628222",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "repairScope": "CUSTOMER_CODE",
+      "capabilityId": null,
+      "role": "ROLE_002_053E91",
+      "roleDisplayName": "客户租赁申请",
+      "context": "BPCTX-ROLE-ROLE_002_053E91",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "domTarget": null,
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n客户租赁申请\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "sourceHint": "frontend/src/layouts/AdminLayout.vue:7; frontend/src/styles.css:108-110,249-255,336-348",
+      "componentHint": "AdminLayout canvas + DashboardView dashboard-shell/metric-grid/tabs",
+      "sourceOwner": "shared admin shell/dashboard layout primitive",
+      "family": "RESPONSIVE_CONTAINER_OVERFLOW",
+      "P6Evidence": {
+        "actual": "16 overflow px on ROLE_002_053E91 /admin 390x844",
+        "expected": "document scrollWidth <= clientWidth + tolerance",
+        "geometry": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        },
+        "geometryDebug": {
+          "windowInnerWidth": null,
+          "documentElementClientWidth": 390,
+          "documentElementScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "overflowAmount": 16,
+          "devicePixelRatio": null,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "p7Round1Disposition": {
+        "planned": false,
+        "repairGroupId": null,
+        "repairClass": null,
+        "status": null,
+        "keepDecision": null,
+        "filesChanged": null,
+        "reason": null
+      },
+      "p7Round2Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-002",
+        "repairClass": "RESPONSIVE_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "runtime asset freshness attestation did not pass"
+      },
+      "finalStatus": "OPEN_IN_FINAL_P6",
+      "preventability": "PREVENTABLE_BY_SHARED_PRIMITIVE",
+      "truePositiveAssessment": "LIKELY_TRUE_POSITIVE_BUT_DOM_TARGET_NOT_PROVEN"
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-1EB8B007",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "repairScope": "CUSTOMER_CODE",
+      "capabilityId": null,
+      "role": "ROLE_003_DEAE1A",
+      "roleDisplayName": "客户资料",
+      "context": "BPCTX-ROLE-ROLE_003_DEAE1A",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "domTarget": null,
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n客户资料\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "sourceHint": "frontend/src/layouts/AdminLayout.vue:7; frontend/src/styles.css:108-110,249-255,336-348",
+      "componentHint": "AdminLayout canvas + DashboardView dashboard-shell/metric-grid/tabs",
+      "sourceOwner": "shared admin shell/dashboard layout primitive",
+      "family": "RESPONSIVE_CONTAINER_OVERFLOW",
+      "P6Evidence": {
+        "actual": "16 overflow px on ROLE_003_DEAE1A /admin 390x844",
+        "expected": "document scrollWidth <= clientWidth + tolerance",
+        "geometry": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        },
+        "geometryDebug": {
+          "windowInnerWidth": null,
+          "documentElementClientWidth": 390,
+          "documentElementScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "overflowAmount": 16,
+          "devicePixelRatio": null,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "p7Round1Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-002",
+        "repairClass": "RESPONSIVE_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "runtime asset freshness attestation did not pass"
+      },
+      "p7Round2Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-002",
+        "repairClass": "RESPONSIVE_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "runtime asset freshness attestation did not pass"
+      },
+      "finalStatus": "OPEN_IN_FINAL_P6",
+      "preventability": "PREVENTABLE_BY_SHARED_PRIMITIVE",
+      "truePositiveAssessment": "LIKELY_TRUE_POSITIVE_BUT_DOM_TARGET_NOT_PROVEN"
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-DCDA6202",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "repairScope": "CUSTOMER_CODE",
+      "capabilityId": null,
+      "role": "ROLE_004_247C9E",
+      "roleDisplayName": "用户角色",
+      "context": "BPCTX-ROLE-ROLE_004_247C9E",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "domTarget": null,
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n用户角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "sourceHint": "frontend/src/layouts/AdminLayout.vue:7; frontend/src/styles.css:108-110,249-255,336-348",
+      "componentHint": "AdminLayout canvas + DashboardView dashboard-shell/metric-grid/tabs",
+      "sourceOwner": "shared admin shell/dashboard layout primitive",
+      "family": "RESPONSIVE_CONTAINER_OVERFLOW",
+      "P6Evidence": {
+        "actual": "16 overflow px on ROLE_004_247C9E /admin 390x844",
+        "expected": "document scrollWidth <= clientWidth + tolerance",
+        "geometry": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        },
+        "geometryDebug": {
+          "windowInnerWidth": null,
+          "documentElementClientWidth": 390,
+          "documentElementScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "overflowAmount": 16,
+          "devicePixelRatio": null,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "p7Round1Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-002",
+        "repairClass": "RESPONSIVE_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "runtime asset freshness attestation did not pass"
+      },
+      "p7Round2Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-002",
+        "repairClass": "RESPONSIVE_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "runtime asset freshness attestation did not pass"
+      },
+      "finalStatus": "OPEN_IN_FINAL_P6",
+      "preventability": "PREVENTABLE_BY_SHARED_PRIMITIVE",
+      "truePositiveAssessment": "LIKELY_TRUE_POSITIVE_BUT_DOM_TARGET_NOT_PROVEN"
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-8A78C534",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "repairScope": "CUSTOMER_CODE",
+      "capabilityId": null,
+      "role": "ROLE_005_0B25BC",
+      "roleDisplayName": "至少支持以下角色",
+      "context": "BPCTX-ROLE-ROLE_005_0B25BC",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "domTarget": null,
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n至少支持以下角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "sourceHint": "frontend/src/layouts/AdminLayout.vue:7; frontend/src/styles.css:108-110,249-255,336-348",
+      "componentHint": "AdminLayout canvas + DashboardView dashboard-shell/metric-grid/tabs",
+      "sourceOwner": "shared admin shell/dashboard layout primitive",
+      "family": "RESPONSIVE_CONTAINER_OVERFLOW",
+      "P6Evidence": {
+        "actual": "16 overflow px on ROLE_005_0B25BC /admin 390x844",
+        "expected": "document scrollWidth <= clientWidth + tolerance",
+        "geometry": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        },
+        "geometryDebug": {
+          "windowInnerWidth": null,
+          "documentElementClientWidth": 390,
+          "documentElementScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "overflowAmount": 16,
+          "devicePixelRatio": null,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "p7Round1Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-002",
+        "repairClass": "RESPONSIVE_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "runtime asset freshness attestation did not pass"
+      },
+      "p7Round2Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-002",
+        "repairClass": "RESPONSIVE_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "runtime asset freshness attestation did not pass"
+      },
+      "finalStatus": "OPEN_IN_FINAL_P6",
+      "preventability": "PREVENTABLE_BY_SHARED_PRIMITIVE",
+      "truePositiveAssessment": "LIKELY_TRUE_POSITIVE_BUT_DOM_TARGET_NOT_PROVEN"
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-B15A42EB",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "repairScope": "CUSTOMER_CODE",
+      "capabilityId": null,
+      "role": "ROLE_006_6FC2C5",
+      "roleDisplayName": "1. 客户",
+      "context": "BPCTX-ROLE-ROLE_006_6FC2C5",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "domTarget": null,
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n1. 客户\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "sourceHint": "frontend/src/layouts/AdminLayout.vue:7; frontend/src/styles.css:108-110,249-255,336-348",
+      "componentHint": "AdminLayout canvas + DashboardView dashboard-shell/metric-grid/tabs",
+      "sourceOwner": "shared admin shell/dashboard layout primitive",
+      "family": "RESPONSIVE_CONTAINER_OVERFLOW",
+      "P6Evidence": {
+        "actual": "16 overflow px on ROLE_006_6FC2C5 /admin 390x844",
+        "expected": "document scrollWidth <= clientWidth + tolerance",
+        "geometry": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        },
+        "geometryDebug": {
+          "windowInnerWidth": null,
+          "documentElementClientWidth": 390,
+          "documentElementScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "overflowAmount": 16,
+          "devicePixelRatio": null,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "p7Round1Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-002",
+        "repairClass": "RESPONSIVE_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "runtime asset freshness attestation did not pass"
+      },
+      "p7Round2Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-002",
+        "repairClass": "RESPONSIVE_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "runtime asset freshness attestation did not pass"
+      },
+      "finalStatus": "OPEN_IN_FINAL_P6",
+      "preventability": "PREVENTABLE_BY_SHARED_PRIMITIVE",
+      "truePositiveAssessment": "LIKELY_TRUE_POSITIVE_BUT_DOM_TARGET_NOT_PROVEN"
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-86A0D740",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "repairScope": "CUSTOMER_CODE",
+      "capabilityId": null,
+      "role": "ROLE_007_503639",
+      "roleDisplayName": "2. 运营员工",
+      "context": "BPCTX-ROLE-ROLE_007_503639",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "domTarget": null,
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n2. 运营员工\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "sourceHint": "frontend/src/layouts/AdminLayout.vue:7; frontend/src/styles.css:108-110,249-255,336-348",
+      "componentHint": "AdminLayout canvas + DashboardView dashboard-shell/metric-grid/tabs",
+      "sourceOwner": "shared admin shell/dashboard layout primitive",
+      "family": "RESPONSIVE_CONTAINER_OVERFLOW",
+      "P6Evidence": {
+        "actual": "16 overflow px on ROLE_007_503639 /admin 390x844",
+        "expected": "document scrollWidth <= clientWidth + tolerance",
+        "geometry": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        },
+        "geometryDebug": {
+          "windowInnerWidth": null,
+          "documentElementClientWidth": 390,
+          "documentElementScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "overflowAmount": 16,
+          "devicePixelRatio": null,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "p7Round1Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-002",
+        "repairClass": "RESPONSIVE_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "runtime asset freshness attestation did not pass"
+      },
+      "p7Round2Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-002",
+        "repairClass": "RESPONSIVE_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "runtime asset freshness attestation did not pass"
+      },
+      "finalStatus": "OPEN_IN_FINAL_P6",
+      "preventability": "PREVENTABLE_BY_SHARED_PRIMITIVE",
+      "truePositiveAssessment": "LIKELY_TRUE_POSITIVE_BUT_DOM_TARGET_NOT_PROVEN"
+    },
+    {
+      "findingId": "P6-CUSTOMER-COPY-D2807D85",
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "severity": "HIGH",
+      "repairScope": "CUSTOMER_CODE",
+      "capabilityId": null,
+      "role": "ROLE_002_053E91",
+      "roleDisplayName": "客户租赁申请",
+      "context": "BPCTX-ROLE-ROLE_002_053E91",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "domTarget": null,
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n客户租赁申请\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\n",
+      "sourceHint": "docker-compose.yml:62 defaults VITE_APP_LOCALE to en-US; frontend/src/locales/index.ts:16-20 defaults to en-US; DashboardView.vue:49,55,144 renders dashboard strings/metric labels",
+      "componentHint": "DashboardView + locale selection + dashboard label helper",
+      "sourceOwner": "P4/runtime locale propagation plus dashboard/localization primitive",
+      "family": "CUSTOMER_COPY_GENERIC_TEMPLATE",
+      "P6Evidence": {
+        "actual": {
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户租赁申请\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\n"
+        },
+        "expected": "zh-CN",
+        "geometry": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        },
+        "geometryDebug": {
+          "windowInnerWidth": null,
+          "documentElementClientWidth": 390,
+          "documentElementScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "overflowAmount": 16,
+          "devicePixelRatio": null,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "p7Round1Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-001",
+        "repairClass": "CUSTOMER_COPY_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "non-functional patch rejected before build/browser replay"
+      },
+      "p7Round2Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-001",
+        "repairClass": "CUSTOMER_COPY_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "non-functional patch rejected before build/browser replay"
+      },
+      "finalStatus": "OPEN_IN_FINAL_P6",
+      "preventability": "PREVENTABLE_BY_P4_COMPOSITION",
+      "truePositiveAssessment": "TRUE_POSITIVE"
+    },
+    {
+      "findingId": "P6-CUSTOMER-COPY-E902EDDC",
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "severity": "HIGH",
+      "repairScope": "CUSTOMER_CODE",
+      "capabilityId": null,
+      "role": "ROLE_003_DEAE1A",
+      "roleDisplayName": "客户资料",
+      "context": "BPCTX-ROLE-ROLE_003_DEAE1A",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "domTarget": null,
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n客户资料\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc",
+      "sourceHint": "docker-compose.yml:62 defaults VITE_APP_LOCALE to en-US; frontend/src/locales/index.ts:16-20 defaults to en-US; DashboardView.vue:49,55,144 renders dashboard strings/metric labels",
+      "componentHint": "DashboardView + locale selection + dashboard label helper",
+      "sourceOwner": "P4/runtime locale propagation plus dashboard/localization primitive",
+      "family": "CUSTOMER_COPY_GENERIC_TEMPLATE",
+      "P6Evidence": {
+        "actual": {
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户资料\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+        },
+        "expected": "zh-CN",
+        "geometry": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        },
+        "geometryDebug": {
+          "windowInnerWidth": null,
+          "documentElementClientWidth": 390,
+          "documentElementScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "overflowAmount": 16,
+          "devicePixelRatio": null,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "p7Round1Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-001",
+        "repairClass": "CUSTOMER_COPY_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "non-functional patch rejected before build/browser replay"
+      },
+      "p7Round2Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-001",
+        "repairClass": "CUSTOMER_COPY_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "non-functional patch rejected before build/browser replay"
+      },
+      "finalStatus": "OPEN_IN_FINAL_P6",
+      "preventability": "PREVENTABLE_BY_P4_COMPOSITION",
+      "truePositiveAssessment": "TRUE_POSITIVE"
+    },
+    {
+      "findingId": "P6-CUSTOMER-COPY-15099C48",
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "severity": "HIGH",
+      "repairScope": "CUSTOMER_CODE",
+      "capabilityId": null,
+      "role": "ROLE_004_247C9E",
+      "roleDisplayName": "用户角色",
+      "context": "BPCTX-ROLE-ROLE_004_247C9E",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "domTarget": null,
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n用户角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc",
+      "sourceHint": "docker-compose.yml:62 defaults VITE_APP_LOCALE to en-US; frontend/src/locales/index.ts:16-20 defaults to en-US; DashboardView.vue:49,55,144 renders dashboard strings/metric labels",
+      "componentHint": "DashboardView + locale selection + dashboard label helper",
+      "sourceOwner": "P4/runtime locale propagation plus dashboard/localization primitive",
+      "family": "CUSTOMER_COPY_GENERIC_TEMPLATE",
+      "P6Evidence": {
+        "actual": {
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n用户角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+        },
+        "expected": "zh-CN",
+        "geometry": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        },
+        "geometryDebug": {
+          "windowInnerWidth": null,
+          "documentElementClientWidth": 390,
+          "documentElementScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "overflowAmount": 16,
+          "devicePixelRatio": null,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "p7Round1Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-001",
+        "repairClass": "CUSTOMER_COPY_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "non-functional patch rejected before build/browser replay"
+      },
+      "p7Round2Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-001",
+        "repairClass": "CUSTOMER_COPY_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "non-functional patch rejected before build/browser replay"
+      },
+      "finalStatus": "OPEN_IN_FINAL_P6",
+      "preventability": "PREVENTABLE_BY_P4_COMPOSITION",
+      "truePositiveAssessment": "TRUE_POSITIVE"
+    },
+    {
+      "findingId": "P6-CUSTOMER-COPY-F4725540",
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "severity": "HIGH",
+      "repairScope": "CUSTOMER_CODE",
+      "capabilityId": null,
+      "role": "ROLE_006_6FC2C5",
+      "roleDisplayName": "1. 客户",
+      "context": "BPCTX-ROLE-ROLE_006_6FC2C5",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "domTarget": null,
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n1. 客户\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nA",
+      "sourceHint": "docker-compose.yml:62 defaults VITE_APP_LOCALE to en-US; frontend/src/locales/index.ts:16-20 defaults to en-US; DashboardView.vue:49,55,144 renders dashboard strings/metric labels",
+      "componentHint": "DashboardView + locale selection + dashboard label helper",
+      "sourceOwner": "P4/runtime locale propagation plus dashboard/localization primitive",
+      "family": "CUSTOMER_COPY_GENERIC_TEMPLATE",
+      "P6Evidence": {
+        "actual": {
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n1. 客户\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nA"
+        },
+        "expected": "zh-CN",
+        "geometry": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        },
+        "geometryDebug": {
+          "windowInnerWidth": null,
+          "documentElementClientWidth": 390,
+          "documentElementScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "overflowAmount": 16,
+          "devicePixelRatio": null,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "p7Round1Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-001",
+        "repairClass": "CUSTOMER_COPY_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "non-functional patch rejected before build/browser replay"
+      },
+      "p7Round2Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-001",
+        "repairClass": "CUSTOMER_COPY_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "non-functional patch rejected before build/browser replay"
+      },
+      "finalStatus": "OPEN_IN_FINAL_P6",
+      "preventability": "PREVENTABLE_BY_P4_COMPOSITION",
+      "truePositiveAssessment": "TRUE_POSITIVE"
+    },
+    {
+      "findingId": "P6-CUSTOMER-COPY-D52E1090",
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "severity": "HIGH",
+      "repairScope": "CUSTOMER_CODE",
+      "capabilityId": null,
+      "role": "ROLE_007_503639",
+      "roleDisplayName": "2. 运营员工",
+      "context": "BPCTX-ROLE-ROLE_007_503639",
+      "route": "/admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "domTarget": null,
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n2. 运营员工\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n",
+      "sourceHint": "docker-compose.yml:62 defaults VITE_APP_LOCALE to en-US; frontend/src/locales/index.ts:16-20 defaults to en-US; DashboardView.vue:49,55,144 renders dashboard strings/metric labels",
+      "componentHint": "DashboardView + locale selection + dashboard label helper",
+      "sourceOwner": "P4/runtime locale propagation plus dashboard/localization primitive",
+      "family": "CUSTOMER_COPY_GENERIC_TEMPLATE",
+      "P6Evidence": {
+        "actual": {
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n2. 运营员工\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n"
+        },
+        "expected": "zh-CN",
+        "geometry": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        },
+        "geometryDebug": {
+          "windowInnerWidth": null,
+          "documentElementClientWidth": 390,
+          "documentElementScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "overflowAmount": 16,
+          "devicePixelRatio": null,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "p7Round1Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-001",
+        "repairClass": "CUSTOMER_COPY_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "non-functional patch rejected before build/browser replay"
+      },
+      "p7Round2Disposition": {
+        "planned": true,
+        "repairGroupId": "P6-RG-001",
+        "repairClass": "CUSTOMER_COPY_REPAIR",
+        "status": "ROLLED_BACK_INEFFECTIVE",
+        "keepDecision": "ROLLED_BACK_INEFFECTIVE",
+        "filesChanged": [],
+        "reason": "non-functional patch rejected before build/browser replay"
+      },
+      "finalStatus": "OPEN_IN_FINAL_P6",
+      "preventability": "PREVENTABLE_BY_P4_COMPOSITION",
+      "truePositiveAssessment": "TRUE_POSITIVE"
+    }
+  ],
+  "findingFamilyCounts": {
+    "RESPONSIVE_CONTAINER_OVERFLOW": 7,
+    "CUSTOMER_COPY_GENERIC_TEMPLATE": 5
+  },
+  "responsiveFindings": 7,
+  "uniqueResponsiveSourceRoots": 1,
+  "uniqueResponsiveComponentPatterns": 1,
+  "uniqueResponsiveRepairShapes": 1,
+  "customerCopyFindings": 5,
+  "uniqueCopySourceRoots": 1,
+  "uniqueCopyGenerationPatterns": 1,
+  "uniqueCopyRepairShapes": 1,
+  "responsiveClusters": [
+    {
+      "clusterId": "RESP-CLUSTER-01",
+      "findingIds": [
+        "P6-HORIZONTAL-OVERFLOW-74EDE6AB",
+        "P6-HORIZONTAL-OVERFLOW-83628222",
+        "P6-HORIZONTAL-OVERFLOW-1EB8B007",
+        "P6-HORIZONTAL-OVERFLOW-DCDA6202",
+        "P6-HORIZONTAL-OVERFLOW-8A78C534",
+        "P6-HORIZONTAL-OVERFLOW-B15A42EB",
+        "P6-HORIZONTAL-OVERFLOW-86A0D740"
+      ],
+      "routes": [
+        "/admin"
+      ],
+      "contexts": [
+        "BPCTX-ROLE-ROLE_001_8B5397",
+        "BPCTX-ROLE-ROLE_002_053E91",
+        "BPCTX-ROLE-ROLE_003_DEAE1A",
+        "BPCTX-ROLE-ROLE_004_247C9E",
+        "BPCTX-ROLE-ROLE_005_0B25BC",
+        "BPCTX-ROLE-ROLE_006_6FC2C5",
+        "BPCTX-ROLE-ROLE_007_503639"
+      ],
+      "viewports": [
+        {
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "sharedSourceRoot": "frontend/src/layouts/AdminLayout.vue + frontend/src/styles.css admin/dashboard layout rules",
+      "sharedComponentLayoutPrimitive": "Admin canvas with DashboardView metric/chart/tabs content using shared grid/dashboard CSS",
+      "exactCssLayoutCause": "Final P6 geometry reports document/body scrollWidth 406 against clientWidth 390 with main container width 390 and rightGutter 16 for every affected role. The generated CSS uses shared admin canvas/dashboard/tabs/grid rules; no finding-specific DOM target was captured, so the exact child remains unproven, but the identical overflow signature across roles points to one shared admin/dashboard container pattern rather than seven independent pages.",
+      "existingP7StrategyCoverage": "PARTIAL: P7 has RESPONSIVE_REPAIR and append-only CSS fallbacks in repair_agent.py, but not a proven source-root-aware primitive strategy for this rendered path.",
+      "repairability": "GENERIC_SHARED_COMPONENT_REPAIR or GENERIC_LAYOUT_PRIMITIVE_REPAIR after a DOM-target proof contract; not safe as blind global overflow clipping.",
+      "preventionOwner": "SHARED_UI_PRIMITIVE/P4",
+      "repairOwner": "P7 fallback after exact overflow target proof",
+      "genericityAssessment": "YES, domain-neutral admin/dashboard mobile layout behavior",
+      "estimatedFindingsSolvedByOneGenericFix": 7
+    }
+  ],
+  "copyClusters": [
+    {
+      "clusterId": "COPY-CLUSTER-01",
+      "findingIds": [
+        "P6-CUSTOMER-COPY-D2807D85",
+        "P6-CUSTOMER-COPY-E902EDDC",
+        "P6-CUSTOMER-COPY-15099C48",
+        "P6-CUSTOMER-COPY-F4725540",
+        "P6-CUSTOMER-COPY-D52E1090"
+      ],
+      "runtimeStrings": [
+        "Catalog by category",
+        "Catalog status mix",
+        "Current catalog records grouped by business category.",
+        "Dashboard",
+        "Equipment",
+        "Facility",
+        "Reusable overview, operations, personal workspace, and account-center dashboard composition.",
+        "Service",
+        "Total Catalog Items",
+        "Total Users"
+      ],
+      "sourceRoot": "frontend Docker locale build args + locale default + dashboard generated page/localization primitive",
+      "blueprintEvidence": {
+        "productLanguage": "zh-CN",
+        "primaryLanguage": "zh-CN",
+        "localizedRoleNamesSample": [
+          "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的",
+          "客户租赁申请",
+          "客户资料"
+        ]
+      },
+      "adapterEvidence": {
+        "status": "PASS",
+        "locale": "see adapter/product-plan.yaml and config/customer-locale.yaml"
+      },
+      "p4GenerationEvidence": [
+        "config/customer-locale.yaml primary=zh-CN",
+        "docker-compose.yml frontend build arg VITE_APP_LOCALE defaults to en-US",
+        "frontend/src/locales/index.ts normalizeLocale defaults missing value to en-US",
+        "frontend/src/locales/zh-CN.ts contains Chinese dashboard labels, but runtime renders en-US bundle"
+      ],
+      "firstDivergence": "P4_SOURCE_GENERATION/RUNTIME_COMPOSITION: locale intent is preserved in config but not propagated into the Docker/default runtime build; dynamic dashboard labels depend on active appLocale and generic dashboard fallback.",
+      "customerFacingImpact": "Admin dashboard required contexts display English/generic dashboard labels and descriptions inside a Chinese customer system.",
+      "preventionOwner": "P4 + LOCALIZATION_PRIMITIVE",
+      "repairOwner": "P7 only for residual single-label leaks with authoritative replacement evidence",
+      "genericityAssessment": "YES, applies to any non-English generated customer system",
+      "estimatedFindingsSolvedByOneGenericFix": 5
+    }
+  ],
+  "blueprintToCopyTrace": {
+    "localizedCapabilityName": "PARTIAL: role/capability names are Chinese in Blueprint/P4 evidence; dashboard generic title intent is not exact domain copy.",
+    "localizedMetricLabel": "AVAILABLE_IN_ZH_CN_LOCALE for standard metrics such as totalUsers/openTasks; not propagated because runtime selects en-US.",
+    "localizedDashboardIntent": "GENERIC_SEMANTIC_INTENT plus zh-CN locale strings; runtime renders en-US dashboard title/description.",
+    "localizedNavigationPageTitle": "AVAILABLE for role/display names and app identity; visible samples show Chinese app/role text beside English dashboard block.",
+    "classificationByFinding": {
+      "P6-CUSTOMER-COPY-D2807D85": "BLUEPRINT_HAS_SEMANTIC_SOURCE_FOR_COPY",
+      "P6-CUSTOMER-COPY-E902EDDC": "BLUEPRINT_HAS_SEMANTIC_SOURCE_FOR_COPY",
+      "P6-CUSTOMER-COPY-15099C48": "BLUEPRINT_HAS_SEMANTIC_SOURCE_FOR_COPY",
+      "P6-CUSTOMER-COPY-F4725540": "BLUEPRINT_HAS_SEMANTIC_SOURCE_FOR_COPY",
+      "P6-CUSTOMER-COPY-D52E1090": "BLUEPRINT_HAS_SEMANTIC_SOURCE_FOR_COPY"
+    }
+  },
+  "localizationSourceOfTruthAssessment": {
+    "preferred": "Blueprint localized semantic labels plus generated localization catalog selected by P4 runtime configuration",
+    "avoid": [
+      "P4 generic English defaults as runtime default for zh-CN systems",
+      "P7 free-form generated replacement text"
+    ]
+  },
+  "responsiveSourceOfTruthAssessment": {
+    "preferred": "Reusable UI primitive/template and P4 page composition",
+    "p7Role": "bounded residual repair after exact DOM/viewport proof"
+  },
+  "p7Coverage": {
+    "responsive": {
+      "exists": "PARTIAL/YES",
+      "strategy": "RESPONSIVE_REPAIR + repair_responsive append-only CSS fallback",
+      "selected": true,
+      "sourcePatchOccurred": "attempted then rolled back; final filesChanged empty",
+      "buildPassed": true,
+      "exactReplayPassed": false,
+      "kept": false
+    },
+    "copy": {
+      "exists": "PARTIAL/NO_FOR_CURRENT_DOMAIN",
+      "strategy": "CUSTOMER_COPY_REPAIR exists but hard-coded replacements are WrongTerm->宠物 and Generic Customer->Pet Owner",
+      "selected": true,
+      "sourcePatchOccurred": false,
+      "buildPassed": false,
+      "exactReplayPassed": false,
+      "kept": false
+    }
+  },
+  "recommendedNextAction": "A. BOUNDED_P4_RESPONSIVE_AND_LOCALIZATION_PREVENTION_HARDENING",
+  "recommendedChanges": [
+    {
+      "owner": "P4/LOCALIZATION_PRIMITIVE",
+      "abstraction": "Propagate productPlan/customer-locale primary language into generated frontend Docker/default runtime and ensure dashboard metric labels resolve through generated locale catalog.",
+      "expectedFindingsAddressed": 5,
+      "genericFixtureRequired": "non-English generated customer fixture where Docker/default runtime must render supplied locale without manual env override",
+      "domainSpecificLogicAllowed": false,
+      "cost": "SMALL_TO_MEDIUM",
+      "regressionRisk": "MEDIUM",
+      "crossDomainBenefit": "HIGH"
+    },
+    {
+      "owner": "SHARED_UI_PRIMITIVE/P4",
+      "abstraction": "Generate/admin dashboard mobile layout with a proved no-horizontal-overflow primitive; require exact overflow target evidence before fallback repairs.",
+      "expectedFindingsAddressed": 7,
+      "genericFixtureRequired": "domain-neutral admin dashboard fixture at 390x844 with metric grid/tabs/charts and vertical content",
+      "domainSpecificLogicAllowed": false,
+      "cost": "MEDIUM",
+      "regressionRisk": "MEDIUM",
+      "crossDomainBenefit": "HIGH"
+    }
+  ],
+  "explicitNonGoals": [
+    "Do not run P7 round 3",
+    "Do not invoke P8",
+    "Do not patch generated customer source manually",
+    "Do not add benchmark nouns",
+    "Do not weaken P6 hard gates globally",
+    "Do not use LLM free-writing for localization repair"
+  ],
+  "postHardeningAcceptancePlan": "After one bounded generic hardening, run one fresh frozen Stage 4 acceptance rerun from raw requirements through P8 eligibility gates.",
+  "stopRule": "If the bounded hardening does not materially reduce the two generic clusters, reassess architecture/policy instead of continuing patch iterations.",
+  "primaryArchitectureAssessment": "ARCHITECTURE_WORKING_WITH_BOUNDED_QUALITY_GAPS",
+  "currentAcceptanceFindingsShouldBlockDelivery": "YES",
+  "confidence": "HIGH",
+  "exactLines": {
+    "Responsive Prevention Owner": "SHARED_UI_PRIMITIVE",
+    "Responsive Residual Repair Owner": "P7",
+    "Customer-Copy Prevention Owner": "MULTIPLE",
+    "Customer-Copy Residual Repair Owner": "P7",
+    "Systemic Defect Families": 2,
+    "Sporadic Defect Families": 0,
+    "Generic Hardening Justified": "YES",
+    "Patch-Hell Risk Of Recommended Action": "LOW",
+    "One Bounded Hardening Then Fresh Stage 4 Rerun": "YES",
+    "Primary Architecture Assessment": "ARCHITECTURE_WORKING_WITH_BOUNDED_QUALITY_GAPS",
+    "Current Acceptance Findings Should Block Delivery": "YES",
+    "Recommended Next Action": "A",
+    "Confidence": "HIGH"
+  },
+  "hardDiagnosticGateAnswers": {
+    "1_exact12FinalFindings": "Recorded in findingInventory with 7 P6-HORIZONTAL-OVERFLOW findings and 5 P6-CUSTOMER-COPY findings.",
+    "2_allTruePositives": "The 5 copy findings are true positives. The 7 responsive findings are likely true positives by scrollWidth geometry, but P6 did not capture an overflowing DOM target; treat as likely/systemic, not individually root-proven.",
+    "3_uniqueResponsiveSourceRoots": 1,
+    "4_uniqueCopySourceRoots": 1,
+    "5_responsiveSharedComponents": "YES, all seven share /admin, 390x844, 406 vs 390 geometry, and admin/dashboard shell source roots.",
+    "6_copySharedDashboardLocalization": "YES, all five render the same English dashboard block from locale/runtime/dashboard primitives.",
+    "7_p7AttemptedResponsive": "YES, P6-RG-002 in both rounds.",
+    "8_p7AttemptedCopy": "YES, P6-RG-001 in both rounds.",
+    "9_whyKeepFailed": "Copy produced no functional source change and was rejected before build/browser replay. Responsive built but exact target validation failed/stale browser asset identity was detected; overflow metrics stayed unchanged.",
+    "10_ifNotAttempted": "Not applicable; both groups were attempted.",
+    "11_p7HasResponsiveStrategy": "PARTIAL/YES nominally: RESPONSIVE_REPAIR registry and repair_responsive exist, but the concrete strategy is fixture/selector fallback oriented.",
+    "12_p7HasCopyStrategy": "PARTIAL/NO for this domain: CUSTOMER_COPY_REPAIR exists, but implementation only replaces WrongTerm/Generic Customer with pet-clinic strings and cannot derive current-run Chinese text.",
+    "13_thirdRoundExistingStrategies": "NO. Round 1 and 2 repeated ineffective outcomes; no evidence suggests an existing third attempt would find a new source root.",
+    "14_maxRepairRoundsLimiting": "NO, not primarily; strategy/source-root mismatch is limiting.",
+    "15_oneResponsivePrimitiveFix": "YES, likely addresses all 7 after exact DOM target proof.",
+    "16_oneLocalizationDashboardFix": "YES, likely addresses all 5.",
+    "17_blueprintSufficientChineseEvidence": "YES for product language and many Chinese role/capability labels; exact dashboard metric labels exist in zh-CN locale, but runtime does not select them.",
+    "18_firstEnglishAppearance": "The English strings exist in en-US locale and become runtime-visible when VITE_APP_LOCALE is missing/defaulted to en-US during Docker build.",
+    "19_copyPreventionP4Better": "YES, P4 should propagate primary locale into generated runtime defaults and dashboard/localization source of truth.",
+    "20_responsivePreventionP4Better": "YES, shared UI primitives/P4 page composition should be responsive by construction; P7 is fallback.",
+    "21_benchmarkSpecificFindings": "NO for the current findings; they are generic admin/dashboard/locale issues. P7 copy implementation itself contains pet-clinic-specific replacements, which is a separate strategy-quality concern.",
+    "22_genericFixesNeeded": 2,
+    "23_crossDomainBenefit": "YES, both fixes benefit any generated admin/dashboard and non-English customer.",
+    "24_domainNounsRequired": "NO.",
+    "25_syntheticProofPossible": "YES: a generic non-English fixture and a generic narrow admin dashboard overflow fixture.",
+    "26_appropriateP7Defects": "PARTIAL: good for residual bounded repairs, but systemic prevention belongs earlier.",
+    "27_generationQualityDefects": "YES, especially locale propagation; responsive likely shared UI generation quality.",
+    "28_architectureWorks": "YES, with bounded quality gaps; RAW→P6/P7 flow works and exposes defects truthfully.",
+    "29_acceptanceShouldBlockP8": "YES, at least copy findings should block customer delivery; responsive should continue blocking unless P6 proves scrollbar-only false positive.",
+    "30_bestNextAction": "A. BOUNDED_P4_RESPONSIVE_AND_LOCALIZATION_PREVENTION_HARDENING"
+  }
+}

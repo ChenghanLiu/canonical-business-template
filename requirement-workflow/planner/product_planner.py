@@ -80,6 +80,8 @@ def write_artifacts(output_dir, artifacts, result, client, model, decisions):
     output_dir.mkdir(parents=True, exist_ok=True)
     write_yaml(output_dir / "product-plan.yaml", artifacts.get("productPlan", {}))
     write_yaml(output_dir / "customer-build-spec.yaml", artifacts.get("customerBuildSpec", {}))
+    write_yaml(output_dir / "requirement-traceability.yaml", artifacts.get("customerBuildSpec", {}).get("traceabilityContract", {}))
+    write_yaml(output_dir / "implementation-obligations.yaml", {"schemaVersion": 1, "obligations": artifacts.get("customerBuildSpec", {}).get("implementationObligations", [])})
     write_yaml(output_dir / "planning-result.yaml", result)
     write_yaml(output_dir / "metadata.yaml", {"workflowVersion": WORKFLOW_VERSION, "plannerVersion": PLANNER_VERSION, "modelClient": client.name, "modelIdentifier": model or os.environ.get("CANONICAL_PRODUCT_PLANNER_MODEL") if client.name == "openai-compatible" else client.name, "repairAttempts": result["repairAttempts"], "decisionsApplied": bool(decisions)})
     (output_dir / "planning-summary.md").write_text("# Product Planner V1.1 Summary\n\n- status: `%s`\n- locale: `%s`\n- nextPhaseAllowed: `%s`\n" % (result["status"], result["locale"], result["nextPhaseAllowed"]), encoding="utf-8")

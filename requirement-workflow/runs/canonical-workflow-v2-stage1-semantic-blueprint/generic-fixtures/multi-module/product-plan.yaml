@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "productIdentity": {
+    "name": "Service Desk",
+    "shortName": "Service Desk",
+    "positioning": "Service Desk",
+    "taglineDirection": "Blueprint-driven operational product."
+  },
+  "locale": {
+    "primary": "en-US",
+    "customerVisibleLanguages": [
+      "en-US"
+    ],
+    "elementPlusLocale": "en-US",
+    "statusLabelsRequired": true,
+    "dateNumberCurrencyFormatting": "locale-aware"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-69529C",
+      "label": "Request Intake",
+      "intent": "/request_intake",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-69529C",
+      "label": "Approval Flow",
+      "intent": "/approval_flow",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-69529C",
+      "label": "Reporting",
+      "intent": "/reporting",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-69529C",
+      "label": "Notifications",
+      "intent": "/notifications",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "roleLandingPages": [
+    {
+      "role": "ROLE-001-69529C",
+      "landingType": "OPERATIONAL",
+      "route": "/request_intake"
+    },
+    {
+      "role": "ROLE-002-4994C6",
+      "landingType": "OPERATIONAL",
+      "route": "/"
+    }
+  ],
+  "mediaPlan": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-69529C",
+        "required": false
+      },
+      {
+        "roleId": "ROLE-002-4994C6",
+        "required": false
+      }
+    ]
+  },
+  "analyticsPlan": [
+    {
+      "id": "BLUEPRINT-METRIC-003",
+      "capabilityId": "CAP-003-C9E579",
+      "title": "Reporting"
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

@@ -81,11 +81,23 @@ def write_fixture(root, browser_evidence):
     return project, evidence_path
 
 
-def run_fixture(browser_evidence):
+def blueprint_fixture():
+    return {
+        "blueprintVersion": "1",
+        "product": {"name": "Fixture", "language": "en-US"},
+        "roles": [{"roleId": "ROLE-A", "name": "Operator", "capabilities": ["CAP-1"]}],
+        "entities": [{"entityId": "ENT-1", "name": "Thing", "fields": [{"name": "Name"}], "relationships": []}],
+        "workflows": [{"workflowId": "WF-1", "name": "Flow", "actors": ["ROLE-A"], "states": ["NEW"], "transitions": [], "relatedEntities": ["ENT-1"], "relatedCapabilities": ["CAP-1"]}],
+        "capabilities": [{"capabilityId": "CAP-1", "name": "Thing management", "required": True, "entities": ["ENT-1"], "workflows": ["WF-1"], "roles": ["ROLE-A"]}],
+        "navigation": [{"roleId": "ROLE-A", "entries": [{"navId": "NAV-1", "label": "Thing", "routeExpectation": "/things"}]}],
+    }
+
+
+def run_fixture(browser_evidence, blueprint=None):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         project, evidence_path = write_fixture(root, browser_evidence)
-        args = agent.build_parser().parse_args([
+        argv = [
             "--project", str(project),
             "--p1-dir", str(root / "p1"),
             "--p2-dir", str(root / "p2"),
@@ -98,7 +110,15 @@ def run_fixture(browser_evidence):
             "--output-dir", str(root / "p6"),
             "--docker-timeout-seconds", "1",
             "--skip-runtime-probes",
-        ])
+        ]
+        if blueprint:
+            blueprint_path = root / "blueprint.json"
+            blueprint_path.write_text(json.dumps(blueprint, ensure_ascii=False), encoding="utf-8")
+            (root / "p4" / "role-materialization-evidence.yaml").write_text(json.dumps({"roles": [
+                {"p1RoleId": "ROLE-A", "runtimeRoleId": "ROLE_A", "displayName": "Operator", "workspace": "operations", "landingRoute": "/operator", "demoAccount": {"username": "operator1", "password": "user123", "enabled": True, "displayName": "Operator", "role": "ROLE_A"}}
+            ]}, ensure_ascii=False), encoding="utf-8")
+            argv.extend(["--validation-mode", "SEMANTIC_BLUEPRINT_V1", "--blueprint", str(blueprint_path)])
+        args = agent.build_parser().parse_args(argv)
         result, handoff = agent.run(args)
         return result, handoff
 
@@ -225,6 +245,28 @@ class P6VisualQaAgentTests(unittest.TestCase):
             agent.chrome_binary = original
         self.assertEqual("BROWSER_UNAVAILABLE", result["status"])
         self.assertEqual("executableDiscovery", result["timeoutStage"])
+
+    def test_generic_runtime_language_p6_fixture(self):
+        result, _ = run_fixture(evidence(
+            page("/login", "ANONYMOUS", visibleText="Fixture Login Account Access"),
+            page("/operator", "ROLE_A", visibleText="Fixture Operator Dashboard Workflow")
+        ), blueprint_fixture())
+        self.assertEqual(0, result["metrics"]["blueprintLanguageFindings"])
+        self.assertEqual("en-US", result["metrics"]["blueprintRuntimeLanguage"])
+
+    def test_generic_required_context_failure_p6_fixture(self):
+        result, _ = run_fixture(evidence(page("/login", "ANONYMOUS", visibleText="Fixture Login")), blueprint_fixture())
+        self.assertGreater(result["metrics"]["blueprintFailedRequiredContexts"], 0)
+        self.assertTrue(any(f["requirementLevel"] == "REQUIRED" for f in result["findings"]))
+
+    def test_generic_optional_context_failure_p6_fixture(self):
+        result, _ = run_fixture(evidence(
+            page("/login", "ANONYMOUS", visibleText="Fixture Login"),
+            page("/operator", "ROLE_A", visibleText="Fixture Operator")
+        ), blueprint_fixture())
+        self.assertEqual(0, result["metrics"]["blueprintFailedRequiredContexts"])
+        self.assertEqual(1, result["metrics"]["blueprintFailedOptionalContexts"])
+        self.assertFalse(any(f["requirementLevel"] == "OPTIONAL" for f in result["findings"]))
 
     def test_v11_browser_lifecycle_prefers_explicit_env_binary(self):
         original = os.environ.get("P6_CHROME_BINARY")

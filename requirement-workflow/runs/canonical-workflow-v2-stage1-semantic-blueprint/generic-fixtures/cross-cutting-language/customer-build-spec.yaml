@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "sources": {
+    "businessBlueprint": "business-blueprint.yaml",
+    "adapterResult": "adapter-result.yaml"
+  },
+  "modules": [
+    {
+      "id": "CATALOG",
+      "status": "ENABLED"
+    },
+    {
+      "id": "DATA_TABLE",
+      "status": "ENABLED"
+    },
+    {
+      "id": "FORM",
+      "status": "ENABLED"
+    },
+    {
+      "id": "IDENTITY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "TASK",
+      "status": "ENABLED"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ROLE-001-A74F16",
+      "name": "Reviewer",
+      "capabilities": [
+        "CAP-001-F79655",
+        "CAP-002-A74F16",
+        "CAP-003-BF49F8"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "path": "/internal_review_tool",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-A74F16"
+      ]
+    },
+    {
+      "path": "/reviewer",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-A74F16"
+      ]
+    },
+    {
+      "path": "/case_workflow",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-A74F16"
+      ]
+    }
+  ],
+  "supportingEntities": [
+    {
+      "entityId": "ENT-001-F79655",
+      "name": "Internal_Review_Tool",
+      "fields": [
+        {
+          "fieldId": "DET-003-BA1F5A",
+          "name": "Primary language: fr-FR.",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-F79655"
+        ],
+        "sourceRequirementRefs": [
+          "DET-003-BA1F5A"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-002-A74F16",
+      "name": "Reviewer",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-A74F16"
+        ],
+        "sourceRequirementRefs": [
+          "DET-006-B6564D",
+          "DET-007-655F80"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-003-BF49F8",
+      "name": "Case_Workflow",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "pending"
+        ],
+        "initialState": "pending",
+        "terminalStates": [
+          "pending"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-BF49F8"
+        ],
+        "sourceRequirementRefs": [
+          "DET-010-20C010",
+          "DET-011-F3C54B"
+        ]
+      }
+    }
+  ],
+  "domainExtensions": [
+    {
+      "id": "ENT-001-F79655",
+      "name": "Internal_Review_Tool",
+      "fields": [
+        {
+          "fieldId": "DET-003-BA1F5A",
+          "name": "Primary language: fr-FR.",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-F79655"
+        ],
+        "sourceRequirementRefs": [
+          "DET-003-BA1F5A"
+        ]
+      }
+    },
+    {
+      "id": "ENT-002-A74F16",
+      "name": "Reviewer",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-A74F16"
+        ],
+        "sourceRequirementRefs": [
+          "DET-006-B6564D",
+          "DET-007-655F80"
+        ]
+      }
+    },
+    {
+      "id": "ENT-003-BF49F8",
+      "name": "Case_Workflow",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "pending"
+        ],
+        "initialState": "pending",
+        "terminalStates": [
+          "pending"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-BF49F8"
+        ],
+        "sourceRequirementRefs": [
+          "DET-010-20C010",
+          "DET-011-F3C54B"
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "WF-001-A74F16",
+      "name": "Reviewer workflow",
+      "actors": [
+        "ROLE-001-A74F16"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "view case list",
+          "to": "completed",
+          "actor": "ROLE-001-A74F16",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "approve case",
+          "to": "completed",
+          "actor": "ROLE-001-A74F16",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-002-A74F16"
+      ],
+      "relatedCapabilities": [
+        "CAP-002-A74F16"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-A74F16"
+        ],
+        "sourceRequirementRefs": [
+          "DET-006-B6564D",
+          "DET-007-655F80"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-002-BF49F8",
+      "name": "Case Workflow workflow",
+      "actors": [
+        "ROLE-001-A74F16"
+      ],
+      "states": [
+        "pending"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-003-BF49F8"
+      ],
+      "relatedCapabilities": [
+        "CAP-003-BF49F8"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-BF49F8"
+        ],
+        "sourceRequirementRefs": [
+          "DET-010-20C010",
+          "DET-011-F3C54B"
+        ]
+      }
+    }
+  ],
+  "terminology": [
+    {
+      "source": "CAP-001-F79655",
+      "preferred": "Internal Review Tool"
+    },
+    {
+      "source": "CAP-002-A74F16",
+      "preferred": "Reviewer"
+    },
+    {
+      "source": "CAP-003-BF49F8",
+      "preferred": "Case Workflow"
+    }
+  ],
+  "uiDna": {
+    "preset": "OPERATIONAL",
+    "source": "BLUEPRINT"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-A74F16",
+      "label": "Internal Review Tool",
+      "intent": "/internal_review_tool",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-A74F16",
+      "label": "Reviewer",
+      "intent": "/reviewer",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-A74F16",
+      "label": "Case Workflow",
+      "intent": "/case_workflow",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-A74F16",
+        "required": false
+      }
+    ]
+  },
+  "media": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "analytics": [],
+  "validationPlan": {
+    "expectedGates": [
+      "blueprint-capability-coverage",
+      "role-surfaces",
+      "runtime-smoke"
+    ]
+  },
+  "delivery": {
+    "manifest": "delivery-manifest.yaml",
+    "mode": "DEMO"
+  },
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "roles": [
+    {
+      "id": "ROLE-001-AA3E7C",
+      "name": "系统包含四种角色：宠物主人、兽医、前台、系统管理员。",
+      "capabilities": [
+        {
+          "capability": "CAP-001-D222B8",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [
+        {
+          "navId": "NAV-001-D222B8",
+          "label": "宠康家宠物医院预约与就诊管理系统",
+          "targetPage": "PAGE-001-D222B8",
+          "routeExpectation": "/page-001"
+        }
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-D222B8"
+        ],
+        "sourceRequirementRefs": []
+      }
+    },
+    {
+      "id": "ROLE-002-684B10",
+      "name": "宠物档案是这个系统的重要客户领域数据。宠物主人可以创建多个宠物。其他普通客户不能看到。预约必须关联一个属于当前宠物主人的宠物。",
+      "capabilities": [
+        {
+          "capability": "CAP-001-D222B8",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-D222B8"
+        ],
+        "sourceRequirementRefs": []
+      }
+    },
+    {
+      "id": "ROLE-003-0F77B0",
+      "name": "宠物主人可以提交反馈。前台或管理员可以处理/回复。",
+      "capabilities": [
+        {
+          "capability": "CAP-001-D222B8",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-D222B8"
+        ],
+        "sourceRequirementRefs": []
+      }
+    },
+    {
+      "id": "ROLE-004-20EB95",
+      "name": "打开系统根地址时，未登录用户优先进入登录页面。登录后进入符合当前角色的首页/工作台。",
+      "capabilities": [
+        {
+          "capability": "CAP-001-D222B8",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-D222B8"
+        ],
+        "sourceRequirementRefs": []
+      }
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

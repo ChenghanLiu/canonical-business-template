@@ -1,0 +1,2561 @@
+{
+  "schemaVersion": 1,
+  "workflowVersion": "1",
+  "phase": "P4",
+  "entries": [
+    {
+      "operationId": "OP-001",
+      "type": "COPY_TEMPLATE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "canonical-template-source",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "/Users/liuchenghan/Desktop/cn-equipment-rental-generalization-v2",
+      "details": {
+        "copied": true
+      }
+    },
+    {
+      "operationId": "OP-002",
+      "type": "APPLY_PROJECT_IDENTITY",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "CUSTOMER_PRODUCT.md",
+      "details": {
+        "identity": {
+          "contractGap": false,
+          "productName": "系统名称",
+          "shortName": "系统名称",
+          "adminName": "系统名称 管理端",
+          "tagline": "系统名称",
+          "pageTitle": "系统名称"
+        },
+        "runtimeFilesModified": [
+          "frontend/src/appMeta.ts",
+          "frontend/src/locales/en-US.ts",
+          "frontend/src/locales/zh-CN.ts",
+          "frontend/index.html"
+        ]
+      }
+    },
+    {
+      "operationId": "OP-003",
+      "type": "APPLY_LOCALE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/customer-locale.yaml",
+      "details": {
+        "primary": "zh-CN",
+        "customerVisibleLanguages": [
+          "zh-CN"
+        ],
+        "elementPlusLocale": "zh-CN",
+        "statusLabelsRequired": true,
+        "dateNumberCurrencyFormatting": "locale-aware"
+      }
+    },
+    {
+      "operationId": "OP-004",
+      "type": "APPLY_TERMINOLOGY",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/terminology.yaml",
+      "details": {
+        "terms": [
+          {
+            "canonical": "CATALOG",
+            "customerTerm": "商品"
+          },
+          {
+            "canonical": "CATEGORY",
+            "customerTerm": "商品分类"
+          },
+          {
+            "canonical": "ORDER",
+            "customerTerm": "订单"
+          },
+          {
+            "canonical": "DASHBOARD",
+            "customerTerm": "统计看板"
+          },
+          {
+            "canonical": "IDENTITY",
+            "customerTerm": "用户中心"
+          },
+          {
+            "canonical": "MEDIA",
+            "customerTerm": "图片素材"
+          },
+          {
+            "canonical": "NOTIFICATION_IN_APP",
+            "customerTerm": "通知"
+          },
+          {
+            "canonical": "CONTENT",
+            "customerTerm": "公告"
+          },
+          {
+            "canonical": "Order",
+            "customerTerm": "Order"
+          },
+          {
+            "canonical": "Product",
+            "customerTerm": "Product"
+          },
+          {
+            "canonical": "Equipment",
+            "customerTerm": "Equipment"
+          },
+          {
+            "canonical": "User",
+            "customerTerm": "User"
+          },
+          {
+            "canonical": "ROLE",
+            "customerTerm": "角色管理"
+          },
+          {
+            "canonical": "公告",
+            "customerTerm": "公告"
+          },
+          {
+            "canonical": "通知",
+            "customerTerm": "通知"
+          },
+          {
+            "canonical": "客户",
+            "customerTerm": "客户"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-005",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-006",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-007",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-008",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-009",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-010",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-011",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-012",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-013",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-014",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-015",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-016",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-017",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-018",
+      "type": "CONFIGURE_MODULE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/modules.yaml",
+      "details": {
+        "modules": [
+          {
+            "id": "CATALOG",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CATEGORY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "CONTENT",
+            "status": "ENABLED"
+          },
+          {
+            "id": "DASHBOARD",
+            "status": "ENABLED"
+          },
+          {
+            "id": "FEEDBACK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "FORUM",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "IDENTITY",
+            "status": "ENABLED"
+          },
+          {
+            "id": "MEDIA",
+            "status": "ENABLED"
+          },
+          {
+            "id": "NOTIFICATION_IN_APP",
+            "status": "ENABLED"
+          },
+          {
+            "id": "ORDER",
+            "status": "ENABLED"
+          },
+          {
+            "id": "RESERVATION",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "REVIEW",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "TASK",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "id": "WALLET_DEMO",
+            "status": "ENABLED"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-019",
+      "type": "CONFIGURE_ROLE_CAPABILITY",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "role-capability-matrix.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/role-capabilities.yaml",
+      "details": {
+        "capabilityCount": 57
+      }
+    },
+    {
+      "operationId": "OP-020",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V9__catalog_item.sql",
+      "artifactKind": "migration",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/resources/db/migration/V9__catalog_item.sql"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "PARENT-CATALOG-ITEM",
+        "technicalName": "CatalogItem",
+        "artifactKind": "migration",
+        "writeMode": "CREATE",
+        "runtimeDialect": "MYSQL",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-021",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/CatalogItem.java",
+      "artifactKind": "backendModel",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/domain/CatalogItem.java"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "PARENT-CATALOG-ITEM",
+        "technicalName": "CatalogItem",
+        "artifactKind": "backendModel",
+        "writeMode": "CREATE",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-022",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/CatalogItemRepository.java",
+      "artifactKind": "repository",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/repository/CatalogItemRepository.java"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "PARENT-CATALOG-ITEM",
+        "technicalName": "CatalogItem",
+        "artifactKind": "repository",
+        "writeMode": "CREATE",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-023",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/CatalogItemService.java",
+      "artifactKind": "service",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/service/CatalogItemService.java"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "PARENT-CATALOG-ITEM",
+        "technicalName": "CatalogItem",
+        "artifactKind": "service",
+        "writeMode": "CREATE",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-024",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/CatalogItemAuthorization.java",
+      "artifactKind": "authorization",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/security/CatalogItemAuthorization.java"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "PARENT-CATALOG-ITEM",
+        "technicalName": "CatalogItem",
+        "artifactKind": "authorization",
+        "writeMode": "CREATE",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-025",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/CatalogItemController.java",
+      "artifactKind": "api",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/api/CatalogItemController.java"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "PARENT-CATALOG-ITEM",
+        "technicalName": "CatalogItem",
+        "artifactKind": "api",
+        "writeMode": "CREATE",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-026",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V10__catalog_item_seed.sql",
+      "artifactKind": "seedMigration",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/resources/db/migration/V10__catalog_item_seed.sql"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "PARENT-CATALOG-ITEM",
+        "technicalName": "CatalogItem",
+        "artifactKind": "seedMigration",
+        "writeMode": "CREATE",
+        "runtimeDialect": "MYSQL",
+        "validationState": "STATIC_VALIDATED",
+        "seedValidationState": "PASS",
+        "requiredRelations": []
+      }
+    },
+    {
+      "operationId": "OP-027",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/CatalogItemMaterializationTest.java",
+      "artifactKind": "test",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/test/java/customer/CatalogItemMaterializationTest.java"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "PARENT-CATALOG-ITEM",
+        "technicalName": "CatalogItem",
+        "artifactKind": "test",
+        "writeMode": "CREATE",
+        "validationState": "TESTED"
+      }
+    },
+    {
+      "operationId": "OP-028",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "layer": "DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V11__customer_requirements_catalog_item_detail.sql",
+      "artifactKind": "migration",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/resources/db/migration/V11__customer_requirements_catalog_item_detail.sql"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "EXT-REQ-INV-001",
+        "technicalName": "CustomerRequirementsCatalogItemDetail",
+        "artifactKind": "migration",
+        "writeMode": "CREATE",
+        "runtimeDialect": "MYSQL",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-029",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "layer": "BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/CustomerRequirementsCatalogItemDetail.java",
+      "artifactKind": "backendModel",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/domain/CustomerRequirementsCatalogItemDetail.java"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "EXT-REQ-INV-001",
+        "technicalName": "CustomerRequirementsCatalogItemDetail",
+        "artifactKind": "backendModel",
+        "writeMode": "CREATE",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-030",
+      "type": "MATERIALIZE_REPOSITORY",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "layer": "REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/CustomerRequirementsCatalogItemDetailRepository.java",
+      "artifactKind": "repository",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/repository/CustomerRequirementsCatalogItemDetailRepository.java"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "EXT-REQ-INV-001",
+        "technicalName": "CustomerRequirementsCatalogItemDetail",
+        "artifactKind": "repository",
+        "writeMode": "CREATE",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-031",
+      "type": "MATERIALIZE_SERVICE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "layer": "SERVICE",
+      "target": "backend/src/main/java/customer/service/CustomerRequirementsCatalogItemDetailService.java",
+      "artifactKind": "service",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/service/CustomerRequirementsCatalogItemDetailService.java"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "EXT-REQ-INV-001",
+        "technicalName": "CustomerRequirementsCatalogItemDetail",
+        "artifactKind": "service",
+        "writeMode": "CREATE",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-032",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "layer": "AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/CustomerRequirementsCatalogItemDetailAuthorization.java",
+      "artifactKind": "authorization",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/security/CustomerRequirementsCatalogItemDetailAuthorization.java"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "EXT-REQ-INV-001",
+        "technicalName": "CustomerRequirementsCatalogItemDetail",
+        "artifactKind": "authorization",
+        "writeMode": "CREATE",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-033",
+      "type": "MATERIALIZE_API",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "layer": "API",
+      "target": "backend/src/main/java/customer/api/CustomerRequirementsCatalogItemDetailController.java",
+      "artifactKind": "api",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/java/customer/api/CustomerRequirementsCatalogItemDetailController.java"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "EXT-REQ-INV-001",
+        "technicalName": "CustomerRequirementsCatalogItemDetail",
+        "artifactKind": "api",
+        "writeMode": "CREATE",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-034",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "layer": "FRONTEND_DETAIL",
+      "target": "frontend/src/customer/CustomerRequirementsCatalogItemDetailDetail.vue",
+      "artifactKind": "frontendDetail",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "frontend/src/customer/CustomerRequirementsCatalogItemDetailDetail.vue"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "EXT-REQ-INV-001",
+        "technicalName": "CustomerRequirementsCatalogItemDetail",
+        "artifactKind": "frontendDetail",
+        "writeMode": "CREATE",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-035",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "layer": "FRONTEND_FORM",
+      "target": "frontend/src/customer/CustomerRequirementsCatalogItemDetailForm.vue",
+      "artifactKind": "frontendForm",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "frontend/src/customer/CustomerRequirementsCatalogItemDetailForm.vue"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "EXT-REQ-INV-001",
+        "technicalName": "CustomerRequirementsCatalogItemDetail",
+        "artifactKind": "frontendForm",
+        "writeMode": "CREATE",
+        "validationState": "STATIC_VALIDATED"
+      }
+    },
+    {
+      "operationId": "OP-036",
+      "type": "INTEGRATE_PARENT_EXTENSION",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "layer": "PARENT_EXTENSION",
+      "target": "config/parent-extension-wiring.yaml",
+      "artifactKind": "parentExtension",
+      "writeMode": "APPEND_STRUCTURED",
+      "details": {
+        "runtimeFilesCreated": [
+          "config/parent-extension-wiring.yaml"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "EXT-REQ-INV-001",
+        "technicalName": "CustomerRequirementsCatalogItemDetail",
+        "artifactKind": "parentExtension",
+        "writeMode": "APPEND_STRUCTURED",
+        "validationState": "WRITTEN"
+      }
+    },
+    {
+      "operationId": "OP-037",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "layer": "DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V12__customer_requirements_catalog_item_detail_seed.sql",
+      "artifactKind": "seedMigration",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/resources/db/migration/V12__customer_requirements_catalog_item_detail_seed.sql"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "EXT-REQ-INV-001",
+        "technicalName": "CustomerRequirementsCatalogItemDetail",
+        "artifactKind": "seedMigration",
+        "writeMode": "CREATE",
+        "runtimeDialect": "MYSQL",
+        "validationState": "STATIC_VALIDATED",
+        "seedValidationState": "PASS",
+        "requiredRelations": [
+          {
+            "relationId": "customer_requirements_catalog_item_detail.catalog_item_id",
+            "childConceptId": "EXT-REQ-INV-001",
+            "childTable": "customer_requirements_catalog_item_detail",
+            "column": "catalog_item_id",
+            "childColumn": "catalog_item_id",
+            "source": "P4_SUPPORTING_ENTITY",
+            "parentConcept": "CatalogItem",
+            "parentConceptId": "PARENT-CATALOG-ITEM",
+            "parentTable": "catalog_item",
+            "parentRuntimeResource": "catalog_item",
+            "parentPersistenceVerified": true,
+            "parentSeedStrategy": "RESOLVED_GENERATED_PARENT_SEED",
+            "parentSeedKey": "catalog_item-demo",
+            "parentSeedVerified": true,
+            "resolvedValue": 1001,
+            "referenceKey": "catalog_item-demo",
+            "resolutionStatus": "RESOLVED_GENERATED_PARENT_SEED",
+            "usesMagicLiteral": false,
+            "unique": true
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-038",
+      "type": "MATERIALIZE_TESTS",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "layer": "TESTS",
+      "target": "backend/src/test/java/customer/CustomerRequirementsCatalogItemDetailMaterializationTest.java",
+      "artifactKind": "test",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/test/java/customer/CustomerRequirementsCatalogItemDetailMaterializationTest.java"
+        ],
+        "runtimeFilesModified": [],
+        "conceptId": "EXT-REQ-INV-001",
+        "technicalName": "CustomerRequirementsCatalogItemDetail",
+        "artifactKind": "test",
+        "writeMode": "CREATE",
+        "validationState": "TESTED"
+      }
+    },
+    {
+      "operationId": "OP-039",
+      "type": "MATERIALIZE_ROLE_IDENTITY",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "role-capability-matrix.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "layer": "ROLE_IDENTITY",
+      "target": "backend/src/main/resources/db/migration/V13__customer_role_identity.sql",
+      "artifactKind": "seedMigration",
+      "writeMode": "CREATE",
+      "details": {
+        "runtimeFilesCreated": [
+          "backend/src/main/resources/db/migration/V13__customer_role_identity.sql",
+          "config/role-materialization-evidence.yaml",
+          "frontend/src/config/generatedRolePolicy.ts"
+        ],
+        "runtimeFilesModified": [],
+        "validationState": "STATIC_VALIDATED",
+        "explicitRolesMaterialized": 1,
+        "explicitRuntimeRoleCoverage": 1.0,
+        "authEntryMaterialized": true
+      }
+    },
+    {
+      "operationId": "OP-040",
+      "type": "APPLY_UI_DNA",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/ui-dna.yaml",
+      "details": {
+        "preset": "SCIENTIFIC_INSTITUTIONAL",
+        "personality": [
+          "scientific",
+          "institutional"
+        ],
+        "palette": "SCIENTIFIC_BLUE",
+        "density": "medium",
+        "whitespace": "medium",
+        "radius": "medium",
+        "elevation": "subtle",
+        "navigationVariant": "STANDARD_HEADER",
+        "homepageArchetype": "INSTITUTIONAL",
+        "heroArchetype": "SPLIT_MEDIA",
+        "listingArchetype": "SEARCH_DIRECTORY",
+        "listingMediaRatio": "3 / 2",
+        "detailArchetype": "TECHNICAL_DETAIL",
+        "authArchetype": "MINIMAL",
+        "dashboardArchetypes": {
+          "ROLE": "OPERATIONAL"
+        },
+        "mediaIntensity": "MEDIUM",
+        "lowVisualVariationRisk": false
+      }
+    },
+    {
+      "operationId": "OP-041",
+      "type": "CONFIGURE_NAVIGATION",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/navigation.yaml",
+      "details": {
+        "routeCount": 6
+      }
+    },
+    {
+      "operationId": "OP-042",
+      "type": "CONFIGURE_ROLE_LANDING",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/role-landings.yaml",
+      "details": {
+        "roles": [
+          {
+            "id": "ROLE",
+            "p1RoleId": "P1ROLE-ITEM",
+            "displayName": "角色管理",
+            "persona": "customer",
+            "dataScope": "OWN",
+            "semanticCategory": "OPERATIONS_STAFF",
+            "landingRoute": "OPERATIONAL",
+            "landingType": "OPERATIONAL",
+            "capabilityIds": [
+              "CAP-FUNC-001",
+              "CAP-FUNC-002",
+              "CAP-FUNC-003",
+              "CAP-FUNC-004",
+              "CAP-FUNC-005",
+              "CAP-FUNC-006",
+              "CAP-FUNC-007",
+              "CAP-FUNC-008",
+              "CAP-FUNC-009",
+              "CAP-FUNC-010",
+              "CAP-FUNC-011",
+              "CAP-FUNC-012",
+              "CAP-FUNC-013",
+              "CAP-FUNC-014",
+              "CAP-FUNC-015",
+              "CAP-FUNC-016",
+              "CAP-FUNC-017",
+              "CAP-FUNC-018",
+              "CAP-FUNC-019",
+              "CAP-FUNC-020",
+              "CAP-FUNC-021",
+              "CAP-FUNC-022",
+              "CAP-FUNC-023",
+              "CAP-FUNC-024",
+              "CAP-FUNC-025",
+              "CAP-FUNC-026",
+              "CAP-FUNC-027",
+              "CAP-FUNC-028",
+              "CAP-FUNC-029",
+              "CAP-FUNC-030",
+              "CAP-FUNC-031",
+              "CAP-FUNC-032",
+              "CAP-FUNC-033",
+              "CAP-FUNC-034",
+              "CAP-FUNC-035",
+              "CAP-FUNC-036",
+              "CAP-FUNC-037",
+              "CAP-FUNC-038",
+              "CAP-FUNC-039",
+              "CAP-FUNC-040",
+              "CAP-FUNC-041",
+              "CAP-FUNC-042",
+              "CAP-FUNC-043",
+              "CAP-FUNC-044",
+              "CAP-FUNC-045",
+              "CAP-FUNC-046",
+              "CAP-FUNC-047",
+              "CAP-FUNC-048",
+              "CAP-FUNC-049",
+              "CAP-FUNC-050",
+              "CAP-FUNC-051",
+              "CAP-FUNC-052",
+              "CAP-FUNC-053",
+              "CAP-FUNC-054",
+              "CAP-FUNC-055",
+              "CAP-FUNC-056"
+            ],
+            "dataScopes": [
+              "OWN",
+              "SCOPED"
+            ],
+            "visibleSurfaceGroups": [
+              "Catalog Detail",
+              "Catalog Listing",
+              "Content Surface",
+              "Identity Surface",
+              "My Orders",
+              "Notification In App Surface",
+              "Order Management"
+            ],
+            "negativeCapabilityIds": [
+              "EXPLICITLY_PROHIBITED_CAPABILITY"
+            ],
+            "prohibitedSurfaceIntents": []
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-043",
+      "type": "CONFIGURE_ANALYTICS",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/analytics.yaml",
+      "details": {
+        "executiveDashboardRequired": false,
+        "kpis": [],
+        "charts": [],
+        "noFakeDatasets": true,
+        "hardcodedChartDatasets": 0
+      }
+    },
+    {
+      "operationId": "OP-044",
+      "type": "SEED_DEMO_DATA",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/demo-data.yaml",
+      "details": {
+        "entities": [
+          {
+            "entityType": "Order",
+            "targetCount": 6,
+            "variation": "status and category diversity"
+          },
+          {
+            "entityType": "Product",
+            "targetCount": 12,
+            "variation": "status and category diversity"
+          },
+          {
+            "entityType": "Equipment",
+            "targetCount": 6,
+            "variation": "status and category diversity"
+          },
+          {
+            "entityType": "User",
+            "targetCount": 6,
+            "variation": "status and category diversity"
+          }
+        ],
+        "accounts": [
+          {
+            "role": "ROLE",
+            "displayName": "角色管理",
+            "usernameConvention": "role1",
+            "intendedLanding": "ROLE"
+          }
+        ],
+        "analyticsHistoryRequired": false
+      }
+    },
+    {
+      "operationId": "OP-045",
+      "type": "ACQUIRE_DEMO_MEDIA",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "demo-assets/media",
+      "details": {
+        "generatedSyntheticImages": 0,
+        "mediaCount": 6
+      }
+    },
+    {
+      "operationId": "OP-046",
+      "type": "CONFIGURE_ENTRY_BEHAVIOR",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "config/entry.yaml",
+      "details": {
+        "rootBehavior": "LOGIN_FIRST",
+        "anonymousAccess": "LOGIN",
+        "postLogin": [
+          {
+            "role": "ROLE",
+            "landing": "OPERATIONAL"
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "OP-047",
+      "type": "UPDATE_CUSTOMER_DOCUMENTATION",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:19Z",
+      "finishedAt": "2026-08-28T03:26:19Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "README.md",
+      "details": {
+        "updated": "README.md"
+      }
+    },
+    {
+      "operationId": "OP-048",
+      "type": "BUILD_BACKEND",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:34Z",
+      "finishedAt": "2026-08-28T03:26:34Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "backend",
+      "details": {
+        "command": "mvn package",
+        "exitCode": 0,
+        "startedAt": "2026-08-28T03:26:19Z",
+        "finishedAt": "2026-08-28T03:26:34Z",
+        "stdoutTail": "[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ canonical-business-template ---\n[INFO] Copying 1 resource from src/main/resources to target/classes\n[INFO] Copying 13 resources from src/main/resources to target/classes\n[INFO] \n[INFO] --- compiler:3.13.0:compile (default-compile) @ canonical-business-template ---\n[INFO] Recompiling the module because of changed source code.\n[INFO] Compiling 42 source files with javac [debug parameters release 21] to target/classes\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ canonical-business-template ---\n[INFO] Copying 1 resource from src/test/resources to target/test-classes\n[INFO] \n[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ canonical-business-template ---\n[INFO] Recompiling the module because of changed dependency.\n[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/test-classes\n[INFO] \n[INFO] --- surefire:3.2.5:test (default-test) @ canonical-business-template ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running com.example.ops.model.TemplateIntegrationTest\n\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n\n :: Spring Boot ::                (v3.3.4)\n\n2026-08-27T23:26:24.733-04:00  INFO 42436 --- [canonical-business-template] [           main] c.e.ops.model.TemplateIntegrationTest    : Starting TemplateIntegrationTest using Java 25.0.2 with PID 42436 (started by liuchenghan in /Users/liuchenghan/Desktop/cn-equipment-rental-generalization-v2/backend)\n2026-08-27T23:26:24.736-04:00  INFO 42436 --- [canonical-business-template] [           main] c.e.ops.model.TemplateIntegrationTest    : The following 1 profile is active: \"test\"\n2026-08-27T23:26:25.261-04:00  INFO 42436 --- [canonical-business-template] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.\n2026-08-27T23:26:25.299-04:00  INFO 42436 --- [canonical-business-template] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 35 ms. Found 22 JPA repository interfaces.\n2026-08-27T23:26:25.651-04:00  INFO 42436 --- [canonical-business-template] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]\n2026-08-27T23:26:25.683-04:00  INFO 42436 --- [canonical-business-template] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final\n2026-08-27T23:26:25.699-04:00  INFO 42436 --- [canonical-business-template] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled\n2026-08-27T23:26:25.843-04:00  INFO 42436 --- [canonical-business-template] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer\n2026-08-27T23:26:25.856-04:00  INFO 42436 --- [canonical-business-template] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\n2026-08-27T23:26:25.940-04:00  INFO 42436 --- [canonical-business-template] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:ops_template user=SA\n2026-08-27T23:26:25.941-04:00  INFO 42436 --- [canonical-business-template] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\n2026-08-27T23:26:26.926-04:00  INFO 42436 --- [canonical-business-template] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)\n2026-08-27T23:26:27.000-04:00  INFO 42436 --- [canonical-business-template] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'\n2026-08-27T23:26:27.224-04:00  INFO 42436 --- [canonical-business-template] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.\n2026-08-27T23:26:28.194-04:00  INFO 42436 --- [canonical-business-template] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name templateUserDetailsService\n2026-08-27T23:26:28.471-04:00  INFO 42436 --- [canonical-business-template] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'\n2026-08-27T23:26:28.820-04:00  INFO 42436 --- [canonical-business-template] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''\n2026-08-27T23:26:28.820-04:00  INFO 42436 --- [canonical-business-template] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''\n2026-08-27T23:26:28.821-04:00  INFO 42436 --- [canonical-business-template] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms\n2026-08-27T23:26:28.868-04:00  INFO 42436 --- [canonical-business-template] [           main] c.e.ops.model.TemplateIntegrationTest    : Started TemplateIntegrationTest in 4.299 seconds (process running for 5.296)\n2026-08-27T23:26:30.208-04:00  WARN 42436 --- [canonical-business-template] [           main] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!\n\tFor a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))\n\tor Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.\n\n[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.140 s -- in com.example.ops.model.TemplateIntegrationTest\n[INFO] Running customer.CustomerRequirementsCatalogItemDetailMaterializationTest\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in customer.CustomerRequirementsCatalogItemDetailMaterializationTest\n[INFO] Running customer.CatalogItemMaterializationTest\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in customer.CatalogItemMaterializationTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] \n[INFO] --- jar:3.4.2:jar (default-jar) @ canonical-business-template ---\n[INFO] Building jar: /Users/liuchenghan/Desktop/cn-equipment-rental-generalization-v2/backend/target/canonical-business-template-0.1.0.jar\n[INFO] \n[INFO] --- spring-boot:3.3.4:repackage (repackage) @ canonical-business-template ---\n[INFO] Replacing main artifact /Users/liuchenghan/Desktop/cn-equipment-rental-generalization-v2/backend/target/canonical-business-template-0.1.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.\n[INFO] The original artifact has been renamed to /Users/liuchenghan/Desktop/cn-equipment-rental-generalization-v2/backend/target/canonical-business-template-0.1.0.jar.original\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  13.157 s\n[INFO] Finished at: 2026-08-27T23:26:34-04:00\n[INFO] ------------------------------------------------------------------------",
+        "stderrTail": "WARNING: A restricted method in java.lang.System has been called\nWARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/Users/liuchenghan/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.30/tomcat-embed-core-10.1.30.jar)\nWARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module\nWARNING: Restricted methods will be blocked in a future release unless native access is enabled\n\nOpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended\nWARNING: A Java agent has been loaded dynamically (/Users/liuchenghan/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)\nWARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning\nWARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information\nWARNING: Dynamic loading of agents will be disallowed by default in a future release",
+        "backendBuildVerified": true,
+        "status": "PASS"
+      }
+    },
+    {
+      "operationId": "OP-049",
+      "type": "BUILD_FRONTEND",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:26:43Z",
+      "finishedAt": "2026-08-28T03:26:43Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "frontend",
+      "details": {
+        "command": "npm run build",
+        "exitCode": 0,
+        "startedAt": "2026-08-28T03:26:37Z",
+        "finishedAt": "2026-08-28T03:26:43Z",
+        "stdoutTail": "\n> canonical-business-template-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.39 kB │ gzip:   0.28 kB\ndist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\ndist/assets/index-DoCP5tq9.js   1,410.62 kB │ gzip: 454.72 kB\n\n✓ built in 721ms",
+        "stderrTail": "[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+        "frontendBuildVerified": true,
+        "status": "PASS"
+      }
+    },
+    {
+      "operationId": "OP-050",
+      "type": "BUILD_DOCKER",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:27:04Z",
+      "finishedAt": "2026-08-28T03:27:04Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "docker",
+      "details": {
+        "command": "docker compose build",
+        "exitCode": 0,
+        "startedAt": "2026-08-28T03:26:43Z",
+        "finishedAt": "2026-08-28T03:27:04Z",
+        "stdoutTail": "#24 DONE 11.7s\n\n#26 [backend stage-1 2/7] WORKDIR /app\n#26 CACHED\n\n#27 [backend stage-1 3/7] COPY --from=build /workspace/backend/target/canonical-business-template-0.1.0.jar /app/app.jar\n#27 DONE 0.3s\n\n#25 [frontend build 6/6] RUN npm run build\n#25 ...\n\n#28 [backend stage-1 4/7] COPY config/demo-media.yaml /app/config/demo-media.yaml\n#28 DONE 0.0s\n\n#29 [backend stage-1 5/7] COPY config/ui-dna.yaml /app/config/ui-dna.yaml\n#29 DONE 0.0s\n\n#30 [backend stage-1 6/7] COPY demo-assets /app/demo-assets\n#30 DONE 0.0s\n\n#31 [backend stage-1 7/7] RUN mkdir -p /app/uploads /app/config /app/demo-assets\n#31 DONE 0.4s\n\n#25 [frontend build 6/6] RUN npm run build\n#25 ...\n\n#32 [backend] exporting to image\n#32 exporting layers\n#32 exporting layers 1.7s done\n#32 exporting manifest sha256:8a8b79145a58e0e303ebd23fbc441db0f1329c3863899daf879dc630c4eade2f done\n#32 exporting config sha256:41eec9144591c5cf3729bfe6b4ee22ea9e2256152ba8906627f0339cb92dd10f done\n#32 exporting attestation manifest sha256:8f84d486ae4527e400e49a991b03e922258c5163f8376b51373fec59c5f796ce done\n#32 exporting manifest list sha256:a8ca25acace03f6637f1729bd6b26541a852867440cda64ddfcc98b6eb46be31 done\n#32 naming to docker.io/library/canonical_business_template-backend:latest done\n#32 unpacking to docker.io/library/canonical_business_template-backend:latest\n#32 unpacking to docker.io/library/canonical_business_template-backend:latest 0.6s done\n#32 DONE 2.4s\n\n#25 [frontend build 6/6] RUN npm run build\n#25 14.37 vite v8.2.2 building client environment for production...\n#25 14.44 transforming...\n#25 15.71 ✓ 1751 modules transformed.\n#25 16.05 rendering chunks...\n#25 ...\n\n#33 [backend] resolving provenance for metadata file\n#33 DONE 0.1s\n\n#25 [frontend build 6/6] RUN npm run build\n#25 16.50 computing gzip size...\n#25 16.52 dist/index.html                     0.39 kB │ gzip:   0.28 kB\n#25 16.52 dist/assets/index-DiJrG9GF.css    386.34 kB │ gzip:  54.24 kB\n#25 16.52 dist/assets/index-bakmEQPu.js   1,410.64 kB │ gzip: 454.73 kB\n#25 16.52 \n#25 16.53 ✓ built in 2.16s\n#25 16.53 [plugin builtin:vite-reporter] \n#25 16.53 (!) Some chunks are larger than 500 kB after minification. Consider:\n#25 16.53 - Using dynamic import() to code-split the application\n#25 16.53 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n#25 16.53 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n#25 DONE 16.8s\n\n#34 [frontend stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#34 CACHED\n\n#35 [frontend stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#35 DONE 0.0s\n\n#36 [frontend] exporting to image\n#36 exporting layers 0.1s done\n#36 exporting manifest sha256:2f1ae2ea38fd5429d2cad7aa450a15d59f6ed14ea81a66e3069e447bb6e059f6 0.0s done\n#36 exporting config sha256:261bde58424020ee0c09dbbee831a893ad3cbdc14742ad35d676cc5e60ba8f1b done\n#36 exporting attestation manifest sha256:0d9ae44b090245bd4a89f23103d4bfbe8b6ee92baf4ac56bd3416a4104a72a74 done\n#36 exporting manifest list sha256:099d2ba873eff41ee0c27388dd249d713ed4080a805b97b34ef29d9bc5f60ae5 0.0s done\n#36 naming to docker.io/library/canonical_business_template-frontend:latest done\n#36 unpacking to docker.io/library/canonical_business_template-frontend:latest 0.0s done\n#36 DONE 0.2s\n\n#37 [frontend] resolving provenance for metadata file\n#37 DONE 0.0s",
+        "stderrTail": " canonical_business_template-frontend  Built\n canonical_business_template-backend  Built",
+        "dockerBuildVerified": true,
+        "status": "PASS"
+      }
+    },
+    {
+      "operationId": "OP-051",
+      "type": "RUNTIME_DB_MIGRATION_VERIFY",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:27:38Z",
+      "finishedAt": "2026-08-28T03:27:38Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "runtime-evidence.yaml",
+      "details": {
+        "command": "docker compose up -d --build mysql backend frontend",
+        "exitCode": 0,
+        "startedAt": "2026-08-28T03:27:08Z",
+        "finishedAt": "2026-08-28T03:27:38Z",
+        "stdoutTail": "\n#16 [backend build 5/6] COPY backend/src ./src\n#16 CACHED\n\n#17 [backend build 4/6] RUN mvn -q -DskipTests dependency:go-offline\n#17 CACHED\n\n#18 [backend build 3/6] COPY backend/pom.xml .\n#18 CACHED\n\n#19 [backend stage-1 6/7] COPY demo-assets /app/demo-assets\n#19 CACHED\n\n#20 [backend build 2/6] WORKDIR /workspace/backend\n#20 CACHED\n\n#21 [backend build 6/6] RUN mvn -q -DskipTests package\n#21 CACHED\n\n#22 [backend stage-1 2/7] WORKDIR /app\n#22 CACHED\n\n#23 [backend stage-1 3/7] COPY --from=build /workspace/backend/target/canonical-business-template-0.1.0.jar /app/app.jar\n#23 CACHED\n\n#24 [backend stage-1 4/7] COPY config/demo-media.yaml /app/config/demo-media.yaml\n#24 CACHED\n\n#25 [backend stage-1 5/7] COPY config/ui-dna.yaml /app/config/ui-dna.yaml\n#25 CACHED\n\n#26 [backend stage-1 7/7] RUN mkdir -p /app/uploads /app/config /app/demo-assets\n#26 CACHED\n\n#27 [frontend build 2/6] WORKDIR /workspace\n#27 CACHED\n\n#28 [frontend build 3/6] COPY package*.json ./\n#28 CACHED\n\n#29 [frontend build 4/6] RUN npm ci\n#29 CACHED\n\n#30 [frontend build 5/6] COPY . .\n#30 CACHED\n\n#31 [frontend build 6/6] RUN npm run build\n#31 CACHED\n\n#32 [frontend stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#32 CACHED\n\n#33 [frontend stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#33 CACHED\n\n#34 [backend] exporting to image\n#34 exporting layers done\n#34 exporting manifest sha256:8a8b79145a58e0e303ebd23fbc441db0f1329c3863899daf879dc630c4eade2f done\n#34 exporting config sha256:41eec9144591c5cf3729bfe6b4ee22ea9e2256152ba8906627f0339cb92dd10f done\n#34 exporting attestation manifest sha256:e60ca38bae52855da65ab71fbedd816c4455d053b1ee454d9606a4ee7c085d6d 0.0s done\n#34 exporting manifest list sha256:2240080b68a5b96f744406023ea66a5377b112c6d6b7b3f7b647eaf4356d9666 done\n#34 naming to docker.io/library/canonical_business_template-backend:latest done\n#34 unpacking to docker.io/library/canonical_business_template-backend:latest done\n#34 DONE 0.1s\n\n#35 [frontend] exporting to image\n#35 exporting layers done\n#35 exporting manifest sha256:2f1ae2ea38fd5429d2cad7aa450a15d59f6ed14ea81a66e3069e447bb6e059f6 done\n#35 exporting config sha256:261bde58424020ee0c09dbbee831a893ad3cbdc14742ad35d676cc5e60ba8f1b done\n#35 exporting attestation manifest sha256:f8e6f65de57d436da258a6124c6eebe28a7f481c7d2d2fc19de63e1a8924b239 0.0s done\n#35 exporting manifest list sha256:0748dc0871316fa4f85b82ebb003d715d504826653cdfa69610bc701cba340b9 done\n#35 naming to docker.io/library/canonical_business_template-frontend:latest done\n#35 unpacking to docker.io/library/canonical_business_template-frontend:latest done\n#35 DONE 0.1s\n\n#36 [frontend] resolving provenance for metadata file\n#36 DONE 0.0s\n\n#37 [backend] resolving provenance for metadata file\n#37 DONE 0.0s",
+        "stderrTail": " canonical_business_template-backend  Built\n canonical_business_template-frontend  Built\n Network canonical_business_template_default  Creating\n Network canonical_business_template_default  Created\n Volume \"canonical_business_template_uploads\"  Creating\n Volume \"canonical_business_template_uploads\"  Created\n Volume \"canonical_business_template_mysql_data\"  Creating\n Volume \"canonical_business_template_mysql_data\"  Created\n Container canonical_business_template-mysql-1  Creating\n Container canonical_business_template-mysql-1  Created\n Container canonical_business_template-backend-1  Creating\n Container canonical_business_template-backend-1  Created\n Container canonical_business_template-frontend-1  Creating\n Container canonical_business_template-frontend-1  Created\n Container canonical_business_template-mysql-1  Starting\n Container canonical_business_template-mysql-1  Started\n Container canonical_business_template-mysql-1  Waiting\n Container canonical_business_template-mysql-1  Healthy\n Container canonical_business_template-backend-1  Starting\n Container canonical_business_template-backend-1  Started\n Container canonical_business_template-backend-1  Waiting\n Container canonical_business_template-backend-1  Healthy\n Container canonical_business_template-frontend-1  Starting\n Container canonical_business_template-frontend-1  Started",
+        "runtimeDatabaseMigrationVerified": true,
+        "status": "PASS",
+        "runtimeServiceGraph": {
+          "schemaVersion": 1,
+          "executorVersion": "1.7",
+          "runtimeMode": "DOCKER_COMPOSE",
+          "services": [
+            {
+              "serviceId": "database",
+              "serviceType": "DATABASE",
+              "composeServiceName": "mysql",
+              "required": true,
+              "dependencies": [],
+              "startupMode": "DOCKER_COMPOSE",
+              "healthCheck": {
+                "type": "COMPOSE_HEALTH"
+              },
+              "reachabilityCheck": null,
+              "startupTimeout": 180,
+              "requiredForRuntimeVerified": true,
+              "requiredForSmoke": false
+            },
+            {
+              "serviceId": "backend",
+              "serviceType": "BACKEND",
+              "composeServiceName": "backend",
+              "required": true,
+              "dependencies": [
+                "database"
+              ],
+              "startupMode": "DOCKER_COMPOSE",
+              "healthCheck": null,
+              "reachabilityCheck": {
+                "url": "http://localhost:8093/actuator/health",
+                "expect": "UP"
+              },
+              "startupTimeout": 180,
+              "requiredForRuntimeVerified": true,
+              "requiredForSmoke": true
+            },
+            {
+              "serviceId": "frontend",
+              "serviceType": "FRONTEND",
+              "composeServiceName": "frontend",
+              "required": true,
+              "dependencies": [
+                "backend"
+              ],
+              "startupMode": "DOCKER_COMPOSE",
+              "healthCheck": null,
+              "reachabilityCheck": {
+                "url": "http://localhost:8094/"
+              },
+              "startupTimeout": 180,
+              "requiredForRuntimeVerified": true,
+              "requiredForSmoke": true
+            }
+          ],
+          "dependencies": [
+            {
+              "from": "database",
+              "to": "backend"
+            },
+            {
+              "from": "backend",
+              "to": "frontend"
+            }
+          ],
+          "requiredServiceClosure": [
+            "backend",
+            "database",
+            "frontend"
+          ],
+          "startupOrder": [
+            "database",
+            "backend",
+            "frontend"
+          ],
+          "verificationMapping": {
+            "DATABASE_HEALTH_VERIFY": "database",
+            "BACKEND_HEALTH_VERIFY": "backend",
+            "FRONTEND_REACHABILITY_VERIFY": "frontend"
+          }
+        },
+        "requiredServicesStarted": [
+          "mysql",
+          "backend",
+          "frontend"
+        ],
+        "backendLogTail": "backend-1  | \nbackend-1  |   .   ____          _            __ _ _\nbackend-1  |  /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\nbackend-1  | ( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\nbackend-1  |  \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\nbackend-1  |   '  |____| .__|_| |_|_| |_\\__, | / / / /\nbackend-1  |  =========|_|==============|___/=/_/_/_/\nbackend-1  | \nbackend-1  |  :: Spring Boot ::                (v3.3.4)\nbackend-1  | \nbackend-1  | 2026-08-28T03:27:23.144Z  INFO 1 --- [canonical-business-template] [           main] com.example.ops.OpsTemplateApplication   : Starting OpsTemplateApplication v0.1.0 using Java 21.0.10 with PID 1 (/app/app.jar started by root in /app)\nbackend-1  | 2026-08-28T03:27:23.145Z  INFO 1 --- [canonical-business-template] [           main] com.example.ops.OpsTemplateApplication   : No active profile set, falling back to 1 default profile: \"default\"\nbackend-1  | 2026-08-28T03:27:24.144Z  INFO 1 --- [canonical-business-template] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.\nbackend-1  | 2026-08-28T03:27:24.201Z  INFO 1 --- [canonical-business-template] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 51 ms. Found 22 JPA repository interfaces.\nbackend-1  | 2026-08-28T03:27:24.701Z  INFO 1 --- [canonical-business-template] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)\nbackend-1  | 2026-08-28T03:27:24.709Z  INFO 1 --- [canonical-business-template] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\nbackend-1  | 2026-08-28T03:27:24.709Z  INFO 1 --- [canonical-business-template] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]\nbackend-1  | 2026-08-28T03:27:24.726Z  INFO 1 --- [canonical-business-template] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\nbackend-1  | 2026-08-28T03:27:24.727Z  INFO 1 --- [canonical-business-template] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1550 ms\nbackend-1  | 2026-08-28T03:27:24.973Z  INFO 1 --- [canonical-business-template] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\nbackend-1  | 2026-08-28T03:27:25.102Z  INFO 1 --- [canonical-business-template] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1c3d9e28\nbackend-1  | 2026-08-28T03:27:25.104Z  INFO 1 --- [canonical-business-template] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\nbackend-1  | 2026-08-28T03:27:25.152Z  INFO 1 --- [canonical-business-template] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://mysql:3306/canonical_business_template (MySQL 8.4)\nbackend-1  | 2026-08-28T03:27:25.169Z  WARN 1 --- [canonical-business-template] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.\nbackend-1  | 2026-08-28T03:27:25.193Z  INFO 1 --- [canonical-business-template] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `canonical_business_template`.`flyway_schema_history` does not exist yet\nbackend-1  | 2026-08-28T03:27:25.197Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 13 migrations (execution time 00:00.019s)\nbackend-1  | 2026-08-28T03:27:25.207Z  INFO 1 --- [canonical-business-template] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `canonical_business_template`.`flyway_schema_history` ...\nbackend-1  | 2026-08-28T03:27:25.269Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `canonical_business_template`: << Empty Schema >>\nbackend-1  | 2026-08-28T03:27:25.284Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"1 - initial schema\"\nbackend-1  | 2026-08-28T03:27:25.459Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"2 - seed template data\"\nbackend-1  | 2026-08-28T03:27:25.474Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"3 - media assets\"\nbackend-1  | 2026-08-28T03:27:25.496Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"4 - golden master reference data\"\nbackend-1  | 2026-08-28T03:27:25.507Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"5 - fix demo account passwords\"\nbackend-1  | 2026-08-28T03:27:25.514Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"6 - canonicalize reference copy\"\nbackend-1  | 2026-08-28T03:27:25.523Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"7 - canonicalize catalog copy\"\nbackend-1  | 2026-08-28T03:27:25.531Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"8 - canonical runtime completion\"\nbackend-1  | 2026-08-28T03:27:25.690Z  WARN 1 --- [canonical-business-template] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: Duplicate entry '1-21' for key 'role_permissions.PRIMARY' (SQL State: 23000 - Error Code: 1062)\nbackend-1  | 2026-08-28T03:27:25.697Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"9 - catalog item\"\nbackend-1  | 2026-08-28T03:27:25.707Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"10 - catalog item seed\"\nbackend-1  | 2026-08-28T03:27:25.713Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"11 - customer requirements catalog item detail\"\nbackend-1  | 2026-08-28T03:27:25.725Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"12 - customer requirements catalog item detail seed\"\nbackend-1  | 2026-08-28T03:27:25.735Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `canonical_business_template` to version \"13 - customer role identity\"\nbackend-1  | 2026-08-28T03:27:25.746Z  INFO 1 --- [canonical-business-template] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 13 migrations to schema `canonical_business_template`, now at version v13 (execution time 00:00.371s)\nbackend-1  | 2026-08-28T03:27:25.831Z  INFO 1 --- [canonical-business-template] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]\nbackend-1  | 2026-08-28T03:27:25.923Z  INFO 1 --- [canonical-business-template] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final\nbackend-1  | 2026-08-28T03:27:25.945Z  INFO 1 --- [canonical-business-template] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled\nbackend-1  | 2026-08-28T03:27:26.121Z  INFO 1 --- [canonical-business-template] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer\nbackend-1  | 2026-08-28T03:27:27.022Z  INFO 1 --- [canonical-business-template] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)\nbackend-1  | 2026-08-28T03:27:27.046Z  INFO 1 --- [canonical-business-template] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'\nbackend-1  | 2026-08-28T03:27:27.245Z  INFO 1 --- [canonical-business-template] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.\nbackend-1  | 2026-08-28T03:27:28.218Z  INFO 1 --- [canonical-business-template] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name templateUserDetailsService\nbackend-1  | 2026-08-28T03:27:28.476Z  INFO 1 --- [canonical-business-template] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'\nbackend-1  | 2026-08-28T03:27:28.868Z  INFO 1 --- [canonical-business-template] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'\nbackend-1  | 2026-08-28T03:27:28.882Z  INFO 1 --- [canonical-business-template] [           main] com.example.ops.OpsTemplateApplication   : Started OpsTemplateApplication in 5.981 seconds (process running for 6.451)\nbackend-1  | 2026-08-28T03:27:29.119Z  INFO 1 --- [canonical-business-template] [           main] com.example.ops.model.DemoMediaSeeder    : Demo media seed complete: imported=5, skipped=0, unresolved=0\nbackend-1  | 2026-08-28T03:27:37.604Z  INFO 1 --- [canonical-business-template] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\nbackend-1  | 2026-08-28T03:27:37.604Z  INFO 1 --- [canonical-business-template] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\nbackend-1  | 2026-08-28T03:27:37.608Z  INFO 1 --- [canonical-business-template] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms",
+        "runtimeDatabaseDialect": "MYSQL"
+      }
+    },
+    {
+      "operationId": "OP-052",
+      "type": "DATABASE_HEALTH_VERIFY",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:27:38Z",
+      "finishedAt": "2026-08-28T03:27:38Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "runtime-evidence.yaml",
+      "details": {
+        "databaseHealthy": true,
+        "service": "mysql",
+        "status": "PASS",
+        "lastStatus": "{\"Command\":\"\\\"docker-entrypoint.s…\\\"\",\"CreatedAt\":\"2026-08-27 23:27:10 -0400 EDT\",\"ExitCode\":0,\"Health\":\"healthy\",\"ID\":\"68926c4450f4\",\"Image\":\"mysql:8.4\",\"Labels\":\"com.docker.compose.image=sha256:da906917ca4ace3ba55538b7c2ee97a9bc865ef14a4b6920b021f0249d603f3d,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=37b52837bbbf9270ce0a524c67ecf4bd38799b54f4086510aa8392e528a080fa,com.docker.compose.depends_on=,com.docker.compose.project=canonical_business_template,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/cn-equipment-rental-generalization-v2/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/cn-equipment-rental-generalization-v2,com.docker.compose.service=mysql,com.docker.compose.version=2.39.2,com.docker.compose.container-number=1,com.docker.compose.oneoff=False\",\"LocalVolumes\":\"1\",\"Mounts\":\"canonical_busi…\",\"Name\":\"canonical_business_template-mysql-1\",\"Names\":\"canonical_business_template-mysql-1\",\"Networks\":\"canonical_business_template_default\",\"Ports\":\"3306/tcp, 33060/tcp\",\"Project\":\"canonical_business_template\",\"Publishers\":[{\"URL\":\"\",\"TargetPort\":3306,\"PublishedPort\":0,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":33060,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"28 seconds ago\",\"Service\":\"mysql\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 27 seconds (healthy)\"}\n"
+      }
+    },
+    {
+      "operationId": "OP-053",
+      "type": "BACKEND_HEALTH_VERIFY",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:27:38Z",
+      "finishedAt": "2026-08-28T03:27:38Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "runtime-evidence.yaml",
+      "details": {
+        "backendHealthy": true,
+        "url": "http://localhost:8093/actuator/health",
+        "statusCode": 200,
+        "status": "PASS",
+        "bodyTail": "{\"status\":\"UP\"}"
+      }
+    },
+    {
+      "operationId": "OP-054",
+      "type": "FRONTEND_REACHABILITY_VERIFY",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:27:38Z",
+      "finishedAt": "2026-08-28T03:27:38Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "runtime-evidence.yaml",
+      "details": {
+        "frontendReachable": true,
+        "url": "http://localhost:8094/",
+        "statusCode": 200,
+        "status": "PASS",
+        "bodyTail": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>系统名称</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-bakmEQPu.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-DiJrG9GF.css\">\n  </head>\n  <body>\n    <div id=\"app\"></div>\n  </body>\n</html>\n"
+      }
+    },
+    {
+      "operationId": "OP-055",
+      "type": "MINIMAL_RUNTIME_SMOKE",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:27:38Z",
+      "finishedAt": "2026-08-28T03:27:38Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "runtime-evidence.yaml",
+      "details": {
+        "minimalRuntimeSmokeVerified": true,
+        "backend": {
+          "backendHealthy": true,
+          "url": "http://localhost:8093/actuator/health",
+          "statusCode": 200,
+          "status": "PASS",
+          "bodyTail": "{\"status\":\"UP\"}"
+        },
+        "frontend": {
+          "frontendReachable": true,
+          "url": "http://localhost:8094/",
+          "statusCode": 200,
+          "status": "PASS",
+          "bodyTail": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>系统名称</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-bakmEQPu.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-DiJrG9GF.css\">\n  </head>\n  <body>\n    <div id=\"app\"></div>\n  </body>\n</html>\n"
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "operationId": "OP-056",
+      "type": "VERIFY_RUNTIME_POLICIES",
+      "status": "PASS",
+      "startedAt": "2026-08-28T03:27:39Z",
+      "finishedAt": "2026-08-28T03:27:39Z",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "target": "runtime-policy-evidence.yaml",
+      "details": {
+        "schemaVersion": 1,
+        "executorVersion": "1.7",
+        "policies": [
+          {
+            "policyId": "AUTH_ENTRY_POLICY",
+            "policyType": "AUTH_ENTRY_POLICY",
+            "runtimeProbe": "frontend bundle/router root policy inspection plus frontend reachability",
+            "runtimeExpected": "/login",
+            "runtimeObserved": "AUTH_FIRST_WIRED",
+            "status": "PASS",
+            "failureCode": null,
+            "frontendUrl": "http://localhost:8094/"
+          },
+          {
+            "policyId": "BAD_CREDENTIALS_POLICY",
+            "policyType": "AUTH_ERROR_CLASSIFICATION",
+            "runtimeProbe": "POST /api/auth/login with valid demo username and wrong password",
+            "runtimeExpected": "BAD_CREDENTIALS",
+            "runtimeObserved": "BAD_CREDENTIALS",
+            "wrongCredentialClassification": "BAD_CREDENTIALS",
+            "wrongCredentialLocaleKey": "auth.badCredentials",
+            "wrongCredentialVisibleCopyFound": true,
+            "statusCode": 401,
+            "bodyTail": "",
+            "status": "PASS",
+            "failureCode": null
+          },
+          {
+            "policyId": "SESSION_EXPIRED_POLICY",
+            "policyType": "AUTH_ERROR_CLASSIFICATION",
+            "runtimeProbe": "GET /api/auth/me with invalid bearer token",
+            "runtimeExpected": "SESSION_EXPIRED",
+            "runtimeObserved": "SESSION_EXPIRED",
+            "sessionExpiredRuntimeVerified": true,
+            "statusCode": 401,
+            "bodyTail": "",
+            "status": "PASS",
+            "failureCode": null
+          },
+          {
+            "policyId": "CUSTOMER_PRODUCT_IDENTITY",
+            "policyType": "CUSTOMER_PRODUCT_IDENTITY",
+            "runtimeProbe": "static runtime artifact scan of appMeta, index.html, and built frontend bundle",
+            "runtimeExpected": "defaultTemplateIdentityLeakCount=0",
+            "runtimeObserved": "defaultTemplateIdentityLeakCount=0",
+            "defaultTemplateIdentityLeakCount": 0,
+            "leakSamples": [],
+            "status": "PASS",
+            "failureCode": null
+          }
+        ],
+        "runtimePolicyVerified": true,
+        "authEntryRuntimeVerified": true,
+        "wrongCredentialRuntimeVerified": true,
+        "wrongCredentialClassification": "BAD_CREDENTIALS",
+        "wrongCredentialLocaleKey": "auth.badCredentials",
+        "sessionExpiredRuntimeVerified": true,
+        "customerIdentityRuntimeVerified": true,
+        "defaultTemplateIdentityLeakCount": 0
+      }
+    }
+  ]
+}

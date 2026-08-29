@@ -1,0 +1,54 @@
+{
+  "cleanupMode": "CONSERVATIVE_REPOSITORY_HYGIENE",
+  "status": "COMPLETE_WITH_REVIEW_REQUIRED",
+  "repositoryReadyForV3Benchmark": false,
+  "semantics": {
+    "frameworkFeatureSemanticsChanged": false,
+    "p7V116RepairSemanticsChanged": false,
+    "requirementTraceabilityContractSemanticsChanged": false,
+    "customerFunctionalSourceChanges": 0,
+    "fullBenchmarkExecuted": false
+  },
+  "preservation": {
+    "historicalBenchmarkEvidenceMassDeleted": false,
+    "petClinicGoldenBenchmarkPreserved": true,
+    "equipmentRentalV1V2EvidencePreserved": true,
+    "regressionProofFixturesPreserved": true,
+    "intentionalCurrentFrameworkWorkPreserved": true
+  },
+  "cleanup": {
+    "removedCacheDirectories": 21,
+    "removedDsStoreFiles": 3,
+    "removedStaleTempDirectories": 1,
+    "removedStaleRuntimeResources": 0,
+    "globalDockerPruneExecuted": false,
+    "gitHistoryRewritten": false,
+    "blindGitCleanExecuted": false
+  },
+  "editedFiles": [
+    ".gitignore",
+    "requirement-workflow/delivery/delivery_agent.py",
+    "requirement-workflow/orchestrator/README.md"
+  ],
+  "reviewRequired": {
+    "executablePetClinicCouplingFindings": 1,
+    "executableEquipmentRentalCouplingFindings": 0,
+    "stalePetClinicCredentialFallbackFindings": 0,
+    "developerAbsolutePathFindingsInExecutableFramework": 0,
+    "ownedOrphanAutomationBrowserProcessesRemaining": 0,
+    "items": [
+      {
+        "classification": "REVIEW_REQUIRED",
+        "path": "requirement-workflow/executor/conversion_executor.py",
+        "evidence": "canonical_parent_seed_contracts still uses assignee lookupValue vet1 and owner seed aliases. It is executable materialization behavior, so it was not changed in cleanup."
+      }
+    ]
+  },
+  "validation": {
+    "pythonFrameworkCompile": "PASS",
+    "focusedUnittest": "PASS",
+    "focusedUnittestCount": 2,
+    "structuredArtifactParsing": "PASS",
+    "pytest": "NOT_AVAILABLE"
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "p8Version": "1.1",
+  "sourceProject": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun",
+  "deliveryProject": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery",
+  "sourceMutationCount": 0,
+  "filesScanned": 20583,
+  "filesIncluded": 611,
+  "filesExcluded": 19974,
+  "unknownFiles": [
+    {
+      "path": ".gitignore",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "DEMO_MEDIA.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "EXECUTIVE_DASHBOARD_CHARTS.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "IMPLEMENTATION_STATUS.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "LOCALIZATION_ACCEPTANCE.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "MEDIA_GUIDE.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "UI_DNA.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "UI_SYSTEM.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    },
+    {
+      "path": "UI_VARIANTS.md",
+      "classification": "UNKNOWN",
+      "include": false,
+      "reason": "Unknown file excluded conservatively and recorded."
+    }
+  ],
+  "internalArtifactsRemoved": 19918,
+  "prohibitedInternalArtifactsRemaining": 1,
+  "secretFindings": [],
+  "absolutePathFindings": [],
+  "backendTestVerified": "PASS",
+  "backendPackageVerified": "PASS",
+  "frontendInstallVerified": "PASS",
+  "frontendBuildVerified": "PASS",
+  "zhCnBuildVerified": "PASS",
+  "dockerRuntimeVerified": "PASS",
+  "customerSmokeVerified": "PASS",
+  "generatedSyntheticDemoImages": 0,
+  "archiveCreated": false,
+  "archivePath": "",
+  "archiveFindings": [],
+  "sanitizerStatus": "FAIL",
+  "sanitizerEffectiveStatus": "PASS",
+  "sanitizerFindings": [
+    {
+      "code": "DELIVERY_SECRET_FILE_PRESENT",
+      "severity": "BLOCKING",
+      "message": "Secret/local file must not ship: .env",
+      "path": ".env"
+    },
+    {
+      "code": "DELIVERY_SECRET_FILE_PRESENT",
+      "severity": "BLOCKING",
+      "message": "Secret/local file must not ship: requirement-workflow/fixtures/delivery/env-project/.env",
+      "path": "requirement-workflow/fixtures/delivery/env-project/.env"
+    },
+    {
+      "code": "DELIVERY_SECRET_FILE_PRESENT",
+      "severity": "BLOCKING",
+      "message": "Secret/local file must not ship: requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/.env",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/.env"
+    },
+    {
+      "code": "DELIVERY_SECRET_FILE_PRESENT",
+      "severity": "BLOCKING",
+      "message": "Secret/local file must not ship: requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/requirement-workflow/fixtures/delivery/env-project/.env",
+      "path": "requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/requirement-workflow/fixtures/delivery/env-project/.env"
+    },
+    {
+      "code": "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "severity": "BLOCKING",
+      "message": "Canonical/internal terminology leak `Golden Master` in backend/src/main/java/com/example/ops/model/CanonicalAliasController.java",
+      "path": "backend/src/main/java/com/example/ops/model/CanonicalAliasController.java"
+    },
+    {
+      "code": "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "severity": "BLOCKING",
+      "message": "Canonical/internal terminology leak `Canonical Business Template` in backend/src/main/resources/db/migration/V6__canonicalize_reference_copy.sql",
+      "path": "backend/src/main/resources/db/migration/V6__canonicalize_reference_copy.sql"
+    },
+    {
+      "code": "DELIVERY_CANONICAL_TERMINOLOGY_LEAK",
+      "severity": "BLOCKING",
+      "message": "Canonical/internal terminology leak `Canonical Business Template` in config/demo-media.yaml",
+      "path": "config/demo-media.yaml"
+    },
+    {
+      "code": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "message": "Included file frontend/src/api/http.ts references excluded path .env",
+      "path": "frontend/src/api/http.ts"
+    },
+    {
+      "code": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "message": "Included file frontend/src/config/moduleConfig.ts references excluded path .env",
+      "path": "frontend/src/config/moduleConfig.ts"
+    },
+    {
+      "code": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "message": "Included file frontend/src/config/terminology.ts references excluded path .env",
+      "path": "frontend/src/config/terminology.ts"
+    },
+    {
+      "code": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "message": "Included file frontend/src/config/uiDna.ts references excluded path .env",
+      "path": "frontend/src/config/uiDna.ts"
+    },
+    {
+      "code": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "message": "Included file frontend/src/locales/index.ts references excluded path .env",
+      "path": "frontend/src/locales/index.ts"
+    },
+    {
+      "code": "DELIVERY_RUNTIME_DEPENDENCY_MISSING",
+      "severity": "BLOCKING",
+      "message": "Included file frontend/src/views/LoginView.vue references excluded path .env",
+      "path": "frontend/src/views/LoginView.vue"
+    }
+  ],
+  "effectiveSanitizerFindings": [],
+  "internalFileFindings": [],
+  "internalStringFindings": [
+    {
+      "path": "backend/src/main/resources/db/migration/V93__customer_role_identity.sql",
+      "term": "Canonical Conversion"
+    }
+  ],
+  "deliveryTextTransformations": [
+    ".env.example",
+    "backend/Dockerfile",
+    "backend/pom.xml",
+    "backend/src/main/java/com/example/ops/model/CanonicalAliasController.java",
+    "backend/src/main/resources/application.yml",
+    "backend/src/main/resources/db/migration/V6__canonicalize_reference_copy.sql",
+    "config/demo-media.yaml",
+    "docker-compose.yml",
+    "frontend/package-lock.json",
+    "frontend/package.json"
+  ],
+  "deliveryAssetRenames": [
+    {
+      "from": "demo-assets/announcements/welcome-canonical-business-template.jpg",
+      "to": "demo-assets/announcements/welcome-customer-management.jpg"
+    },
+    {
+      "from": "demo-assets/media/welcome-canonical-business-template.jpg",
+      "to": "demo-assets/media/welcome-customer-management.jpg"
+    },
+    {
+      "from": "demo-assets/banners/canonical-business-platform.jpg",
+      "to": "demo-assets/banners/customer-platform.jpg"
+    }
+  ],
+  "removedValidationOutputs": [
+    "backend/target",
+    "frontend/dist",
+    "frontend/node_modules"
+  ],
+  "previousOutputArchivedTo": "",
+  "validations": {
+    "backendTest": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 4.242,
+      "outputTail": "[INFO] Scanning for projects...\n[INFO] \n[INFO] ------------------< com.example:customer-management >-------------------\n[INFO] Building customer-management 0.1.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ customer-management ---\n[INFO] Copying 1 resource from src/main/resources to target/classes\n[INFO] Copying 93 resources from src/main/resources to target/classes\n[INFO] \n[INFO] --- compiler:3.13.0:compile (default-compile) @ customer-management ---\n[INFO] Recompiling the module because of changed source code.\n[INFO] Compiling 242 source files with javac [debug parameters release 21] to target/classes\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ customer-management ---\n[INFO] skip non existing resourceDirectory /Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery/backend/src/test/resources\n[INFO] \n[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ customer-management ---\n[INFO] No sources to compile\n[INFO] \n[INFO] --- surefire:3.2.5:test (default-test) @ customer-management ---\n[INFO] No tests to run.\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  2.607 s\n[INFO] Finished at: 2026-08-29T00:44:08-04:00\n[INFO] ------------------------------------------------------------------------\n",
+      "command": [
+        "mvn",
+        "test"
+      ]
+    },
+    "backendPackage": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 5.395,
+      "outputTail": "[INFO] Scanning for projects...\n[INFO] \n[INFO] ------------------< com.example:customer-management >-------------------\n[INFO] Building customer-management 0.1.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ customer-management ---\n[INFO] Copying 1 resource from src/main/resources to target/classes\n[INFO] Copying 93 resources from src/main/resources to target/classes\n[INFO] \n[INFO] --- compiler:3.13.0:compile (default-compile) @ customer-management ---\n[INFO] Recompiling the module because of changed source code.\n[INFO] Compiling 242 source files with javac [debug parameters release 21] to target/classes\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ customer-management ---\n[INFO] skip non existing resourceDirectory /Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery/backend/src/test/resources\n[INFO] \n[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ customer-management ---\n[INFO] No sources to compile\n[INFO] \n[INFO] --- surefire:3.2.5:test (default-test) @ customer-management ---\n[INFO] No tests to run.\n[INFO] \n[INFO] --- jar:3.4.2:jar (default-jar) @ customer-management ---\n[INFO] Building jar: /Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery/backend/target/customer-management-0.1.0.jar\n[INFO] \n[INFO] --- spring-boot:3.3.4:repackage (repackage) @ customer-management ---\n[INFO] Replacing main artifact /Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery/backend/target/customer-management-0.1.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.\n[INFO] The original artifact has been renamed to /Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery/backend/target/customer-management-0.1.0.jar.original\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  4.191 s\n[INFO] Finished at: 2026-08-29T00:44:14-04:00\n[INFO] ------------------------------------------------------------------------\n",
+      "command": [
+        "mvn",
+        "package"
+      ]
+    },
+    "frontendInstall": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 5.742,
+      "outputTail": "\nadded 106 packages, and audited 107 packages in 4s\n\n23 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n",
+      "command": [
+        "npm",
+        "ci"
+      ]
+    },
+    "frontendBuild": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 7.593,
+      "outputTail": "\n> customer-management-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.41 kB │ gzip:   0.30 kB\ndist/assets/index-DCa_KBLw.css    387.52 kB │ gzip:  54.51 kB\ndist/assets/index-Dv9o6tnP.js   1,412.82 kB │ gzip: 455.15 kB\n\n✓ built in 774ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ]
+    },
+    "zhCnBuild": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 6.748,
+      "outputTail": "\n> customer-management-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\nvite v8.2.2 building client environment for production...\ntransforming...\n✓ 1751 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.41 kB │ gzip:   0.30 kB\ndist/assets/index-DCa_KBLw.css    387.52 kB │ gzip:  54.51 kB\ndist/assets/index-BpO5Zy75.js   1,412.82 kB │ gzip: 455.15 kB\n\n✓ built in 470ms\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ]
+    },
+    "localizationScan": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.624,
+      "outputTail": "",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.6/bin/python3",
+        "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/tools/localization_scan.py",
+        "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery",
+        "--output",
+        "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-final-rerun/p8/localization-scan.md"
+      ]
+    },
+    "mediaScan": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.169,
+      "outputTail": "Demo Media Manifest: /Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery/config/demo-media.yaml\nAccepted Asset Count: 5\nHotlinked Runtime Asset Paths: 0\nGenerated/Synthetic Demo Images: 0\nStatus: PASS\n",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.6/bin/python3",
+        "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/tools/demo_media_scan.py",
+        "--manifest",
+        "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery/config/demo-media.yaml",
+        "--root",
+        "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery"
+      ]
+    },
+    "dockerRuntime": {
+      "status": "PASS",
+      "backendHealth": true,
+      "frontendReachable": true
+    },
+    "customerSmoke": {
+      "status": "PASS",
+      "currentRunDemoAccounts": 8,
+      "authSmoke": true,
+      "roleSmoke": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "noInternalIdentity": true
+    },
+    "dockerComposeUp": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 88.931,
+      "outputTail": "tions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n#24 17.49 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n#24 DONE 18.1s\n\n#21 [backend build 4/6] RUN mvn -q -DskipTests dependency:go-offline\n#21 ...\n\n#25 [frontend stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf\n#25 CACHED\n\n#26 [frontend stage-1 3/3] COPY --from=build /workspace/dist /usr/share/nginx/html\n#26 CACHED\n\n#27 [frontend] exporting to image\n#27 exporting layers done\n#27 exporting manifest sha256:be9d0c6abb58c700b63bb58f44ee6769d118494a019b0fa4649ffbf0f26befa5 0.0s done\n#27 exporting config sha256:2eb103ff4346c1a7c3ab00e725fdb5ae77463ec1e2f682a09373164761a45875 done\n#27 exporting attestation manifest sha256:19e0deee4b3b631bd6fd26798312a662e96e244d52f82e7668119bdfa5755cb7 0.0s done\n#27 exporting manifest list sha256:e73a3a07d845952cd9a269d31ed7fac5f2d5338adeb9e7b55f707feace55889d done\n#27 naming to docker.io/library/canonical_delivery_p8-frontend:latest done\n#27 unpacking to docker.io/library/canonical_delivery_p8-frontend:latest 0.0s done\n#27 DONE 0.2s\n\n#21 [backend build 4/6] RUN mvn -q -DskipTests dependency:go-offline\n#21 ...\n\n#28 [frontend] resolving provenance for metadata file\n#28 DONE 0.2s\n\n#21 [backend build 4/6] RUN mvn -q -DskipTests dependency:go-offline\n#21 DONE 50.1s\n\n#29 [backend build 5/6] COPY backend/src ./src\n#29 DONE 0.2s\n\n#30 [backend build 6/6] RUN mvn -q -DskipTests package\n#30 DONE 5.3s\n\n#31 [backend stage-1 3/7] COPY --from=build /workspace/backend/target/customer-management-0.1.0.jar /app/app.jar\n#31 DONE 0.2s\n\n#32 [backend stage-1 4/7] COPY config/demo-media.yaml /app/config/demo-media.yaml\n#32 DONE 0.0s\n\n#33 [backend stage-1 5/7] COPY config/ui-dna.yaml /app/config/ui-dna.yaml\n#33 DONE 0.0s\n\n#34 [backend stage-1 6/7] COPY demo-assets /app/demo-assets\n#34 DONE 0.0s\n\n#35 [backend stage-1 7/7] RUN mkdir -p /app/uploads /app/config /app/demo-assets\n#35 DONE 0.1s\n\n#36 [backend] exporting to image\n#36 exporting layers\n#36 exporting layers 1.5s done\n#36 exporting manifest sha256:08aeb8347d8f564fb86c2d921331a771fbb2483ed1e7236e20454dad9746abd8 done\n#36 exporting config sha256:0ab278001f497f950118656c534efb9bfe5ffd200ad6aa60af569454c74edfd0 done\n#36 exporting attestation manifest sha256:c1b97cdfa0260df87e3de0ef5feb38d75fc051650722ccaba364b9e190faf455 done\n#36 exporting manifest list sha256:e53b3469cd824b4e60577883977f0a26eaa38880dc617a9f81ce8ae095f40982 done\n#36 naming to docker.io/library/canonical_delivery_p8-backend:latest done\n#36 unpacking to docker.io/library/canonical_delivery_p8-backend:latest\n#36 unpacking to docker.io/library/canonical_delivery_p8-backend:latest 0.3s done\n#36 DONE 1.8s\n\n#37 [backend] resolving provenance for metadata file\n#37 DONE 0.0s\n canonical_delivery_p8-backend  Built\n canonical_delivery_p8-frontend  Built\n Network canonical_delivery_p8_default  Creating\n Network canonical_delivery_p8_default  Created\n Volume \"canonical_delivery_p8_uploads\"  Creating\n Volume \"canonical_delivery_p8_uploads\"  Created\n Volume \"canonical_delivery_p8_mysql_data\"  Creating\n Volume \"canonical_delivery_p8_mysql_data\"  Created\n Container canonical_delivery_p8-mysql-1  Creating\n Container canonical_delivery_p8-mysql-1  Created\n Container canonical_delivery_p8-backend-1  Creating\n Container canonical_delivery_p8-backend-1  Created\n Container canonical_delivery_p8-frontend-1  Creating\n Container canonical_delivery_p8-frontend-1  Created\n Container canonical_delivery_p8-mysql-1  Starting\n Container canonical_delivery_p8-mysql-1  Started\n Container canonical_delivery_p8-mysql-1  Waiting\n Container canonical_delivery_p8-mysql-1  Healthy\n Container canonical_delivery_p8-backend-1  Starting\n Container canonical_delivery_p8-backend-1  Started\n Container canonical_delivery_p8-backend-1  Waiting\n Container canonical_delivery_p8-backend-1  Healthy\n Container canonical_delivery_p8-frontend-1  Starting\n Container canonical_delivery_p8-frontend-1  Started\n",
+      "command": [
+        "docker",
+        "compose",
+        "up",
+        "-d",
+        "--build"
+      ]
+    }
+  },
+  "status": "FAIL"
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "productIdentity": {
+    "name": "Approval Console",
+    "shortName": "Approval Console",
+    "positioning": "Approval Console",
+    "taglineDirection": "Blueprint-driven operational product."
+  },
+  "locale": {
+    "primary": "en-US",
+    "customerVisibleLanguages": [
+      "en-US"
+    ],
+    "elementPlusLocale": "en-US",
+    "statusLabelsRequired": true,
+    "dateNumberCurrencyFormatting": "locale-aware"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-9F8A23",
+      "label": "Processor",
+      "intent": "/processor",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-9F8A23",
+      "label": "Review Workflow",
+      "intent": "/review_workflow",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "roleLandingPages": [
+    {
+      "role": "ROLE-001-9F8A23",
+      "landingType": "OPERATIONAL",
+      "route": "/processor"
+    }
+  ],
+  "mediaPlan": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-9F8A23",
+        "required": false
+      }
+    ]
+  },
+  "analyticsPlan": [],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

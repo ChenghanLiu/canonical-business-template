@@ -1,0 +1,1768 @@
+{
+  "schemaVersion": 1,
+  "phase": "P6",
+  "validatorVersion": "1.1",
+  "mode": "SEMANTIC_BLUEPRINT_V1",
+  "blueprintIdentity": {
+    "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/blueprint/business-blueprint.json",
+    "blueprintVersion": "1",
+    "hash": "d664a358cbc8c8de",
+    "productName": "系统用于展示和管理",
+    "productLanguage": "",
+    "capabilityCount": 42,
+    "entityCount": 42,
+    "workflowCount": 39,
+    "roleCount": 8
+  },
+  "validationExpectationVersion": "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V1",
+  "status": "REPAIR_REQUIRED",
+  "project": {
+    "path": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-full-e2e",
+    "identity": {
+      "name": "系统用于展示和管理",
+      "shortName": "系统用于展示和管理",
+      "positioning": "系统名称",
+      "taglineDirection": "Blueprint-driven operational product."
+    }
+  },
+  "lineage": {
+    "p1Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/blueprint",
+    "p2Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/adapter",
+    "p3Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/adapter",
+    "p4Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/p4",
+    "p5Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/p5/initial"
+  },
+  "environment": {
+    "workspaceFreeBytes": 8082272256,
+    "workspaceTotalBytes": 245107195904,
+    "workspaceFreePercent": 3.2974,
+    "dockerAvailable": true,
+    "dockerVersion": "28.3.3",
+    "dockerError": "",
+    "dockerProbeSeconds": 0.061,
+    "frontendReachable": true,
+    "frontendStatus": "SKIPPED",
+    "backendHealthStatus": "SKIPPED",
+    "browserCacheStrategy": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR",
+    "browserEvidencePages": 8,
+    "minFreeBytesRequired": 67108864
+  },
+  "browser": {
+    "baseUrl": "http://localhost:8094",
+    "cacheStrategy": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR",
+    "assetIdentity": {
+      "scripts": [
+        "http://localhost:8094/assets/index-CUJOlSLJ.js"
+      ],
+      "styles": 1
+    },
+    "pagesChecked": 8,
+    "viewportsChecked": [
+      [
+        390,
+        844
+      ]
+    ],
+    "rolesChecked": [
+      "ROLE_001_8B5397",
+      "ROLE_002_053E91",
+      "ROLE_003_DEAE1A",
+      "ROLE_004_247C9E",
+      "ROLE_005_0B25BC",
+      "ROLE_006_6FC2C5",
+      "ROLE_007_503639"
+    ],
+    "blueprintPlannedContexts": 18,
+    "blueprintRequiredContexts": 8,
+    "blueprintOptionalContexts": 8,
+    "blueprintSuccessfulRequiredContexts": 8,
+    "blueprintFailedRequiredContexts": 0
+  },
+  "summary": {
+    "checksRun": 16,
+    "checksSkipped": 1,
+    "findingCount": 11,
+    "actionableFindingCount": 11,
+    "repairGroupCount": 2,
+    "environmentBlockerCount": 0,
+    "blockerCount": 0,
+    "infoCount": 0,
+    "lowCount": 0,
+    "highCount": 11,
+    "mediumCount": 0
+  },
+  "metrics": {
+    "p5InputStatus": "PASS",
+    "requiredRuntimeContexts": 0,
+    "requiredRuntimeContextFailures": 0,
+    "blueprintPlannerAuthoritative": true,
+    "validationMode": "SEMANTIC_BLUEPRINT_V1",
+    "blueprintIdentity": {
+      "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/blueprint/business-blueprint.json",
+      "blueprintVersion": "1",
+      "hash": "d664a358cbc8c8de",
+      "productName": "系统用于展示和管理",
+      "productLanguage": "",
+      "capabilityCount": 42,
+      "entityCount": 42,
+      "workflowCount": 39,
+      "roleCount": 8
+    },
+    "validationExpectationVersion": "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V1",
+    "blueprintPlannedContexts": 18,
+    "blueprintRequiredContexts": 8,
+    "blueprintOptionalContexts": 8,
+    "blueprintDiagnosticContexts": 2,
+    "blueprintSuccessfulRequiredContexts": 8,
+    "blueprintFailedRequiredContexts": 0,
+    "blueprintSuccessfulOptionalContexts": 0,
+    "blueprintFailedOptionalContexts": 8,
+    "blueprintCollectorFailures": 0,
+    "blueprintRuntimeLanguage": "",
+    "blueprintLanguageFindings": 0,
+    "blueprintRoleCoverage": {
+      "expected": 8,
+      "validatedRequired": 8,
+      "failedRequired": 0
+    },
+    "blueprintContextPlan": [
+      {
+        "contextId": "BPCTX-LOGIN",
+        "requirementLevel": "REQUIRED",
+        "kind": "LOGIN",
+        "roleId": "ANONYMOUS",
+        "runtimeRoleId": "ANONYMOUS",
+        "route": "/login",
+        "reason": "Authentication entry must render in blueprint validation mode."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_001_8B5397",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_002_053E91",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-002-053E91",
+        "runtimeRoleId": "ROLE_002_053E91",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_003_DEAE1A",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-003-DEAE1A",
+        "runtimeRoleId": "ROLE_003_DEAE1A",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_004_247C9E",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-004-247C9E",
+        "runtimeRoleId": "ROLE_004_247C9E",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_005_0B25BC",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-005-0B25BC",
+        "runtimeRoleId": "ROLE_005_0B25BC",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_006_6FC2C5",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-006-6FC2C5",
+        "runtimeRoleId": "ROLE_006_6FC2C5",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_007_503639",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-007-503639",
+        "runtimeRoleId": "ROLE_007_503639",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_001_0EFC2E",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/overview",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_002_BA87C4",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-002",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_003_BDA177",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-003",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_004_BDA177",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-004",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_005_BDA177",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-005",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_006_BDA177",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-006",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_007_80AE70",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-007",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_008_18AF04",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-008",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-DIAG-CONSOLE",
+        "requirementLevel": "DIAGNOSTIC",
+        "kind": "CONSOLE",
+        "route": "/",
+        "reason": "Console/network diagnostics do not change required denominator."
+      },
+      {
+        "contextId": "BPCTX-DIAG-A11Y",
+        "requirementLevel": "DIAGNOSTIC",
+        "kind": "ACCESSIBILITY",
+        "route": "/",
+        "reason": "Accessibility diagnostics are reported separately."
+      }
+    ],
+    "blueprintOptionalContextWarnings": [
+      {
+        "contextId": "BPCTX-NAV-NAV_001_0EFC2E",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/overview",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_002_BA87C4",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-002",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_003_BDA177",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-003",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_004_BDA177",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-004",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_005_BDA177",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-005",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_006_BDA177",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-006",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_007_80AE70",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-007",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_008_18AF04",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-8B5397",
+        "runtimeRoleId": "ROLE_001_8B5397",
+        "route": "/page-008",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      }
+    ],
+    "horizontalOverflowFindings": 6,
+    "visualLayoutFindings": 0,
+    "mediaPresentationFindings": 0,
+    "customerCopyFindings": 5,
+    "customerIdentityFindings": 0,
+    "deadSurfaceFindings": 0,
+    "mediaSemanticMismatchFindings": 0,
+    "chartRenderingFindings": 0,
+    "browserConsoleFindings": 0,
+    "browserNetworkFindings": 0,
+    "accessibilityFindings": 0,
+    "viewportsChecked": 1,
+    "rolesChecked": 7,
+    "screenshotsGenerated": 0,
+    "customerFunctionalChangesByP6": 0,
+    "responsiveFindings": 6
+  },
+  "checks": [
+    {
+      "checkId": "P6-ENVIRONMENT",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "summary": "Environment preflight complete",
+      "executionMode": "STATIC",
+      "severityOnFailure": "BLOCKER",
+      "evidence": [
+        {
+          "type": "RUNTIME",
+          "source": "environment",
+          "actual": {
+            "workspaceFreeBytes": 8082272256,
+            "workspaceTotalBytes": 245107195904,
+            "workspaceFreePercent": 3.2974,
+            "dockerAvailable": true,
+            "dockerVersion": "28.3.3",
+            "dockerError": "",
+            "dockerProbeSeconds": 0.061,
+            "frontendReachable": true,
+            "frontendStatus": "SKIPPED",
+            "backendHealthStatus": "SKIPPED",
+            "browserCacheStrategy": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR",
+            "browserEvidencePages": 8,
+            "minFreeBytesRequired": 67108864
+          }
+        }
+      ],
+      "metrics": {
+        "workspaceFreeBytes": 8082272256,
+        "workspaceTotalBytes": 245107195904,
+        "workspaceFreePercent": 3.2974,
+        "dockerAvailable": true,
+        "dockerVersion": "28.3.3",
+        "dockerError": "",
+        "dockerProbeSeconds": 0.061,
+        "frontendReachable": true,
+        "frontendStatus": "SKIPPED",
+        "backendHealthStatus": "SKIPPED",
+        "browserCacheStrategy": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR",
+        "browserEvidencePages": 8,
+        "minFreeBytesRequired": 67108864
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P6-P5-INPUT",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "summary": "P5 input status loaded",
+      "executionMode": "STATIC",
+      "severityOnFailure": "BLOCKER",
+      "evidence": [
+        {
+          "type": "ARTIFACT",
+          "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/p5/initial/validation-result.json",
+          "actual": "PASS"
+        }
+      ],
+      "metrics": {
+        "p5InputStatus": "PASS"
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P6-REQUIRED-CONTEXTS",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "status": "SKIPPED_NOT_APPLICABLE",
+      "summary": "Required runtime contexts are planned by Semantic Blueprint contract",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "BLOCKER",
+      "evidence": [
+        {
+          "type": "BROWSER",
+          "source": "required-contexts",
+          "actual": {
+            "requiredRuntimeContexts": 0,
+            "requiredRuntimeContextFailures": 0,
+            "blueprintPlannerAuthoritative": true
+          }
+        }
+      ],
+      "metrics": {
+        "requiredRuntimeContexts": 0,
+        "requiredRuntimeContextFailures": 0,
+        "blueprintPlannerAuthoritative": true
+      },
+      "repairScopeHint": "P4_FRAMEWORK",
+      "repairClassHint": "FRAMEWORK_HARDENING_REQUIRED"
+    },
+    {
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "status": "PASS",
+      "summary": "Semantic Blueprint runtime context plan checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "BLOCKER",
+      "evidence": [
+        {
+          "type": "ARTIFACT",
+          "source": "Semantic Blueprint",
+          "location": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/blueprint/business-blueprint.json",
+          "actual": {
+            "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/blueprint/business-blueprint.json",
+            "blueprintVersion": "1",
+            "hash": "d664a358cbc8c8de",
+            "productName": "系统用于展示和管理",
+            "productLanguage": "",
+            "capabilityCount": 42,
+            "entityCount": 42,
+            "workflowCount": 39,
+            "roleCount": 8
+          }
+        }
+      ],
+      "metrics": {
+        "validationMode": "SEMANTIC_BLUEPRINT_V1",
+        "blueprintIdentity": {
+          "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/blueprint/business-blueprint.json",
+          "blueprintVersion": "1",
+          "hash": "d664a358cbc8c8de",
+          "productName": "系统用于展示和管理",
+          "productLanguage": "",
+          "capabilityCount": 42,
+          "entityCount": 42,
+          "workflowCount": 39,
+          "roleCount": 8
+        },
+        "validationExpectationVersion": "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V1",
+        "blueprintPlannedContexts": 18,
+        "blueprintRequiredContexts": 8,
+        "blueprintOptionalContexts": 8,
+        "blueprintDiagnosticContexts": 2,
+        "blueprintSuccessfulRequiredContexts": 8,
+        "blueprintFailedRequiredContexts": 0,
+        "blueprintSuccessfulOptionalContexts": 0,
+        "blueprintFailedOptionalContexts": 8,
+        "blueprintCollectorFailures": 0,
+        "blueprintRuntimeLanguage": "",
+        "blueprintLanguageFindings": 0,
+        "blueprintRoleCoverage": {
+          "expected": 8,
+          "validatedRequired": 8,
+          "failedRequired": 0
+        },
+        "blueprintContextPlan": [
+          {
+            "contextId": "BPCTX-LOGIN",
+            "requirementLevel": "REQUIRED",
+            "kind": "LOGIN",
+            "roleId": "ANONYMOUS",
+            "runtimeRoleId": "ANONYMOUS",
+            "route": "/login",
+            "reason": "Authentication entry must render in blueprint validation mode."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_001_8B5397",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_002_053E91",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-002-053E91",
+            "runtimeRoleId": "ROLE_002_053E91",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_003_DEAE1A",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-003-DEAE1A",
+            "runtimeRoleId": "ROLE_003_DEAE1A",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_004_247C9E",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-004-247C9E",
+            "runtimeRoleId": "ROLE_004_247C9E",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_005_0B25BC",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-005-0B25BC",
+            "runtimeRoleId": "ROLE_005_0B25BC",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_006_6FC2C5",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-006-6FC2C5",
+            "runtimeRoleId": "ROLE_006_6FC2C5",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_007_503639",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-007-503639",
+            "runtimeRoleId": "ROLE_007_503639",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_001_0EFC2E",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/overview",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_002_BA87C4",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-002",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_003_BDA177",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-003",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_004_BDA177",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-004",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_005_BDA177",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-005",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_006_BDA177",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-006",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_007_80AE70",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-007",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_008_18AF04",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-008",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-DIAG-CONSOLE",
+            "requirementLevel": "DIAGNOSTIC",
+            "kind": "CONSOLE",
+            "route": "/",
+            "reason": "Console/network diagnostics do not change required denominator."
+          },
+          {
+            "contextId": "BPCTX-DIAG-A11Y",
+            "requirementLevel": "DIAGNOSTIC",
+            "kind": "ACCESSIBILITY",
+            "route": "/",
+            "reason": "Accessibility diagnostics are reported separately."
+          }
+        ],
+        "blueprintOptionalContextWarnings": [
+          {
+            "contextId": "BPCTX-NAV-NAV_001_0EFC2E",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/overview",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_002_BA87C4",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-002",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_003_BDA177",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-003",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_004_BDA177",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-004",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_005_BDA177",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-005",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_006_BDA177",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-006",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_007_80AE70",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-007",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_008_18AF04",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-8B5397",
+            "runtimeRoleId": "ROLE_001_8B5397",
+            "route": "/page-008",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          }
+        ]
+      },
+      "repairScopeHint": "P4_FRAMEWORK",
+      "repairClassHint": "FRAMEWORK_HARDENING_REQUIRED"
+    },
+    {
+      "checkId": "P6-ROUTE-RENDERING",
+      "category": "ROUTE_RENDERING",
+      "status": "PASS",
+      "summary": "Route rendering checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "routeRenderingFailures": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "ROUTE_REPAIR"
+    },
+    {
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "status": "FAIL",
+      "summary": "Horizontal overflow checked",
+      "executionMode": "GEOMETRY",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "horizontalOverflowFindings": 6
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "RESPONSIVE_REPAIR"
+    },
+    {
+      "checkId": "P6-GUTTER-CENTERING",
+      "category": "VISUAL_LAYOUT",
+      "status": "PASS",
+      "summary": "Gutter/centering checked",
+      "executionMode": "GEOMETRY",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "visualLayoutFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LAYOUT_REPAIR"
+    },
+    {
+      "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+      "category": "MEDIA_PRESENTATION",
+      "status": "PASS",
+      "summary": "Card/media consistency checked",
+      "executionMode": "GEOMETRY",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "cardMediaFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "MEDIA_PRESENTATION_REPAIR"
+    },
+    {
+      "checkId": "P6-LOGIN-UX",
+      "category": "LOGIN_UX",
+      "status": "PASS",
+      "summary": "Login UX checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "loginUxFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LOGIN_UX_REPAIR"
+    },
+    {
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "status": "FAIL",
+      "summary": "Customer identity/copy checked",
+      "executionMode": "DOM",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "customerCopyFindings": 5,
+        "customerIdentityFindings": 0,
+        "locale": "zh-CN"
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "CUSTOMER_COPY_REPAIR"
+    },
+    {
+      "checkId": "P6-ROLE-SURFACE",
+      "category": "SURFACE_UX",
+      "status": "PASS",
+      "summary": "Role surface UX checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "roleSurfaceFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "SURFACE_POLICY_REPAIR"
+    },
+    {
+      "checkId": "P6-MEDIA-PRESENTATION",
+      "category": "MEDIA_PRESENTATION",
+      "status": "PASS",
+      "summary": "Media presentation checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "brokenImageCount": 0,
+        "mediaSemanticMismatchFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "MEDIA_PRESENTATION_REPAIR"
+    },
+    {
+      "checkId": "P6-CHART-RENDERING",
+      "category": "CHART_RENDERING",
+      "status": "PASS",
+      "summary": "Chart rendering checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "chartRenderingFindings": 0,
+        "chartRequired": true
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "CHART_RENDERING_REPAIR"
+    },
+    {
+      "checkId": "P6-CONSOLE",
+      "category": "BROWSER_CONSOLE",
+      "status": "PASS",
+      "summary": "Console errors checked",
+      "executionMode": "CONSOLE",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "browserConsoleFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "UNKNOWN_REPAIR"
+    },
+    {
+      "checkId": "P6-NETWORK",
+      "category": "BROWSER_NETWORK",
+      "status": "PASS",
+      "summary": "Network failures checked",
+      "executionMode": "NETWORK",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "browserNetworkFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "UNKNOWN_REPAIR"
+    },
+    {
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "category": "ACCESSIBILITY_BASIC",
+      "status": "PASS",
+      "summary": "Basic accessibility checked",
+      "executionMode": "DOM",
+      "severityOnFailure": "LOW",
+      "evidence": [],
+      "metrics": {
+        "accessibilityFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LAYOUT_REPAIR"
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-74EDE6AB",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "title": "Unexpected horizontal page overflow",
+      "description": "The page document is wider than the viewport during normal rendering.",
+      "expected": "document scrollWidth <= clientWidth + tolerance",
+      "actual": "16 overflow px on ROLE_001_8B5397 /admin 390x844",
+      "evidence": [
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "ROLE_001_8B5397",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ROLE_001_8B5397"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "74ede6abddb0e922",
+      "priority": "P1",
+      "checkVersion": "1.1",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "",
+      "repairGroupKey": "",
+      "contexts": []
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-1EB8B007",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "title": "Unexpected horizontal page overflow",
+      "description": "The page document is wider than the viewport during normal rendering.",
+      "expected": "document scrollWidth <= clientWidth + tolerance",
+      "actual": "16 overflow px on ROLE_003_DEAE1A /admin 390x844",
+      "evidence": [
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "ROLE_003_DEAE1A",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ROLE_003_DEAE1A"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "1eb8b0070b0a790e",
+      "priority": "P1",
+      "checkVersion": "1.1",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "",
+      "repairGroupKey": "",
+      "contexts": []
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-DCDA6202",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "title": "Unexpected horizontal page overflow",
+      "description": "The page document is wider than the viewport during normal rendering.",
+      "expected": "document scrollWidth <= clientWidth + tolerance",
+      "actual": "16 overflow px on ROLE_004_247C9E /admin 390x844",
+      "evidence": [
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "ROLE_004_247C9E",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ROLE_004_247C9E"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "dcda62022d6d574f",
+      "priority": "P1",
+      "checkVersion": "1.1",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "",
+      "repairGroupKey": "",
+      "contexts": []
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-8A78C534",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "title": "Unexpected horizontal page overflow",
+      "description": "The page document is wider than the viewport during normal rendering.",
+      "expected": "document scrollWidth <= clientWidth + tolerance",
+      "actual": "16 overflow px on ROLE_005_0B25BC /admin 390x844",
+      "evidence": [
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "ROLE_005_0B25BC",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ROLE_005_0B25BC"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "8a78c5341580dfd2",
+      "priority": "P1",
+      "checkVersion": "1.1",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "",
+      "repairGroupKey": "",
+      "contexts": []
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-B15A42EB",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "title": "Unexpected horizontal page overflow",
+      "description": "The page document is wider than the viewport during normal rendering.",
+      "expected": "document scrollWidth <= clientWidth + tolerance",
+      "actual": "16 overflow px on ROLE_006_6FC2C5 /admin 390x844",
+      "evidence": [
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "ROLE_006_6FC2C5",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ROLE_006_6FC2C5"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "b15a42ebd7464df5",
+      "priority": "P1",
+      "checkVersion": "1.1",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "",
+      "repairGroupKey": "",
+      "contexts": []
+    },
+    {
+      "findingId": "P6-HORIZONTAL-OVERFLOW-86A0D740",
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "severity": "HIGH",
+      "title": "Unexpected horizontal page overflow",
+      "description": "The page document is wider than the viewport during normal rendering.",
+      "expected": "document scrollWidth <= clientWidth + tolerance",
+      "actual": "16 overflow px on ROLE_007_503639 /admin 390x844",
+      "evidence": [
+        {
+          "type": "GEOMETRY",
+          "route": "/admin",
+          "role": "ROLE_007_503639",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "clientWidth": 390,
+            "documentScrollWidth": 406,
+            "bodyScrollWidth": 406,
+            "mainContainer": {
+              "leftGutter": 0,
+              "rightGutter": 16,
+              "width": 390
+            }
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "RESPONSIVE_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ROLE_007_503639"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "86a0d740a501cd81",
+      "priority": "P1",
+      "checkVersion": "1.1",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "",
+      "repairGroupKey": "",
+      "contexts": []
+    },
+    {
+      "findingId": "P6-CUSTOMER-COPY-D2807D85",
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "severity": "HIGH",
+      "title": "Required product language is not visible at runtime",
+      "description": "The runtime page text is a gross mismatch for the required customer-visible locale.",
+      "expected": "zh-CN",
+      "actual": {
+        "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户租赁申请\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition."
+      },
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/admin",
+          "role": "ROLE_002_053E91",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户租赁申请\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition."
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "CUSTOMER_COPY_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ROLE_002_053E91"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "d2807d85a96ba7f5",
+      "priority": "P1",
+      "checkVersion": "1.1",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "",
+      "repairGroupKey": "",
+      "contexts": []
+    },
+    {
+      "findingId": "P6-CUSTOMER-COPY-E902EDDC",
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "severity": "HIGH",
+      "title": "Required product language is not visible at runtime",
+      "description": "The runtime page text is a gross mismatch for the required customer-visible locale.",
+      "expected": "zh-CN",
+      "actual": {
+        "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户资料\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+      },
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/admin",
+          "role": "ROLE_003_DEAE1A",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户资料\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "CUSTOMER_COPY_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ROLE_003_DEAE1A"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "e902eddc9d986922",
+      "priority": "P1",
+      "checkVersion": "1.1",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "",
+      "repairGroupKey": "",
+      "contexts": []
+    },
+    {
+      "findingId": "P6-CUSTOMER-COPY-15099C48",
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "severity": "HIGH",
+      "title": "Required product language is not visible at runtime",
+      "description": "The runtime page text is a gross mismatch for the required customer-visible locale.",
+      "expected": "zh-CN",
+      "actual": {
+        "textSample": "Menu\n系\n系统用于展示和管理 管理端\n用户角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+      },
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/admin",
+          "role": "ROLE_004_247C9E",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n用户角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "CUSTOMER_COPY_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ROLE_004_247C9E"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "15099c48ba70b25c",
+      "priority": "P1",
+      "checkVersion": "1.1",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "",
+      "repairGroupKey": "",
+      "contexts": []
+    },
+    {
+      "findingId": "P6-CUSTOMER-COPY-F4725540",
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "severity": "HIGH",
+      "title": "Required product language is not visible at runtime",
+      "description": "The runtime page text is a gross mismatch for the required customer-visible locale.",
+      "expected": "zh-CN",
+      "actual": {
+        "textSample": "Menu\n系\n系统用于展示和管理 管理端\n1. 客户\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nA"
+      },
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/admin",
+          "role": "ROLE_006_6FC2C5",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n1. 客户\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nA"
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "CUSTOMER_COPY_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ROLE_006_6FC2C5"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "f4725540ac5debf0",
+      "priority": "P1",
+      "checkVersion": "1.1",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "",
+      "repairGroupKey": "",
+      "contexts": []
+    },
+    {
+      "findingId": "P6-CUSTOMER-COPY-D52E1090",
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "severity": "HIGH",
+      "title": "Required product language is not visible at runtime",
+      "description": "The runtime page text is a gross mismatch for the required customer-visible locale.",
+      "expected": "zh-CN",
+      "actual": {
+        "textSample": "Menu\n系\n系统用于展示和管理 管理端\n2. 运营员工\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n"
+      },
+      "evidence": [
+        {
+          "type": "DOM",
+          "route": "/admin",
+          "role": "ROLE_007_503639",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "actual": {
+            "locale": "zh-CN",
+            "textSample": "Menu\n系\n系统用于展示和管理 管理端\n2. 运营员工\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n"
+          }
+        }
+      ],
+      "blocking": false,
+      "repairScope": "CUSTOMER_CODE",
+      "suggestedRepairClass": "CUSTOMER_COPY_REPAIR",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ROLE_007_503639"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "d52e1090f41d123b",
+      "priority": "P1",
+      "checkVersion": "1.1",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "",
+      "repairGroupKey": "",
+      "contexts": []
+    }
+  ],
+  "screenshots": [],
+  "customerFunctionalChangesByP6": 0,
+  "schemaValidation": {
+    "findingSchemaValidation": "PASS",
+    "visualValidationResultSchemaValidation": "PASS",
+    "repairHandoffSchemaValidation": "PASS"
+  }
+}

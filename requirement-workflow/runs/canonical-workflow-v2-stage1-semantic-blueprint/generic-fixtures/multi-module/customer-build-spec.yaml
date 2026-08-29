@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "sources": {
+    "businessBlueprint": "business-blueprint.yaml",
+    "adapterResult": "adapter-result.yaml"
+  },
+  "modules": [
+    {
+      "id": "CATALOG",
+      "status": "ENABLED"
+    },
+    {
+      "id": "DASHBOARD",
+      "status": "ENABLED"
+    },
+    {
+      "id": "DATA_TABLE",
+      "status": "ENABLED"
+    },
+    {
+      "id": "FORM",
+      "status": "ENABLED"
+    },
+    {
+      "id": "IDENTITY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "RESERVATION",
+      "status": "ENABLED"
+    },
+    {
+      "id": "TASK",
+      "status": "ENABLED"
+    },
+    {
+      "id": "WORKFLOW_STEPPER",
+      "status": "ENABLED"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ROLE-001-69529C",
+      "name": "reviewer approves request",
+      "capabilities": [
+        "CAP-001-113309",
+        "CAP-002-9CB05F",
+        "CAP-003-C9E579",
+        "CAP-004-753A22"
+      ]
+    },
+    {
+      "id": "ROLE-002-4994C6",
+      "name": "notify owner when status changes",
+      "capabilities": [
+        "CAP-001-113309",
+        "CAP-002-9CB05F",
+        "CAP-003-C9E579",
+        "CAP-004-753A22"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "path": "/request_intake",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-69529C"
+      ]
+    },
+    {
+      "path": "/approval_flow",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-69529C"
+      ]
+    },
+    {
+      "path": "/reporting",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-69529C"
+      ]
+    },
+    {
+      "path": "/notifications",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-69529C"
+      ]
+    }
+  ],
+  "supportingEntities": [
+    {
+      "entityId": "ENT-001-113309",
+      "name": "Request_Intake",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-113309"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-5BD25E",
+          "DET-005-C55634",
+          "DET-006-F5A989"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-002-9CB05F",
+      "name": "Approval_Flow",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-9CB05F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-009-697F98",
+          "DET-010-F3C54B",
+          "DET-011-38F807",
+          "DET-012-A8B61B"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-003-C9E579",
+      "name": "Reporting",
+      "fields": [
+        {
+          "fieldId": "DET-016-40567B",
+          "name": "monthly trend report",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-004-C9E579"
+        ],
+        "sourceRequirementRefs": [
+          "DET-015-7A9B0C",
+          "DET-016-40567B"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-004-753A22",
+      "name": "Notifications",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "notify owner when status changes"
+        ],
+        "initialState": "notify owner when status changes",
+        "terminalStates": [
+          "notify owner when status changes"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-005-753A22"
+        ],
+        "sourceRequirementRefs": [
+          "DET-019-0AF146"
+        ]
+      }
+    }
+  ],
+  "domainExtensions": [
+    {
+      "id": "ENT-001-113309",
+      "name": "Request_Intake",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-113309"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-5BD25E",
+          "DET-005-C55634",
+          "DET-006-F5A989"
+        ]
+      }
+    },
+    {
+      "id": "ENT-002-9CB05F",
+      "name": "Approval_Flow",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-9CB05F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-009-697F98",
+          "DET-010-F3C54B",
+          "DET-011-38F807",
+          "DET-012-A8B61B"
+        ]
+      }
+    },
+    {
+      "id": "ENT-003-C9E579",
+      "name": "Reporting",
+      "fields": [
+        {
+          "fieldId": "DET-016-40567B",
+          "name": "monthly trend report",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-004-C9E579"
+        ],
+        "sourceRequirementRefs": [
+          "DET-015-7A9B0C",
+          "DET-016-40567B"
+        ]
+      }
+    },
+    {
+      "id": "ENT-004-753A22",
+      "name": "Notifications",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "notify owner when status changes"
+        ],
+        "initialState": "notify owner when status changes",
+        "terminalStates": [
+          "notify owner when status changes"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-005-753A22"
+        ],
+        "sourceRequirementRefs": [
+          "DET-019-0AF146"
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "WF-001-113309",
+      "name": "Request Intake workflow",
+      "actors": [
+        "ROLE-001-69529C",
+        "ROLE-002-4994C6"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "create request",
+          "to": "completed",
+          "actor": "ROLE-001-69529C",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "search requests",
+          "to": "completed",
+          "actor": "ROLE-001-69529C",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "filter by status",
+          "to": "completed",
+          "actor": "ROLE-001-69529C",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-001-113309"
+      ],
+      "relatedCapabilities": [
+        "CAP-001-113309"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-113309"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-5BD25E",
+          "DET-005-C55634",
+          "DET-006-F5A989"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-002-9CB05F",
+      "name": "Approval Flow workflow",
+      "actors": [
+        "ROLE-001-69529C",
+        "ROLE-002-4994C6"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "submitted",
+          "to": "completed",
+          "actor": "ROLE-001-69529C",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "approved",
+          "to": "completed",
+          "actor": "ROLE-001-69529C",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "rejected",
+          "to": "completed",
+          "actor": "ROLE-001-69529C",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "reviewer approves request",
+          "to": "completed",
+          "actor": "ROLE-001-69529C",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-002-9CB05F"
+      ],
+      "relatedCapabilities": [
+        "CAP-002-9CB05F"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-9CB05F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-009-697F98",
+          "DET-010-F3C54B",
+          "DET-011-38F807",
+          "DET-012-A8B61B"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-003-C9E579",
+      "name": "Reporting workflow",
+      "actors": [
+        "ROLE-001-69529C",
+        "ROLE-002-4994C6"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "view dashboard",
+          "to": "completed",
+          "actor": "ROLE-001-69529C",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-003-C9E579"
+      ],
+      "relatedCapabilities": [
+        "CAP-003-C9E579"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-004-C9E579"
+        ],
+        "sourceRequirementRefs": [
+          "DET-015-7A9B0C"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-004-753A22",
+      "name": "Notifications workflow",
+      "actors": [
+        "ROLE-001-69529C",
+        "ROLE-002-4994C6"
+      ],
+      "states": [
+        "notify owner when status changes"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-004-753A22"
+      ],
+      "relatedCapabilities": [
+        "CAP-004-753A22"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-005-753A22"
+        ],
+        "sourceRequirementRefs": [
+          "DET-019-0AF146"
+        ]
+      }
+    }
+  ],
+  "terminology": [
+    {
+      "source": "CAP-001-113309",
+      "preferred": "Request Intake"
+    },
+    {
+      "source": "CAP-002-9CB05F",
+      "preferred": "Approval Flow"
+    },
+    {
+      "source": "CAP-003-C9E579",
+      "preferred": "Reporting"
+    },
+    {
+      "source": "CAP-004-753A22",
+      "preferred": "Notifications"
+    }
+  ],
+  "uiDna": {
+    "preset": "OPERATIONAL",
+    "source": "BLUEPRINT"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-69529C",
+      "label": "Request Intake",
+      "intent": "/request_intake",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-69529C",
+      "label": "Approval Flow",
+      "intent": "/approval_flow",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-69529C",
+      "label": "Reporting",
+      "intent": "/reporting",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-69529C",
+      "label": "Notifications",
+      "intent": "/notifications",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-69529C",
+        "required": false
+      },
+      {
+        "roleId": "ROLE-002-4994C6",
+        "required": false
+      }
+    ]
+  },
+  "media": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "analytics": [
+    {
+      "id": "BLUEPRINT-METRIC-003",
+      "capabilityId": "CAP-003-C9E579",
+      "title": "Reporting"
+    }
+  ],
+  "validationPlan": {
+    "expectedGates": [
+      "blueprint-capability-coverage",
+      "role-surfaces",
+      "runtime-smoke"
+    ]
+  },
+  "delivery": {
+    "manifest": "delivery-manifest.yaml",
+    "mode": "DEMO"
+  },
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

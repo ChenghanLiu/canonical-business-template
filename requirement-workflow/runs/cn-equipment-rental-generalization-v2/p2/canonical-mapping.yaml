@@ -1,0 +1,1446 @@
+{
+  "schemaVersion": 1,
+  "requirementSource": {
+    "artifact": "customer-requirements.yaml",
+    "p1StatusRequired": "PASS"
+  },
+  "modules": [
+    {
+      "id": "catalog",
+      "canonicalModule": "CATALOG",
+      "status": "ENABLED"
+    },
+    {
+      "id": "content",
+      "canonicalModule": "CONTENT",
+      "status": "ENABLED"
+    },
+    {
+      "id": "dashboard",
+      "canonicalModule": "DASHBOARD",
+      "status": "ENABLED"
+    },
+    {
+      "id": "identity",
+      "canonicalModule": "IDENTITY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "media",
+      "canonicalModule": "MEDIA",
+      "status": "ENABLED"
+    },
+    {
+      "id": "notification-in-app",
+      "canonicalModule": "NOTIFICATION_IN_APP",
+      "status": "ENABLED"
+    },
+    {
+      "id": "order",
+      "canonicalModule": "ORDER",
+      "status": "ENABLED"
+    }
+  ],
+  "requirementMappings": [
+    {
+      "mappingId": "MAP-REQ-FUNC-001",
+      "requirementId": "REQ-FUNC-001",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-002",
+      "requirementId": "REQ-FUNC-002",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-003",
+      "requirementId": "REQ-FUNC-003",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-004",
+      "requirementId": "REQ-FUNC-004",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-005",
+      "requirementId": "REQ-FUNC-005",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "ORDER",
+      "implementationOwner": "ORDER",
+      "rationale": "Canonical ORDER already owns this lifecycle/capability.",
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-006",
+      "requirementId": "REQ-FUNC-006",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-007",
+      "requirementId": "REQ-FUNC-007",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-008",
+      "requirementId": "REQ-FUNC-008",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "ORDER",
+      "implementationOwner": "ORDER",
+      "rationale": "Canonical ORDER already owns this lifecycle/capability.",
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-009",
+      "requirementId": "REQ-FUNC-009",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-010",
+      "requirementId": "REQ-FUNC-010",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "NOTIFICATION_IN_APP",
+      "implementationOwner": "NOTIFICATION_IN_APP",
+      "rationale": "Canonical NOTIFICATION_IN_APP already owns this lifecycle/capability.",
+      "actions": [
+        "NOTIFICATION_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-011",
+      "requirementId": "REQ-FUNC-011",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-012",
+      "requirementId": "REQ-FUNC-012",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-013",
+      "requirementId": "REQ-FUNC-013",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-014",
+      "requirementId": "REQ-FUNC-014",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-015",
+      "requirementId": "REQ-FUNC-015",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-016",
+      "requirementId": "REQ-FUNC-016",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "ORDER",
+      "implementationOwner": "ORDER",
+      "rationale": "Canonical ORDER already owns this lifecycle/capability.",
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-017",
+      "requirementId": "REQ-FUNC-017",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-018",
+      "requirementId": "REQ-FUNC-018",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-019",
+      "requirementId": "REQ-FUNC-019",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-020",
+      "requirementId": "REQ-FUNC-020",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-021",
+      "requirementId": "REQ-FUNC-021",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-022",
+      "requirementId": "REQ-FUNC-022",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-023",
+      "requirementId": "REQ-FUNC-023",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-024",
+      "requirementId": "REQ-FUNC-024",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "ORDER",
+      "implementationOwner": "ORDER",
+      "rationale": "Canonical ORDER already owns this lifecycle/capability.",
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-025",
+      "requirementId": "REQ-FUNC-025",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "ORDER",
+      "implementationOwner": "ORDER",
+      "rationale": "Canonical ORDER already owns this lifecycle/capability.",
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-026",
+      "requirementId": "REQ-FUNC-026",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-027",
+      "requirementId": "REQ-FUNC-027",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CONTENT",
+      "implementationOwner": "CONTENT",
+      "rationale": "Canonical CONTENT already owns this lifecycle/capability.",
+      "actions": [
+        "CONTENT_USE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-028",
+      "requirementId": "REQ-FUNC-028",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-029",
+      "requirementId": "REQ-FUNC-029",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "IDENTITY",
+      "implementationOwner": "IDENTITY",
+      "rationale": "Canonical IDENTITY already owns this lifecycle/capability.",
+      "actions": [
+        "IDENTITY_USE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-030",
+      "requirementId": "REQ-FUNC-030",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-031",
+      "requirementId": "REQ-FUNC-031",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-032",
+      "requirementId": "REQ-FUNC-032",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-033",
+      "requirementId": "REQ-FUNC-033",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-034",
+      "requirementId": "REQ-FUNC-034",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-035",
+      "requirementId": "REQ-FUNC-035",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-036",
+      "requirementId": "REQ-FUNC-036",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-037",
+      "requirementId": "REQ-FUNC-037",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-038",
+      "requirementId": "REQ-FUNC-038",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-039",
+      "requirementId": "REQ-FUNC-039",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-040",
+      "requirementId": "REQ-FUNC-040",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-041",
+      "requirementId": "REQ-FUNC-041",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "ORDER",
+      "implementationOwner": "ORDER",
+      "rationale": "Canonical ORDER already owns this lifecycle/capability.",
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-042",
+      "requirementId": "REQ-FUNC-042",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "ORDER",
+      "implementationOwner": "ORDER",
+      "rationale": "Canonical ORDER already owns this lifecycle/capability.",
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-043",
+      "requirementId": "REQ-FUNC-043",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-044",
+      "requirementId": "REQ-FUNC-044",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-045",
+      "requirementId": "REQ-FUNC-045",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-046",
+      "requirementId": "REQ-FUNC-046",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-047",
+      "requirementId": "REQ-FUNC-047",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "ORDER",
+      "implementationOwner": "ORDER",
+      "rationale": "Canonical ORDER already owns this lifecycle/capability.",
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-048",
+      "requirementId": "REQ-FUNC-048",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-049",
+      "requirementId": "REQ-FUNC-049",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-050",
+      "requirementId": "REQ-FUNC-050",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-051",
+      "requirementId": "REQ-FUNC-051",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-052",
+      "requirementId": "REQ-FUNC-052",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-053",
+      "requirementId": "REQ-FUNC-053",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-054",
+      "requirementId": "REQ-FUNC-054",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "ORDER",
+      "implementationOwner": "ORDER",
+      "rationale": "Canonical ORDER already owns this lifecycle/capability.",
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-055",
+      "requirementId": "REQ-FUNC-055",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-FUNC-056",
+      "requirementId": "REQ-FUNC-056",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-001",
+      "requirementId": "REQ-WF-001",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-002",
+      "requirementId": "REQ-WF-002",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "ORDER",
+      "implementationOwner": "ORDER",
+      "rationale": "Canonical ORDER already owns this lifecycle/capability.",
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-003",
+      "requirementId": "REQ-WF-003",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-004",
+      "requirementId": "REQ-WF-004",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-005",
+      "requirementId": "REQ-WF-005",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-006",
+      "requirementId": "REQ-WF-006",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-007",
+      "requirementId": "REQ-WF-007",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "ORDER",
+      "implementationOwner": "ORDER",
+      "rationale": "Canonical ORDER already owns this lifecycle/capability.",
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-WF-008",
+      "requirementId": "REQ-WF-008",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG already owns this lifecycle/capability.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "OWN"
+    },
+    {
+      "mappingId": "MAP-REQ-ANALYTICS-001",
+      "requirementId": "REQ-ANALYTICS-001",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "DASHBOARD",
+      "implementationOwner": "DASHBOARD",
+      "rationale": "Canonical DASHBOARD already owns this lifecycle/capability.",
+      "actions": [
+        "DASHBOARD_READ"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-ANALYTICS-002",
+      "requirementId": "REQ-ANALYTICS-002",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "DASHBOARD",
+      "implementationOwner": "DASHBOARD",
+      "rationale": "Canonical DASHBOARD already owns this lifecycle/capability.",
+      "actions": [
+        "DASHBOARD_READ"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-MEDIA-001",
+      "requirementId": "REQ-MEDIA-001",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "MEDIA",
+      "implementationOwner": "MEDIA",
+      "rationale": "Canonical MEDIA already owns this lifecycle/capability.",
+      "actions": [
+        "MEDIA_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-MEDIA-002",
+      "requirementId": "REQ-MEDIA-002",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "MEDIA",
+      "implementationOwner": "MEDIA",
+      "rationale": "Canonical MEDIA already owns this lifecycle/capability.",
+      "actions": [
+        "MEDIA_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-MEDIA-003",
+      "requirementId": "REQ-MEDIA-003",
+      "classification": "DIRECT_REUSE",
+      "canonicalModule": "MEDIA",
+      "implementationOwner": "MEDIA",
+      "rationale": "Canonical MEDIA already owns this lifecycle/capability.",
+      "actions": [
+        "MEDIA_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    },
+    {
+      "mappingId": "MAP-REQ-INV-001",
+      "requirementId": "REQ-INV-001",
+      "classification": "DOMAIN_EXTENSION",
+      "canonicalModule": "CATALOG",
+      "implementationOwner": "CATALOG",
+      "rationale": "Canonical CATALOG owns core lifecycle; typed domain data is required.",
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "dataScope": "SCOPED"
+    }
+  ],
+  "roleMatrixRef": "role-capability-matrix.yaml",
+  "actionMappings": [
+    {
+      "capabilityId": "CAP-FUNC-001",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-002",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-003",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-004",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-005",
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "canonicalModule": "ORDER",
+      "dataScope": "OWN"
+    },
+    {
+      "capabilityId": "CAP-FUNC-005",
+      "canonicalAction": "ORDER_READ_OWN",
+      "canonicalModule": "ORDER",
+      "dataScope": "OWN"
+    },
+    {
+      "capabilityId": "CAP-FUNC-006",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-007",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-008",
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-008",
+      "canonicalAction": "ORDER_READ_OWN",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-009",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-010",
+      "canonicalAction": "NOTIFICATION_READ_OWN",
+      "canonicalModule": "NOTIFICATION_IN_APP",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-011",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-012",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-013",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-014",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-015",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-016",
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-016",
+      "canonicalAction": "ORDER_READ_OWN",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-017",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-018",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-019",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-020",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-021",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-022",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-023",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-024",
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-024",
+      "canonicalAction": "ORDER_READ_OWN",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-025",
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-025",
+      "canonicalAction": "ORDER_READ_OWN",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-026",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-027",
+      "canonicalAction": "CONTENT_USE",
+      "canonicalModule": "CONTENT",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-028",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-029",
+      "canonicalAction": "IDENTITY_USE",
+      "canonicalModule": "IDENTITY",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-030",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-031",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-032",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-033",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-034",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-035",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-036",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-037",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-038",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-039",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-040",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-041",
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "canonicalModule": "ORDER",
+      "dataScope": "OWN"
+    },
+    {
+      "capabilityId": "CAP-FUNC-041",
+      "canonicalAction": "ORDER_READ_OWN",
+      "canonicalModule": "ORDER",
+      "dataScope": "OWN"
+    },
+    {
+      "capabilityId": "CAP-FUNC-042",
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-042",
+      "canonicalAction": "ORDER_READ_OWN",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-043",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-044",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-045",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-046",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-047",
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-047",
+      "canonicalAction": "ORDER_READ_OWN",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-048",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-049",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-050",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-051",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-052",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-053",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-054",
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-054",
+      "canonicalAction": "ORDER_READ_OWN",
+      "canonicalModule": "ORDER",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-055",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    },
+    {
+      "capabilityId": "CAP-FUNC-056",
+      "canonicalAction": "CATALOG_MANAGE",
+      "canonicalModule": "CATALOG",
+      "dataScope": "SCOPED"
+    }
+  ],
+  "workflowMappings": [
+    {
+      "workflowId": "WF-001",
+      "requirementIds": [
+        "REQ-WF-001"
+      ],
+      "canonicalModule": "CATALOG",
+      "actions": [
+        "__"
+      ]
+    },
+    {
+      "workflowId": "WF-002",
+      "requirementIds": [
+        "REQ-WF-002"
+      ],
+      "canonicalModule": "ORDER",
+      "actions": [
+        "__"
+      ]
+    },
+    {
+      "workflowId": "WF-003",
+      "requirementIds": [
+        "REQ-WF-003"
+      ],
+      "canonicalModule": "CATALOG",
+      "actions": [
+        "__"
+      ]
+    },
+    {
+      "workflowId": "WF-004",
+      "requirementIds": [
+        "REQ-WF-004"
+      ],
+      "canonicalModule": "CATALOG",
+      "actions": [
+        "__"
+      ]
+    },
+    {
+      "workflowId": "WF-005",
+      "requirementIds": [
+        "REQ-WF-005"
+      ],
+      "canonicalModule": "CATALOG",
+      "actions": [
+        "ACTION"
+      ]
+    },
+    {
+      "workflowId": "WF-006",
+      "requirementIds": [
+        "REQ-WF-006"
+      ],
+      "canonicalModule": "CATALOG",
+      "actions": [
+        "__"
+      ]
+    },
+    {
+      "workflowId": "WF-007",
+      "requirementIds": [
+        "REQ-WF-007"
+      ],
+      "canonicalModule": "ORDER",
+      "actions": [
+        "__"
+      ]
+    },
+    {
+      "workflowId": "WF-008",
+      "requirementIds": [
+        "REQ-WF-008"
+      ],
+      "canonicalModule": "CATALOG",
+      "actions": [
+        "__"
+      ]
+    }
+  ],
+  "statusMappings": [
+    {
+      "workflowId": "WF-001",
+      "customerStatus": "- 已完成",
+      "canonicalStatus": "-_已完成"
+    },
+    {
+      "workflowId": "WF-002",
+      "customerStatus": "- 订单可进入“已完成”",
+      "canonicalStatus": "-_订单可进入“已完成”"
+    },
+    {
+      "workflowId": "WF-003",
+      "customerStatus": "- 完成日期",
+      "canonicalStatus": "-_完成日期"
+    },
+    {
+      "workflowId": "WF-004",
+      "customerStatus": "- 已完成",
+      "canonicalStatus": "-_已完成"
+    },
+    {
+      "workflowId": "WF-005",
+      "customerStatus": "维修完成后可以恢复：",
+      "canonicalStatus": "维修完成后可以恢复："
+    },
+    {
+      "workflowId": "WF-006",
+      "customerStatus": "- 维修完成",
+      "canonicalStatus": "-_维修完成"
+    },
+    {
+      "workflowId": "WF-007",
+      "customerStatus": "- 已完成订单",
+      "canonicalStatus": "-_已完成订单"
+    },
+    {
+      "workflowId": "WF-008",
+      "customerStatus": "- 已完成维修",
+      "canonicalStatus": "-_已完成维修"
+    }
+  ],
+  "invariantOwnership": [
+    {
+      "id": "REQ-INV-001",
+      "statement": "Any money-related operations are showcase-only.",
+      "canonicalModule": "CATALOG",
+      "owner": "CATALOG"
+    }
+  ],
+  "dataOwnership": [
+    {
+      "entity": "Order",
+      "ownershipType": "CANONICAL_CORE_ENTITY",
+      "canonicalModule": "ORDER"
+    },
+    {
+      "entity": "Product",
+      "ownershipType": "CANONICAL_CORE_ENTITY",
+      "canonicalModule": "CATALOG"
+    },
+    {
+      "entity": "Equipment",
+      "ownershipType": "CANONICAL_CORE_ENTITY",
+      "canonicalModule": "CATALOG"
+    },
+    {
+      "entity": "User",
+      "ownershipType": "INFRASTRUCTURE",
+      "canonicalModule": "IDENTITY"
+    }
+  ],
+  "domainExtensions": [],
+  "escapeHatches": []
+}

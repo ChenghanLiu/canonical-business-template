@@ -8,6 +8,7 @@ or customer code generation.
 
 import argparse
 import os
+import sys
 from pathlib import Path
 
 from gates import evaluate_semantic_gate, validate_schema
@@ -16,6 +17,12 @@ from normalizer import normalize_model_output
 from output_writer import write_run
 from prompt_builder import build_request
 from yaml_io import read_structured
+
+
+TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from traceability_contract import attach_p1_trace, required_failures
 
 
 MAX_REPAIR_ATTEMPTS = 2
@@ -35,8 +42,22 @@ def compile_requirements(input_path, output_dir, client=None, clarifications_pat
     p1_dir.mkdir(parents=True, exist_ok=True)
     while True:
         artifact = normalize_model_output(model_output, raw_text, clarifications)
+        artifact = attach_p1_trace(raw_text, artifact)
         schema_findings = validate_schema(artifact, p1_dir, root=root)
         gate = evaluate_semantic_gate(artifact, schema_findings)
+        trace_failures = required_failures(artifact.get("traceabilityContract", {}).get("requirements", []))
+        if trace_failures:
+            gate["status"] = "FAIL"
+            gate["nextPhaseAllowed"] = None
+            gate.setdefault("findings", []).extend(
+                {
+                    "code": "P1_REQUIRED_REQUIREMENT_NOT_PRESERVED",
+                    "severity": "BLOCKING",
+                    "message": "Required requirement is not preserved in P1 trace: %s" % item.get("requirementId"),
+                    "requirementId": item.get("requirementId"),
+                }
+                for item in trace_failures
+            )
         schema_ok = not schema_findings
         if schema_ok or repair_attempts >= MAX_REPAIR_ATTEMPTS or validate_only:
             break
@@ -51,6 +72,8 @@ def compile_requirements(input_path, output_dir, client=None, clarifications_pat
         "conflictCount": len(artifact.get("conflicts", [])),
         "unresolvedCount": len(artifact.get("unresolvedItems", [])),
         "blockingCount": gate["blockingCount"],
+        "traceabilityContractVersion": artifact.get("traceabilityContract", {}).get("contractVersion"),
+        "traceabilityCoverage": artifact.get("traceabilityContract", {}).get("summary", {}),
         "repairAttempts": repair_attempts,
         "nextPhaseAllowed": gate["nextPhaseAllowed"],
         "findings": gate["findings"],
@@ -103,4 +126,3 @@ def main(argv=None):
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

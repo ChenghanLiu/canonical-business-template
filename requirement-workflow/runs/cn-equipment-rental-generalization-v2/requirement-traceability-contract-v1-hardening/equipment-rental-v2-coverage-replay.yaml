@@ -1,0 +1,19 @@
+{
+  "replaySource": {
+    "diagnosisReport": "requirement-workflow/runs/cn-equipment-rental-generalization-v2/false-pass-chain-diagnosis/CN_EQUIPMENT_RENTAL_V2_FALSE_PASS_CHAIN_DIAGNOSIS_REPORT.md",
+    "diagnosisJson": "requirement-workflow/runs/cn-equipment-rental-generalization-v2/false-pass-chain-diagnosis/false-pass-chain-diagnosis.json",
+    "fullBenchmarkRerun": false
+  },
+  "replayMode": "READ_ONLY_DIAGNOSIS_REPLAY_THROUGH_NEW_CONTRACT",
+  "overall": "DETECTS_PREVIOUS_FALSE_PASS_CHAIN",
+  "detections": {
+    "moduleGaps": "YES",
+    "productLanguageGap": "YES",
+    "requiredRoleContextGap": "YES",
+    "stalePetClinicCredentials": "YES"
+  },
+  "limits": {
+    "customerRuntimeRevalidated": false,
+    "reason": "User explicitly requested no full equipment-rental benchmark rerun."
+  }
+}

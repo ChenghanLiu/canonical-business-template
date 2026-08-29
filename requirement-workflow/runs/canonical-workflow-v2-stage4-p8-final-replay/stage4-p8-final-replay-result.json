@@ -1,0 +1,124 @@
+{
+  "runId": "canonical-workflow-v2-stage4-p8-final-replay",
+  "mode": "P8_ONLY_AFTER_BOUNDED_P8_HARDENING",
+  "upstreamAcceptanceEvidence": {
+    "stage4RunId": "canonical-workflow-v2-stage4-final-rerun",
+    "customerIdentityAtP5P6Pass": {
+      "path": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun",
+      "functionalSourceFileCount": 7472,
+      "functionalSourceTreeSha256": "f98e43b5cbe3b6dd656cb1ad442dada1eba6a612592d05ee385e9aa2bfb37bda",
+      "p5Status": "PASS",
+      "p6Status": "PASS"
+    },
+    "currentCustomerIdentity": {
+      "path": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun",
+      "functionalSourceFileCount": 7472,
+      "functionalSourceTreeSha256": "f98e43b5cbe3b6dd656cb1ad442dada1eba6a612592d05ee385e9aa2bfb37bda"
+    },
+    "immutable": true,
+    "p5Status": "PASS",
+    "p6Status": "PASS",
+    "p7Status": "NOT_RUN_NO_REPAIR_REQUIRED"
+  },
+  "p8Version": "1.2",
+  "p8Gates": {
+    "backendTests": "PASS",
+    "backendPackage": "PASS",
+    "frontendBuild": "PASS",
+    "localeBuild": "PASS",
+    "dockerRuntime": "PASS",
+    "customerSmoke": "PASS",
+    "authSmoke": "PASS",
+    "roleSmoke": "PASS",
+    "deliveryTreePreparation": "PASS",
+    "secretScan": "PASS",
+    "absolutePathScan": "FAIL",
+    "internalTerminologyScan": "FAIL",
+    "manifestPortability": "FAIL",
+    "finalPayloadVerification": "FAIL",
+    "archiveCreation": "FAIL",
+    "archiveVerification": "NO"
+  },
+  "finalPayload": {
+    "root": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-delivery",
+    "identity": {
+      "root": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-delivery",
+      "fileCount": 612,
+      "sha256": "4cf82168b3470b20d9e26e90c4b4a9b303798b7bddb8b377950c8dae13406603"
+    },
+    "fileCount": 612,
+    "envFiles": [],
+    "envExampleFiles": [
+      ".env.example"
+    ],
+    "secretFindings": [],
+    "developerAbsolutePathFindings": [
+      {
+        "path": "delivery-manifest.json",
+        "valueClass": "developer_absolute_path"
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "valueClass": "developer_absolute_path"
+      }
+    ],
+    "internalTerminologyFindings": [
+      {
+        "path": "delivery-manifest.json",
+        "term": "canonical-business-template"
+      },
+      {
+        "path": "delivery-manifest.yaml",
+        "term": "canonical-business-template"
+      }
+    ],
+    "internalWorkflowArtifactFindings": []
+  },
+  "archive": {
+    "created": false,
+    "path": "",
+    "verified": false
+  },
+  "overallStatus": "FAILED",
+  "frameworkChanges": [
+    "requirement-workflow/delivery/delivery_agent.py",
+    "requirement-workflow/delivery/tests/test_delivery_agent.py"
+  ],
+  "customerChanges": 0,
+  "finalArchitectureClosureStatus": "NOT_COMPLETE",
+  "recommendedNextAction": "REASSESS_P8_DELIVERY_BOUNDARY",
+  "firstRemainingFailure": "delivery-manifest portability/internal terminology after metadata generation",
+  "exactLines": {
+    "Replay Mode": "P8_ONLY_AFTER_BOUNDED_P8_HARDENING",
+    "Stage 4 Customer Changed Since Final P5/P6 PASS": "NO",
+    "Frozen Final P5 Evidence Reused": "YES",
+    "Frozen Final P6 Evidence Reused": "YES",
+    "Blueprint Reexecuted During P8 Replay": "NO",
+    "Adapter Reexecuted During P8 Replay": "NO",
+    "P4 Reexecuted During P8 Replay": "NO",
+    "P5 Reexecuted During P8 Replay": "NO",
+    "P6 Reexecuted During P8 Replay": "NO",
+    "P7 Invoked During P8 Replay": "NO",
+    "P8 Backend Tests": "PASS",
+    "P8 Backend Package": "PASS",
+    "P8 Frontend Build": "PASS",
+    "P8 Locale Build": "PASS",
+    "P8 Docker Runtime": "PASS",
+    "P8 Customer Smoke": "PASS",
+    "P8 Auth Smoke": "PASS",
+    "P8 Role Smoke": "PASS",
+    "P8 Secret Scan": "PASS",
+    "P8 Absolute Path Scan": "FAIL",
+    "P8 Internal Terminology Scan": "FAIL",
+    "P8 Manifest Portability": "FAIL",
+    "P8 Final Payload Verification": "FAIL",
+    "Real .env Files In Final Payload": 0,
+    "Developer Absolute Path Findings In Final Payload": 2,
+    "Internal Terminology Findings In Final Payload": 2,
+    "Internal Workflow Artifact Findings In Final Payload": 0,
+    "Delivery Archive Created": "NO",
+    "Delivery Archive Verified": "NO",
+    "P8 Overall Status": "FAIL",
+    "Customer Functional Source Changes During P8 Replay": 0
+  }
+}

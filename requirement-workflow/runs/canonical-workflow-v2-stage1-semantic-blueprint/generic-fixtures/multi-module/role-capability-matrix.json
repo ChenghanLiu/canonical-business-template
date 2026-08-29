@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "roles": [
+    {
+      "id": "ROLE-001-69529C",
+      "name": "reviewer approves request",
+      "capabilities": [
+        {
+          "capability": "CAP-001-113309",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-002-9CB05F",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-003-C9E579",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-004-753A22",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [
+        {
+          "navId": "NAV-001-113309",
+          "label": "Request Intake",
+          "targetPage": "PAGE-001-113309",
+          "routeExpectation": "/request_intake"
+        },
+        {
+          "navId": "NAV-002-9CB05F",
+          "label": "Approval Flow",
+          "targetPage": "PAGE-002-9CB05F",
+          "routeExpectation": "/approval_flow"
+        },
+        {
+          "navId": "NAV-003-C9E579",
+          "label": "Reporting",
+          "targetPage": "PAGE-003-C9E579",
+          "routeExpectation": "/reporting"
+        },
+        {
+          "navId": "NAV-004-753A22",
+          "label": "Notifications",
+          "targetPage": "PAGE-004-753A22",
+          "routeExpectation": "/notifications"
+        }
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-9CB05F"
+        ],
+        "sourceRequirementRefs": []
+      }
+    },
+    {
+      "id": "ROLE-002-4994C6",
+      "name": "notify owner when status changes",
+      "capabilities": [
+        {
+          "capability": "CAP-001-113309",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-002-9CB05F",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-003-C9E579",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-004-753A22",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-005-753A22"
+        ],
+        "sourceRequirementRefs": []
+      }
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

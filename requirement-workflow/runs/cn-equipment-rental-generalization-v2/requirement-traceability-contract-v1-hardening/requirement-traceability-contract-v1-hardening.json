@@ -1,0 +1,136 @@
+{
+  "contractVersion": 1,
+  "hardeningType": "BOUNDED_MULTI_PHASE_REQUIREMENT_COVERAGE",
+  "status": "IMPLEMENTED_WITH_FOCUSED_VALIDATION",
+  "scope": {
+    "frameworkSource": "/Users/liuchenghan/Desktop/canonical-business-template",
+    "customerFunctionalSourceChangesDuringHardening": 0,
+    "fullEquipmentRentalBenchmarkRerun": false,
+    "equipmentRentalSpecificFrameworkLogicAdded": false,
+    "petClinicSpecificFrameworkLogicAdded": false,
+    "rawEquipmentRentalRequirementsModified": false,
+    "p7V116RepairSemanticsModified": false,
+    "repairAttemptBudgetIncreased": false
+  },
+  "contract": {
+    "stableRequirementIdentityImplemented": true,
+    "requiredRequirementCanSilentlyDisappearBetweenPhases": false,
+    "requirementTypes": [
+      "PRODUCT_LANGUAGE",
+      "ROLE",
+      "ROLE_CAPABILITY",
+      "MODULE",
+      "WORKFLOW",
+      "STATE_MODEL",
+      "DATA_REQUIREMENT",
+      "NAVIGATION",
+      "SEARCH_FILTER",
+      "DEMO_DATA",
+      "NON_PRODUCTION_POLICY",
+      "UI_REQUIREMENT",
+      "OTHER"
+    ],
+    "criticality": [
+      "REQUIRED",
+      "OPTIONAL",
+      "INFORMATIONAL"
+    ],
+    "passStates": [
+      "PRESERVED",
+      "MAPPED",
+      "PLANNED",
+      "MATERIALIZED",
+      "VALIDATED",
+      "RUNTIME_VERIFIED",
+      "NOT_APPLICABLE"
+    ],
+    "failureStates": [
+      "WEAKENED",
+      "UNMAPPED",
+      "UNPLANNED",
+      "NOT_MATERIALIZED",
+      "NOT_VALIDATED",
+      "NOT_RUNTIME_VERIFIED",
+      "BLOCKED"
+    ]
+  },
+  "phaseHardening": {
+    "P1": {
+      "status": "IMPLEMENTED",
+      "files": [
+        "requirement-workflow/compiler/requirement_compiler.py",
+        "requirement-workflow/compiler/output_writer.py",
+        "requirement-workflow/tools/traceability_contract.py"
+      ],
+      "evidence": "P1 attaches traceabilityContract to customer-requirements.yaml and writes p1/requirement-traceability.yaml."
+    },
+    "P2": {
+      "status": "IMPLEMENTED",
+      "files": [
+        "requirement-workflow/mapper/models.py",
+        "requirement-workflow/mapper/mapping_validator.py",
+        "requirement-workflow/mapper/canonical_mapper.py",
+        "requirement-workflow/tools/traceability_contract.py"
+      ],
+      "evidence": "P2 advances required requirements to MAPPED or explicit failure and writes p2/requirement-traceability.yaml."
+    },
+    "P3": {
+      "status": "IMPLEMENTED",
+      "files": [
+        "requirement-workflow/planner/models.py",
+        "requirement-workflow/planner/planning_validator.py",
+        "requirement-workflow/planner/product_planner.py",
+        "requirement-workflow/tools/traceability_contract.py"
+      ],
+      "evidence": "P3 adds implementationObligations and blocks required UNPLANNED trace rows."
+    },
+    "P4": {
+      "status": "IMPLEMENTED",
+      "files": [
+        "requirement-workflow/executor/conversion_executor.py",
+        "requirement-workflow/tools/traceability_contract.py"
+      ],
+      "evidence": "P4 writes requirement-coverage.yaml and separates requirement coverage from materialization health; real execution blocks missing required materialization evidence."
+    },
+    "P5": {
+      "status": "IMPLEMENTED",
+      "files": [
+        "requirement-workflow/validator/validation_agent.py",
+        "requirement-workflow/tools/traceability_contract.py"
+      ],
+      "evidence": "P5 consumes P4 requirement coverage and blocks missing or failed required trace rows."
+    },
+    "P6": {
+      "status": "IMPLEMENTED",
+      "files": [
+        "requirement-workflow/visual-validator/visual_qa_agent.py",
+        "requirement-workflow/tools/traceability_contract.py"
+      ],
+      "evidence": "P6 counts required current-run role contexts and applies generic product-language gross mismatch checks."
+    },
+    "P8": {
+      "status": "IMPLEMENTED",
+      "files": [
+        "requirement-workflow/delivery/delivery_agent.py"
+      ],
+      "evidence": "P8 smoke reads generatedRolePolicy.ts accounts and no longer falls back to pet-clinic usernames."
+    }
+  },
+  "focusedValidation": {
+    "pythonCompile": "PASS",
+    "unittest": {
+      "command": "python3 requirement-workflow/tools/tests/test_traceability_contract.py",
+      "tests": 2,
+      "status": "PASS"
+    },
+    "boundedP1ToP4DryRun": {
+      "status": "PASS",
+      "fullCrossDomainBenchmarkPerformed": false,
+      "notes": "Synthetic generic requirements flowed through P1/P2/P3 and P4 dry-run emitted requirement coverage without P5 handoff."
+    },
+    "pytest": {
+      "status": "NOT_RUN",
+      "reason": "Local default python3 is 3.6.8 and has no pytest module installed."
+    }
+  }
+}

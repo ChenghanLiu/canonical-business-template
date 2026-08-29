@@ -31,6 +31,22 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 
+TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from traceability_contract import visible_language_mismatch
+from blueprint_validation_contract import (
+    BLUEPRINT_MODE,
+    LEGACY_MODE,
+    VALIDATION_EXPECTATION_VERSION,
+    VALIDATION_MODES,
+    derive_validation_expectations,
+    normalize_expected_role_id,
+    plan_runtime_contexts,
+    read_structured as read_blueprint_structured,
+)
+
+
 VERSION = "1.1"
 LIVE_COLLECTOR_VERSION = "P6_BROWSER_SAMPLE_PIPELINE_V1"
 STATUSES = {"PASS", "REPAIR_REQUIRED", "BLOCKED"}
@@ -41,7 +57,7 @@ SEVERITIES = {"BLOCKER", "HIGH", "MEDIUM", "LOW", "INFO"}
 CONFIDENCE = {"HIGH", "MEDIUM", "LOW"}
 DETECTED_BY = {"DETERMINISTIC", "BOUNDED_AI_ASSISTED"}
 EVIDENCE_TYPES = {"SOURCE", "ARTIFACT", "API", "DATABASE", "BUILD", "TEST", "RUNTIME", "ROUTE", "CONFIG", "VALIDATOR", "BROWSER", "SCREENSHOT", "DOM", "GEOMETRY", "CONSOLE", "NETWORK"}
-REPAIR_SCOPES = {"CUSTOMER_CODE", "P4_FRAMEWORK", "P3_PLAN", "P2_MAPPING", "P1_REQUIREMENT", "ENVIRONMENT", "UNKNOWN"}
+REPAIR_SCOPES = {"CUSTOMER_CODE", "P4_FRAMEWORK", "P3_PLAN", "P2_MAPPING", "P1_REQUIREMENT", "ENVIRONMENT", "UNSUPPORTED_SEMANTIC_CAPABILITY", "UNKNOWN"}
 REPAIR_CLASSES = {
     "LAYOUT_REPAIR",
     "RESPONSIVE_REPAIR",
@@ -55,6 +71,7 @@ REPAIR_CLASSES = {
     "CUSTOMER_IDENTITY_REPAIR",
     "FRAMEWORK_HARDENING_REQUIRED",
     "ENVIRONMENT_RECOVERY",
+    "SEMANTIC_CAPABILITY_NOT_BOUNDED",
     "UNKNOWN_REPAIR",
 }
 P6_CATEGORIES = {
@@ -93,6 +110,7 @@ CATEGORIES = P6_CATEGORIES | {
 }
 PRIORITY_BY_SEVERITY = {"BLOCKER": "P0", "HIGH": "P1", "MEDIUM": "P2", "LOW": "P3", "INFO": "P3"}
 REPAIR_BY_CATEGORY = {
+    "REQUIREMENT_TRACEABILITY": ("P4_FRAMEWORK", "FRAMEWORK_HARDENING_REQUIRED"),
     "VISUAL_LAYOUT": ("CUSTOMER_CODE", "LAYOUT_REPAIR"),
     "RESPONSIVE_LAYOUT": ("CUSTOMER_CODE", "RESPONSIVE_REPAIR"),
     "SURFACE_UX": ("CUSTOMER_CODE", "SURFACE_POLICY_REPAIR"),
@@ -275,6 +293,11 @@ class Finding:
     sourceP3Refs: list = field(default_factory=list)
     sourceP4Refs: list = field(default_factory=list)
     sourceP5Refs: list = field(default_factory=list)
+    capabilityId: str = ""
+    workflowId: str = ""
+    roleId: str = ""
+    blueprintRef: str = ""
+    requirementLevel: str = ""
     affectedFiles: list = field(default_factory=list)
     affectedRoutes: list = field(default_factory=list)
     affectedApis: list = field(default_factory=list)
@@ -367,6 +390,8 @@ class Context:
         self.environment = {}
         self.metrics = {}
         self.checks = []
+        self.validation_mode = getattr(args, "validation_mode", LEGACY_MODE)
+        self.blueprint_path = Path(getattr(args, "blueprint", "")).resolve() if getattr(args, "blueprint", "") else None
 
     def add_finding(self, category, severity, title, description, expected="", actual="", evidence=None, **kwargs):
         assert category in CATEGORIES, category
@@ -425,6 +450,11 @@ class Context:
             sourceP3Refs=kwargs.get("sourceP3Refs", []),
             sourceP4Refs=kwargs.get("sourceP4Refs", []),
             sourceP5Refs=kwargs.get("sourceP5Refs", []),
+            capabilityId=kwargs.get("capabilityId", ""),
+            workflowId=kwargs.get("workflowId", ""),
+            roleId=kwargs.get("roleId", ""),
+            blueprintRef=kwargs.get("blueprintRef", ""),
+            requirementLevel=kwargs.get("requirementLevel", ""),
             affectedFiles=kwargs.get("affectedFiles", []),
             affectedRoutes=kwargs.get("affectedRoutes", []),
             affectedApis=kwargs.get("affectedApis", []),
@@ -458,10 +488,18 @@ class Context:
 
 
 def load_artifacts(ctx):
+    ctx.artifacts["p1_requirements"] = read_structured(ctx.p1 / "customer-requirements.yaml")
     ctx.artifacts["p3_product_plan"] = read_structured(ctx.p3 / "product-plan.yaml")
+    ctx.artifacts["p3_build_spec"] = read_structured(ctx.p3 / "customer-build-spec.yaml")
     ctx.artifacts["p4_roles"] = read_structured(ctx.p4 / "role-materialization-evidence.yaml")
+    ctx.artifacts["p4_requirement_coverage"] = read_structured(ctx.p4 / "requirement-coverage.yaml")
     ctx.artifacts["p4_runtime"] = read_structured(ctx.p4 / "runtime-evidence.yaml")
     ctx.artifacts["p5_result"] = read_structured(ctx.p5 / "validation-result.json")
+    ctx.artifacts["validationMode"] = ctx.validation_mode
+    if ctx.validation_mode == BLUEPRINT_MODE:
+        ctx.artifacts["semantic_blueprint_path"] = str(ctx.blueprint_path or "")
+        ctx.artifacts["semantic_blueprint"] = read_blueprint_structured(ctx.blueprint_path) if ctx.blueprint_path else {}
+        ctx.artifacts["blueprint_expectations"] = derive_validation_expectations(ctx.artifacts["semantic_blueprint"], ctx.blueprint_path)
     evidence_path = Path(ctx.args.browser_evidence_file) if ctx.args.browser_evidence_file else ctx.output / "browser-evidence.json"
     if evidence_path.exists():
         ctx.browser_evidence = read_structured(evidence_path)
@@ -492,9 +530,6 @@ def route_inventory(ctx):
     routes = [{"role": "ANONYMOUS", "path": "/login", "kind": "login"}]
     for account in demo_accounts(ctx):
         routes.append({"role": account["role"], "path": account.get("route") or "/", "kind": "landing", "account": account})
-    routes.append({"role": "OWNER", "path": "/resources", "kind": "owner-business"})
-    routes.append({"role": "VET", "path": "/tasks", "kind": "vet-work"})
-    routes.append({"role": "ADMIN", "path": "/admin", "kind": "chart"})
     return routes
 
 
@@ -1559,6 +1594,160 @@ def check_p5_input(ctx, definition):
     return CheckResult(definition.checkId, definition.category, "PASS" if status in STATUSES else "FAIL", "P5 input status loaded", definition.executionMode, definition.severityOnFailure, [evidence_item("ARTIFACT", source=str(ctx.p5 / "validation-result.json"), actual=status)], {"p5InputStatus": status}, definition.repairScopeHint, definition.repairClassHint)
 
 
+def check_required_runtime_context(ctx, definition):
+    if ctx.validation_mode == BLUEPRINT_MODE:
+        metrics = {"requiredRuntimeContexts": 0, "requiredRuntimeContextFailures": 0, "blueprintPlannerAuthoritative": True}
+        ctx.metrics.update(metrics)
+        return CheckResult(definition.checkId, definition.category, "SKIPPED_NOT_APPLICABLE", "Required runtime contexts are planned by Semantic Blueprint contract", definition.executionMode, definition.severityOnFailure, [evidence_item("BROWSER", source="required-contexts", actual=metrics)], metrics, definition.repairScopeHint, definition.repairClassHint)
+    if ctx.args.skip_runtime_probes and ctx.validation_mode == LEGACY_MODE:
+        metrics = {"requiredRuntimeContexts": 0, "requiredRuntimeContextFailures": 0, "legacyFixtureMode": True}
+        ctx.metrics.update(metrics)
+        return CheckResult(definition.checkId, definition.category, "SKIPPED_NOT_APPLICABLE", "Required runtime contexts skipped for isolated legacy fixture", definition.executionMode, definition.severityOnFailure, [evidence_item("BROWSER", source="required-contexts", actual=metrics)], metrics, definition.repairScopeHint, definition.repairClassHint)
+    accounts = [account for account in demo_accounts(ctx) if account.get("enabled") is True]
+    seen = {(page.get("role"), page.get("route") or page.get("path")) for page in pages(ctx)}
+    failures = []
+    collector_failures = ctx.browser_evidence.get("collectorFailures", []) if isinstance(ctx.browser_evidence, dict) else []
+    for account in accounts:
+        route = account.get("route") or "/"
+        key = (account.get("role"), route)
+        if key not in seen:
+            failures.append({"role": account.get("role"), "route": route, "reason": "missing browser sample for required role landing"})
+    for failure in collector_failures:
+        role = failure.get("role")
+        if any(account.get("role") == role for account in accounts):
+            failures.append({"role": role, "route": failure.get("route"), "reason": failure.get("status") or failure.get("reason") or "collector failure"})
+    for failure in failures:
+        ctx.add_finding(
+            "REQUIREMENT_TRACEABILITY",
+            "BLOCKER",
+            "Required runtime context was not validated",
+            "P6 requires browser evidence for every current-run enabled demo role landing.",
+            expected="Fresh browser sample exists for required role context.",
+            actual=failure,
+            evidence=[evidence_item("BROWSER", source="browser-evidence", actual=failure)],
+            affectedRoles=[failure.get("role")],
+            affectedRoutes=[failure.get("route")],
+            repairScope="P4_FRAMEWORK",
+            suggestedRepairClass="FRAMEWORK_HARDENING_REQUIRED",
+        )
+    metrics = {"requiredRuntimeContexts": len(accounts), "requiredRuntimeContextFailures": len(failures)}
+    ctx.metrics.update(metrics)
+    return CheckResult(definition.checkId, definition.category, "PASS" if not failures else "FAIL", "Required runtime contexts checked", definition.executionMode, definition.severityOnFailure, [evidence_item("BROWSER", source="required-contexts", actual=metrics)], metrics, definition.repairScopeHint, definition.repairClassHint)
+
+
+def check_blueprint_context_plan(ctx, definition):
+    if ctx.validation_mode != BLUEPRINT_MODE:
+        return CheckResult(definition.checkId, definition.category, "SKIPPED_NOT_APPLICABLE", "Semantic Blueprint mode is not active", definition.executionMode, definition.severityOnFailure, metrics={"validationMode": ctx.validation_mode}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+    expectations = ctx.artifacts.get("blueprint_expectations") or {}
+    if not expectations.get("capabilities"):
+        ctx.add_finding(
+            "REQUIREMENT_TRACEABILITY",
+            "BLOCKER",
+            "Semantic Blueprint is required in blueprint validation mode",
+            "Blueprint-aware P6 needs the Semantic Blueprint artifact to plan runtime contexts.",
+            expected="--blueprint points to a readable business-blueprint artifact",
+            actual=ctx.artifacts.get("semantic_blueprint_path") or "missing",
+            evidence=[evidence_item("ARTIFACT", source="Semantic Blueprint", location=ctx.artifacts.get("semantic_blueprint_path"), actual="missing or empty")],
+            repairScope="ENVIRONMENT",
+            suggestedRepairClass="ENVIRONMENT_RECOVERY",
+            status="BLOCKED_BY_ENVIRONMENT",
+        )
+        return CheckResult(definition.checkId, definition.category, "BLOCKED_ENVIRONMENT", "Semantic Blueprint missing", definition.executionMode, definition.severityOnFailure, metrics={"validationMode": ctx.validation_mode}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+
+    planned = plan_runtime_contexts(expectations, ctx.artifacts.get("p4_roles") or {})
+    page_samples = pages(ctx)
+    seen = {(page.get("role") or "ANONYMOUS", page.get("route") or page.get("path") or ""): page for page in page_samples}
+    collector_failures = ctx.browser_evidence.get("collectorFailures", []) if isinstance(ctx.browser_evidence, dict) else []
+    collector_failure_keys = {(item.get("role") or "ANONYMOUS", item.get("route") or ""): item for item in collector_failures}
+    required = [item for item in planned if item.get("requirementLevel") == "REQUIRED"]
+    optional = [item for item in planned if item.get("requirementLevel") == "OPTIONAL"]
+    diagnostics = [item for item in planned if item.get("requirementLevel") == "DIAGNOSTIC"]
+    failed_required = []
+    successful_required = []
+    failed_optional = []
+    successful_optional = []
+
+    for context in required:
+        key = (context.get("runtimeRoleId") or "ANONYMOUS", context.get("route") or "")
+        if key in seen and seen[key].get("pageReady", True):
+            successful_required.append(context)
+        else:
+            failed_required.append(dict(context, collectorFailure=collector_failure_keys.get(key)))
+    for context in optional:
+        key = (context.get("runtimeRoleId") or "ANONYMOUS", context.get("route") or "")
+        if key in seen and seen[key].get("pageReady", True):
+            successful_optional.append(context)
+        else:
+            failed_optional.append(dict(context, collectorFailure=collector_failure_keys.get(key)))
+
+    for context in failed_required:
+        ctx.add_finding(
+            "REQUIREMENT_TRACEABILITY",
+            "BLOCKER",
+            "Required Blueprint runtime context was not validated",
+            "Required contexts are kept in the denominator when collection fails; they cannot disappear from a PASS result.",
+            expected="Browser sample exists and pageReady=true for %s %s" % (context.get("runtimeRoleId"), context.get("route")),
+            actual=context,
+            evidence=[evidence_item("BROWSER", source="blueprint-context-plan", actual=context)],
+            affectedRoles=[context.get("runtimeRoleId")],
+            affectedRoutes=[context.get("route")],
+            repairScope="P4_FRAMEWORK",
+            suggestedRepairClass="FRAMEWORK_HARDENING_REQUIRED",
+            roleId=context.get("roleId", ""),
+            blueprintRef=context.get("contextId", ""),
+            requirementLevel="REQUIRED",
+            contexts=[context],
+            rootCauseKey="BLUEPRINT_REQUIRED_CONTEXT_MISSING",
+            repairGroupKey="P6|BLUEPRINT_REQUIRED_CONTEXT|%s|%s" % (context.get("runtimeRoleId"), context.get("route")),
+        )
+
+    expected_language = expectations.get("productLanguage") or ""
+    language_findings = 0
+    if expected_language:
+        visible_text = "\n".join(page.get("visibleText") or "" for page in page_samples)
+        mismatch = visible_language_mismatch(expected_language, visible_text)
+        if mismatch:
+            language_findings = 1
+            ctx.add_finding(
+                "LOCALIZATION",
+                "MEDIUM",
+                "Runtime language does not match Semantic Blueprint language",
+                "P6 language validation uses the Blueprint product language instead of a hard-coded locale.",
+                expected=expected_language,
+                actual=mismatch,
+                evidence=[evidence_item("DOM", source="browser visible text", actual=visible_text[:1000])],
+                repairScope="CUSTOMER_CODE",
+                suggestedRepairClass="CUSTOMER_COPY_REPAIR",
+                requirementLevel="REQUIRED",
+            )
+
+    metrics = {
+        "validationMode": ctx.validation_mode,
+        "blueprintIdentity": expectations.get("blueprintIdentity", {}),
+        "validationExpectationVersion": VALIDATION_EXPECTATION_VERSION,
+        "blueprintPlannedContexts": len(planned),
+        "blueprintRequiredContexts": len(required),
+        "blueprintOptionalContexts": len(optional),
+        "blueprintDiagnosticContexts": len(diagnostics),
+        "blueprintSuccessfulRequiredContexts": len(successful_required),
+        "blueprintFailedRequiredContexts": len(failed_required),
+        "blueprintSuccessfulOptionalContexts": len(successful_optional),
+        "blueprintFailedOptionalContexts": len(failed_optional),
+        "blueprintCollectorFailures": len(collector_failures),
+        "blueprintRuntimeLanguage": expected_language,
+        "blueprintLanguageFindings": language_findings,
+        "blueprintRoleCoverage": {
+            "expected": len(expectations.get("roles") or []),
+            "validatedRequired": len(successful_required),
+            "failedRequired": len(failed_required),
+        },
+        "blueprintContextPlan": planned,
+        "blueprintOptionalContextWarnings": failed_optional,
+    }
+    ctx.metrics.update(metrics)
+    return CheckResult(definition.checkId, definition.category, "PASS" if not failed_required and not language_findings else "FAIL", "Semantic Blueprint runtime context plan checked", definition.executionMode, definition.severityOnFailure, [evidence_item("ARTIFACT", source="Semantic Blueprint", location=ctx.artifacts.get("semantic_blueprint_path"), actual=expectations.get("blueprintIdentity", {}))], metrics, definition.repairScopeHint, definition.repairClassHint)
+
+
 def check_route_rendering(ctx, definition):
     failures = []
     for page in pages(ctx):
@@ -1719,24 +1908,24 @@ def check_login_ux(ctx, definition):
 def check_customer_copy(ctx, definition):
     copy_count = 0
     identity_count = 0
-    english_count = 0
+    language_count = 0
+    locale = ctx.artifacts.get("p3_product_plan", {}).get("locale", {}).get("primary") or ctx.artifacts.get("p1_requirements", {}).get("locale", {}).get("primary")
     for page in pages(ctx):
         text = page.get("visibleText", "")
+        generic_terms = [term for term in ["Dashboard", "Create", "Delete", "Search", "Register"] if term in text]
+        if len(generic_terms) >= 3:
+            copy_count += 1
+            ctx.add_finding("CUSTOMER_COPY", "MEDIUM", "Generic scaffold copy is visible", "Customer-visible UI still exposes generic scaffold verbs instead of product-specific copy.", expected="customer-specific copy", actual={"genericTerms": generic_terms, "textSample": text[:500]}, evidence=[evidence_item("DOM", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual={"genericTerms": generic_terms, "textSample": text[:500]})], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
         for forbidden in FORBIDDEN_TEMPLATE_STRINGS:
             if forbidden in text or forbidden in page.get("title", ""):
                 identity_count += 1
                 ctx.add_finding("CUSTOMER_IDENTITY", "HIGH", "Canonical template identity is visible", "Customer-visible UI exposes default canonical template identity.", expected="customer identity only", actual=forbidden, evidence=[evidence_item("DOM", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual={"matched": forbidden, "textSample": text[:500]})], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")], repairScope="P4_FRAMEWORK", suggestedRepairClass="CUSTOMER_IDENTITY_REPAIR")
-        for term in ["商品", "雪具", "滑雪", "rental", "booking"]:
-            if term in text and "宠" not in term:
-                copy_count += 1
-                ctx.add_finding("CUSTOMER_COPY", "MEDIUM", "Unrelated customer-facing terminology", "Visible page copy contains terms that do not match the pet-clinic domain.", expected="pet-clinic terminology", actual=term, evidence=[evidence_item("DOM", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual={"matched": term, "textSample": text[:500]})], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
-        english_words = re.findall(r"\b(?:Create|Update|Delete|Search|Dashboard|Resource|Booking|Order|Feedback|Submit|Cancel|Login|Register)\b", text)
-        if len(set(english_words)) >= 4:
-            english_count += 1
-            ctx.add_finding("CUSTOMER_COPY", "LOW", "Significant English UI copy on zh-CN surface", "A zh-CN customer surface contains multiple normal English action labels.", expected="localized customer-facing actions", actual=sorted(set(english_words)), evidence=[evidence_item("DOM", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual={"englishWords": sorted(set(english_words)), "textSample": text[:500]})], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
-    ctx.metrics["customerCopyFindings"] = copy_count + english_count
+        if visible_language_mismatch(locale, text):
+            language_count += 1
+            ctx.add_finding("CUSTOMER_COPY", "HIGH", "Required product language is not visible at runtime", "The runtime page text is a gross mismatch for the required customer-visible locale.", expected=locale, actual={"textSample": text[:500]}, evidence=[evidence_item("DOM", route=page.get("route"), role=page.get("role"), viewport=page.get("viewport"), actual={"locale": locale, "textSample": text[:500]})], affectedRoutes=[page.get("route")], affectedRoles=[page.get("role")])
+    ctx.metrics["customerCopyFindings"] = copy_count + language_count
     ctx.metrics["customerIdentityFindings"] = identity_count
-    return CheckResult(definition.checkId, definition.category, "FAIL" if copy_count or identity_count or english_count else "PASS", "Customer identity/copy checked", definition.executionMode, definition.severityOnFailure, metrics={"customerCopyFindings": copy_count + english_count, "customerIdentityFindings": identity_count}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
+    return CheckResult(definition.checkId, definition.category, "FAIL" if copy_count or identity_count or language_count else "PASS", "Customer identity/copy checked", definition.executionMode, definition.severityOnFailure, metrics={"customerCopyFindings": copy_count + language_count, "customerIdentityFindings": identity_count, "locale": locale}, repairScopeHint=definition.repairScopeHint, repairClassHint=definition.repairClassHint)
 
 
 def check_role_surface(ctx, definition):
@@ -1923,6 +2112,8 @@ def check_accessibility(ctx, definition):
 CHECKS = [
     CheckDefinition("P6-ENVIRONMENT", "RUNTIME", ["project", "baseUrl", "browserEvidence"], "always", "STATIC", "BLOCKER", "ENVIRONMENT", "ENVIRONMENT_RECOVERY", check_environment),
     CheckDefinition("P6-P5-INPUT", "RUNTIME", ["p5Dir"], "always", "STATIC", "BLOCKER", "ENVIRONMENT", "ENVIRONMENT_RECOVERY", check_p5_input),
+    CheckDefinition("P6-REQUIRED-CONTEXTS", "REQUIREMENT_TRACEABILITY", ["browserEvidence", "p4"], "current-run role contexts", "BROWSER", "BLOCKER", "P4_FRAMEWORK", "FRAMEWORK_HARDENING_REQUIRED", check_required_runtime_context),
+    CheckDefinition("P6-BLUEPRINT-CONTEXT-PLAN", "REQUIREMENT_TRACEABILITY", ["blueprint", "browserEvidence", "p4"], "SEMANTIC_BLUEPRINT_V1", "BROWSER", "BLOCKER", "P4_FRAMEWORK", "FRAMEWORK_HARDENING_REQUIRED", check_blueprint_context_plan),
     CheckDefinition("P6-ROUTE-RENDERING", "ROUTE_RENDERING", ["browserEvidence"], "representative routes", "BROWSER", "HIGH", "CUSTOMER_CODE", "ROUTE_REPAIR", check_route_rendering),
     CheckDefinition("P6-HORIZONTAL-OVERFLOW", "RESPONSIVE_LAYOUT", ["browserEvidence"], "representative viewports", "GEOMETRY", "HIGH", "CUSTOMER_CODE", "RESPONSIVE_REPAIR", check_overflow),
     CheckDefinition("P6-GUTTER-CENTERING", "VISUAL_LAYOUT", ["browserEvidence"], "main containers", "GEOMETRY", "MEDIUM", "CUSTOMER_CODE", "LAYOUT_REPAIR", check_gutters),
@@ -2100,7 +2291,7 @@ def environment_blockers(findings):
 
 
 def upstream_escalations(findings):
-    return [f for f in findings if f.get("repairScope") in {"P1_REQUIREMENT", "P2_MAPPING", "P3_PLAN", "P4_FRAMEWORK"}]
+    return [f for f in findings if f.get("repairScope") in {"P1_REQUIREMENT", "P2_MAPPING", "P3_PLAN", "P4_FRAMEWORK", "UNSUPPORTED_SEMANTIC_CAPABILITY"}]
 
 
 def build_repair_groups(findings):
@@ -2228,6 +2419,9 @@ def render_result(ctx, checks, before_hashes, after_hashes):
         "schemaVersion": 1,
         "phase": "P6",
         "validatorVersion": VERSION,
+        "mode": ctx.validation_mode,
+        "blueprintIdentity": metrics.get("blueprintIdentity", {}),
+        "validationExpectationVersion": metrics.get("validationExpectationVersion", ""),
         "status": overall_status(findings),
         "project": {"path": str(ctx.project), "identity": ctx.artifacts.get("p3_product_plan", {}).get("productIdentity", {})},
         "lineage": {"p1Dir": str(ctx.p1), "p2Dir": str(ctx.p2), "p3Dir": str(ctx.p3), "p4Dir": str(ctx.p4), "p5Dir": str(ctx.p5)},
@@ -2239,6 +2433,11 @@ def render_result(ctx, checks, before_hashes, after_hashes):
             "pagesChecked": len(pages(ctx)),
             "viewportsChecked": viewports_checked,
             "rolesChecked": roles_checked,
+            "blueprintPlannedContexts": metrics.get("blueprintPlannedContexts", 0),
+            "blueprintRequiredContexts": metrics.get("blueprintRequiredContexts", 0),
+            "blueprintOptionalContexts": metrics.get("blueprintOptionalContexts", 0),
+            "blueprintSuccessfulRequiredContexts": metrics.get("blueprintSuccessfulRequiredContexts", 0),
+            "blueprintFailedRequiredContexts": metrics.get("blueprintFailedRequiredContexts", 0),
         },
         "summary": result_summary(findings, [c.as_dict() for c in checks]),
         "metrics": metrics,
@@ -2374,6 +2573,8 @@ def build_parser():
     parser.add_argument("--min-free-bytes", type=int, default=64 * 1024 * 1024)
     parser.add_argument("--docker-timeout-seconds", type=int, default=8)
     parser.add_argument("--skip-runtime-probes", action="store_true", help="Use only supplied browser evidence; intended for isolated deterministic fixtures.")
+    parser.add_argument("--validation-mode", choices=sorted(VALIDATION_MODES), default=LEGACY_MODE)
+    parser.add_argument("--blueprint", default="", help="Semantic Blueprint artifact used when --validation-mode=SEMANTIC_BLUEPRINT_V1.")
     parser.add_argument("--overflow-tolerance-px", type=int, default=4)
     parser.add_argument("--gutter-tolerance-px", type=int, default=96)
     parser.add_argument("--json", action="store_true")

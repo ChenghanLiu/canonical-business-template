@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.7",
+  "rows": [
+    {
+      "seedId": "SEED-PARENT-CATALOG-ITEM",
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "table": "catalog_item",
+      "seedKey": "catalog_item-demo",
+      "values": {
+        "id": 1001,
+        "demo_key": "demo-demo_key"
+      },
+      "requiredRelations": [],
+      "dependencies": [],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-EXT-REQ-INV-001",
+      "conceptId": "EXT-REQ-INV-001",
+      "table": "customer_requirements_catalog_item_detail",
+      "seedKey": "customer_requirements_catalog_item_detail-demo",
+      "values": {
+        "id": 1001,
+        "catalog_item_id": 1001,
+        "typed_customer_domain_attributes": "demo-typed_customer_domain_attributes"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "customer_requirements_catalog_item_detail.catalog_item_id",
+          "childConceptId": "EXT-REQ-INV-001",
+          "childTable": "customer_requirements_catalog_item_detail",
+          "column": "catalog_item_id",
+          "childColumn": "catalog_item_id",
+          "source": "P4_SUPPORTING_ENTITY",
+          "parentConcept": "CatalogItem",
+          "parentConceptId": "PARENT-CATALOG-ITEM",
+          "parentTable": "catalog_item",
+          "parentRuntimeResource": "catalog_item",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_GENERATED_PARENT_SEED",
+          "parentSeedKey": "catalog_item-demo",
+          "parentSeedVerified": true,
+          "resolvedValue": 1001,
+          "referenceKey": "catalog_item-demo",
+          "resolutionStatus": "RESOLVED_GENERATED_PARENT_SEED",
+          "usesMagicLiteral": false,
+          "unique": true
+        }
+      ],
+      "dependencies": [
+        "catalog_item"
+      ],
+      "validationStatus": "PASS"
+    }
+  ],
+  "dependencyCount": 1,
+  "requiredRelationCount": 1,
+  "syntacticallyPopulatedRelationCount": 1,
+  "resolvedRelationCount": 1,
+  "semanticallyResolvedRelationCount": 1,
+  "unresolvedParentRuntimeRelations": [],
+  "unresolvedParentSeedRelations": [],
+  "magicLiteralRelationCount": 0,
+  "unresolvedRelations": [],
+  "semanticValidationStatus": "PASS",
+  "semanticMaterializationVerified": true,
+  "validationStatus": "PASS"
+}

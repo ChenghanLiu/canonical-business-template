@@ -1,0 +1,85 @@
+{
+  "orchestratorVersion": "1.0",
+  "runId": "canonical-workflow-v2-stage4-final-rerun",
+  "workflowStatus": "FAILED",
+  "requirementsInput": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v1-raw-requirements.md",
+  "customerProject": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun",
+  "deliveryProject": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery",
+  "phaseVersions": {
+    "P1": "1.2",
+    "P2": "1.3",
+    "P3": "1.3",
+    "P4": "1.9",
+    "P5": "1.3",
+    "P6": "1.1",
+    "P7": "1.16",
+    "P8": "1.1"
+  },
+  "phaseStatuses": {
+    "P1": "PASS",
+    "P2": "FAIL"
+  },
+  "phaseMarkers": {
+    "P1": {
+      "status": "PASS",
+      "result": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-final-rerun/p1/compilation-result.yaml",
+      "inputHashes": {
+        "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v1-raw-requirements.md": "a3cbfcf41b9ea265a43d6c05e6666b92d47f77d666a05f9ffe1fe0f3fcc4bb72"
+      },
+      "outputHashes": {
+        "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-final-rerun/p1/compilation-result.yaml": "c4dc550b39a7d135b03b758a90056d03c544e9d3068be095a53274e1fa78a082"
+      },
+      "timestamp": "2026-08-29T04:36:40Z",
+      "phaseVersion": "1.2",
+      "exitCode": 0
+    },
+    "P2": {
+      "status": "FAIL",
+      "result": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-final-rerun/p2/mapping-result.yaml",
+      "inputHashes": {
+        "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-final-rerun/p1/customer-requirements.yaml": "96ff8664cbac4b0c182ce9247a1a9b3b4e92947b302f8d8776e1887854016774",
+        "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-final-rerun/p1/compilation-result.yaml": "c4dc550b39a7d135b03b758a90056d03c544e9d3068be095a53274e1fa78a082"
+      },
+      "outputHashes": {
+        "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-final-rerun/p2/mapping-result.yaml": "67f684a18cb21f4f69a434aafa94cc0eebf632546b4f3653af4c794e3ea33195"
+      },
+      "timestamp": "2026-08-29T04:36:46Z",
+      "phaseVersion": "1.3",
+      "exitCode": 1
+    }
+  },
+  "phaseInvoked": {
+    "P1": true,
+    "P2": true,
+    "P3": false,
+    "P4": false,
+    "P5": false,
+    "P6": false,
+    "P7": false,
+    "P8": false
+  },
+  "repairRoundsExecuted": 0,
+  "maxRepairRounds": 2,
+  "repairBudgetExhausted": false,
+  "noProgressStopTriggered": false,
+  "findingLineage": [],
+  "upstreamRoutedGroups": [],
+  "environmentBlocks": [],
+  "manualBypassCount": 0,
+  "giantFallbackCount": 0,
+  "p8Status": "NOT_RUN",
+  "deliveryArchive": "",
+  "inputHashes": {
+    "requirements": "a3cbfcf41b9ea265a43d6c05e6666b92d47f77d666a05f9ffe1fe0f3fcc4bb72",
+    "phaseExecutables": {
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/compiler/requirement_compiler.py": "2adda2716b956eb02f4b62b23ff00cb46c4ec80d42fe0fcc0fe76751f35cef42",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/mapper/canonical_mapper.py": "346dea2d30022eb2ec9528425c977c2bd09cfd9bf014291cd68a10c6da908050",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/planner/product_planner.py": "daedd8fd38387c45b9def1f1cd67813a768be7429cd54f6a86c0b1948a04023f",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/executor/conversion_executor.py": "06bea183802b129b5c8cbf0f955bcc95eb8a5561c7b4f9b522cb4554fc0ef80a",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/validator/validation_agent.py": "f9658bf920950a8ddb73a645c2b8830526795926857c9b968ea1687330ff3c1f",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/visual-validator/visual_qa_agent.py": "a0abc6e99c833b4c5e1612ceb1313870b3670cb9267115065460f60ed93a83e3",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/repair/repair_agent.py": "7f572ff85aad7ab4c1cbf8f8592c54aeb79b25552b36988751e205ebc236d811",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/delivery/delivery_agent.py": "cd7ade1a638479d94dd9b124285db1b3a456fa7720db31e95b003b66a485df90"
+    }
+  }
+}

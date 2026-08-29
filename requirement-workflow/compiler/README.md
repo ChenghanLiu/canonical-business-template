@@ -77,6 +77,23 @@ python3 requirement-workflow/compiler/requirement_compiler.py \
 
 This deterministic mode is conservative and intended for local smoke use.
 
+### V1.1 Action-vs-data-field clarification contract
+
+In heuristic offline mode, actor-ownership clarification is downstream of
+semantic classification. P1 first classifies each structured requirement item as
+an action, system/display behavior, state/outcome, data requirement, data field,
+or other item. It emits `Which actor owns the referenced critical action?` only
+for a classified critical human action whose actor is unresolved after same-line
+and section-context actor resolution.
+
+Structured field lists such as `维修记录至少包含： - 负责人` and `Maintenance
+record includes: - Owner` are data-field requirements. A noun token such as
+`负责人` or `Owner` cannot trigger actor clarification by keyword alone.
+
+Chinese role-scoped action lists such as `客户可以： - 提交租赁申请` and
+`运营员工可以： - 确认设备已归还` preserve the section actor for the listed
+actions.
+
 ## Live Mode
 
 ```bash

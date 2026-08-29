@@ -1,0 +1,2798 @@
+{
+  "schemaVersion": 1,
+  "system": {
+    "id": "customer-system",
+    "name": "系统名称",
+    "domain": "customer requirements",
+    "businessPurpose": "系统名称"
+  },
+  "locale": {
+    "primary": "zh-CN",
+    "customerVisibleLanguages": [
+      "zh-CN"
+    ]
+  },
+  "actors": [
+    {
+      "id": "ADMIN",
+      "name": "管理员",
+      "goals": [
+        "Perform customer-stated responsibilities."
+      ]
+    },
+    {
+      "id": "CUSTOMER",
+      "name": "客户",
+      "goals": [
+        "Perform customer-stated responsibilities."
+      ]
+    },
+    {
+      "id": "OPERATOR",
+      "name": "运营",
+      "goals": [
+        "Perform customer-stated responsibilities."
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-FUNC-001",
+      "actor": "ADMIN",
+      "action": "工程设备租赁与运维管理系统",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ],
+      "source": {
+        "excerpt": "工程设备租赁与运维管理系统"
+      }
+    },
+    {
+      "id": "CAP-FUNC-002",
+      "actor": "CUSTOMER",
+      "action": "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-002"
+      ],
+      "source": {
+        "excerpt": "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的"
+      }
+    },
+    {
+      "id": "CAP-FUNC-003",
+      "actor": "ADMIN",
+      "action": "设备租赁管理系统",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-003"
+      ],
+      "source": {
+        "excerpt": "设备租赁管理系统。"
+      }
+    },
+    {
+      "id": "CAP-FUNC-004",
+      "actor": "ADMIN",
+      "action": "系统用于展示和管理：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-004"
+      ],
+      "source": {
+        "excerpt": "系统用于展示和管理："
+      }
+    },
+    {
+      "id": "CAP-FUNC-005",
+      "actor": "ADMIN",
+      "action": "查看设备详情",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-005"
+      ],
+      "source": {
+        "excerpt": "- 查看设备详情"
+      }
+    },
+    {
+      "id": "CAP-FUNC-006",
+      "actor": "ADMIN",
+      "action": "提交租赁申请",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-006"
+      ],
+      "source": {
+        "excerpt": "- 提交租赁申请"
+      }
+    },
+    {
+      "id": "CAP-FUNC-007",
+      "actor": "ADMIN",
+      "action": "查看自己的租赁订单",
+      "object": "订单",
+      "dataScope": "OWN",
+      "requirementIds": [
+        "REQ-FUNC-007"
+      ],
+      "source": {
+        "excerpt": "- 查看自己的租赁订单"
+      }
+    },
+    {
+      "id": "CAP-FUNC-008",
+      "actor": "ADMIN",
+      "action": "查看预计归还日期",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-008"
+      ],
+      "source": {
+        "excerpt": "- 查看预计归还日期"
+      }
+    },
+    {
+      "id": "CAP-FUNC-009",
+      "actor": "ADMIN",
+      "action": "提交归还申请",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-009"
+      ],
+      "source": {
+        "excerpt": "- 提交归还申请"
+      }
+    },
+    {
+      "id": "CAP-FUNC-010",
+      "actor": "ADMIN",
+      "action": "查看订单状态",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-010"
+      ],
+      "source": {
+        "excerpt": "- 查看订单状态"
+      }
+    },
+    {
+      "id": "CAP-FUNC-011",
+      "actor": "ADMIN",
+      "action": "查看个人资料",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-011"
+      ],
+      "source": {
+        "excerpt": "- 查看个人资料"
+      }
+    },
+    {
+      "id": "CAP-FUNC-012",
+      "actor": "ADMIN",
+      "action": "查看通知",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-012"
+      ],
+      "source": {
+        "excerpt": "- 查看通知"
+      }
+    },
+    {
+      "id": "CAP-FUNC-013",
+      "actor": "ADMIN",
+      "action": "查看全部设备",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-013"
+      ],
+      "source": {
+        "excerpt": "- 查看全部设备"
+      }
+    },
+    {
+      "id": "CAP-FUNC-014",
+      "actor": "ADMIN",
+      "action": "创建设备",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-014"
+      ],
+      "source": {
+        "excerpt": "- 创建设备"
+      }
+    },
+    {
+      "id": "CAP-FUNC-015",
+      "actor": "CUSTOMER",
+      "action": "审核客户租赁申请",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-015"
+      ],
+      "source": {
+        "excerpt": "- 审核客户租赁申请"
+      }
+    },
+    {
+      "id": "CAP-FUNC-016",
+      "actor": "ADMIN",
+      "action": "创建/更新租赁订单",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-016"
+      ],
+      "source": {
+        "excerpt": "- 创建/更新租赁订单"
+      }
+    },
+    {
+      "id": "CAP-FUNC-017",
+      "actor": "CUSTOMER",
+      "action": "查看客户",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-017"
+      ],
+      "source": {
+        "excerpt": "- 查看客户"
+      }
+    },
+    {
+      "id": "CAP-FUNC-018",
+      "actor": "ADMIN",
+      "action": "查看维修记录",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-018"
+      ],
+      "source": {
+        "excerpt": "- 查看维修记录"
+      }
+    },
+    {
+      "id": "CAP-FUNC-019",
+      "actor": "ADMIN",
+      "action": "创建维修记录",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-019"
+      ],
+      "source": {
+        "excerpt": "- 创建维修记录"
+      }
+    },
+    {
+      "id": "CAP-FUNC-020",
+      "actor": "ADMIN",
+      "action": "查看设备利用率概览",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-020"
+      ],
+      "source": {
+        "excerpt": "- 查看设备利用率概览"
+      }
+    },
+    {
+      "id": "CAP-FUNC-021",
+      "actor": "ADMIN",
+      "action": "查看不同设备状态数量",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-021"
+      ],
+      "source": {
+        "excerpt": "- 查看不同设备状态数量"
+      }
+    },
+    {
+      "id": "CAP-FUNC-022",
+      "actor": "ADMIN",
+      "action": "查看租赁订单统计",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-022"
+      ],
+      "source": {
+        "excerpt": "- 查看租赁订单统计"
+      }
+    },
+    {
+      "id": "CAP-FUNC-023",
+      "actor": "ADMIN",
+      "action": "查看逾期订单",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-023"
+      ],
+      "source": {
+        "excerpt": "- 查看逾期订单"
+      }
+    },
+    {
+      "id": "CAP-FUNC-024",
+      "actor": "ADMIN",
+      "action": "查看维修中的设备",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-024"
+      ],
+      "source": {
+        "excerpt": "- 查看维修中的设备"
+      }
+    },
+    {
+      "id": "CAP-FUNC-025",
+      "actor": "OPERATOR",
+      "action": "管理运营员工可见的公告",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-025"
+      ],
+      "source": {
+        "excerpt": "- 管理运营员工可见的公告"
+      }
+    },
+    {
+      "id": "CAP-FUNC-026",
+      "actor": "ADMIN",
+      "action": "4. 管理员",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-026"
+      ],
+      "source": {
+        "excerpt": "4. 管理员"
+      }
+    },
+    {
+      "id": "CAP-FUNC-027",
+      "actor": "CUSTOMER",
+      "action": "用户管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-027"
+      ],
+      "source": {
+        "excerpt": "- 用户管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-028",
+      "actor": "ADMIN",
+      "action": "角色管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-028"
+      ],
+      "source": {
+        "excerpt": "- 角色管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-029",
+      "actor": "ADMIN",
+      "action": "系统公告管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-029"
+      ],
+      "source": {
+        "excerpt": "- 系统公告管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-030",
+      "actor": "ADMIN",
+      "action": "系统基础数据管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-030"
+      ],
+      "source": {
+        "excerpt": "- 系统基础数据管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-031",
+      "actor": "ADMIN",
+      "action": "查看系统级概览",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-031"
+      ],
+      "source": {
+        "excerpt": "- 查看系统级概览"
+      }
+    },
+    {
+      "id": "CAP-FUNC-032",
+      "actor": "ADMIN",
+      "action": "A. 设备管理",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-032"
+      ],
+      "source": {
+        "excerpt": "A. 设备管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-033",
+      "actor": "ADMIN",
+      "action": "提交租赁申请",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-033"
+      ],
+      "source": {
+        "excerpt": "- 提交租赁申请"
+      }
+    },
+    {
+      "id": "CAP-FUNC-034",
+      "actor": "ADMIN",
+      "action": "待审核",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-034"
+      ],
+      "source": {
+        "excerpt": "- 待审核"
+      }
+    },
+    {
+      "id": "CAP-FUNC-035",
+      "actor": "ADMIN",
+      "action": "待归还确认",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-035"
+      ],
+      "source": {
+        "excerpt": "- 待归还确认"
+      }
+    },
+    {
+      "id": "CAP-FUNC-036",
+      "actor": "ADMIN",
+      "action": "已完成",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-036"
+      ],
+      "source": {
+        "excerpt": "- 已完成"
+      }
+    },
+    {
+      "id": "CAP-FUNC-037",
+      "actor": "ADMIN",
+      "action": "查看待归还订单",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-037"
+      ],
+      "source": {
+        "excerpt": "- 查看待归还订单"
+      }
+    },
+    {
+      "id": "CAP-FUNC-038",
+      "actor": "ADMIN",
+      "action": "确认设备已归还",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-038"
+      ],
+      "source": {
+        "excerpt": "- 确认设备已归还"
+      }
+    },
+    {
+      "id": "CAP-FUNC-039",
+      "actor": "ADMIN",
+      "action": "确认归还后：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-039"
+      ],
+      "source": {
+        "excerpt": "确认归还后："
+      }
+    },
+    {
+      "id": "CAP-FUNC-040",
+      "actor": "ADMIN",
+      "action": "订单可进入“已完成”",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-040"
+      ],
+      "source": {
+        "excerpt": "- 订单可进入“已完成”"
+      }
+    },
+    {
+      "id": "CAP-FUNC-041",
+      "actor": "ADMIN",
+      "action": "完成日期",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-041"
+      ],
+      "source": {
+        "excerpt": "- 完成日期"
+      }
+    },
+    {
+      "id": "CAP-FUNC-042",
+      "actor": "ADMIN",
+      "action": "已完成",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-042"
+      ],
+      "source": {
+        "excerpt": "- 已完成"
+      }
+    },
+    {
+      "id": "CAP-FUNC-043",
+      "actor": "ADMIN",
+      "action": "维修完成后可以恢复：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-043"
+      ],
+      "source": {
+        "excerpt": "维修完成后可以恢复："
+      }
+    },
+    {
+      "id": "CAP-FUNC-044",
+      "actor": "CUSTOMER",
+      "action": "F. 客户管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-044"
+      ],
+      "source": {
+        "excerpt": "F. 客户管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-045",
+      "actor": "OPERATOR",
+      "action": "运营员工可以查看：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-045"
+      ],
+      "source": {
+        "excerpt": "运营员工可以查看："
+      }
+    },
+    {
+      "id": "CAP-FUNC-046",
+      "actor": "ADMIN",
+      "action": "经理/管理员仪表盘至少展示：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-046"
+      ],
+      "source": {
+        "excerpt": "经理/管理员仪表盘至少展示："
+      }
+    },
+    {
+      "id": "CAP-FUNC-047",
+      "actor": "ADMIN",
+      "action": "待审核申请数",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-047"
+      ],
+      "source": {
+        "excerpt": "- 待审核申请数"
+      }
+    },
+    {
+      "id": "CAP-FUNC-048",
+      "actor": "OPERATOR",
+      "action": "运营侧公告管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-048"
+      ],
+      "source": {
+        "excerpt": "- 运营侧公告管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-049",
+      "actor": "ADMIN",
+      "action": "归还申请已确认",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-049"
+      ],
+      "source": {
+        "excerpt": "- 归还申请已确认"
+      }
+    },
+    {
+      "id": "CAP-FUNC-050",
+      "actor": "ADMIN",
+      "action": "维修完成",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-050"
+      ],
+      "source": {
+        "excerpt": "- 维修完成"
+      }
+    },
+    {
+      "id": "CAP-FUNC-051",
+      "actor": "ADMIN",
+      "action": "设备管理",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-051"
+      ],
+      "source": {
+        "excerpt": "- 设备管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-052",
+      "actor": "CUSTOMER",
+      "action": "客户管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-052"
+      ],
+      "source": {
+        "excerpt": "- 客户管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-053",
+      "actor": "CUSTOMER",
+      "action": "用户管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-053"
+      ],
+      "source": {
+        "excerpt": "- 用户管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-054",
+      "actor": "ADMIN",
+      "action": "角色管理",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-054"
+      ],
+      "source": {
+        "excerpt": "- 角色管理"
+      }
+    },
+    {
+      "id": "CAP-FUNC-055",
+      "actor": "ADMIN",
+      "action": "待审核申请",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-055"
+      ],
+      "source": {
+        "excerpt": "- 待审核申请"
+      }
+    },
+    {
+      "id": "CAP-FUNC-056",
+      "actor": "ADMIN",
+      "action": "已完成订单",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-056"
+      ],
+      "source": {
+        "excerpt": "- 已完成订单"
+      }
+    },
+    {
+      "id": "CAP-FUNC-057",
+      "actor": "ADMIN",
+      "action": "已完成维修",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-057"
+      ],
+      "source": {
+        "excerpt": "- 已完成维修"
+      }
+    }
+  ],
+  "negativeCapabilities": [
+    {
+      "id": "REQ-NEG-001",
+      "actor": "ADMIN",
+      "prohibition": "不得接入真实支付。",
+      "source": {
+        "excerpt": "不得接入真实支付。"
+      },
+      "confidence": "HIGH"
+    }
+  ],
+  "entities": [
+    {
+      "id": "Order",
+      "name": "Order",
+      "purpose": "Customer-stated business concept."
+    },
+    {
+      "id": "Product",
+      "name": "Product",
+      "purpose": "Customer-stated business concept."
+    },
+    {
+      "id": "Equipment",
+      "name": "Equipment",
+      "purpose": "Customer-stated business concept."
+    },
+    {
+      "id": "User",
+      "name": "User",
+      "purpose": "Customer-stated business concept."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 已完成"
+      ],
+      "transitions": [
+        "- 已完成"
+      ],
+      "requirementIds": [
+        "REQ-WF-001"
+      ],
+      "source": {
+        "excerpt": "- 已完成"
+      }
+    },
+    {
+      "id": "WF-002",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 订单可进入“已完成”"
+      ],
+      "transitions": [
+        "- 订单可进入“已完成”"
+      ],
+      "requirementIds": [
+        "REQ-WF-002"
+      ],
+      "source": {
+        "excerpt": "- 订单可进入“已完成”"
+      }
+    },
+    {
+      "id": "WF-003",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 完成日期"
+      ],
+      "transitions": [
+        "- 完成日期"
+      ],
+      "requirementIds": [
+        "REQ-WF-003"
+      ],
+      "source": {
+        "excerpt": "- 完成日期"
+      }
+    },
+    {
+      "id": "WF-004",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 已完成"
+      ],
+      "transitions": [
+        "- 已完成"
+      ],
+      "requirementIds": [
+        "REQ-WF-004"
+      ],
+      "source": {
+        "excerpt": "- 已完成"
+      }
+    },
+    {
+      "id": "WF-005",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "维修完成后可以恢复："
+      ],
+      "transitions": [
+        "维修完成后可以恢复："
+      ],
+      "requirementIds": [
+        "REQ-WF-005"
+      ],
+      "source": {
+        "excerpt": "维修完成后可以恢复："
+      }
+    },
+    {
+      "id": "WF-006",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 维修完成"
+      ],
+      "transitions": [
+        "- 维修完成"
+      ],
+      "requirementIds": [
+        "REQ-WF-006"
+      ],
+      "source": {
+        "excerpt": "- 维修完成"
+      }
+    },
+    {
+      "id": "WF-007",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 已完成订单"
+      ],
+      "transitions": [
+        "- 已完成订单"
+      ],
+      "requirementIds": [
+        "REQ-WF-007"
+      ],
+      "source": {
+        "excerpt": "- 已完成订单"
+      }
+    },
+    {
+      "id": "WF-008",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 已完成维修"
+      ],
+      "transitions": [
+        "- 已完成维修"
+      ],
+      "requirementIds": [
+        "REQ-WF-008"
+      ],
+      "source": {
+        "excerpt": "- 已完成维修"
+      }
+    }
+  ],
+  "lifecycleExpectations": [],
+  "businessInvariants": [
+    {
+      "id": "REQ-INV-001",
+      "statement": "Any money-related operations are showcase-only.",
+      "source": {
+        "excerpt": "Any money-related operations are showcase-only."
+      }
+    }
+  ],
+  "nonFunctionalRequirements": [
+    {
+      "id": "REQ-NFR-001",
+      "statement": "- 安全检查",
+      "source": {
+        "excerpt": "- 安全检查"
+      }
+    },
+    {
+      "id": "REQ-NFR-002",
+      "statement": "- responsive layouts",
+      "source": {
+        "excerpt": "- responsive layouts"
+      }
+    }
+  ],
+  "technicalConstraints": [],
+  "presentationRequirements": [
+    {
+      "id": "REQ-UI-001",
+      "statement": "7. UI / UX REQUIREMENTS",
+      "source": {
+        "excerpt": "7. UI / UX REQUIREMENTS"
+      }
+    },
+    {
+      "id": "REQ-UI-002",
+      "statement": "The final customer UI MUST be Chinese.",
+      "source": {
+        "excerpt": "The final customer UI MUST be Chinese."
+      }
+    },
+    {
+      "id": "REQ-UI-003",
+      "statement": "- responsive layouts",
+      "source": {
+        "excerpt": "- responsive layouts"
+      }
+    },
+    {
+      "id": "REQ-UI-004",
+      "statement": "Use real UI hierarchy.",
+      "source": {
+        "excerpt": "Use real UI hierarchy."
+      }
+    },
+    {
+      "id": "REQ-UI-005",
+      "statement": "- 首页",
+      "source": {
+        "excerpt": "- 首页"
+      }
+    },
+    {
+      "id": "REQ-UI-006",
+      "statement": "Examples of equipment:",
+      "source": {
+        "excerpt": "Examples of equipment:"
+      }
+    }
+  ],
+  "integrations": [
+    {
+      "id": "REQ-INT-001",
+      "statement": "这是一个演示型业务系统，不连接真实支付系统。",
+      "source": {
+        "excerpt": "这是一个演示型业务系统，不连接真实支付系统。"
+      }
+    },
+    {
+      "id": "REQ-INT-002",
+      "statement": "所有支付、押金、费用结算相关功能使用 demo/showcase 逻辑。",
+      "source": {
+        "excerpt": "所有支付、押金、费用结算相关功能使用 demo/showcase 逻辑。"
+      }
+    },
+    {
+      "id": "REQ-INT-003",
+      "statement": "不得接入真实支付。",
+      "source": {
+        "excerpt": "不得接入真实支付。"
+      }
+    },
+    {
+      "id": "REQ-INT-004",
+      "statement": "- real payment gateway",
+      "source": {
+        "excerpt": "- real payment gateway"
+      }
+    },
+    {
+      "id": "REQ-INT-005",
+      "statement": "- real SMS billing",
+      "source": {
+        "excerpt": "- real SMS billing"
+      }
+    }
+  ],
+  "mediaNeeds": [
+    {
+      "id": "REQ-MEDIA-001",
+      "statement": "- 图片",
+      "source": {
+        "excerpt": "- 图片"
+      }
+    },
+    {
+      "id": "REQ-MEDIA-002",
+      "statement": "- meaningless hero imagery",
+      "source": {
+        "excerpt": "- meaningless hero imagery"
+      }
+    },
+    {
+      "id": "REQ-MEDIA-003",
+      "statement": "- stock/demo generated synthetic imagery",
+      "source": {
+        "excerpt": "- stock/demo generated synthetic imagery"
+      }
+    }
+  ],
+  "reportingAnalytics": [
+    {
+      "id": "REQ-ANALYTICS-001",
+      "statement": "- 查看租赁订单统计",
+      "source": {
+        "excerpt": "- 查看租赁订单统计"
+      }
+    },
+    {
+      "id": "REQ-ANALYTICS-002",
+      "statement": "并提供至少两种有业务意义的可视化/统计表现，例如：",
+      "source": {
+        "excerpt": "并提供至少两种有业务意义的可视化/统计表现，例如："
+      }
+    }
+  ],
+  "explicitExclusions": [
+    {
+      "id": "REQ-EXC-001",
+      "statement": "不要求实现复杂真实库存锁。",
+      "source": {
+        "excerpt": "不要求实现复杂真实库存锁。"
+      }
+    },
+    {
+      "id": "REQ-EXC-002",
+      "statement": "不要为了图表而生成无意义图表。",
+      "source": {
+        "excerpt": "不要为了图表而生成无意义图表。"
+      }
+    }
+  ],
+  "traceability": [
+    {
+      "sourceId": "SRC-001",
+      "excerpt": "系统名称",
+      "line": 1
+    },
+    {
+      "sourceId": "SRC-002",
+      "excerpt": "--------------------------------------------------",
+      "line": 2
+    },
+    {
+      "sourceId": "SRC-003",
+      "excerpt": "工程设备租赁与运维管理系统",
+      "line": 3
+    },
+    {
+      "sourceId": "SRC-004",
+      "excerpt": "--------------------------------------------------",
+      "line": 4
+    },
+    {
+      "sourceId": "SRC-005",
+      "excerpt": "产品定位",
+      "line": 5
+    },
+    {
+      "sourceId": "SRC-006",
+      "excerpt": "--------------------------------------------------",
+      "line": 6
+    },
+    {
+      "sourceId": "SRC-007",
+      "excerpt": "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的",
+      "line": 7
+    },
+    {
+      "sourceId": "SRC-008",
+      "excerpt": "设备租赁管理系统。",
+      "line": 8
+    },
+    {
+      "sourceId": "SRC-009",
+      "excerpt": "系统用于展示和管理：",
+      "line": 9
+    },
+    {
+      "sourceId": "SRC-010",
+      "excerpt": "- 工程设备库存",
+      "line": 10
+    },
+    {
+      "sourceId": "SRC-011",
+      "excerpt": "- 设备状态",
+      "line": 11
+    },
+    {
+      "sourceId": "SRC-012",
+      "excerpt": "- 客户租赁申请",
+      "line": 12
+    },
+    {
+      "sourceId": "SRC-013",
+      "excerpt": "- 租赁订单",
+      "line": 13
+    },
+    {
+      "sourceId": "SRC-014",
+      "excerpt": "- 设备归还",
+      "line": 14
+    },
+    {
+      "sourceId": "SRC-015",
+      "excerpt": "- 设备维修与保养",
+      "line": 15
+    },
+    {
+      "sourceId": "SRC-016",
+      "excerpt": "- 客户资料",
+      "line": 16
+    },
+    {
+      "sourceId": "SRC-017",
+      "excerpt": "- 运营概览",
+      "line": 17
+    },
+    {
+      "sourceId": "SRC-018",
+      "excerpt": "- 通知与公告",
+      "line": 18
+    },
+    {
+      "sourceId": "SRC-019",
+      "excerpt": "这是一个演示型业务系统，不连接真实支付系统。",
+      "line": 19
+    },
+    {
+      "sourceId": "SRC-020",
+      "excerpt": "所有支付、押金、费用结算相关功能使用 demo/showcase 逻辑。",
+      "line": 20
+    },
+    {
+      "sourceId": "SRC-021",
+      "excerpt": "--------------------------------------------------",
+      "line": 21
+    },
+    {
+      "sourceId": "SRC-022",
+      "excerpt": "用户角色",
+      "line": 22
+    },
+    {
+      "sourceId": "SRC-023",
+      "excerpt": "--------------------------------------------------",
+      "line": 23
+    },
+    {
+      "sourceId": "SRC-024",
+      "excerpt": "至少支持以下角色：",
+      "line": 24
+    },
+    {
+      "sourceId": "SRC-025",
+      "excerpt": "1. 客户",
+      "line": 25
+    },
+    {
+      "sourceId": "SRC-026",
+      "excerpt": "主要能力：",
+      "line": 26
+    },
+    {
+      "sourceId": "SRC-027",
+      "excerpt": "- 浏览可租设备",
+      "line": 27
+    },
+    {
+      "sourceId": "SRC-028",
+      "excerpt": "- 查看设备详情",
+      "line": 28
+    },
+    {
+      "sourceId": "SRC-029",
+      "excerpt": "- 按类别/状态/关键字筛选设备",
+      "line": 29
+    },
+    {
+      "sourceId": "SRC-030",
+      "excerpt": "- 提交租赁申请",
+      "line": 30
+    },
+    {
+      "sourceId": "SRC-031",
+      "excerpt": "- 查看自己的租赁订单",
+      "line": 31
+    },
+    {
+      "sourceId": "SRC-032",
+      "excerpt": "- 查看预计归还日期",
+      "line": 32
+    },
+    {
+      "sourceId": "SRC-033",
+      "excerpt": "- 提交归还申请",
+      "line": 33
+    },
+    {
+      "sourceId": "SRC-034",
+      "excerpt": "- 查看订单状态",
+      "line": 34
+    },
+    {
+      "sourceId": "SRC-035",
+      "excerpt": "- 查看个人资料",
+      "line": 35
+    },
+    {
+      "sourceId": "SRC-036",
+      "excerpt": "- 查看通知",
+      "line": 36
+    },
+    {
+      "sourceId": "SRC-037",
+      "excerpt": "2. 运营员工",
+      "line": 37
+    },
+    {
+      "sourceId": "SRC-038",
+      "excerpt": "主要能力：",
+      "line": 38
+    },
+    {
+      "sourceId": "SRC-039",
+      "excerpt": "- 查看全部设备",
+      "line": 39
+    },
+    {
+      "sourceId": "SRC-040",
+      "excerpt": "- 创建设备",
+      "line": 40
+    },
+    {
+      "sourceId": "SRC-041",
+      "excerpt": "- 编辑设备",
+      "line": 41
+    },
+    {
+      "sourceId": "SRC-042",
+      "excerpt": "- 更新设备状态",
+      "line": 42
+    },
+    {
+      "sourceId": "SRC-043",
+      "excerpt": "- 审核客户租赁申请",
+      "line": 43
+    },
+    {
+      "sourceId": "SRC-044",
+      "excerpt": "- 创建/更新租赁订单",
+      "line": 44
+    },
+    {
+      "sourceId": "SRC-045",
+      "excerpt": "- 处理归还",
+      "line": 45
+    },
+    {
+      "sourceId": "SRC-046",
+      "excerpt": "- 查看客户",
+      "line": 46
+    },
+    {
+      "sourceId": "SRC-047",
+      "excerpt": "- 查看维修记录",
+      "line": 47
+    },
+    {
+      "sourceId": "SRC-048",
+      "excerpt": "- 创建维修记录",
+      "line": 48
+    },
+    {
+      "sourceId": "SRC-049",
+      "excerpt": "3. 经理",
+      "line": 49
+    },
+    {
+      "sourceId": "SRC-050",
+      "excerpt": "主要能力：",
+      "line": 50
+    },
+    {
+      "sourceId": "SRC-051",
+      "excerpt": "- 访问运营仪表盘",
+      "line": 51
+    },
+    {
+      "sourceId": "SRC-052",
+      "excerpt": "- 查看设备利用率概览",
+      "line": 52
+    },
+    {
+      "sourceId": "SRC-053",
+      "excerpt": "- 查看不同设备状态数量",
+      "line": 53
+    },
+    {
+      "sourceId": "SRC-054",
+      "excerpt": "- 查看租赁订单统计",
+      "line": 54
+    },
+    {
+      "sourceId": "SRC-055",
+      "excerpt": "- 查看逾期订单",
+      "line": 55
+    },
+    {
+      "sourceId": "SRC-056",
+      "excerpt": "- 查看维修中的设备",
+      "line": 56
+    },
+    {
+      "sourceId": "SRC-057",
+      "excerpt": "- 管理运营员工可见的公告",
+      "line": 57
+    },
+    {
+      "sourceId": "SRC-058",
+      "excerpt": "- 可以访问运营员工主要功能",
+      "line": 58
+    },
+    {
+      "sourceId": "SRC-059",
+      "excerpt": "4. 管理员",
+      "line": 59
+    },
+    {
+      "sourceId": "SRC-060",
+      "excerpt": "主要能力：",
+      "line": 60
+    },
+    {
+      "sourceId": "SRC-061",
+      "excerpt": "- 用户管理",
+      "line": 61
+    },
+    {
+      "sourceId": "SRC-062",
+      "excerpt": "- 角色管理",
+      "line": 62
+    },
+    {
+      "sourceId": "SRC-063",
+      "excerpt": "- 系统公告管理",
+      "line": 63
+    },
+    {
+      "sourceId": "SRC-064",
+      "excerpt": "- 系统基础数据管理",
+      "line": 64
+    },
+    {
+      "sourceId": "SRC-065",
+      "excerpt": "- 查看系统级概览",
+      "line": 65
+    },
+    {
+      "sourceId": "SRC-066",
+      "excerpt": "--------------------------------------------------",
+      "line": 66
+    },
+    {
+      "sourceId": "SRC-067",
+      "excerpt": "核心业务模块",
+      "line": 67
+    },
+    {
+      "sourceId": "SRC-068",
+      "excerpt": "--------------------------------------------------",
+      "line": 68
+    },
+    {
+      "sourceId": "SRC-069",
+      "excerpt": "A. 设备管理",
+      "line": 69
+    },
+    {
+      "sourceId": "SRC-070",
+      "excerpt": "设备至少包含：",
+      "line": 70
+    },
+    {
+      "sourceId": "SRC-071",
+      "excerpt": "- 设备编号",
+      "line": 71
+    },
+    {
+      "sourceId": "SRC-072",
+      "excerpt": "- 设备名称",
+      "line": 72
+    },
+    {
+      "sourceId": "SRC-073",
+      "excerpt": "- 设备类别",
+      "line": 73
+    },
+    {
+      "sourceId": "SRC-074",
+      "excerpt": "- 品牌",
+      "line": 74
+    },
+    {
+      "sourceId": "SRC-075",
+      "excerpt": "- 型号",
+      "line": 75
+    },
+    {
+      "sourceId": "SRC-076",
+      "excerpt": "- 简短描述",
+      "line": 76
+    },
+    {
+      "sourceId": "SRC-077",
+      "excerpt": "- 日租参考价",
+      "line": 77
+    },
+    {
+      "sourceId": "SRC-078",
+      "excerpt": "- 当前状态",
+      "line": 78
+    },
+    {
+      "sourceId": "SRC-079",
+      "excerpt": "- 所在位置",
+      "line": 79
+    },
+    {
+      "sourceId": "SRC-080",
+      "excerpt": "- 图片",
+      "line": 80
+    },
+    {
+      "sourceId": "SRC-081",
+      "excerpt": "- 最近保养日期",
+      "line": 81
+    },
+    {
+      "sourceId": "SRC-082",
+      "excerpt": "- 下次建议保养日期",
+      "line": 82
+    },
+    {
+      "sourceId": "SRC-083",
+      "excerpt": "设备状态至少包含：",
+      "line": 83
+    },
+    {
+      "sourceId": "SRC-084",
+      "excerpt": "- 可租",
+      "line": 84
+    },
+    {
+      "sourceId": "SRC-085",
+      "excerpt": "- 已预留",
+      "line": 85
+    },
+    {
+      "sourceId": "SRC-086",
+      "excerpt": "- 租赁中",
+      "line": 86
+    },
+    {
+      "sourceId": "SRC-087",
+      "excerpt": "- 维修中",
+      "line": 87
+    },
+    {
+      "sourceId": "SRC-088",
+      "excerpt": "- 停用",
+      "line": 88
+    },
+    {
+      "sourceId": "SRC-089",
+      "excerpt": "设备类别示例：",
+      "line": 89
+    },
+    {
+      "sourceId": "SRC-090",
+      "excerpt": "- 小型挖掘机",
+      "line": 90
+    },
+    {
+      "sourceId": "SRC-091",
+      "excerpt": "- 装载机",
+      "line": 91
+    },
+    {
+      "sourceId": "SRC-092",
+      "excerpt": "- 压路机",
+      "line": 92
+    },
+    {
+      "sourceId": "SRC-093",
+      "excerpt": "- 发电机",
+      "line": 93
+    },
+    {
+      "sourceId": "SRC-094",
+      "excerpt": "- 高空作业平台",
+      "line": 94
+    },
+    {
+      "sourceId": "SRC-095",
+      "excerpt": "- 混凝土设备",
+      "line": 95
+    },
+    {
+      "sourceId": "SRC-096",
+      "excerpt": "- 其他",
+      "line": 96
+    },
+    {
+      "sourceId": "SRC-097",
+      "excerpt": "--------------------------------------------------",
+      "line": 97
+    },
+    {
+      "sourceId": "SRC-098",
+      "excerpt": "B. 租赁申请",
+      "line": 98
+    },
+    {
+      "sourceId": "SRC-099",
+      "excerpt": "--------------------------------------------------",
+      "line": 99
+    },
+    {
+      "sourceId": "SRC-100",
+      "excerpt": "客户可以：",
+      "line": 100
+    },
+    {
+      "sourceId": "SRC-101",
+      "excerpt": "- 选择设备",
+      "line": 101
+    },
+    {
+      "sourceId": "SRC-102",
+      "excerpt": "- 选择计划开始日期",
+      "line": 102
+    },
+    {
+      "sourceId": "SRC-103",
+      "excerpt": "- 选择计划结束日期",
+      "line": 103
+    },
+    {
+      "sourceId": "SRC-104",
+      "excerpt": "- 填写项目名称",
+      "line": 104
+    },
+    {
+      "sourceId": "SRC-105",
+      "excerpt": "- 填写施工地点",
+      "line": 105
+    },
+    {
+      "sourceId": "SRC-106",
+      "excerpt": "- 填写备注",
+      "line": 106
+    },
+    {
+      "sourceId": "SRC-107",
+      "excerpt": "- 提交租赁申请",
+      "line": 107
+    },
+    {
+      "sourceId": "SRC-108",
+      "excerpt": "系统需要展示：",
+      "line": 108
+    },
+    {
+      "sourceId": "SRC-109",
+      "excerpt": "- 申请编号",
+      "line": 109
+    },
+    {
+      "sourceId": "SRC-110",
+      "excerpt": "- 客户",
+      "line": 110
+    },
+    {
+      "sourceId": "SRC-111",
+      "excerpt": "- 设备",
+      "line": 111
+    },
+    {
+      "sourceId": "SRC-112",
+      "excerpt": "- 租赁日期范围",
+      "line": 112
+    },
+    {
+      "sourceId": "SRC-113",
+      "excerpt": "- 项目",
+      "line": 113
+    },
+    {
+      "sourceId": "SRC-114",
+      "excerpt": "- 当前申请状态",
+      "line": 114
+    },
+    {
+      "sourceId": "SRC-115",
+      "excerpt": "申请状态至少：",
+      "line": 115
+    },
+    {
+      "sourceId": "SRC-116",
+      "excerpt": "- 待审核",
+      "line": 116
+    },
+    {
+      "sourceId": "SRC-117",
+      "excerpt": "- 已批准",
+      "line": 117
+    },
+    {
+      "sourceId": "SRC-118",
+      "excerpt": "- 已拒绝",
+      "line": 118
+    },
+    {
+      "sourceId": "SRC-119",
+      "excerpt": "- 已取消",
+      "line": 119
+    },
+    {
+      "sourceId": "SRC-120",
+      "excerpt": "不要求实现复杂真实库存锁。",
+      "line": 120
+    },
+    {
+      "sourceId": "SRC-121",
+      "excerpt": "但系统应使用合理 demo 逻辑避免明显冲突。",
+      "line": 121
+    },
+    {
+      "sourceId": "SRC-122",
+      "excerpt": "--------------------------------------------------",
+      "line": 122
+    },
+    {
+      "sourceId": "SRC-123",
+      "excerpt": "C. 租赁订单",
+      "line": 123
+    },
+    {
+      "sourceId": "SRC-124",
+      "excerpt": "--------------------------------------------------",
+      "line": 124
+    },
+    {
+      "sourceId": "SRC-125",
+      "excerpt": "批准后的申请可以形成租赁订单。",
+      "line": 125
+    },
+    {
+      "sourceId": "SRC-126",
+      "excerpt": "订单至少包含：",
+      "line": 126
+    },
+    {
+      "sourceId": "SRC-127",
+      "excerpt": "- 订单号",
+      "line": 127
+    },
+    {
+      "sourceId": "SRC-128",
+      "excerpt": "- 客户",
+      "line": 128
+    },
+    {
+      "sourceId": "SRC-129",
+      "excerpt": "- 设备",
+      "line": 129
+    },
+    {
+      "sourceId": "SRC-130",
+      "excerpt": "- 开始日期",
+      "line": 130
+    },
+    {
+      "sourceId": "SRC-131",
+      "excerpt": "- 应归还日期",
+      "line": 131
+    },
+    {
+      "sourceId": "SRC-132",
+      "excerpt": "- 实际归还日期",
+      "line": 132
+    },
+    {
+      "sourceId": "SRC-133",
+      "excerpt": "- 日租参考价",
+      "line": 133
+    },
+    {
+      "sourceId": "SRC-134",
+      "excerpt": "- 预计费用",
+      "line": 134
+    },
+    {
+      "sourceId": "SRC-135",
+      "excerpt": "- 押金展示值",
+      "line": 135
+    },
+    {
+      "sourceId": "SRC-136",
+      "excerpt": "- 当前状态",
+      "line": 136
+    },
+    {
+      "sourceId": "SRC-137",
+      "excerpt": "订单状态至少：",
+      "line": 137
+    },
+    {
+      "sourceId": "SRC-138",
+      "excerpt": "- 待取设备",
+      "line": 138
+    },
+    {
+      "sourceId": "SRC-139",
+      "excerpt": "- 租赁中",
+      "line": 139
+    },
+    {
+      "sourceId": "SRC-140",
+      "excerpt": "- 待归还确认",
+      "line": 140
+    },
+    {
+      "sourceId": "SRC-141",
+      "excerpt": "- 已完成",
+      "line": 141
+    },
+    {
+      "sourceId": "SRC-142",
+      "excerpt": "- 已取消",
+      "line": 142
+    },
+    {
+      "sourceId": "SRC-143",
+      "excerpt": "- 已逾期",
+      "line": 143
+    },
+    {
+      "sourceId": "SRC-144",
+      "excerpt": "费用与押金均为 demo 展示逻辑。",
+      "line": 144
+    },
+    {
+      "sourceId": "SRC-145",
+      "excerpt": "不得接入真实支付。",
+      "line": 145
+    },
+    {
+      "sourceId": "SRC-146",
+      "excerpt": "--------------------------------------------------",
+      "line": 146
+    },
+    {
+      "sourceId": "SRC-147",
+      "excerpt": "D. 归还流程",
+      "line": 147
+    },
+    {
+      "sourceId": "SRC-148",
+      "excerpt": "--------------------------------------------------",
+      "line": 148
+    },
+    {
+      "sourceId": "SRC-149",
+      "excerpt": "客户可以从自己的租赁订单发起归还申请。",
+      "line": 149
+    },
+    {
+      "sourceId": "SRC-150",
+      "excerpt": "运营员工可以：",
+      "line": 150
+    },
+    {
+      "sourceId": "SRC-151",
+      "excerpt": "- 查看待归还订单",
+      "line": 151
+    },
+    {
+      "sourceId": "SRC-152",
+      "excerpt": "- 确认设备已归还",
+      "line": 152
+    },
+    {
+      "sourceId": "SRC-153",
+      "excerpt": "- 填写设备状况备注",
+      "line": 153
+    },
+    {
+      "sourceId": "SRC-154",
+      "excerpt": "- 决定设备回到“可租”还是进入“维修中”",
+      "line": 154
+    },
+    {
+      "sourceId": "SRC-155",
+      "excerpt": "确认归还后：",
+      "line": 155
+    },
+    {
+      "sourceId": "SRC-156",
+      "excerpt": "- 订单可进入“已完成”",
+      "line": 156
+    },
+    {
+      "sourceId": "SRC-157",
+      "excerpt": "- 设备状态相应更新",
+      "line": 157
+    },
+    {
+      "sourceId": "SRC-158",
+      "excerpt": "--------------------------------------------------",
+      "line": 158
+    },
+    {
+      "sourceId": "SRC-159",
+      "excerpt": "E. 维修与保养",
+      "line": 159
+    },
+    {
+      "sourceId": "SRC-160",
+      "excerpt": "--------------------------------------------------",
+      "line": 160
+    },
+    {
+      "sourceId": "SRC-161",
+      "excerpt": "维修记录至少包含：",
+      "line": 161
+    },
+    {
+      "sourceId": "SRC-162",
+      "excerpt": "- 记录编号",
+      "line": 162
+    },
+    {
+      "sourceId": "SRC-163",
+      "excerpt": "- 设备",
+      "line": 163
+    },
+    {
+      "sourceId": "SRC-164",
+      "excerpt": "- 类型",
+      "line": 164
+    },
+    {
+      "sourceId": "SRC-165",
+      "excerpt": "- 问题描述",
+      "line": 165
+    },
+    {
+      "sourceId": "SRC-166",
+      "excerpt": "- 处理说明",
+      "line": 166
+    },
+    {
+      "sourceId": "SRC-167",
+      "excerpt": "- 开始日期",
+      "line": 167
+    },
+    {
+      "sourceId": "SRC-168",
+      "excerpt": "- 完成日期",
+      "line": 168
+    },
+    {
+      "sourceId": "SRC-169",
+      "excerpt": "- 状态",
+      "line": 169
+    },
+    {
+      "sourceId": "SRC-170",
+      "excerpt": "- 负责人",
+      "line": 170
+    },
+    {
+      "sourceId": "SRC-171",
+      "excerpt": "维修类型示例：",
+      "line": 171
+    },
+    {
+      "sourceId": "SRC-172",
+      "excerpt": "- 故障维修",
+      "line": 172
+    },
+    {
+      "sourceId": "SRC-173",
+      "excerpt": "- 定期保养",
+      "line": 173
+    },
+    {
+      "sourceId": "SRC-174",
+      "excerpt": "- 安全检查",
+      "line": 174
+    },
+    {
+      "sourceId": "SRC-175",
+      "excerpt": "- 清洁整备",
+      "line": 175
+    },
+    {
+      "sourceId": "SRC-176",
+      "excerpt": "维修状态：",
+      "line": 176
+    },
+    {
+      "sourceId": "SRC-177",
+      "excerpt": "- 待处理",
+      "line": 177
+    },
+    {
+      "sourceId": "SRC-178",
+      "excerpt": "- 处理中",
+      "line": 178
+    },
+    {
+      "sourceId": "SRC-179",
+      "excerpt": "- 已完成",
+      "line": 179
+    },
+    {
+      "sourceId": "SRC-180",
+      "excerpt": "当设备存在进行中的维修记录时，系统应合理展示：",
+      "line": 180
+    },
+    {
+      "sourceId": "SRC-181",
+      "excerpt": "设备状态 = 维修中",
+      "line": 181
+    },
+    {
+      "sourceId": "SRC-182",
+      "excerpt": "维修完成后可以恢复：",
+      "line": 182
+    },
+    {
+      "sourceId": "SRC-183",
+      "excerpt": "可租",
+      "line": 183
+    },
+    {
+      "sourceId": "SRC-184",
+      "excerpt": "--------------------------------------------------",
+      "line": 184
+    },
+    {
+      "sourceId": "SRC-185",
+      "excerpt": "F. 客户管理",
+      "line": 185
+    },
+    {
+      "sourceId": "SRC-186",
+      "excerpt": "--------------------------------------------------",
+      "line": 186
+    },
+    {
+      "sourceId": "SRC-187",
+      "excerpt": "运营员工可以查看：",
+      "line": 187
+    },
+    {
+      "sourceId": "SRC-188",
+      "excerpt": "- 客户姓名",
+      "line": 188
+    },
+    {
+      "sourceId": "SRC-189",
+      "excerpt": "- 联系方式",
+      "line": 189
+    },
+    {
+      "sourceId": "SRC-190",
+      "excerpt": "- 当前租赁数量",
+      "line": 190
+    },
+    {
+      "sourceId": "SRC-191",
+      "excerpt": "- 历史订单数量",
+      "line": 191
+    },
+    {
+      "sourceId": "SRC-192",
+      "excerpt": "- 是否存在逾期订单",
+      "line": 192
+    },
+    {
+      "sourceId": "SRC-193",
+      "excerpt": "客户详情页展示：",
+      "line": 193
+    },
+    {
+      "sourceId": "SRC-194",
+      "excerpt": "- 基本资料",
+      "line": 194
+    },
+    {
+      "sourceId": "SRC-195",
+      "excerpt": "- 当前订单",
+      "line": 195
+    },
+    {
+      "sourceId": "SRC-196",
+      "excerpt": "- 历史订单",
+      "line": 196
+    },
+    {
+      "sourceId": "SRC-197",
+      "excerpt": "--------------------------------------------------",
+      "line": 197
+    },
+    {
+      "sourceId": "SRC-198",
+      "excerpt": "G. 仪表盘",
+      "line": 198
+    },
+    {
+      "sourceId": "SRC-199",
+      "excerpt": "--------------------------------------------------",
+      "line": 199
+    },
+    {
+      "sourceId": "SRC-200",
+      "excerpt": "经理/管理员仪表盘至少展示：",
+      "line": 200
+    },
+    {
+      "sourceId": "SRC-201",
+      "excerpt": "- 设备总数",
+      "line": 201
+    },
+    {
+      "sourceId": "SRC-202",
+      "excerpt": "- 可租设备数",
+      "line": 202
+    },
+    {
+      "sourceId": "SRC-203",
+      "excerpt": "- 租赁中设备数",
+      "line": 203
+    },
+    {
+      "sourceId": "SRC-204",
+      "excerpt": "- 维修中设备数",
+      "line": 204
+    },
+    {
+      "sourceId": "SRC-205",
+      "excerpt": "- 当前活跃订单数",
+      "line": 205
+    },
+    {
+      "sourceId": "SRC-206",
+      "excerpt": "- 逾期订单数",
+      "line": 206
+    },
+    {
+      "sourceId": "SRC-207",
+      "excerpt": "- 待审核申请数",
+      "line": 207
+    },
+    {
+      "sourceId": "SRC-208",
+      "excerpt": "并提供至少两种有业务意义的可视化/统计表现，例如：",
+      "line": 208
+    },
+    {
+      "sourceId": "SRC-209",
+      "excerpt": "- 设备状态分布",
+      "line": 209
+    },
+    {
+      "sourceId": "SRC-210",
+      "excerpt": "- 最近租赁订单",
+      "line": 210
+    },
+    {
+      "sourceId": "SRC-211",
+      "excerpt": "- 热门设备类别",
+      "line": 211
+    },
+    {
+      "sourceId": "SRC-212",
+      "excerpt": "- 近期维修记录",
+      "line": 212
+    },
+    {
+      "sourceId": "SRC-213",
+      "excerpt": "不要为了图表而生成无意义图表。",
+      "line": 213
+    },
+    {
+      "sourceId": "SRC-214",
+      "excerpt": "--------------------------------------------------",
+      "line": 214
+    },
+    {
+      "sourceId": "SRC-215",
+      "excerpt": "H. 通知与公告",
+      "line": 215
+    },
+    {
+      "sourceId": "SRC-216",
+      "excerpt": "--------------------------------------------------",
+      "line": 216
+    },
+    {
+      "sourceId": "SRC-217",
+      "excerpt": "至少支持：",
+      "line": 217
+    },
+    {
+      "sourceId": "SRC-218",
+      "excerpt": "- 系统公告列表",
+      "line": 218
+    },
+    {
+      "sourceId": "SRC-219",
+      "excerpt": "- 客户通知列表",
+      "line": 219
+    },
+    {
+      "sourceId": "SRC-220",
+      "excerpt": "- 运营侧公告管理",
+      "line": 220
+    },
+    {
+      "sourceId": "SRC-221",
+      "excerpt": "示例通知：",
+      "line": 221
+    },
+    {
+      "sourceId": "SRC-222",
+      "excerpt": "- 租赁申请已批准",
+      "line": 222
+    },
+    {
+      "sourceId": "SRC-223",
+      "excerpt": "- 设备即将到期",
+      "line": 223
+    },
+    {
+      "sourceId": "SRC-224",
+      "excerpt": "- 归还申请已确认",
+      "line": 224
+    },
+    {
+      "sourceId": "SRC-225",
+      "excerpt": "- 维修完成",
+      "line": 225
+    },
+    {
+      "sourceId": "SRC-226",
+      "excerpt": "--------------------------------------------------",
+      "line": 226
+    },
+    {
+      "sourceId": "SRC-227",
+      "excerpt": "7. UI / UX REQUIREMENTS",
+      "line": 227
+    },
+    {
+      "sourceId": "SRC-228",
+      "excerpt": "--------------------------------------------------",
+      "line": 228
+    },
+    {
+      "sourceId": "SRC-229",
+      "excerpt": "The final customer UI MUST be Chinese.",
+      "line": 229
+    },
+    {
+      "sourceId": "SRC-230",
+      "excerpt": "Desired visual direction:",
+      "line": 230
+    },
+    {
+      "sourceId": "SRC-231",
+      "excerpt": "- modern business SaaS",
+      "line": 231
+    },
+    {
+      "sourceId": "SRC-232",
+      "excerpt": "- clean",
+      "line": 232
+    },
+    {
+      "sourceId": "SRC-233",
+      "excerpt": "- clear hierarchy",
+      "line": 233
+    },
+    {
+      "sourceId": "SRC-234",
+      "excerpt": "- professional",
+      "line": 234
+    },
+    {
+      "sourceId": "SRC-235",
+      "excerpt": "- not overly decorative",
+      "line": 235
+    },
+    {
+      "sourceId": "SRC-236",
+      "excerpt": "- large clear dashboard/header areas where appropriate",
+      "line": 236
+    },
+    {
+      "sourceId": "SRC-237",
+      "excerpt": "- cards + tables + status tags",
+      "line": 237
+    },
+    {
+      "sourceId": "SRC-238",
+      "excerpt": "- responsive layouts",
+      "line": 238
+    },
+    {
+      "sourceId": "SRC-239",
+      "excerpt": "Avoid:",
+      "line": 239
+    },
+    {
+      "sourceId": "SRC-240",
+      "excerpt": "- generic bare admin template feel",
+      "line": 240
+    },
+    {
+      "sourceId": "SRC-241",
+      "excerpt": "- giant empty pages",
+      "line": 241
+    },
+    {
+      "sourceId": "SRC-242",
+      "excerpt": "- excessive gradient",
+      "line": 242
+    },
+    {
+      "sourceId": "SRC-243",
+      "excerpt": "- excessive rounded floating cards",
+      "line": 243
+    },
+    {
+      "sourceId": "SRC-244",
+      "excerpt": "- repeated identical page structure everywhere",
+      "line": 244
+    },
+    {
+      "sourceId": "SRC-245",
+      "excerpt": "- meaningless hero imagery",
+      "line": 245
+    },
+    {
+      "sourceId": "SRC-246",
+      "excerpt": "- stock/demo generated synthetic imagery",
+      "line": 246
+    },
+    {
+      "sourceId": "SRC-247",
+      "excerpt": "Use real UI hierarchy.",
+      "line": 247
+    },
+    {
+      "sourceId": "SRC-248",
+      "excerpt": "--------------------------------------------------",
+      "line": 248
+    },
+    {
+      "sourceId": "SRC-249",
+      "excerpt": "8. NAVIGATION",
+      "line": 249
+    },
+    {
+      "sourceId": "SRC-250",
+      "excerpt": "--------------------------------------------------",
+      "line": 250
+    },
+    {
+      "sourceId": "SRC-251",
+      "excerpt": "Customer navigation should adapt by role.",
+      "line": 251
+    },
+    {
+      "sourceId": "SRC-252",
+      "excerpt": "Example customer navigation:",
+      "line": 252
+    },
+    {
+      "sourceId": "SRC-253",
+      "excerpt": "- 首页",
+      "line": 253
+    },
+    {
+      "sourceId": "SRC-254",
+      "excerpt": "- 设备中心",
+      "line": 254
+    },
+    {
+      "sourceId": "SRC-255",
+      "excerpt": "- 我的租赁",
+      "line": 255
+    },
+    {
+      "sourceId": "SRC-256",
+      "excerpt": "- 通知",
+      "line": 256
+    },
+    {
+      "sourceId": "SRC-257",
+      "excerpt": "- 个人中心",
+      "line": 257
+    },
+    {
+      "sourceId": "SRC-258",
+      "excerpt": "Example operations navigation:",
+      "line": 258
+    },
+    {
+      "sourceId": "SRC-259",
+      "excerpt": "- 运营概览",
+      "line": 259
+    },
+    {
+      "sourceId": "SRC-260",
+      "excerpt": "- 设备管理",
+      "line": 260
+    },
+    {
+      "sourceId": "SRC-261",
+      "excerpt": "- 租赁申请",
+      "line": 261
+    },
+    {
+      "sourceId": "SRC-262",
+      "excerpt": "- 租赁订单",
+      "line": 262
+    },
+    {
+      "sourceId": "SRC-263",
+      "excerpt": "- 归还处理",
+      "line": 263
+    },
+    {
+      "sourceId": "SRC-264",
+      "excerpt": "- 维修保养",
+      "line": 264
+    },
+    {
+      "sourceId": "SRC-265",
+      "excerpt": "- 客户管理",
+      "line": 265
+    },
+    {
+      "sourceId": "SRC-266",
+      "excerpt": "- 公告",
+      "line": 266
+    },
+    {
+      "sourceId": "SRC-267",
+      "excerpt": "Admin navigation may additionally include:",
+      "line": 267
+    },
+    {
+      "sourceId": "SRC-268",
+      "excerpt": "- 用户管理",
+      "line": 268
+    },
+    {
+      "sourceId": "SRC-269",
+      "excerpt": "- 角色管理",
+      "line": 269
+    },
+    {
+      "sourceId": "SRC-270",
+      "excerpt": "- 基础配置",
+      "line": 270
+    },
+    {
+      "sourceId": "SRC-271",
+      "excerpt": "Do not expose irrelevant admin pages to normal customers.",
+      "line": 271
+    },
+    {
+      "sourceId": "SRC-272",
+      "excerpt": "--------------------------------------------------",
+      "line": 272
+    },
+    {
+      "sourceId": "SRC-273",
+      "excerpt": "9. SEARCH / FILTER UX",
+      "line": 273
+    },
+    {
+      "sourceId": "SRC-274",
+      "excerpt": "--------------------------------------------------",
+      "line": 274
+    },
+    {
+      "sourceId": "SRC-275",
+      "excerpt": "At minimum provide meaningful search/filter controls for:",
+      "line": 275
+    },
+    {
+      "sourceId": "SRC-276",
+      "excerpt": "设备列表",
+      "line": 276
+    },
+    {
+      "sourceId": "SRC-277",
+      "excerpt": "租赁申请",
+      "line": 277
+    },
+    {
+      "sourceId": "SRC-278",
+      "excerpt": "租赁订单",
+      "line": 278
+    },
+    {
+      "sourceId": "SRC-279",
+      "excerpt": "维修记录",
+      "line": 279
+    },
+    {
+      "sourceId": "SRC-280",
+      "excerpt": "Filters should reflect business data.",
+      "line": 280
+    },
+    {
+      "sourceId": "SRC-281",
+      "excerpt": "Examples:",
+      "line": 281
+    },
+    {
+      "sourceId": "SRC-282",
+      "excerpt": "设备：",
+      "line": 282
+    },
+    {
+      "sourceId": "SRC-283",
+      "excerpt": "- 关键字",
+      "line": 283
+    },
+    {
+      "sourceId": "SRC-284",
+      "excerpt": "- 类别",
+      "line": 284
+    },
+    {
+      "sourceId": "SRC-285",
+      "excerpt": "- 状态",
+      "line": 285
+    },
+    {
+      "sourceId": "SRC-286",
+      "excerpt": "订单：",
+      "line": 286
+    },
+    {
+      "sourceId": "SRC-287",
+      "excerpt": "- 状态",
+      "line": 287
+    },
+    {
+      "sourceId": "SRC-288",
+      "excerpt": "- 客户",
+      "line": 288
+    },
+    {
+      "sourceId": "SRC-289",
+      "excerpt": "- 日期",
+      "line": 289
+    },
+    {
+      "sourceId": "SRC-290",
+      "excerpt": "维修：",
+      "line": 290
+    },
+    {
+      "sourceId": "SRC-291",
+      "excerpt": "- 状态",
+      "line": 291
+    },
+    {
+      "sourceId": "SRC-292",
+      "excerpt": "- 类型",
+      "line": 292
+    },
+    {
+      "sourceId": "SRC-293",
+      "excerpt": "- 设备",
+      "line": 293
+    },
+    {
+      "sourceId": "SRC-294",
+      "excerpt": "==================================================",
+      "line": 294
+    },
+    {
+      "sourceId": "SRC-295",
+      "excerpt": "10. DEMO DATA",
+      "line": 295
+    },
+    {
+      "sourceId": "SRC-296",
+      "excerpt": "==================================================",
+      "line": 296
+    },
+    {
+      "sourceId": "SRC-297",
+      "excerpt": "Generate useful Chinese demo data.",
+      "line": 297
+    },
+    {
+      "sourceId": "SRC-298",
+      "excerpt": "Use realistic Chinese names and business content.",
+      "line": 298
+    },
+    {
+      "sourceId": "SRC-299",
+      "excerpt": "Examples of equipment:",
+      "line": 299
+    },
+    {
+      "sourceId": "SRC-300",
+      "excerpt": "- 三一 SY35U 小型挖掘机",
+      "line": 300
+    },
+    {
+      "sourceId": "SRC-301",
+      "excerpt": "- 徐工 3 吨装载机",
+      "line": 301
+    },
+    {
+      "sourceId": "SRC-302",
+      "excerpt": "- 柳工双钢轮压路机",
+      "line": 302
+    },
+    {
+      "sourceId": "SRC-303",
+      "excerpt": "- 30kW 静音柴油发电机",
+      "line": 303
+    },
+    {
+      "sourceId": "SRC-304",
+      "excerpt": "- 12 米剪叉式高空作业平台",
+      "line": 304
+    },
+    {
+      "sourceId": "SRC-305",
+      "excerpt": "Use multiple customers, orders, applications and maintenance records.",
+      "line": 305
+    },
+    {
+      "sourceId": "SRC-306",
+      "excerpt": "Ensure demo data exercises multiple states.",
+      "line": 306
+    },
+    {
+      "sourceId": "SRC-307",
+      "excerpt": "At least include examples of:",
+      "line": 307
+    },
+    {
+      "sourceId": "SRC-308",
+      "excerpt": "- 可租设备",
+      "line": 308
+    },
+    {
+      "sourceId": "SRC-309",
+      "excerpt": "- 租赁中设备",
+      "line": 309
+    },
+    {
+      "sourceId": "SRC-310",
+      "excerpt": "- 维修中设备",
+      "line": 310
+    },
+    {
+      "sourceId": "SRC-311",
+      "excerpt": "- 待审核申请",
+      "line": 311
+    },
+    {
+      "sourceId": "SRC-312",
+      "excerpt": "- 活跃租赁",
+      "line": 312
+    },
+    {
+      "sourceId": "SRC-313",
+      "excerpt": "- 已完成订单",
+      "line": 313
+    },
+    {
+      "sourceId": "SRC-314",
+      "excerpt": "- 逾期订单",
+      "line": 314
+    },
+    {
+      "sourceId": "SRC-315",
+      "excerpt": "- 待处理维修",
+      "line": 315
+    },
+    {
+      "sourceId": "SRC-316",
+      "excerpt": "- 已完成维修",
+      "line": 316
+    },
+    {
+      "sourceId": "SRC-317",
+      "excerpt": "==================================================",
+      "line": 317
+    },
+    {
+      "sourceId": "SRC-318",
+      "excerpt": "11. DEMO / NON-PRODUCTION POLICY",
+      "line": 318
+    },
+    {
+      "sourceId": "SRC-319",
+      "excerpt": "==================================================",
+      "line": 319
+    },
+    {
+      "sourceId": "SRC-320",
+      "excerpt": "This is a demonstration system.",
+      "line": 320
+    },
+    {
+      "sourceId": "SRC-321",
+      "excerpt": "Do NOT implement:",
+      "line": 321
+    },
+    {
+      "sourceId": "SRC-322",
+      "excerpt": "- real payment gateway",
+      "line": 322
+    },
+    {
+      "sourceId": "SRC-323",
+      "excerpt": "- real deposit charging",
+      "line": 323
+    },
+    {
+      "sourceId": "SRC-324",
+      "excerpt": "- real financial settlement",
+      "line": 324
+    },
+    {
+      "sourceId": "SRC-325",
+      "excerpt": "- real SMS billing",
+      "line": 325
+    },
+    {
+      "sourceId": "SRC-326",
+      "excerpt": "- production identity verification",
+      "line": 326
+    },
+    {
+      "sourceId": "SRC-327",
+      "excerpt": "Any money-related operations are showcase-only.",
+      "line": 327
+    },
+    {
+      "sourceId": "SRC-328",
+      "excerpt": "==================================================",
+      "line": 328
+    }
+  ],
+  "unresolvedItems": [
+    {
+      "id": "UNR-001",
+      "question": "Which actor owns the referenced critical action?",
+      "severity": "HUMAN_REQUIRED"
+    }
+  ],
+  "conflicts": [],
+  "assumptions": []
+}

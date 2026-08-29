@@ -1,0 +1,153 @@
+{
+  "sourceEvidenceKind": "FRESH_POST_PATCH_EVIDENCE",
+  "browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+  "assetIdentity": {
+    "scripts": [
+      "http://localhost:8094/assets/index-BtG9W-Qt.js"
+    ],
+    "styles": 1
+  },
+  "pages": [
+    {
+      "title": "系统用于展示和管理",
+      "visibleText": "菜单\n标\n标准管理端\n可复用的业务系统能力演示集合。\n至少支持以下角色\n仪表盘\n\n可复用的总览、运营、个人工作台和账户中心布局。",
+      "mainTextLength": 64,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "打开导航菜单",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "菜单",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "搜索",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-9160-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "至少支持以下角色",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-BtG9W-Qt.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_005_0B25BC",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "ROLE_005_0B25BC",
+      "sampleId": "d29930217d3890e4",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 6,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 64,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "MANUAL-FULL-P6",
+      "attemptId": "initial",
+      "freshEvidenceAttemptId": "initial",
+      "sourcePatchHash": "manual",
+      "checkId": "FULL-P6-MANUAL-V2",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "60270",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1045,
+        "browserLaunchMs": 1045,
+        "browserConnectionMs": 546,
+        "contextCreateMs": 561,
+        "authMs": 514,
+        "navigationAndReadinessMs": 365,
+        "evidenceCaptureMs": 4
+      }
+    }
+  ]
+}

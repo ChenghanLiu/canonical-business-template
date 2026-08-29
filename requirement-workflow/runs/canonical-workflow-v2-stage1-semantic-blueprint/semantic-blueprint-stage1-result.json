@@ -1,0 +1,149 @@
+{
+  "stage": 1,
+  "stageName": "SEMANTIC_BLUEPRINT_V1_PARALLEL_COMPATIBILITY",
+  "semanticBlueprintVersion": 1,
+  "status": "PASS",
+  "architectureAlignment": "SOFT_SEMANTIC_FRONTEND_HARD_VERIFIED_BACKEND",
+  "components": {
+    "schema": "requirement-workflow/schemas/business-blueprint-v1.schema.yaml",
+    "package": "requirement-workflow/semantic-blueprint/",
+    "agent": "requirement-workflow/semantic-blueprint/semantic_blueprint_agent.py",
+    "validator": "requirement-workflow/semantic-blueprint/validator.py",
+    "catalog": "requirement-workflow/semantic-blueprint/catalog.py",
+    "adapter": "requirement-workflow/semantic-blueprint/adapter.py",
+    "systemPrompt": "requirement-workflow/semantic-blueprint/prompts/system.md"
+  },
+  "compatibilityMode": {
+    "legacyPathPreserved": true,
+    "legacyPathDefaultBehaviorChanged": false,
+    "semanticBlueprintExplicitlySelectable": true
+  },
+  "semanticsChanged": {
+    "p4Core": false,
+    "p5": false,
+    "p6": false,
+    "p7v116": false,
+    "p8": false
+  },
+  "guards": {
+    "giantCapabilityGuard": true,
+    "overFragmentationGuard": true,
+    "majorSectionCoverage": true,
+    "atomicDetailPreservation": true,
+    "templateCatalogValidation": true
+  },
+  "domainSpecificRulesAdded": {
+    "total": 0,
+    "petClinic": 0,
+    "equipmentRental": 0
+  },
+  "genericFixtures": {
+    "simple-generic-system": {
+      "status": "PASS",
+      "capabilities": 3,
+      "majorSectionsCovered": "3/3",
+      "atomicDetailsOrphaned": 0,
+      "productLanguage": "en-US"
+    },
+    "atomic-compression": {
+      "status": "PASS",
+      "capabilities": 1,
+      "majorSectionsCovered": "1/1",
+      "atomicDetailsOrphaned": 0,
+      "productLanguage": "en-US"
+    },
+    "multi-module": {
+      "status": "PASS",
+      "capabilities": 4,
+      "majorSectionsCovered": "4/4",
+      "atomicDetailsOrphaned": 0,
+      "productLanguage": "en-US"
+    },
+    "cross-cutting-language": {
+      "status": "PASS",
+      "capabilities": 3,
+      "majorSectionsCovered": "3/3",
+      "atomicDetailsOrphaned": 0,
+      "productLanguage": "fr-FR"
+    },
+    "role-model": {
+      "status": "PASS",
+      "capabilities": 2,
+      "majorSectionsCovered": "2/2",
+      "atomicDetailsOrphaned": 0,
+      "productLanguage": "en-US"
+    },
+    "workflow": {
+      "status": "PASS",
+      "capabilities": 2,
+      "majorSectionsCovered": "2/2",
+      "atomicDetailsOrphaned": 0,
+      "productLanguage": "en-US"
+    }
+  },
+  "equipmentRentalBlueprintOnly": {
+    "status": "PASS",
+    "semanticCapabilities": 42,
+    "majorSectionsAccounted": 42,
+    "majorSectionsTotal": 42,
+    "atomicDetailsTotal": 281,
+    "atomicDetailsOrphaned": 0,
+    "rolesPreserved": 8,
+    "maintenanceCapabilityPresent": true,
+    "returnWorkflowPresent": true,
+    "productLanguagePreserved": true,
+    "roleBasedNavigationPreserved": true,
+    "giantCapabilityFindings": 0,
+    "overFragmentationFindings": 0
+  },
+  "petClinicBlueprintOnly": {
+    "status": "PASS",
+    "semanticCapabilities": 1,
+    "majorSectionsCovered": "1/1",
+    "atomicDetailsOrphaned": 0
+  },
+  "legacyVsBlueprintSemanticComparison": {
+    "legacyP1RequiredCount": 319,
+    "legacyP2UnmappedCount": 59,
+    "blueprintCapabilityCount": 42,
+    "blueprintOrphanAtomicDetails": 0,
+    "blueprintMajorSectionCoverage": "42/42",
+    "assessment": "Blueprint count is lower because it groups by semantic sections; superiority is not claimed until Stage 2 materialization A/B evidence."
+  },
+  "validation": {
+    "newSemanticBlueprintTests": {
+      "status": "PASS",
+      "count": 9
+    },
+    "p1LegacyTests": {
+      "status": "PASS",
+      "count": 25
+    },
+    "p2LegacyTests": {
+      "status": "PASS",
+      "count": 56
+    },
+    "p3LegacyTests": {
+      "status": "PASS",
+      "count": 51
+    },
+    "sharedArtifactValidationTests": {
+      "status": "PASS",
+      "count": 12
+    },
+    "pyCompile": {
+      "status": "PASS"
+    },
+    "couplingScan": {
+      "status": "PASS",
+      "benchmarkExecutableNounsFound": 0,
+      "zhCnUniversalAssumptionAdded": false
+    }
+  },
+  "knownLimitations": [
+    "Heuristic offline agent is a deterministic local baseline; production semantic quality should use live LLM provider behind the same boundary.",
+    "Adapter emits P4-compatible artifacts but Stage 1 does not run P4 or prove materialization quality.",
+    "P5/P6 are not yet Blueprint-aware; that belongs to later stages."
+  ],
+  "stage2Recommendation": "RUN_STAGE2_BLUEPRINT_TO_P4_ISOLATED_AB_MATERIALIZATION"
+}

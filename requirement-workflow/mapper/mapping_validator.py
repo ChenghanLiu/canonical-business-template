@@ -1,9 +1,19 @@
 """Schema and semantic validation for Canonical Mapper V1 outputs."""
 
 from pathlib import Path
+import sys
 
 from models import STRATEGIES, SCOPES, explicit_roles
 from policy_loader import load_module_inventory, repo_root
+
+
+TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from traceability_contract import required_failures
+
+
+P2_ACCOUNTED_STATES = {"MAPPED", "DIRECTLY_MAPPED", "ACCOUNTED_BY_PARENT_MAPPING", "CROSS_CUTTING_PASSTHROUGH", "NOT_APPLICABLE"}
 
 
 P3_LEAK_TERMS = {
@@ -104,7 +114,10 @@ def validate_semantics(customer_requirements, artifacts, root=None):
 
     required_ids = required_requirement_ids(customer_requirements)
     mapped_ids = {item.get("requirementId") for item in mapping.get("requirementMappings", [])}
-    for req_id in sorted(required_ids - mapped_ids):
+    trace_requirements = mapping.get("traceabilityContract", {}).get("requirements", [])
+    mapping_ids = {item.get("mappingId") for item in mapping.get("requirementMappings", []) if item.get("mappingId")}
+    accounted_ids = accounted_requirement_ids(trace_requirements, mapped_ids, mapping_ids)
+    for req_id in sorted(required_ids - mapped_ids - accounted_ids):
         findings.append(finding("UNMAPPED_REQUIREMENT", "BLOCKING", "Requirement %s is not mapped" % req_id))
 
     selected = {item.get("module"): item.get("status") for item in module_selection.get("modules", [])}
@@ -187,7 +200,31 @@ def validate_semantics(customer_requirements, artifacts, root=None):
         if len(real_owners) > 1:
             findings.append(finding("MODULE_MAPPING_CONFLICT", "BLOCKING", "Requirement %s maps to multiple modules: %s" % (req_id, sorted(real_owners))))
 
+    trace = mapping.get("traceabilityContract", {})
+    for item in required_failures(trace.get("requirements", [])):
+        findings.append(finding(
+            "P2_REQUIRED_REQUIREMENT_UNMAPPED",
+            "BLOCKING",
+            "Required requirement %s is not mapped by P2: %s" % (item.get("requirementId"), item.get("reason", "")),
+        ))
+
     return findings
+
+
+def accounted_requirement_ids(trace_requirements, mapped_ids, mapping_ids):
+    accounted = set()
+    for item in trace_requirements:
+        if item.get("criticality") != "REQUIRED":
+            continue
+        state = item.get("state")
+        rid = item.get("requirementId")
+        if state in {"MAPPED", "DIRECTLY_MAPPED"} and rid in mapped_ids:
+            accounted.add(rid)
+        elif state == "ACCOUNTED_BY_PARENT_MAPPING" and (item.get("mappingId") in mapping_ids or item.get("parentRequirementId") in accounted):
+            accounted.add(rid)
+        elif state in {"CROSS_CUTTING_PASSTHROUGH", "NOT_APPLICABLE"}:
+            accounted.add(rid)
+    return accounted
 
 
 def flatten_text(value):
@@ -202,6 +239,15 @@ def summarize(customer_requirements, artifacts, findings, repair_attempts):
     required_ids = required_requirement_ids(customer_requirements)
     mappings = artifacts.get("canonicalMapping", {}).get("requirementMappings", [])
     mapped = {item.get("requirementId") for item in mappings if item.get("requirementId")}
+    trace = artifacts.get("canonicalMapping", {}).get("traceabilityContract", {})
+    trace_required = [item for item in trace.get("requirements", []) if item.get("criticality") == "REQUIRED"]
+    directly_mapped = len([item for item in trace_required if item.get("state") in {"MAPPED", "DIRECTLY_MAPPED"}])
+    accounted_by_parent = len([item for item in trace_required if item.get("state") == "ACCOUNTED_BY_PARENT_MAPPING"])
+    cross_cutting = len([item for item in trace_required if item.get("state") == "CROSS_CUTTING_PASSTHROUGH"])
+    not_applicable = len([item for item in trace_required if item.get("state") == "NOT_APPLICABLE"])
+    blocked = len([item for item in trace_required if item.get("state") == "BLOCKED"])
+    unmapped = len([item for item in trace_required if item.get("state") == "UNMAPPED"])
+    accounted_total = directly_mapped + accounted_by_parent + cross_cutting
     counts = {strategy: 0 for strategy in STRATEGIES}
     for item in mappings:
         if item.get("classification") in counts:
@@ -238,6 +284,19 @@ def summarize(customer_requirements, artifacts, findings, repair_attempts):
         "blockingEscapeCount": blocking_escapes,
         "conflictCount": conflict_count,
         "explicitRoleCoverage": explicit_role_coverage,
+        "traceabilityContractVersion": artifacts.get("canonicalMapping", {}).get("traceabilityContract", {}).get("contractVersion"),
+        "traceabilityCoverage": artifacts.get("canonicalMapping", {}).get("traceabilityContract", {}).get("summary", {}),
+        "traceabilityAccounting": {
+            "requiredTotal": len(trace_required),
+            "directlyMapped": directly_mapped,
+            "accountedByParent": accounted_by_parent,
+            "crossCuttingPassthrough": cross_cutting,
+            "notApplicable": not_applicable,
+            "blocked": blocked,
+            "unmapped": unmapped,
+            "accountedTotal": accounted_total,
+            "unaccountedTotal": blocked + unmapped,
+        },
         "moduleMappingConflictCount": module_conflict_count,
         "escapeRecheckedCount": counts["CANONICAL_ESCAPE_REQUIRED"] + counts["DOMAIN_EXTENSION"] + counts["CUSTOMER_SUPPORTING_ENTITY"],
         "escapeDowngradedToExtensionCount": counts["DOMAIN_EXTENSION"],

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "system": {
+    "id": "customer-system",
+    "name": "中文字段列表",
+    "domain": "customer requirements",
+    "businessPurpose": "中文字段列表"
+  },
+  "locale": {
+    "primary": "zh-CN",
+    "customerVisibleLanguages": [
+      "zh-CN"
+    ]
+  },
+  "actors": [
+    {
+      "id": "USER",
+      "name": "User",
+      "goals": [
+        "Use the requested system."
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-FUNC-001",
+      "actor": "USER",
+      "action": "use requested capability",
+      "object": "system",
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ]
+    }
+  ],
+  "negativeCapabilities": [],
+  "entities": [
+    {
+      "id": "Order",
+      "name": "Order",
+      "purpose": "Customer-stated business concept."
+    },
+    {
+      "id": "Equipment",
+      "name": "Equipment",
+      "purpose": "Customer-stated business concept."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "USER"
+      ],
+      "states": [
+        "- 完成日期"
+      ],
+      "transitions": [
+        "- 完成日期"
+      ],
+      "requirementIds": [
+        "REQ-WF-001"
+      ],
+      "source": {
+        "excerpt": "- 完成日期"
+      }
+    },
+    {
+      "id": "WF-002",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "USER"
+      ],
+      "states": [
+        "确认归还后，订单可进入“已完成”。"
+      ],
+      "transitions": [
+        "确认归还后，订单可进入“已完成”。"
+      ],
+      "requirementIds": [
+        "REQ-WF-002"
+      ],
+      "source": {
+        "excerpt": "确认归还后，订单可进入“已完成”。"
+      }
+    },
+    {
+      "id": "WF-003",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "USER"
+      ],
+      "states": [
+        "维修完成后可以恢复“可租”。"
+      ],
+      "transitions": [
+        "维修完成后可以恢复“可租”。"
+      ],
+      "requirementIds": [
+        "REQ-WF-003"
+      ],
+      "source": {
+        "excerpt": "维修完成后可以恢复“可租”。"
+      }
+    }
+  ],
+  "lifecycleExpectations": [],
+  "businessInvariants": [],
+  "nonFunctionalRequirements": [],
+  "technicalConstraints": [],
+  "presentationRequirements": [
+    {
+      "id": "REQ-UI-001",
+      "statement": "# 中文字段列表",
+      "source": {
+        "excerpt": "# 中文字段列表"
+      }
+    }
+  ],
+  "integrations": [],
+  "mediaNeeds": [],
+  "reportingAnalytics": [],
+  "explicitExclusions": [],
+  "traceability": [
+    {
+      "sourceId": "SRC-001",
+      "excerpt": "# 中文字段列表",
+      "line": 1
+    },
+    {
+      "sourceId": "SRC-002",
+      "excerpt": "维修记录至少包含：",
+      "line": 2
+    },
+    {
+      "sourceId": "SRC-003",
+      "excerpt": "- 记录编号",
+      "line": 3
+    },
+    {
+      "sourceId": "SRC-004",
+      "excerpt": "- 设备",
+      "line": 4
+    },
+    {
+      "sourceId": "SRC-005",
+      "excerpt": "- 类型",
+      "line": 5
+    },
+    {
+      "sourceId": "SRC-006",
+      "excerpt": "- 问题描述",
+      "line": 6
+    },
+    {
+      "sourceId": "SRC-007",
+      "excerpt": "- 处理说明",
+      "line": 7
+    },
+    {
+      "sourceId": "SRC-008",
+      "excerpt": "- 开始日期",
+      "line": 8
+    },
+    {
+      "sourceId": "SRC-009",
+      "excerpt": "- 完成日期",
+      "line": 9
+    },
+    {
+      "sourceId": "SRC-010",
+      "excerpt": "- 状态",
+      "line": 10
+    },
+    {
+      "sourceId": "SRC-011",
+      "excerpt": "- 负责人",
+      "line": 11
+    },
+    {
+      "sourceId": "SRC-012",
+      "excerpt": "系统需要展示设备状态。",
+      "line": 12
+    },
+    {
+      "sourceId": "SRC-013",
+      "excerpt": "确认归还后，订单可进入“已完成”。",
+      "line": 13
+    },
+    {
+      "sourceId": "SRC-014",
+      "excerpt": "维修完成后可以恢复“可租”。",
+      "line": 14
+    }
+  ],
+  "unresolvedItems": [],
+  "conflicts": [],
+  "assumptions": []
+}

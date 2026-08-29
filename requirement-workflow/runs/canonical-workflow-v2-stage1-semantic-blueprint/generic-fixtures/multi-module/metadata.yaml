@@ -1,0 +1,24 @@
+{
+  "workflowVersion": "2",
+  "semanticBlueprintAgentVersion": "1",
+  "blueprintSchemaVersion": "1",
+  "blueprintValidatorVersion": "1",
+  "blueprintP4AdapterVersion": "1",
+  "templateCatalogFormatVersion": "1",
+  "promptVersion": "1",
+  "inputPath": "requirement-workflow/semantic-blueprint/fixtures/generic/multi-module.md",
+  "modelClient": "heuristic-offline",
+  "modelIdentifier": "heuristic-offline",
+  "promptComposition": {
+    "systemPrompt": "semantic-blueprint/prompts/system.md",
+    "rawRequirementsChars": 275,
+    "catalogEntryCount": 13,
+    "schemaContract": "business-blueprint-v1.schema.yaml",
+    "hiddenReasoningRequested": false
+  },
+  "hiddenReasoningPersisted": false,
+  "validationStatus": "PASS",
+  "repairAttempts": 0,
+  "frontendMode": "SEMANTIC_BLUEPRINT_V1",
+  "legacyFrontendDefaultChanged": false
+}

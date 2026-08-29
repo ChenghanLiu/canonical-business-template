@@ -1,0 +1,394 @@
+{
+  "runId": "canonical-workflow-v2-stage2-blueprint-p4-ab",
+  "mode": "ISOLATED_AB_MATERIALIZATION_EXPERIMENT",
+  "rawRequirementsIdentity": {
+    "path": "requirement-workflow/runs/cn-equipment-rental-generalization-v3/input/cn-equipment-rental-generalization-v1-raw-requirements.md",
+    "sha256": "a3cbfcf41b9ea265a43d6c05e6666b92d47f77d666a05f9ffe1fe0f3fcc4bb72",
+    "product": "工程设备租赁与运维管理系统",
+    "primaryLanguage": "zh-CN"
+  },
+  "frameworkVersions": {
+    "semanticBlueprintAgentVersion": "1",
+    "blueprintValidatorVersion": "1",
+    "blueprintP4AdapterVersion": "1",
+    "p4ExecutorVersion": "1.8"
+  },
+  "fairness": {
+    "sameRawRequirementsUsed": true,
+    "sameP4ImplementationUsed": true,
+    "sameTemplateRuleRepositoryUsed": true,
+    "frameworkChangesDuringExperiment": 0,
+    "manualCustomerFunctionalPatches": 0,
+    "p5Invoked": false,
+    "p6FullValidationInvoked": false,
+    "p7Invoked": false,
+    "p8Invoked": false,
+    "equipmentRentalV4BenchmarkExecuted": false
+  },
+  "legacyPath": {
+    "eligibility": "NO",
+    "phaseStatuses": {
+      "P1": "PASS",
+      "P2": "FAIL",
+      "P3": "NOT_RUN",
+      "P4": "NOT_RUN"
+    },
+    "semanticArtifacts": {
+      "p1": "requirement-workflow/runs/canonical-workflow-v2-stage2-blueprint-p4-ab/legacy/p1",
+      "p2": "requirement-workflow/runs/canonical-workflow-v2-stage2-blueprint-p4-ab/legacy/p2"
+    },
+    "p4Result": {
+      "status": "NOT_RUN",
+      "reason": "Current frozen P2 failed; P4 eligibility not legal."
+    },
+    "buildRuntime": {
+      "backendBuild": "NOT_REACHED",
+      "frontendBuild": "NOT_REACHED",
+      "runtimeVerification": "NOT_REACHED",
+      "dockerVerification": "NOT_REACHED"
+    },
+    "moduleResults": {
+      "Product Language": "NOT_MATERIALIZED",
+      "Roles": "NOT_MATERIALIZED",
+      "Equipment Module": "NOT_MATERIALIZED",
+      "Rental Application": "NOT_MATERIALIZED",
+      "Rental Order": "NOT_MATERIALIZED",
+      "Return Workflow": "NOT_MATERIALIZED",
+      "Maintenance": "NOT_MATERIALIZED",
+      "Customer Management": "NOT_MATERIALIZED",
+      "Dashboard": "NOT_MATERIALIZED",
+      "Notification/Announcement": "NOT_MATERIALIZED",
+      "Role-Based Navigation": "NOT_MATERIALIZED",
+      "Search/Filter UX": "NOT_MATERIALIZED",
+      "Chinese Demo Data": "NOT_MATERIALIZED",
+      "Demo/Non-Production Policy": "NOT_MATERIALIZED"
+    },
+    "languageResult": "NOT_EVALUABLE",
+    "templateLeakage": "INCONCLUSIVE",
+    "semanticCompleteness": {
+      "legacyP1RequiredCount": 319,
+      "legacyP2UnmappedCount": 97,
+      "p2RequiredPassed": 222
+    }
+  },
+  "blueprintPath": {
+    "blueprintGeneration": "PASS",
+    "validation": "PASS",
+    "repairAttempts": 0,
+    "capabilityCount": 42,
+    "atomicDetailCount": 281,
+    "orphanCount": 0,
+    "majorSectionsCovered": "42/42",
+    "templateModuleSelections": [
+      "CATALOG",
+      "DASHBOARD",
+      "DATA_TABLE",
+      "FORM",
+      "RESERVATION",
+      "TASK",
+      "WORKFLOW_STEPPER"
+    ],
+    "adapterResult": {
+      "status": "PASS",
+      "atomicP2Emulation": false,
+      "capabilityMappings": 42
+    },
+    "p4Result": {
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "EXECUTION_UI_DNA_UNSUPPORTED",
+          "severity": "BLOCKING",
+          "message": "Unsupported UI DNA preset: OPERATIONAL"
+        },
+        {
+          "code": "P4_EXPLICIT_ROLE_MATERIALIZATION_INCOMPLETE",
+          "severity": "BLOCKING",
+          "message": "Explicit customer runtime role coverage is incomplete."
+        },
+        {
+          "code": "P4_UNAPPROVED_RUNTIME_ROLE_COLLAPSE",
+          "severity": "BLOCKING",
+          "message": "Customer runtime roles collapsed without an equivalence contract."
+        }
+      ],
+      "materializationLevel": "EXECUTION_FRAMEWORK_ONLY",
+      "runtimeFilesWritten": 0,
+      "runtimeFilesPlanned": 945
+    },
+    "buildRuntime": {
+      "backendBuild": "FAIL",
+      "frontendBuild": "FAIL",
+      "runtimeVerification": "FAIL",
+      "dockerVerification": "FAIL"
+    },
+    "moduleResults": {
+      "Product Language": "NOT_MATERIALIZED",
+      "Roles": "NOT_MATERIALIZED",
+      "Equipment Module": "NOT_MATERIALIZED",
+      "Rental Application": "NOT_MATERIALIZED",
+      "Rental Order": "NOT_MATERIALIZED",
+      "Return Workflow": "NOT_MATERIALIZED",
+      "Maintenance": "NOT_MATERIALIZED",
+      "Customer Management": "NOT_MATERIALIZED",
+      "Dashboard": "NOT_MATERIALIZED",
+      "Notification/Announcement": "NOT_MATERIALIZED",
+      "Role-Based Navigation": "NOT_MATERIALIZED",
+      "Search/Filter UX": "NOT_MATERIALIZED",
+      "Chinese Demo Data": "NOT_MATERIALIZED",
+      "Demo/Non-Production Policy": "NOT_MATERIALIZED"
+    },
+    "languageResult": "NOT_EVALUABLE",
+    "templateLeakage": "INCONCLUSIVE",
+    "semanticCompleteness": {
+      "blueprintCapabilityCount": 42,
+      "blueprintAtomicDetails": 281,
+      "blueprintOrphanDetails": 0
+    }
+  },
+  "commonEvaluationMatrix": [
+    {
+      "dimension": "Product Language",
+      "rawRequirement": "zh-CN customer-facing product language",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "Legacy stopped at P2; Blueprint P4 wrote 0 runtime files."
+    },
+    {
+      "dimension": "Roles",
+      "rawRequirement": "客户, 运营员工, 经理, 管理员",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "Blueprint semantic roles exist but P4 role materialization failed; legacy no P4."
+    },
+    {
+      "dimension": "Equipment Module",
+      "rawRequirement": "equipment inventory/details/status/image",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "No customer source materialized in either path."
+    },
+    {
+      "dimension": "Rental Application",
+      "rawRequirement": "customer rental request submission and review",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "Blueprint contains source semantics; P4 failed before writing files."
+    },
+    {
+      "dimension": "Rental Order",
+      "rawRequirement": "approved applications form rental orders",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "No generated order model/page/source available."
+    },
+    {
+      "dimension": "Return Workflow",
+      "rawRequirement": "customer return request and operations handling",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "Blueprint contains return-like details; P4 did not materialize them."
+    },
+    {
+      "dimension": "Maintenance",
+      "rawRequirement": "maintenance entity, fields, statuses, actions, relationship",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "Blueprint contains maintenance-like details; P4 did not materialize them."
+    },
+    {
+      "dimension": "Customer Management",
+      "rawRequirement": "customer profile and management",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "No generated customer management source available."
+    },
+    {
+      "dimension": "Dashboard",
+      "rawRequirement": "manager/admin overview and metrics",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "Blueprint selected dashboard hints; no runtime files written."
+    },
+    {
+      "dimension": "Notification/Announcement",
+      "rawRequirement": "notifications and announcements",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "Blueprint source contains notification-like details; no P4 output."
+    },
+    {
+      "dimension": "Role-Based Navigation",
+      "rawRequirement": "role scoped navigation",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "Blueprint has navigation records; P4 role materialization failed."
+    },
+    {
+      "dimension": "Search/Filter UX",
+      "rawRequirement": "keyword/status/category filters",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "No generated UI available."
+    },
+    {
+      "dimension": "Chinese Demo Data",
+      "rawRequirement": "Chinese demo/showcase data",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "P4 failed before seed/demo materialization."
+    },
+    {
+      "dimension": "Demo/Non-Production Policy",
+      "rawRequirement": "demo-only payment/settlement policy",
+      "legacyResult": "NOT_MATERIALIZED",
+      "blueprintResult": "NOT_MATERIALIZED",
+      "winner": "TIE",
+      "evidence": "Blueprint cross-cutting preserved; no P4 runtime output."
+    }
+  ],
+  "maintenanceComparison": {
+    "legacy": {
+      "verdict": "NOT_MATERIALIZED",
+      "missing": [
+        "P2 failed; no P3/P4 execution",
+        "maintenance entity/data model",
+        "fields",
+        "statuses",
+        "actions",
+        "route/page",
+        "navigation",
+        "role access",
+        "demo data",
+        "equipment relationship",
+        "state effects"
+      ]
+    },
+    "blueprint": {
+      "verdict": "NOT_MATERIALIZED",
+      "semanticPresence": true,
+      "missing": [
+        "P4 preflight failed before runtime files",
+        "maintenance entity/data model not written",
+        "routes/pages not written",
+        "role access not materialized",
+        "demo data not written",
+        "state effects not materialized"
+      ]
+    }
+  },
+  "returnWorkflowComparison": {
+    "legacy": {
+      "verdict": "NOT_MATERIALIZED",
+      "missing": [
+        "P2 failed; no P4 execution",
+        "customer return request",
+        "operations return handling",
+        "condition notes",
+        "order completion",
+        "equipment state update"
+      ]
+    },
+    "blueprint": {
+      "verdict": "NOT_MATERIALIZED",
+      "semanticPresence": true,
+      "missing": [
+        "P4 failed before source output",
+        "customer return request not materialized",
+        "operations handling not materialized",
+        "condition notes/order completion/equipment update not materialized"
+      ]
+    }
+  },
+  "roleComparison": {
+    "requiredRoles": [
+      "客户",
+      "运营员工",
+      "经理",
+      "管理员"
+    ],
+    "legacy": {
+      "verdict": "NOT_MATERIALIZED",
+      "representedInP1": true,
+      "p4RoleMaterialization": "NOT_RUN"
+    },
+    "blueprint": {
+      "verdict": "NOT_MATERIALIZED",
+      "semanticRoles": 8,
+      "p4ExplicitRolesPlanned": 8,
+      "p4ExplicitRolesMaterialized": 0,
+      "runtimeRoleCollapses": 8
+    }
+  },
+  "languageComparison": {
+    "legacyCustomerUiLanguage": "NOT_EVALUABLE",
+    "blueprintCustomerUiLanguage": "NOT_EVALUABLE",
+    "blueprintSemanticLanguage": "zh-CN",
+    "reason": "No customer UI was materialized for either path."
+  },
+  "adapterLossAnalysis": {
+    "stage": "Blueprint to P4 Adapter / P4 input compatibility",
+    "evidence": [
+      "Blueprint validation PASS with 0 orphan atomic details",
+      "Adapter status PASS and did not emulate atomic P2",
+      "P4 rejected adapter productPlan uiDna preset OPERATIONAL",
+      "P4 planned 945 runtime files but wrote 0",
+      "P4 explicit roles planned 8, materialized 0, runtime role collapses 8"
+    ],
+    "conclusion": "Blueprint semantics are materially present, but adapter output is not yet compatible enough with current P4 strict UI DNA and role materialization contracts."
+  },
+  "legacyLossAnalysis": {
+    "stage": "Legacy P2",
+    "evidence": [
+      "P1 PASS with 319 required trace rows",
+      "P2 FAIL with 97 unmapped required rows in this frozen Stage 2 run",
+      "P3/P4 not legally reached"
+    ],
+    "conclusion": "Legacy semantic frontend cannot complete under current traceability contract."
+  },
+  "sourceSizeComplexity": {
+    "legacyTargetExists": false,
+    "blueprintTargetExists": false,
+    "blueprintRuntimeFilesPlanned": 945,
+    "blueprintRuntimeFilesWritten": 0
+  },
+  "promptSemanticInputSize": {
+    "rawRequirementsChars": 5304,
+    "blueprintPromptComposition": {
+      "systemPrompt": "semantic-blueprint/prompts/system.md",
+      "rawRequirementsChars": 5304,
+      "catalogEntryCount": 13,
+      "schemaContract": "business-blueprint-v1.schema.yaml",
+      "hiddenReasoningRequested": false
+    },
+    "blueprintStructuredOutputBytes": 316364
+  },
+  "blueprintCompressionValue": {
+    "legacyAtomicRequiredCount": 319,
+    "legacyMappedOrAccounted": 222,
+    "legacyUnmapped": 97,
+    "blueprintSemanticCapabilities": 42,
+    "blueprintAtomicDetails": 281,
+    "blueprintOrphanDetails": 0
+  },
+  "abVerdict": "INCONCLUSIVE",
+  "stage3Recommendation": "HARDEN_BLUEPRINT_TO_P4_ADAPTER_BEFORE_STAGE3",
+  "frameworkChanges": {
+    "legacyDomainSpecificFrameworkChangesDuringExperiment": 0,
+    "blueprintDomainSpecificFrameworkChangesDuringExperiment": 0
+  },
+  "customerManualPatches": 0
+}

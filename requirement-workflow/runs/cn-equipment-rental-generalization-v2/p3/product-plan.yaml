@@ -1,0 +1,1030 @@
+{
+  "schemaVersion": 1,
+  "productIdentity": {
+    "name": "系统名称",
+    "shortName": "系统名称",
+    "positioning": "系统名称",
+    "taglineDirection": "precise operations workspace"
+  },
+  "locale": {
+    "primary": "zh-CN",
+    "customerVisibleLanguages": [
+      "zh-CN"
+    ],
+    "elementPlusLocale": "zh-CN",
+    "statusLabelsRequired": true,
+    "dateNumberCurrencyFormatting": "locale-aware"
+  },
+  "terminology": [
+    {
+      "canonical": "CATALOG",
+      "customerTerm": "商品"
+    },
+    {
+      "canonical": "CATEGORY",
+      "customerTerm": "商品分类"
+    },
+    {
+      "canonical": "ORDER",
+      "customerTerm": "订单"
+    },
+    {
+      "canonical": "DASHBOARD",
+      "customerTerm": "统计看板"
+    },
+    {
+      "canonical": "IDENTITY",
+      "customerTerm": "用户中心"
+    },
+    {
+      "canonical": "MEDIA",
+      "customerTerm": "图片素材"
+    },
+    {
+      "canonical": "NOTIFICATION_IN_APP",
+      "customerTerm": "通知"
+    },
+    {
+      "canonical": "CONTENT",
+      "customerTerm": "公告"
+    },
+    {
+      "canonical": "Order",
+      "customerTerm": "Order"
+    },
+    {
+      "canonical": "Product",
+      "customerTerm": "Product"
+    },
+    {
+      "canonical": "Equipment",
+      "customerTerm": "Equipment"
+    },
+    {
+      "canonical": "User",
+      "customerTerm": "User"
+    },
+    {
+      "canonical": "ROLE",
+      "customerTerm": "角色管理"
+    },
+    {
+      "canonical": "公告",
+      "customerTerm": "公告"
+    },
+    {
+      "canonical": "通知",
+      "customerTerm": "通知"
+    },
+    {
+      "canonical": "客户",
+      "customerTerm": "客户"
+    }
+  ],
+  "entry": {
+    "rootBehavior": "LOGIN_FIRST",
+    "anonymousAccess": "LOGIN",
+    "postLogin": [
+      {
+        "role": "ROLE",
+        "landing": "OPERATIONAL"
+      }
+    ]
+  },
+  "uiDna": {
+    "preset": "SCIENTIFIC_INSTITUTIONAL",
+    "personality": [
+      "scientific",
+      "institutional"
+    ],
+    "palette": "SCIENTIFIC_BLUE",
+    "density": "medium",
+    "whitespace": "medium",
+    "radius": "medium",
+    "elevation": "subtle",
+    "navigationVariant": "STANDARD_HEADER",
+    "homepageArchetype": "INSTITUTIONAL",
+    "heroArchetype": "SPLIT_MEDIA",
+    "listingArchetype": "SEARCH_DIRECTORY",
+    "listingMediaRatio": "3 / 2",
+    "detailArchetype": "TECHNICAL_DETAIL",
+    "authArchetype": "MINIMAL",
+    "dashboardArchetypes": {
+      "ROLE": "OPERATIONAL"
+    },
+    "mediaIntensity": "MEDIUM",
+    "lowVisualVariationRisk": false
+  },
+  "navigation": [
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "My Orders",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "NOTIFICATION_IN_APP",
+      "label": "通知",
+      "intent": "Notification In App Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CONTENT",
+      "label": "公告",
+      "intent": "Content Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "IDENTITY",
+      "label": "用户中心",
+      "intent": "Identity Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "My Orders",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    }
+  ],
+  "mobileNavigation": [
+    {
+      "role": "ROLE",
+      "intent": "same-critical-surfaces"
+    }
+  ],
+  "homepage": {
+    "archetype": "INSTITUTIONAL",
+    "hero": "SPLIT_MEDIA",
+    "sections": [
+      "QUICK_ACTIONS",
+      "FEATURED_CATALOG",
+      "CATEGORY_EXPLORER",
+      "ANNOUNCEMENT_STRIP"
+    ]
+  },
+  "listing": {
+    "archetype": "SEARCH_DIRECTORY",
+    "mediaRatio": "3 / 2"
+  },
+  "detail": {
+    "archetype": "TECHNICAL_DETAIL"
+  },
+  "auth": {
+    "archetype": "MINIMAL",
+    "requiresLocalMedia": false
+  },
+  "dashboards": [
+    {
+      "role": "ROLE",
+      "archetype": "OPERATIONAL"
+    }
+  ],
+  "roleLandingPages": [
+    {
+      "role": "ROLE",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "角色管理",
+      "semanticCategory": "OPERATIONS_STAFF",
+      "route": "OPERATIONAL",
+      "landingType": "OPERATIONAL",
+      "rationale": "Derived from P2 capabilities, data scope, explicit role semantics, and negative capability constraints.",
+      "previousLandingType": null
+    }
+  ],
+  "supportingEntities": [],
+  "domainExtensions": [
+    {
+      "id": "EXT-REQ-INV-001",
+      "requirementIds": [
+        "REQ-INV-001"
+      ],
+      "parentCanonicalModule": "CATALOG",
+      "parentCanonicalEntity": "CatalogItem",
+      "extensionConcept": "CustomerRequirementsCatalogItemDetail",
+      "purpose": "Capture customer-specific typed fields without duplicating Canonical lifecycle.",
+      "fieldsOrConcepts": [
+        "typed customer domain attributes"
+      ],
+      "relationshipStyle": "ONE_TO_ONE_TYPED_EXTENSION",
+      "lifecycleOwnership": "CATALOG",
+      "configurationInsufficientReason": "Customer domain data is more specific than terminology/configuration."
+    }
+  ],
+  "semanticInventory": {
+    "roles": [
+      {
+        "id": "ROLE",
+        "p1RoleId": "P1ROLE-ITEM",
+        "displayName": "角色管理",
+        "persona": "customer",
+        "dataScope": "OWN",
+        "semanticCategory": "OPERATIONS_STAFF"
+      }
+    ],
+    "enabledModules": [
+      "CATALOG",
+      "CATEGORY",
+      "CONTENT",
+      "DASHBOARD",
+      "IDENTITY",
+      "MEDIA",
+      "NOTIFICATION_IN_APP",
+      "ORDER",
+      "WALLET_DEMO"
+    ],
+    "negativeCapabilityCount": 1,
+    "mappedWorkflowCount": 15
+  },
+  "mediaPlan": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": [
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "Order",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "Order",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "Product",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "Product",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "Equipment",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "Equipment",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "CustomerRequirementsCatalogItemDetail",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "CustomerRequirementsCatalogItemDetail",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "公告",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "公告",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "通知",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "通知",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      }
+    ]
+  },
+  "demoData": {
+    "entities": [
+      {
+        "entityType": "Order",
+        "targetCount": 6,
+        "variation": "status and category diversity"
+      },
+      {
+        "entityType": "Product",
+        "targetCount": 12,
+        "variation": "status and category diversity"
+      },
+      {
+        "entityType": "Equipment",
+        "targetCount": 6,
+        "variation": "status and category diversity"
+      },
+      {
+        "entityType": "User",
+        "targetCount": 6,
+        "variation": "status and category diversity"
+      }
+    ],
+    "accounts": [
+      {
+        "role": "ROLE",
+        "displayName": "角色管理",
+        "usernameConvention": "role1",
+        "intendedLanding": "ROLE"
+      }
+    ],
+    "analyticsHistoryRequired": false
+  },
+  "analyticsPlan": {
+    "executiveDashboardRequired": false,
+    "kpis": [],
+    "charts": [],
+    "noFakeDatasets": true
+  },
+  "contentPlan": {
+    "banners": [
+      {
+        "purpose": "product identity hero support"
+      }
+    ],
+    "announcements": [
+      {
+        "purpose": "customer-relevant operating update"
+      }
+    ]
+  },
+  "statusPresentation": [
+    {
+      "canonicalStatus": "-_已完成",
+      "customerLabel": "-_已完成"
+    },
+    {
+      "canonicalStatus": "-_订单可进入“已完成”",
+      "customerLabel": "-_订单可进入“已完成”"
+    },
+    {
+      "canonicalStatus": "-_完成日期",
+      "customerLabel": "-_完成日期"
+    },
+    {
+      "canonicalStatus": "-_已完成",
+      "customerLabel": "-_已完成"
+    },
+    {
+      "canonicalStatus": "维修完成后可以恢复：",
+      "customerLabel": "维修完成后可以恢复："
+    },
+    {
+      "canonicalStatus": "-_维修完成",
+      "customerLabel": "-_维修完成"
+    },
+    {
+      "canonicalStatus": "-_已完成订单",
+      "customerLabel": "-_已完成订单"
+    },
+    {
+      "canonicalStatus": "-_已完成维修",
+      "customerLabel": "-_已完成维修"
+    }
+  ],
+  "actionPresentation": [
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "customerLabel": "下单"
+    },
+    {
+      "canonicalAction": "ORDER_READ_OWN",
+      "customerLabel": "ORDER_READ_OWN"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "customerLabel": "下单"
+    },
+    {
+      "canonicalAction": "ORDER_READ_OWN",
+      "customerLabel": "ORDER_READ_OWN"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "NOTIFICATION_READ_OWN",
+      "customerLabel": "NOTIFICATION_READ_OWN"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "customerLabel": "下单"
+    },
+    {
+      "canonicalAction": "ORDER_READ_OWN",
+      "customerLabel": "ORDER_READ_OWN"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "customerLabel": "下单"
+    },
+    {
+      "canonicalAction": "ORDER_READ_OWN",
+      "customerLabel": "ORDER_READ_OWN"
+    },
+    {
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "customerLabel": "下单"
+    },
+    {
+      "canonicalAction": "ORDER_READ_OWN",
+      "customerLabel": "ORDER_READ_OWN"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CONTENT_USE",
+      "customerLabel": "CONTENT_USE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "IDENTITY_USE",
+      "customerLabel": "IDENTITY_USE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "customerLabel": "下单"
+    },
+    {
+      "canonicalAction": "ORDER_READ_OWN",
+      "customerLabel": "ORDER_READ_OWN"
+    },
+    {
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "customerLabel": "下单"
+    },
+    {
+      "canonicalAction": "ORDER_READ_OWN",
+      "customerLabel": "ORDER_READ_OWN"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "customerLabel": "下单"
+    },
+    {
+      "canonicalAction": "ORDER_READ_OWN",
+      "customerLabel": "ORDER_READ_OWN"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "ORDER_CREATE_SELF",
+      "customerLabel": "下单"
+    },
+    {
+      "canonicalAction": "ORDER_READ_OWN",
+      "customerLabel": "ORDER_READ_OWN"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    },
+    {
+      "canonicalAction": "CATALOG_MANAGE",
+      "customerLabel": "CATALOG_MANAGE"
+    }
+  ],
+  "deliveryDocumentationIntent": "P3 artifacts are internal build artifacts; P4 may materialize customer delivery docs."
+}

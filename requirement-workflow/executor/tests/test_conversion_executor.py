@@ -1,5 +1,6 @@
 import importlib.util
 import copy
+import os
 import shutil
 import subprocess
 import sys
@@ -58,6 +59,35 @@ class ConversionExecutorTests(unittest.TestCase):
     def read(self, rel):
         return executor.read_structured(self.output / rel)
 
+    def create_frontend_runtime_contract_target(self):
+        target = self.base / "locale-runtime-target"
+        (target / "frontend/src/locales").mkdir(parents=True)
+        (target / ".env").write_text("SERVER_PORT=8093\n", encoding="utf-8")
+        (target / ".env.example").write_text("SERVER_PORT=8093\nVITE_APP_LOCALE=en-US\n", encoding="utf-8")
+        (target / "docker-compose.yml").write_text(
+            "services:\n"
+            "  frontend:\n"
+            "    build:\n"
+            "      context: ./frontend\n"
+            "      args:\n"
+            "        VITE_APP_LOCALE: ${VITE_APP_LOCALE:-en-US}\n",
+            encoding="utf-8",
+        )
+        (target / "frontend/Dockerfile").write_text(
+            "FROM node:22-alpine AS build\n"
+            "ARG VITE_APP_LOCALE=\"en-US\"\n"
+            "ENV VITE_APP_LOCALE=$VITE_APP_LOCALE\n",
+            encoding="utf-8",
+        )
+        (target / "frontend/src/locales/index.ts").write_text(
+            "export const appLocale = normalizeLocale(import.meta.env.VITE_APP_LOCALE)\n"
+            "function normalizeLocale(value: unknown) {\n"
+            "  return String(value || 'en-US').toLowerCase() === 'zh-cn' ? 'zh-CN' : 'en-US'\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        return target
+
     def execute_ok(self, **overrides):
         result, plan, journal = executor.execute(self.args(**overrides))
         self.assertEqual("PASS", result["status"], result.get("findings"))
@@ -75,6 +105,41 @@ class ConversionExecutorTests(unittest.TestCase):
         self.assertEqual("zh-CN", self.read("config/customer-locale.yaml")["primary"])
         terms = self.read("config/terminology.yaml")["terms"]
         self.assertTrue(any(item.get("customerTerm") == "设备" for item in terms))
+
+    def test_02b_locale_materialization_updates_runtime_defaults_and_accounting(self):
+        target = self.create_frontend_runtime_contract_target()
+        plan = executor.read_structured(self.p3 / "product-plan.yaml")
+        changed = executor.apply_locale_runtime_files(target, executor.frontend_locale_runtime_value(plan))
+        self.assertEqual([".env", ".env.example", "docker-compose.yml", "frontend/Dockerfile", "frontend/src/locales/index.ts"], changed)
+        result, _, _ = self.execute_ok()
+        self.assertIn("VITE_APP_LOCALE=zh-CN", (target / ".env").read_text(encoding="utf-8"))
+        self.assertIn("VITE_APP_LOCALE=zh-CN", (target / ".env.example").read_text(encoding="utf-8"))
+        self.assertIn("VITE_APP_LOCALE: ${VITE_APP_LOCALE:-zh-CN}", (target / "docker-compose.yml").read_text(encoding="utf-8"))
+        self.assertIn('ARG VITE_APP_LOCALE="zh-CN"', (target / "frontend/Dockerfile").read_text(encoding="utf-8"))
+        self.assertIn("String(value || 'zh-CN')", (target / "frontend/src/locales/index.ts").read_text(encoding="utf-8"))
+        evidence = result["policyMaterializationEvidence"]["localizationPrevention"]
+        self.assertEqual("zh-CN", evidence["runtimeLocale"])
+        self.assertEqual(0, evidence["unexpectedEnglishDefaultsUsed"])
+
+    def test_02c_unsupported_locale_uses_bounded_catalog_fallback(self):
+        plan = copy.deepcopy(executor.read_structured(self.p3 / "product-plan.yaml"))
+        plan["locale"]["primary"] = "fr-FR"
+        custom_plan = self.base / "product-plan-fr.yaml"
+        executor.write_yaml(custom_plan, plan)
+        result, _, _ = self.execute_ok(product_plan=str(custom_plan))
+        evidence = result["policyMaterializationEvidence"]["localizationPrevention"]
+        self.assertEqual("fr-FR", evidence["requestedLocale"])
+        self.assertEqual("en-US", evidence["runtimeLocale"])
+        self.assertEqual(1, evidence["genericFallbackLabelsUsed"])
+        self.assertEqual(1, evidence["unexpectedEnglishDefaultsUsed"])
+
+    def test_02d_template_responsive_primitives_are_mobile_safe_by_contract(self):
+        css = (ROOT / "frontend/src/styles.css").read_text(encoding="utf-8")
+        self.assertIn("grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr))", css)
+        self.assertIn(".canvas > *, .admin-shell-v2 > * { min-width: 0; }", css)
+        self.assertIn(".dashboard-tabs .el-tabs__nav-wrap", css)
+        self.assertIn(".data-table-v2 { width: 100%; max-width: 100%; overflow-x: auto; }", css)
+        self.assertIn(".row-between { flex-wrap: wrap; }", css)
 
     def test_03_role_isolation_preserves_admin_denial(self):
         self.execute_ok()
@@ -764,8 +829,8 @@ class ConversionExecutorTests(unittest.TestCase):
         spec.loader.exec_module(validator)
         return validator
 
-    def test_103_v17_executor_version_is_17(self):
-        self.assertEqual("1.7", executor.EXECUTOR_VERSION)
+    def test_103_v19_executor_version_is_19(self):
+        self.assertEqual("1.9", executor.EXECUTOR_VERSION)
 
     def test_103b_v16_pet_clinic_preserves_explicit_runtime_roles(self):
         result, plan = self.pet_clinic_dry_run()
@@ -1180,6 +1245,89 @@ class ConversionExecutorTests(unittest.TestCase):
         manifest = executor.build_seed_manifest({"supportingEntities": [parent], "domainExtensions": [self.v14_extension_concept()]})
         self.assertEqual("FAIL", manifest["validationStatus"])
         self.assertEqual(1, len(manifest["unresolvedParentSeedRelations"]))
+
+    def generic_blueprint_fixture_plan(self):
+        spec = {
+            "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+            "modules": [{"id": "DASHBOARD", "status": "ENABLED"}],
+            "supportingEntities": [
+                {
+                    "id": "ENT-ALPHA",
+                    "entityConcept": "AlphaRecord",
+                    "fields": [{"name": "reference", "blueprintName": "业务编号", "logicalType": "string", "required": True}],
+                    "relationships": [{"target": "ENT-BETA", "style": "N:1"}],
+                    "lifecycle": {"states": ["submitted", "approved"], "initialState": "submitted", "terminalStates": ["approved"]},
+                },
+                {
+                    "id": "ENT-BETA",
+                    "entityConcept": "BetaRecord",
+                    "fields": [{"name": "title", "blueprintName": "关联名称", "logicalType": "string", "required": True}],
+                },
+            ],
+            "navigation": [{"role": "OPERATOR", "label": "业务处理", "intent": "/alpha", "module": "DASHBOARD"}],
+            "workflows": [
+                {
+                    "workflowId": "WF-ALPHA",
+                    "name": "generic state workflow",
+                    "actors": ["OPERATOR"],
+                    "states": ["submitted", "approved"],
+                    "transitions": [{"from": "submitted", "action": "approve", "to": "approved", "actor": "OPERATOR", "effects": ["update related summary"]}],
+                    "effects": ["update related summary"],
+                    "relatedEntities": ["ENT-ALPHA", "ENT-BETA"],
+                    "relatedCapabilities": ["CAP-ALPHA"],
+                }
+            ],
+            "demoData": {"scenarios": ["submitted and approved examples"]},
+        }
+        product_plan = {
+            "productIdentity": {"name": "Generic Operations"},
+            "locale": {"primary": "zh-CN"},
+            "analyticsPlan": {"metrics": [{"id": "M1", "title": "状态分布"}]},
+        }
+        role_matrix = {"roles": [{"id": "OPERATOR", "runtimeRoleId": "OPERATOR"}], "capabilities": [{"role": "OPERATOR", "capability": "CAP-ALPHA", "polarity": "ALLOW", "scope": "ALL", "actions": ["approve"]}]}
+        return executor.build_plan(spec, product_plan, {}, role_matrix, {}, self.source, self.output, dry_run=True)
+
+    def test_137_v19_generic_stateful_workflow_fixture_passes(self):
+        plan = self.generic_blueprint_fixture_plan()
+        concept = next(item for item in plan["materializationIr"]["supportingEntities"] if item["id"] == "ENT-ALPHA")
+        self.assertIn("approved", concept["stateOptions"])
+        self.assertTrue(any(workflow.get("transitions") for workflow in concept["workflows"]))
+        self.assertEqual("IMPLEMENTED", plan["materializationIr"]["semanticPrimitiveEvidence"]["statefulWorkflowPrimitive"])
+
+    def test_138_v19_generic_cross_entity_effect_and_relationship_fixture_passes(self):
+        plan = self.generic_blueprint_fixture_plan()
+        evidence = plan["materializationIr"]["semanticPrimitiveEvidence"]
+        self.assertEqual("IMPLEMENTED", evidence["crossEntityStateEffectPrimitive"])
+        self.assertEqual("IMPLEMENTED", evidence["entityRelationshipMaterialization"])
+
+    def test_139_v19_generic_role_navigation_dashboard_locale_demo_fixtures_pass(self):
+        plan = self.generic_blueprint_fixture_plan()
+        evidence = plan["materializationIr"]["semanticPrimitiveEvidence"]
+        self.assertEqual("IMPLEMENTED", evidence["roleScopedActionMaterialization"])
+        self.assertEqual("IMPLEMENTED", evidence["roleScopedNavigationMaterialization"])
+        self.assertEqual("IMPLEMENTED", evidence["blueprintDrivenDashboardComposition"])
+        self.assertEqual("IMPLEMENTED", evidence["blueprintDrivenProductLocalization"])
+        self.assertEqual("IMPLEMENTED", evidence["blueprintDrivenDemoDataScenarios"])
+
+    def test_140_v19_frontend_renders_labels_states_and_actions(self):
+        plan = self.generic_blueprint_fixture_plan()
+        concept = next(item for item in plan["materializationIr"]["supportingEntities"] if item["id"] == "ENT-ALPHA")
+        code = executor.frontend_code(concept, "form")
+        self.assertIn("业务编号", code)
+        self.assertIn("approved", code)
+        self.assertIn("approve", code)
+
+    def test_141_v19_runtime_graph_uses_compose_port_environment_override(self):
+        old = os.environ.get("SERVER_PORT")
+        os.environ["SERVER_PORT"] = "19093"
+        try:
+            port = executor.compose_port({"ports": ["${SERVER_PORT:-8093}:8080"]}, 8093)
+        finally:
+            if old is None:
+                os.environ.pop("SERVER_PORT", None)
+            else:
+                os.environ["SERVER_PORT"] = old
+        self.assertEqual("19093", port)
 
 
 if __name__ == "__main__":

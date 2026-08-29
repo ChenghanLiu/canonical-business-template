@@ -17,6 +17,8 @@ It consumes P1 `customer-requirements.yaml` after P1 has passed and produces:
 P2 answers how Canonical should implement the normalized customer intent:
 
 - map requirements to Canonical modules
+- account atomic child requirements through proven parent mappings when direct capability mappings would be the wrong granularity
+- pass cross-cutting requirements such as product language and demo/non-production policy forward without inventing fake business capabilities
 - classify strategies as `DIRECT_REUSE`, `CONFIGURATION_RELABEL`, `DOMAIN_EXTENSION`, `CUSTOMER_SUPPORTING_ENTITY`, or `CANONICAL_ESCAPE_REQUIRED`
 - derive module selection from mapped requirements, dependencies, and explicit exclusions
 - map roles, capabilities, data scope, workflow actions, statuses, and invariant ownership
@@ -27,6 +29,29 @@ P2 answers how Canonical should implement the normalized customer intent:
 - create typed domain-extension plans when Canonical owns the lifecycle but customer data is specific
 - create customer supporting entity plans when independent customer-owned entities are referenced by Canonical workflows
 - create escape plans and review questions when Canonical V1 cannot safely represent a requirement
+
+## Traceability Accounting
+
+P2 separates requirement identity from capability mapping. Every REQUIRED
+requirement remains present in the P2 trace, but it may be accounted in one of
+several explicit ways:
+
+- `DIRECTLY_MAPPED`: the requirement owns independent module, workflow, role,
+  capability, or stateful-operation mapping semantics.
+- `ACCOUNTED_BY_PARENT_MAPPING`: an atomic child requirement is inside a
+  source-proven parent scope that is directly mapped. The child requirement ID
+  is still carried into P3 as its own implementation obligation.
+- `CROSS_CUTTING_PASSTHROUGH`: a global requirement such as product language,
+  demo/non-production policy, or global UI constraint flows downstream without
+  a fake capability mapping.
+- `UNMAPPED` or `BLOCKED`: a REQUIRED requirement is not safely accounted and
+  P2 must not pass.
+- `NOT_APPLICABLE`: non-required rows or justified non-applicable requirements
+  do not block.
+
+Parent accounting is conservative. It requires source hierarchy, shared
+semantic grouping, or equivalent evidence; P2 must not assign an ambiguous
+child to a parent merely because strings look similar.
 
 ## V1.1 Hardening Rules
 

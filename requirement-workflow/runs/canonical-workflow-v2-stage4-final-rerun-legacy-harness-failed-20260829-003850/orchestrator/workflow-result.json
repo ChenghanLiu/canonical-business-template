@@ -1,0 +1,53 @@
+{
+  "orchestratorVersion": "1.0",
+  "runId": "canonical-workflow-v2-stage4-final-rerun",
+  "requirementsInput": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v1-raw-requirements.md",
+  "customerProject": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun",
+  "deliveryProject": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun-delivery",
+  "phaseVersions": {
+    "P1": "1.2",
+    "P2": "1.3",
+    "P3": "1.3",
+    "P4": "1.9",
+    "P5": "1.3",
+    "P6": "1.1",
+    "P7": "1.16",
+    "P8": "1.1"
+  },
+  "phaseStatuses": {
+    "P1": "PASS",
+    "P2": "FAIL"
+  },
+  "phaseInvoked": {
+    "P1": true,
+    "P2": true,
+    "P3": false,
+    "P4": false,
+    "P5": false,
+    "P6": false,
+    "P7": false,
+    "P8": false
+  },
+  "repairRoundsExecuted": 0,
+  "maxRepairRounds": 2,
+  "repairBudgetExhausted": false,
+  "noProgressStopTriggered": false,
+  "initialP5Status": "NOT_RUN",
+  "initialP6Status": "NOT_RUN",
+  "finalP5Status": "NOT_RUN",
+  "finalP6Status": "NOT_RUN",
+  "originalFindingCount": 0,
+  "finalFindingCount": 0,
+  "resolvedFindingCount": 0,
+  "remainingFindingCount": 0,
+  "upstreamRoutedGroups": [],
+  "environmentBlocks": [],
+  "manualBypassCount": 0,
+  "giantFallbackCount": 0,
+  "p8Status": "NOT_RUN",
+  "deliveryArchive": "",
+  "workflowStatus": "FAILED",
+  "nextAction": "Inspect workflow journal and phase result.",
+  "reason": "P2 did not pass: FAIL",
+  "workflowResumable": true
+}

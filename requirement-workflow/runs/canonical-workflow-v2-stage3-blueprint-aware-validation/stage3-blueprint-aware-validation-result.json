@@ -1,0 +1,137 @@
+{
+  "stage": 3,
+  "mode": "SEMANTIC_BLUEPRINT_V1",
+  "blueprintIdentity": {
+    "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage2-1-adapter-hardening/equipment-rental-replay/adapter/business-blueprint.json",
+    "blueprintVersion": "1",
+    "hash": "d664a358cbc8c8de",
+    "productName": "系统用于展示和管理",
+    "productLanguage": "",
+    "capabilityCount": 42,
+    "entityCount": 42,
+    "workflowCount": 39,
+    "roleCount": 8
+  },
+  "validationExpectationVersion": "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V1",
+  "frameworkVersions": {
+    "p5Validator": "1.3",
+    "p6VisualValidator": "1.1",
+    "blueprintContractHelper": "1.0-stage3"
+  },
+  "p5Integration": {
+    "version": "BLUEPRINT_AWARE_P5_INTEGRATION_V1",
+    "capabilityValidation": "IMPLEMENTED",
+    "workflowValidation": "IMPLEMENTED",
+    "relationshipValidation": "IMPLEMENTED",
+    "roleValidation": "IMPLEMENTED",
+    "languageSourceValidation": "IMPLEMENTED",
+    "demoDataValidation": "PRESERVED",
+    "nonProductionPolicyValidation": "PRESERVED",
+    "findingModel": "CAPABILITY_WORKFLOW_ROLE_BLUEPRINT_METADATA_ADDED",
+    "repairScopeClassification": {
+      "missingWholeCapability": "UNSUPPORTED_SEMANTIC_CAPABILITY",
+      "partialWorkflow": "CUSTOMER_CODE"
+    }
+  },
+  "p6Integration": {
+    "version": "BLUEPRINT_AWARE_P6_CONTEXT_PLANNER_V1",
+    "contextPlanner": "IMPLEMENTED",
+    "requiredContexts": "PRESERVED_IN_DENOMINATOR",
+    "optionalContexts": "WARNING_ONLY",
+    "authIdentitySource": "CURRENT_RUN_ROLE_MATERIALIZATION_EVIDENCE",
+    "languageRuntimeValidation": "BLUEPRINT_PRODUCT_LANGUAGE_WHEN_PRESENT",
+    "roleRuntimeValidation": "BLUEPRINT_ROLE_TO_CURRENT_RUNTIME_ROLE",
+    "workflowRuntimeValidation": "BOUNDED_REPRESENTATIVE_CONTEXTS",
+    "existingBrowserQAPreservation": "PASS",
+    "findingMetadata": "CAPABILITY_WORKFLOW_ROLE_BLUEPRINT_REQUIREMENT_LEVEL_ADDED"
+  },
+  "genericFixtureResults": {
+    "Generic Complete Capability P5 Fixture": "PASS",
+    "Generic Missing Capability P5 Fixture": "PASS",
+    "Generic Partial Workflow P5 Fixture": "PASS",
+    "Generic Relationship P5 Fixture": "PASS",
+    "Generic Role Fidelity Fixture": "PASS",
+    "Generic Runtime Language P6 Fixture": "PASS",
+    "Generic Required Context Failure P6 Fixture": "PASS",
+    "Generic Optional Context Failure P6 Fixture": "PASS",
+    "Generic P7 Boundary Classification Fixture": "PASS"
+  },
+  "equipmentRentalReplay": {
+    "customerTarget": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage2-p4-generic-v1",
+    "blueprintIdentity": {
+      "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage2-1-adapter-hardening/equipment-rental-replay/adapter/business-blueprint.json",
+      "blueprintVersion": "1",
+      "hash": "d664a358cbc8c8de",
+      "productName": "系统用于展示和管理",
+      "productLanguage": "",
+      "capabilityCount": 42,
+      "entityCount": 42,
+      "workflowCount": 39,
+      "roleCount": 8
+    },
+    "p5Status": "PASS",
+    "p5CapabilityCounters": {
+      "evaluated": 42,
+      "pass": 42,
+      "partial": 0,
+      "fail": 0,
+      "unverifiable": 0
+    },
+    "p5Findings": 0,
+    "p5RepairabilityBreakdown": {
+      "CUSTOMER_CODE": 0,
+      "UNSUPPORTED_SEMANTIC_CAPABILITY": 0,
+      "OTHER": 0
+    },
+    "p6Status": "PASS",
+    "p6ContextCounters": {
+      "planned": 18,
+      "required": 8,
+      "optional": 8,
+      "successfulRequired": 8,
+      "failedRequired": 0,
+      "browserSamples": 8,
+      "collectorFailures": 0
+    },
+    "p6Findings": 0,
+    "languageResult": {
+      "runtimeProductLanguage": "",
+      "findings": 0
+    },
+    "roleCoverage": {
+      "expected": 8,
+      "validatedRequired": 8,
+      "failedRequired": 0
+    },
+    "workflowCoverage": {
+      "requiredContextsSuccessful": 8,
+      "requiredContextsFailed": 0
+    },
+    "consoleNetworkSummary": {
+      "consoleErrors": 0,
+      "networkFailures": 0
+    },
+    "accessibilitySummary": {
+      "accessibilityFindings": 0
+    }
+  },
+  "legacyCompatibility": {
+    "modePreserved": true,
+    "legacyUnitTestsPass": true
+  },
+  "p7Compatibility": {
+    "findingCompatibility": "PASS",
+    "p7Invoked": false,
+    "unsupportedSemanticCapabilityScopeAvailable": true
+  },
+  "orchestratorCompatibility": {
+    "status": "PASS",
+    "p8EligibilityDecisionAvailable": true
+  },
+  "frameworkChanges": 5,
+  "customerChanges": 0,
+  "p7Invoked": false,
+  "p8Invoked": false,
+  "stage4Readiness": "YES",
+  "recommendedNextAction": "Proceed to Stage 4/P7 compatibility exercise using blueprint-aware P5/P6 artifacts."
+}

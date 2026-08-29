@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "extensions": [
+    {
+      "id": "ENT-001-83DA98",
+      "name": "Intake_Specialist",
+      "fields": [
+        {
+          "fieldId": "DET-005-06942C",
+          "name": "edit case",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-E5D68A",
+          "DET-005-06942C"
+        ]
+      }
+    },
+    {
+      "id": "ENT-002-5E7F89",
+      "name": "Quality_Reviewer",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ],
+        "sourceRequirementRefs": [
+          "DET-008-D8C4D7",
+          "DET-009-655F80"
+        ]
+      }
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

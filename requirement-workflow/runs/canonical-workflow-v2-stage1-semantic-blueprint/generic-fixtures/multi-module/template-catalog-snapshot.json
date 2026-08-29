@@ -1,0 +1,536 @@
+{
+  "catalogFormatVersion": "1",
+  "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/knowledge/canonical-module-capabilities.yaml",
+  "entries": [
+    {
+      "moduleId": "IDENTITY",
+      "templateFamilyId": "IDENTITY",
+      "moduleType": "CANONICAL_MODULE",
+      "capabilitiesProvided": [
+        "MODULE_CAPABILITY"
+      ],
+      "supportedPagePatterns": [
+        "LIST_PAGE",
+        "DETAIL_PAGE"
+      ],
+      "supportedEntityPatterns": [],
+      "supportedWorkflowPatterns": [],
+      "supportedUiPatterns": [
+        "DATA_TABLE"
+      ],
+      "requiredInputs": [
+        "capability"
+      ],
+      "optionalInputs": [
+        "entities",
+        "roles",
+        "workflows",
+        "navigation",
+        "media"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "extensionPoints": [
+        "custom role presets and profile attributes"
+      ],
+      "validationHooks": [
+        "P5_SOURCE_VALIDATION"
+      ],
+      "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/knowledge/canonical-module-capabilities.yaml"
+    },
+    {
+      "moduleId": "CATALOG",
+      "templateFamilyId": "CATALOG",
+      "moduleType": "CANONICAL_MODULE",
+      "capabilitiesProvided": [
+        "CRUD_ENTITY",
+        "FILE_UPLOAD",
+        "READ_VIEW"
+      ],
+      "supportedPagePatterns": [
+        "LIST_PAGE",
+        "DETAIL_PAGE",
+        "FORM_PAGE"
+      ],
+      "supportedEntityPatterns": [
+        "CRUD_ENTITY"
+      ],
+      "supportedWorkflowPatterns": [],
+      "supportedUiPatterns": [
+        "DATA_TABLE",
+        "FORM"
+      ],
+      "requiredInputs": [
+        "capability"
+      ],
+      "optionalInputs": [
+        "entities",
+        "roles",
+        "workflows",
+        "navigation",
+        "media"
+      ],
+      "dependencies": [
+        "CATEGORY",
+        "MEDIA"
+      ],
+      "conflicts": [],
+      "extensionPoints": [
+        "typed detail tables and domain-specific catalog data"
+      ],
+      "validationHooks": [
+        "P5_SOURCE_VALIDATION"
+      ],
+      "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/knowledge/canonical-module-capabilities.yaml"
+    },
+    {
+      "moduleId": "RESERVATION",
+      "templateFamilyId": "RESERVATION",
+      "moduleType": "CANONICAL_MODULE",
+      "capabilitiesProvided": [
+        "CRUD_ENTITY",
+        "STATUS_WORKFLOW"
+      ],
+      "supportedPagePatterns": [
+        "LIST_PAGE",
+        "DETAIL_PAGE",
+        "FORM_PAGE"
+      ],
+      "supportedEntityPatterns": [
+        "CRUD_ENTITY"
+      ],
+      "supportedWorkflowPatterns": [
+        "STATUS_WORKFLOW"
+      ],
+      "supportedUiPatterns": [
+        "DATA_TABLE",
+        "FORM"
+      ],
+      "requiredInputs": [
+        "capability"
+      ],
+      "optionalInputs": [
+        "entities",
+        "roles",
+        "workflows",
+        "navigation",
+        "media"
+      ],
+      "dependencies": [
+        "IDENTITY",
+        "CATALOG",
+        "NOTIFICATION_IN_APP"
+      ],
+      "conflicts": [],
+      "extensionPoints": [
+        "appointment details, selected supporting entity, result record links"
+      ],
+      "validationHooks": [
+        "P5_SOURCE_VALIDATION"
+      ],
+      "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/knowledge/canonical-module-capabilities.yaml"
+    },
+    {
+      "moduleId": "TASK",
+      "templateFamilyId": "TASK",
+      "moduleType": "CANONICAL_MODULE",
+      "capabilitiesProvided": [
+        "CRUD_ENTITY",
+        "STATUS_WORKFLOW"
+      ],
+      "supportedPagePatterns": [
+        "LIST_PAGE",
+        "DETAIL_PAGE",
+        "FORM_PAGE"
+      ],
+      "supportedEntityPatterns": [
+        "CRUD_ENTITY"
+      ],
+      "supportedWorkflowPatterns": [
+        "STATUS_WORKFLOW"
+      ],
+      "supportedUiPatterns": [
+        "DATA_TABLE",
+        "FORM"
+      ],
+      "requiredInputs": [
+        "capability"
+      ],
+      "optionalInputs": [
+        "entities",
+        "roles",
+        "workflows",
+        "navigation",
+        "media"
+      ],
+      "dependencies": [
+        "IDENTITY",
+        "MEDIA",
+        "NOTIFICATION_IN_APP"
+      ],
+      "conflicts": [],
+      "extensionPoints": [
+        "typed task detail/result fields"
+      ],
+      "validationHooks": [
+        "P5_SOURCE_VALIDATION"
+      ],
+      "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/knowledge/canonical-module-capabilities.yaml"
+    },
+    {
+      "moduleId": "CONTENT",
+      "templateFamilyId": "CONTENT",
+      "moduleType": "CANONICAL_MODULE",
+      "capabilitiesProvided": [
+        "CRUD_ENTITY",
+        "READ_VIEW"
+      ],
+      "supportedPagePatterns": [
+        "LIST_PAGE",
+        "DETAIL_PAGE",
+        "FORM_PAGE"
+      ],
+      "supportedEntityPatterns": [
+        "CRUD_ENTITY"
+      ],
+      "supportedWorkflowPatterns": [],
+      "supportedUiPatterns": [
+        "DATA_TABLE",
+        "FORM"
+      ],
+      "requiredInputs": [
+        "capability"
+      ],
+      "optionalInputs": [
+        "entities",
+        "roles",
+        "workflows",
+        "navigation",
+        "media"
+      ],
+      "dependencies": [
+        "MEDIA"
+      ],
+      "conflicts": [],
+      "extensionPoints": [
+        "content placement and category strategy"
+      ],
+      "validationHooks": [
+        "P5_SOURCE_VALIDATION"
+      ],
+      "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/knowledge/canonical-module-capabilities.yaml"
+    },
+    {
+      "moduleId": "FEEDBACK",
+      "templateFamilyId": "FEEDBACK",
+      "moduleType": "CANONICAL_MODULE",
+      "capabilitiesProvided": [
+        "CRUD_ENTITY",
+        "READ_VIEW"
+      ],
+      "supportedPagePatterns": [
+        "LIST_PAGE",
+        "DETAIL_PAGE",
+        "FORM_PAGE"
+      ],
+      "supportedEntityPatterns": [
+        "CRUD_ENTITY"
+      ],
+      "supportedWorkflowPatterns": [],
+      "supportedUiPatterns": [
+        "DATA_TABLE",
+        "FORM"
+      ],
+      "requiredInputs": [
+        "capability"
+      ],
+      "optionalInputs": [
+        "entities",
+        "roles",
+        "workflows",
+        "navigation",
+        "media"
+      ],
+      "dependencies": [
+        "IDENTITY",
+        "MEDIA",
+        "NOTIFICATION_IN_APP"
+      ],
+      "conflicts": [],
+      "extensionPoints": [
+        "customer-specific feedback categories"
+      ],
+      "validationHooks": [
+        "P5_SOURCE_VALIDATION"
+      ],
+      "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/knowledge/canonical-module-capabilities.yaml"
+    },
+    {
+      "moduleId": "NOTIFICATION_IN_APP",
+      "templateFamilyId": "NOTIFICATION_IN_APP",
+      "moduleType": "CANONICAL_MODULE",
+      "capabilitiesProvided": [
+        "READ_VIEW"
+      ],
+      "supportedPagePatterns": [
+        "LIST_PAGE",
+        "DETAIL_PAGE"
+      ],
+      "supportedEntityPatterns": [],
+      "supportedWorkflowPatterns": [],
+      "supportedUiPatterns": [
+        "DATA_TABLE"
+      ],
+      "requiredInputs": [
+        "capability"
+      ],
+      "optionalInputs": [
+        "entities",
+        "roles",
+        "workflows",
+        "navigation",
+        "media"
+      ],
+      "dependencies": [
+        "IDENTITY"
+      ],
+      "conflicts": [],
+      "extensionPoints": [
+        "notification producer hooks"
+      ],
+      "validationHooks": [
+        "P5_SOURCE_VALIDATION"
+      ],
+      "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/knowledge/canonical-module-capabilities.yaml"
+    },
+    {
+      "moduleId": "MEDIA",
+      "templateFamilyId": "MEDIA",
+      "moduleType": "CANONICAL_MODULE",
+      "capabilitiesProvided": [
+        "CRUD_ENTITY",
+        "FILE_UPLOAD"
+      ],
+      "supportedPagePatterns": [
+        "LIST_PAGE",
+        "DETAIL_PAGE",
+        "FORM_PAGE"
+      ],
+      "supportedEntityPatterns": [
+        "CRUD_ENTITY"
+      ],
+      "supportedWorkflowPatterns": [],
+      "supportedUiPatterns": [
+        "DATA_TABLE",
+        "FORM"
+      ],
+      "requiredInputs": [
+        "capability"
+      ],
+      "optionalInputs": [
+        "entities",
+        "roles",
+        "workflows",
+        "navigation",
+        "media"
+      ],
+      "dependencies": [
+        "IDENTITY"
+      ],
+      "conflicts": [],
+      "extensionPoints": [
+        "owner authorization and media slots"
+      ],
+      "validationHooks": [
+        "P5_SOURCE_VALIDATION",
+        "P6_BROWSER_QA"
+      ],
+      "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/knowledge/canonical-module-capabilities.yaml"
+    },
+    {
+      "moduleId": "DASHBOARD",
+      "templateFamilyId": "DASHBOARD",
+      "moduleType": "CANONICAL_MODULE",
+      "capabilitiesProvided": [
+        "READ_VIEW"
+      ],
+      "supportedPagePatterns": [
+        "DASHBOARD"
+      ],
+      "supportedEntityPatterns": [],
+      "supportedWorkflowPatterns": [],
+      "supportedUiPatterns": [
+        "DASHBOARD_METRIC",
+        "DATA_TABLE"
+      ],
+      "requiredInputs": [
+        "capability"
+      ],
+      "optionalInputs": [
+        "entities",
+        "roles",
+        "workflows",
+        "navigation",
+        "media"
+      ],
+      "dependencies": [
+        "IDENTITY"
+      ],
+      "conflicts": [],
+      "extensionPoints": [
+        "customer metrics provider"
+      ],
+      "validationHooks": [
+        "P5_SOURCE_VALIDATION",
+        "P6_BROWSER_QA"
+      ],
+      "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/knowledge/canonical-module-capabilities.yaml"
+    },
+    {
+      "moduleId": "DATA_TABLE",
+      "moduleType": "UI",
+      "capabilitiesProvided": [
+        "TABLE_FILTER",
+        "SEARCH",
+        "LIST_VIEW"
+      ],
+      "supportedPagePatterns": [
+        "LIST_PAGE"
+      ],
+      "supportedEntityPatterns": [
+        "CRUD_ENTITY"
+      ],
+      "supportedWorkflowPatterns": [],
+      "supportedUiPatterns": [
+        "DATA_TABLE",
+        "TABLE_FILTER"
+      ],
+      "requiredInputs": [
+        "entity"
+      ],
+      "optionalInputs": [
+        "filters",
+        "actions"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "extensionPoints": [
+        "columns",
+        "rowActions",
+        "filters"
+      ],
+      "validationHooks": [
+        "P6_ACCESSIBILITY_BASIC"
+      ]
+    },
+    {
+      "moduleId": "FORM",
+      "moduleType": "UI",
+      "capabilitiesProvided": [
+        "CREATE_FORM",
+        "EDIT_FORM"
+      ],
+      "supportedPagePatterns": [
+        "FORM_PAGE",
+        "DRAWER_FORM"
+      ],
+      "supportedEntityPatterns": [
+        "CRUD_ENTITY"
+      ],
+      "supportedWorkflowPatterns": [
+        "STATUS_WORKFLOW"
+      ],
+      "supportedUiPatterns": [
+        "FORM"
+      ],
+      "requiredInputs": [
+        "fields"
+      ],
+      "optionalInputs": [
+        "validationRules",
+        "workflowActions"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "extensionPoints": [
+        "fieldWidgets",
+        "validationMessages"
+      ],
+      "validationHooks": [
+        "P5_SOURCE_VALIDATION",
+        "P6_ACCESSIBILITY_BASIC"
+      ]
+    },
+    {
+      "moduleId": "WORKFLOW_STEPPER",
+      "moduleType": "UI",
+      "capabilitiesProvided": [
+        "STATE_TRANSITION_VIEW",
+        "WORKFLOW_PROGRESS"
+      ],
+      "supportedPagePatterns": [
+        "DETAIL_PAGE"
+      ],
+      "supportedEntityPatterns": [],
+      "supportedWorkflowPatterns": [
+        "STATUS_WORKFLOW",
+        "APPROVAL_FLOW"
+      ],
+      "supportedUiPatterns": [
+        "WORKFLOW_STEPPER"
+      ],
+      "requiredInputs": [
+        "workflow"
+      ],
+      "optionalInputs": [
+        "guards",
+        "effects"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "extensionPoints": [
+        "stateLabels",
+        "transitionActions"
+      ],
+      "validationHooks": [
+        "P5_WORKFLOW_EVIDENCE",
+        "P6_ROUTE_RENDER"
+      ]
+    },
+    {
+      "moduleId": "DASHBOARD_METRIC",
+      "moduleType": "UI",
+      "capabilitiesProvided": [
+        "KPI_CARD",
+        "CHART"
+      ],
+      "supportedPagePatterns": [
+        "DASHBOARD"
+      ],
+      "supportedEntityPatterns": [],
+      "supportedWorkflowPatterns": [],
+      "supportedUiPatterns": [
+        "KPI_CARD",
+        "CHART"
+      ],
+      "requiredInputs": [
+        "metric"
+      ],
+      "optionalInputs": [
+        "trend",
+        "roleScope"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "extensionPoints": [
+        "metricProvider",
+        "chartType"
+      ],
+      "validationHooks": [
+        "P6_CHART_RENDERING"
+      ]
+    }
+  ],
+  "entryCount": 13,
+  "domainNeutralPolicy": "Entries describe reusable capability/UI/template patterns, not customer benchmark nouns."
+}

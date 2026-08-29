@@ -26,11 +26,32 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 
-VERSION = "1.1"
+TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from traceability_contract import required_failures
+from blueprint_validation_contract import (
+    BLUEPRINT_MODE,
+    LEGACY_MODE,
+    VALIDATION_EXPECTATION_VERSION,
+    VALIDATION_MODES,
+    classify_repair_scope_for_capability,
+    derive_validation_expectations,
+    index_materialized_entities,
+    is_stateful_workflow,
+    materialized_role_ids,
+    normalize_expected_role_id,
+    read_structured as read_blueprint_structured,
+    source_text_for_project,
+    workflow_implemented_statefully,
+)
+
+
+VERSION = "1.3"
 STATUSES = {"PASS", "REPAIR_REQUIRED", "BLOCKED"}
 CHECK_STATUSES = {"PASS", "FAIL", "SKIPPED_NOT_APPLICABLE", "BLOCKED_ENVIRONMENT"}
 SEVERITIES = {"BLOCKER", "HIGH", "MEDIUM", "LOW", "INFO"}
-REPAIR_SCOPES = {"CUSTOMER_CODE", "P4_FRAMEWORK", "P3_PLAN", "P2_MAPPING", "P1_REQUIREMENT", "ENVIRONMENT", "UNKNOWN"}
+REPAIR_SCOPES = {"CUSTOMER_CODE", "P4_FRAMEWORK", "P3_PLAN", "P2_MAPPING", "P1_REQUIREMENT", "ENVIRONMENT", "UNSUPPORTED_SEMANTIC_CAPABILITY", "UNKNOWN"}
 REPAIR_CLASSES = {
     "CONFIG_REPAIR",
     "ROLE_POLICY_REPAIR",
@@ -46,6 +67,7 @@ REPAIR_CLASSES = {
     "FRAMEWORK_HARDENING_REQUIRED",
     "UPSTREAM_REPLAN_REQUIRED",
     "ENVIRONMENT_RECOVERY",
+    "SEMANTIC_CAPABILITY_NOT_BOUNDED",
     "UNKNOWN_REPAIR",
 }
 FINDING_STATUSES = {"OPEN", "ACKNOWLEDGED", "NOT_APPLICABLE", "BLOCKED_BY_ENVIRONMENT"}
@@ -366,6 +388,11 @@ class Finding:
     sourceP2Refs: list = field(default_factory=list)
     sourceP3Refs: list = field(default_factory=list)
     sourceP4Refs: list = field(default_factory=list)
+    capabilityId: str = ""
+    workflowId: str = ""
+    roleId: str = ""
+    blueprintRef: str = ""
+    repairScopeClassification: str = ""
     affectedRoles: list = field(default_factory=list)
     affectedModules: list = field(default_factory=list)
     affectedRoutes: list = field(default_factory=list)
@@ -434,6 +461,8 @@ class Context:
         self.pre_hashes = {}
         self.post_hashes = {}
         self.environment = {}
+        self.validation_mode = getattr(args, "validation_mode", LEGACY_MODE)
+        self.blueprint_path = Path(getattr(args, "blueprint", "")).resolve() if getattr(args, "blueprint", "") else None
 
     def load(self):
         files = {
@@ -451,11 +480,18 @@ class Context:
             "p4_runtime": self.p4 / "runtime-evidence.yaml",
             "p4_policy": self.p4 / "runtime-policy-evidence.yaml",
             "p4_roles": self.p4 / "role-materialization-evidence.yaml",
+            "p4_requirement_coverage": self.p4 / "requirement-coverage.yaml",
             "p4_seed": self.p4 / "seed-manifest.yaml",
+            "p4_materialization_ir": self.p4 / "materialization-ir.yaml",
         }
         for key, path in files.items():
             self.artifacts[key] = read_structured(path)
         self.artifacts["paths"] = {key: str(path) for key, path in files.items()}
+        self.artifacts["validationMode"] = self.validation_mode
+        if self.validation_mode == BLUEPRINT_MODE:
+            self.artifacts["semantic_blueprint_path"] = str(self.blueprint_path or "")
+            self.artifacts["semantic_blueprint"] = read_blueprint_structured(self.blueprint_path) if self.blueprint_path else {}
+            self.artifacts["blueprint_expectations"] = derive_validation_expectations(self.artifacts["semantic_blueprint"], self.blueprint_path)
 
     def add_check(self, result):
         self.checks.append(result)
@@ -554,6 +590,8 @@ class Check:
 def required_files_check(ctx):
     missing = []
     for key, path in ctx.artifacts["paths"].items():
+        if ctx.validation_mode == BLUEPRINT_MODE and key in {"p1_requirements", "p1_result", "p2_mapping", "p3_result", "p4_requirement_coverage"}:
+            continue
         if not Path(path).exists():
             missing.append("%s: %s" % (key, path))
     for required in ["backend/pom.xml", "frontend/package.json", "docker-compose.yml"]:
@@ -618,8 +656,26 @@ def environment_preflight_check(ctx):
 
 
 def requirement_inventory_check(ctx):
+    if ctx.validation_mode == BLUEPRINT_MODE:
+        expectations = ctx.artifacts.get("blueprint_expectations") or {}
+        metrics = {
+            "requirementsPlanned": expectations.get("blueprintIdentity", {}).get("capabilityCount", 0),
+            "requirementsValidated": expectations.get("blueprintIdentity", {}).get("capabilityCount", 0),
+            "requirementsPassed": 0,
+            "requirementsFailed": 0,
+            "requiredTraceRequirements": expectations.get("blueprintIdentity", {}).get("capabilityCount", 0),
+            "requirementValidationCoverage": 1.0 if expectations.get("capabilities") else 0,
+            "traceabilityContractVersion": "SEMANTIC_BLUEPRINT_V1",
+        }
+        ctx.metrics.update(metrics)
+        return "PASS", "Legacy atom inventory skipped because Semantic Blueprint is authoritative", [evidence_item("ARTIFACT", source="Semantic Blueprint", location=ctx.artifacts.get("semantic_blueprint_path"), actual=expectations.get("blueprintIdentity", {}))], metrics
     requirements = ctx.artifacts["p1_requirements"]
     capabilities = requirements.get("capabilities", [])
+    p1_trace = requirements.get("traceabilityContract", {})
+    p4_coverage = ctx.artifacts.get("p4_requirement_coverage", {})
+    trace_rows = p4_coverage.get("requirements") or p1_trace.get("requirements") or requirements.get("requirementTraceability", [])
+    trace_failures = required_failures(trace_rows)
+    missing_p4_coverage = bool(p1_trace.get("requirements")) and not p4_coverage.get("requirements")
     negative = [cap for cap in capabilities if "不能" in cap.get("action", "") or "cannot" in cap.get("action", "").lower()]
     invariants = [
         cap
@@ -633,9 +689,11 @@ def requirement_inventory_check(ctx):
     ctx.metrics.update(
         {
             "requirementsPlanned": total,
-            "requirementsValidated": validated,
-            "requirementsPassed": passed,
-            "requirementsFailed": failed,
+            "requirementsValidated": len(trace_rows) if trace_rows else validated,
+            "requirementsPassed": (len(trace_rows) - len(trace_failures)) if trace_rows else passed,
+            "requirementsFailed": len(trace_failures) if trace_rows else failed,
+            "traceabilityContractVersion": p4_coverage.get("contractVersion") or p1_trace.get("contractVersion"),
+            "requiredTraceRequirements": p4_coverage.get("summary", {}).get("required", p1_trace.get("summary", {}).get("required")),
             "requirementValidationCoverage": round(validated / total, 4) if total else 0,
             "negativeRequirements": len(negative),
             "businessInvariants": len(invariants),
@@ -650,7 +708,33 @@ def requirement_inventory_check(ctx):
             sourceP4Refs=[ctx.artifacts["paths"]["p1_requirements"]],
         )
         return "BLOCKED", "No P1 requirements found", [], {"requirementsPlanned": 0}
-    return "PASS", "P1 requirement inventory loaded", [ctx.artifacts["paths"]["p1_requirements"]], ctx.metrics.copy()
+    if missing_p4_coverage:
+        ctx.add_finding(
+            "REQUIREMENT_TRACEABILITY",
+            "BLOCKER",
+            "P4 requirement coverage artifact is missing",
+            "P5 requires P4 requirement coverage when P1 emitted a traceability contract.",
+            expected="requirement-coverage.yaml contains required requirement evidence.",
+            actual="No P4 requirement coverage rows were found.",
+            evidence=[ctx.artifacts["paths"]["p1_requirements"], ctx.artifacts["paths"]["p4_requirement_coverage"]],
+            repairScope="P4_FRAMEWORK",
+            suggestedRepairClass="FRAMEWORK_HARDENING_REQUIRED",
+            sourceP4Refs=[ctx.artifacts["paths"]["p4_requirement_coverage"]],
+        )
+    for item in trace_failures:
+        ctx.add_finding(
+            "REQUIREMENT_TRACEABILITY",
+            "BLOCKER",
+            "Required requirement failed traceability coverage",
+            "A required customer requirement did not reach validated materialization evidence.",
+            expected="Required requirement state is MATERIALIZED or later.",
+            actual="%s: %s" % (item.get("state"), item.get("reason", "")),
+            evidence=[ctx.artifacts["paths"].get("p4_requirement_coverage", "")],
+            sourceRequirementRefs=[item.get("requirementId")],
+            repairScope="P4_FRAMEWORK",
+            suggestedRepairClass="FRAMEWORK_HARDENING_REQUIRED",
+        )
+    return ("PASS" if not trace_failures and not missing_p4_coverage else "FAIL"), "Requirement traceability inventory checked", [ctx.artifacts["paths"]["p1_requirements"], ctx.artifacts["paths"].get("p4_requirement_coverage", "")], ctx.metrics.copy()
 
 
 def module_completeness_check(ctx):
@@ -1082,10 +1166,169 @@ def delivery_check(ctx):
     return ("PASS" if result["exitCode"] == 0 else "FAIL"), "Delivery dry-run checked", [evidence_item("SANITIZER", command="%s --dry-run" % tool, response=result["outputTail"][-1000:])], {"deliveryDryRunExecuted": 1, "deliveryManifestOwner": "DELIVERY_PHASE", "deliveryFindingActionable": result["exitCode"] != 0}
 
 
+def blueprint_contract_check(ctx):
+    if ctx.validation_mode != BLUEPRINT_MODE:
+        return "SKIPPED_NOT_APPLICABLE", "Semantic Blueprint mode is not active", [], {"validationMode": ctx.validation_mode}
+    blueprint = ctx.artifacts.get("semantic_blueprint") or {}
+    expectations = ctx.artifacts.get("blueprint_expectations") or {}
+    if not blueprint or not expectations.get("capabilities"):
+        ctx.add_finding(
+            "REQUIREMENT_TRACEABILITY",
+            "BLOCKER",
+            "Semantic Blueprint is required in blueprint validation mode",
+            "Blueprint-aware P5 needs the Semantic Blueprint artifact as the authoritative validation contract.",
+            expected="--blueprint points to a readable business-blueprint artifact",
+            actual=ctx.artifacts.get("semantic_blueprint_path") or "missing",
+            evidence=[evidence_item("ARTIFACT", location=ctx.artifacts.get("semantic_blueprint_path") or "", expected="business-blueprint", actual="missing or empty")],
+            repairScope="ENVIRONMENT",
+            suggestedRepairClass="ENVIRONMENT_RECOVERY",
+            status="BLOCKED_BY_ENVIRONMENT",
+        )
+        return "BLOCKED_ENVIRONMENT", "Semantic Blueprint missing", [], {"validationMode": ctx.validation_mode}
+
+    materialized = index_materialized_entities(ctx.artifacts.get("p4_materialization_ir") or {})
+    project_text = source_text_for_project(ctx.project)
+    workflow_by_id = {item.get("workflowId"): item for item in expectations.get("workflows") or []}
+    entity_by_id = {item.get("entityId"): item for item in expectations.get("entities") or []}
+    source_roles = materialized_role_ids(ctx.artifacts.get("p4_roles") or {})
+
+    capability_results = []
+    counters = {"PASS": 0, "PARTIAL": 0, "FAIL": 0, "UNVERIFIABLE": 0}
+    repairability = {"CUSTOMER_CODE": 0, "UNSUPPORTED_SEMANTIC_CAPABILITY": 0, "OTHER": 0}
+    detail_checks = 0
+    workflow_checks = 0
+    relationship_checks = 0
+
+    for cap in expectations.get("capabilities") or []:
+        cap_id = cap.get("capabilityId")
+        related_entities = cap.get("entities") or []
+        related_workflows = cap.get("workflows") or []
+        entity_hits = [materialized.get(entity_id) for entity_id in related_entities if materialized.get(entity_id)]
+        source_hit = bool(cap_id and cap_id in project_text) or any((entity or {}).get("technicalName", "") in project_text for entity in entity_hits)
+        label_hits = 0
+        required_labels = []
+        for entity_id in related_entities:
+            entity = entity_by_id.get(entity_id) or {}
+            for field in entity.get("fields") or []:
+                label = str(field.get("name") or "")
+                if label:
+                    required_labels.append(label)
+        for label in required_labels[:12]:
+            if label in project_text:
+                label_hits += 1
+        detail_checks += min(len(required_labels), 12)
+
+        missing_whole = not entity_hits and not source_hit
+        status = "PASS"
+        workflow_statuses = []
+        if missing_whole:
+            status = "MISSING_CAPABILITY"
+        elif required_labels and label_hits == 0:
+            status = "PARTIAL"
+        for workflow_id in related_workflows:
+            workflow = workflow_by_id.get(workflow_id) or {}
+            if not workflow:
+                continue
+            workflow_checks += 1
+            primary_entity = entity_hits[0] if entity_hits else {}
+            if is_stateful_workflow(workflow) and not workflow_implemented_statefully(workflow, primary_entity or {}, project_text):
+                workflow_statuses.append("CRUD_WITH_STATUS_ONLY")
+                status = "CRUD_WITH_STATUS_ONLY"
+            else:
+                workflow_statuses.append("STATEFUL_WORKFLOW_IMPLEMENTED" if is_stateful_workflow(workflow) else "CRUD_OR_READ_MODEL_ACCEPTABLE")
+        for entity_id in related_entities:
+            entity = entity_by_id.get(entity_id) or {}
+            relationship_checks += len(entity.get("relationships") or [])
+
+        normalized_status = "PASS"
+        if status == "MISSING_CAPABILITY":
+            normalized_status = "FAIL"
+        elif status in {"PARTIAL", "CRUD_WITH_STATUS_ONLY"}:
+            normalized_status = "PARTIAL"
+        counters[normalized_status] = counters.get(normalized_status, 0) + 1
+        capability_result = {
+            "capabilityId": cap_id,
+            "name": cap.get("name"),
+            "status": status if status != "PASS" else "PASS",
+            "entitiesExpected": related_entities,
+            "entitiesMaterialized": [item.get("id") for item in entity_hits],
+            "workflowResults": workflow_statuses,
+            "atomicDetailsExpected": cap.get("atomicDetailCount", 0),
+            "sampledDetailsChecked": min(len(required_labels), 12),
+            "sampledDetailsMatched": label_hits,
+        }
+        capability_results.append(capability_result)
+        if normalized_status != "PASS":
+            repair_scope = classify_repair_scope_for_capability(capability_result)
+            repairability[repair_scope if repair_scope in repairability else "OTHER"] += 1
+            ctx.add_finding(
+                "FEATURE_WIRING" if repair_scope == "CUSTOMER_CODE" else "REQUIREMENT_TRACEABILITY",
+                "HIGH",
+                "Blueprint capability is not fully evidenced",
+                "P5 validates capabilities as grouped semantic units, preserving specification detail evidence without creating one finding per atomic detail.",
+                expected="Capability %s is materially implemented with related entity/source/workflow evidence." % cap_id,
+                actual=capability_result["status"],
+                evidence=[
+                    evidence_item("ARTIFACT", source="Semantic Blueprint", location=ctx.artifacts.get("semantic_blueprint_path"), actual=cap),
+                    evidence_item("ARTIFACT", source="P4 materialization IR", location=ctx.artifacts["paths"].get("p4_materialization_ir"), actual=capability_result),
+                ],
+                repairScope=repair_scope,
+                suggestedRepairClass="SEMANTIC_CAPABILITY_NOT_BOUNDED" if repair_scope == "UNSUPPORTED_SEMANTIC_CAPABILITY" else "BUSINESS_LOGIC_REPAIR",
+                capabilityId=cap_id,
+                blueprintRef=cap_id,
+                repairScopeClassification=repair_scope,
+                affectedModules=[cap_id],
+            )
+
+    expected_roles = {normalize_expected_role_id(role.get("roleId")) for role in expectations.get("roles") or [] if role.get("roleId")}
+    missing_roles = sorted(expected_roles - source_roles)
+    if missing_roles:
+        ctx.add_finding(
+            "ROLE_IDENTITY",
+            "HIGH",
+            "Blueprint role identity is missing from current-run role evidence",
+            "Role validation in blueprint mode compares Semantic Blueprint roles with P4 role materialization, not benchmark-specific hard-coded roles.",
+            expected=sorted(expected_roles),
+            actual=missing_roles,
+            evidence=[evidence_item("ARTIFACT", source="role-materialization-evidence", location=ctx.artifacts["paths"].get("p4_roles"), actual=ctx.artifacts.get("p4_roles"))],
+            repairScope="P4_FRAMEWORK",
+            suggestedRepairClass="ROLE_POLICY_REPAIR",
+            affectedRoles=missing_roles,
+            roleId=",".join(missing_roles[:5]),
+            repairScopeClassification="P4_FRAMEWORK",
+        )
+
+    metrics = {
+        "validationMode": ctx.validation_mode,
+        "blueprintIdentity": expectations.get("blueprintIdentity", {}),
+        "validationExpectationVersion": VALIDATION_EXPECTATION_VERSION,
+        "blueprintCapabilitiesEvaluated": len(capability_results),
+        "blueprintCapabilityPass": counters.get("PASS", 0),
+        "blueprintCapabilityPartial": counters.get("PARTIAL", 0),
+        "blueprintCapabilityFail": counters.get("FAIL", 0),
+        "blueprintCapabilityUnverifiable": counters.get("UNVERIFIABLE", 0),
+        "blueprintWorkflowChecks": workflow_checks,
+        "blueprintRelationshipChecks": relationship_checks,
+        "blueprintSpecificationDetailChecks": detail_checks,
+        "blueprintRepairabilityBreakdown": repairability,
+        "blueprintCapabilityResults": capability_results,
+        "blueprintLanguageSource": expectations.get("productLanguage", ""),
+        "blueprintRoleCount": len(expected_roles),
+        "blueprintMissingRoleCount": len(missing_roles),
+    }
+    ctx.metrics.update(metrics)
+    evidence = [
+        evidence_item("ARTIFACT", source="Semantic Blueprint", location=ctx.artifacts.get("semantic_blueprint_path"), actual=expectations.get("blueprintIdentity", {})),
+        evidence_item("ARTIFACT", source="P4 materialization IR", location=ctx.artifacts["paths"].get("p4_materialization_ir"), actual={"materializedEntityCount": len(materialized)}),
+    ]
+    return ("PASS" if not missing_roles and counters.get("FAIL", 0) == 0 and counters.get("PARTIAL", 0) == 0 else "FAIL"), "Semantic Blueprint capability contract checked", evidence, metrics
+
+
 CHECKS = [
     Check("P5-ENVIRONMENT", "RUNTIME", ["workspace", "docker"], "DETERMINISTIC", "always", "BLOCKER", "ENVIRONMENT", "ENVIRONMENT_RECOVERY", environment_preflight_check),
     Check("P5-INPUTS", "RUNTIME", ["project", "p1", "p2", "p3", "p4"], "DETERMINISTIC", "always", "BLOCKER", "ENVIRONMENT", "ENVIRONMENT_RECOVERY", required_files_check),
     Check("P5-REQ-INVENTORY", "REQUIREMENT_TRACEABILITY", ["p1"], "DETERMINISTIC", "always", "BLOCKER", "P1_REQUIREMENT", "UPSTREAM_REPLAN_REQUIRED", requirement_inventory_check),
+    Check("P5-BLUEPRINT-CONTRACT", "REQUIREMENT_TRACEABILITY", ["blueprint", "p4", "project"], "DETERMINISTIC", "SEMANTIC_BLUEPRINT_V1", "HIGH", "CUSTOMER_CODE", "BUSINESS_LOGIC_REPAIR", blueprint_contract_check),
     Check("P5-MODULES", "MODULE_COMPLETENESS", ["p2", "project"], "DETERMINISTIC", "always", "HIGH", "UNKNOWN", "UI_WIRING_REPAIR", module_completeness_check),
     Check("P5-ROLES", "ROLE_IDENTITY", ["p2", "p4", "project"], "DETERMINISTIC", "always", "HIGH", "P4_FRAMEWORK", "ROLE_POLICY_REPAIR", role_identity_check),
     Check("P5-IDENTITY", "CUSTOMER_IDENTITY", ["p1", "p3", "project"], "DETERMINISTIC", "always", "HIGH", "P4_FRAMEWORK", "FRAMEWORK_HARDENING_REQUIRED", customer_identity_check),
@@ -1136,7 +1379,7 @@ def environment_blockers(findings):
 
 
 def upstream_escalations(findings):
-    return [f for f in findings if f.get("repairScope") in {"P1_REQUIREMENT", "P2_MAPPING", "P3_PLAN", "P4_FRAMEWORK"}]
+    return [f for f in findings if f.get("repairScope") in {"P1_REQUIREMENT", "P2_MAPPING", "P3_PLAN", "P4_FRAMEWORK", "UNSUPPORTED_SEMANTIC_CAPABILITY"}]
 
 
 def build_repair_groups(findings):
@@ -1305,6 +1548,9 @@ def render_result(ctx):
         "schemaVersion": 1,
         "phase": "P5",
         "validatorVersion": VERSION,
+        "mode": ctx.validation_mode,
+        "blueprintIdentity": ctx.metrics.get("blueprintIdentity", {}),
+        "validationExpectationVersion": ctx.metrics.get("validationExpectationVersion", ""),
         "status": status,
         "project": {
             "path": str(ctx.project),
@@ -1330,6 +1576,11 @@ def render_result(ctx):
             "enabledModulesValidated": ctx.metrics.get("enabledModulesValidated", 0),
             "explicitRoles": ctx.metrics.get("explicitRoles", 0),
             "generatedDemoAccounts": ctx.metrics.get("generatedDemoAccounts", 0),
+            "blueprintCapabilitiesEvaluated": ctx.metrics.get("blueprintCapabilitiesEvaluated", 0),
+            "blueprintCapabilityPass": ctx.metrics.get("blueprintCapabilityPass", 0),
+            "blueprintCapabilityPartial": ctx.metrics.get("blueprintCapabilityPartial", 0),
+            "blueprintCapabilityFail": ctx.metrics.get("blueprintCapabilityFail", 0),
+            "blueprintCapabilityUnverifiable": ctx.metrics.get("blueprintCapabilityUnverifiable", 0),
         },
         "environment": ctx.environment,
         "metrics": ctx.metrics,
@@ -1413,6 +1664,8 @@ def parse_args(argv):
     parser.add_argument("--frontend-url", default="http://localhost:8094")
     parser.add_argument("--skip-runtime-probes", action="store_true")
     parser.add_argument("--run-builds", action="store_true", help="Run build/test commands that write target/dist outputs in the customer project.")
+    parser.add_argument("--validation-mode", choices=sorted(VALIDATION_MODES), default=LEGACY_MODE)
+    parser.add_argument("--blueprint", type=Path, default=None, help="Semantic Blueprint artifact used when --validation-mode=SEMANTIC_BLUEPRINT_V1.")
     parser.add_argument("--build-timeout", type=int, default=300)
     parser.add_argument("--min-free-bytes", type=int, default=64 * 1024 * 1024)
     parser.add_argument("--min-build-free-bytes", type=int, default=512 * 1024 * 1024)

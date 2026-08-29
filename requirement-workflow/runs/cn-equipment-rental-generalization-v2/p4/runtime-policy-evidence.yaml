@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.7",
+  "dryRun": false,
+  "policies": [
+    {
+      "policyId": "AUTH_ENTRY_POLICY",
+      "policyType": "AUTH_ENTRY_POLICY",
+      "sourceRequirementIds": [
+        "product-plan.yaml",
+        "customer-build-spec.yaml"
+      ],
+      "plannedValue": "AUTH_FIRST",
+      "generatedArtifact": "frontend/src/config/generatedRolePolicy.ts",
+      "wiringPoint": "frontend/src/router/index.ts",
+      "runtimeProbe": "frontend bundle/router root policy inspection plus frontend reachability",
+      "runtimeExpected": "/login",
+      "runtimeObserved": "AUTH_FIRST_WIRED",
+      "status": "PASS",
+      "failureCode": null,
+      "frontendUrl": "http://localhost:8094/"
+    },
+    {
+      "policyId": "BAD_CREDENTIALS_POLICY",
+      "policyType": "AUTH_ERROR_CLASSIFICATION",
+      "sourceRequirementIds": [
+        "product-plan.yaml",
+        "customer-build-spec.yaml"
+      ],
+      "plannedValue": "BAD_CREDENTIALS",
+      "generatedArtifact": "frontend/src/api/http.ts",
+      "wiringPoint": "frontend/src/views/LoginView.vue",
+      "runtimeProbe": "POST /api/auth/login with valid demo username and wrong password",
+      "runtimeExpected": "BAD_CREDENTIALS",
+      "runtimeObserved": "BAD_CREDENTIALS",
+      "status": "PASS",
+      "runtimeLocaleExpected": "用户名或密码错误",
+      "wrongCredentialClassification": "BAD_CREDENTIALS",
+      "wrongCredentialLocaleKey": "auth.badCredentials",
+      "wrongCredentialVisibleCopyFound": true,
+      "statusCode": 401,
+      "bodyTail": "",
+      "failureCode": null
+    },
+    {
+      "policyId": "SESSION_EXPIRED_POLICY",
+      "policyType": "AUTH_ERROR_CLASSIFICATION",
+      "sourceRequirementIds": [
+        "product-plan.yaml",
+        "customer-build-spec.yaml"
+      ],
+      "plannedValue": "SESSION_EXPIRED",
+      "generatedArtifact": "frontend/src/api/http.ts",
+      "wiringPoint": "frontend/src/api/http.ts",
+      "runtimeProbe": "GET /api/auth/me with invalid bearer token",
+      "runtimeExpected": "SESSION_EXPIRED",
+      "runtimeObserved": "SESSION_EXPIRED",
+      "status": "PASS",
+      "sessionExpiredRuntimeVerified": true,
+      "statusCode": 401,
+      "bodyTail": "",
+      "failureCode": null
+    },
+    {
+      "policyId": "CUSTOMER_PRODUCT_IDENTITY",
+      "policyType": "CUSTOMER_PRODUCT_IDENTITY",
+      "sourceRequirementIds": [
+        "product-plan.yaml",
+        "customer-build-spec.yaml"
+      ],
+      "plannedValue": {
+        "contractGap": false,
+        "productName": "系统名称",
+        "shortName": "系统名称",
+        "adminName": "系统名称 管理端",
+        "tagline": "系统名称",
+        "pageTitle": "系统名称"
+      },
+      "generatedArtifact": "frontend/src/appMeta.ts",
+      "wiringPoint": "frontend/src/appMeta.ts + frontend/index.html",
+      "runtimeProbe": "static runtime artifact scan of appMeta, index.html, and built frontend bundle",
+      "runtimeExpected": "defaultTemplateIdentityLeakCount=0",
+      "runtimeObserved": "defaultTemplateIdentityLeakCount=0",
+      "status": "PASS",
+      "defaultTemplateIdentityLeakCount": 0,
+      "leakSamples": [],
+      "failureCode": null
+    }
+  ],
+  "customerIdentityPlanned": true,
+  "customerIdentityGenerated": true,
+  "customerIdentityWired": true,
+  "customerIdentityRuntimeVerified": true,
+  "runtimePolicyVerified": true
+}

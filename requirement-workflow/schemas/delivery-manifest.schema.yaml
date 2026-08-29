@@ -1,8 +1,8 @@
 schema:
   id: delivery-manifest
-  version: 1
+  version: 2
   phase: P8
-  purpose: "Classify source-project artifacts for sanitized customer delivery staging."
+  purpose: "Validate P8 delivery manifests. V1 source-classification manifests remain internal; V2 portable manifests are shipped to customers."
   requiredTopLevel:
     - schemaVersion
     - delivery
@@ -36,4 +36,29 @@ schema:
     required: boolean
     customerVisible: boolean
     classificationProvenance: string
-
+  portableManifestV2:
+    requiredTopLevel:
+      - deliveryManifestVersion
+      - product
+      - generator
+      - artifacts
+      - runtime
+      - configuration
+      - build
+      - run
+      - validationSummary
+      - integrity
+    artifactItemRequired:
+      - relativePath
+      - sha256
+      - type
+      - sizeBytes
+    forbiddenValues:
+      - /Users/
+      - C:\Users\
+      - canonical-business-template
+      - canonical_business_template
+      - Canonical Business Template
+      - Golden Master
+      - Requirement Compiler
+      - requirement-workflow

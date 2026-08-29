@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "extensions": [
+    {
+      "id": "ENT-001-F79655",
+      "name": "Internal_Review_Tool",
+      "fields": [
+        {
+          "fieldId": "DET-003-BA1F5A",
+          "name": "Primary language: fr-FR.",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-F79655"
+        ],
+        "sourceRequirementRefs": [
+          "DET-003-BA1F5A"
+        ]
+      }
+    },
+    {
+      "id": "ENT-002-A74F16",
+      "name": "Reviewer",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-A74F16"
+        ],
+        "sourceRequirementRefs": [
+          "DET-006-B6564D",
+          "DET-007-655F80"
+        ]
+      }
+    },
+    {
+      "id": "ENT-003-BF49F8",
+      "name": "Case_Workflow",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "pending"
+        ],
+        "initialState": "pending",
+        "terminalStates": [
+          "pending"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-BF49F8"
+        ],
+        "sourceRequirementRefs": [
+          "DET-010-20C010",
+          "DET-011-F3C54B"
+        ]
+      }
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

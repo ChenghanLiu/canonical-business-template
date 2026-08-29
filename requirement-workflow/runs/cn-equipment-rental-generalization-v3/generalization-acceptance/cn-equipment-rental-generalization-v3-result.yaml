@@ -1,0 +1,651 @@
+runId: "cn-equipment-rental-generalization-v3"
+benchmarkType: CROSS_DOMAIN_GENERALIZATION
+benchmarkVersion: V3
+domain: 工程设备租赁与运维
+primaryProductLanguage: "zh-CN"
+traceabilityContractVersion: 1
+freshRawRequirementsUsed: true
+rawRequirementsPath: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v1-raw-requirements.md"
+rawRequirementsSha256: a3cbfcf41b9ea265a43d6c05e6666b92d47f77d666a05f9ffe1fe0f3fcc4bb72
+customerTarget: "/Users/liuchenghan/Desktop/cn-equipment-rental-generalization-v3"
+deliveryTarget: "/Users/liuchenghan/Desktop/cn-equipment-rental-generalization-delivery-v3"
+frameworkVersions:
+  P1: 1.2
+  P2: 1.2
+  P3: 1.2
+  P4: 1.8
+  P5: 1.2
+  P6: 1.2
+  P7: 1.16
+  P8: 1.1
+phaseStatuses:
+  P1: PASS
+  P2: FAIL
+traceabilityCoverageByPhase:
+  -
+    phase: P1
+    Required Total: 319
+    Accounted Total: 367
+    Passed Total: 319
+    Failed Total: 0
+    Blocked Total: 0
+    Not Applicable Total: 48
+    Unaccounted Total: 0
+  -
+    phase: P2
+    Required Total: 319
+    Accounted Total: 367
+    Passed Total: 150
+    Failed Total: 169
+    Blocked Total: 0
+    Not Applicable Total: 48
+    Unaccounted Total: 0
+  -
+    phase: P3
+    Required Total: NOT_RUN
+    Accounted Total: NOT_RUN
+    Passed Total: NOT_RUN
+    Failed Total: NOT_RUN
+    Blocked Total: NOT_RUN
+    Not Applicable Total: NOT_RUN
+    Unaccounted Total: NOT_RUN
+representativeTraceChains:
+  -
+    label: "Product Language = zh-CN / Chinese UI"
+    requirementId: "REQ-UNIT-0310-3E3F8BCF"
+    sourceRequirement: The final customer UI MUST be Chinese.
+    phaseTraceState:
+      P1: PRESERVED
+      P2: MAPPED
+      P3: NOT_RUN
+      P4: NOT_RUN
+      P5: NOT_RUN
+      P6: NOT_RUN
+    evidenceArtifact:
+      P1: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p1/requirement-traceability.yaml"
+      P2: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p2/requirement-traceability.yaml"
+    finalState: BLOCKED_DOWNSTREAM_NOT_REACHED
+  -
+    label: Maintenance Module
+    requirementId: "REQ-UNIT-0020-ED03066D"
+    sourceRequirement: "- 设备维修与保养"
+    phaseTraceState:
+      P1: PRESERVED
+      P2: UNMAPPED
+      P3: NOT_RUN
+      P4: NOT_RUN
+      P5: NOT_RUN
+      P6: NOT_RUN
+    evidenceArtifact:
+      P1: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p1/requirement-traceability.yaml"
+      P2: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p2/requirement-traceability.yaml"
+    finalState: FAILED_AT_P2
+  -
+    label: Required Roles
+    requirementId: "REQ-UNIT-0033-BC1834D9"
+    sourceRequirement: 至少支持以下角色：
+    phaseTraceState:
+      P1: PRESERVED
+      P2: MAPPED
+      P3: NOT_RUN
+      P4: NOT_RUN
+      P5: NOT_RUN
+      P6: NOT_RUN
+    evidenceArtifact:
+      P1: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p1/requirement-traceability.yaml"
+      P2: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p2/requirement-traceability.yaml"
+    finalState: BLOCKED_DOWNSTREAM_NOT_REACHED
+  -
+    label: "Return Workflow top-level"
+    requirementId: "REQ-UNIT-0019-BCCC4381"
+    sourceRequirement: "- 设备归还"
+    phaseTraceState:
+      P1: PRESERVED
+      P2: UNMAPPED
+      P3: NOT_RUN
+      P4: NOT_RUN
+      P5: NOT_RUN
+      P6: NOT_RUN
+    evidenceArtifact:
+      P1: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p1/requirement-traceability.yaml"
+      P2: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p2/requirement-traceability.yaml"
+    finalState: FAILED_AT_P2
+  -
+    label: "Role/Page Navigation: Equipment Center"
+    requirementId: "REQ-UNIT-0344-A9A992B6"
+    sourceRequirement: "- 设备中心"
+    phaseTraceState:
+      P1: PRESERVED
+      P2: UNMAPPED
+      P3: NOT_RUN
+      P4: NOT_RUN
+      P5: NOT_RUN
+      P6: NOT_RUN
+    evidenceArtifact:
+      P1: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p1/requirement-traceability.yaml"
+      P2: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p2/requirement-traceability.yaml"
+    finalState: FAILED_AT_P2
+  -
+    label: Search/Filter Requirement
+    requirementId: "REQ-UNIT-0041-E6C30BFA"
+    sourceRequirement: "- 按类别/状态/关键字筛选设备"
+    phaseTraceState:
+      P1: PRESERVED
+      P2: MAPPED
+      P3: NOT_RUN
+      P4: NOT_RUN
+      P5: NOT_RUN
+      P6: NOT_RUN
+    evidenceArtifact:
+      P1: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p1/requirement-traceability.yaml"
+      P2: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p2/requirement-traceability.yaml"
+    finalState: BLOCKED_DOWNSTREAM_NOT_REACHED
+moduleMaterializationResults:
+  -
+    module: Equipment Module
+    status: NOT_REACHED
+    requiredObligationsMissingAtP2:
+      - "REQ-UNIT-0015-D4B6C0C4 工程设备库存 unmapped"
+      - "REQ-UNIT-0039-FF4FBED8 浏览可租设备 unmapped"
+  -
+    module: Rental Application Module
+    status: NOT_REACHED
+    requiredObligationsMissingAtP2:
+      - "REQ-UNIT-0017-85B6CF0B 客户租赁申请 unmapped"
+      - "REQ-UNIT-0042-E119FCD9 提交租赁申请 unmapped"
+  -
+    module: Rental Order Module
+    status: NOT_REACHED
+    requiredObligationsMissingAtP2:
+      - "REQ-UNIT-0018-1B86D98F 租赁订单 unmapped"
+      - "REQ-UNIT-0043-E8ACA830 查看自己的租赁订单 unmapped"
+  -
+    module: Return Workflow
+    status: NOT_REACHED
+    requiredObligationsMissingAtP2:
+      - "REQ-UNIT-0019-BCCC4381 设备归还 unmapped"
+  -
+    module: Maintenance Module
+    status: NOT_REACHED
+    requiredObligationsMissingAtP2:
+      - "REQ-UNIT-0020-ED03066D 设备维修与保养 unmapped"
+  -
+    module: Customer Module
+    status: NOT_REACHED
+    requiredObligationsMissingAtP2:
+      - "REQ-UNIT-0021-2690672C 客户资料 unmapped"
+  -
+    module: Dashboard Module
+    status: NOT_REACHED
+    requiredObligationsMissingAtP2:
+      - "REQ-UNIT-0022-E0817308 运营概览 unmapped"
+      - "REQ-UNIT-0270-1BD471AC 经理/管理员仪表盘至少展示 unmapped"
+  -
+    module: Notification/Announcement Module
+    status: NOT_REACHED
+    requiredObligationsMissingAtP2:
+      - "REQ-UNIT-0023-57C30758 通知与公告 unmapped"
+  -
+    module: "Role-Based Navigation"
+    status: NOT_REACHED
+    requiredObligationsMissingAtP2:
+      - "REQ-UNIT-0343-6662CD1E 首页 unmapped"
+      - "REQ-UNIT-0344-A9A992B6 设备中心 unmapped"
+  -
+    module: Chinese UI
+    status: NOT_REACHED
+    requiredObligationsMissingAtP2:
+      - "REQ-UNIT-0310-3E3F8BCF Chinese UI mapped but runtime not reached"
+languageAcceptance:
+  requiredLanguage: "zh-CN"
+  productLanguageRequirementId: "REQ-UNIT-0310-3E3F8BCF"
+  p1Locale:
+    primary: "zh-CN"
+    customerVisibleLanguages:
+      - "zh-CN"
+  p2State: MAPPED
+  frontendSource: NOT_REACHED
+  runtime: NOT_REACHED
+  p5: NOT_RUN
+  p6: NOT_RUN
+  customerUiPredominantlyChinese: NOT_REACHED
+  status: TRACEABLE_TO_P2_RUNTIME_NOT_REACHED
+roleAuthTrace:
+  p1StructuredActors:
+    -
+      id: ADMIN
+      name: 管理员
+    -
+      id: CUSTOMER
+      name: 客户
+    -
+      id: OPERATOR
+      name: 运营
+  requiredRoles:
+    -
+      role: 客户
+      p1StructuredActorPresent: true
+      p2Trace: MAPPED_GENERAL_ROLE_REQUIREMENT
+      accountPlanned: NOT_REACHED
+      accountGenerated: NOT_REACHED
+      credentialEvidenceGenerated: NOT_REACHED
+      loginReachable: NOT_REACHED
+      requiredContextCaptured: NOT_REACHED
+      p8SmokeIdentitySource: NOT_REACHED
+    -
+      role: 运营员工
+      p1StructuredActorPresent: false
+      p2Trace: OPERATOR_COLLAPSED
+      accountPlanned: NOT_REACHED
+      accountGenerated: NOT_REACHED
+      credentialEvidenceGenerated: NOT_REACHED
+      loginReachable: NOT_REACHED
+      requiredContextCaptured: NOT_REACHED
+      p8SmokeIdentitySource: NOT_REACHED
+    -
+      role: 经理
+      p1StructuredActorPresent: false
+      p2Trace: MISSING_STRUCTURED_ACTOR
+      accountPlanned: NOT_REACHED
+      accountGenerated: NOT_REACHED
+      credentialEvidenceGenerated: NOT_REACHED
+      loginReachable: NOT_REACHED
+      requiredContextCaptured: NOT_REACHED
+      p8SmokeIdentitySource: NOT_REACHED
+    -
+      role: 管理员
+      p1StructuredActorPresent: true
+      p2Trace: MAPPED_GENERAL_ROLE_REQUIREMENT
+      accountPlanned: NOT_REACHED
+      accountGenerated: NOT_REACHED
+      credentialEvidenceGenerated: NOT_REACHED
+      loginReachable: NOT_REACHED
+      requiredContextCaptured: NOT_REACHED
+      p8SmokeIdentitySource: NOT_REACHED
+  requiredRolesTraceable: false
+initialP5:
+  status: NOT_RUN
+initialP6:
+  status: NOT_RUN
+repairRoundsExecuted: 0
+p7RepairSummary:
+  invoked: false
+  reason: P2 failed before P5/P6 repair handoffs existed.
+  repairGroupsAttempted: 0
+  repairGroupsKept: 0
+  repairGroupsRolledBack: 0
+finalP5:
+  status: NOT_RUN
+finalP6:
+  status: NOT_RUN
+  findings: NOT_RUN
+p8Result:
+  invoked: false
+  overallStatus: NOT_RUN
+  petClinicCredentialFallbackUsed: false
+deliveryArchive:
+  created: false
+  path: null
+v2V3Comparison:
+  v2WorkflowStatus: FAILED
+  v2PhaseStatuses:
+    P1: PASS
+    P2: PASS
+    P3: PASS
+    P4: PASS
+    P5-round-0: PASS
+    P6-round-0: PASS
+    P8: FAIL
+  v2P8Status: FAIL
+  v3WorkflowStatus: FAILED
+  v3PhaseStatuses:
+    P1: PASS
+    P2: FAIL
+  didP1PreserveRolesBetter: "NO: V3 structured actors still omit manager and collapse/shorten operator."
+  didP2PreserveRequiredModuleSemanticsBetter: "YES: P2 now fails instead of silently passing when 169 required requirements are unmapped."
+  didP3MakeProductLanguageExecutable: NOT_REACHED
+  didP4DetectMissingRequirementMaterialization: NOT_REACHED
+  didP5DetectPartialMissingRequiredImplementation: NOT_REACHED
+  didP6BlockMissingRequiredContexts: NOT_REACHED
+  didP6DetectGrossLanguageMismatch: NOT_REACHED
+  didP8AvoidStalePetClinicCredentials: YES_BY_NOT_INVOKED; no P8 fallback used in current run.
+  didWorkflowReachComplete: false
+  traceabilityContractMaterialImprovement: YES
+frameworkMutationCheck:
+  before:
+    requirement-workflow/compiler/requirement_compiler.py: 2adda2716b956eb02f4b62b23ff00cb46c4ec80d42fe0fcc0fe76751f35cef42
+    requirement-workflow/compiler/models.py: ff4041982129b54e99faa2e1c683340a8d6fee1f2985f90fbc13a1cd7e3dc41b
+    requirement-workflow/mapper/canonical_mapper.py: 346dea2d30022eb2ec9528425c977c2bd09cfd9bf014291cd68a10c6da908050
+    requirement-workflow/mapper/models.py: 36435bd7249211de6d44621f0dbaad4216022da245b6a1c87a107263ee7fd82e
+    requirement-workflow/planner/product_planner.py: daedd8fd38387c45b9def1f1cd67813a768be7429cd54f6a86c0b1948a04023f
+    requirement-workflow/planner/models.py: bda44fed95492a33d00574018fba1fadc2f075f340a19ffe05e2e22729f52c99
+    requirement-workflow/executor/conversion_executor.py: 259c53d92fc6ddbda986f75077fb5924cdc08b6ed199cd3dd2f0279a8f5f28ec
+    requirement-workflow/validator/validation_agent.py: 4a15437651a8bf33ac7a63a1d978740343952db7c9b7c4c82fbef51233a95f23
+    requirement-workflow/visual-validator/visual_qa_agent.py: b3af80af52619f2dbb21da9ed90a7ad8345072881bc25eeda3af38cc05b1eb31
+    requirement-workflow/repair/repair_agent.py: 7f572ff85aad7ab4c1cbf8f8592c54aeb79b25552b36988751e205ebc236d811
+    requirement-workflow/delivery/delivery_agent.py: cd7ade1a638479d94dd9b124285db1b3a456fa7720db31e95b003b66a485df90
+    requirement-workflow/orchestrator/workflow_orchestrator.py: c5f61e45e1c011f162a67b947dadde8c68663485f99964adc1986c06289ad09a
+    requirement-workflow/tools/traceability_contract.py: fe1bea5375ffb74aa396183f807c8ac679f3c85f3705976e00b5f695b7a8ccff
+  after:
+    requirement-workflow/compiler/requirement_compiler.py: 2adda2716b956eb02f4b62b23ff00cb46c4ec80d42fe0fcc0fe76751f35cef42
+    requirement-workflow/compiler/models.py: ff4041982129b54e99faa2e1c683340a8d6fee1f2985f90fbc13a1cd7e3dc41b
+    requirement-workflow/mapper/canonical_mapper.py: 346dea2d30022eb2ec9528425c977c2bd09cfd9bf014291cd68a10c6da908050
+    requirement-workflow/mapper/models.py: 36435bd7249211de6d44621f0dbaad4216022da245b6a1c87a107263ee7fd82e
+    requirement-workflow/planner/product_planner.py: daedd8fd38387c45b9def1f1cd67813a768be7429cd54f6a86c0b1948a04023f
+    requirement-workflow/planner/models.py: bda44fed95492a33d00574018fba1fadc2f075f340a19ffe05e2e22729f52c99
+    requirement-workflow/executor/conversion_executor.py: 259c53d92fc6ddbda986f75077fb5924cdc08b6ed199cd3dd2f0279a8f5f28ec
+    requirement-workflow/validator/validation_agent.py: 4a15437651a8bf33ac7a63a1d978740343952db7c9b7c4c82fbef51233a95f23
+    requirement-workflow/visual-validator/visual_qa_agent.py: b3af80af52619f2dbb21da9ed90a7ad8345072881bc25eeda3af38cc05b1eb31
+    requirement-workflow/repair/repair_agent.py: 7f572ff85aad7ab4c1cbf8f8592c54aeb79b25552b36988751e205ebc236d811
+    requirement-workflow/delivery/delivery_agent.py: cd7ade1a638479d94dd9b124285db1b3a456fa7720db31e95b003b66a485df90
+    requirement-workflow/orchestrator/workflow_orchestrator.py: c5f61e45e1c011f162a67b947dadde8c68663485f99964adc1986c06289ad09a
+    requirement-workflow/tools/traceability_contract.py: fe1bea5375ffb74aa396183f807c8ac679f3c85f3705976e00b5f695b7a8ccff
+  frameworkChangesDuringBenchmark: 0
+  benchmarkSpecificFrameworkRulesAdded: 0
+  p7NewStrategiesAdded: 0
+manualPatchCheck:
+  manualCustomerFunctionalPatches: 0
+  MANUAL_BYPASS: 0
+  giantBespokePromptFallbackCount: 0
+p1:
+  status: PASS
+  rawRequirementsIdentified: 367
+  requiredRequirementsIdentified: 319
+  requirementsPreserved: 319
+  requirementsRequiringClarification: 0
+  unaccountedRequiredRequirements: 0
+  originalOwnerFalseClarificationPresent: false
+p2:
+  status: FAIL
+  requiredRequirements: 319
+  requiredMappedOrPassed: 150
+  requiredUnmappedOrFailed: 169
+  blockingFindingCount: 169
+  blockingSamples:
+    -
+      requirementId: "REQ-UNIT-0010-7EA15EE4"
+      sourceLine: 10
+      sourceText: 为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的
+      requirementType: MODULE
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0015-D4B6C0C4"
+      sourceLine: 15
+      sourceText: "- 工程设备库存"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0017-85B6CF0B"
+      sourceLine: 17
+      sourceText: "- 客户租赁申请"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0018-1B86D98F"
+      sourceLine: 18
+      sourceText: "- 租赁订单"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0019-BCCC4381"
+      sourceLine: 19
+      sourceText: "- 设备归还"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0020-ED03066D"
+      sourceLine: 20
+      sourceText: "- 设备维修与保养"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0021-2690672C"
+      sourceLine: 21
+      sourceText: "- 客户资料"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0022-E0817308"
+      sourceLine: 22
+      sourceText: "- 运营概览"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0023-57C30758"
+      sourceLine: 23
+      sourceText: "- 通知与公告"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0039-FF4FBED8"
+      sourceLine: 39
+      sourceText: "- 浏览可租设备"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0040-4F5021F4"
+      sourceLine: 40
+      sourceText: "- 查看设备详情"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0042-E119FCD9"
+      sourceLine: 42
+      sourceText: "- 提交租赁申请"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0043-E8ACA830"
+      sourceLine: 43
+      sourceText: "- 查看自己的租赁订单"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0044-B1C11F84"
+      sourceLine: 44
+      sourceText: "- 查看预计归还日期"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0045-C0DDEEE0"
+      sourceLine: 45
+      sourceText: "- 提交归还申请"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0047-BF59CCA5"
+      sourceLine: 47
+      sourceText: "- 查看个人资料"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0048-440E7E1F"
+      sourceLine: 48
+      sourceText: "- 查看通知"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0054-CBAE2427"
+      sourceLine: 54
+      sourceText: "- 查看全部设备"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0055-449A56EB"
+      sourceLine: 55
+      sourceText: "- 创建设备"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0056-73B91003"
+      sourceLine: 56
+      sourceText: "- 编辑设备"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0058-2F176A8D"
+      sourceLine: 58
+      sourceText: "- 审核客户租赁申请"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0059-4E82B62C"
+      sourceLine: 59
+      sourceText: "- 创建/更新租赁订单"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0060-92F4C089"
+      sourceLine: 60
+      sourceText: "- 处理归还"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0061-5DD2F164"
+      sourceLine: 61
+      sourceText: "- 查看客户"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0070-44D96E01"
+      sourceLine: 70
+      sourceText: "- 查看设备利用率概览"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0072-370D4C9C"
+      sourceLine: 72
+      sourceText: "- 查看租赁订单统计"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0073-CE8E8315"
+      sourceLine: 73
+      sourceText: "- 查看逾期订单"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0074-67F5A15A"
+      sourceLine: 74
+      sourceText: "- 查看维修中的设备"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0075-6492D74C"
+      sourceLine: 75
+      sourceText: "- 管理运营员工可见的公告"
+      requirementType: MODULE
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+    -
+      requirementId: "REQ-UNIT-0082-52C66A78"
+      sourceLine: 82
+      sourceText: "- 用户管理"
+      requirementType: MODULE
+      criticality: REQUIRED
+      state: UNMAPPED
+      reason: "Required requirement has no P2 mapping, role, module, or policy evidence."
+finalWorkflowStatus: FAILED
+benchmarkOutcome: TRUTHFULLY_BLOCKED
+stopClassification: EXPECTED_TRACEABILITY_BLOCK
+primaryFailureOwner: P2_MAPPING
+primaryFailureClassification: P2_REQUIREMENT_MAPPING_GAP
+recommendedNextExperiment: "Read-only diagnosis of P2 traceability evidence binding: determine why mapped modules/actions do not account for 169 preserved required source units, with particular focus on maintenance, rental application/order, return workflow, customer data, dashboard, announcements, role navigation, and realistic Chinese demo content."
+requiredLines:
+  Benchmark Type: CROSS_DOMAIN_GENERALIZATION
+  Benchmark Version: V3
+  Benchmark Domain: 工程设备租赁与运维
+  Primary Product Language: "zh-CN"
+  Fresh Raw Requirements Used: YES
+  Requirement Traceability Contract Version: 1
+  Framework Changes During Benchmark: 0
+  Benchmark-Specific Framework Rules Added: 0
+  Manual Customer Functional Patches: 0
+  MANUAL_BYPASS: 0
+  Giant Bespoke Prompt Fallback Count: 0
+  Original 负责人 False Clarification Present: NO
+  Required Requirement Can Silently Disappear Between Phases: NO
+  Product Language Requirement Traceable: YES
+  Maintenance Requirement Traceable: NO
+  Required Roles Traceable: NO
+  Role-Based Navigation Requirement Traceable: NO
+  Failed Required P6 Context Can Disappear From PASS Denominator: NO
+  P8 Pet-Clinic Credential Fallback Used: NO
+  Max Repair Rounds: 2
+  Repair Rounds Executed: 0
+  Third Repair Round Executed: NO
+  P1 Status: PASS
+  P2 Status: FAIL
+  P3 Status: NOT_RUN
+  P4 Status: NOT_RUN
+  Initial P5 Status: NOT_RUN
+  Initial P6 Status: NOT_RUN
+  Final P5 Status: NOT_RUN
+  Final P6 Status: NOT_RUN
+  Final P6 Findings: NOT_RUN
+  P8 Invoked: NO
+  P8 Overall Status: NOT_RUN
+  Customer UI Predominantly Chinese: NOT_REACHED
+  Delivery Archive Created: NO
+  Final Workflow Status: FAILED
+  Traceability Contract Material Improvement: YES
+  Stop Classification: EXPECTED_TRACEABILITY_BLOCK
+  Primary Failure Owner: P2_MAPPING
+  Primary Failure Classification: P2_REQUIREMENT_MAPPING_GAP

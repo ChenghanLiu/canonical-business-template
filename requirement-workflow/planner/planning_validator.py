@@ -1,9 +1,17 @@
 """Validation for Product Planner V1.1 artifacts."""
 
 import json
+import sys
+from pathlib import Path
 
 from policy_loader import UI_ENUMS
 from models import role_semantic_category, semantic_inventory, terminology_traceable
+
+
+TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from traceability_contract import required_failures
 
 
 P4_LEAK_TERMS = {"Controller.java", "Repository.java", "GroceryHome.vue", "Vue component", "JPA query", "CSS grid", "Flyway SQL", ".java", ".vue"}
@@ -105,11 +113,17 @@ def validate_semantics(inputs, artifacts):
     for source in ["customerRequirements", "canonicalMapping", "roleCapabilityMatrix", "moduleSelection", "domainExtensionPlan", "canonicalEscapePlan", "productPlan"]:
         if source not in spec.get("sources", {}):
             findings.append(finding("BUILD_SPEC_INCOMPLETE", "BLOCKING", "Build spec missing source %s" % source))
+    obligations = spec.get("implementationObligations", [])
+    if not obligations and inputs.get("requirements", {}).get("requirementTraceability"):
+        findings.append(finding("REQUIRED_REQUIREMENT_OBLIGATION_MISSING", "BLOCKING", "Build spec has no implementation obligations for P1 traceability."))
+    for item in required_failures(spec.get("traceabilityContract", {}).get("requirements", [])):
+        findings.append(finding("P3_REQUIRED_REQUIREMENT_UNPLANNED", "BLOCKING", "Required requirement %s is not planned by P3: %s" % (item.get("requirementId"), item.get("reason", ""))))
     return findings
 
 
 def summarize(artifacts, findings, repair_attempts):
     plan = artifacts.get("productPlan", {})
+    spec = artifacts.get("customerBuildSpec", {})
     media = plan.get("mediaPlan", {})
     analytics = plan.get("analyticsPlan", {})
     blocking = [item for item in findings if item["severity"] in {"BLOCKING", "HUMAN_REQUIRED"}]
@@ -132,6 +146,9 @@ def summarize(artifacts, findings, repair_attempts):
         "mediaSemanticSpecificityIssueCount": sum(1 for item in findings if item["code"] in {"MEDIA_SEMANTIC_SPECIFICITY_MISSING", "MEDIA_SEMANTIC_REQUIREMENT_MISSING"}),
         "analyticsDomainConflictCount": sum(1 for item in findings if item["code"] == "ANALYTICS_DOMAIN_CONFLICT"),
         "buildSpecLossCount": sum(1 for item in findings if item["code"] == "BUILD_SPEC_SEMANTIC_LOSS"),
+        "traceabilityContractVersion": spec.get("traceabilityContract", {}).get("contractVersion"),
+        "traceabilityCoverage": spec.get("traceabilityContract", {}).get("summary", {}),
+        "implementationObligationCount": len(spec.get("implementationObligations", [])),
         "mediaOpportunityCount": len(media.get("opportunities", [])),
         "requiredMediaCount": sum(1 for item in media.get("opportunities", []) if item.get("required")),
         "generatedMediaPlannedCount": media.get("generatedSyntheticImages", 0),

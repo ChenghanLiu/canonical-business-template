@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    {
+      "module": "CATALOG",
+      "status": "ENABLED",
+      "reason": "Required by mapped requirements, role capabilities, or dependencies.",
+      "dependencies": [
+        "CATEGORY",
+        "MEDIA"
+      ]
+    },
+    {
+      "module": "CATEGORY",
+      "status": "ENABLED",
+      "reason": "Required by mapped requirements, role capabilities, or dependencies.",
+      "dependencies": []
+    },
+    {
+      "module": "CONTENT",
+      "status": "ENABLED",
+      "reason": "Required by mapped requirements, role capabilities, or dependencies.",
+      "dependencies": [
+        "MEDIA"
+      ]
+    },
+    {
+      "module": "DASHBOARD",
+      "status": "ENABLED",
+      "reason": "Required by mapped requirements, role capabilities, or dependencies.",
+      "dependencies": [
+        "IDENTITY"
+      ]
+    },
+    {
+      "module": "FEEDBACK",
+      "status": "NOT_APPLICABLE",
+      "reason": "No P1 requirement maps here.",
+      "dependencies": [
+        "IDENTITY",
+        "MEDIA",
+        "NOTIFICATION_IN_APP"
+      ]
+    },
+    {
+      "module": "FORUM",
+      "status": "NOT_APPLICABLE",
+      "reason": "No P1 requirement maps here.",
+      "dependencies": [
+        "IDENTITY",
+        "MEDIA"
+      ]
+    },
+    {
+      "module": "IDENTITY",
+      "status": "ENABLED",
+      "reason": "Required by mapped requirements, role capabilities, or dependencies.",
+      "dependencies": []
+    },
+    {
+      "module": "MEDIA",
+      "status": "ENABLED",
+      "reason": "Required by mapped requirements, role capabilities, or dependencies.",
+      "dependencies": [
+        "IDENTITY"
+      ]
+    },
+    {
+      "module": "NOTIFICATION_IN_APP",
+      "status": "ENABLED",
+      "reason": "Required by mapped requirements, role capabilities, or dependencies.",
+      "dependencies": [
+        "IDENTITY"
+      ]
+    },
+    {
+      "module": "ORDER",
+      "status": "ENABLED",
+      "reason": "Required by mapped requirements, role capabilities, or dependencies.",
+      "dependencies": [
+        "IDENTITY",
+        "WALLET_DEMO"
+      ]
+    },
+    {
+      "module": "RESERVATION",
+      "status": "NOT_APPLICABLE",
+      "reason": "No P1 requirement maps here.",
+      "dependencies": [
+        "IDENTITY",
+        "CATALOG",
+        "NOTIFICATION_IN_APP"
+      ]
+    },
+    {
+      "module": "REVIEW",
+      "status": "NOT_APPLICABLE",
+      "reason": "No P1 requirement maps here.",
+      "dependencies": [
+        "IDENTITY",
+        "MEDIA"
+      ]
+    },
+    {
+      "module": "TASK",
+      "status": "NOT_APPLICABLE",
+      "reason": "No P1 requirement maps here.",
+      "dependencies": [
+        "IDENTITY",
+        "MEDIA",
+        "NOTIFICATION_IN_APP"
+      ]
+    },
+    {
+      "module": "WALLET_DEMO",
+      "status": "ENABLED",
+      "reason": "Required by mapped requirements, role capabilities, or dependencies.",
+      "dependencies": [
+        "IDENTITY"
+      ]
+    }
+  ]
+}

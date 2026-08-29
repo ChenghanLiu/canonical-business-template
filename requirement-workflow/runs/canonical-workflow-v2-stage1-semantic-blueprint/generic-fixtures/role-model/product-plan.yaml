@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "productIdentity": {
+    "name": "Review Board",
+    "shortName": "Review Board",
+    "positioning": "Review Board",
+    "taglineDirection": "Blueprint-driven operational product."
+  },
+  "locale": {
+    "primary": "en-US",
+    "customerVisibleLanguages": [
+      "en-US"
+    ],
+    "elementPlusLocale": "en-US",
+    "statusLabelsRequired": true,
+    "dateNumberCurrencyFormatting": "locale-aware"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-83DA98",
+      "label": "Intake Specialist",
+      "intent": "/intake_specialist",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-83DA98",
+      "label": "Quality Reviewer",
+      "intent": "/quality_reviewer",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "roleLandingPages": [
+    {
+      "role": "ROLE-001-83DA98",
+      "landingType": "OPERATIONAL",
+      "route": "/intake_specialist"
+    },
+    {
+      "role": "ROLE-002-5E7F89",
+      "landingType": "OPERATIONAL",
+      "route": "/"
+    }
+  ],
+  "mediaPlan": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-83DA98",
+        "required": false
+      },
+      {
+        "roleId": "ROLE-002-5E7F89",
+        "required": false
+      }
+    ]
+  },
+  "analyticsPlan": [],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

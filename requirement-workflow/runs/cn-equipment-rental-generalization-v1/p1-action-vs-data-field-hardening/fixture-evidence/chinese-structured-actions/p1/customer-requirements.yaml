@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "system": {
+    "id": "customer-system",
+    "name": "中文结构化动作",
+    "domain": "customer requirements",
+    "businessPurpose": "中文结构化动作"
+  },
+  "locale": {
+    "primary": "zh-CN",
+    "customerVisibleLanguages": [
+      "zh-CN"
+    ]
+  },
+  "actors": [
+    {
+      "id": "ADMIN",
+      "name": "管理员",
+      "goals": [
+        "Perform customer-stated responsibilities."
+      ]
+    },
+    {
+      "id": "CUSTOMER",
+      "name": "客户",
+      "goals": [
+        "Perform customer-stated responsibilities."
+      ]
+    },
+    {
+      "id": "OPERATOR",
+      "name": "运营",
+      "goals": [
+        "Perform customer-stated responsibilities."
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-FUNC-001",
+      "actor": "CUSTOMER",
+      "action": "提交租赁申请",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ],
+      "source": {
+        "excerpt": "- 提交租赁申请"
+      }
+    },
+    {
+      "id": "CAP-FUNC-002",
+      "actor": "OPERATOR",
+      "action": "确认设备已归还",
+      "object": "设备",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-002"
+      ],
+      "source": {
+        "excerpt": "- 确认设备已归还"
+      }
+    },
+    {
+      "id": "CAP-FUNC-003",
+      "actor": "OPERATOR",
+      "action": "创建维修记录",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-003"
+      ],
+      "source": {
+        "excerpt": "- 创建维修记录"
+      }
+    },
+    {
+      "id": "CAP-FUNC-004",
+      "actor": "ADMIN",
+      "action": "管理员可以：",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-004"
+      ],
+      "source": {
+        "excerpt": "管理员可以："
+      }
+    },
+    {
+      "id": "CAP-FUNC-005",
+      "actor": "ADMIN",
+      "action": "管理系统公告",
+      "object": "business object",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-005"
+      ],
+      "source": {
+        "excerpt": "- 管理系统公告"
+      }
+    }
+  ],
+  "negativeCapabilities": [],
+  "entities": [
+    {
+      "id": "Equipment",
+      "name": "Equipment",
+      "purpose": "Customer-stated business concept."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "Primary workflow",
+      "actors": [
+        "ADMIN"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "requirementIds": [
+        "REQ-WF-001"
+      ]
+    }
+  ],
+  "lifecycleExpectations": [],
+  "businessInvariants": [],
+  "nonFunctionalRequirements": [],
+  "technicalConstraints": [],
+  "presentationRequirements": [
+    {
+      "id": "REQ-UI-001",
+      "statement": "# 中文结构化动作",
+      "source": {
+        "excerpt": "# 中文结构化动作"
+      }
+    }
+  ],
+  "integrations": [],
+  "mediaNeeds": [],
+  "reportingAnalytics": [],
+  "explicitExclusions": [],
+  "traceability": [
+    {
+      "sourceId": "SRC-001",
+      "excerpt": "# 中文结构化动作",
+      "line": 1
+    },
+    {
+      "sourceId": "SRC-002",
+      "excerpt": "客户可以：",
+      "line": 2
+    },
+    {
+      "sourceId": "SRC-003",
+      "excerpt": "- 提交租赁申请",
+      "line": 3
+    },
+    {
+      "sourceId": "SRC-004",
+      "excerpt": "运营员工可以：",
+      "line": 4
+    },
+    {
+      "sourceId": "SRC-005",
+      "excerpt": "- 确认设备已归还",
+      "line": 5
+    },
+    {
+      "sourceId": "SRC-006",
+      "excerpt": "- 创建维修记录",
+      "line": 6
+    },
+    {
+      "sourceId": "SRC-007",
+      "excerpt": "管理员可以：",
+      "line": 7
+    },
+    {
+      "sourceId": "SRC-008",
+      "excerpt": "- 管理系统公告",
+      "line": 8
+    }
+  ],
+  "unresolvedItems": [],
+  "conflicts": [],
+  "assumptions": []
+}

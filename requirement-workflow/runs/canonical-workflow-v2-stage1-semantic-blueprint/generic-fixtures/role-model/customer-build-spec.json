@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "sources": {
+    "businessBlueprint": "business-blueprint.yaml",
+    "adapterResult": "adapter-result.yaml"
+  },
+  "modules": [
+    {
+      "id": "CATALOG",
+      "status": "ENABLED"
+    },
+    {
+      "id": "DATA_TABLE",
+      "status": "ENABLED"
+    },
+    {
+      "id": "FORM",
+      "status": "ENABLED"
+    },
+    {
+      "id": "IDENTITY",
+      "status": "ENABLED"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ROLE-001-83DA98",
+      "name": "Intake Specialist",
+      "capabilities": [
+        "CAP-001-83DA98",
+        "CAP-002-5E7F89"
+      ]
+    },
+    {
+      "id": "ROLE-002-5E7F89",
+      "name": "Quality Reviewer",
+      "capabilities": [
+        "CAP-001-83DA98",
+        "CAP-002-5E7F89"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "path": "/intake_specialist",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-83DA98"
+      ]
+    },
+    {
+      "path": "/quality_reviewer",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-83DA98"
+      ]
+    }
+  ],
+  "supportingEntities": [
+    {
+      "entityId": "ENT-001-83DA98",
+      "name": "Intake_Specialist",
+      "fields": [
+        {
+          "fieldId": "DET-005-06942C",
+          "name": "edit case",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-E5D68A",
+          "DET-005-06942C"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-002-5E7F89",
+      "name": "Quality_Reviewer",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ],
+        "sourceRequirementRefs": [
+          "DET-008-D8C4D7",
+          "DET-009-655F80"
+        ]
+      }
+    }
+  ],
+  "domainExtensions": [
+    {
+      "id": "ENT-001-83DA98",
+      "name": "Intake_Specialist",
+      "fields": [
+        {
+          "fieldId": "DET-005-06942C",
+          "name": "edit case",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-E5D68A",
+          "DET-005-06942C"
+        ]
+      }
+    },
+    {
+      "id": "ENT-002-5E7F89",
+      "name": "Quality_Reviewer",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ],
+        "sourceRequirementRefs": [
+          "DET-008-D8C4D7",
+          "DET-009-655F80"
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "WF-001-83DA98",
+      "name": "Intake Specialist workflow",
+      "actors": [
+        "ROLE-001-83DA98",
+        "ROLE-002-5E7F89"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "create case",
+          "to": "completed",
+          "actor": "ROLE-001-83DA98",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-001-83DA98"
+      ],
+      "relatedCapabilities": [
+        "CAP-001-83DA98"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-E5D68A"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-002-5E7F89",
+      "name": "Quality Reviewer workflow",
+      "actors": [
+        "ROLE-001-83DA98",
+        "ROLE-002-5E7F89"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "review case",
+          "to": "completed",
+          "actor": "ROLE-001-83DA98",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "approve case",
+          "to": "completed",
+          "actor": "ROLE-001-83DA98",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-002-5E7F89"
+      ],
+      "relatedCapabilities": [
+        "CAP-002-5E7F89"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ],
+        "sourceRequirementRefs": [
+          "DET-008-D8C4D7",
+          "DET-009-655F80"
+        ]
+      }
+    }
+  ],
+  "terminology": [
+    {
+      "source": "CAP-001-83DA98",
+      "preferred": "Intake Specialist"
+    },
+    {
+      "source": "CAP-002-5E7F89",
+      "preferred": "Quality Reviewer"
+    }
+  ],
+  "uiDna": {
+    "preset": "OPERATIONAL",
+    "source": "BLUEPRINT"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-83DA98",
+      "label": "Intake Specialist",
+      "intent": "/intake_specialist",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-83DA98",
+      "label": "Quality Reviewer",
+      "intent": "/quality_reviewer",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-83DA98",
+        "required": false
+      },
+      {
+        "roleId": "ROLE-002-5E7F89",
+        "required": false
+      }
+    ]
+  },
+  "media": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "analytics": [],
+  "validationPlan": {
+    "expectedGates": [
+      "blueprint-capability-coverage",
+      "role-surfaces",
+      "runtime-smoke"
+    ]
+  },
+  "delivery": {
+    "manifest": "delivery-manifest.yaml",
+    "mode": "DEMO"
+  },
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

@@ -1,0 +1,7022 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "sources": {
+    "businessBlueprint": "business-blueprint.yaml",
+    "adapterResult": "adapter-result.yaml"
+  },
+  "modules": [
+    {
+      "id": "CATALOG",
+      "status": "ENABLED"
+    },
+    {
+      "id": "DASHBOARD",
+      "status": "ENABLED"
+    },
+    {
+      "id": "DATA_TABLE",
+      "status": "ENABLED"
+    },
+    {
+      "id": "FORM",
+      "status": "ENABLED"
+    },
+    {
+      "id": "IDENTITY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "RESERVATION",
+      "status": "ENABLED"
+    },
+    {
+      "id": "TASK",
+      "status": "ENABLED"
+    },
+    {
+      "id": "WORKFLOW_STEPPER",
+      "status": "ENABLED"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ROLE-001-8B5397",
+      "name": "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的",
+      "capabilities": [
+        "CAP-001-0EFC2E",
+        "CAP-002-BA87C4",
+        "CAP-003-BDA177",
+        "CAP-004-BDA177",
+        "CAP-005-BDA177",
+        "CAP-006-BDA177",
+        "CAP-007-80AE70",
+        "CAP-008-18AF04",
+        "CAP-009-556B2F",
+        "CAP-010-8ECC11",
+        "CAP-011-7A667F",
+        "CAP-012-A813AC",
+        "CAP-013-B3A471",
+        "CAP-014-C96D08",
+        "CAP-015-8FE351",
+        "CAP-016-CD0A23",
+        "CAP-017-908FDB",
+        "CAP-018-CFB199",
+        "CAP-019-06A21F",
+        "CAP-020-E75D35",
+        "CAP-021-064F2B",
+        "CAP-022-F29391",
+        "CAP-023-781330",
+        "CAP-024-CF5A43",
+        "CAP-025-6FD72C",
+        "CAP-026-8E0B67",
+        "CAP-027-BBBC17",
+        "CAP-028-A7BAF1",
+        "CAP-029-31D1B2",
+        "CAP-030-33FC27",
+        "CAP-031-0E92D9",
+        "CAP-032-3CDE67",
+        "CAP-033-745ACA",
+        "CAP-034-44F450",
+        "CAP-035-01F2C1",
+        "CAP-036-81B379",
+        "CAP-037-2B83A4",
+        "CAP-038-FC8BAC",
+        "CAP-039-725784",
+        "CAP-040-6096F7",
+        "CAP-041-B2E599",
+        "CAP-042-F3FD1B"
+      ]
+    },
+    {
+      "id": "ROLE-002-053E91",
+      "name": "客户租赁申请",
+      "capabilities": [
+        "CAP-001-0EFC2E",
+        "CAP-002-BA87C4",
+        "CAP-003-BDA177",
+        "CAP-004-BDA177",
+        "CAP-005-BDA177",
+        "CAP-006-BDA177",
+        "CAP-007-80AE70",
+        "CAP-008-18AF04",
+        "CAP-009-556B2F",
+        "CAP-010-8ECC11",
+        "CAP-011-7A667F",
+        "CAP-012-A813AC",
+        "CAP-013-B3A471",
+        "CAP-014-C96D08",
+        "CAP-015-8FE351",
+        "CAP-016-CD0A23",
+        "CAP-017-908FDB",
+        "CAP-018-CFB199",
+        "CAP-019-06A21F",
+        "CAP-020-E75D35",
+        "CAP-021-064F2B",
+        "CAP-022-F29391",
+        "CAP-023-781330",
+        "CAP-024-CF5A43",
+        "CAP-025-6FD72C",
+        "CAP-026-8E0B67",
+        "CAP-027-BBBC17",
+        "CAP-028-A7BAF1",
+        "CAP-029-31D1B2",
+        "CAP-030-33FC27",
+        "CAP-031-0E92D9",
+        "CAP-032-3CDE67",
+        "CAP-033-745ACA",
+        "CAP-034-44F450",
+        "CAP-035-01F2C1",
+        "CAP-036-81B379",
+        "CAP-037-2B83A4",
+        "CAP-038-FC8BAC",
+        "CAP-039-725784",
+        "CAP-040-6096F7",
+        "CAP-041-B2E599",
+        "CAP-042-F3FD1B"
+      ]
+    },
+    {
+      "id": "ROLE-003-DEAE1A",
+      "name": "客户资料",
+      "capabilities": [
+        "CAP-001-0EFC2E",
+        "CAP-002-BA87C4",
+        "CAP-003-BDA177",
+        "CAP-004-BDA177",
+        "CAP-005-BDA177",
+        "CAP-006-BDA177",
+        "CAP-007-80AE70",
+        "CAP-008-18AF04",
+        "CAP-009-556B2F",
+        "CAP-010-8ECC11",
+        "CAP-011-7A667F",
+        "CAP-012-A813AC",
+        "CAP-013-B3A471",
+        "CAP-014-C96D08",
+        "CAP-015-8FE351",
+        "CAP-016-CD0A23",
+        "CAP-017-908FDB",
+        "CAP-018-CFB199",
+        "CAP-019-06A21F",
+        "CAP-020-E75D35",
+        "CAP-021-064F2B",
+        "CAP-022-F29391",
+        "CAP-023-781330",
+        "CAP-024-CF5A43",
+        "CAP-025-6FD72C",
+        "CAP-026-8E0B67",
+        "CAP-027-BBBC17",
+        "CAP-028-A7BAF1",
+        "CAP-029-31D1B2",
+        "CAP-030-33FC27",
+        "CAP-031-0E92D9",
+        "CAP-032-3CDE67",
+        "CAP-033-745ACA",
+        "CAP-034-44F450",
+        "CAP-035-01F2C1",
+        "CAP-036-81B379",
+        "CAP-037-2B83A4",
+        "CAP-038-FC8BAC",
+        "CAP-039-725784",
+        "CAP-040-6096F7",
+        "CAP-041-B2E599",
+        "CAP-042-F3FD1B"
+      ]
+    },
+    {
+      "id": "ROLE-004-247C9E",
+      "name": "用户角色",
+      "capabilities": [
+        "CAP-001-0EFC2E",
+        "CAP-002-BA87C4",
+        "CAP-003-BDA177",
+        "CAP-004-BDA177",
+        "CAP-005-BDA177",
+        "CAP-006-BDA177",
+        "CAP-007-80AE70",
+        "CAP-008-18AF04",
+        "CAP-009-556B2F",
+        "CAP-010-8ECC11",
+        "CAP-011-7A667F",
+        "CAP-012-A813AC",
+        "CAP-013-B3A471",
+        "CAP-014-C96D08",
+        "CAP-015-8FE351",
+        "CAP-016-CD0A23",
+        "CAP-017-908FDB",
+        "CAP-018-CFB199",
+        "CAP-019-06A21F",
+        "CAP-020-E75D35",
+        "CAP-021-064F2B",
+        "CAP-022-F29391",
+        "CAP-023-781330",
+        "CAP-024-CF5A43",
+        "CAP-025-6FD72C",
+        "CAP-026-8E0B67",
+        "CAP-027-BBBC17",
+        "CAP-028-A7BAF1",
+        "CAP-029-31D1B2",
+        "CAP-030-33FC27",
+        "CAP-031-0E92D9",
+        "CAP-032-3CDE67",
+        "CAP-033-745ACA",
+        "CAP-034-44F450",
+        "CAP-035-01F2C1",
+        "CAP-036-81B379",
+        "CAP-037-2B83A4",
+        "CAP-038-FC8BAC",
+        "CAP-039-725784",
+        "CAP-040-6096F7",
+        "CAP-041-B2E599",
+        "CAP-042-F3FD1B"
+      ]
+    },
+    {
+      "id": "ROLE-005-0B25BC",
+      "name": "至少支持以下角色",
+      "capabilities": [
+        "CAP-001-0EFC2E",
+        "CAP-002-BA87C4",
+        "CAP-003-BDA177",
+        "CAP-004-BDA177",
+        "CAP-005-BDA177",
+        "CAP-006-BDA177",
+        "CAP-007-80AE70",
+        "CAP-008-18AF04",
+        "CAP-009-556B2F",
+        "CAP-010-8ECC11",
+        "CAP-011-7A667F",
+        "CAP-012-A813AC",
+        "CAP-013-B3A471",
+        "CAP-014-C96D08",
+        "CAP-015-8FE351",
+        "CAP-016-CD0A23",
+        "CAP-017-908FDB",
+        "CAP-018-CFB199",
+        "CAP-019-06A21F",
+        "CAP-020-E75D35",
+        "CAP-021-064F2B",
+        "CAP-022-F29391",
+        "CAP-023-781330",
+        "CAP-024-CF5A43",
+        "CAP-025-6FD72C",
+        "CAP-026-8E0B67",
+        "CAP-027-BBBC17",
+        "CAP-028-A7BAF1",
+        "CAP-029-31D1B2",
+        "CAP-030-33FC27",
+        "CAP-031-0E92D9",
+        "CAP-032-3CDE67",
+        "CAP-033-745ACA",
+        "CAP-034-44F450",
+        "CAP-035-01F2C1",
+        "CAP-036-81B379",
+        "CAP-037-2B83A4",
+        "CAP-038-FC8BAC",
+        "CAP-039-725784",
+        "CAP-040-6096F7",
+        "CAP-041-B2E599",
+        "CAP-042-F3FD1B"
+      ]
+    },
+    {
+      "id": "ROLE-006-6FC2C5",
+      "name": "1. 客户",
+      "capabilities": [
+        "CAP-001-0EFC2E",
+        "CAP-002-BA87C4",
+        "CAP-003-BDA177",
+        "CAP-004-BDA177",
+        "CAP-005-BDA177",
+        "CAP-006-BDA177",
+        "CAP-007-80AE70",
+        "CAP-008-18AF04",
+        "CAP-009-556B2F",
+        "CAP-010-8ECC11",
+        "CAP-011-7A667F",
+        "CAP-012-A813AC",
+        "CAP-013-B3A471",
+        "CAP-014-C96D08",
+        "CAP-015-8FE351",
+        "CAP-016-CD0A23",
+        "CAP-017-908FDB",
+        "CAP-018-CFB199",
+        "CAP-019-06A21F",
+        "CAP-020-E75D35",
+        "CAP-021-064F2B",
+        "CAP-022-F29391",
+        "CAP-023-781330",
+        "CAP-024-CF5A43",
+        "CAP-025-6FD72C",
+        "CAP-026-8E0B67",
+        "CAP-027-BBBC17",
+        "CAP-028-A7BAF1",
+        "CAP-029-31D1B2",
+        "CAP-030-33FC27",
+        "CAP-031-0E92D9",
+        "CAP-032-3CDE67",
+        "CAP-033-745ACA",
+        "CAP-034-44F450",
+        "CAP-035-01F2C1",
+        "CAP-036-81B379",
+        "CAP-037-2B83A4",
+        "CAP-038-FC8BAC",
+        "CAP-039-725784",
+        "CAP-040-6096F7",
+        "CAP-041-B2E599",
+        "CAP-042-F3FD1B"
+      ]
+    },
+    {
+      "id": "ROLE-007-503639",
+      "name": "2. 运营员工",
+      "capabilities": [
+        "CAP-001-0EFC2E",
+        "CAP-002-BA87C4",
+        "CAP-003-BDA177",
+        "CAP-004-BDA177",
+        "CAP-005-BDA177",
+        "CAP-006-BDA177",
+        "CAP-007-80AE70",
+        "CAP-008-18AF04",
+        "CAP-009-556B2F",
+        "CAP-010-8ECC11",
+        "CAP-011-7A667F",
+        "CAP-012-A813AC",
+        "CAP-013-B3A471",
+        "CAP-014-C96D08",
+        "CAP-015-8FE351",
+        "CAP-016-CD0A23",
+        "CAP-017-908FDB",
+        "CAP-018-CFB199",
+        "CAP-019-06A21F",
+        "CAP-020-E75D35",
+        "CAP-021-064F2B",
+        "CAP-022-F29391",
+        "CAP-023-781330",
+        "CAP-024-CF5A43",
+        "CAP-025-6FD72C",
+        "CAP-026-8E0B67",
+        "CAP-027-BBBC17",
+        "CAP-028-A7BAF1",
+        "CAP-029-31D1B2",
+        "CAP-030-33FC27",
+        "CAP-031-0E92D9",
+        "CAP-032-3CDE67",
+        "CAP-033-745ACA",
+        "CAP-034-44F450",
+        "CAP-035-01F2C1",
+        "CAP-036-81B379",
+        "CAP-037-2B83A4",
+        "CAP-038-FC8BAC",
+        "CAP-039-725784",
+        "CAP-040-6096F7",
+        "CAP-041-B2E599",
+        "CAP-042-F3FD1B"
+      ]
+    },
+    {
+      "id": "ROLE-008-193643",
+      "name": "审核客户租赁申请",
+      "capabilities": [
+        "CAP-001-0EFC2E",
+        "CAP-002-BA87C4",
+        "CAP-003-BDA177",
+        "CAP-004-BDA177",
+        "CAP-005-BDA177",
+        "CAP-006-BDA177",
+        "CAP-007-80AE70",
+        "CAP-008-18AF04",
+        "CAP-009-556B2F",
+        "CAP-010-8ECC11",
+        "CAP-011-7A667F",
+        "CAP-012-A813AC",
+        "CAP-013-B3A471",
+        "CAP-014-C96D08",
+        "CAP-015-8FE351",
+        "CAP-016-CD0A23",
+        "CAP-017-908FDB",
+        "CAP-018-CFB199",
+        "CAP-019-06A21F",
+        "CAP-020-E75D35",
+        "CAP-021-064F2B",
+        "CAP-022-F29391",
+        "CAP-023-781330",
+        "CAP-024-CF5A43",
+        "CAP-025-6FD72C",
+        "CAP-026-8E0B67",
+        "CAP-027-BBBC17",
+        "CAP-028-A7BAF1",
+        "CAP-029-31D1B2",
+        "CAP-030-33FC27",
+        "CAP-031-0E92D9",
+        "CAP-032-3CDE67",
+        "CAP-033-745ACA",
+        "CAP-034-44F450",
+        "CAP-035-01F2C1",
+        "CAP-036-81B379",
+        "CAP-037-2B83A4",
+        "CAP-038-FC8BAC",
+        "CAP-039-725784",
+        "CAP-040-6096F7",
+        "CAP-041-B2E599",
+        "CAP-042-F3FD1B"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "path": "/overview",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-002",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-003",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-004",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-005",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-006",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-007",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-008",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-009",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-010",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-011",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-012",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-013",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-014",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-015",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-016",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-017",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-018",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-019",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-020",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-021",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-022",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-023",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-024",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-025",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-026",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-027",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/7_ui_ux_requirements",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/desired_visual_direction",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/avoid",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/8_navigation",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/example_customer_navigation",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/example_operations_navigation",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/9_search_filter_ux",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-035",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-036",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/page-037",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/10_demo_data",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/examples_of_equipment",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/at_least_include_examples_of",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/11_demo_non_production_policy",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    },
+    {
+      "path": "/do_not_implement",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-8B5397"
+      ]
+    }
+  ],
+  "supportingEntities": [
+    {
+      "entityId": "ENT-001-0EFC2E",
+      "name": "Overview",
+      "fields": [
+        {
+          "fieldId": "DET-001-3944D2",
+          "name": "系统名称",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-004-D666DD",
+          "name": "工程设备租赁与运维管理系统",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-007-1CD1A8",
+          "name": "产品定位",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-011-4DBC58",
+          "name": "设备租赁管理系统。",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的"
+        ],
+        "initialState": "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的",
+        "terminalStates": [
+          "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-0EFC2E"
+        ],
+        "sourceRequirementRefs": [
+          "DET-001-3944D2",
+          "DET-002-6BF709",
+          "DET-004-D666DD",
+          "DET-006-6BF709",
+          "DET-007-1CD1A8",
+          "DET-008-6BF709",
+          "DET-010-8B5397",
+          "DET-011-4DBC58"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-002-BA87C4",
+      "name": "Entity002",
+      "fields": [
+        {
+          "fieldId": "DET-015-FCFE2F",
+          "name": "工程设备库存",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-017-F04F71",
+          "name": "客户租赁申请",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-018-904CF7",
+          "name": "租赁订单",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-020-F35821",
+          "name": "设备维修与保养",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-021-AD722F",
+          "name": "客户资料",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-022-6BB0DB",
+          "name": "运营概览",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-023-4A4D8B",
+          "name": "通知与公告",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-030-247C9E",
+          "name": "用户角色",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "设备状态"
+        ],
+        "initialState": "设备状态",
+        "terminalStates": [
+          "设备状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-BA87C4"
+        ],
+        "sourceRequirementRefs": [
+          "DET-015-FCFE2F",
+          "DET-016-CBF667",
+          "DET-017-F04F71",
+          "DET-018-904CF7",
+          "DET-019-88316A",
+          "DET-020-F35821",
+          "DET-021-AD722F",
+          "DET-022-6BB0DB",
+          "DET-023-4A4D8B",
+          "DET-025-E3B2E7",
+          "DET-027-B1AAAF",
+          "DET-029-6BF709",
+          "DET-030-247C9E",
+          "DET-031-6BF709"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-003-BDA177",
+      "name": "Entity003",
+      "fields": [
+        {
+          "fieldId": "DET-039-EB9C57",
+          "name": "浏览可租设备",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-005-BDA177"
+        ],
+        "sourceRequirementRefs": [
+          "DET-039-EB9C57",
+          "DET-040-74F1D6",
+          "DET-041-796B41",
+          "DET-042-7DB9CA",
+          "DET-043-76F741",
+          "DET-044-64E21C",
+          "DET-045-A12EF2",
+          "DET-046-F78C2D",
+          "DET-047-69775F",
+          "DET-048-ED1B32"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-004-BDA177",
+      "name": "Entity004",
+      "fields": [
+        {
+          "fieldId": "DET-056-875379",
+          "name": "编辑设备",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "更新设备状态"
+        ],
+        "initialState": "更新设备状态",
+        "terminalStates": [
+          "更新设备状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-007-BDA177"
+        ],
+        "sourceRequirementRefs": [
+          "DET-054-35289D",
+          "DET-055-51FF3D",
+          "DET-056-875379",
+          "DET-057-8C321A",
+          "DET-058-C9B53B",
+          "DET-059-7F2377",
+          "DET-060-D148AD",
+          "DET-061-4AD3E0",
+          "DET-062-653366",
+          "DET-063-24FF44"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-005-BDA177",
+      "name": "Entity005",
+      "fields": [
+        {
+          "fieldId": "DET-069-B00D6E",
+          "name": "访问运营仪表盘",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-075-17F2C5",
+          "name": "管理运营员工可见的公告",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-076-8F1F6D",
+          "name": "可以访问运营员工主要功能",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-009-BDA177"
+        ],
+        "sourceRequirementRefs": [
+          "DET-069-B00D6E",
+          "DET-070-5B5556",
+          "DET-071-91E13F",
+          "DET-072-B0B4DD",
+          "DET-073-2BCE34",
+          "DET-074-5CC4AF",
+          "DET-075-17F2C5",
+          "DET-076-8F1F6D"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-006-BDA177",
+      "name": "Entity006",
+      "fields": [
+        {
+          "fieldId": "DET-082-D757A4",
+          "name": "用户管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-083-D7801F",
+          "name": "角色管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-084-5591E1",
+          "name": "系统公告管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-085-B8C721",
+          "name": "系统基础数据管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-089-9ED3B1",
+          "name": "核心业务模块",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-092-70C0E2",
+          "name": "A. 设备管理",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-011-BDA177"
+        ],
+        "sourceRequirementRefs": [
+          "DET-082-D757A4",
+          "DET-083-D7801F",
+          "DET-084-5591E1",
+          "DET-085-B8C721",
+          "DET-086-4609CB",
+          "DET-088-6BF709",
+          "DET-089-9ED3B1",
+          "DET-090-6BF709",
+          "DET-092-70C0E2"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-007-80AE70",
+      "name": "Entity007",
+      "fields": [
+        {
+          "fieldId": "DET-096-D74D2A",
+          "name": "设备编号",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-097-C4E8AB",
+          "name": "设备名称",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-098-C6835D",
+          "name": "设备类别",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-099-4CA201",
+          "name": "品牌",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-100-6ED757",
+          "name": "型号",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-101-5449D2",
+          "name": "简短描述",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-102-6D42A5",
+          "name": "日租参考价",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-104-808695",
+          "name": "所在位置",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-105-F185E7",
+          "name": "图片",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-106-F27B51",
+          "name": "最近保养日期",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-107-575223",
+          "name": "下次建议保养日期",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "当前状态"
+        ],
+        "initialState": "当前状态",
+        "terminalStates": [
+          "当前状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-012-80AE70"
+        ],
+        "sourceRequirementRefs": [
+          "DET-096-D74D2A",
+          "DET-097-C4E8AB",
+          "DET-098-C6835D",
+          "DET-099-4CA201",
+          "DET-100-6ED757",
+          "DET-101-5449D2",
+          "DET-102-6D42A5",
+          "DET-103-F782CF",
+          "DET-104-808695",
+          "DET-105-F185E7",
+          "DET-106-F27B51",
+          "DET-107-575223"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-008-18AF04",
+      "name": "Entity008",
+      "fields": [
+        {
+          "fieldId": "DET-111-8581B4",
+          "name": "可租",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-115-D1E187",
+          "name": "停用",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "已预留",
+          "租赁中",
+          "维修中"
+        ],
+        "initialState": "已预留",
+        "terminalStates": [
+          "维修中"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-013-18AF04"
+        ],
+        "sourceRequirementRefs": [
+          "DET-111-8581B4",
+          "DET-112-ED0C31",
+          "DET-113-3A1EFA",
+          "DET-114-9BA3B2",
+          "DET-115-D1E187"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-009-556B2F",
+      "name": "Entity009",
+      "fields": [
+        {
+          "fieldId": "DET-119-F29EF9",
+          "name": "小型挖掘机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-120-3ADC1C",
+          "name": "装载机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-121-EADF7E",
+          "name": "压路机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-122-2CAC18",
+          "name": "发电机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-123-89171D",
+          "name": "高空作业平台",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-124-1B9ECC",
+          "name": "混凝土设备",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-125-1AE071",
+          "name": "其他",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-128-3F82A0",
+          "name": "B. 租赁申请",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-014-556B2F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-119-F29EF9",
+          "DET-120-3ADC1C",
+          "DET-121-EADF7E",
+          "DET-122-2CAC18",
+          "DET-123-89171D",
+          "DET-124-1B9ECC",
+          "DET-125-1AE071",
+          "DET-127-6BF709",
+          "DET-128-3F82A0",
+          "DET-129-6BF709"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-010-8ECC11",
+      "name": "Entity010",
+      "fields": [
+        {
+          "fieldId": "DET-133-DC0D60",
+          "name": "选择设备",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-134-851A46",
+          "name": "选择计划开始日期",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-135-B4C118",
+          "name": "选择计划结束日期",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-136-6DA252",
+          "name": "填写项目名称",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-137-3B414F",
+          "name": "填写施工地点",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-138-ABF7BC",
+          "name": "填写备注",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-015-8ECC11"
+        ],
+        "sourceRequirementRefs": [
+          "DET-133-DC0D60",
+          "DET-134-851A46",
+          "DET-135-B4C118",
+          "DET-136-6DA252",
+          "DET-137-3B414F",
+          "DET-138-ABF7BC",
+          "DET-139-7DB9CA"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-011-7A667F",
+      "name": "Entity011",
+      "fields": [
+        {
+          "fieldId": "DET-143-02003D",
+          "name": "申请编号",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-144-70140E",
+          "name": "客户",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-145-DC44A1",
+          "name": "设备",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-146-D66C94",
+          "name": "租赁日期范围",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-147-AC231F",
+          "name": "项目",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "当前申请状态"
+        ],
+        "initialState": "当前申请状态",
+        "terminalStates": [
+          "当前申请状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-016-7A667F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-143-02003D",
+          "DET-144-70140E",
+          "DET-145-DC44A1",
+          "DET-146-D66C94",
+          "DET-147-AC231F",
+          "DET-148-54507F"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-012-A813AC",
+      "name": "Entity012",
+      "fields": [
+        {
+          "fieldId": "DET-157-CB56D7",
+          "name": "不要求实现复杂真实库存锁。",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-159-ED8835",
+          "name": "但系统应使用合理 demo 逻辑避免明显冲突。",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-162-0012FF",
+          "name": "C. 租赁订单",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-017-A813AC"
+        ],
+        "sourceRequirementRefs": [
+          "DET-152-1F31F0",
+          "DET-153-4CAFFE",
+          "DET-154-20AAD4",
+          "DET-155-6C7462",
+          "DET-157-CB56D7",
+          "DET-159-ED8835",
+          "DET-161-6BF709",
+          "DET-162-0012FF",
+          "DET-163-6BF709",
+          "DET-165-17B224"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-013-B3A471",
+      "name": "Entity013",
+      "fields": [
+        {
+          "fieldId": "DET-169-DAA893",
+          "name": "订单号",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-170-70140E",
+          "name": "客户",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-171-DC44A1",
+          "name": "设备",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-172-82F436",
+          "name": "开始日期",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-175-6D42A5",
+          "name": "日租参考价",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-176-8445AD",
+          "name": "预计费用",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-177-825497",
+          "name": "押金展示值",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "当前状态"
+        ],
+        "initialState": "当前状态",
+        "terminalStates": [
+          "当前状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-018-B3A471"
+        ],
+        "sourceRequirementRefs": [
+          "DET-169-DAA893",
+          "DET-170-70140E",
+          "DET-171-DC44A1",
+          "DET-172-82F436",
+          "DET-173-E4B217",
+          "DET-174-5A14C2",
+          "DET-175-6D42A5",
+          "DET-176-8445AD",
+          "DET-177-825497",
+          "DET-178-F782CF"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-014-C96D08",
+      "name": "Entity014",
+      "fields": [
+        {
+          "fieldId": "DET-189-AD5E0A",
+          "name": "费用与押金均为 demo 展示逻辑。",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "待取设备",
+          "租赁中",
+          "已逾期"
+        ],
+        "initialState": "待取设备",
+        "terminalStates": [
+          "已逾期"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-019-C96D08"
+        ],
+        "sourceRequirementRefs": [
+          "DET-182-0C2DD8",
+          "DET-183-3A1EFA",
+          "DET-184-E446FB",
+          "DET-185-AF3322",
+          "DET-186-6C7462",
+          "DET-187-FECDB8",
+          "DET-189-AD5E0A",
+          "DET-191-131320",
+          "DET-193-6BF709",
+          "DET-194-C737E7",
+          "DET-195-6BF709",
+          "DET-197-5281D9"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-015-8FE351",
+      "name": "Entity015",
+      "fields": [
+        {
+          "fieldId": "DET-203-C7726F",
+          "name": "填写设备状况备注",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-020-8FE351"
+        ],
+        "sourceRequirementRefs": [
+          "DET-201-D7CF7B",
+          "DET-202-AED4D6",
+          "DET-203-C7726F",
+          "DET-204-0E5FC9"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-016-CD0A23",
+      "name": "Entity016",
+      "fields": [
+        {
+          "fieldId": "DET-212-DE385D",
+          "name": "E. 维修与保养",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "设备状态相应更新"
+        ],
+        "initialState": "设备状态相应更新",
+        "terminalStates": [
+          "设备状态相应更新"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-021-CD0A23"
+        ],
+        "sourceRequirementRefs": [
+          "DET-208-E08E9F",
+          "DET-209-80F1B7",
+          "DET-211-6BF709",
+          "DET-212-DE385D",
+          "DET-213-6BF709"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-017-908FDB",
+      "name": "Entity017",
+      "fields": [
+        {
+          "fieldId": "DET-217-F795E6",
+          "name": "记录编号",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-218-DC44A1",
+          "name": "设备",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-219-4B73F5",
+          "name": "类型",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-220-8FB0F3",
+          "name": "问题描述",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-221-EA9CD6",
+          "name": "处理说明",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-222-82F436",
+          "name": "开始日期",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-225-21AF47",
+          "name": "负责人",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "状态"
+        ],
+        "initialState": "状态",
+        "terminalStates": [
+          "状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-022-908FDB"
+        ],
+        "sourceRequirementRefs": [
+          "DET-217-F795E6",
+          "DET-218-DC44A1",
+          "DET-219-4B73F5",
+          "DET-220-8FB0F3",
+          "DET-221-EA9CD6",
+          "DET-222-82F436",
+          "DET-223-55AE84",
+          "DET-224-5DA325",
+          "DET-225-21AF47"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-018-CFB199",
+      "name": "Entity018",
+      "fields": [
+        {
+          "fieldId": "DET-229-9A7AEB",
+          "name": "故障维修",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-230-30909D",
+          "name": "定期保养",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-231-C63F7F",
+          "name": "安全检查",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-232-01777C",
+          "name": "清洁整备",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-023-CFB199"
+        ],
+        "sourceRequirementRefs": [
+          "DET-229-9A7AEB",
+          "DET-230-30909D",
+          "DET-231-C63F7F",
+          "DET-232-01777C"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-019-06A21F",
+      "name": "Entity019",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "待处理",
+          "处理中"
+        ],
+        "initialState": "待处理",
+        "terminalStates": [
+          "处理中"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-024-06A21F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-236-59264E",
+          "DET-237-BDDC40",
+          "DET-238-AF3322"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-020-E75D35",
+      "name": "Entity020",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "设备状态 = 维修中"
+        ],
+        "initialState": "设备状态 = 维修中",
+        "terminalStates": [
+          "设备状态 = 维修中"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-025-E75D35"
+        ],
+        "sourceRequirementRefs": [
+          "DET-242-2ECEE8"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-021-064F2B",
+      "name": "Entity021",
+      "fields": [
+        {
+          "fieldId": "DET-246-A5CEFE",
+          "name": "可租",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-249-BA4B0C",
+          "name": "F. 客户管理",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-026-064F2B"
+        ],
+        "sourceRequirementRefs": [
+          "DET-246-A5CEFE",
+          "DET-248-6BF709",
+          "DET-249-BA4B0C",
+          "DET-250-6BF709"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-022-F29391",
+      "name": "Entity022",
+      "fields": [
+        {
+          "fieldId": "DET-254-3198F1",
+          "name": "客户姓名",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-255-8E77B8",
+          "name": "联系方式",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-256-FF77F4",
+          "name": "当前租赁数量",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-257-F52AEA",
+          "name": "历史订单数量",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-258-C054A6",
+          "name": "是否存在逾期订单",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-027-F29391"
+        ],
+        "sourceRequirementRefs": [
+          "DET-254-3198F1",
+          "DET-255-8E77B8",
+          "DET-256-FF77F4",
+          "DET-257-F52AEA",
+          "DET-258-C054A6"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-023-781330",
+      "name": "Entity023",
+      "fields": [
+        {
+          "fieldId": "DET-262-2221A8",
+          "name": "基本资料",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-263-37C9BE",
+          "name": "当前订单",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-264-72848F",
+          "name": "历史订单",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-267-13D516",
+          "name": "G. 仪表盘",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-028-781330"
+        ],
+        "sourceRequirementRefs": [
+          "DET-262-2221A8",
+          "DET-263-37C9BE",
+          "DET-264-72848F",
+          "DET-266-6BF709",
+          "DET-267-13D516",
+          "DET-268-6BF709"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-024-CF5A43",
+      "name": "Entity024",
+      "fields": [
+        {
+          "fieldId": "DET-272-97E15B",
+          "name": "设备总数",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-273-03A671",
+          "name": "可租设备数",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-276-6F5E6A",
+          "name": "当前活跃订单数",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-277-91DEEB",
+          "name": "逾期订单数",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "租赁中设备数",
+          "维修中设备数"
+        ],
+        "initialState": "租赁中设备数",
+        "terminalStates": [
+          "维修中设备数"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-029-CF5A43"
+        ],
+        "sourceRequirementRefs": [
+          "DET-272-97E15B",
+          "DET-273-03A671",
+          "DET-274-069AF2",
+          "DET-275-E9E640",
+          "DET-276-6F5E6A",
+          "DET-277-91DEEB",
+          "DET-278-044569"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-025-6FD72C",
+      "name": "Entity025",
+      "fields": [
+        {
+          "fieldId": "DET-283-D0C65E",
+          "name": "最近租赁订单",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-284-DAB5DD",
+          "name": "热门设备类别",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-285-63D744",
+          "name": "近期维修记录",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-290-87E8DC",
+          "name": "H. 通知与公告",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "设备状态分布"
+        ],
+        "initialState": "设备状态分布",
+        "terminalStates": [
+          "设备状态分布"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-030-6FD72C"
+        ],
+        "sourceRequirementRefs": [
+          "DET-282-D1980C",
+          "DET-283-D0C65E",
+          "DET-284-DAB5DD",
+          "DET-285-63D744",
+          "DET-287-C14768",
+          "DET-289-6BF709",
+          "DET-290-87E8DC",
+          "DET-291-6BF709"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-026-8E0B67",
+      "name": "Entity026",
+      "fields": [
+        {
+          "fieldId": "DET-295-1F0F92",
+          "name": "系统公告列表",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-296-D72354",
+          "name": "客户通知列表",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-297-8D44F8",
+          "name": "运营侧公告管理",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-031-8E0B67"
+        ],
+        "sourceRequirementRefs": [
+          "DET-295-1F0F92",
+          "DET-296-D72354",
+          "DET-297-8D44F8"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-027-BBBC17",
+      "name": "Entity027",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-032-BBBC17"
+        ],
+        "sourceRequirementRefs": [
+          "DET-301-002092",
+          "DET-302-40486C",
+          "DET-303-B7F979",
+          "DET-304-27F440",
+          "DET-306-6BF709"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-028-A7BAF1",
+      "name": "7_UI_UX_REQUIREMENTS",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-033-A7BAF1"
+        ],
+        "sourceRequirementRefs": [
+          "DET-308-6BF709",
+          "DET-310-EB9BDB"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-029-31D1B2",
+      "name": "Desired_visual_direction",
+      "fields": [
+        {
+          "fieldId": "DET-314-8D25A5",
+          "name": "modern business SaaS",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-315-BF798F",
+          "name": "clean",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-316-F85DDA",
+          "name": "clear hierarchy",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-317-72C4C1",
+          "name": "professional",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-318-A79672",
+          "name": "not overly decorative",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-321-374C35",
+          "name": "responsive layouts",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "cards + tables + status tags"
+        ],
+        "initialState": "cards + tables + status tags",
+        "terminalStates": [
+          "cards + tables + status tags"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-034-31D1B2"
+        ],
+        "sourceRequirementRefs": [
+          "DET-314-8D25A5",
+          "DET-315-BF798F",
+          "DET-316-F85DDA",
+          "DET-317-72C4C1",
+          "DET-318-A79672",
+          "DET-319-50FC1A",
+          "DET-320-F060D9",
+          "DET-321-374C35"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-030-33FC27",
+      "name": "Avoid",
+      "fields": [
+        {
+          "fieldId": "DET-326-9E3284",
+          "name": "giant empty pages",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-327-B316BC",
+          "name": "excessive gradient",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-329-AF18FB",
+          "name": "repeated identical page structure everywhere",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-330-39EEC5",
+          "name": "meaningless hero imagery",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-333-36F0F4",
+          "name": "Use real UI hierarchy.",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-035-33FC27"
+        ],
+        "sourceRequirementRefs": [
+          "DET-325-010A52",
+          "DET-326-9E3284",
+          "DET-327-B316BC",
+          "DET-328-B90D04",
+          "DET-329-AF18FB",
+          "DET-330-39EEC5",
+          "DET-331-9A6E1F",
+          "DET-333-36F0F4",
+          "DET-335-6BF709"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-031-0E92D9",
+      "name": "8_NAVIGATION",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-036-0E92D9"
+        ],
+        "sourceRequirementRefs": [
+          "DET-337-6BF709",
+          "DET-339-B9A196"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-032-3CDE67",
+      "name": "Example_customer_navigation",
+      "fields": [
+        {
+          "fieldId": "DET-343-5ECEA7",
+          "name": "首页",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-345-930BEC",
+          "name": "我的租赁",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-346-19F114",
+          "name": "通知",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "设备中心",
+          "个人中心"
+        ],
+        "initialState": "设备中心",
+        "terminalStates": [
+          "个人中心"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-037-3CDE67"
+        ],
+        "sourceRequirementRefs": [
+          "DET-343-5ECEA7",
+          "DET-344-47FE3E",
+          "DET-345-930BEC",
+          "DET-346-19F114",
+          "DET-347-9A9655"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-033-745ACA",
+      "name": "Example_operations_navigation",
+      "fields": [
+        {
+          "fieldId": "DET-351-6BB0DB",
+          "name": "运营概览",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-352-106786",
+          "name": "设备管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-353-62D371",
+          "name": "租赁申请",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-354-904CF7",
+          "name": "租赁订单",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-356-9D94D6",
+          "name": "维修保养",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-357-EC8A99",
+          "name": "客户管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-358-206625",
+          "name": "公告",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-362-D757A4",
+          "name": "用户管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-363-D7801F",
+          "name": "角色管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-364-32823B",
+          "name": "基础配置",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-038-745ACA"
+        ],
+        "sourceRequirementRefs": [
+          "DET-351-6BB0DB",
+          "DET-352-106786",
+          "DET-353-62D371",
+          "DET-354-904CF7",
+          "DET-355-CD637A",
+          "DET-356-9D94D6",
+          "DET-357-EC8A99",
+          "DET-358-206625",
+          "DET-360-520765",
+          "DET-362-D757A4",
+          "DET-363-D7801F",
+          "DET-364-32823B",
+          "DET-366-25D776",
+          "DET-368-6BF709"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-034-44F450",
+      "name": "9_SEARCH_FILTER_UX",
+      "fields": [
+        {
+          "fieldId": "DET-374-C70D1B",
+          "name": "设备列表",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-376-1FA47F",
+          "name": "租赁申请",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-378-36E3CD",
+          "name": "租赁订单",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-380-026E26",
+          "name": "维修记录",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-039-44F450"
+        ],
+        "sourceRequirementRefs": [
+          "DET-370-6BF709",
+          "DET-372-006F3C",
+          "DET-374-C70D1B",
+          "DET-376-1FA47F",
+          "DET-378-36E3CD",
+          "DET-380-026E26",
+          "DET-382-28144B"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-035-01F2C1",
+      "name": "Entity035",
+      "fields": [
+        {
+          "fieldId": "DET-387-5CE21D",
+          "name": "关键字",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-388-9C170C",
+          "name": "类别",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "状态"
+        ],
+        "initialState": "状态",
+        "terminalStates": [
+          "状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-041-01F2C1"
+        ],
+        "sourceRequirementRefs": [
+          "DET-387-5CE21D",
+          "DET-388-9C170C",
+          "DET-389-5DA325"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-036-81B379",
+      "name": "Entity036",
+      "fields": [
+        {
+          "fieldId": "DET-393-70140E",
+          "name": "客户",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-394-C1D6E5",
+          "name": "日期",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "状态"
+        ],
+        "initialState": "状态",
+        "terminalStates": [
+          "状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-042-81B379"
+        ],
+        "sourceRequirementRefs": [
+          "DET-392-5DA325",
+          "DET-393-70140E",
+          "DET-394-C1D6E5"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-037-2B83A4",
+      "name": "Entity037",
+      "fields": [
+        {
+          "fieldId": "DET-398-4B73F5",
+          "name": "类型",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-399-DC44A1",
+          "name": "设备",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "状态"
+        ],
+        "initialState": "状态",
+        "terminalStates": [
+          "状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-043-2B83A4"
+        ],
+        "sourceRequirementRefs": [
+          "DET-397-5DA325",
+          "DET-398-4B73F5",
+          "DET-399-DC44A1",
+          "DET-401-1CEEAC"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-038-FC8BAC",
+      "name": "10_DEMO_DATA",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-044-FC8BAC"
+        ],
+        "sourceRequirementRefs": [
+          "DET-403-1CEEAC",
+          "DET-405-8E160E",
+          "DET-407-6026B6"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-039-725784",
+      "name": "Examples_of_equipment",
+      "fields": [
+        {
+          "fieldId": "DET-411-80FD81",
+          "name": "三一 SY35U 小型挖掘机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-412-25C6D3",
+          "name": "徐工 3 吨装载机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-413-18CDEB",
+          "name": "柳工双钢轮压路机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-414-C512C1",
+          "name": "30kW 静音柴油发电机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-415-2EF086",
+          "name": "12 米剪叉式高空作业平台",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-045-725784"
+        ],
+        "sourceRequirementRefs": [
+          "DET-411-80FD81",
+          "DET-412-25C6D3",
+          "DET-413-18CDEB",
+          "DET-414-C512C1",
+          "DET-415-2EF086",
+          "DET-417-1A9A5A",
+          "DET-419-57DD9D"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-040-6096F7",
+      "name": "At_least_include_examples_of",
+      "fields": [
+        {
+          "fieldId": "DET-423-29D84F",
+          "name": "可租设备",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-427-7D9748",
+          "name": "活跃租赁",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-429-037970",
+          "name": "逾期订单",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "租赁中设备",
+          "维修中设备",
+          "待处理维修"
+        ],
+        "initialState": "租赁中设备",
+        "terminalStates": [
+          "待处理维修"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-046-6096F7"
+        ],
+        "sourceRequirementRefs": [
+          "DET-423-29D84F",
+          "DET-424-219E20",
+          "DET-425-28CB47",
+          "DET-426-A21BC7",
+          "DET-427-7D9748",
+          "DET-428-B6F6D7",
+          "DET-429-037970",
+          "DET-430-1BADB2",
+          "DET-431-C48EE0",
+          "DET-433-1CEEAC"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-041-B2E599",
+      "name": "11_DEMO_NON_PRODUCTION_POLICY",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-047-B2E599"
+        ],
+        "sourceRequirementRefs": [
+          "DET-435-1CEEAC",
+          "DET-437-19E8A8"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-042-F3FD1B",
+      "name": "Do_NOT_implement",
+      "fields": [
+        {
+          "fieldId": "DET-441-586EAB",
+          "name": "real payment gateway",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-442-1C0243",
+          "name": "real deposit charging",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-443-4B5C9F",
+          "name": "real financial settlement",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-444-06E2DC",
+          "name": "real SMS billing",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-445-0885BC",
+          "name": "production identity verification",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-048-F3FD1B"
+        ],
+        "sourceRequirementRefs": [
+          "DET-441-586EAB",
+          "DET-442-1C0243",
+          "DET-443-4B5C9F",
+          "DET-444-06E2DC",
+          "DET-445-0885BC",
+          "DET-447-714476",
+          "DET-449-1CEEAC"
+        ]
+      }
+    }
+  ],
+  "domainExtensions": [
+    {
+      "id": "ENT-001-0EFC2E",
+      "name": "Overview",
+      "fields": [
+        {
+          "fieldId": "DET-001-3944D2",
+          "name": "系统名称",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-004-D666DD",
+          "name": "工程设备租赁与运维管理系统",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-007-1CD1A8",
+          "name": "产品定位",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-011-4DBC58",
+          "name": "设备租赁管理系统。",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的"
+        ],
+        "initialState": "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的",
+        "terminalStates": [
+          "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-0EFC2E"
+        ],
+        "sourceRequirementRefs": [
+          "DET-001-3944D2",
+          "DET-002-6BF709",
+          "DET-004-D666DD",
+          "DET-006-6BF709",
+          "DET-007-1CD1A8",
+          "DET-008-6BF709",
+          "DET-010-8B5397",
+          "DET-011-4DBC58"
+        ]
+      }
+    },
+    {
+      "id": "ENT-002-BA87C4",
+      "name": "Entity002",
+      "fields": [
+        {
+          "fieldId": "DET-015-FCFE2F",
+          "name": "工程设备库存",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-017-F04F71",
+          "name": "客户租赁申请",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-018-904CF7",
+          "name": "租赁订单",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-020-F35821",
+          "name": "设备维修与保养",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-021-AD722F",
+          "name": "客户资料",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-022-6BB0DB",
+          "name": "运营概览",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-023-4A4D8B",
+          "name": "通知与公告",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-030-247C9E",
+          "name": "用户角色",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "设备状态"
+        ],
+        "initialState": "设备状态",
+        "terminalStates": [
+          "设备状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-BA87C4"
+        ],
+        "sourceRequirementRefs": [
+          "DET-015-FCFE2F",
+          "DET-016-CBF667",
+          "DET-017-F04F71",
+          "DET-018-904CF7",
+          "DET-019-88316A",
+          "DET-020-F35821",
+          "DET-021-AD722F",
+          "DET-022-6BB0DB",
+          "DET-023-4A4D8B",
+          "DET-025-E3B2E7",
+          "DET-027-B1AAAF",
+          "DET-029-6BF709",
+          "DET-030-247C9E",
+          "DET-031-6BF709"
+        ]
+      }
+    },
+    {
+      "id": "ENT-003-BDA177",
+      "name": "Entity003",
+      "fields": [
+        {
+          "fieldId": "DET-039-EB9C57",
+          "name": "浏览可租设备",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-005-BDA177"
+        ],
+        "sourceRequirementRefs": [
+          "DET-039-EB9C57",
+          "DET-040-74F1D6",
+          "DET-041-796B41",
+          "DET-042-7DB9CA",
+          "DET-043-76F741",
+          "DET-044-64E21C",
+          "DET-045-A12EF2",
+          "DET-046-F78C2D",
+          "DET-047-69775F",
+          "DET-048-ED1B32"
+        ]
+      }
+    },
+    {
+      "id": "ENT-004-BDA177",
+      "name": "Entity004",
+      "fields": [
+        {
+          "fieldId": "DET-056-875379",
+          "name": "编辑设备",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "更新设备状态"
+        ],
+        "initialState": "更新设备状态",
+        "terminalStates": [
+          "更新设备状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-007-BDA177"
+        ],
+        "sourceRequirementRefs": [
+          "DET-054-35289D",
+          "DET-055-51FF3D",
+          "DET-056-875379",
+          "DET-057-8C321A",
+          "DET-058-C9B53B",
+          "DET-059-7F2377",
+          "DET-060-D148AD",
+          "DET-061-4AD3E0",
+          "DET-062-653366",
+          "DET-063-24FF44"
+        ]
+      }
+    },
+    {
+      "id": "ENT-005-BDA177",
+      "name": "Entity005",
+      "fields": [
+        {
+          "fieldId": "DET-069-B00D6E",
+          "name": "访问运营仪表盘",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-075-17F2C5",
+          "name": "管理运营员工可见的公告",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-076-8F1F6D",
+          "name": "可以访问运营员工主要功能",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-009-BDA177"
+        ],
+        "sourceRequirementRefs": [
+          "DET-069-B00D6E",
+          "DET-070-5B5556",
+          "DET-071-91E13F",
+          "DET-072-B0B4DD",
+          "DET-073-2BCE34",
+          "DET-074-5CC4AF",
+          "DET-075-17F2C5",
+          "DET-076-8F1F6D"
+        ]
+      }
+    },
+    {
+      "id": "ENT-006-BDA177",
+      "name": "Entity006",
+      "fields": [
+        {
+          "fieldId": "DET-082-D757A4",
+          "name": "用户管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-083-D7801F",
+          "name": "角色管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-084-5591E1",
+          "name": "系统公告管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-085-B8C721",
+          "name": "系统基础数据管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-089-9ED3B1",
+          "name": "核心业务模块",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-092-70C0E2",
+          "name": "A. 设备管理",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-011-BDA177"
+        ],
+        "sourceRequirementRefs": [
+          "DET-082-D757A4",
+          "DET-083-D7801F",
+          "DET-084-5591E1",
+          "DET-085-B8C721",
+          "DET-086-4609CB",
+          "DET-088-6BF709",
+          "DET-089-9ED3B1",
+          "DET-090-6BF709",
+          "DET-092-70C0E2"
+        ]
+      }
+    },
+    {
+      "id": "ENT-007-80AE70",
+      "name": "Entity007",
+      "fields": [
+        {
+          "fieldId": "DET-096-D74D2A",
+          "name": "设备编号",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-097-C4E8AB",
+          "name": "设备名称",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-098-C6835D",
+          "name": "设备类别",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-099-4CA201",
+          "name": "品牌",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-100-6ED757",
+          "name": "型号",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-101-5449D2",
+          "name": "简短描述",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-102-6D42A5",
+          "name": "日租参考价",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-104-808695",
+          "name": "所在位置",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-105-F185E7",
+          "name": "图片",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-106-F27B51",
+          "name": "最近保养日期",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-107-575223",
+          "name": "下次建议保养日期",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "当前状态"
+        ],
+        "initialState": "当前状态",
+        "terminalStates": [
+          "当前状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-012-80AE70"
+        ],
+        "sourceRequirementRefs": [
+          "DET-096-D74D2A",
+          "DET-097-C4E8AB",
+          "DET-098-C6835D",
+          "DET-099-4CA201",
+          "DET-100-6ED757",
+          "DET-101-5449D2",
+          "DET-102-6D42A5",
+          "DET-103-F782CF",
+          "DET-104-808695",
+          "DET-105-F185E7",
+          "DET-106-F27B51",
+          "DET-107-575223"
+        ]
+      }
+    },
+    {
+      "id": "ENT-008-18AF04",
+      "name": "Entity008",
+      "fields": [
+        {
+          "fieldId": "DET-111-8581B4",
+          "name": "可租",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-115-D1E187",
+          "name": "停用",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "已预留",
+          "租赁中",
+          "维修中"
+        ],
+        "initialState": "已预留",
+        "terminalStates": [
+          "维修中"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-013-18AF04"
+        ],
+        "sourceRequirementRefs": [
+          "DET-111-8581B4",
+          "DET-112-ED0C31",
+          "DET-113-3A1EFA",
+          "DET-114-9BA3B2",
+          "DET-115-D1E187"
+        ]
+      }
+    },
+    {
+      "id": "ENT-009-556B2F",
+      "name": "Entity009",
+      "fields": [
+        {
+          "fieldId": "DET-119-F29EF9",
+          "name": "小型挖掘机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-120-3ADC1C",
+          "name": "装载机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-121-EADF7E",
+          "name": "压路机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-122-2CAC18",
+          "name": "发电机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-123-89171D",
+          "name": "高空作业平台",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-124-1B9ECC",
+          "name": "混凝土设备",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-125-1AE071",
+          "name": "其他",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-128-3F82A0",
+          "name": "B. 租赁申请",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-014-556B2F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-119-F29EF9",
+          "DET-120-3ADC1C",
+          "DET-121-EADF7E",
+          "DET-122-2CAC18",
+          "DET-123-89171D",
+          "DET-124-1B9ECC",
+          "DET-125-1AE071",
+          "DET-127-6BF709",
+          "DET-128-3F82A0",
+          "DET-129-6BF709"
+        ]
+      }
+    },
+    {
+      "id": "ENT-010-8ECC11",
+      "name": "Entity010",
+      "fields": [
+        {
+          "fieldId": "DET-133-DC0D60",
+          "name": "选择设备",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-134-851A46",
+          "name": "选择计划开始日期",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-135-B4C118",
+          "name": "选择计划结束日期",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-136-6DA252",
+          "name": "填写项目名称",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-137-3B414F",
+          "name": "填写施工地点",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-138-ABF7BC",
+          "name": "填写备注",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-015-8ECC11"
+        ],
+        "sourceRequirementRefs": [
+          "DET-133-DC0D60",
+          "DET-134-851A46",
+          "DET-135-B4C118",
+          "DET-136-6DA252",
+          "DET-137-3B414F",
+          "DET-138-ABF7BC",
+          "DET-139-7DB9CA"
+        ]
+      }
+    },
+    {
+      "id": "ENT-011-7A667F",
+      "name": "Entity011",
+      "fields": [
+        {
+          "fieldId": "DET-143-02003D",
+          "name": "申请编号",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-144-70140E",
+          "name": "客户",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-145-DC44A1",
+          "name": "设备",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-146-D66C94",
+          "name": "租赁日期范围",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-147-AC231F",
+          "name": "项目",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "当前申请状态"
+        ],
+        "initialState": "当前申请状态",
+        "terminalStates": [
+          "当前申请状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-016-7A667F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-143-02003D",
+          "DET-144-70140E",
+          "DET-145-DC44A1",
+          "DET-146-D66C94",
+          "DET-147-AC231F",
+          "DET-148-54507F"
+        ]
+      }
+    },
+    {
+      "id": "ENT-012-A813AC",
+      "name": "Entity012",
+      "fields": [
+        {
+          "fieldId": "DET-157-CB56D7",
+          "name": "不要求实现复杂真实库存锁。",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-159-ED8835",
+          "name": "但系统应使用合理 demo 逻辑避免明显冲突。",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-162-0012FF",
+          "name": "C. 租赁订单",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-017-A813AC"
+        ],
+        "sourceRequirementRefs": [
+          "DET-152-1F31F0",
+          "DET-153-4CAFFE",
+          "DET-154-20AAD4",
+          "DET-155-6C7462",
+          "DET-157-CB56D7",
+          "DET-159-ED8835",
+          "DET-161-6BF709",
+          "DET-162-0012FF",
+          "DET-163-6BF709",
+          "DET-165-17B224"
+        ]
+      }
+    },
+    {
+      "id": "ENT-013-B3A471",
+      "name": "Entity013",
+      "fields": [
+        {
+          "fieldId": "DET-169-DAA893",
+          "name": "订单号",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-170-70140E",
+          "name": "客户",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-171-DC44A1",
+          "name": "设备",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-172-82F436",
+          "name": "开始日期",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-175-6D42A5",
+          "name": "日租参考价",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-176-8445AD",
+          "name": "预计费用",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-177-825497",
+          "name": "押金展示值",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "当前状态"
+        ],
+        "initialState": "当前状态",
+        "terminalStates": [
+          "当前状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-018-B3A471"
+        ],
+        "sourceRequirementRefs": [
+          "DET-169-DAA893",
+          "DET-170-70140E",
+          "DET-171-DC44A1",
+          "DET-172-82F436",
+          "DET-173-E4B217",
+          "DET-174-5A14C2",
+          "DET-175-6D42A5",
+          "DET-176-8445AD",
+          "DET-177-825497",
+          "DET-178-F782CF"
+        ]
+      }
+    },
+    {
+      "id": "ENT-014-C96D08",
+      "name": "Entity014",
+      "fields": [
+        {
+          "fieldId": "DET-189-AD5E0A",
+          "name": "费用与押金均为 demo 展示逻辑。",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "待取设备",
+          "租赁中",
+          "已逾期"
+        ],
+        "initialState": "待取设备",
+        "terminalStates": [
+          "已逾期"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-019-C96D08"
+        ],
+        "sourceRequirementRefs": [
+          "DET-182-0C2DD8",
+          "DET-183-3A1EFA",
+          "DET-184-E446FB",
+          "DET-185-AF3322",
+          "DET-186-6C7462",
+          "DET-187-FECDB8",
+          "DET-189-AD5E0A",
+          "DET-191-131320",
+          "DET-193-6BF709",
+          "DET-194-C737E7",
+          "DET-195-6BF709",
+          "DET-197-5281D9"
+        ]
+      }
+    },
+    {
+      "id": "ENT-015-8FE351",
+      "name": "Entity015",
+      "fields": [
+        {
+          "fieldId": "DET-203-C7726F",
+          "name": "填写设备状况备注",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-020-8FE351"
+        ],
+        "sourceRequirementRefs": [
+          "DET-201-D7CF7B",
+          "DET-202-AED4D6",
+          "DET-203-C7726F",
+          "DET-204-0E5FC9"
+        ]
+      }
+    },
+    {
+      "id": "ENT-016-CD0A23",
+      "name": "Entity016",
+      "fields": [
+        {
+          "fieldId": "DET-212-DE385D",
+          "name": "E. 维修与保养",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "设备状态相应更新"
+        ],
+        "initialState": "设备状态相应更新",
+        "terminalStates": [
+          "设备状态相应更新"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-021-CD0A23"
+        ],
+        "sourceRequirementRefs": [
+          "DET-208-E08E9F",
+          "DET-209-80F1B7",
+          "DET-211-6BF709",
+          "DET-212-DE385D",
+          "DET-213-6BF709"
+        ]
+      }
+    },
+    {
+      "id": "ENT-017-908FDB",
+      "name": "Entity017",
+      "fields": [
+        {
+          "fieldId": "DET-217-F795E6",
+          "name": "记录编号",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-218-DC44A1",
+          "name": "设备",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-219-4B73F5",
+          "name": "类型",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-220-8FB0F3",
+          "name": "问题描述",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-221-EA9CD6",
+          "name": "处理说明",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-222-82F436",
+          "name": "开始日期",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-225-21AF47",
+          "name": "负责人",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "状态"
+        ],
+        "initialState": "状态",
+        "terminalStates": [
+          "状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-022-908FDB"
+        ],
+        "sourceRequirementRefs": [
+          "DET-217-F795E6",
+          "DET-218-DC44A1",
+          "DET-219-4B73F5",
+          "DET-220-8FB0F3",
+          "DET-221-EA9CD6",
+          "DET-222-82F436",
+          "DET-223-55AE84",
+          "DET-224-5DA325",
+          "DET-225-21AF47"
+        ]
+      }
+    },
+    {
+      "id": "ENT-018-CFB199",
+      "name": "Entity018",
+      "fields": [
+        {
+          "fieldId": "DET-229-9A7AEB",
+          "name": "故障维修",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-230-30909D",
+          "name": "定期保养",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-231-C63F7F",
+          "name": "安全检查",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-232-01777C",
+          "name": "清洁整备",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-023-CFB199"
+        ],
+        "sourceRequirementRefs": [
+          "DET-229-9A7AEB",
+          "DET-230-30909D",
+          "DET-231-C63F7F",
+          "DET-232-01777C"
+        ]
+      }
+    },
+    {
+      "id": "ENT-019-06A21F",
+      "name": "Entity019",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "待处理",
+          "处理中"
+        ],
+        "initialState": "待处理",
+        "terminalStates": [
+          "处理中"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-024-06A21F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-236-59264E",
+          "DET-237-BDDC40",
+          "DET-238-AF3322"
+        ]
+      }
+    },
+    {
+      "id": "ENT-020-E75D35",
+      "name": "Entity020",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "设备状态 = 维修中"
+        ],
+        "initialState": "设备状态 = 维修中",
+        "terminalStates": [
+          "设备状态 = 维修中"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-025-E75D35"
+        ],
+        "sourceRequirementRefs": [
+          "DET-242-2ECEE8"
+        ]
+      }
+    },
+    {
+      "id": "ENT-021-064F2B",
+      "name": "Entity021",
+      "fields": [
+        {
+          "fieldId": "DET-246-A5CEFE",
+          "name": "可租",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-249-BA4B0C",
+          "name": "F. 客户管理",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-026-064F2B"
+        ],
+        "sourceRequirementRefs": [
+          "DET-246-A5CEFE",
+          "DET-248-6BF709",
+          "DET-249-BA4B0C",
+          "DET-250-6BF709"
+        ]
+      }
+    },
+    {
+      "id": "ENT-022-F29391",
+      "name": "Entity022",
+      "fields": [
+        {
+          "fieldId": "DET-254-3198F1",
+          "name": "客户姓名",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-255-8E77B8",
+          "name": "联系方式",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-256-FF77F4",
+          "name": "当前租赁数量",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-257-F52AEA",
+          "name": "历史订单数量",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-258-C054A6",
+          "name": "是否存在逾期订单",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-027-F29391"
+        ],
+        "sourceRequirementRefs": [
+          "DET-254-3198F1",
+          "DET-255-8E77B8",
+          "DET-256-FF77F4",
+          "DET-257-F52AEA",
+          "DET-258-C054A6"
+        ]
+      }
+    },
+    {
+      "id": "ENT-023-781330",
+      "name": "Entity023",
+      "fields": [
+        {
+          "fieldId": "DET-262-2221A8",
+          "name": "基本资料",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-263-37C9BE",
+          "name": "当前订单",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-264-72848F",
+          "name": "历史订单",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-267-13D516",
+          "name": "G. 仪表盘",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-028-781330"
+        ],
+        "sourceRequirementRefs": [
+          "DET-262-2221A8",
+          "DET-263-37C9BE",
+          "DET-264-72848F",
+          "DET-266-6BF709",
+          "DET-267-13D516",
+          "DET-268-6BF709"
+        ]
+      }
+    },
+    {
+      "id": "ENT-024-CF5A43",
+      "name": "Entity024",
+      "fields": [
+        {
+          "fieldId": "DET-272-97E15B",
+          "name": "设备总数",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-273-03A671",
+          "name": "可租设备数",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-276-6F5E6A",
+          "name": "当前活跃订单数",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-277-91DEEB",
+          "name": "逾期订单数",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "租赁中设备数",
+          "维修中设备数"
+        ],
+        "initialState": "租赁中设备数",
+        "terminalStates": [
+          "维修中设备数"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-029-CF5A43"
+        ],
+        "sourceRequirementRefs": [
+          "DET-272-97E15B",
+          "DET-273-03A671",
+          "DET-274-069AF2",
+          "DET-275-E9E640",
+          "DET-276-6F5E6A",
+          "DET-277-91DEEB",
+          "DET-278-044569"
+        ]
+      }
+    },
+    {
+      "id": "ENT-025-6FD72C",
+      "name": "Entity025",
+      "fields": [
+        {
+          "fieldId": "DET-283-D0C65E",
+          "name": "最近租赁订单",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-284-DAB5DD",
+          "name": "热门设备类别",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-285-63D744",
+          "name": "近期维修记录",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-290-87E8DC",
+          "name": "H. 通知与公告",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "设备状态分布"
+        ],
+        "initialState": "设备状态分布",
+        "terminalStates": [
+          "设备状态分布"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-030-6FD72C"
+        ],
+        "sourceRequirementRefs": [
+          "DET-282-D1980C",
+          "DET-283-D0C65E",
+          "DET-284-DAB5DD",
+          "DET-285-63D744",
+          "DET-287-C14768",
+          "DET-289-6BF709",
+          "DET-290-87E8DC",
+          "DET-291-6BF709"
+        ]
+      }
+    },
+    {
+      "id": "ENT-026-8E0B67",
+      "name": "Entity026",
+      "fields": [
+        {
+          "fieldId": "DET-295-1F0F92",
+          "name": "系统公告列表",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-296-D72354",
+          "name": "客户通知列表",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-297-8D44F8",
+          "name": "运营侧公告管理",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-031-8E0B67"
+        ],
+        "sourceRequirementRefs": [
+          "DET-295-1F0F92",
+          "DET-296-D72354",
+          "DET-297-8D44F8"
+        ]
+      }
+    },
+    {
+      "id": "ENT-027-BBBC17",
+      "name": "Entity027",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-032-BBBC17"
+        ],
+        "sourceRequirementRefs": [
+          "DET-301-002092",
+          "DET-302-40486C",
+          "DET-303-B7F979",
+          "DET-304-27F440",
+          "DET-306-6BF709"
+        ]
+      }
+    },
+    {
+      "id": "ENT-028-A7BAF1",
+      "name": "7_UI_UX_REQUIREMENTS",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-033-A7BAF1"
+        ],
+        "sourceRequirementRefs": [
+          "DET-308-6BF709",
+          "DET-310-EB9BDB"
+        ]
+      }
+    },
+    {
+      "id": "ENT-029-31D1B2",
+      "name": "Desired_visual_direction",
+      "fields": [
+        {
+          "fieldId": "DET-314-8D25A5",
+          "name": "modern business SaaS",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-315-BF798F",
+          "name": "clean",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-316-F85DDA",
+          "name": "clear hierarchy",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-317-72C4C1",
+          "name": "professional",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-318-A79672",
+          "name": "not overly decorative",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-321-374C35",
+          "name": "responsive layouts",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "cards + tables + status tags"
+        ],
+        "initialState": "cards + tables + status tags",
+        "terminalStates": [
+          "cards + tables + status tags"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-034-31D1B2"
+        ],
+        "sourceRequirementRefs": [
+          "DET-314-8D25A5",
+          "DET-315-BF798F",
+          "DET-316-F85DDA",
+          "DET-317-72C4C1",
+          "DET-318-A79672",
+          "DET-319-50FC1A",
+          "DET-320-F060D9",
+          "DET-321-374C35"
+        ]
+      }
+    },
+    {
+      "id": "ENT-030-33FC27",
+      "name": "Avoid",
+      "fields": [
+        {
+          "fieldId": "DET-326-9E3284",
+          "name": "giant empty pages",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-327-B316BC",
+          "name": "excessive gradient",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-329-AF18FB",
+          "name": "repeated identical page structure everywhere",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-330-39EEC5",
+          "name": "meaningless hero imagery",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-333-36F0F4",
+          "name": "Use real UI hierarchy.",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-035-33FC27"
+        ],
+        "sourceRequirementRefs": [
+          "DET-325-010A52",
+          "DET-326-9E3284",
+          "DET-327-B316BC",
+          "DET-328-B90D04",
+          "DET-329-AF18FB",
+          "DET-330-39EEC5",
+          "DET-331-9A6E1F",
+          "DET-333-36F0F4",
+          "DET-335-6BF709"
+        ]
+      }
+    },
+    {
+      "id": "ENT-031-0E92D9",
+      "name": "8_NAVIGATION",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-036-0E92D9"
+        ],
+        "sourceRequirementRefs": [
+          "DET-337-6BF709",
+          "DET-339-B9A196"
+        ]
+      }
+    },
+    {
+      "id": "ENT-032-3CDE67",
+      "name": "Example_customer_navigation",
+      "fields": [
+        {
+          "fieldId": "DET-343-5ECEA7",
+          "name": "首页",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-345-930BEC",
+          "name": "我的租赁",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-346-19F114",
+          "name": "通知",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "设备中心",
+          "个人中心"
+        ],
+        "initialState": "设备中心",
+        "terminalStates": [
+          "个人中心"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-037-3CDE67"
+        ],
+        "sourceRequirementRefs": [
+          "DET-343-5ECEA7",
+          "DET-344-47FE3E",
+          "DET-345-930BEC",
+          "DET-346-19F114",
+          "DET-347-9A9655"
+        ]
+      }
+    },
+    {
+      "id": "ENT-033-745ACA",
+      "name": "Example_operations_navigation",
+      "fields": [
+        {
+          "fieldId": "DET-351-6BB0DB",
+          "name": "运营概览",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-352-106786",
+          "name": "设备管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-353-62D371",
+          "name": "租赁申请",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-354-904CF7",
+          "name": "租赁订单",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-356-9D94D6",
+          "name": "维修保养",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-357-EC8A99",
+          "name": "客户管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-358-206625",
+          "name": "公告",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-362-D757A4",
+          "name": "用户管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-363-D7801F",
+          "name": "角色管理",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-364-32823B",
+          "name": "基础配置",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-038-745ACA"
+        ],
+        "sourceRequirementRefs": [
+          "DET-351-6BB0DB",
+          "DET-352-106786",
+          "DET-353-62D371",
+          "DET-354-904CF7",
+          "DET-355-CD637A",
+          "DET-356-9D94D6",
+          "DET-357-EC8A99",
+          "DET-358-206625",
+          "DET-360-520765",
+          "DET-362-D757A4",
+          "DET-363-D7801F",
+          "DET-364-32823B",
+          "DET-366-25D776",
+          "DET-368-6BF709"
+        ]
+      }
+    },
+    {
+      "id": "ENT-034-44F450",
+      "name": "9_SEARCH_FILTER_UX",
+      "fields": [
+        {
+          "fieldId": "DET-374-C70D1B",
+          "name": "设备列表",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-376-1FA47F",
+          "name": "租赁申请",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-378-36E3CD",
+          "name": "租赁订单",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-380-026E26",
+          "name": "维修记录",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-039-44F450"
+        ],
+        "sourceRequirementRefs": [
+          "DET-370-6BF709",
+          "DET-372-006F3C",
+          "DET-374-C70D1B",
+          "DET-376-1FA47F",
+          "DET-378-36E3CD",
+          "DET-380-026E26",
+          "DET-382-28144B"
+        ]
+      }
+    },
+    {
+      "id": "ENT-035-01F2C1",
+      "name": "Entity035",
+      "fields": [
+        {
+          "fieldId": "DET-387-5CE21D",
+          "name": "关键字",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-388-9C170C",
+          "name": "类别",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "状态"
+        ],
+        "initialState": "状态",
+        "terminalStates": [
+          "状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-041-01F2C1"
+        ],
+        "sourceRequirementRefs": [
+          "DET-387-5CE21D",
+          "DET-388-9C170C",
+          "DET-389-5DA325"
+        ]
+      }
+    },
+    {
+      "id": "ENT-036-81B379",
+      "name": "Entity036",
+      "fields": [
+        {
+          "fieldId": "DET-393-70140E",
+          "name": "客户",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-394-C1D6E5",
+          "name": "日期",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "状态"
+        ],
+        "initialState": "状态",
+        "terminalStates": [
+          "状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-042-81B379"
+        ],
+        "sourceRequirementRefs": [
+          "DET-392-5DA325",
+          "DET-393-70140E",
+          "DET-394-C1D6E5"
+        ]
+      }
+    },
+    {
+      "id": "ENT-037-2B83A4",
+      "name": "Entity037",
+      "fields": [
+        {
+          "fieldId": "DET-398-4B73F5",
+          "name": "类型",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-399-DC44A1",
+          "name": "设备",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "状态"
+        ],
+        "initialState": "状态",
+        "terminalStates": [
+          "状态"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-043-2B83A4"
+        ],
+        "sourceRequirementRefs": [
+          "DET-397-5DA325",
+          "DET-398-4B73F5",
+          "DET-399-DC44A1",
+          "DET-401-1CEEAC"
+        ]
+      }
+    },
+    {
+      "id": "ENT-038-FC8BAC",
+      "name": "10_DEMO_DATA",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-044-FC8BAC"
+        ],
+        "sourceRequirementRefs": [
+          "DET-403-1CEEAC",
+          "DET-405-8E160E",
+          "DET-407-6026B6"
+        ]
+      }
+    },
+    {
+      "id": "ENT-039-725784",
+      "name": "Examples_of_equipment",
+      "fields": [
+        {
+          "fieldId": "DET-411-80FD81",
+          "name": "三一 SY35U 小型挖掘机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-412-25C6D3",
+          "name": "徐工 3 吨装载机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-413-18CDEB",
+          "name": "柳工双钢轮压路机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-414-C512C1",
+          "name": "30kW 静音柴油发电机",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-415-2EF086",
+          "name": "12 米剪叉式高空作业平台",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-045-725784"
+        ],
+        "sourceRequirementRefs": [
+          "DET-411-80FD81",
+          "DET-412-25C6D3",
+          "DET-413-18CDEB",
+          "DET-414-C512C1",
+          "DET-415-2EF086",
+          "DET-417-1A9A5A",
+          "DET-419-57DD9D"
+        ]
+      }
+    },
+    {
+      "id": "ENT-040-6096F7",
+      "name": "At_least_include_examples_of",
+      "fields": [
+        {
+          "fieldId": "DET-423-29D84F",
+          "name": "可租设备",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-427-7D9748",
+          "name": "活跃租赁",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-429-037970",
+          "name": "逾期订单",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "租赁中设备",
+          "维修中设备",
+          "待处理维修"
+        ],
+        "initialState": "租赁中设备",
+        "terminalStates": [
+          "待处理维修"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-046-6096F7"
+        ],
+        "sourceRequirementRefs": [
+          "DET-423-29D84F",
+          "DET-424-219E20",
+          "DET-425-28CB47",
+          "DET-426-A21BC7",
+          "DET-427-7D9748",
+          "DET-428-B6F6D7",
+          "DET-429-037970",
+          "DET-430-1BADB2",
+          "DET-431-C48EE0",
+          "DET-433-1CEEAC"
+        ]
+      }
+    },
+    {
+      "id": "ENT-041-B2E599",
+      "name": "11_DEMO_NON_PRODUCTION_POLICY",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-047-B2E599"
+        ],
+        "sourceRequirementRefs": [
+          "DET-435-1CEEAC",
+          "DET-437-19E8A8"
+        ]
+      }
+    },
+    {
+      "id": "ENT-042-F3FD1B",
+      "name": "Do_NOT_implement",
+      "fields": [
+        {
+          "fieldId": "DET-441-586EAB",
+          "name": "real payment gateway",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-442-1C0243",
+          "name": "real deposit charging",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-443-4B5C9F",
+          "name": "real financial settlement",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-444-06E2DC",
+          "name": "real SMS billing",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-445-0885BC",
+          "name": "production identity verification",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-048-F3FD1B"
+        ],
+        "sourceRequirementRefs": [
+          "DET-441-586EAB",
+          "DET-442-1C0243",
+          "DET-443-4B5C9F",
+          "DET-444-06E2DC",
+          "DET-445-0885BC",
+          "DET-447-714476",
+          "DET-449-1CEEAC"
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "WF-001-0EFC2E",
+      "name": "Overview workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-001-0EFC2E"
+      ],
+      "relatedCapabilities": [
+        "CAP-001-0EFC2E"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-0EFC2E"
+        ],
+        "sourceRequirementRefs": [
+          "DET-002-6BF709",
+          "DET-006-6BF709",
+          "DET-008-6BF709",
+          "DET-010-8B5397"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-002-BA87C4",
+      "name": "系统用于展示和管理 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "设备状态"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-002-BA87C4"
+      ],
+      "relatedCapabilities": [
+        "CAP-002-BA87C4"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-BA87C4"
+        ],
+        "sourceRequirementRefs": [
+          "DET-016-CBF667",
+          "DET-019-88316A",
+          "DET-025-E3B2E7",
+          "DET-027-B1AAAF",
+          "DET-029-6BF709",
+          "DET-031-6BF709"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-003-BDA177",
+      "name": "主要能力 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "查看设备详情",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "按类别/状态/关键字筛选设备",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "提交租赁申请",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "查看自己的租赁订单",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "查看预计归还日期",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-003-BDA177"
+      ],
+      "relatedCapabilities": [
+        "CAP-003-BDA177"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-005-BDA177"
+        ],
+        "sourceRequirementRefs": [
+          "DET-040-74F1D6",
+          "DET-041-796B41",
+          "DET-042-7DB9CA",
+          "DET-043-76F741",
+          "DET-044-64E21C",
+          "DET-045-A12EF2",
+          "DET-046-F78C2D",
+          "DET-047-69775F",
+          "DET-048-ED1B32"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-004-BDA177",
+      "name": "主要能力 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "更新设备状态"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-004-BDA177"
+      ],
+      "relatedCapabilities": [
+        "CAP-004-BDA177"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-007-BDA177"
+        ],
+        "sourceRequirementRefs": [
+          "DET-054-35289D",
+          "DET-055-51FF3D",
+          "DET-057-8C321A",
+          "DET-058-C9B53B",
+          "DET-059-7F2377",
+          "DET-060-D148AD",
+          "DET-061-4AD3E0",
+          "DET-062-653366",
+          "DET-063-24FF44"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-005-BDA177",
+      "name": "主要能力 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "查看设备利用率概览",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "查看不同设备状态数量",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "查看租赁订单统计",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "查看逾期订单",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "查看维修中的设备",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-005-BDA177"
+      ],
+      "relatedCapabilities": [
+        "CAP-005-BDA177"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-009-BDA177"
+        ],
+        "sourceRequirementRefs": [
+          "DET-070-5B5556",
+          "DET-071-91E13F",
+          "DET-072-B0B4DD",
+          "DET-073-2BCE34",
+          "DET-074-5CC4AF"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-006-BDA177",
+      "name": "主要能力 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "查看系统级概览",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-006-BDA177"
+      ],
+      "relatedCapabilities": [
+        "CAP-006-BDA177"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-011-BDA177"
+        ],
+        "sourceRequirementRefs": [
+          "DET-086-4609CB",
+          "DET-088-6BF709",
+          "DET-090-6BF709"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-007-80AE70",
+      "name": "设备至少包含 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "当前状态"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-007-80AE70"
+      ],
+      "relatedCapabilities": [
+        "CAP-007-80AE70"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-012-80AE70"
+        ],
+        "sourceRequirementRefs": [
+          "DET-103-F782CF"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-008-18AF04",
+      "name": "设备状态至少包含 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "已预留",
+        "租赁中",
+        "维修中"
+      ],
+      "transitions": [
+        {
+          "from": "已预留",
+          "action": "advance",
+          "to": "租赁中",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "租赁中",
+          "action": "advance",
+          "to": "维修中",
+          "actor": "ROLE-002-053E91",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-008-18AF04"
+      ],
+      "relatedCapabilities": [
+        "CAP-008-18AF04"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-013-18AF04"
+        ],
+        "sourceRequirementRefs": [
+          "DET-112-ED0C31",
+          "DET-113-3A1EFA",
+          "DET-114-9BA3B2"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-009-556B2F",
+      "name": "设备类别示例 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-009-556B2F"
+      ],
+      "relatedCapabilities": [
+        "CAP-009-556B2F"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-014-556B2F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-127-6BF709",
+          "DET-129-6BF709"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-010-8ECC11",
+      "name": "客户可以 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "提交租赁申请",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-010-8ECC11"
+      ],
+      "relatedCapabilities": [
+        "CAP-010-8ECC11"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-015-8ECC11"
+        ],
+        "sourceRequirementRefs": [
+          "DET-139-7DB9CA"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-011-7A667F",
+      "name": "系统需要展示 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "当前申请状态"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-011-7A667F"
+      ],
+      "relatedCapabilities": [
+        "CAP-011-7A667F"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-016-7A667F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-148-54507F"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-012-A813AC",
+      "name": "申请状态至少 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "待审核",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "已批准",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "已拒绝",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "已取消",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-012-A813AC"
+      ],
+      "relatedCapabilities": [
+        "CAP-012-A813AC"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-017-A813AC"
+        ],
+        "sourceRequirementRefs": [
+          "DET-152-1F31F0",
+          "DET-153-4CAFFE",
+          "DET-154-20AAD4",
+          "DET-155-6C7462",
+          "DET-161-6BF709",
+          "DET-163-6BF709",
+          "DET-165-17B224"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-013-B3A471",
+      "name": "订单至少包含 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "当前状态"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-013-B3A471"
+      ],
+      "relatedCapabilities": [
+        "CAP-013-B3A471"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-018-B3A471"
+        ],
+        "sourceRequirementRefs": [
+          "DET-173-E4B217",
+          "DET-174-5A14C2",
+          "DET-178-F782CF"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-014-C96D08",
+      "name": "订单状态至少 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "待取设备",
+        "租赁中",
+        "已逾期"
+      ],
+      "transitions": [
+        {
+          "from": "待取设备",
+          "action": "待归还确认",
+          "to": "租赁中",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "租赁中",
+          "action": "已完成",
+          "to": "已逾期",
+          "actor": "ROLE-002-053E91",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-014-C96D08"
+      ],
+      "relatedCapabilities": [
+        "CAP-014-C96D08"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-019-C96D08"
+        ],
+        "sourceRequirementRefs": [
+          "DET-182-0C2DD8",
+          "DET-183-3A1EFA",
+          "DET-184-E446FB",
+          "DET-185-AF3322",
+          "DET-186-6C7462",
+          "DET-187-FECDB8",
+          "DET-191-131320",
+          "DET-193-6BF709",
+          "DET-194-C737E7",
+          "DET-195-6BF709",
+          "DET-197-5281D9"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-015-8FE351",
+      "name": "运营员工可以 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "查看待归还订单",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "确认设备已归还",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-015-8FE351"
+      ],
+      "relatedCapabilities": [
+        "CAP-015-8FE351"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-020-8FE351"
+        ],
+        "sourceRequirementRefs": [
+          "DET-201-D7CF7B",
+          "DET-202-AED4D6",
+          "DET-204-0E5FC9"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-016-CD0A23",
+      "name": "确认归还后 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "设备状态相应更新"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-016-CD0A23"
+      ],
+      "relatedCapabilities": [
+        "CAP-016-CD0A23"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-021-CD0A23"
+        ],
+        "sourceRequirementRefs": [
+          "DET-208-E08E9F",
+          "DET-209-80F1B7",
+          "DET-211-6BF709",
+          "DET-213-6BF709"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-017-908FDB",
+      "name": "维修记录至少包含 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "状态"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-017-908FDB"
+      ],
+      "relatedCapabilities": [
+        "CAP-017-908FDB"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-022-908FDB"
+        ],
+        "sourceRequirementRefs": [
+          "DET-223-55AE84",
+          "DET-224-5DA325"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-018-06A21F",
+      "name": "维修状态 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "待处理",
+        "处理中"
+      ],
+      "transitions": [
+        {
+          "from": "待处理",
+          "action": "已完成",
+          "to": "处理中",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-019-06A21F"
+      ],
+      "relatedCapabilities": [
+        "CAP-019-06A21F"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-024-06A21F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-236-59264E",
+          "DET-237-BDDC40",
+          "DET-238-AF3322"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-019-E75D35",
+      "name": "当设备存在进行中的维修记录时，系统应合理展示 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "设备状态 = 维修中"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-020-E75D35"
+      ],
+      "relatedCapabilities": [
+        "CAP-020-E75D35"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-025-E75D35"
+        ],
+        "sourceRequirementRefs": [
+          "DET-242-2ECEE8"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-020-064F2B",
+      "name": "维修完成后可以恢复 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-021-064F2B"
+      ],
+      "relatedCapabilities": [
+        "CAP-021-064F2B"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-026-064F2B"
+        ],
+        "sourceRequirementRefs": [
+          "DET-248-6BF709",
+          "DET-250-6BF709"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-021-781330",
+      "name": "客户详情页展示 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-023-781330"
+      ],
+      "relatedCapabilities": [
+        "CAP-023-781330"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-028-781330"
+        ],
+        "sourceRequirementRefs": [
+          "DET-266-6BF709",
+          "DET-268-6BF709"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-022-CF5A43",
+      "name": "经理/管理员仪表盘至少展示 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "租赁中设备数",
+        "维修中设备数"
+      ],
+      "transitions": [
+        {
+          "from": "租赁中设备数",
+          "action": "待审核申请数",
+          "to": "维修中设备数",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-024-CF5A43"
+      ],
+      "relatedCapabilities": [
+        "CAP-024-CF5A43"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-029-CF5A43"
+        ],
+        "sourceRequirementRefs": [
+          "DET-274-069AF2",
+          "DET-275-E9E640",
+          "DET-278-044569"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-023-6FD72C",
+      "name": "并提供至少两种有业务意义的可视化/统计表现，例如 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "设备状态分布"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-025-6FD72C"
+      ],
+      "relatedCapabilities": [
+        "CAP-025-6FD72C"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-030-6FD72C"
+        ],
+        "sourceRequirementRefs": [
+          "DET-282-D1980C",
+          "DET-287-C14768",
+          "DET-289-6BF709",
+          "DET-291-6BF709"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-024-BBBC17",
+      "name": "示例通知 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "租赁申请已批准",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "归还申请已确认",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "维修完成",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-027-BBBC17"
+      ],
+      "relatedCapabilities": [
+        "CAP-027-BBBC17"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-032-BBBC17"
+        ],
+        "sourceRequirementRefs": [
+          "DET-301-002092",
+          "DET-302-40486C",
+          "DET-303-B7F979",
+          "DET-304-27F440",
+          "DET-306-6BF709"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-025-A7BAF1",
+      "name": "7. UI / UX REQUIREMENTS workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-028-A7BAF1"
+      ],
+      "relatedCapabilities": [
+        "CAP-028-A7BAF1"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-033-A7BAF1"
+        ],
+        "sourceRequirementRefs": [
+          "DET-308-6BF709",
+          "DET-310-EB9BDB"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-026-31D1B2",
+      "name": "Desired visual direction workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "cards + tables + status tags"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-029-31D1B2"
+      ],
+      "relatedCapabilities": [
+        "CAP-029-31D1B2"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-034-31D1B2"
+        ],
+        "sourceRequirementRefs": [
+          "DET-319-50FC1A",
+          "DET-320-F060D9"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-027-33FC27",
+      "name": "Avoid workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-030-33FC27"
+      ],
+      "relatedCapabilities": [
+        "CAP-030-33FC27"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-035-33FC27"
+        ],
+        "sourceRequirementRefs": [
+          "DET-325-010A52",
+          "DET-328-B90D04",
+          "DET-331-9A6E1F",
+          "DET-335-6BF709"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-028-0E92D9",
+      "name": "8. NAVIGATION workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-031-0E92D9"
+      ],
+      "relatedCapabilities": [
+        "CAP-031-0E92D9"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-036-0E92D9"
+        ],
+        "sourceRequirementRefs": [
+          "DET-337-6BF709",
+          "DET-339-B9A196"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-029-3CDE67",
+      "name": "Example customer navigation workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "设备中心",
+        "个人中心"
+      ],
+      "transitions": [
+        {
+          "from": "设备中心",
+          "action": "advance",
+          "to": "个人中心",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-032-3CDE67"
+      ],
+      "relatedCapabilities": [
+        "CAP-032-3CDE67"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-037-3CDE67"
+        ],
+        "sourceRequirementRefs": [
+          "DET-344-47FE3E",
+          "DET-347-9A9655"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-030-745ACA",
+      "name": "Example operations navigation workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "归还处理",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-033-745ACA"
+      ],
+      "relatedCapabilities": [
+        "CAP-033-745ACA"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-038-745ACA"
+        ],
+        "sourceRequirementRefs": [
+          "DET-355-CD637A",
+          "DET-360-520765",
+          "DET-366-25D776",
+          "DET-368-6BF709"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-031-44F450",
+      "name": "9. SEARCH / FILTER UX workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "At minimum provide meaningful search/filter controls for:",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "Filters should reflect business data.",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-034-44F450"
+      ],
+      "relatedCapabilities": [
+        "CAP-034-44F450"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-039-44F450"
+        ],
+        "sourceRequirementRefs": [
+          "DET-370-6BF709",
+          "DET-372-006F3C",
+          "DET-382-28144B"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-032-01F2C1",
+      "name": "设备 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "状态"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-035-01F2C1"
+      ],
+      "relatedCapabilities": [
+        "CAP-035-01F2C1"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-041-01F2C1"
+        ],
+        "sourceRequirementRefs": [
+          "DET-389-5DA325"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-033-81B379",
+      "name": "订单 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "状态"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-036-81B379"
+      ],
+      "relatedCapabilities": [
+        "CAP-036-81B379"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-042-81B379"
+        ],
+        "sourceRequirementRefs": [
+          "DET-392-5DA325"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-034-2B83A4",
+      "name": "维修 workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "状态"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-037-2B83A4"
+      ],
+      "relatedCapabilities": [
+        "CAP-037-2B83A4"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-043-2B83A4"
+        ],
+        "sourceRequirementRefs": [
+          "DET-397-5DA325",
+          "DET-401-1CEEAC"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-035-FC8BAC",
+      "name": "10. DEMO DATA workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "Use realistic Chinese names and business content.",
+          "to": "completed",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-038-FC8BAC"
+      ],
+      "relatedCapabilities": [
+        "CAP-038-FC8BAC"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-044-FC8BAC"
+        ],
+        "sourceRequirementRefs": [
+          "DET-403-1CEEAC",
+          "DET-405-8E160E",
+          "DET-407-6026B6"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-036-725784",
+      "name": "Examples of equipment workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-039-725784"
+      ],
+      "relatedCapabilities": [
+        "CAP-039-725784"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-045-725784"
+        ],
+        "sourceRequirementRefs": [
+          "DET-417-1A9A5A",
+          "DET-419-57DD9D"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-037-6096F7",
+      "name": "At least include examples of workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "租赁中设备",
+        "维修中设备",
+        "待处理维修"
+      ],
+      "transitions": [
+        {
+          "from": "租赁中设备",
+          "action": "待审核申请",
+          "to": "维修中设备",
+          "actor": "ROLE-001-8B5397",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "维修中设备",
+          "action": "已完成订单",
+          "to": "待处理维修",
+          "actor": "ROLE-002-053E91",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-040-6096F7"
+      ],
+      "relatedCapabilities": [
+        "CAP-040-6096F7"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-046-6096F7"
+        ],
+        "sourceRequirementRefs": [
+          "DET-424-219E20",
+          "DET-425-28CB47",
+          "DET-426-A21BC7",
+          "DET-428-B6F6D7",
+          "DET-430-1BADB2",
+          "DET-431-C48EE0",
+          "DET-433-1CEEAC"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-038-B2E599",
+      "name": "11. DEMO / NON-PRODUCTION POLICY workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-041-B2E599"
+      ],
+      "relatedCapabilities": [
+        "CAP-041-B2E599"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-047-B2E599"
+        ],
+        "sourceRequirementRefs": [
+          "DET-435-1CEEAC",
+          "DET-437-19E8A8"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-039-F3FD1B",
+      "name": "Do NOT implement workflow",
+      "actors": [
+        "ROLE-001-8B5397",
+        "ROLE-002-053E91",
+        "ROLE-003-DEAE1A",
+        "ROLE-004-247C9E",
+        "ROLE-005-0B25BC",
+        "ROLE-006-6FC2C5",
+        "ROLE-007-503639",
+        "ROLE-008-193643"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-042-F3FD1B"
+      ],
+      "relatedCapabilities": [
+        "CAP-042-F3FD1B"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-048-F3FD1B"
+        ],
+        "sourceRequirementRefs": [
+          "DET-447-714476",
+          "DET-449-1CEEAC"
+        ]
+      }
+    }
+  ],
+  "terminology": [
+    {
+      "source": "CAP-001-0EFC2E",
+      "preferred": "Overview"
+    },
+    {
+      "source": "CAP-002-BA87C4",
+      "preferred": "系统用于展示和管理"
+    },
+    {
+      "source": "CAP-003-BDA177",
+      "preferred": "主要能力"
+    },
+    {
+      "source": "CAP-004-BDA177",
+      "preferred": "主要能力"
+    },
+    {
+      "source": "CAP-005-BDA177",
+      "preferred": "主要能力"
+    },
+    {
+      "source": "CAP-006-BDA177",
+      "preferred": "主要能力"
+    },
+    {
+      "source": "CAP-007-80AE70",
+      "preferred": "设备至少包含"
+    },
+    {
+      "source": "CAP-008-18AF04",
+      "preferred": "设备状态至少包含"
+    },
+    {
+      "source": "CAP-009-556B2F",
+      "preferred": "设备类别示例"
+    },
+    {
+      "source": "CAP-010-8ECC11",
+      "preferred": "客户可以"
+    },
+    {
+      "source": "CAP-011-7A667F",
+      "preferred": "系统需要展示"
+    },
+    {
+      "source": "CAP-012-A813AC",
+      "preferred": "申请状态至少"
+    },
+    {
+      "source": "CAP-013-B3A471",
+      "preferred": "订单至少包含"
+    },
+    {
+      "source": "CAP-014-C96D08",
+      "preferred": "订单状态至少"
+    },
+    {
+      "source": "CAP-015-8FE351",
+      "preferred": "运营员工可以"
+    },
+    {
+      "source": "CAP-016-CD0A23",
+      "preferred": "确认归还后"
+    },
+    {
+      "source": "CAP-017-908FDB",
+      "preferred": "维修记录至少包含"
+    },
+    {
+      "source": "CAP-018-CFB199",
+      "preferred": "维修类型示例"
+    },
+    {
+      "source": "CAP-019-06A21F",
+      "preferred": "维修状态"
+    },
+    {
+      "source": "CAP-020-E75D35",
+      "preferred": "当设备存在进行中的维修记录时，系统应合理展示"
+    },
+    {
+      "source": "CAP-021-064F2B",
+      "preferred": "维修完成后可以恢复"
+    },
+    {
+      "source": "CAP-022-F29391",
+      "preferred": "运营员工可以查看"
+    },
+    {
+      "source": "CAP-023-781330",
+      "preferred": "客户详情页展示"
+    },
+    {
+      "source": "CAP-024-CF5A43",
+      "preferred": "经理/管理员仪表盘至少展示"
+    },
+    {
+      "source": "CAP-025-6FD72C",
+      "preferred": "并提供至少两种有业务意义的可视化/统计表现，例如"
+    },
+    {
+      "source": "CAP-026-8E0B67",
+      "preferred": "至少支持"
+    },
+    {
+      "source": "CAP-027-BBBC17",
+      "preferred": "示例通知"
+    },
+    {
+      "source": "CAP-028-A7BAF1",
+      "preferred": "7. UI / UX REQUIREMENTS"
+    },
+    {
+      "source": "CAP-029-31D1B2",
+      "preferred": "Desired visual direction"
+    },
+    {
+      "source": "CAP-030-33FC27",
+      "preferred": "Avoid"
+    },
+    {
+      "source": "CAP-031-0E92D9",
+      "preferred": "8. NAVIGATION"
+    },
+    {
+      "source": "CAP-032-3CDE67",
+      "preferred": "Example customer navigation"
+    },
+    {
+      "source": "CAP-033-745ACA",
+      "preferred": "Example operations navigation"
+    },
+    {
+      "source": "CAP-034-44F450",
+      "preferred": "9. SEARCH / FILTER UX"
+    },
+    {
+      "source": "CAP-035-01F2C1",
+      "preferred": "设备"
+    },
+    {
+      "source": "CAP-036-81B379",
+      "preferred": "订单"
+    },
+    {
+      "source": "CAP-037-2B83A4",
+      "preferred": "维修"
+    },
+    {
+      "source": "CAP-038-FC8BAC",
+      "preferred": "10. DEMO DATA"
+    },
+    {
+      "source": "CAP-039-725784",
+      "preferred": "Examples of equipment"
+    },
+    {
+      "source": "CAP-040-6096F7",
+      "preferred": "At least include examples of"
+    },
+    {
+      "source": "CAP-041-B2E599",
+      "preferred": "11. DEMO / NON-PRODUCTION POLICY"
+    },
+    {
+      "source": "CAP-042-F3FD1B",
+      "preferred": "Do NOT implement"
+    }
+  ],
+  "uiDna": {
+    "preset": "OPERATIONAL",
+    "source": "BLUEPRINT"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "Overview",
+      "intent": "/overview",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "系统用于展示和管理",
+      "intent": "/page-002",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "主要能力",
+      "intent": "/page-003",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "主要能力",
+      "intent": "/page-004",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "主要能力",
+      "intent": "/page-005",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "主要能力",
+      "intent": "/page-006",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "设备至少包含",
+      "intent": "/page-007",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "设备状态至少包含",
+      "intent": "/page-008",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "设备类别示例",
+      "intent": "/page-009",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "客户可以",
+      "intent": "/page-010",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "系统需要展示",
+      "intent": "/page-011",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "申请状态至少",
+      "intent": "/page-012",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "订单至少包含",
+      "intent": "/page-013",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "订单状态至少",
+      "intent": "/page-014",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "运营员工可以",
+      "intent": "/page-015",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "确认归还后",
+      "intent": "/page-016",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "维修记录至少包含",
+      "intent": "/page-017",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "维修类型示例",
+      "intent": "/page-018",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "维修状态",
+      "intent": "/page-019",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "当设备存在进行中的维修记录时，系统应合理展示",
+      "intent": "/page-020",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "维修完成后可以恢复",
+      "intent": "/page-021",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "运营员工可以查看",
+      "intent": "/page-022",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "客户详情页展示",
+      "intent": "/page-023",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "经理/管理员仪表盘至少展示",
+      "intent": "/page-024",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "并提供至少两种有业务意义的可视化/统计表现，例如",
+      "intent": "/page-025",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "至少支持",
+      "intent": "/page-026",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "示例通知",
+      "intent": "/page-027",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "7. UI / UX REQUIREMENTS",
+      "intent": "/7_ui_ux_requirements",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "Desired visual direction",
+      "intent": "/desired_visual_direction",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "Avoid",
+      "intent": "/avoid",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "8. NAVIGATION",
+      "intent": "/8_navigation",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "Example customer navigation",
+      "intent": "/example_customer_navigation",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "Example operations navigation",
+      "intent": "/example_operations_navigation",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "9. SEARCH / FILTER UX",
+      "intent": "/9_search_filter_ux",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "设备",
+      "intent": "/page-035",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "订单",
+      "intent": "/page-036",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "维修",
+      "intent": "/page-037",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "10. DEMO DATA",
+      "intent": "/10_demo_data",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "Examples of equipment",
+      "intent": "/examples_of_equipment",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "At least include examples of",
+      "intent": "/at_least_include_examples_of",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "11. DEMO / NON-PRODUCTION POLICY",
+      "intent": "/11_demo_non_production_policy",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-8B5397",
+      "label": "Do NOT implement",
+      "intent": "/do_not_implement",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-8B5397",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-002-053E91",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-003-DEAE1A",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-004-247C9E",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-005-0B25BC",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-006-6FC2C5",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-007-503639",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-008-193643",
+        "required": true
+      }
+    ]
+  },
+  "media": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "analytics": [
+    {
+      "id": "BLUEPRINT-METRIC-005",
+      "capabilityId": "CAP-005-BDA177",
+      "title": "主要能力"
+    }
+  ],
+  "validationPlan": {
+    "expectedGates": [
+      "blueprint-capability-coverage",
+      "role-surfaces",
+      "runtime-smoke"
+    ]
+  },
+  "delivery": {
+    "manifest": "delivery-manifest.yaml",
+    "mode": "DEMO"
+  },
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

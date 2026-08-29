@@ -1,0 +1,34 @@
+{
+  "contractVersion": 1,
+  "hardeningType": "BOUNDED_MULTI_PHASE_REQUIREMENT_COVERAGE",
+  "status": "IMPLEMENTED_WITH_FOCUSED_VALIDATION",
+  "scope": {
+    "frameworkSource": "/Users/liuchenghan/Desktop/canonical-business-template",
+    "customerFunctionalSourceChangesDuringHardening": 0,
+    "fullEquipmentRentalBenchmarkRerun": false,
+    "equipmentRentalSpecificFrameworkLogicAdded": false,
+    "petClinicSpecificFrameworkLogicAdded": false,
+    "rawEquipmentRentalRequirementsModified": false,
+    "p7V116RepairSemanticsModified": false,
+    "repairAttemptBudgetIncreased": false
+  },
+  "contract": {
+    "stableRequirementIdentityImplemented": true,
+    "requiredRequirementCanSilentlyDisappearBetweenPhases": false
+  },
+  "phaseHardening": {
+    "P1": "IMPLEMENTED",
+    "P2": "IMPLEMENTED",
+    "P3": "IMPLEMENTED",
+    "P4": "IMPLEMENTED",
+    "P5": "IMPLEMENTED",
+    "P6": "IMPLEMENTED",
+    "P8": "IMPLEMENTED"
+  },
+  "focusedValidation": {
+    "pythonCompile": "PASS",
+    "unittest": "PASS",
+    "boundedP1ToP4DryRun": "PASS",
+    "fullCrossDomainBenchmarkPerformed": false
+  }
+}

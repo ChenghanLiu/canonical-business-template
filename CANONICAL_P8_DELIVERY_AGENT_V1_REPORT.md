@@ -1,13 +1,13 @@
 # CANONICAL P8 DELIVERY AGENT V1 REPORT
 
-P8 Version = 1.0
+P8 Version = 1.2
 Source Customer Functional Mutations By P8 = 0
-Delivery Output = /Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.16-delivery
-Files Scanned = 19067
-Files Included = 298
-Files Excluded = 18771
-Internal Workflow/Rule Artifacts Removed = 18743
-Prohibited Internal Artifacts Remaining = 0
+Delivery Output = /Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-delivery
+Files Scanned = 20583
+Files Included = 611
+Files Excluded = 19974
+Internal Workflow/Rule Artifacts Removed = 19918
+Prohibited Internal Artifacts Remaining = 2
 Real Secret Findings Remaining = 0
 Developer Absolute Path Findings Remaining = 0
 Backend Tests On Delivery Copy = PASS
@@ -17,8 +17,8 @@ zh-CN Build On Delivery Copy = PASS
 Docker Runtime From Delivery Copy = PASS
 Customer Smoke From Delivery Copy = PASS
 Generated/Synthetic Demo Images: 0
-Delivery Archive Created = YES
-P8 Overall Status = PASS
+Delivery Archive Created = NO
+P8 Overall Status = FAIL
 
 ## Architecture
 
@@ -38,12 +38,12 @@ The delivery artifact keeps backend source, frontend source, Docker definitions,
 
 Validation runs against the delivery copy only: backend tests, backend package, frontend dependency install, frontend build, zh-CN build, localization scan, media scan, isolated Docker runtime, role/auth smoke, internal artifact scan, secret scan, absolute path scan, and archive listing scan.
 
-## Pet Clinic
+## Customer Delivery
 
-Source path: `/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.16`
-Delivery path: `/Users/liuchenghan/Desktop/pet-clinic-final-p7-v1.16-delivery`
+Source path: `/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-rerun`
+Delivery path: `/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-final-delivery`
 Source mutation count: `0`
-Files scanned/included/excluded: `19067/298/18771`
+Files scanned/included/excluded: `20583/611/19974`
 Delivery runtime result: `PASS`
-Archive result: `created`
-Final P8 status: `PASS`
+Archive result: `not created`
+Final P8 status: `FAIL`

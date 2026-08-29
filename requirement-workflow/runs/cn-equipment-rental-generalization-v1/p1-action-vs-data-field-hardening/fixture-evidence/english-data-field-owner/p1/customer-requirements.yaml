@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "system": {
+    "id": "maintenance-fields",
+    "name": "Maintenance Fields",
+    "domain": "customer requirements",
+    "businessPurpose": "Maintenance Fields"
+  },
+  "locale": {
+    "primary": "en-US",
+    "customerVisibleLanguages": [
+      "en-US"
+    ]
+  },
+  "actors": [
+    {
+      "id": "USER",
+      "name": "User",
+      "goals": [
+        "Use the requested system."
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-FUNC-001",
+      "actor": "USER",
+      "action": "use requested capability",
+      "object": "system",
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ]
+    }
+  ],
+  "negativeCapabilities": [],
+  "entities": [
+    {
+      "id": "Order",
+      "name": "Order",
+      "purpose": "Customer-stated business concept."
+    },
+    {
+      "id": "Equipment",
+      "name": "Equipment",
+      "purpose": "Customer-stated business concept."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "Primary workflow",
+      "actors": [
+        "USER"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "requirementIds": [
+        "REQ-WF-001"
+      ]
+    }
+  ],
+  "lifecycleExpectations": [],
+  "businessInvariants": [
+    {
+      "id": "REQ-INV-001",
+      "statement": "- Owner",
+      "source": {
+        "excerpt": "- Owner"
+      }
+    }
+  ],
+  "nonFunctionalRequirements": [],
+  "technicalConstraints": [],
+  "presentationRequirements": [
+    {
+      "id": "REQ-UI-001",
+      "statement": "System displays equipment status.",
+      "source": {
+        "excerpt": "System displays equipment status."
+      }
+    }
+  ],
+  "integrations": [],
+  "mediaNeeds": [],
+  "reportingAnalytics": [],
+  "explicitExclusions": [],
+  "traceability": [
+    {
+      "sourceId": "SRC-001",
+      "excerpt": "# Maintenance Fields",
+      "line": 1
+    },
+    {
+      "sourceId": "SRC-002",
+      "excerpt": "Maintenance record includes:",
+      "line": 2
+    },
+    {
+      "sourceId": "SRC-003",
+      "excerpt": "- Owner",
+      "line": 3
+    },
+    {
+      "sourceId": "SRC-004",
+      "excerpt": "- Start date",
+      "line": 4
+    },
+    {
+      "sourceId": "SRC-005",
+      "excerpt": "- Status",
+      "line": 5
+    },
+    {
+      "sourceId": "SRC-006",
+      "excerpt": "System displays equipment status.",
+      "line": 6
+    },
+    {
+      "sourceId": "SRC-007",
+      "excerpt": "After return confirmation, the order can become completed.",
+      "line": 7
+    }
+  ],
+  "unresolvedItems": [],
+  "conflicts": [],
+  "assumptions": []
+}

@@ -1,0 +1,2970 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.8",
+  "runtime": {
+    "database": {
+      "dialect": "MYSQL",
+      "version": "8.4"
+    },
+    "testDatabase": {
+      "dialect": "H2"
+    }
+  },
+  "supportingEntities": [
+    {
+      "id": "ENT-001-0EFC2E",
+      "conceptId": "ENT-001-0EFC2E",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-001-0EFC2E",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Overview",
+      "technicalName": "Overview",
+      "runtimeNamespace": "customer.supporting.overview",
+      "tableName": "overview",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det0013944d2",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det004_d666dd",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det0071cd1a8",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det0114dbc58",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 9,
+        "seed": 10
+      }
+    },
+    {
+      "id": "ENT-002-BA87C4",
+      "conceptId": "ENT-002-BA87C4",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-002-BA87C4",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity002",
+      "technicalName": "Entity002",
+      "runtimeNamespace": "customer.supporting.entity002",
+      "tableName": "entity002",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det015_fcfe2f",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det017_f04f71",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det018904cf7",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det020_f35821",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det021_ad722f",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det0226bb0db",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det0234a4d8b",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det030247c9e",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 11,
+        "seed": 12
+      }
+    },
+    {
+      "id": "ENT-003-BDA177",
+      "conceptId": "ENT-003-BDA177",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-003-BDA177",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity003",
+      "technicalName": "Entity003",
+      "runtimeNamespace": "customer.supporting.entity003",
+      "tableName": "entity003",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det039_eb9c57",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 13,
+        "seed": 14
+      }
+    },
+    {
+      "id": "ENT-004-BDA177",
+      "conceptId": "ENT-004-BDA177",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-004-BDA177",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity004",
+      "technicalName": "Entity004",
+      "runtimeNamespace": "customer.supporting.entity004",
+      "tableName": "entity004",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det056875379",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 15,
+        "seed": 16
+      }
+    },
+    {
+      "id": "ENT-005-BDA177",
+      "conceptId": "ENT-005-BDA177",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-005-BDA177",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity005",
+      "technicalName": "Entity005",
+      "runtimeNamespace": "customer.supporting.entity005",
+      "tableName": "entity005",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det069_b00d6e",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det07517f2c5",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det0768f1f6d",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 17,
+        "seed": 18
+      }
+    },
+    {
+      "id": "ENT-006-BDA177",
+      "conceptId": "ENT-006-BDA177",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-006-BDA177",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity006",
+      "technicalName": "Entity006",
+      "runtimeNamespace": "customer.supporting.entity006",
+      "tableName": "entity006",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det082_d757a4",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det083_d7801f",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det0845591e1",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det085_b8c721",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det0899ed3b1",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "a",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 19,
+        "seed": 20
+      }
+    },
+    {
+      "id": "ENT-007-80AE70",
+      "conceptId": "ENT-007-80AE70",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-007-80AE70",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity007",
+      "technicalName": "Entity007",
+      "runtimeNamespace": "customer.supporting.entity007",
+      "tableName": "entity007",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det096_d74d2a",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det097_c4e8ab",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det098_c6835d",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det0994ca201",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det1006ed757",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det1015449d2",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det1026d42a5",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det104808695",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det105_f185e7",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det106_f27b51",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det107575223",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 21,
+        "seed": 22
+      }
+    },
+    {
+      "id": "ENT-008-18AF04",
+      "conceptId": "ENT-008-18AF04",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-008-18AF04",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity008",
+      "technicalName": "Entity008",
+      "runtimeNamespace": "customer.supporting.entity008",
+      "tableName": "entity008",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det1118581b4",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det115_d1e187",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 23,
+        "seed": 24
+      }
+    },
+    {
+      "id": "ENT-009-556B2F",
+      "conceptId": "ENT-009-556B2F",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-009-556B2F",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity009",
+      "technicalName": "Entity009",
+      "runtimeNamespace": "customer.supporting.entity009",
+      "tableName": "entity009",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det119_f29ef9",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det1203adc1c",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det121_eadf7e",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det1222cac18",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det12389171d",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det1241b9ecc",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det1251ae071",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "b",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 25,
+        "seed": 26
+      }
+    },
+    {
+      "id": "ENT-010-8ECC11",
+      "conceptId": "ENT-010-8ECC11",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-010-8ECC11",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity010",
+      "technicalName": "Entity010",
+      "runtimeNamespace": "customer.supporting.entity010",
+      "tableName": "entity010",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det133_dc0d60",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det134851a46",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det135_b4c118",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det1366da252",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det1373b414f",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det138_abf7bc",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 27,
+        "seed": 28
+      }
+    },
+    {
+      "id": "ENT-011-7A667F",
+      "conceptId": "ENT-011-7A667F",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-011-7A667F",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity011",
+      "technicalName": "Entity011",
+      "runtimeNamespace": "customer.supporting.entity011",
+      "tableName": "entity011",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det14302003d",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det14470140e",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det145_dc44a1",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det146_d66c94",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det147_ac231f",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 29,
+        "seed": 30
+      }
+    },
+    {
+      "id": "ENT-012-A813AC",
+      "conceptId": "ENT-012-A813AC",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-012-A813AC",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity012",
+      "technicalName": "Entity012",
+      "runtimeNamespace": "customer.supporting.entity012",
+      "tableName": "entity012",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det157_cb56d7",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "demo",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "c",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 31,
+        "seed": 32
+      }
+    },
+    {
+      "id": "ENT-013-B3A471",
+      "conceptId": "ENT-013-B3A471",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-013-B3A471",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity013",
+      "technicalName": "Entity013",
+      "runtimeNamespace": "customer.supporting.entity013",
+      "tableName": "entity013",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det169_daa893",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det17070140e",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det171_dc44a1",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det17282f436",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det1756d42a5",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det1768445ad",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det177825497",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 33,
+        "seed": 34
+      }
+    },
+    {
+      "id": "ENT-014-C96D08",
+      "conceptId": "ENT-014-C96D08",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-014-C96D08",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity014",
+      "technicalName": "Entity014",
+      "runtimeNamespace": "customer.supporting.entity014",
+      "tableName": "entity014",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "demo",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 35,
+        "seed": 36
+      }
+    },
+    {
+      "id": "ENT-015-8FE351",
+      "conceptId": "ENT-015-8FE351",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-015-8FE351",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity015",
+      "technicalName": "Entity015",
+      "runtimeNamespace": "customer.supporting.entity015",
+      "tableName": "entity015",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det203_c7726f",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 37,
+        "seed": 38
+      }
+    },
+    {
+      "id": "ENT-016-CD0A23",
+      "conceptId": "ENT-016-CD0A23",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-016-CD0A23",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity016",
+      "technicalName": "Entity016",
+      "runtimeNamespace": "customer.supporting.entity016",
+      "tableName": "entity016",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "e",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 39,
+        "seed": 40
+      }
+    },
+    {
+      "id": "ENT-017-908FDB",
+      "conceptId": "ENT-017-908FDB",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-017-908FDB",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity017",
+      "technicalName": "Entity017",
+      "runtimeNamespace": "customer.supporting.entity017",
+      "tableName": "entity017",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det217_f795e6",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det218_dc44a1",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det2194b73f5",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det2208fb0f3",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det221_ea9cd6",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det22282f436",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det22521af47",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 41,
+        "seed": 42
+      }
+    },
+    {
+      "id": "ENT-018-CFB199",
+      "conceptId": "ENT-018-CFB199",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-018-CFB199",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity018",
+      "technicalName": "Entity018",
+      "runtimeNamespace": "customer.supporting.entity018",
+      "tableName": "entity018",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det2299a7aeb",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det23030909d",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det231_c63f7f",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det23201777c",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 43,
+        "seed": 44
+      }
+    },
+    {
+      "id": "ENT-019-06A21F",
+      "conceptId": "ENT-019-06A21F",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-019-06A21F",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity019",
+      "technicalName": "Entity019",
+      "runtimeNamespace": "customer.supporting.entity019",
+      "tableName": "entity019",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 45,
+        "seed": 46
+      }
+    },
+    {
+      "id": "ENT-020-E75D35",
+      "conceptId": "ENT-020-E75D35",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-020-E75D35",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity020",
+      "technicalName": "Entity020",
+      "runtimeNamespace": "customer.supporting.entity020",
+      "tableName": "entity020",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 47,
+        "seed": 48
+      }
+    },
+    {
+      "id": "ENT-021-064F2B",
+      "conceptId": "ENT-021-064F2B",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-021-064F2B",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity021",
+      "technicalName": "Entity021",
+      "runtimeNamespace": "customer.supporting.entity021",
+      "tableName": "entity021",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det246_a5cefe",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "f",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 49,
+        "seed": 50
+      }
+    },
+    {
+      "id": "ENT-022-F29391",
+      "conceptId": "ENT-022-F29391",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-022-F29391",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity022",
+      "technicalName": "Entity022",
+      "runtimeNamespace": "customer.supporting.entity022",
+      "tableName": "entity022",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det2543198f1",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det2558e77b8",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det256_ff77f4",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det257_f52aea",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det258_c054a6",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 51,
+        "seed": 52
+      }
+    },
+    {
+      "id": "ENT-023-781330",
+      "conceptId": "ENT-023-781330",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-023-781330",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity023",
+      "technicalName": "Entity023",
+      "runtimeNamespace": "customer.supporting.entity023",
+      "tableName": "entity023",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det2622221a8",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det26337c9be",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det26472848f",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "g",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 53,
+        "seed": 54
+      }
+    },
+    {
+      "id": "ENT-024-CF5A43",
+      "conceptId": "ENT-024-CF5A43",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-024-CF5A43",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity024",
+      "technicalName": "Entity024",
+      "runtimeNamespace": "customer.supporting.entity024",
+      "tableName": "entity024",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det27297e15b",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det27303a671",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det2766f5e6a",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det27791deeb",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 55,
+        "seed": 56
+      }
+    },
+    {
+      "id": "ENT-025-6FD72C",
+      "conceptId": "ENT-025-6FD72C",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-025-6FD72C",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity025",
+      "technicalName": "Entity025",
+      "runtimeNamespace": "customer.supporting.entity025",
+      "tableName": "entity025",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det283_d0c65e",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det284_dab5dd",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det28563d744",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "h",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 57,
+        "seed": 58
+      }
+    },
+    {
+      "id": "ENT-026-8E0B67",
+      "conceptId": "ENT-026-8E0B67",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-026-8E0B67",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity026",
+      "technicalName": "Entity026",
+      "runtimeNamespace": "customer.supporting.entity026",
+      "tableName": "entity026",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det2951f0f92",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det296_d72354",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det2978d44f8",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 59,
+        "seed": 60
+      }
+    },
+    {
+      "id": "ENT-027-BBBC17",
+      "conceptId": "ENT-027-BBBC17",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-027-BBBC17",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity027",
+      "technicalName": "Entity027",
+      "runtimeNamespace": "customer.supporting.entity027",
+      "tableName": "entity027",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 61,
+        "seed": 62
+      }
+    },
+    {
+      "id": "ENT-028-A7BAF1",
+      "conceptId": "ENT-028-A7BAF1",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-028-A7BAF1",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "BlueprintEntity_ENT_028_A7BAF1",
+      "technicalName": "BlueprintEntityENT028A7BAF1",
+      "runtimeNamespace": "customer.supporting.blueprint_entity_e_n_t028_a7_b_a_f1",
+      "tableName": "blueprint_entity_e_n_t028_a7_b_a_f1",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 63,
+        "seed": 64
+      }
+    },
+    {
+      "id": "ENT-029-31D1B2",
+      "conceptId": "ENT-029-31D1B2",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-029-31D1B2",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Desired_visual_direction",
+      "technicalName": "DesiredVisualDirection",
+      "runtimeNamespace": "customer.supporting.desired_visual_direction",
+      "tableName": "desired_visual_direction",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "modern_business_saa_s",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "clean",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "clear_hierarchy",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "professional",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "not_overly_decorative",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "responsive_layouts",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 65,
+        "seed": 66
+      }
+    },
+    {
+      "id": "ENT-030-33FC27",
+      "conceptId": "ENT-030-33FC27",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-030-33FC27",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Avoid",
+      "technicalName": "Avoid",
+      "runtimeNamespace": "customer.supporting.avoid",
+      "tableName": "avoid",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "giant_empty_pages",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "excessive_gradient",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "repeated_identical_page_structure_everywhere",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "meaningless_hero_imagery",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "use_real_u_i_hierarchy",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 67,
+        "seed": 68
+      }
+    },
+    {
+      "id": "ENT-031-0E92D9",
+      "conceptId": "ENT-031-0E92D9",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-031-0E92D9",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "BlueprintEntity_ENT_031_0E92D9",
+      "technicalName": "BlueprintEntityENT0310E92D9",
+      "runtimeNamespace": "customer.supporting.blueprint_entity_e_n_t0310_e92_d9",
+      "tableName": "blueprint_entity_e_n_t0310_e92_d9",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 69,
+        "seed": 70
+      }
+    },
+    {
+      "id": "ENT-032-3CDE67",
+      "conceptId": "ENT-032-3CDE67",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-032-3CDE67",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Example_customer_navigation",
+      "technicalName": "ExampleCustomerNavigation",
+      "runtimeNamespace": "customer.supporting.example_customer_navigation",
+      "tableName": "example_customer_navigation",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det3435ecea7",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det345930bec",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det34619f114",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 71,
+        "seed": 72
+      }
+    },
+    {
+      "id": "ENT-033-745ACA",
+      "conceptId": "ENT-033-745ACA",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-033-745ACA",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Example_operations_navigation",
+      "technicalName": "ExampleOperationsNavigation",
+      "runtimeNamespace": "customer.supporting.example_operations_navigation",
+      "tableName": "example_operations_navigation",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det3516bb0db",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det352106786",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det35362d371",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det354904cf7",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det3569d94d6",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det357_ec8a99",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det358206625",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det362_d757a4",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det363_d7801f",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det36432823b",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 73,
+        "seed": 74
+      }
+    },
+    {
+      "id": "ENT-034-44F450",
+      "conceptId": "ENT-034-44F450",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-034-44F450",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "BlueprintEntity_ENT_034_44F450",
+      "technicalName": "BlueprintEntityENT03444F450",
+      "runtimeNamespace": "customer.supporting.blueprint_entity_e_n_t03444_f450",
+      "tableName": "blueprint_entity_e_n_t03444_f450",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det374_c70d1b",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det3761fa47f",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det37836e3cd",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det380026e26",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 75,
+        "seed": 76
+      }
+    },
+    {
+      "id": "ENT-035-01F2C1",
+      "conceptId": "ENT-035-01F2C1",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-035-01F2C1",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity035",
+      "technicalName": "Entity035",
+      "runtimeNamespace": "customer.supporting.entity035",
+      "tableName": "entity035",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det3875ce21d",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det3889c170c",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 77,
+        "seed": 78
+      }
+    },
+    {
+      "id": "ENT-036-81B379",
+      "conceptId": "ENT-036-81B379",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-036-81B379",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity036",
+      "technicalName": "Entity036",
+      "runtimeNamespace": "customer.supporting.entity036",
+      "tableName": "entity036",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det39370140e",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det394_c1d6e5",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 79,
+        "seed": 80
+      }
+    },
+    {
+      "id": "ENT-037-2B83A4",
+      "conceptId": "ENT-037-2B83A4",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-037-2B83A4",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Entity037",
+      "technicalName": "Entity037",
+      "runtimeNamespace": "customer.supporting.entity037",
+      "tableName": "entity037",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det3984b73f5",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det399_dc44a1",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 81,
+        "seed": 82
+      }
+    },
+    {
+      "id": "ENT-038-FC8BAC",
+      "conceptId": "ENT-038-FC8BAC",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-038-FC8BAC",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "BlueprintEntity_ENT_038_FC8BAC",
+      "technicalName": "BlueprintEntityENT038FC8BAC",
+      "runtimeNamespace": "customer.supporting.blueprint_entity_e_n_t038_f_c8_b_a_c",
+      "tableName": "blueprint_entity_e_n_t038_f_c8_b_a_c",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 83,
+        "seed": 84
+      }
+    },
+    {
+      "id": "ENT-039-725784",
+      "conceptId": "ENT-039-725784",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-039-725784",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Examples_of_equipment",
+      "technicalName": "ExamplesOfEquipment",
+      "runtimeNamespace": "customer.supporting.examples_of_equipment",
+      "tableName": "examples_of_equipment",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "s_y35_u",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det41225c6d3",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det41318cdeb",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det414_c512c1",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det4152ef086",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 85,
+        "seed": 86
+      }
+    },
+    {
+      "id": "ENT-040-6096F7",
+      "conceptId": "ENT-040-6096F7",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-040-6096F7",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "At_least_include_examples_of",
+      "technicalName": "AtLeastIncludeExamplesOf",
+      "runtimeNamespace": "customer.supporting.at_least_include_examples_of",
+      "tableName": "at_least_include_examples_of",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "field_det42329d84f",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det4277d9748",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "field_det429037970",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 87,
+        "seed": 88
+      }
+    },
+    {
+      "id": "ENT-041-B2E599",
+      "conceptId": "ENT-041-B2E599",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-041-B2E599",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "BlueprintEntity_ENT_041_B2E599",
+      "technicalName": "BlueprintEntityENT041B2E599",
+      "runtimeNamespace": "customer.supporting.blueprint_entity_e_n_t041_b2_e599",
+      "tableName": "blueprint_entity_e_n_t041_b2_e599",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "name",
+          "logicalType": "STRING",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "logicalType": "TEXT",
+          "required": false
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 89,
+        "seed": 90
+      }
+    },
+    {
+      "id": "ENT-042-F3FD1B",
+      "conceptId": "ENT-042-F3FD1B",
+      "sourceRequirementId": null,
+      "sourceMappingId": "ENT-042-F3FD1B",
+      "kind": "CUSTOMER_SUPPORTING_ENTITY",
+      "displayName": "Do_NOT_implement",
+      "technicalName": "DoNOTImplement",
+      "runtimeNamespace": "customer.supporting.do_n_o_t_implement",
+      "tableName": "do_n_o_t_implement",
+      "runtimeDatabaseDialect": "MYSQL",
+      "sourceRequirementIds": [],
+      "referencedByCanonicalModule": null,
+      "ownershipModel": "OWN",
+      "fields": [
+        {
+          "name": "real_payment_gateway",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "real_deposit_charging",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "real_financial_settlement",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "real_s_m_s_billing",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        },
+        {
+          "name": "production_identity_verification",
+          "logicalType": "STRING",
+          "required": true,
+          "relationTarget": null
+        }
+      ],
+      "relations": [],
+      "layers": [
+        "DB_SCHEMA",
+        "BACKEND_MODEL",
+        "REPOSITORY",
+        "SERVICE",
+        "AUTHORIZATION",
+        "API",
+        "FRONTEND_LIST",
+        "FRONTEND_DETAIL",
+        "FRONTEND_FORM",
+        "SELECTOR",
+        "DEMO_SEED",
+        "TESTS",
+        "MEDIA_BINDING"
+      ],
+      "runtimeRequired": true,
+      "customerVisible": true,
+      "migrationVersions": {
+        "schema": 91,
+        "seed": 92
+      }
+    }
+  ],
+  "domainExtensions": [],
+  "ownershipPatterns": [
+    "OWN",
+    "ASSIGNED",
+    "ALL",
+    "SCOPED"
+  ],
+  "technicalNameCollisions": [],
+  "migrationAllocator": {
+    "existingVersions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "assignments": [
+      {
+        "conceptId": "ENT-001-0EFC2E",
+        "version": 9
+      },
+      {
+        "conceptId": "ENT-001-0EFC2E",
+        "version": 10
+      },
+      {
+        "conceptId": "ENT-002-BA87C4",
+        "version": 11
+      },
+      {
+        "conceptId": "ENT-002-BA87C4",
+        "version": 12
+      },
+      {
+        "conceptId": "ENT-003-BDA177",
+        "version": 13
+      },
+      {
+        "conceptId": "ENT-003-BDA177",
+        "version": 14
+      },
+      {
+        "conceptId": "ENT-004-BDA177",
+        "version": 15
+      },
+      {
+        "conceptId": "ENT-004-BDA177",
+        "version": 16
+      },
+      {
+        "conceptId": "ENT-005-BDA177",
+        "version": 17
+      },
+      {
+        "conceptId": "ENT-005-BDA177",
+        "version": 18
+      },
+      {
+        "conceptId": "ENT-006-BDA177",
+        "version": 19
+      },
+      {
+        "conceptId": "ENT-006-BDA177",
+        "version": 20
+      },
+      {
+        "conceptId": "ENT-007-80AE70",
+        "version": 21
+      },
+      {
+        "conceptId": "ENT-007-80AE70",
+        "version": 22
+      },
+      {
+        "conceptId": "ENT-008-18AF04",
+        "version": 23
+      },
+      {
+        "conceptId": "ENT-008-18AF04",
+        "version": 24
+      },
+      {
+        "conceptId": "ENT-009-556B2F",
+        "version": 25
+      },
+      {
+        "conceptId": "ENT-009-556B2F",
+        "version": 26
+      },
+      {
+        "conceptId": "ENT-010-8ECC11",
+        "version": 27
+      },
+      {
+        "conceptId": "ENT-010-8ECC11",
+        "version": 28
+      },
+      {
+        "conceptId": "ENT-011-7A667F",
+        "version": 29
+      },
+      {
+        "conceptId": "ENT-011-7A667F",
+        "version": 30
+      },
+      {
+        "conceptId": "ENT-012-A813AC",
+        "version": 31
+      },
+      {
+        "conceptId": "ENT-012-A813AC",
+        "version": 32
+      },
+      {
+        "conceptId": "ENT-013-B3A471",
+        "version": 33
+      },
+      {
+        "conceptId": "ENT-013-B3A471",
+        "version": 34
+      },
+      {
+        "conceptId": "ENT-014-C96D08",
+        "version": 35
+      },
+      {
+        "conceptId": "ENT-014-C96D08",
+        "version": 36
+      },
+      {
+        "conceptId": "ENT-015-8FE351",
+        "version": 37
+      },
+      {
+        "conceptId": "ENT-015-8FE351",
+        "version": 38
+      },
+      {
+        "conceptId": "ENT-016-CD0A23",
+        "version": 39
+      },
+      {
+        "conceptId": "ENT-016-CD0A23",
+        "version": 40
+      },
+      {
+        "conceptId": "ENT-017-908FDB",
+        "version": 41
+      },
+      {
+        "conceptId": "ENT-017-908FDB",
+        "version": 42
+      },
+      {
+        "conceptId": "ENT-018-CFB199",
+        "version": 43
+      },
+      {
+        "conceptId": "ENT-018-CFB199",
+        "version": 44
+      },
+      {
+        "conceptId": "ENT-019-06A21F",
+        "version": 45
+      },
+      {
+        "conceptId": "ENT-019-06A21F",
+        "version": 46
+      },
+      {
+        "conceptId": "ENT-020-E75D35",
+        "version": 47
+      },
+      {
+        "conceptId": "ENT-020-E75D35",
+        "version": 48
+      },
+      {
+        "conceptId": "ENT-021-064F2B",
+        "version": 49
+      },
+      {
+        "conceptId": "ENT-021-064F2B",
+        "version": 50
+      },
+      {
+        "conceptId": "ENT-022-F29391",
+        "version": 51
+      },
+      {
+        "conceptId": "ENT-022-F29391",
+        "version": 52
+      },
+      {
+        "conceptId": "ENT-023-781330",
+        "version": 53
+      },
+      {
+        "conceptId": "ENT-023-781330",
+        "version": 54
+      },
+      {
+        "conceptId": "ENT-024-CF5A43",
+        "version": 55
+      },
+      {
+        "conceptId": "ENT-024-CF5A43",
+        "version": 56
+      },
+      {
+        "conceptId": "ENT-025-6FD72C",
+        "version": 57
+      },
+      {
+        "conceptId": "ENT-025-6FD72C",
+        "version": 58
+      },
+      {
+        "conceptId": "ENT-026-8E0B67",
+        "version": 59
+      },
+      {
+        "conceptId": "ENT-026-8E0B67",
+        "version": 60
+      },
+      {
+        "conceptId": "ENT-027-BBBC17",
+        "version": 61
+      },
+      {
+        "conceptId": "ENT-027-BBBC17",
+        "version": 62
+      },
+      {
+        "conceptId": "ENT-028-A7BAF1",
+        "version": 63
+      },
+      {
+        "conceptId": "ENT-028-A7BAF1",
+        "version": 64
+      },
+      {
+        "conceptId": "ENT-029-31D1B2",
+        "version": 65
+      },
+      {
+        "conceptId": "ENT-029-31D1B2",
+        "version": 66
+      },
+      {
+        "conceptId": "ENT-030-33FC27",
+        "version": 67
+      },
+      {
+        "conceptId": "ENT-030-33FC27",
+        "version": 68
+      },
+      {
+        "conceptId": "ENT-031-0E92D9",
+        "version": 69
+      },
+      {
+        "conceptId": "ENT-031-0E92D9",
+        "version": 70
+      },
+      {
+        "conceptId": "ENT-032-3CDE67",
+        "version": 71
+      },
+      {
+        "conceptId": "ENT-032-3CDE67",
+        "version": 72
+      },
+      {
+        "conceptId": "ENT-033-745ACA",
+        "version": 73
+      },
+      {
+        "conceptId": "ENT-033-745ACA",
+        "version": 74
+      },
+      {
+        "conceptId": "ENT-034-44F450",
+        "version": 75
+      },
+      {
+        "conceptId": "ENT-034-44F450",
+        "version": 76
+      },
+      {
+        "conceptId": "ENT-035-01F2C1",
+        "version": 77
+      },
+      {
+        "conceptId": "ENT-035-01F2C1",
+        "version": 78
+      },
+      {
+        "conceptId": "ENT-036-81B379",
+        "version": 79
+      },
+      {
+        "conceptId": "ENT-036-81B379",
+        "version": 80
+      },
+      {
+        "conceptId": "ENT-037-2B83A4",
+        "version": 81
+      },
+      {
+        "conceptId": "ENT-037-2B83A4",
+        "version": 82
+      },
+      {
+        "conceptId": "ENT-038-FC8BAC",
+        "version": 83
+      },
+      {
+        "conceptId": "ENT-038-FC8BAC",
+        "version": 84
+      },
+      {
+        "conceptId": "ENT-039-725784",
+        "version": 85
+      },
+      {
+        "conceptId": "ENT-039-725784",
+        "version": 86
+      },
+      {
+        "conceptId": "ENT-040-6096F7",
+        "version": 87
+      },
+      {
+        "conceptId": "ENT-040-6096F7",
+        "version": 88
+      },
+      {
+        "conceptId": "ENT-041-B2E599",
+        "version": 89
+      },
+      {
+        "conceptId": "ENT-041-B2E599",
+        "version": 90
+      },
+      {
+        "conceptId": "ENT-042-F3FD1B",
+        "version": 91
+      },
+      {
+        "conceptId": "ENT-042-F3FD1B",
+        "version": 92
+      }
+    ],
+    "duplicateVersionCount": 0
+  }
+}

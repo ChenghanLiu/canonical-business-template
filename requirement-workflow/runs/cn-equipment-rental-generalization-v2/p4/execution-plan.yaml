@@ -1,0 +1,3121 @@
+{
+  "schemaVersion": 1,
+  "workflowVersion": "1",
+  "executorVersion": "1.7",
+  "phase": "P4",
+  "dryRun": false,
+  "source": "/Users/liuchenghan/Desktop/canonical-business-template",
+  "output": "/Users/liuchenghan/Desktop/cn-equipment-rental-generalization-v2",
+  "operationCategories": [
+    "COPY_TEMPLATE",
+    "APPLY_PROJECT_IDENTITY",
+    "APPLY_LOCALE",
+    "APPLY_TERMINOLOGY",
+    "CONFIGURE_MODULE",
+    "CONFIGURE_ROLE_CAPABILITY",
+    "MATERIALIZE_ROLE_IDENTITY",
+    "MATERIALIZE_DB_SCHEMA",
+    "MATERIALIZE_BACKEND_MODEL",
+    "MATERIALIZE_REPOSITORY",
+    "MATERIALIZE_SERVICE",
+    "MATERIALIZE_AUTHORIZATION",
+    "MATERIALIZE_API",
+    "MATERIALIZE_FRONTEND_LIST",
+    "MATERIALIZE_FRONTEND_DETAIL",
+    "MATERIALIZE_FRONTEND_FORM",
+    "MATERIALIZE_SELECTOR",
+    "MATERIALIZE_MEDIA_BINDING",
+    "MATERIALIZE_DEMO_SEED",
+    "MATERIALIZE_TESTS",
+    "INTEGRATE_PARENT_EXTENSION",
+    "APPLY_UI_DNA",
+    "CONFIGURE_NAVIGATION",
+    "CONFIGURE_ROLE_LANDING",
+    "CONFIGURE_ANALYTICS",
+    "SEED_DEMO_DATA",
+    "ACQUIRE_DEMO_MEDIA",
+    "CONFIGURE_ENTRY_BEHAVIOR",
+    "UPDATE_CUSTOMER_DOCUMENTATION",
+    "BUILD_BACKEND",
+    "BUILD_FRONTEND",
+    "BUILD_DOCKER",
+    "RUNTIME_DB_MIGRATION_VERIFY",
+    "DATABASE_HEALTH_VERIFY",
+    "BACKEND_HEALTH_VERIFY",
+    "FRONTEND_REACHABILITY_VERIFY",
+    "MINIMAL_RUNTIME_SMOKE",
+    "VERIFY_RUNTIME_POLICIES",
+    "RUN_SMOKE"
+  ],
+  "productPlan": {
+    "schemaVersion": 1,
+    "productIdentity": {
+      "name": "系统名称",
+      "shortName": "系统名称",
+      "positioning": "系统名称",
+      "taglineDirection": "precise operations workspace"
+    },
+    "locale": {
+      "primary": "zh-CN",
+      "customerVisibleLanguages": [
+        "zh-CN"
+      ],
+      "elementPlusLocale": "zh-CN",
+      "statusLabelsRequired": true,
+      "dateNumberCurrencyFormatting": "locale-aware"
+    },
+    "terminology": [
+      {
+        "canonical": "CATALOG",
+        "customerTerm": "商品"
+      },
+      {
+        "canonical": "CATEGORY",
+        "customerTerm": "商品分类"
+      },
+      {
+        "canonical": "ORDER",
+        "customerTerm": "订单"
+      },
+      {
+        "canonical": "DASHBOARD",
+        "customerTerm": "统计看板"
+      },
+      {
+        "canonical": "IDENTITY",
+        "customerTerm": "用户中心"
+      },
+      {
+        "canonical": "MEDIA",
+        "customerTerm": "图片素材"
+      },
+      {
+        "canonical": "NOTIFICATION_IN_APP",
+        "customerTerm": "通知"
+      },
+      {
+        "canonical": "CONTENT",
+        "customerTerm": "公告"
+      },
+      {
+        "canonical": "Order",
+        "customerTerm": "Order"
+      },
+      {
+        "canonical": "Product",
+        "customerTerm": "Product"
+      },
+      {
+        "canonical": "Equipment",
+        "customerTerm": "Equipment"
+      },
+      {
+        "canonical": "User",
+        "customerTerm": "User"
+      },
+      {
+        "canonical": "ROLE",
+        "customerTerm": "角色管理"
+      },
+      {
+        "canonical": "公告",
+        "customerTerm": "公告"
+      },
+      {
+        "canonical": "通知",
+        "customerTerm": "通知"
+      },
+      {
+        "canonical": "客户",
+        "customerTerm": "客户"
+      }
+    ],
+    "entry": {
+      "rootBehavior": "LOGIN_FIRST",
+      "anonymousAccess": "LOGIN",
+      "postLogin": [
+        {
+          "role": "ROLE",
+          "landing": "OPERATIONAL"
+        }
+      ]
+    },
+    "uiDna": {
+      "preset": "SCIENTIFIC_INSTITUTIONAL",
+      "personality": [
+        "scientific",
+        "institutional"
+      ],
+      "palette": "SCIENTIFIC_BLUE",
+      "density": "medium",
+      "whitespace": "medium",
+      "radius": "medium",
+      "elevation": "subtle",
+      "navigationVariant": "STANDARD_HEADER",
+      "homepageArchetype": "INSTITUTIONAL",
+      "heroArchetype": "SPLIT_MEDIA",
+      "listingArchetype": "SEARCH_DIRECTORY",
+      "listingMediaRatio": "3 / 2",
+      "detailArchetype": "TECHNICAL_DETAIL",
+      "authArchetype": "MINIMAL",
+      "dashboardArchetypes": {
+        "ROLE": "OPERATIONAL"
+      },
+      "mediaIntensity": "MEDIUM",
+      "lowVisualVariationRisk": false
+    },
+    "navigation": [
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "ORDER",
+        "label": "订单",
+        "intent": "My Orders",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "ORDER",
+        "label": "订单",
+        "intent": "Order Management",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "NOTIFICATION_IN_APP",
+        "label": "通知",
+        "intent": "Notification In App Surface",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "ORDER",
+        "label": "订单",
+        "intent": "Order Management",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "ORDER",
+        "label": "订单",
+        "intent": "Order Management",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "ORDER",
+        "label": "订单",
+        "intent": "Order Management",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CONTENT",
+        "label": "公告",
+        "intent": "Content Surface",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "IDENTITY",
+        "label": "用户中心",
+        "intent": "Identity Surface",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "ORDER",
+        "label": "订单",
+        "intent": "My Orders",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "ORDER",
+        "label": "订单",
+        "intent": "Order Management",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "ORDER",
+        "label": "订单",
+        "intent": "Order Management",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "ORDER",
+        "label": "订单",
+        "intent": "Order Management",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      },
+      {
+        "role": "ROLE",
+        "module": "CATALOG",
+        "label": "商品",
+        "intent": "Catalog Listing",
+        "routePolicy": "CAPABILITY_GUARDED"
+      }
+    ],
+    "mobileNavigation": [
+      {
+        "role": "ROLE",
+        "intent": "same-critical-surfaces"
+      }
+    ],
+    "homepage": {
+      "archetype": "INSTITUTIONAL",
+      "hero": "SPLIT_MEDIA",
+      "sections": [
+        "QUICK_ACTIONS",
+        "FEATURED_CATALOG",
+        "CATEGORY_EXPLORER",
+        "ANNOUNCEMENT_STRIP"
+      ]
+    },
+    "listing": {
+      "archetype": "SEARCH_DIRECTORY",
+      "mediaRatio": "3 / 2"
+    },
+    "detail": {
+      "archetype": "TECHNICAL_DETAIL"
+    },
+    "auth": {
+      "archetype": "MINIMAL",
+      "requiresLocalMedia": false
+    },
+    "dashboards": [
+      {
+        "role": "ROLE",
+        "archetype": "OPERATIONAL"
+      }
+    ],
+    "roleLandingPages": [
+      {
+        "role": "ROLE",
+        "p1RoleId": "P1ROLE-ITEM",
+        "displayName": "角色管理",
+        "semanticCategory": "OPERATIONS_STAFF",
+        "route": "OPERATIONAL",
+        "landingType": "OPERATIONAL",
+        "rationale": "Derived from P2 capabilities, data scope, explicit role semantics, and negative capability constraints.",
+        "previousLandingType": null
+      }
+    ],
+    "supportingEntities": [],
+    "domainExtensions": [
+      {
+        "id": "EXT-REQ-INV-001",
+        "requirementIds": [
+          "REQ-INV-001"
+        ],
+        "parentCanonicalModule": "CATALOG",
+        "parentCanonicalEntity": "CatalogItem",
+        "extensionConcept": "CustomerRequirementsCatalogItemDetail",
+        "purpose": "Capture customer-specific typed fields without duplicating Canonical lifecycle.",
+        "fieldsOrConcepts": [
+          "typed customer domain attributes"
+        ],
+        "relationshipStyle": "ONE_TO_ONE_TYPED_EXTENSION",
+        "lifecycleOwnership": "CATALOG",
+        "configurationInsufficientReason": "Customer domain data is more specific than terminology/configuration."
+      }
+    ],
+    "semanticInventory": {
+      "roles": [
+        {
+          "id": "ROLE",
+          "p1RoleId": "P1ROLE-ITEM",
+          "displayName": "角色管理",
+          "persona": "customer",
+          "dataScope": "OWN",
+          "semanticCategory": "OPERATIONS_STAFF"
+        }
+      ],
+      "enabledModules": [
+        "CATALOG",
+        "CATEGORY",
+        "CONTENT",
+        "DASHBOARD",
+        "IDENTITY",
+        "MEDIA",
+        "NOTIFICATION_IN_APP",
+        "ORDER",
+        "WALLET_DEMO"
+      ],
+      "negativeCapabilityCount": 1,
+      "mappedWorkflowCount": 15
+    },
+    "mediaPlan": {
+      "intensity": "MEDIUM",
+      "generatedSyntheticImages": 0,
+      "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+      "runtimeLocalAssetsRequired": true,
+      "hotlinksForbidden": true,
+      "opportunities": [
+        {
+          "entityType": "CATALOG",
+          "semanticEntityIdentity": "Order",
+          "slot": "COVER",
+          "required": true,
+          "expectedCoverage": "100%",
+          "semanticSubject": "Order",
+          "minimumGalleryCount": 0,
+          "provenanceRequired": true,
+          "runtimeLocalAssetRequired": true,
+          "generatedImageForbidden": true
+        },
+        {
+          "entityType": "CATALOG",
+          "semanticEntityIdentity": "Product",
+          "slot": "COVER",
+          "required": true,
+          "expectedCoverage": "100%",
+          "semanticSubject": "Product",
+          "minimumGalleryCount": 0,
+          "provenanceRequired": true,
+          "runtimeLocalAssetRequired": true,
+          "generatedImageForbidden": true
+        },
+        {
+          "entityType": "CATALOG",
+          "semanticEntityIdentity": "Equipment",
+          "slot": "COVER",
+          "required": true,
+          "expectedCoverage": "100%",
+          "semanticSubject": "Equipment",
+          "minimumGalleryCount": 0,
+          "provenanceRequired": true,
+          "runtimeLocalAssetRequired": true,
+          "generatedImageForbidden": true
+        },
+        {
+          "entityType": "CATALOG",
+          "semanticEntityIdentity": "CustomerRequirementsCatalogItemDetail",
+          "slot": "COVER",
+          "required": true,
+          "expectedCoverage": "100%",
+          "semanticSubject": "CustomerRequirementsCatalogItemDetail",
+          "minimumGalleryCount": 0,
+          "provenanceRequired": true,
+          "runtimeLocalAssetRequired": true,
+          "generatedImageForbidden": true
+        },
+        {
+          "entityType": "CATALOG",
+          "semanticEntityIdentity": "公告",
+          "slot": "COVER",
+          "required": true,
+          "expectedCoverage": "100%",
+          "semanticSubject": "公告",
+          "minimumGalleryCount": 0,
+          "provenanceRequired": true,
+          "runtimeLocalAssetRequired": true,
+          "generatedImageForbidden": true
+        },
+        {
+          "entityType": "CATALOG",
+          "semanticEntityIdentity": "通知",
+          "slot": "COVER",
+          "required": true,
+          "expectedCoverage": "100%",
+          "semanticSubject": "通知",
+          "minimumGalleryCount": 0,
+          "provenanceRequired": true,
+          "runtimeLocalAssetRequired": true,
+          "generatedImageForbidden": true
+        }
+      ]
+    },
+    "demoData": {
+      "entities": [
+        {
+          "entityType": "Order",
+          "targetCount": 6,
+          "variation": "status and category diversity"
+        },
+        {
+          "entityType": "Product",
+          "targetCount": 12,
+          "variation": "status and category diversity"
+        },
+        {
+          "entityType": "Equipment",
+          "targetCount": 6,
+          "variation": "status and category diversity"
+        },
+        {
+          "entityType": "User",
+          "targetCount": 6,
+          "variation": "status and category diversity"
+        }
+      ],
+      "accounts": [
+        {
+          "role": "ROLE",
+          "displayName": "角色管理",
+          "usernameConvention": "role1",
+          "intendedLanding": "ROLE"
+        }
+      ],
+      "analyticsHistoryRequired": false
+    },
+    "analyticsPlan": {
+      "executiveDashboardRequired": false,
+      "kpis": [],
+      "charts": [],
+      "noFakeDatasets": true,
+      "hardcodedChartDatasets": 0
+    },
+    "contentPlan": {
+      "banners": [
+        {
+          "purpose": "product identity hero support"
+        }
+      ],
+      "announcements": [
+        {
+          "purpose": "customer-relevant operating update"
+        }
+      ]
+    },
+    "statusPresentation": [
+      {
+        "canonicalStatus": "-_已完成",
+        "customerLabel": "-_已完成"
+      },
+      {
+        "canonicalStatus": "-_订单可进入“已完成”",
+        "customerLabel": "-_订单可进入“已完成”"
+      },
+      {
+        "canonicalStatus": "-_完成日期",
+        "customerLabel": "-_完成日期"
+      },
+      {
+        "canonicalStatus": "-_已完成",
+        "customerLabel": "-_已完成"
+      },
+      {
+        "canonicalStatus": "维修完成后可以恢复：",
+        "customerLabel": "维修完成后可以恢复："
+      },
+      {
+        "canonicalStatus": "-_维修完成",
+        "customerLabel": "-_维修完成"
+      },
+      {
+        "canonicalStatus": "-_已完成订单",
+        "customerLabel": "-_已完成订单"
+      },
+      {
+        "canonicalStatus": "-_已完成维修",
+        "customerLabel": "-_已完成维修"
+      }
+    ],
+    "actionPresentation": [
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "ORDER_CREATE_SELF",
+        "customerLabel": "下单"
+      },
+      {
+        "canonicalAction": "ORDER_READ_OWN",
+        "customerLabel": "ORDER_READ_OWN"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "ORDER_CREATE_SELF",
+        "customerLabel": "下单"
+      },
+      {
+        "canonicalAction": "ORDER_READ_OWN",
+        "customerLabel": "ORDER_READ_OWN"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "NOTIFICATION_READ_OWN",
+        "customerLabel": "NOTIFICATION_READ_OWN"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "ORDER_CREATE_SELF",
+        "customerLabel": "下单"
+      },
+      {
+        "canonicalAction": "ORDER_READ_OWN",
+        "customerLabel": "ORDER_READ_OWN"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "ORDER_CREATE_SELF",
+        "customerLabel": "下单"
+      },
+      {
+        "canonicalAction": "ORDER_READ_OWN",
+        "customerLabel": "ORDER_READ_OWN"
+      },
+      {
+        "canonicalAction": "ORDER_CREATE_SELF",
+        "customerLabel": "下单"
+      },
+      {
+        "canonicalAction": "ORDER_READ_OWN",
+        "customerLabel": "ORDER_READ_OWN"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CONTENT_USE",
+        "customerLabel": "CONTENT_USE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "IDENTITY_USE",
+        "customerLabel": "IDENTITY_USE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "ORDER_CREATE_SELF",
+        "customerLabel": "下单"
+      },
+      {
+        "canonicalAction": "ORDER_READ_OWN",
+        "customerLabel": "ORDER_READ_OWN"
+      },
+      {
+        "canonicalAction": "ORDER_CREATE_SELF",
+        "customerLabel": "下单"
+      },
+      {
+        "canonicalAction": "ORDER_READ_OWN",
+        "customerLabel": "ORDER_READ_OWN"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "ORDER_CREATE_SELF",
+        "customerLabel": "下单"
+      },
+      {
+        "canonicalAction": "ORDER_READ_OWN",
+        "customerLabel": "ORDER_READ_OWN"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "ORDER_CREATE_SELF",
+        "customerLabel": "下单"
+      },
+      {
+        "canonicalAction": "ORDER_READ_OWN",
+        "customerLabel": "ORDER_READ_OWN"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      },
+      {
+        "canonicalAction": "CATALOG_MANAGE",
+        "customerLabel": "CATALOG_MANAGE"
+      }
+    ],
+    "deliveryDocumentationIntent": "P3 artifacts are internal build artifacts; P4 may materialize customer delivery docs."
+  },
+  "materializationIr": {
+    "schemaVersion": 1,
+    "executorVersion": "1.7",
+    "runtime": {
+      "database": {
+        "dialect": "MYSQL",
+        "version": "8.4"
+      },
+      "testDatabase": {
+        "dialect": "H2"
+      }
+    },
+    "supportingEntities": [
+      {
+        "id": "PARENT-CATALOG-ITEM",
+        "conceptId": "PARENT-CATALOG-ITEM",
+        "sourceRequirementId": null,
+        "sourceMappingId": "PARENT-CATALOG-ITEM",
+        "kind": "CUSTOMER_SUPPORTING_ENTITY",
+        "displayName": "CatalogItem",
+        "technicalName": "CatalogItem",
+        "runtimeNamespace": "customer.parent.catalog_item",
+        "tableName": "catalog_item",
+        "runtimeDatabaseDialect": "MYSQL",
+        "sourceRequirementIds": [
+          "REQ-INV-001"
+        ],
+        "referencedByCanonicalModule": "CATALOG",
+        "ownershipModel": "SCOPED",
+        "fields": [
+          {
+            "name": "demo_key",
+            "logicalType": "STRING",
+            "required": true
+          }
+        ],
+        "relations": [],
+        "layers": [
+          "DB_SCHEMA",
+          "BACKEND_MODEL",
+          "REPOSITORY",
+          "SERVICE",
+          "AUTHORIZATION",
+          "API",
+          "DEMO_SEED",
+          "TESTS"
+        ],
+        "runtimeRequired": true,
+        "customerVisible": false,
+        "materializationReason": "REQUIRED_PARENT_RUNTIME_CLOSURE",
+        "surfacePolicy": "NO_CAPABILITY_NO_SURFACE",
+        "migrationVersions": {
+          "schema": 9,
+          "seed": 10
+        }
+      }
+    ],
+    "domainExtensions": [
+      {
+        "id": "EXT-REQ-INV-001",
+        "conceptId": "EXT-REQ-INV-001",
+        "sourceRequirementId": "REQ-INV-001",
+        "sourceMappingId": "EXT-REQ-INV-001",
+        "kind": "DOMAIN_EXTENSION",
+        "displayName": "CustomerRequirementsCatalogItemDetail",
+        "technicalName": "CustomerRequirementsCatalogItemDetail",
+        "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+        "tableName": "customer_requirements_catalog_item_detail",
+        "runtimeDatabaseDialect": "MYSQL",
+        "sourceRequirementIds": [
+          "REQ-INV-001"
+        ],
+        "parentCanonicalModule": "CATALOG",
+        "parentCanonicalEntity": "CatalogItem",
+        "relationshipStyle": "ONE_TO_ONE_TYPED_EXTENSION",
+        "lifecycleOwnership": "CATALOG",
+        "fields": [
+          {
+            "name": "typed_customer_domain_attributes",
+            "logicalType": "STRING",
+            "required": false,
+            "relationTarget": null
+          }
+        ],
+        "layers": [
+          "DB_SCHEMA",
+          "BACKEND_MODEL",
+          "REPOSITORY",
+          "SERVICE",
+          "AUTHORIZATION",
+          "API",
+          "FRONTEND_DETAIL",
+          "FRONTEND_FORM",
+          "PARENT_EXTENSION",
+          "DEMO_SEED",
+          "TESTS"
+        ],
+        "runtimeRequired": true,
+        "customerVisible": true,
+        "migrationVersions": {
+          "schema": 11,
+          "seed": 12
+        }
+      }
+    ],
+    "ownershipPatterns": [
+      "OWN",
+      "ASSIGNED",
+      "ALL",
+      "SCOPED"
+    ],
+    "technicalNameCollisions": [],
+    "migrationAllocator": {
+      "existingVersions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "assignments": [
+        {
+          "conceptId": "PARENT-CATALOG-ITEM",
+          "version": 9
+        },
+        {
+          "conceptId": "PARENT-CATALOG-ITEM",
+          "version": 10
+        },
+        {
+          "conceptId": "EXT-REQ-INV-001",
+          "version": 11
+        },
+        {
+          "conceptId": "EXT-REQ-INV-001",
+          "version": 12
+        }
+      ],
+      "duplicateVersionCount": 0
+    }
+  },
+  "seedManifest": {
+    "schemaVersion": 1,
+    "executorVersion": "1.7",
+    "rows": [
+      {
+        "seedId": "SEED-PARENT-CATALOG-ITEM",
+        "conceptId": "PARENT-CATALOG-ITEM",
+        "table": "catalog_item",
+        "seedKey": "catalog_item-demo",
+        "values": {
+          "id": 1001,
+          "demo_key": "demo-demo_key"
+        },
+        "requiredRelations": [],
+        "dependencies": [],
+        "validationStatus": "PASS"
+      },
+      {
+        "seedId": "SEED-EXT-REQ-INV-001",
+        "conceptId": "EXT-REQ-INV-001",
+        "table": "customer_requirements_catalog_item_detail",
+        "seedKey": "customer_requirements_catalog_item_detail-demo",
+        "values": {
+          "id": 1001,
+          "catalog_item_id": 1001,
+          "typed_customer_domain_attributes": "demo-typed_customer_domain_attributes"
+        },
+        "requiredRelations": [
+          {
+            "relationId": "customer_requirements_catalog_item_detail.catalog_item_id",
+            "childConceptId": "EXT-REQ-INV-001",
+            "childTable": "customer_requirements_catalog_item_detail",
+            "column": "catalog_item_id",
+            "childColumn": "catalog_item_id",
+            "source": "P4_SUPPORTING_ENTITY",
+            "parentConcept": "CatalogItem",
+            "parentConceptId": "PARENT-CATALOG-ITEM",
+            "parentTable": "catalog_item",
+            "parentRuntimeResource": "catalog_item",
+            "parentPersistenceVerified": true,
+            "parentSeedStrategy": "RESOLVED_GENERATED_PARENT_SEED",
+            "parentSeedKey": "catalog_item-demo",
+            "parentSeedVerified": true,
+            "resolvedValue": 1001,
+            "referenceKey": "catalog_item-demo",
+            "resolutionStatus": "RESOLVED_GENERATED_PARENT_SEED",
+            "usesMagicLiteral": false,
+            "unique": true
+          }
+        ],
+        "dependencies": [
+          "catalog_item"
+        ],
+        "validationStatus": "PASS"
+      }
+    ],
+    "dependencyCount": 1,
+    "requiredRelationCount": 1,
+    "syntacticallyPopulatedRelationCount": 1,
+    "resolvedRelationCount": 1,
+    "semanticallyResolvedRelationCount": 1,
+    "unresolvedParentRuntimeRelations": [],
+    "unresolvedParentSeedRelations": [],
+    "magicLiteralRelationCount": 0,
+    "unresolvedRelations": [],
+    "semanticValidationStatus": "PASS",
+    "semanticMaterializationVerified": true,
+    "validationStatus": "PASS"
+  },
+  "roleMaterializationEvidence": {
+    "schemaVersion": 1,
+    "executorVersion": "1.7",
+    "authEntryPolicy": "AUTH_FIRST",
+    "authEntryMaterialized": true,
+    "roleSeedMigrationVersion": 13,
+    "roleSeedMigrationPath": "backend/src/main/resources/db/migration/V13__customer_role_identity.sql",
+    "frontendPolicyPath": "frontend/src/config/generatedRolePolicy.ts",
+    "roles": [
+      {
+        "plannedRoleId": "ROLE",
+        "p1RoleId": "P1ROLE-ITEM",
+        "p2RoleId": "ROLE",
+        "displayName": "角色管理",
+        "technicalRoleId": "ROLE",
+        "runtimeRoleId": "ROLE",
+        "personaType": "customer",
+        "dataScope": "OWN",
+        "dataScopes": [
+          "OWN",
+          "SCOPED"
+        ],
+        "capabilities": [
+          "CAP-FUNC-001",
+          "CAP-FUNC-002",
+          "CAP-FUNC-003",
+          "CAP-FUNC-004",
+          "CAP-FUNC-005",
+          "CAP-FUNC-006",
+          "CAP-FUNC-007",
+          "CAP-FUNC-008",
+          "CAP-FUNC-009",
+          "CAP-FUNC-010",
+          "CAP-FUNC-011",
+          "CAP-FUNC-012",
+          "CAP-FUNC-013",
+          "CAP-FUNC-014",
+          "CAP-FUNC-015",
+          "CAP-FUNC-016",
+          "CAP-FUNC-017",
+          "CAP-FUNC-018",
+          "CAP-FUNC-019",
+          "CAP-FUNC-020",
+          "CAP-FUNC-021",
+          "CAP-FUNC-022",
+          "CAP-FUNC-023",
+          "CAP-FUNC-024",
+          "CAP-FUNC-025",
+          "CAP-FUNC-026",
+          "CAP-FUNC-027",
+          "CAP-FUNC-028",
+          "CAP-FUNC-029",
+          "CAP-FUNC-030",
+          "CAP-FUNC-031",
+          "CAP-FUNC-032",
+          "CAP-FUNC-033",
+          "CAP-FUNC-034",
+          "CAP-FUNC-035",
+          "CAP-FUNC-036",
+          "CAP-FUNC-037",
+          "CAP-FUNC-038",
+          "CAP-FUNC-039",
+          "CAP-FUNC-040",
+          "CAP-FUNC-041",
+          "CAP-FUNC-042",
+          "CAP-FUNC-043",
+          "CAP-FUNC-044",
+          "CAP-FUNC-045",
+          "CAP-FUNC-046",
+          "CAP-FUNC-047",
+          "CAP-FUNC-048",
+          "CAP-FUNC-049",
+          "CAP-FUNC-050",
+          "CAP-FUNC-051",
+          "CAP-FUNC-052",
+          "CAP-FUNC-053",
+          "CAP-FUNC-054",
+          "CAP-FUNC-055",
+          "CAP-FUNC-056"
+        ],
+        "negativeCapabilities": [
+          "EXPLICITLY_PROHIBITED_CAPABILITY",
+          "EXPLICITLY_PROHIBITED_CAPABILITY"
+        ],
+        "runtimePermissions": [
+          "ANNOUNCEMENT_MANAGE",
+          "BANNER_MANAGE",
+          "BOOKING_APPROVE",
+          "BOOKING_READ_ALL",
+          "CATEGORY_READ",
+          "DASHBOARD_READ",
+          "FEEDBACK_MANAGE",
+          "MEDIA_MANAGE",
+          "ORDER_MANAGE",
+          "RENTAL_MANAGE",
+          "RESOURCE_MANAGE",
+          "RESOURCE_READ",
+          "REVIEW_MODERATE",
+          "TASK_MANAGE",
+          "TASK_READ_ALL",
+          "USER_READ"
+        ],
+        "landingArchetype": "OPERATIONAL",
+        "landing": "OPERATIONAL",
+        "landingRoute": "/admin",
+        "landingRouteExists": true,
+        "workspace": "operations",
+        "surfaceGroups": [
+          "Catalog Detail",
+          "Catalog Listing",
+          "Content Surface",
+          "Identity Surface",
+          "My Orders",
+          "Notification In App Surface",
+          "Order Management"
+        ],
+        "authorizationBindings": [
+          {
+            "authority": "ROLE_ROLE"
+          }
+        ],
+        "demoAccountRequired": true,
+        "demoAccount": {
+          "username": "role1",
+          "password": "user123",
+          "enabled": true,
+          "displayName": "角色管理",
+          "role": "ROLE"
+        },
+        "loginVerified": "PROJECTED_STATIC",
+        "collapseStatus": "PRESERVED",
+        "materializationStatus": "COMPLETE_EVIDENCE"
+      }
+    ],
+    "metrics": {
+      "explicitRolesPlanned": 1,
+      "explicitRolesMaterialized": 1,
+      "explicitRuntimeRoleCoverage": 1.0,
+      "runtimeRoleCollapses": 0,
+      "unapprovedRuntimeRoleCollapseCount": 0,
+      "demoRolesRequired": 1,
+      "demoRolesWithWorkingAccounts": 1,
+      "demoRoleAccountCoverage": 1.0,
+      "rolesWithPlannedLanding": 1,
+      "rolesWithMaterializedLanding": 1,
+      "roleLandingMaterializationCoverage": 1.0,
+      "roleSurfacesPlanned": 7,
+      "roleSurfacesMaterialized": 7,
+      "roleSurfaceCoverage": 1.0,
+      "deadSurfacePlanCount": 0
+    }
+  },
+  "runtimeServiceGraph": {
+    "schemaVersion": 1,
+    "executorVersion": "1.7",
+    "runtimeMode": "DOCKER_COMPOSE",
+    "services": [
+      {
+        "serviceId": "database",
+        "serviceType": "DATABASE",
+        "composeServiceName": "mysql",
+        "required": true,
+        "dependencies": [],
+        "startupMode": "DOCKER_COMPOSE",
+        "healthCheck": {
+          "type": "COMPOSE_HEALTH"
+        },
+        "reachabilityCheck": null,
+        "startupTimeout": 180,
+        "requiredForRuntimeVerified": true,
+        "requiredForSmoke": false
+      },
+      {
+        "serviceId": "backend",
+        "serviceType": "BACKEND",
+        "composeServiceName": "backend",
+        "required": true,
+        "dependencies": [
+          "database"
+        ],
+        "startupMode": "DOCKER_COMPOSE",
+        "healthCheck": null,
+        "reachabilityCheck": {
+          "url": "http://localhost:8093/actuator/health",
+          "expect": "UP"
+        },
+        "startupTimeout": 180,
+        "requiredForRuntimeVerified": true,
+        "requiredForSmoke": true
+      },
+      {
+        "serviceId": "frontend",
+        "serviceType": "FRONTEND",
+        "composeServiceName": "frontend",
+        "required": true,
+        "dependencies": [
+          "backend"
+        ],
+        "startupMode": "DOCKER_COMPOSE",
+        "healthCheck": null,
+        "reachabilityCheck": {
+          "url": "http://localhost:8094/"
+        },
+        "startupTimeout": 180,
+        "requiredForRuntimeVerified": true,
+        "requiredForSmoke": true
+      }
+    ],
+    "dependencies": [
+      {
+        "from": "database",
+        "to": "backend"
+      },
+      {
+        "from": "backend",
+        "to": "frontend"
+      }
+    ],
+    "requiredServiceClosure": [
+      "backend",
+      "database",
+      "frontend"
+    ],
+    "startupOrder": [
+      "database",
+      "backend",
+      "frontend"
+    ],
+    "verificationMapping": {
+      "DATABASE_HEALTH_VERIFY": "database",
+      "BACKEND_HEALTH_VERIFY": "backend",
+      "FRONTEND_REACHABILITY_VERIFY": "frontend"
+    }
+  },
+  "pathRegistry": [
+    {
+      "operationId": "OP-001",
+      "conceptId": null,
+      "artifactKind": "COPY_TEMPLATE",
+      "path": "/Users/liuchenghan/Desktop/cn-equipment-rental-generalization-v2",
+      "writeMode": "CREATE",
+      "expectedProducer": "COPY_TEMPLATE"
+    },
+    {
+      "operationId": "OP-002",
+      "conceptId": null,
+      "artifactKind": "APPLY_PROJECT_IDENTITY",
+      "path": "CUSTOMER_PRODUCT.md",
+      "writeMode": "CREATE",
+      "expectedProducer": "APPLY_PROJECT_IDENTITY"
+    },
+    {
+      "operationId": "OP-003",
+      "conceptId": null,
+      "artifactKind": "APPLY_LOCALE",
+      "path": "config/customer-locale.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "APPLY_LOCALE"
+    },
+    {
+      "operationId": "OP-004",
+      "conceptId": null,
+      "artifactKind": "APPLY_TERMINOLOGY",
+      "path": "config/terminology.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "APPLY_TERMINOLOGY"
+    },
+    {
+      "operationId": "OP-005",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-006",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-007",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-008",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-009",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-010",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-011",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-012",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-013",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-014",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-015",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-016",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-017",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-018",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_MODULE",
+      "path": "config/modules.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "CONFIGURE_MODULE"
+    },
+    {
+      "operationId": "OP-019",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_ROLE_CAPABILITY",
+      "path": "config/role-capabilities.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "CONFIGURE_ROLE_CAPABILITY"
+    },
+    {
+      "operationId": "OP-020",
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "artifactKind": "migration",
+      "path": "backend/src/main/resources/db/migration/V9__catalog_item.sql",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_DB_SCHEMA"
+    },
+    {
+      "operationId": "OP-021",
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "artifactKind": "backendModel",
+      "path": "backend/src/main/java/customer/domain/CatalogItem.java",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_BACKEND_MODEL"
+    },
+    {
+      "operationId": "OP-022",
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "artifactKind": "repository",
+      "path": "backend/src/main/java/customer/repository/CatalogItemRepository.java",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_REPOSITORY"
+    },
+    {
+      "operationId": "OP-023",
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "artifactKind": "service",
+      "path": "backend/src/main/java/customer/service/CatalogItemService.java",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_SERVICE"
+    },
+    {
+      "operationId": "OP-024",
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "artifactKind": "authorization",
+      "path": "backend/src/main/java/customer/security/CatalogItemAuthorization.java",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_AUTHORIZATION"
+    },
+    {
+      "operationId": "OP-025",
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "artifactKind": "api",
+      "path": "backend/src/main/java/customer/api/CatalogItemController.java",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_API"
+    },
+    {
+      "operationId": "OP-026",
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "artifactKind": "seedMigration",
+      "path": "backend/src/main/resources/db/migration/V10__catalog_item_seed.sql",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_DEMO_SEED"
+    },
+    {
+      "operationId": "OP-027",
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "artifactKind": "test",
+      "path": "backend/src/test/java/customer/CatalogItemMaterializationTest.java",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_TESTS"
+    },
+    {
+      "operationId": "OP-028",
+      "conceptId": "EXT-REQ-INV-001",
+      "artifactKind": "migration",
+      "path": "backend/src/main/resources/db/migration/V11__customer_requirements_catalog_item_detail.sql",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_DB_SCHEMA"
+    },
+    {
+      "operationId": "OP-029",
+      "conceptId": "EXT-REQ-INV-001",
+      "artifactKind": "backendModel",
+      "path": "backend/src/main/java/customer/domain/CustomerRequirementsCatalogItemDetail.java",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_BACKEND_MODEL"
+    },
+    {
+      "operationId": "OP-030",
+      "conceptId": "EXT-REQ-INV-001",
+      "artifactKind": "repository",
+      "path": "backend/src/main/java/customer/repository/CustomerRequirementsCatalogItemDetailRepository.java",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_REPOSITORY"
+    },
+    {
+      "operationId": "OP-031",
+      "conceptId": "EXT-REQ-INV-001",
+      "artifactKind": "service",
+      "path": "backend/src/main/java/customer/service/CustomerRequirementsCatalogItemDetailService.java",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_SERVICE"
+    },
+    {
+      "operationId": "OP-032",
+      "conceptId": "EXT-REQ-INV-001",
+      "artifactKind": "authorization",
+      "path": "backend/src/main/java/customer/security/CustomerRequirementsCatalogItemDetailAuthorization.java",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_AUTHORIZATION"
+    },
+    {
+      "operationId": "OP-033",
+      "conceptId": "EXT-REQ-INV-001",
+      "artifactKind": "api",
+      "path": "backend/src/main/java/customer/api/CustomerRequirementsCatalogItemDetailController.java",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_API"
+    },
+    {
+      "operationId": "OP-034",
+      "conceptId": "EXT-REQ-INV-001",
+      "artifactKind": "frontendDetail",
+      "path": "frontend/src/customer/CustomerRequirementsCatalogItemDetailDetail.vue",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_FRONTEND_DETAIL"
+    },
+    {
+      "operationId": "OP-035",
+      "conceptId": "EXT-REQ-INV-001",
+      "artifactKind": "frontendForm",
+      "path": "frontend/src/customer/CustomerRequirementsCatalogItemDetailForm.vue",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_FRONTEND_FORM"
+    },
+    {
+      "operationId": "OP-036",
+      "conceptId": "EXT-REQ-INV-001",
+      "artifactKind": "parentExtension",
+      "path": "config/parent-extension-wiring.yaml",
+      "writeMode": "APPEND_STRUCTURED",
+      "expectedProducer": "INTEGRATE_PARENT_EXTENSION"
+    },
+    {
+      "operationId": "OP-037",
+      "conceptId": "EXT-REQ-INV-001",
+      "artifactKind": "seedMigration",
+      "path": "backend/src/main/resources/db/migration/V12__customer_requirements_catalog_item_detail_seed.sql",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_DEMO_SEED"
+    },
+    {
+      "operationId": "OP-038",
+      "conceptId": "EXT-REQ-INV-001",
+      "artifactKind": "test",
+      "path": "backend/src/test/java/customer/CustomerRequirementsCatalogItemDetailMaterializationTest.java",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_TESTS"
+    },
+    {
+      "operationId": "OP-039",
+      "conceptId": null,
+      "artifactKind": "seedMigration",
+      "path": "backend/src/main/resources/db/migration/V13__customer_role_identity.sql",
+      "writeMode": "CREATE",
+      "expectedProducer": "MATERIALIZE_ROLE_IDENTITY"
+    },
+    {
+      "operationId": "OP-040",
+      "conceptId": null,
+      "artifactKind": "APPLY_UI_DNA",
+      "path": "config/ui-dna.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "APPLY_UI_DNA"
+    },
+    {
+      "operationId": "OP-041",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_NAVIGATION",
+      "path": "config/navigation.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "CONFIGURE_NAVIGATION"
+    },
+    {
+      "operationId": "OP-042",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_ROLE_LANDING",
+      "path": "config/role-landings.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "CONFIGURE_ROLE_LANDING"
+    },
+    {
+      "operationId": "OP-043",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_ANALYTICS",
+      "path": "config/analytics.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "CONFIGURE_ANALYTICS"
+    },
+    {
+      "operationId": "OP-044",
+      "conceptId": null,
+      "artifactKind": "SEED_DEMO_DATA",
+      "path": "config/demo-data.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "SEED_DEMO_DATA"
+    },
+    {
+      "operationId": "OP-045",
+      "conceptId": null,
+      "artifactKind": "ACQUIRE_DEMO_MEDIA",
+      "path": "demo-assets/media",
+      "writeMode": "CREATE",
+      "expectedProducer": "ACQUIRE_DEMO_MEDIA"
+    },
+    {
+      "operationId": "OP-046",
+      "conceptId": null,
+      "artifactKind": "CONFIGURE_ENTRY_BEHAVIOR",
+      "path": "config/entry.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "CONFIGURE_ENTRY_BEHAVIOR"
+    },
+    {
+      "operationId": "OP-047",
+      "conceptId": null,
+      "artifactKind": "UPDATE_CUSTOMER_DOCUMENTATION",
+      "path": "README.md",
+      "writeMode": "CREATE",
+      "expectedProducer": "UPDATE_CUSTOMER_DOCUMENTATION"
+    },
+    {
+      "operationId": "OP-048",
+      "conceptId": null,
+      "artifactKind": "BUILD_BACKEND",
+      "path": "backend",
+      "writeMode": "CREATE",
+      "expectedProducer": "BUILD_BACKEND"
+    },
+    {
+      "operationId": "OP-049",
+      "conceptId": null,
+      "artifactKind": "BUILD_FRONTEND",
+      "path": "frontend",
+      "writeMode": "CREATE",
+      "expectedProducer": "BUILD_FRONTEND"
+    },
+    {
+      "operationId": "OP-050",
+      "conceptId": null,
+      "artifactKind": "BUILD_DOCKER",
+      "path": "docker",
+      "writeMode": "CREATE",
+      "expectedProducer": "BUILD_DOCKER"
+    },
+    {
+      "operationId": "OP-051",
+      "conceptId": null,
+      "artifactKind": "RUNTIME_DB_MIGRATION_VERIFY",
+      "path": "runtime-evidence.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "RUNTIME_DB_MIGRATION_VERIFY"
+    },
+    {
+      "operationId": "OP-052",
+      "conceptId": null,
+      "artifactKind": "DATABASE_HEALTH_VERIFY",
+      "path": "runtime-evidence.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "DATABASE_HEALTH_VERIFY"
+    },
+    {
+      "operationId": "OP-053",
+      "conceptId": null,
+      "artifactKind": "BACKEND_HEALTH_VERIFY",
+      "path": "runtime-evidence.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "BACKEND_HEALTH_VERIFY"
+    },
+    {
+      "operationId": "OP-054",
+      "conceptId": null,
+      "artifactKind": "FRONTEND_REACHABILITY_VERIFY",
+      "path": "runtime-evidence.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "FRONTEND_REACHABILITY_VERIFY"
+    },
+    {
+      "operationId": "OP-055",
+      "conceptId": null,
+      "artifactKind": "MINIMAL_RUNTIME_SMOKE",
+      "path": "runtime-evidence.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "MINIMAL_RUNTIME_SMOKE"
+    },
+    {
+      "operationId": "OP-056",
+      "conceptId": null,
+      "artifactKind": "VERIFY_RUNTIME_POLICIES",
+      "path": "runtime-policy-evidence.yaml",
+      "writeMode": "CREATE",
+      "expectedProducer": "VERIFY_RUNTIME_POLICIES"
+    }
+  ],
+  "writeCollisions": [],
+  "migrationVersionCollisionCount": 0,
+  "runtimeDatabase": {
+    "dialect": "MYSQL",
+    "version": "8.4"
+  },
+  "testDatabaseDialect": "H2",
+  "runtimeRequired": true,
+  "validationGates": [
+    "STATIC_ARTIFACT_VALIDATION",
+    "GENERATED_TEST_DISCOVERY",
+    "BACKEND_BUILD_VERIFY",
+    "FRONTEND_BUILD_VERIFY",
+    "RUNTIME_DB_MIGRATION_VERIFY",
+    "DOCKER_BUILD_VERIFY",
+    "DATABASE_HEALTH_VERIFY",
+    "BACKEND_HEALTH_VERIFY",
+    "FRONTEND_REACHABILITY_VERIFY",
+    "MINIMAL_RUNTIME_SMOKE",
+    "MEDIA_VALIDATION"
+  ],
+  "mediaProviderMode": "REAL",
+  "operations": [
+    {
+      "id": "OP-001",
+      "type": "COPY_TEMPLATE",
+      "target": "/Users/liuchenghan/Desktop/cn-equipment-rental-generalization-v2",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "canonical-template-source",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-002",
+      "type": "APPLY_PROJECT_IDENTITY",
+      "target": "CUSTOMER_PRODUCT.md",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-003",
+      "type": "APPLY_LOCALE",
+      "target": "config/customer-locale.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-004",
+      "type": "APPLY_TERMINOLOGY",
+      "target": "config/terminology.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-005",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-006",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-007",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-008",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-009",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-010",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-011",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-012",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-013",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-014",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-015",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-016",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-017",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-018",
+      "type": "CONFIGURE_MODULE",
+      "target": "config/modules.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "module-selection.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-019",
+      "type": "CONFIGURE_ROLE_CAPABILITY",
+      "target": "config/role-capabilities.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "role-capability-matrix.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-020",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V9__catalog_item.sql",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "runtimeNamespace": "customer.parent.catalog_item",
+      "layer": "DB_SCHEMA",
+      "artifactKind": "migration",
+      "writeMode": "CREATE",
+      "dependsOn": [],
+      "runtimeMaterialization": true,
+      "migrationVersion": 9,
+      "runtimeDialect": "MYSQL"
+    },
+    {
+      "id": "OP-021",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/CatalogItem.java",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "runtimeNamespace": "customer.parent.catalog_item",
+      "layer": "BACKEND_MODEL",
+      "artifactKind": "backendModel",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-020"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-022",
+      "type": "MATERIALIZE_REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/CatalogItemRepository.java",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "runtimeNamespace": "customer.parent.catalog_item",
+      "layer": "REPOSITORY",
+      "artifactKind": "repository",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-021"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-023",
+      "type": "MATERIALIZE_SERVICE",
+      "target": "backend/src/main/java/customer/service/CatalogItemService.java",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "runtimeNamespace": "customer.parent.catalog_item",
+      "layer": "SERVICE",
+      "artifactKind": "service",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-022"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-024",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/CatalogItemAuthorization.java",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "runtimeNamespace": "customer.parent.catalog_item",
+      "layer": "AUTHORIZATION",
+      "artifactKind": "authorization",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-023"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-025",
+      "type": "MATERIALIZE_API",
+      "target": "backend/src/main/java/customer/api/CatalogItemController.java",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "runtimeNamespace": "customer.parent.catalog_item",
+      "layer": "API",
+      "artifactKind": "api",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-024"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-026",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V10__catalog_item_seed.sql",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "runtimeNamespace": "customer.parent.catalog_item",
+      "layer": "DEMO_SEED",
+      "artifactKind": "seedMigration",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-025"
+      ],
+      "runtimeMaterialization": true,
+      "migrationVersion": 10,
+      "runtimeDialect": "MYSQL"
+    },
+    {
+      "id": "OP-027",
+      "type": "MATERIALIZE_TESTS",
+      "target": "backend/src/test/java/customer/CatalogItemMaterializationTest.java",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "PARENT-CATALOG-ITEM",
+      "conceptKind": "CUSTOMER_SUPPORTING_ENTITY",
+      "conceptName": "CatalogItem",
+      "technicalName": "CatalogItem",
+      "runtimeNamespace": "customer.parent.catalog_item",
+      "layer": "TESTS",
+      "artifactKind": "test",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-026"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-028",
+      "type": "MATERIALIZE_DB_SCHEMA",
+      "target": "backend/src/main/resources/db/migration/V11__customer_requirements_catalog_item_detail.sql",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+      "layer": "DB_SCHEMA",
+      "artifactKind": "migration",
+      "writeMode": "CREATE",
+      "dependsOn": [],
+      "runtimeMaterialization": true,
+      "migrationVersion": 11,
+      "runtimeDialect": "MYSQL"
+    },
+    {
+      "id": "OP-029",
+      "type": "MATERIALIZE_BACKEND_MODEL",
+      "target": "backend/src/main/java/customer/domain/CustomerRequirementsCatalogItemDetail.java",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+      "layer": "BACKEND_MODEL",
+      "artifactKind": "backendModel",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-028"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-030",
+      "type": "MATERIALIZE_REPOSITORY",
+      "target": "backend/src/main/java/customer/repository/CustomerRequirementsCatalogItemDetailRepository.java",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+      "layer": "REPOSITORY",
+      "artifactKind": "repository",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-029"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-031",
+      "type": "MATERIALIZE_SERVICE",
+      "target": "backend/src/main/java/customer/service/CustomerRequirementsCatalogItemDetailService.java",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+      "layer": "SERVICE",
+      "artifactKind": "service",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-030"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-032",
+      "type": "MATERIALIZE_AUTHORIZATION",
+      "target": "backend/src/main/java/customer/security/CustomerRequirementsCatalogItemDetailAuthorization.java",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+      "layer": "AUTHORIZATION",
+      "artifactKind": "authorization",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-031"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-033",
+      "type": "MATERIALIZE_API",
+      "target": "backend/src/main/java/customer/api/CustomerRequirementsCatalogItemDetailController.java",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+      "layer": "API",
+      "artifactKind": "api",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-032"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-034",
+      "type": "MATERIALIZE_FRONTEND_DETAIL",
+      "target": "frontend/src/customer/CustomerRequirementsCatalogItemDetailDetail.vue",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+      "layer": "FRONTEND_DETAIL",
+      "artifactKind": "frontendDetail",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-033"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-035",
+      "type": "MATERIALIZE_FRONTEND_FORM",
+      "target": "frontend/src/customer/CustomerRequirementsCatalogItemDetailForm.vue",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+      "layer": "FRONTEND_FORM",
+      "artifactKind": "frontendForm",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-034"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-036",
+      "type": "INTEGRATE_PARENT_EXTENSION",
+      "target": "config/parent-extension-wiring.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+      "layer": "PARENT_EXTENSION",
+      "artifactKind": "parentExtension",
+      "writeMode": "APPEND_STRUCTURED",
+      "dependsOn": [
+        "OP-035"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-037",
+      "type": "MATERIALIZE_DEMO_SEED",
+      "target": "backend/src/main/resources/db/migration/V12__customer_requirements_catalog_item_detail_seed.sql",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+      "layer": "DEMO_SEED",
+      "artifactKind": "seedMigration",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-036"
+      ],
+      "runtimeMaterialization": true,
+      "migrationVersion": 12,
+      "runtimeDialect": "MYSQL"
+    },
+    {
+      "id": "OP-038",
+      "type": "MATERIALIZE_TESTS",
+      "target": "backend/src/test/java/customer/CustomerRequirementsCatalogItemDetailMaterializationTest.java",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "materialization-ir.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "conceptId": "EXT-REQ-INV-001",
+      "conceptKind": "DOMAIN_EXTENSION",
+      "conceptName": "CustomerRequirementsCatalogItemDetail",
+      "technicalName": "CustomerRequirementsCatalogItemDetail",
+      "runtimeNamespace": "customer.extension.customer_requirements_catalog_item_detail",
+      "layer": "TESTS",
+      "artifactKind": "test",
+      "writeMode": "CREATE",
+      "dependsOn": [
+        "OP-037"
+      ],
+      "runtimeMaterialization": true
+    },
+    {
+      "id": "OP-039",
+      "type": "MATERIALIZE_ROLE_IDENTITY",
+      "target": "backend/src/main/resources/db/migration/V13__customer_role_identity.sql",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "role-capability-matrix.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": [],
+      "runtimeMaterialization": true,
+      "layer": "ROLE_IDENTITY",
+      "artifactKind": "seedMigration",
+      "writeMode": "CREATE",
+      "migrationVersion": 13,
+      "runtimeDialect": "MYSQL"
+    },
+    {
+      "id": "OP-040",
+      "type": "APPLY_UI_DNA",
+      "target": "config/ui-dna.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-041",
+      "type": "CONFIGURE_NAVIGATION",
+      "target": "config/navigation.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-042",
+      "type": "CONFIGURE_ROLE_LANDING",
+      "target": "config/role-landings.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-043",
+      "type": "CONFIGURE_ANALYTICS",
+      "target": "config/analytics.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-044",
+      "type": "SEED_DEMO_DATA",
+      "target": "config/demo-data.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-045",
+      "type": "ACQUIRE_DEMO_MEDIA",
+      "target": "demo-assets/media",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": "real-media",
+      "dependsOn": []
+    },
+    {
+      "id": "OP-046",
+      "type": "CONFIGURE_ENTRY_BEHAVIOR",
+      "target": "config/entry.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-047",
+      "type": "UPDATE_CUSTOMER_DOCUMENTATION",
+      "target": "README.md",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "product-plan.yaml",
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-048",
+      "type": "BUILD_BACKEND",
+      "target": "backend",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-049",
+      "type": "BUILD_FRONTEND",
+      "target": "frontend",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": []
+    },
+    {
+      "id": "OP-050",
+      "type": "BUILD_DOCKER",
+      "target": "docker",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": [
+        "OP-048",
+        "OP-049"
+      ]
+    },
+    {
+      "id": "OP-051",
+      "type": "RUNTIME_DB_MIGRATION_VERIFY",
+      "target": "runtime-evidence.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": [
+        "OP-050"
+      ]
+    },
+    {
+      "id": "OP-052",
+      "type": "DATABASE_HEALTH_VERIFY",
+      "target": "runtime-evidence.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": [
+        "OP-051"
+      ]
+    },
+    {
+      "id": "OP-053",
+      "type": "BACKEND_HEALTH_VERIFY",
+      "target": "runtime-evidence.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": [
+        "OP-051"
+      ]
+    },
+    {
+      "id": "OP-054",
+      "type": "FRONTEND_REACHABILITY_VERIFY",
+      "target": "runtime-evidence.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": [
+        "OP-053"
+      ]
+    },
+    {
+      "id": "OP-055",
+      "type": "MINIMAL_RUNTIME_SMOKE",
+      "target": "runtime-evidence.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": [
+        "OP-052",
+        "OP-053",
+        "OP-054"
+      ]
+    },
+    {
+      "id": "OP-056",
+      "type": "VERIFY_RUNTIME_POLICIES",
+      "target": "runtime-policy-evidence.yaml",
+      "traceability": {
+        "sourceArtifactRefs": [
+          "customer-build-spec.yaml",
+          "product-plan.yaml"
+        ],
+        "ownerPhase": "P4"
+      },
+      "deterministic": true,
+      "aiAssisted": false,
+      "provider": null,
+      "dependsOn": [
+        "OP-055"
+      ]
+    }
+  ]
+}

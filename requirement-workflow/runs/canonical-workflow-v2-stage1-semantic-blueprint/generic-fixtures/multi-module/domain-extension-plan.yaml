@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "extensions": [
+    {
+      "id": "ENT-001-113309",
+      "name": "Request_Intake",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-113309"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-5BD25E",
+          "DET-005-C55634",
+          "DET-006-F5A989"
+        ]
+      }
+    },
+    {
+      "id": "ENT-002-9CB05F",
+      "name": "Approval_Flow",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-9CB05F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-009-697F98",
+          "DET-010-F3C54B",
+          "DET-011-38F807",
+          "DET-012-A8B61B"
+        ]
+      }
+    },
+    {
+      "id": "ENT-003-C9E579",
+      "name": "Reporting",
+      "fields": [
+        {
+          "fieldId": "DET-016-40567B",
+          "name": "monthly trend report",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-004-C9E579"
+        ],
+        "sourceRequirementRefs": [
+          "DET-015-7A9B0C",
+          "DET-016-40567B"
+        ]
+      }
+    },
+    {
+      "id": "ENT-004-753A22",
+      "name": "Notifications",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [
+          "notify owner when status changes"
+        ],
+        "initialState": "notify owner when status changes",
+        "terminalStates": [
+          "notify owner when status changes"
+        ]
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-005-753A22"
+        ],
+        "sourceRequirementRefs": [
+          "DET-019-0AF146"
+        ]
+      }
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

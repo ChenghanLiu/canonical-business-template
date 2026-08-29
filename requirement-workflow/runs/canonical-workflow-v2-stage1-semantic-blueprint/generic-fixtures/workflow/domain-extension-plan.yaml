@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "extensions": [
+    {
+      "id": "ENT-001-B74D0D",
+      "name": "Processor",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-B74D0D"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-5C3160"
+        ]
+      }
+    },
+    {
+      "id": "ENT-002-0EC7B9",
+      "name": "Review_Workflow",
+      "fields": [
+        {
+          "fieldId": "DET-007-27FC3F",
+          "name": "draft",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-0EC7B9"
+        ],
+        "sourceRequirementRefs": [
+          "DET-007-27FC3F",
+          "DET-008-697F98",
+          "DET-009-F3C54B",
+          "DET-010-38F807",
+          "DET-011-44233E"
+        ]
+      }
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

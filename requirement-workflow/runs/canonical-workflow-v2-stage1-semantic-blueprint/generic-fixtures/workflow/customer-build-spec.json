@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "sources": {
+    "businessBlueprint": "business-blueprint.yaml",
+    "adapterResult": "adapter-result.yaml"
+  },
+  "modules": [
+    {
+      "id": "CATALOG",
+      "status": "ENABLED"
+    },
+    {
+      "id": "DATA_TABLE",
+      "status": "ENABLED"
+    },
+    {
+      "id": "FORM",
+      "status": "ENABLED"
+    },
+    {
+      "id": "IDENTITY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "TASK",
+      "status": "ENABLED"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ROLE-001-9F8A23",
+      "name": "User",
+      "capabilities": [
+        "CAP-001-B74D0D",
+        "CAP-002-0EC7B9"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "path": "/processor",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-9F8A23"
+      ]
+    },
+    {
+      "path": "/review_workflow",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-9F8A23"
+      ]
+    }
+  ],
+  "supportingEntities": [
+    {
+      "entityId": "ENT-001-B74D0D",
+      "name": "Processor",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-B74D0D"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-5C3160"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-002-0EC7B9",
+      "name": "Review_Workflow",
+      "fields": [
+        {
+          "fieldId": "DET-007-27FC3F",
+          "name": "draft",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-0EC7B9"
+        ],
+        "sourceRequirementRefs": [
+          "DET-007-27FC3F",
+          "DET-008-697F98",
+          "DET-009-F3C54B",
+          "DET-010-38F807",
+          "DET-011-44233E"
+        ]
+      }
+    }
+  ],
+  "domainExtensions": [
+    {
+      "id": "ENT-001-B74D0D",
+      "name": "Processor",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-B74D0D"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-5C3160"
+        ]
+      }
+    },
+    {
+      "id": "ENT-002-0EC7B9",
+      "name": "Review_Workflow",
+      "fields": [
+        {
+          "fieldId": "DET-007-27FC3F",
+          "name": "draft",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-0EC7B9"
+        ],
+        "sourceRequirementRefs": [
+          "DET-007-27FC3F",
+          "DET-008-697F98",
+          "DET-009-F3C54B",
+          "DET-010-38F807",
+          "DET-011-44233E"
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "WF-001-B74D0D",
+      "name": "Processor workflow",
+      "actors": [
+        "ROLE-001-9F8A23"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "submit application",
+          "to": "completed",
+          "actor": "ROLE-001-9F8A23",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-001-B74D0D"
+      ],
+      "relatedCapabilities": [
+        "CAP-001-B74D0D"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-B74D0D"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-5C3160"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-002-0EC7B9",
+      "name": "Review Workflow workflow",
+      "actors": [
+        "ROLE-001-9F8A23"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "submitted",
+          "to": "completed",
+          "actor": "ROLE-001-9F8A23",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "approved",
+          "to": "completed",
+          "actor": "ROLE-001-9F8A23",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "rejected",
+          "to": "completed",
+          "actor": "ROLE-001-9F8A23",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-002-0EC7B9"
+      ],
+      "relatedCapabilities": [
+        "CAP-002-0EC7B9"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-0EC7B9"
+        ],
+        "sourceRequirementRefs": [
+          "DET-008-697F98",
+          "DET-009-F3C54B",
+          "DET-010-38F807",
+          "DET-011-44233E"
+        ]
+      }
+    }
+  ],
+  "terminology": [
+    {
+      "source": "CAP-001-B74D0D",
+      "preferred": "Processor"
+    },
+    {
+      "source": "CAP-002-0EC7B9",
+      "preferred": "Review Workflow"
+    }
+  ],
+  "uiDna": {
+    "preset": "OPERATIONAL",
+    "source": "BLUEPRINT"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-9F8A23",
+      "label": "Processor",
+      "intent": "/processor",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-9F8A23",
+      "label": "Review Workflow",
+      "intent": "/review_workflow",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-9F8A23",
+        "required": false
+      }
+    ]
+  },
+  "media": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "analytics": [],
+  "validationPlan": {
+    "expectedGates": [
+      "blueprint-capability-coverage",
+      "role-surfaces",
+      "runtime-smoke"
+    ]
+  },
+  "delivery": {
+    "manifest": "delivery-manifest.yaml",
+    "mode": "DEMO"
+  },
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

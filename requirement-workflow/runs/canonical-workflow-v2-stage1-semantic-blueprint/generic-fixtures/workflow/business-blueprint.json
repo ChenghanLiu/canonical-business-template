@@ -1,0 +1,499 @@
+{
+  "blueprintVersion": "1",
+  "product": {
+    "name": "Approval Console",
+    "description": "Approval Console",
+    "primaryLanguage": "en-US",
+    "productMode": "DEMO",
+    "demoPolicy": "Non-production demo data is allowed unless requirements say otherwise."
+  },
+  "roles": [
+    {
+      "roleId": "ROLE-001-9F8A23",
+      "name": "User",
+      "description": "Role inferred from source requirement language.",
+      "capabilities": [
+        "CAP-001-B74D0D",
+        "CAP-002-0EC7B9"
+      ],
+      "authExpectation": {
+        "loginRequired": true,
+        "demoAccountRequired": false
+      },
+      "sourceRefs": {
+        "sourceSections": [],
+        "sourceRequirementRefs": []
+      }
+    }
+  ],
+  "capabilities": [
+    {
+      "capabilityId": "CAP-001-B74D0D",
+      "name": "Processor",
+      "type": "CRUD",
+      "description": "Semantic capability grouped from one major source section.",
+      "required": true,
+      "roles": [
+        "ROLE-001-9F8A23"
+      ],
+      "entities": [
+        "ENT-001-B74D0D"
+      ],
+      "actions": [
+        "submit application"
+      ],
+      "workflows": [
+        "WF-001-B74D0D"
+      ],
+      "pages": [
+        "PAGE-001-B74D0D"
+      ],
+      "filters": [],
+      "navigation": [
+        "NAV-001-B74D0D"
+      ],
+      "validationExpectations": [
+        "capability materialized",
+        "atomic details preserved"
+      ],
+      "templateHints": {
+        "templateFamilyIds": [
+          "CATALOG",
+          "DATA_TABLE",
+          "FORM"
+        ],
+        "uiPatterns": [
+          "DATA_TABLE",
+          "FORM",
+          "TABLE_FILTER"
+        ],
+        "backendPatterns": [
+          "CRUD_ENTITY",
+          "STATUS_WORKFLOW"
+        ],
+        "selectionReason": "Selected from compact catalog by generic detail and workflow cues."
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-B74D0D"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-5C3160"
+        ]
+      },
+      "includedAtomicDetails": [
+        {
+          "detailId": "DET-004-5C3160",
+          "sourceText": "submit application",
+          "detailType": "ACTION",
+          "sourceSectionId": "SEC-002-B74D0D",
+          "sourceLine": 4
+        }
+      ]
+    },
+    {
+      "capabilityId": "CAP-002-0EC7B9",
+      "name": "Review Workflow",
+      "type": "CRUD",
+      "description": "Semantic capability grouped from one major source section.",
+      "required": true,
+      "roles": [
+        "ROLE-001-9F8A23"
+      ],
+      "entities": [
+        "ENT-002-0EC7B9"
+      ],
+      "actions": [
+        "submitted",
+        "approved",
+        "rejected"
+      ],
+      "workflows": [
+        "WF-002-0EC7B9"
+      ],
+      "pages": [
+        "PAGE-002-0EC7B9"
+      ],
+      "filters": [],
+      "navigation": [
+        "NAV-002-0EC7B9"
+      ],
+      "validationExpectations": [
+        "capability materialized",
+        "atomic details preserved"
+      ],
+      "templateHints": {
+        "templateFamilyIds": [
+          "CATALOG",
+          "DATA_TABLE",
+          "FORM",
+          "TASK"
+        ],
+        "uiPatterns": [
+          "DATA_TABLE",
+          "FORM",
+          "TABLE_FILTER",
+          "WORKFLOW_STEPPER"
+        ],
+        "backendPatterns": [
+          "APPROVAL_FLOW",
+          "CRUD_ENTITY",
+          "STATUS_WORKFLOW"
+        ],
+        "selectionReason": "Selected from compact catalog by generic detail and workflow cues."
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-0EC7B9"
+        ],
+        "sourceRequirementRefs": [
+          "DET-007-27FC3F",
+          "DET-008-697F98",
+          "DET-009-F3C54B",
+          "DET-010-38F807",
+          "DET-011-44233E"
+        ]
+      },
+      "includedAtomicDetails": [
+        {
+          "detailId": "DET-007-27FC3F",
+          "sourceText": "draft",
+          "detailType": "FIELD",
+          "sourceSectionId": "SEC-003-0EC7B9",
+          "sourceLine": 7
+        },
+        {
+          "detailId": "DET-008-697F98",
+          "sourceText": "submitted",
+          "detailType": "ACTION",
+          "sourceSectionId": "SEC-003-0EC7B9",
+          "sourceLine": 8
+        },
+        {
+          "detailId": "DET-009-F3C54B",
+          "sourceText": "approved",
+          "detailType": "ACTION",
+          "sourceSectionId": "SEC-003-0EC7B9",
+          "sourceLine": 9
+        },
+        {
+          "detailId": "DET-010-38F807",
+          "sourceText": "rejected",
+          "detailType": "ACTION",
+          "sourceSectionId": "SEC-003-0EC7B9",
+          "sourceLine": 10
+        },
+        {
+          "detailId": "DET-011-44233E",
+          "sourceText": "draft -> submitted -> approved",
+          "detailType": "RULE",
+          "sourceSectionId": "SEC-003-0EC7B9",
+          "sourceLine": 11
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "entityId": "ENT-001-B74D0D",
+      "name": "Processor",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-B74D0D"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-5C3160"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-002-0EC7B9",
+      "name": "Review_Workflow",
+      "fields": [
+        {
+          "fieldId": "DET-007-27FC3F",
+          "name": "draft",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-0EC7B9"
+        ],
+        "sourceRequirementRefs": [
+          "DET-007-27FC3F",
+          "DET-008-697F98",
+          "DET-009-F3C54B",
+          "DET-010-38F807",
+          "DET-011-44233E"
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "WF-001-B74D0D",
+      "name": "Processor workflow",
+      "actors": [
+        "ROLE-001-9F8A23"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "submit application",
+          "to": "completed",
+          "actor": "ROLE-001-9F8A23",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-001-B74D0D"
+      ],
+      "relatedCapabilities": [
+        "CAP-001-B74D0D"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-B74D0D"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-5C3160"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-002-0EC7B9",
+      "name": "Review Workflow workflow",
+      "actors": [
+        "ROLE-001-9F8A23"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "submitted",
+          "to": "completed",
+          "actor": "ROLE-001-9F8A23",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "approved",
+          "to": "completed",
+          "actor": "ROLE-001-9F8A23",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "rejected",
+          "to": "completed",
+          "actor": "ROLE-001-9F8A23",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-002-0EC7B9"
+      ],
+      "relatedCapabilities": [
+        "CAP-002-0EC7B9"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-0EC7B9"
+        ],
+        "sourceRequirementRefs": [
+          "DET-008-697F98",
+          "DET-009-F3C54B",
+          "DET-010-38F807",
+          "DET-011-44233E"
+        ]
+      }
+    }
+  ],
+  "navigation": [
+    {
+      "roleId": "ROLE-001-9F8A23",
+      "entries": [
+        {
+          "navId": "NAV-001-B74D0D",
+          "label": "Processor",
+          "targetPage": "PAGE-001-B74D0D",
+          "routeExpectation": "/processor"
+        }
+      ]
+    },
+    {
+      "roleId": "ROLE-001-9F8A23",
+      "entries": [
+        {
+          "navId": "NAV-002-0EC7B9",
+          "label": "Review Workflow",
+          "targetPage": "PAGE-002-0EC7B9",
+          "routeExpectation": "/review_workflow"
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "layoutIntent": "role-aware operational interface",
+    "pageHierarchy": [
+      {
+        "pageId": "PAGE-001-B74D0D",
+        "name": "PAGE-001-B74D0D",
+        "purpose": "Capability surface"
+      },
+      {
+        "pageId": "PAGE-002-0EC7B9",
+        "name": "PAGE-002-0EC7B9",
+        "purpose": "Capability surface"
+      }
+    ],
+    "reusableUiModules": [
+      "DATA_TABLE",
+      "FORM",
+      "TABLE_FILTER",
+      "WORKFLOW_STEPPER"
+    ],
+    "dashboardExpectations": [],
+    "responsiveExpectations": [
+      "desktop and mobile usable surfaces"
+    ]
+  },
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-9F8A23",
+        "required": false
+      }
+    ]
+  },
+  "crossCutting": {
+    "productLanguage": "en-US",
+    "demoNonProductionPolicies": [],
+    "globalUiConstraints": [],
+    "accessibilityExpectations": [],
+    "globalRules": []
+  },
+  "traceability": {
+    "majorSourceSections": [
+      {
+        "sectionId": "SEC-002-B74D0D",
+        "title": "Processor"
+      },
+      {
+        "sectionId": "SEC-003-0EC7B9",
+        "title": "Review Workflow"
+      }
+    ],
+    "capabilitySourceRefs": [
+      {
+        "capabilityId": "CAP-001-B74D0D",
+        "sourceSections": [
+          "SEC-002-B74D0D"
+        ]
+      },
+      {
+        "capabilityId": "CAP-002-0EC7B9",
+        "sourceSections": [
+          "SEC-003-0EC7B9"
+        ]
+      }
+    ],
+    "atomicDetailRefs": [
+      {
+        "detailId": "DET-004-5C3160",
+        "parentConstructId": "CAP-001-B74D0D",
+        "sourceSectionId": "SEC-002-B74D0D"
+      },
+      {
+        "detailId": "DET-007-27FC3F",
+        "parentConstructId": "CAP-002-0EC7B9",
+        "sourceSectionId": "SEC-003-0EC7B9"
+      },
+      {
+        "detailId": "DET-008-697F98",
+        "parentConstructId": "CAP-002-0EC7B9",
+        "sourceSectionId": "SEC-003-0EC7B9"
+      },
+      {
+        "detailId": "DET-009-F3C54B",
+        "parentConstructId": "CAP-002-0EC7B9",
+        "sourceSectionId": "SEC-003-0EC7B9"
+      },
+      {
+        "detailId": "DET-010-38F807",
+        "parentConstructId": "CAP-002-0EC7B9",
+        "sourceSectionId": "SEC-003-0EC7B9"
+      },
+      {
+        "detailId": "DET-011-44233E",
+        "parentConstructId": "CAP-002-0EC7B9",
+        "sourceSectionId": "SEC-003-0EC7B9"
+      }
+    ],
+    "compressionEvidence": [
+      {
+        "capabilityId": "CAP-001-B74D0D",
+        "sourceSections": [
+          "SEC-002-B74D0D"
+        ],
+        "includedAtomicDetailCount": 1,
+        "rationaleTags": [
+          "same-source-section",
+          "shared-business-surface"
+        ]
+      },
+      {
+        "capabilityId": "CAP-002-0EC7B9",
+        "sourceSections": [
+          "SEC-003-0EC7B9"
+        ],
+        "includedAtomicDetailCount": 5,
+        "rationaleTags": [
+          "same-source-section",
+          "shared-business-surface"
+        ]
+      }
+    ],
+    "coverage": {
+      "majorRawSectionsTotal": 2,
+      "majorRawSectionsAccounted": 2,
+      "capabilitiesTotal": 2,
+      "atomicDetailsTotal": 6,
+      "atomicDetailsAccounted": 6,
+      "atomicDetailsOrphaned": 0,
+      "crossCuttingRequirementsTotal": 1,
+      "crossCuttingRequirementsAccounted": 1
+    }
+  }
+}

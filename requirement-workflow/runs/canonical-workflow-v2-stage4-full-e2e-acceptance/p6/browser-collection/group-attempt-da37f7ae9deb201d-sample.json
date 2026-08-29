@@ -1,0 +1,169 @@
+{
+  "sourceEvidenceKind": "FRESH_POST_PATCH_EVIDENCE",
+  "browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+  "assetIdentity": {
+    "scripts": [
+      "http://localhost:8094/assets/index-CUJOlSLJ.js"
+    ],
+    "styles": 1
+  },
+  "pages": [
+    {
+      "title": "系统用于展示和管理",
+      "visibleText": "系统用于展示和管理\n\n系统名称\n\nUsername\nPassword\nLocal demo accounts\n为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的: role_001_8b5397 / user123\n客户租赁申请: role_002_053e91 / user123\n客户资料: role_003_deae1a / user123\n用户角色: role_004_247c9e / user123\n至少支持以下角色: role_005_0b25bc / user123\n1. 客户: role_006_6fc2c5 / user123\n2. 运营员工: role_007_503639 / user123\n审核客户租赁申请: role_008_193643 / user123\nLogin\nCreate local account\n\nUsername or password is incorrect",
+      "mainTextLength": 413,
+      "finalRoute": "/login",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 390
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-8837-2",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "Username",
+            "visibleText": "__p6_invalid_user__",
+            "value": "__p6_invalid_user__"
+          },
+          {
+            "tag": "input",
+            "type": "password",
+            "className": "el-input__inner",
+            "selector": "#el-id-8837-3",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "Password",
+            "visibleText": "__p6_invalid_password__",
+            "value": "__p6_invalid_password__"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "className": "el-button el-button--primary el-button--large",
+            "selector": "button.el-button[type=button]",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "Login",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "className": "el-button is-text",
+            "selector": "button.el-button[type=button]",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "Create local account",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 14,
+          "height": 14
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "loginUx": {
+        "formVisible": true,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": true,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "Username or password is incorrect",
+        "frontend": {
+          "classification": "BAD_CREDENTIALS",
+          "visibleFeedbackText": "Username or password is incorrect"
+        },
+        "badCredentialInteraction": {
+          "requestAttempted": true,
+          "testCredentialKind": "CONTROLLED_INVALID_CREDENTIAL"
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-CUJOlSLJ.js"
+        ],
+        "styles": 1
+      },
+      "route": "/login",
+      "role": "ANONYMOUS",
+      "kind": "login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "authState": "ANONYMOUS",
+      "sampleId": "da37f7ae9deb201d",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 1,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 413,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 390,
+        "documentElementScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "repairGroupId": "",
+      "attemptId": "",
+      "freshEvidenceAttemptId": "",
+      "sourcePatchHash": "",
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "58960",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 3920,
+        "browserLaunchMs": 3920,
+        "browserConnectionMs": 553,
+        "contextCreateMs": 611,
+        "authMs": 0,
+        "navigationAndReadinessMs": 908,
+        "evidenceCaptureMs": 9
+      }
+    }
+  ]
+}

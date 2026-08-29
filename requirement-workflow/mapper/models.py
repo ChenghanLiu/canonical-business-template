@@ -4,11 +4,19 @@ import json
 import os
 import re
 import urllib.request
+import sys
+from pathlib import Path
 
 from yaml_io import read_structured
 
 
-MAPPER_VERSION = "1.1"
+TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from traceability_contract import p2_trace
+
+
+MAPPER_VERSION = "1.3"
 WORKFLOW_VERSION = "1"
 STRATEGIES = {"DIRECT_REUSE", "CONFIGURATION_RELABEL", "DOMAIN_EXTENSION", "CUSTOMER_SUPPORTING_ENTITY", "CANONICAL_ESCAPE_REQUIRED"}
 SCOPES = {"OWN", "ASSIGNED", "ALL", "PUBLIC", "SCOPED"}
@@ -625,6 +633,10 @@ def reconcile_artifacts(req, artifacts, modules):
     artifacts["moduleSelection"] = {"schemaVersion": 1, "modules": module_rows}
     artifacts["domainExtensionPlan"] = domain_plan_from_mapping(req, mapping)
     artifacts["canonicalEscapePlan"] = escape_plan_from_mapping(mapping)
+    trace = p2_trace(req, artifacts)
+    artifacts["canonicalMapping"]["traceabilityContract"] = trace
+    artifacts["roleCapabilityMatrix"]["traceabilityContract"] = trace
+    artifacts["moduleSelection"]["traceabilityContract"] = trace
     return artifacts
 
 

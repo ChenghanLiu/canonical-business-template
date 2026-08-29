@@ -1,0 +1,49 @@
+{
+  "runId": "canonical-workflow-v2-p8-delivery-hardening",
+  "status": "FAILED",
+  "hardeningType": "BOUNDED_MULTI_COMPONENT_P8_DELIVERY_FIX",
+  "p8VersionBefore": "1.1",
+  "p8VersionAfter": "1.2",
+  "implementedFixes": [
+    "safe internal provenance comment neutralization",
+    "portable validation summary without command/output tails",
+    "delivery-manifest text scanning enabled",
+    "developer absolute path pattern generalized",
+    "archive scan strengthened",
+    "excluded path manifest inventory converted to summary"
+  ],
+  "remainingFailure": "delivery-manifest generated after verification still contains unsanitized asset paths and finalPayloadIdentity absolute root",
+  "requiredLines": {
+    "Hardening Type": "BOUNDED_MULTI_COMPONENT_P8_DELIVERY_FIX",
+    "P8 Delivery Safety Weakened": "NO",
+    "Secret Scan Weakened": "NO",
+    "Absolute Path Scan Weakened": "NO",
+    "Internal Terminology Scan Weakened": "NO",
+    "Real .env Allowed In Delivery": "NO",
+    "Safe .env.example Supported": "YES",
+    "Developer Absolute Paths Allowed In Delivery Manifest": "NO",
+    "Final Payload Verified After Manifest Generation": "NO",
+    "Archive Input Uses Verified Final Payload": "NO",
+    "Equipment-Rental-Specific P8 Rules Added": 0,
+    "Pet-Clinic-Specific P8 Rules Added": 0,
+    "Customer-Specific Filename Whitelists Added": 0,
+    "Semantic Blueprint Modified": "NO",
+    "Adapter V2 Modified": "NO",
+    "P4 Semantics Modified": "NO",
+    "P5 Semantics Modified": "NO",
+    "P6 Semantics Modified": "NO",
+    "P7 V1.16 Modified": "NO",
+    "Customer Functional Source Changes During Hardening": 0
+  },
+  "tests": {
+    "p8FocusedTests": "PASS (9 tests)",
+    "p8PlusOrchestratorCompatibility": "PASS (23 tests)",
+    "pyCompile": "PASS"
+  },
+  "frameworkFilesChanged": [
+    "requirement-workflow/delivery/delivery_agent.py",
+    "requirement-workflow/delivery/tests/test_delivery_agent.py"
+  ],
+  "customerChanges": 0,
+  "domainSpecificRulesAdded": 0
+}

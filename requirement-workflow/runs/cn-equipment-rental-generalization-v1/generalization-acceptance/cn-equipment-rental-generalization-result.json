@@ -1,0 +1,162 @@
+{
+  "runId": "cn-equipment-rental-generalization-v1",
+  "benchmarkType": "CROSS_DOMAIN_GENERALIZATION",
+  "domain": "工程设备租赁与运维",
+  "primaryProductLanguage": "zh-CN",
+  "generatedAt": "2026-08-28T02:52:25Z",
+  "frameworkSource": "/Users/liuchenghan/Desktop/canonical-business-template",
+  "customerTarget": "/Users/liuchenghan/Desktop/cn-equipment-rental-generalization-v1",
+  "deliveryTarget": "/Users/liuchenghan/Desktop/cn-equipment-rental-generalization-delivery-v1",
+  "rawRequirementsInput": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v1/input/cn-equipment-rental-generalization-v1-raw-requirements.md",
+  "frameworkVersions": {
+    "P1": "1",
+    "P2": "1.1",
+    "P3": "1.1",
+    "P4": "1.7",
+    "P5": "1.1",
+    "P6": "1.1",
+    "P7": "1.16",
+    "P8": "1.0"
+  },
+  "phaseStatuses": {
+    "P1": "MANUAL_REVIEW_REQUIRED",
+    "P2": "NOT_RUN",
+    "P3": "NOT_RUN",
+    "P4": "NOT_RUN",
+    "P5_INITIAL": "NOT_RUN",
+    "P6_INITIAL": "NOT_RUN",
+    "P7": "NOT_RUN",
+    "P5_FINAL": "NOT_RUN",
+    "P6_FINAL": "NOT_RUN",
+    "P8": "NOT_RUN"
+  },
+  "moduleMaterializationResults": {
+    "Equipment Module": "FAIL",
+    "Rental Application Module": "FAIL",
+    "Rental Order Module": "FAIL",
+    "Return Workflow": "FAIL",
+    "Maintenance Module": "FAIL",
+    "Customer Module": "FAIL",
+    "Dashboard Module": "FAIL",
+    "Notification/Announcement Module": "FAIL",
+    "Role-Based Navigation": "FAIL",
+    "Chinese UI": "FAIL"
+  },
+  "initialP5": {
+    "status": "NOT_RUN",
+    "findings": [],
+    "repairableScope": "NOT_RUN",
+    "environmentBlockers": []
+  },
+  "initialP6": {
+    "status": "NOT_RUN",
+    "findings": [],
+    "browserEvidence": "NOT_RUN"
+  },
+  "repairRoundsExecuted": 0,
+  "p7RepairSummary": {
+    "status": "NOT_RUN",
+    "repairGroupsAttempted": 0,
+    "repairGroupsKept": 0,
+    "repairGroupsRolledBack": 0,
+    "targetVerifications": {
+      "planned": 0,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0
+    },
+    "transactionConsistency": "NOT_RUN"
+  },
+  "finalP5": {
+    "status": "NOT_RUN"
+  },
+  "finalP6": {
+    "status": "NOT_RUN",
+    "findingsCount": 0
+  },
+  "p8Result": {
+    "invoked": false,
+    "status": "NOT_RUN",
+    "deliveryArchiveCreated": false,
+    "deliveryArchive": ""
+  },
+  "languageAcceptance": {
+    "customerUiPredominantlyChinese": "NO",
+    "unexpectedEnglishCustomerUiStrings": 0,
+    "mixedLanguageUxSeverity": "NOT_APPLICABLE",
+    "reason": "Customer UI was not generated because P1 stopped before materialization."
+  },
+  "functionalSmokeResults": {
+    "customerFlow": "NOT_RUN",
+    "operationsFlow": "NOT_RUN",
+    "managerAdminFlow": "NOT_RUN",
+    "reason": "No customer runtime generated."
+  },
+  "stateMachineSanity": {
+    "status": "NOT_RUN",
+    "reason": "No customer runtime generated."
+  },
+  "generalizationMetrics": {
+    "newDomain": "YES",
+    "primaryProductLanguage": "zh-CN",
+    "frameworkChangesDuringBenchmark": 0,
+    "benchmarkSpecificFrameworkRulesAdded": 0,
+    "manualCustomerFunctionalPatches": 0,
+    "giantBespokePromptFallbackCount": 0,
+    "manualBypassCount": 0,
+    "repairRoundsExecuted": 0,
+    "p7StrategiesReusedFromFrozenFramework": 0,
+    "newP7StrategiesAddedDuringBenchmark": 0,
+    "p8DeliveryReached": "NO",
+    "finalWorkflowStatus": "CLARIFICATION_REQUIRED"
+  },
+  "frameworkMutationCheck": {
+    "frameworkChangesDuringBenchmark": 0,
+    "hashesBefore": {
+      "requirement-workflow/orchestrator/workflow_orchestrator.py": "c5f61e45e1c011f162a67b947dadde8c68663485f99964adc1986c06289ad09a",
+      "requirement-workflow/visual-validator/visual_qa_agent.py": "47f4dfcfce8c96afe78ac8c1d7a03728d8c2fd6feff2505c7de6c285f06c96ed",
+      "requirement-workflow/repair/repair_agent.py": "7f572ff85aad7ab4c1cbf8f8592c54aeb79b25552b36988751e205ebc236d811",
+      "requirement-workflow/executor/materialize.py": "MISSING",
+      "requirement-workflow/validator/static_validator.py": "MISSING",
+      "requirement-workflow/compiler/requirement_compiler.py": "5ab5f1ec9f59b1c2b44858c931d1b5c07e8a52c2cb5586d517fcffe136b534be",
+      "requirement-workflow/compiler/output_writer.py": "b7031dbdc84242f33cf7ee9d3f9d58336674dbf8502e843daa60f86168865670"
+    },
+    "hashesAfter": {
+      "requirement-workflow/orchestrator/workflow_orchestrator.py": "c5f61e45e1c011f162a67b947dadde8c68663485f99964adc1986c06289ad09a",
+      "requirement-workflow/visual-validator/visual_qa_agent.py": "47f4dfcfce8c96afe78ac8c1d7a03728d8c2fd6feff2505c7de6c285f06c96ed",
+      "requirement-workflow/repair/repair_agent.py": "7f572ff85aad7ab4c1cbf8f8592c54aeb79b25552b36988751e205ebc236d811",
+      "requirement-workflow/executor/materialize.py": "MISSING",
+      "requirement-workflow/validator/static_validator.py": "MISSING",
+      "requirement-workflow/compiler/requirement_compiler.py": "5ab5f1ec9f59b1c2b44858c931d1b5c07e8a52c2cb5586d517fcffe136b534be",
+      "requirement-workflow/compiler/output_writer.py": "b7031dbdc84242f33cf7ee9d3f9d58336674dbf8502e843daa60f86168865670"
+    },
+    "note": "Representative frozen framework hashes were captured before and after; no benchmark changes were applied."
+  },
+  "customerManualPatchCheck": {
+    "manualCustomerFunctionalPatches": 0,
+    "note": "No generated customer functional source was manually patched; P4 was never invoked."
+  },
+  "p1Failure": {
+    "status": "MANUAL_REVIEW_REQUIRED",
+    "semanticGate": "MANUAL_REVIEW_REQUIRED",
+    "unresolvedCount": 1,
+    "blockingCount": 1,
+    "findings": [
+      {
+        "code": "REQUIREMENT_AMBIGUOUS",
+        "severity": "HUMAN_REQUIRED",
+        "message": "Which actor owns the referenced critical action?"
+      }
+    ]
+  },
+  "finalWorkflowStatus": "CLARIFICATION_REQUIRED",
+  "benchmarkOutcome": "FRAMEWORK_GENERALIZATION_FAILURE",
+  "primaryFailureOwner": "P1",
+  "primaryFailureClassification": "CHINESE_LANGUAGE_GAP",
+  "recommendedNextExperiment": "Run the same equipment-rental benchmark with role ownership made explicit on each Chinese capability line to isolate whether P1 failure is caused by Chinese section-scoped actor inference.",
+  "crossDomainGeneralizationDemonstrated": "NO",
+  "notes": [
+    "An initial setup attempt failed because the requirements source was placed inside run/input, triggering SameFileError during P1 source-copy. That partial setup run was moved aside and is not counted as the benchmark result.",
+    "The clean frozen benchmark stopped at P1 with MANUAL_REVIEW_REQUIRED and no downstream phases invoked."
+  ]
+}

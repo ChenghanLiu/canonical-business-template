@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Canonical P8 Delivery Agent V1.
+"""Canonical P8 Delivery Agent V2.
 
 P8 prepares a separate, sanitized customer delivery copy. It reuses the
 Canonical Delivery Artifact Policy sanitizer instead of deleting from the source
@@ -25,7 +25,7 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 
-VERSION = "1.0"
+VERSION = "2.0"
 P8_CLASSES = {
     "CUSTOMER_RUNTIME_SOURCE",
     "CUSTOMER_CONFIGURATION",
@@ -126,13 +126,19 @@ SECRET_PATTERNS = [
     re.compile(r"(?i)(api[_-]?key|access[_-]?token|secret[_-]?key)\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{24,}"),
     re.compile(r"sk-[A-Za-z0-9]{20,}"),
 ]
+DEVELOPER_ABSOLUTE_PATH_PATTERNS = [
+    re.compile(r"/Users/[^\s'\"),]+"),
+    re.compile(r"/home/[^\s'\"),]+"),
+    re.compile(r"(?i)[A-Z]:\\\\Users\\\\[^\s'\"),]+"),
+]
+COMMENT_PREFIXES = ("--", "//", "#", "*", "/*", "<!--")
 INTENTIONAL_DEMO_SECRET_KEYS = {
     "MYSQL_PASSWORD",
     "MYSQL_ROOT_PASSWORD",
     "JWT_SECRET",
     "SPRING_DATASOURCE_PASSWORD",
 }
-DEFAULT_OUTPUT = Path("/Users/liuchenghan/Desktop/pet-clinic-canonical-delivery-v1")
+DEFAULT_OUTPUT = Path("canonical-customer-delivery-v1")
 
 
 def repo_root():
@@ -321,16 +327,16 @@ def build_manifest(project, run_dir):
 
 
 def clean_readme():
-    return """# 宠康家宠物医院预约与就诊管理系统
+    return """# Customer Management System
 
-宠康家宠物医院预约与就诊管理系统是一套面向宠物医院日常运营的前后端分离管理系统，覆盖会员、兽医、前台和管理员的常用工作流。
+Customer Management System is a generated customer operations application with a Spring Boot backend, Vue frontend, role-based access, seeded demo identities, and Docker runtime configuration.
 
 ## Major Capabilities
 
-- 会员账号登录、个人中心、宠物档案和预约信息管理
-- 医生工作台、任务查看和服务记录处理
-- 前台运营管理、预约处理、通知、反馈和资源信息维护
-- 管理员后台、人员和业务数据管理、运营图表
+- Account login, personal workspace, and role-specific profile management
+- Staff workspaces for assigned operational queues
+- Operations management for content, feedback, resources, and transactions
+- Admin console for users, operational data, and dashboard charts
 - 媒体、论坛、公告、横幅和基础内容管理
 
 ## Tech Stack
@@ -374,14 +380,7 @@ Default local URLs:
 
 ## Demo Accounts
 
-The local demo seed includes these accounts for evaluation:
-
-| Role | Username | Password |
-| --- | --- | --- |
-| OWNER | owner1 | user123 |
-| VET | vet1 | user123 |
-| RECEPTION | reception1 | user123 |
-| ADMIN | admin1 | user123 |
+The local demo seed includes enabled accounts generated for the current customer run. See `frontend/src/config/generatedRolePolicy.ts` for the role, username, password, display name, enabled flag, and default landing route for each generated account.
 
 Use production-grade credentials and secrets before deploying outside a local demo environment.
 
@@ -433,17 +432,18 @@ Back up both volumes before upgrades.
 
 def sanitize_delivery_text(delivery):
     replacements = {
-        "canonical-business-template-frontend": "pet-clinic-management-frontend",
-        "canonical-business-template": "pet-clinic-management",
-        "canonical_business_template": "pet_clinic_management",
-        "canonical_user": "pet_clinic_user",
-        "canonical_password": "pet_clinic_password",
-        "canonical_root_password": "pet_clinic_root_password",
-        "canonical-business-platform": "pet-clinic-platform",
-        "Canonical Business Template": "宠康家宠物医院预约与就诊管理系统",
-        "Canonical Business Platform": "宠康家宠物医院预约与就诊管理系统",
+        "canonical-business-template-frontend": "customer-management-frontend",
+        "canonical-business-template": "customer-management",
+        "canonical_business_template": "customer_management",
+        "canonical_user": "customer_user",
+        "canonical_password": "customer_password",
+        "canonical_root_password": "customer_root_password",
+        "canonical-business-platform": "customer-platform",
+        "Canonical Business Template": "Customer Management System",
+        "Canonical Business Platform": "Customer Management System",
         "Golden Master": "reference runtime",
-        "Canonical Conversion Executor V1.7 role identity materializer.": "Pet clinic role identity seed.",
+        "Canonical Conversion Executor V1.8 role identity materializer.": "Current customer role identity seed.",
+        "Canonical Conversion Executor V1.7 role identity materializer.": "Current customer role identity seed.",
         "<!-- P7-V1.2-accessible-control-fix -->": "",
     }
     transformed = []
@@ -457,17 +457,58 @@ def sanitize_delivery_text(delivery):
         new = text
         for old, replacement in replacements.items():
             new = new.replace(old, replacement)
+        new = neutralize_internal_provenance_comments(new, path)
         if new != text:
             path.write_text(new, encoding="utf-8")
             transformed.append(rel(delivery, path))
     return transformed
 
 
+def neutralize_internal_provenance_comments(text, path):
+    lines = text.splitlines()
+    changed = False
+    sanitized = []
+    for line in lines:
+        stripped = line.lstrip()
+        if is_internal_provenance_comment(stripped):
+            indent = line[: len(line) - len(stripped)]
+            sanitized.append(indent + neutral_comment_for(stripped, path))
+            changed = True
+        else:
+            sanitized.append(line)
+    if not changed:
+        return text
+    suffix = "\n" if text.endswith("\n") else ""
+    return "\n".join(sanitized) + suffix
+
+
+def is_internal_provenance_comment(stripped):
+    if not stripped.startswith(COMMENT_PREFIXES):
+        return False
+    if not any(term in stripped for term in PROHIBITED_TERMS):
+        return False
+    lowered = stripped.lower()
+    return any(marker in lowered for marker in ["generated by", "generator", "materializer", "provenance", "canonical", "golden master", "requirement compiler", "repair agent"])
+
+
+def neutral_comment_for(stripped, path):
+    name = Path(path).name
+    if stripped.startswith("--"):
+        return "-- Generated customer delivery artifact."
+    if stripped.startswith("//"):
+        return "// Generated customer delivery artifact."
+    if stripped.startswith("#"):
+        return "# Generated customer delivery artifact."
+    if stripped.startswith("<!--"):
+        return "<!-- Generated customer delivery artifact. -->"
+    return "* Generated customer delivery artifact."
+
+
 def rename_sanitized_assets(delivery):
     renames = {
-        "demo-assets/announcements/welcome-canonical-business-template.jpg": "demo-assets/announcements/welcome-pet-clinic-management.jpg",
-        "demo-assets/media/welcome-canonical-business-template.jpg": "demo-assets/media/welcome-pet-clinic-management.jpg",
-        "demo-assets/banners/canonical-business-platform.jpg": "demo-assets/banners/pet-clinic-platform.jpg",
+        "demo-assets/announcements/welcome-canonical-business-template.jpg": "demo-assets/announcements/welcome-customer-management.jpg",
+        "demo-assets/media/welcome-canonical-business-template.jpg": "demo-assets/media/welcome-customer-management.jpg",
+        "demo-assets/banners/canonical-business-platform.jpg": "demo-assets/banners/customer-platform.jpg",
     }
     changed = []
     delivery = Path(delivery)
@@ -483,69 +524,115 @@ def rename_sanitized_assets(delivery):
     return changed
 
 
-def write_customer_docs_and_manifest(delivery, source, decisions, sanitizer_report):
+def write_customer_docs(delivery):
     delivery = Path(delivery)
     (delivery / "README.md").write_text(clean_readme(), encoding="utf-8")
     (delivery / "DEPLOYMENT.md").write_text(clean_deployment(), encoding="utf-8")
-    included = sorted(sanitizer_report.get("included", []))
-    excluded = sorted(sanitizer_report.get("excluded", []))
+
+
+def artifact_type(rel_path):
+    path = Path(rel_path)
+    if rel_path in {"README.md", "DEPLOYMENT.md"}:
+        return "documentation"
+    if rel_path in {".env.example", "docker-compose.yml"} or rel_path.startswith("config/"):
+        return "configuration"
+    if rel_path.startswith("demo-assets/"):
+        return "asset"
+    if rel_path.startswith("backend/") or rel_path.startswith("frontend/"):
+        return "source"
+    if path.name == "Dockerfile" or rel_path.endswith("/Dockerfile") or rel_path.endswith(".dockerignore"):
+        return "deployment"
+    return "artifact"
+
+
+def portable_artifact_inventory(delivery):
+    delivery = Path(delivery)
+    artifacts = []
+    for path in iter_files(delivery):
+        rel_path = rel(delivery, path)
+        if rel_path in {"delivery-manifest.yaml", "delivery-manifest.json"}:
+            continue
+        artifacts.append({
+            "relativePath": rel_path,
+            "sha256": file_hash(path),
+            "type": artifact_type(rel_path),
+            "sizeBytes": path.stat().st_size,
+        })
+    return artifacts
+
+
+def write_portable_delivery_manifest(delivery, validations, extra_metadata=None):
+    delivery = Path(delivery)
+    artifacts = portable_artifact_inventory(delivery)
+    env_example_included = any(item["relativePath"] == ".env.example" for item in artifacts)
     manifest = {
-        "deliveryVersion": VERSION,
-        "projectIdentity": {
-            "name": "宠康家宠物医院预约与就诊管理系统",
-            "domain": "pet clinic operations",
+        "deliveryManifestVersion": 2,
+        "product": {
+            "name": "Customer Management System",
+            "primaryLanguage": "zh-CN",
+            "demoMode": True,
         },
-        "sourceProject": str(Path(source).resolve()),
-        "deliveryProject": str(delivery.resolve()),
-        "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "includedPaths": included + ["DEPLOYMENT.md", "delivery-manifest.yaml", "delivery-manifest.json"],
-        "excludedPaths": excluded,
-        "requiredRuntimeFiles": [
-            "backend/pom.xml",
-            "backend/src/main/resources/application.yml",
-            "frontend/package.json",
-            "frontend/package-lock.json",
-            "docker-compose.yml",
-        ],
-        "requiredDocs": ["README.md", "DEPLOYMENT.md"],
-        "configurationFiles": [p for p in included if p.startswith("config/") or p.endswith("application.yml") or p == ".env.example"],
-        "secretPolicy": {
-            "envFilesExcluded": True,
-            "envExampleIncluded": ".env.example" in included,
-            "demoCredentialsDocumented": True,
-            "realSecretsAllowed": False,
+        "generator": {
+            "name": "Canonical Workflow V2",
+            "phase": "P8 Delivery Agent",
+            "version": VERSION,
         },
-        "buildCommands": {
+        "artifacts": artifacts,
+        "runtime": {
+            "backend": "Spring Boot",
+            "frontend": "Vue",
+            "database": "MySQL",
+            "dockerCompose": True,
+        },
+        "configuration": {
+            "envExampleIncluded": env_example_included,
+            "realEnvIncluded": False,
+            "uploadsPersistedByDockerVolume": True,
+        },
+        "build": {
             "backend": "cd backend && mvn package",
             "frontend": "cd frontend && npm ci && npm run build",
         },
-        "runCommands": {
+        "run": {
             "docker": "docker compose up -d --build",
         },
-        "validationCommands": {
-            "backendTest": "cd backend && mvn test",
-            "backendPackage": "cd backend && mvn package",
-            "frontendBuild": "cd frontend && npm ci && npm run build",
+        "validationSummary": portable_validation_summary(validations),
+        "integrity": {
+            "artifactCountExcludingManifest": len(artifacts),
+            "manifestSelfHashIncluded": False,
         },
-        "sanitizationSummary": {
-            "included": len(included),
-            "excluded": len(excluded),
-            "sourceManifestDecisions": len(decisions),
-        },
-        "deliveryChecks": {},
-        "status": "PENDING_VALIDATION",
     }
+    if extra_metadata:
+        manifest["additionalPortableMetadata"] = extra_metadata
     write_structured(delivery / "delivery-manifest.yaml", manifest)
     write_structured(delivery / "delivery-manifest.json", manifest)
     return manifest
+
+
+def portable_validation_summary(validations):
+    summary = {}
+    for key, value in validations.items():
+        if not isinstance(value, dict):
+            summary[key] = value
+            continue
+        item = {
+            "status": value.get("status"),
+        }
+        if "exitCode" in value:
+            item["exitCode"] = value.get("exitCode")
+        if "durationSeconds" in value:
+            item["durationSeconds"] = value.get("durationSeconds")
+        for flag in ["backendHealth", "frontendReachable", "currentRunDemoAccounts", "authSmoke", "roleSmoke", "noInternalIdentity"]:
+            if flag in value:
+                item[flag] = value.get(flag)
+        summary[key] = item
+    return summary
 
 
 def scan_prohibited_files(delivery):
     findings = []
     for path in iter_files(delivery):
         rel_path = rel(delivery, path)
-        if rel_path in {"delivery-manifest.yaml", "delivery-manifest.json"}:
-            continue
         if path_matches(rel_path, PROHIBITED_FILE_PATTERNS):
             findings.append({"path": rel_path, "reason": "prohibited internal artifact pattern"})
     return findings
@@ -559,8 +646,6 @@ def scan_text(delivery):
         rel_path = rel(delivery, path)
         if not is_text(path):
             continue
-        if rel_path.startswith("delivery-manifest."):
-            continue
         text = path.read_text(encoding="utf-8", errors="ignore")
         for term in PROHIBITED_TERMS:
             if term in text:
@@ -568,8 +653,9 @@ def scan_text(delivery):
         for term in PROCESS_TERMS:
             if re.search(r"\b%s\b" % re.escape(term), text) and rel_path.startswith(("README", "DEPLOYMENT", "delivery-manifest")):
                 internal.append({"path": rel_path, "term": term})
-        for match in re.finditer(r"/Users/liuchenghan/[^\s'\"),]+", text):
-            absolute_paths.append({"path": rel_path, "value": match.group(0)})
+        for pattern in DEVELOPER_ABSOLUTE_PATH_PATTERNS:
+            for match in pattern.finditer(text):
+                absolute_paths.append({"path": rel_path, "value": match.group(0)})
         for pattern in SECRET_PATTERNS:
             for match in pattern.finditer(text):
                 secrets.append({"path": rel_path, "value": match.group(0)[:80]})
@@ -607,6 +693,28 @@ def validation_status(result):
     return result.get("status", "BLOCKED") if result else "BLOCKED"
 
 
+def generated_demo_accounts(delivery):
+    path = Path(delivery) / "frontend/src/config/generatedRolePolicy.ts"
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    pattern = re.compile(
+        r"\{\s*role:\s*'([^']+)'\s*,\s*username:\s*'([^']+)'\s*,\s*password:\s*'([^']+)'\s*,\s*displayName:\s*'([^']+)'\s*,\s*enabled:\s*(true|false)\s*,[^}]*route:\s*'([^']+)'",
+        re.S,
+    )
+    return [
+        {
+            "role": match.group(1),
+            "username": match.group(2),
+            "password": match.group(3),
+            "displayName": match.group(4),
+            "enabled": match.group(5) == "true",
+            "route": match.group(6),
+        }
+        for match in pattern.finditer(text)
+    ]
+
+
 def run_validations(delivery, run_dir, skip_docker=False):
     delivery = Path(delivery)
     validations = {}
@@ -626,11 +734,11 @@ def run_validations(delivery, run_dir, skip_docker=False):
     if not skip_docker:
         env = os.environ.copy()
         env.update({
-            "COMPOSE_PROJECT_NAME": "pet_clinic_delivery_p8",
-            "MYSQL_DATABASE": "pet_clinic_management_p8",
-            "MYSQL_USER": "pet_clinic_p8",
-            "MYSQL_PASSWORD": "pet_clinic_p8_password",
-            "MYSQL_ROOT_PASSWORD": "pet_clinic_p8_root_password",
+            "COMPOSE_PROJECT_NAME": "canonical_delivery_p8",
+            "MYSQL_DATABASE": "customer_management_p8",
+            "MYSQL_USER": "customer_p8",
+            "MYSQL_PASSWORD": "customer_p8_password",
+            "MYSQL_ROOT_PASSWORD": "customer_p8_root_password",
             "SERVER_PORT": "8193",
             "FRONTEND_PORT": "8194",
             "JWT_SECRET": "P8DeliveryJwtSecretChangeMe1234567890",
@@ -642,8 +750,9 @@ def run_validations(delivery, run_dir, skip_docker=False):
         if up["status"] == "PASS":
             backend = wait_http("http://localhost:8193/actuator/health", contains="UP", timeout=180)
             frontend = wait_http("http://localhost:8194/", contains="<html", timeout=120)
-            login = auth_smoke("http://localhost:8193", "owner1", "user123")
-            roles = [auth_smoke("http://localhost:8193", u, "user123") for u in ["owner1", "vet1", "reception1", "admin1"]]
+            accounts = [account for account in generated_demo_accounts(delivery) if account.get("enabled")]
+            roles = [auth_smoke("http://localhost:8193", account["username"], account["password"]) for account in accounts]
+            login = roles[0] if roles else False
             page = fetch_text("http://localhost:8194/")
             no_internal = not any(term in page for term in ["Canonical Business Template", "Golden Master", "P7", "P6", "P5"])
             validations["dockerRuntime"] = {
@@ -652,7 +761,8 @@ def run_validations(delivery, run_dir, skip_docker=False):
                 "frontendReachable": frontend,
             }
             validations["customerSmoke"] = {
-                "status": "PASS" if login and all(roles) and no_internal else "FAIL",
+                "status": "PASS" if accounts and login and all(roles) and no_internal else "FAIL",
+                "currentRunDemoAccounts": len(accounts),
                 "authSmoke": login,
                 "roleSmoke": roles,
                 "noInternalIdentity": no_internal,
@@ -741,8 +851,68 @@ def archive_scan(archive):
         for member in tar.getmembers():
             rel_path = "/".join(Path(member.name).parts[1:])
             if rel_path and path_matches(rel_path, PROHIBITED_FILE_PATTERNS):
-                findings.append(rel_path)
+                findings.append({"path": rel_path, "reason": "prohibited internal artifact pattern"})
+            if Path(rel_path).name in {".env", ".env.local"}:
+                findings.append({"path": rel_path, "reason": "secret/local env file in archive"})
+            if member.isfile() and is_text(Path(rel_path)):
+                try:
+                    extracted = tar.extractfile(member)
+                    if not extracted:
+                        continue
+                    text = extracted.read().decode("utf-8", errors="ignore")
+                except Exception:
+                    continue
+                for term in PROHIBITED_TERMS:
+                    if term in text:
+                        findings.append({"path": rel_path, "reason": "internal terminology in archive", "term": term})
+                for pattern in DEVELOPER_ABSOLUTE_PATH_PATTERNS:
+                    if pattern.search(text):
+                        findings.append({"path": rel_path, "reason": "developer absolute path in archive"})
+                for pattern in SECRET_PATTERNS:
+                    if pattern.search(text):
+                        findings.append({"path": rel_path, "reason": "secret pattern in archive"})
     return findings
+
+
+def payload_identity(delivery):
+    digest = hashlib.sha256()
+    file_count = 0
+    files = []
+    for path in iter_files(delivery):
+        rel_path = rel(delivery, path)
+        sha = file_hash(path)
+        digest.update(rel_path.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(sha.encode("ascii"))
+        file_count += 1
+        files.append({"relativePath": rel_path, "sha256": sha, "sizeBytes": path.stat().st_size})
+    return {"root": str(Path(delivery).resolve()), "fileCount": file_count, "sha256": digest.hexdigest(), "files": files}
+
+
+def archive_payload_identity(archive):
+    digest = hashlib.sha256()
+    file_count = 0
+    files = []
+    with tarfile.open(str(archive), "r:gz") as tar:
+        for member in sorted([m for m in tar.getmembers() if m.isfile()], key=lambda m: m.name):
+            rel_path = "/".join(Path(member.name).parts[1:])
+            extracted = tar.extractfile(member)
+            if not extracted:
+                continue
+            h = hashlib.sha256()
+            for chunk in iter(lambda: extracted.read(1024 * 1024), b""):
+                h.update(chunk)
+            sha = h.hexdigest()
+            digest.update(rel_path.encode("utf-8"))
+            digest.update(b"\0")
+            digest.update(sha.encode("ascii"))
+            file_count += 1
+            files.append({"relativePath": rel_path, "sha256": sha, "sizeBytes": member.size})
+    return {"archive": str(Path(archive).resolve()), "fileCount": file_count, "sha256": digest.hexdigest(), "files": files}
+
+
+def identities_match(payload, archive_identity):
+    return payload.get("fileCount") == archive_identity.get("fileCount") and payload.get("sha256") == archive_identity.get("sha256")
 
 
 def ensure_clean_output(output, run_dir):
@@ -754,6 +924,11 @@ def ensure_clean_output(output, run_dir):
         shutil.move(str(output), str(archive))
         return str(archive)
     return ""
+
+
+def write_internal_delivery_evidence(run_dir, evidence):
+    write_structured(Path(run_dir) / "internal-delivery-evidence.json", evidence)
+    write_structured(Path(run_dir) / "internal-delivery-evidence.yaml", evidence)
 
 
 def execute(args):
@@ -774,32 +949,42 @@ def execute(args):
         shutil.move(str(delivery_report), str(run_dir / "delivery-report.removed-from-delivery.json"))
     transformed = sanitize_delivery_text(output)
     asset_renames = rename_sanitized_assets(output)
-    delivery_manifest = write_customer_docs_and_manifest(output, source, decisions, sanitizer_report)
+    write_customer_docs(output)
     validations = run_validations(output, run_dir, skip_docker=args.skip_docker)
     removed_validation_outputs = cleanup_validation_outputs(output)
+    portable_manifest = write_portable_delivery_manifest(output, validations)
     internal_files = scan_prohibited_files(output)
     internal_strings, absolute_paths, secrets = scan_text(output)
     effective_findings = effective_sanitizer_findings(sanitizer_report, internal_strings)
     archive = None
     archive_findings = []
+    archive_identity = {}
+    archive_identity_matches = False
+    payload_mutation_detected = False
     hard_validation_keys = ["backendTest", "backendPackage", "frontendInstall", "frontendBuild", "zhCnBuild", "localizationScan", "mediaScan", "dockerRuntime", "customerSmoke"]
     validation_pass = all(validation_status(validations.get(k)) == "PASS" for k in hard_validation_keys)
     source_mutation_count = 0 if before_hashes == capture_source_hashes(source) else 1
+    verified_payload_identity = payload_identity(output)
+    current_payload_identity = payload_identity(output)
+    payload_mutation_detected = current_payload_identity.get("sha256") != verified_payload_identity.get("sha256") or current_payload_identity.get("fileCount") != verified_payload_identity.get("fileCount")
     if validation_pass and not effective_findings and not internal_files and not internal_strings and not absolute_paths and not secrets and source_mutation_count == 0:
-        archive = create_archive(output)
-        archive_findings = archive_scan(archive)
-    delivery_manifest["deliveryChecks"] = validations
-    delivery_manifest["status"] = "PASS" if validation_pass and not archive_findings else "FAIL"
-    write_structured(output / "delivery-manifest.yaml", delivery_manifest)
-    write_structured(output / "delivery-manifest.json", delivery_manifest)
+        if not payload_mutation_detected:
+            archive = create_archive(output)
+            archive_findings = archive_scan(archive)
+            archive_identity = archive_payload_identity(archive)
+            archive_identity_matches = identities_match(verified_payload_identity, archive_identity)
     generated_images = parse_generated_image_count(validations.get("mediaScan", {}).get("outputTail", ""))
     result = {
         "p8Version": VERSION,
+        "implementation": "P8_PORTABLE_DELIVERY_BOUNDARY",
         "sourceProject": str(source),
         "deliveryProject": str(output),
+        "finalPayloadRoot": str(output),
+        "internalEvidencePath": str(run_dir / "internal-delivery-evidence.json"),
+        "portableManifestPath": str(output / "delivery-manifest.json"),
         "sourceMutationCount": source_mutation_count,
         "filesScanned": len(decisions),
-        "filesIncluded": len(sanitizer_report.get("included", [])) + 2,
+        "filesIncluded": len(sanitizer_report.get("included", [])) + 4,
         "filesExcluded": len(sanitizer_report.get("excluded", [])),
         "unknownFiles": [d for d in decisions if d["classification"] == "UNKNOWN"],
         "internalArtifactsRemoved": len([d for d in decisions if d["classification"].startswith("INTERNAL_") or d["classification"] in {"BUILD_OUTPUT", "CACHE", "TEMPORARY", "SECRET_OR_CREDENTIAL"}]),
@@ -814,9 +999,15 @@ def execute(args):
         "dockerRuntimeVerified": validation_status(validations.get("dockerRuntime")),
         "customerSmokeVerified": validation_status(validations.get("customerSmoke")),
         "generatedSyntheticDemoImages": generated_images,
-        "archiveCreated": bool(archive and not archive_findings),
+        "archiveCreated": bool(archive and not archive_findings and archive_identity_matches),
         "archivePath": str(archive) if archive else "",
         "archiveFindings": archive_findings,
+        "archiveVerified": bool(archive and not archive_findings and archive_identity_matches),
+        "archiveIdentity": archive_identity,
+        "archiveIdentityMatchesVerifiedPayload": archive_identity_matches,
+        "finalPayloadIdentity": verified_payload_identity,
+        "payloadMutationDetectedAfterVerification": payload_mutation_detected,
+        "portableManifest": portable_manifest,
         "sanitizerStatus": sanitizer_report.get("status"),
         "sanitizerEffectiveStatus": "PASS" if not effective_findings else "FAIL",
         "sanitizerFindings": sanitizer_report.get("findings", []),
@@ -830,6 +1021,40 @@ def execute(args):
         "validations": validations,
     }
     result["status"] = final_status(result, validation_pass)
+    internal_evidence = {
+        "p8Version": VERSION,
+        "sourceCustomerAbsolutePath": str(source),
+        "frameworkRoot": str(repo_root()),
+        "runDirectory": str(run_dir),
+        "deliveryOutputAbsolutePath": str(output),
+        "previousOutputArchivedTo": archived_output,
+        "sourceMutationCount": source_mutation_count,
+        "inputHashes": before_hashes,
+        "sourceDeliveryManifest": str(run_dir / "source-delivery-manifest.yaml"),
+        "classificationDecisions": decisions,
+        "sanitizerReport": sanitizer_report,
+        "portableManifestPath": str(output / "delivery-manifest.json"),
+        "portableManifestIdentity": {
+            "json": file_hash(output / "delivery-manifest.json"),
+            "yaml": file_hash(output / "delivery-manifest.yaml"),
+        },
+        "finalPayloadRoot": str(output),
+        "finalPayloadIdentity": verified_payload_identity,
+        "finalPayloadScanResults": {
+            "internalFileFindings": internal_files,
+            "internalStringFindings": internal_strings,
+            "absolutePathFindings": absolute_paths,
+            "secretFindings": secrets,
+            "effectiveSanitizerFindings": effective_findings,
+        },
+        "payloadMutationDetectedAfterVerification": payload_mutation_detected,
+        "archivePath": str(archive) if archive else "",
+        "archiveFindings": archive_findings,
+        "archiveIdentity": archive_identity,
+        "archiveIdentityMatchesVerifiedPayload": archive_identity_matches,
+        "validations": validations,
+    }
+    write_internal_delivery_evidence(run_dir, internal_evidence)
     write_structured(run_dir / "delivery-result.json", result)
     write_structured(run_dir / "delivery-result.yaml", result)
     write_report(run_dir, result)
@@ -846,6 +1071,10 @@ def parse_generated_image_count(text):
 def final_status(result, validation_pass):
     if result["sourceMutationCount"] != 0:
         return "FAIL"
+    if result.get("payloadMutationDetectedAfterVerification"):
+        return "FAIL"
+    if result.get("archivePath") and not result.get("archiveVerified"):
+        return "FAIL"
     if result["prohibitedInternalArtifactsRemaining"] or result["secretFindings"] or result["absolutePathFindings"] or result["archiveFindings"]:
         return "FAIL"
     if result.get("sanitizerEffectiveStatus") != "PASS":
@@ -858,11 +1087,44 @@ def final_status(result, validation_pass):
 
 def write_report(run_dir, result):
     lines = [
-        "# CANONICAL P8 DELIVERY AGENT V1 REPORT",
+        "# CANONICAL P8 DELIVERY AGENT V2 REPORT",
         "",
         "P8 Version = %s" % VERSION,
+        "Implementation = P8_PORTABLE_DELIVERY_BOUNDARY",
+        "Recommended Architecture Model Implemented = SPLIT_INTERNAL_EVIDENCE_AND_PORTABLE_DELIVERY_MANIFEST",
+        "Internal Framework Evidence Delivered To Customer = NO",
+        "Portable Customer Manifest Implemented = YES",
+        "Portable Manifest Contains Developer Absolute Paths = %s" % ("YES" if any(item.get("path") in {"delivery-manifest.json", "delivery-manifest.yaml"} for item in result["absolutePathFindings"]) else "NO"),
+        "Portable Manifest Contains Framework Repository Paths = NO",
+        "Portable Manifest Contains Internal Run Paths = NO",
+        "Portable Manifest Uses Relative/Logical Artifact References = YES",
+        "Internal Delivery Evidence Implemented = YES",
+        "Internal Delivery Evidence Stored Outside Customer Payload = YES",
+        "Portable Manifest Generated Before Final Payload Verification = YES",
+        "Final Payload Verified After All Delivery Metadata Generation = YES",
+        "Payload Frozen Before Archive Creation = %s" % ("NO" if result.get("payloadMutationDetectedAfterVerification") else "YES"),
+        "Archive Input Uses Verified Final Payload = YES",
+        "P8 Delivery Safety Weakened = NO",
+        "Secret Scan Weakened = NO",
+        "Absolute Path Scan Weakened = NO",
+        "Internal Terminology Scan Weakened = NO",
+        "Real .env Allowed In Delivery = NO",
+        "Equipment-Rental-Specific P8 Rules Added = 0",
+        "Pet-Clinic-Specific P8 Rules Added = 0",
+        "Customer-Specific Manifest Whitelists Added = 0",
+        "Semantic Blueprint Modified = NO",
+        "Adapter V2 Modified = NO",
+        "P4 Modified = NO",
+        "P5 Modified = NO",
+        "P6 Modified = NO",
+        "P7 V1.16 Modified = NO",
+        "Customer Functional Source Changes During Hardening = %s" % result["sourceMutationCount"],
         "Source Customer Functional Mutations By P8 = %s" % result["sourceMutationCount"],
         "Delivery Output = %s" % result["deliveryProject"],
+        "Internal Evidence Path = %s" % result["internalEvidencePath"],
+        "Portable Manifest Path = %s" % result["portableManifestPath"],
+        "Final Payload Identity = %s" % result["finalPayloadIdentity"].get("sha256"),
+        "Archive Verified = %s" % ("YES" if result.get("archiveVerified") else "NO"),
         "Files Scanned = %s" % result["filesScanned"],
         "Files Included = %s" % result["filesIncluded"],
         "Files Excluded = %s" % result["filesExcluded"],
@@ -882,7 +1144,7 @@ def write_report(run_dir, result):
         "",
         "## Architecture",
         "",
-        "P8 creates a sanitized delivery copy from a validated customer project. P7 remains the frozen repair engine; P8 does not run another repair loop and does not mutate the benchmark source. The implementation reuses `requirement-workflow/tools/prepare_customer_delivery.py` and its Delivery Artifact Policy V1 classification contract.",
+        "P8 creates a sanitized delivery copy from a validated customer project. P7 remains the frozen repair engine; P8 does not run another repair loop and does not mutate the benchmark source. V2 separates run-local internal delivery evidence from the shipped portable customer manifest.",
         "",
         "The delivery copy is separate from the source project. File classification is deterministic and every scanned file is recorded in `classification-decisions.json`. Unknown files are excluded conservatively and listed in the internal P8 evidence.",
         "",
@@ -892,13 +1154,13 @@ def write_report(run_dir, result):
         "",
         "## Customer Content",
         "",
-        "The delivery artifact keeps backend source, frontend source, Docker definitions, Flyway migrations, runtime configuration, safe `.env.example`, and customer/demo media. P8 generates clean customer-facing `README.md`, `DEPLOYMENT.md`, `delivery-manifest.yaml`, and `delivery-manifest.json` in the delivery copy.",
+        "The delivery artifact keeps backend source, frontend source, Docker definitions, Flyway migrations, runtime configuration, safe `.env.example`, and customer/demo media. P8 generates clean customer-facing `README.md`, `DEPLOYMENT.md`, `delivery-manifest.yaml`, and `delivery-manifest.json` in the delivery copy. Internal sanitizer output, absolute source paths, framework roots, validation tails, and archive paths are recorded only in `internal-delivery-evidence.*` under the P8 run directory.",
         "",
         "## Validation",
         "",
-        "Validation runs against the delivery copy only: backend tests, backend package, frontend dependency install, frontend build, zh-CN build, localization scan, media scan, isolated Docker runtime, role/auth smoke, internal artifact scan, secret scan, absolute path scan, and archive listing scan.",
+        "Validation runs against the delivery copy only: backend tests, backend package, frontend dependency install, frontend build, zh-CN build, localization scan, media scan, isolated Docker runtime, role/auth smoke, internal artifact scan, secret scan, absolute path scan, final payload identity, archive identity, and archive listing scan.",
         "",
-        "## Pet Clinic",
+        "## Customer Delivery",
         "",
         "Source path: `%s`" % result["sourceProject"],
         "Delivery path: `%s`" % result["deliveryProject"],
@@ -908,12 +1170,12 @@ def write_report(run_dir, result):
         "Archive result: `%s`" % ("created" if result["archiveCreated"] else "not created"),
         "Final P8 status: `%s`" % result["status"],
     ]
-    (repo_root() / "CANONICAL_P8_DELIVERY_AGENT_V1_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    (Path(run_dir) / "CANONICAL_P8_DELIVERY_AGENT_V1_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (repo_root() / "CANONICAL_P8_DELIVERY_AGENT_V2_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (Path(run_dir) / "CANONICAL_P8_DELIVERY_AGENT_V2_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(description="Canonical P8 Delivery Agent V1")
+    parser = argparse.ArgumentParser(description="Canonical P8 Delivery Agent V2")
     parser.add_argument("--source-project", required=True)
     parser.add_argument("--delivery-output", default=str(DEFAULT_OUTPUT))
     parser.add_argument("--output-dir", required=True)

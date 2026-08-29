@@ -133,11 +133,46 @@ class RequirementCompilerTests(unittest.TestCase):
     def test_19_compilation_metadata_created(self):
         _, _, path = self.compile_tmp("simple-valid.md", fixture="simple-valid.json")
         metadata = read_structured(path / "p1" / "metadata.yaml")
-        self.assertEqual("1", metadata["compilerVersion"])
+        self.assertEqual("1.2", metadata["compilerVersion"])
 
     def test_20_pass_enables_p2_only(self):
         _, result, _ = self.compile_tmp("simple-valid.md", fixture="simple-valid.json")
         self.assertEqual("P2", result["nextPhaseAllowed"])
+
+    def test_21_chinese_owner_data_field_does_not_trigger_actor_clarification(self):
+        artifact, result, _ = self.compile_tmp("chinese-data-field-owner.md")
+        self.assertEqual("PASS", result["status"])
+        self.assertEqual([], artifact["unresolvedItems"])
+
+    def test_22_english_owner_data_field_does_not_trigger_actor_clarification(self):
+        artifact, result, _ = self.compile_tmp("english-data-field-owner.md")
+        self.assertEqual("PASS", result["status"])
+        self.assertEqual([], artifact["unresolvedItems"])
+
+    def test_23_true_missing_actor_critical_action_still_clarifies(self):
+        artifact, result, _ = self.compile_tmp("missing-actor-critical-action.md")
+        self.assertEqual("MANUAL_REVIEW_REQUIRED", result["status"])
+        self.assertEqual(1, len(artifact["unresolvedItems"]))
+        unresolved = artifact["unresolvedItems"][0]
+        self.assertEqual("批准订单", unresolved["criticalAction"])
+        self.assertEqual("HUMAN_ACTION", unresolved["semanticType"])
+        self.assertEqual("UNRESOLVED", unresolved["actorResolutionStatus"])
+
+    def test_24_chinese_section_actor_actions_keep_ownership(self):
+        artifact, result, _ = self.compile_tmp("chinese-structured-actions.md")
+        self.assertEqual("PASS", result["status"])
+        caps = {(cap["action"], cap["actor"]) for cap in artifact["capabilities"]}
+        self.assertIn(("提交租赁申请", "CUSTOMER"), caps)
+        self.assertIn(("确认设备已归还", "OPERATOR"), caps)
+        self.assertIn(("创建维修记录", "OPERATOR"), caps)
+        self.assertIn(("管理系统公告", "ADMIN"), caps)
+
+    def test_25_mixed_data_fields_do_not_hide_missing_actor_action(self):
+        artifact, result, _ = self.compile_tmp("mixed-data-field-and-action.md")
+        self.assertEqual("MANUAL_REVIEW_REQUIRED", result["status"])
+        self.assertEqual(1, len(artifact["unresolvedItems"]))
+        self.assertNotIn("负责人", artifact["unresolvedItems"][0]["sourceText"])
+        self.assertEqual("可以确认维修完成", artifact["unresolvedItems"][0]["criticalAction"])
 
 
 if __name__ == "__main__":

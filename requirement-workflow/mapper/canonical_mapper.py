@@ -132,6 +132,7 @@ def write_artifacts(output_dir, artifacts, result, input_path, client, model, de
     output_dir.mkdir(parents=True, exist_ok=True)
     for key, filename in ARTIFACT_FILES.items():
         write_yaml(output_dir / filename, artifacts.get(key, {}))
+    write_yaml(output_dir / "requirement-traceability.yaml", artifacts.get("canonicalMapping", {}).get("traceabilityContract", {}))
     metadata = {
         "workflowVersion": WORKFLOW_VERSION,
         "mapperVersion": MAPPER_VERSION,

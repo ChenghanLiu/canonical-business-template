@@ -259,6 +259,21 @@ class ProductPlannerTests(unittest.TestCase):
         _, artifacts, _ = self.v11_artifacts()
         self.assertEqual(["DENY-ADMIN"], [item["id"] for item in artifacts["customerBuildSpec"]["rolePolicies"]["negativeCapabilities"]])
 
+    def test_31_p3_obligations_preserve_p2_accounting_metadata(self):
+        inputs = self.v11_inputs()
+        inputs["requirements"]["requirementTraceability"] = [
+            {"requirementId": "REQ-PARENT", "sourceText": "Service Module", "requirementType": "MODULE", "criticality": "REQUIRED", "state": "PRESERVED"},
+            {"requirementId": "REQ-FIELD", "sourceText": "- Field One", "requirementType": "DATA_REQUIREMENT", "criticality": "REQUIRED", "state": "ACCOUNTED_BY_PARENT_MAPPING", "accountingState": "ACCOUNTED_BY_PARENT_MAPPING", "parentRequirementId": "REQ-PARENT", "mappingId": "MAP-PARENT"},
+            {"requirementId": "REQ-LANG", "sourceText": "The final customer UI MUST be Chinese.", "requirementType": "PRODUCT_LANGUAGE", "criticality": "REQUIRED", "state": "CROSS_CUTTING_PASSTHROUGH", "accountingState": "CROSS_CUTTING_PASSTHROUGH", "passthroughType": "PRODUCT_LANGUAGE"},
+        ]
+        inputs["mapping"]["traceabilityContract"] = {"contractVersion": 2, "phase": "P2", "status": "PASS", "requirements": inputs["requirements"]["requirementTraceability"]}
+        _, artifacts, result = self.v11_artifacts(inputs)
+        self.assertEqual("PASS", result["status"])
+        obligations = {item["requirementId"]: item for item in artifacts["customerBuildSpec"]["implementationObligations"]}
+        self.assertEqual("REQ-PARENT", obligations["REQ-FIELD"]["parentRequirementId"])
+        self.assertEqual("MAP-PARENT", obligations["REQ-FIELD"]["mappingId"])
+        self.assertEqual("CROSS_CUTTING_PASSTHROUGH", obligations["REQ-LANG"]["accountingState"])
+
     def test_31_unrelated_terminology_detected(self):
         inputs, artifacts, _ = self.v11_artifacts()
         artifacts["productPlan"]["terminology"].append({"canonical": "BAD", "customerTerm": "酒店房间"})

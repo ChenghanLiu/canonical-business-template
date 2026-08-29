@@ -4,12 +4,20 @@ import json
 import os
 import re
 import urllib.request
+import sys
+from pathlib import Path
 
 from policy_loader import UI_ENUMS
 from yaml_io import read_structured
 
 
-PLANNER_VERSION = "1.1"
+TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from traceability_contract import p3_trace
+
+
+PLANNER_VERSION = "1.3"
 WORKFLOW_VERSION = "1"
 
 
@@ -267,6 +275,12 @@ def reconcile_artifacts(inputs, artifacts):
             spec["analytics"] = plan.get("analyticsPlan", spec.get("analytics", {}))
             spec["uiDna"] = plan.get("uiDna", spec.get("uiDna", {}))
             spec["navigation"] = plan.get("navigation", spec.get("navigation", []))
+    trace, obligations = p3_trace(inputs, {"productPlan": plan, "customerBuildSpec": spec})
+    if plan is not None:
+        plan["traceabilityContract"] = trace
+    if spec is not None:
+        spec["traceabilityContract"] = trace
+        spec["implementationObligations"] = obligations
     return {"productPlan": plan, "customerBuildSpec": spec}
 
 

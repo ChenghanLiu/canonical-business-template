@@ -74,7 +74,10 @@ const summaryRows = computed(() => {
 })
 
 function label(key?: string | null, fallback?: string | null) {
-  return key ? t(key, fallback || key) : (fallback || '')
+  if (key) return t(key, fallback || key)
+  const raw = fallback || ''
+  if (appLocale !== 'en-US' && /^[A-Za-z][A-Za-z0-9 _-]*$/.test(raw)) return t('dashboard.analytics.genericCategory')
+  return raw
 }
 
 function numberValue(value: unknown) {

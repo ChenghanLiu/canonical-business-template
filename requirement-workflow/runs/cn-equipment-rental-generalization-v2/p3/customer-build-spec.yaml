@@ -1,0 +1,1497 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "customerRequirements": "customer-requirements.yaml",
+    "canonicalMapping": "canonical-mapping.yaml",
+    "roleCapabilityMatrix": "role-capability-matrix.yaml",
+    "productPlan": "product-plan.yaml",
+    "moduleSelection": "module-selection.yaml",
+    "domainExtensionPlan": "domain-extension-plan.yaml",
+    "canonicalEscapePlan": "canonical-escape-plan.yaml"
+  },
+  "executableDecisions": [
+    {
+      "id": "DEC-LOCALE",
+      "sourceRequirementIds": [],
+      "decision": "zh-CN",
+      "ownerPhase": "P3"
+    },
+    {
+      "id": "DEC-UI-DNA",
+      "sourceRequirementIds": [],
+      "decision": "SCIENTIFIC_INSTITUTIONAL",
+      "ownerPhase": "P3"
+    }
+  ],
+  "modules": [
+    {
+      "id": "CATALOG",
+      "status": "ENABLED"
+    },
+    {
+      "id": "CATEGORY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "CONTENT",
+      "status": "ENABLED"
+    },
+    {
+      "id": "DASHBOARD",
+      "status": "ENABLED"
+    },
+    {
+      "id": "FEEDBACK",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "FORUM",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "IDENTITY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "MEDIA",
+      "status": "ENABLED"
+    },
+    {
+      "id": "NOTIFICATION_IN_APP",
+      "status": "ENABLED"
+    },
+    {
+      "id": "ORDER",
+      "status": "ENABLED"
+    },
+    {
+      "id": "RESERVATION",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "REVIEW",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "TASK",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "WALLET_DEMO",
+      "status": "ENABLED"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ROLE",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "角色管理",
+      "persona": "customer",
+      "dataScope": "OWN",
+      "semanticCategory": "OPERATIONS_STAFF",
+      "landingRoute": "OPERATIONAL",
+      "landingType": "OPERATIONAL",
+      "capabilityIds": [
+        "CAP-FUNC-001",
+        "CAP-FUNC-002",
+        "CAP-FUNC-003",
+        "CAP-FUNC-004",
+        "CAP-FUNC-005",
+        "CAP-FUNC-006",
+        "CAP-FUNC-007",
+        "CAP-FUNC-008",
+        "CAP-FUNC-009",
+        "CAP-FUNC-010",
+        "CAP-FUNC-011",
+        "CAP-FUNC-012",
+        "CAP-FUNC-013",
+        "CAP-FUNC-014",
+        "CAP-FUNC-015",
+        "CAP-FUNC-016",
+        "CAP-FUNC-017",
+        "CAP-FUNC-018",
+        "CAP-FUNC-019",
+        "CAP-FUNC-020",
+        "CAP-FUNC-021",
+        "CAP-FUNC-022",
+        "CAP-FUNC-023",
+        "CAP-FUNC-024",
+        "CAP-FUNC-025",
+        "CAP-FUNC-026",
+        "CAP-FUNC-027",
+        "CAP-FUNC-028",
+        "CAP-FUNC-029",
+        "CAP-FUNC-030",
+        "CAP-FUNC-031",
+        "CAP-FUNC-032",
+        "CAP-FUNC-033",
+        "CAP-FUNC-034",
+        "CAP-FUNC-035",
+        "CAP-FUNC-036",
+        "CAP-FUNC-037",
+        "CAP-FUNC-038",
+        "CAP-FUNC-039",
+        "CAP-FUNC-040",
+        "CAP-FUNC-041",
+        "CAP-FUNC-042",
+        "CAP-FUNC-043",
+        "CAP-FUNC-044",
+        "CAP-FUNC-045",
+        "CAP-FUNC-046",
+        "CAP-FUNC-047",
+        "CAP-FUNC-048",
+        "CAP-FUNC-049",
+        "CAP-FUNC-050",
+        "CAP-FUNC-051",
+        "CAP-FUNC-052",
+        "CAP-FUNC-053",
+        "CAP-FUNC-054",
+        "CAP-FUNC-055",
+        "CAP-FUNC-056"
+      ],
+      "dataScopes": [
+        "OWN",
+        "SCOPED"
+      ],
+      "visibleSurfaceGroups": [
+        "Catalog Detail",
+        "Catalog Listing",
+        "Content Surface",
+        "Identity Surface",
+        "My Orders",
+        "Notification In App Surface",
+        "Order Management"
+      ],
+      "negativeCapabilityIds": [
+        "EXPLICITLY_PROHIBITED_CAPABILITY"
+      ],
+      "prohibitedSurfaceIntents": []
+    }
+  ],
+  "roleRuntimeIntent": [
+    {
+      "id": "ROLE",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "角色管理",
+      "persona": "customer",
+      "dataScope": "OWN",
+      "semanticCategory": "OPERATIONS_STAFF",
+      "landingRoute": "OPERATIONAL",
+      "landingType": "OPERATIONAL",
+      "capabilityIds": [
+        "CAP-FUNC-001",
+        "CAP-FUNC-002",
+        "CAP-FUNC-003",
+        "CAP-FUNC-004",
+        "CAP-FUNC-005",
+        "CAP-FUNC-006",
+        "CAP-FUNC-007",
+        "CAP-FUNC-008",
+        "CAP-FUNC-009",
+        "CAP-FUNC-010",
+        "CAP-FUNC-011",
+        "CAP-FUNC-012",
+        "CAP-FUNC-013",
+        "CAP-FUNC-014",
+        "CAP-FUNC-015",
+        "CAP-FUNC-016",
+        "CAP-FUNC-017",
+        "CAP-FUNC-018",
+        "CAP-FUNC-019",
+        "CAP-FUNC-020",
+        "CAP-FUNC-021",
+        "CAP-FUNC-022",
+        "CAP-FUNC-023",
+        "CAP-FUNC-024",
+        "CAP-FUNC-025",
+        "CAP-FUNC-026",
+        "CAP-FUNC-027",
+        "CAP-FUNC-028",
+        "CAP-FUNC-029",
+        "CAP-FUNC-030",
+        "CAP-FUNC-031",
+        "CAP-FUNC-032",
+        "CAP-FUNC-033",
+        "CAP-FUNC-034",
+        "CAP-FUNC-035",
+        "CAP-FUNC-036",
+        "CAP-FUNC-037",
+        "CAP-FUNC-038",
+        "CAP-FUNC-039",
+        "CAP-FUNC-040",
+        "CAP-FUNC-041",
+        "CAP-FUNC-042",
+        "CAP-FUNC-043",
+        "CAP-FUNC-044",
+        "CAP-FUNC-045",
+        "CAP-FUNC-046",
+        "CAP-FUNC-047",
+        "CAP-FUNC-048",
+        "CAP-FUNC-049",
+        "CAP-FUNC-050",
+        "CAP-FUNC-051",
+        "CAP-FUNC-052",
+        "CAP-FUNC-053",
+        "CAP-FUNC-054",
+        "CAP-FUNC-055",
+        "CAP-FUNC-056"
+      ],
+      "dataScopes": [
+        "OWN",
+        "SCOPED"
+      ],
+      "visibleSurfaceGroups": [
+        "Catalog Detail",
+        "Catalog Listing",
+        "Content Surface",
+        "Identity Surface",
+        "My Orders",
+        "Notification In App Surface",
+        "Order Management"
+      ],
+      "negativeCapabilityIds": [
+        "EXPLICITLY_PROHIBITED_CAPABILITY"
+      ],
+      "prohibitedSurfaceIntents": []
+    }
+  ],
+  "rolePolicies": {
+    "invariant": "NO CAPABILITY -> NO SURFACE",
+    "negativeCapabilities": [
+      {
+        "id": "RCM-DENY-REQ-NEG-001",
+        "role": "ROLE",
+        "capability": "EXPLICITLY_PROHIBITED_CAPABILITY",
+        "canonicalModule": "CATALOG",
+        "businessOperationIntent": "不得接入真实支付。",
+        "requirementIds": [
+          "REQ-NEG-001"
+        ]
+      }
+    ]
+  },
+  "routes": [
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "My Orders",
+      "module": "ORDER",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Order Management",
+      "module": "ORDER",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Notification In App Surface",
+      "module": "NOTIFICATION_IN_APP",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Order Management",
+      "module": "ORDER",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Order Management",
+      "module": "ORDER",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Order Management",
+      "module": "ORDER",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Content Surface",
+      "module": "CONTENT",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Identity Surface",
+      "module": "IDENTITY",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "My Orders",
+      "module": "ORDER",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Order Management",
+      "module": "ORDER",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Order Management",
+      "module": "ORDER",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Order Management",
+      "module": "ORDER",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    },
+    {
+      "path": "Catalog Listing",
+      "module": "CATALOG",
+      "visibleToRoles": [
+        "ROLE"
+      ]
+    }
+  ],
+  "supportingEntities": [],
+  "domainExtensions": [
+    {
+      "id": "EXT-REQ-INV-001",
+      "requirementIds": [
+        "REQ-INV-001"
+      ],
+      "parentCanonicalModule": "CATALOG",
+      "parentCanonicalEntity": "CatalogItem",
+      "extensionConcept": "CustomerRequirementsCatalogItemDetail",
+      "purpose": "Capture customer-specific typed fields without duplicating Canonical lifecycle.",
+      "fieldsOrConcepts": [
+        "typed customer domain attributes"
+      ],
+      "relationshipStyle": "ONE_TO_ONE_TYPED_EXTENSION",
+      "lifecycleOwnership": "CATALOG",
+      "configurationInsufficientReason": "Customer domain data is more specific than terminology/configuration."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 已完成"
+      ],
+      "requirementIds": [
+        "REQ-WF-001"
+      ]
+    },
+    {
+      "id": "WF-002",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 订单可进入“已完成”"
+      ],
+      "requirementIds": [
+        "REQ-WF-002"
+      ]
+    },
+    {
+      "id": "WF-003",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 完成日期"
+      ],
+      "requirementIds": [
+        "REQ-WF-003"
+      ]
+    },
+    {
+      "id": "WF-004",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 已完成"
+      ],
+      "requirementIds": [
+        "REQ-WF-004"
+      ]
+    },
+    {
+      "id": "WF-005",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "维修完成后可以恢复："
+      ],
+      "requirementIds": [
+        "REQ-WF-005"
+      ]
+    },
+    {
+      "id": "WF-006",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 维修完成"
+      ],
+      "requirementIds": [
+        "REQ-WF-006"
+      ]
+    },
+    {
+      "id": "WF-007",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 已完成订单"
+      ],
+      "requirementIds": [
+        "REQ-WF-007"
+      ]
+    },
+    {
+      "id": "WF-008",
+      "name": "Customer-stated workflow",
+      "actors": [
+        "ADMIN",
+        "CUSTOMER",
+        "OPERATOR"
+      ],
+      "states": [
+        "- 已完成维修"
+      ],
+      "requirementIds": [
+        "REQ-WF-008"
+      ]
+    },
+    {
+      "id": "CATALOG",
+      "name": "Catalog mapped lifecycle",
+      "actors": [
+        "ROLE"
+      ],
+      "states": [],
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ]
+    },
+    {
+      "id": "ORDER",
+      "name": "Order mapped lifecycle",
+      "actors": [
+        "ROLE"
+      ],
+      "states": [],
+      "requirementIds": [
+        "REQ-FUNC-005"
+      ]
+    },
+    {
+      "id": "NOTIFICATION_IN_APP",
+      "name": "Notification_In_App mapped lifecycle",
+      "actors": [
+        "ROLE"
+      ],
+      "states": [],
+      "requirementIds": [
+        "REQ-FUNC-010"
+      ]
+    },
+    {
+      "id": "CONTENT",
+      "name": "Content mapped lifecycle",
+      "actors": [
+        "ROLE"
+      ],
+      "states": [],
+      "requirementIds": [
+        "REQ-FUNC-027"
+      ]
+    },
+    {
+      "id": "IDENTITY",
+      "name": "Identity mapped lifecycle",
+      "actors": [
+        "ROLE"
+      ],
+      "states": [],
+      "requirementIds": [
+        "REQ-FUNC-029"
+      ]
+    },
+    {
+      "id": "DASHBOARD",
+      "name": "Dashboard mapped lifecycle",
+      "actors": [],
+      "states": [],
+      "requirementIds": [
+        "REQ-ANALYTICS-001"
+      ]
+    },
+    {
+      "id": "MEDIA",
+      "name": "Media mapped lifecycle",
+      "actors": [],
+      "states": [],
+      "requirementIds": [
+        "REQ-MEDIA-001"
+      ]
+    }
+  ],
+  "terminology": [
+    {
+      "canonical": "CATALOG",
+      "customerTerm": "商品"
+    },
+    {
+      "canonical": "CATEGORY",
+      "customerTerm": "商品分类"
+    },
+    {
+      "canonical": "ORDER",
+      "customerTerm": "订单"
+    },
+    {
+      "canonical": "DASHBOARD",
+      "customerTerm": "统计看板"
+    },
+    {
+      "canonical": "IDENTITY",
+      "customerTerm": "用户中心"
+    },
+    {
+      "canonical": "MEDIA",
+      "customerTerm": "图片素材"
+    },
+    {
+      "canonical": "NOTIFICATION_IN_APP",
+      "customerTerm": "通知"
+    },
+    {
+      "canonical": "CONTENT",
+      "customerTerm": "公告"
+    },
+    {
+      "canonical": "Order",
+      "customerTerm": "Order"
+    },
+    {
+      "canonical": "Product",
+      "customerTerm": "Product"
+    },
+    {
+      "canonical": "Equipment",
+      "customerTerm": "Equipment"
+    },
+    {
+      "canonical": "User",
+      "customerTerm": "User"
+    },
+    {
+      "canonical": "ROLE",
+      "customerTerm": "角色管理"
+    },
+    {
+      "canonical": "公告",
+      "customerTerm": "公告"
+    },
+    {
+      "canonical": "通知",
+      "customerTerm": "通知"
+    },
+    {
+      "canonical": "客户",
+      "customerTerm": "客户"
+    }
+  ],
+  "uiDna": {
+    "preset": "SCIENTIFIC_INSTITUTIONAL",
+    "personality": [
+      "scientific",
+      "institutional"
+    ],
+    "palette": "SCIENTIFIC_BLUE",
+    "density": "medium",
+    "whitespace": "medium",
+    "radius": "medium",
+    "elevation": "subtle",
+    "navigationVariant": "STANDARD_HEADER",
+    "homepageArchetype": "INSTITUTIONAL",
+    "heroArchetype": "SPLIT_MEDIA",
+    "listingArchetype": "SEARCH_DIRECTORY",
+    "listingMediaRatio": "3 / 2",
+    "detailArchetype": "TECHNICAL_DETAIL",
+    "authArchetype": "MINIMAL",
+    "dashboardArchetypes": {
+      "ROLE": "OPERATIONAL"
+    },
+    "mediaIntensity": "MEDIUM",
+    "lowVisualVariationRisk": false
+  },
+  "navigation": [
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "My Orders",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "NOTIFICATION_IN_APP",
+      "label": "通知",
+      "intent": "Notification In App Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CONTENT",
+      "label": "公告",
+      "intent": "Content Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "IDENTITY",
+      "label": "用户中心",
+      "intent": "Identity Surface",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "My Orders",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "ORDER",
+      "label": "订单",
+      "intent": "Order Management",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    },
+    {
+      "role": "ROLE",
+      "module": "CATALOG",
+      "label": "商品",
+      "intent": "Catalog Listing",
+      "routePolicy": "CAPABILITY_GUARDED"
+    }
+  ],
+  "demoData": {
+    "entities": [
+      {
+        "entityType": "Order",
+        "targetCount": 6,
+        "variation": "status and category diversity"
+      },
+      {
+        "entityType": "Product",
+        "targetCount": 12,
+        "variation": "status and category diversity"
+      },
+      {
+        "entityType": "Equipment",
+        "targetCount": 6,
+        "variation": "status and category diversity"
+      },
+      {
+        "entityType": "User",
+        "targetCount": 6,
+        "variation": "status and category diversity"
+      }
+    ],
+    "accounts": [
+      {
+        "role": "ROLE",
+        "displayName": "角色管理",
+        "usernameConvention": "role1",
+        "intendedLanding": "ROLE"
+      }
+    ],
+    "analyticsHistoryRequired": false
+  },
+  "media": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": [
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "Order",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "Order",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "Product",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "Product",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "Equipment",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "Equipment",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "CustomerRequirementsCatalogItemDetail",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "CustomerRequirementsCatalogItemDetail",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "公告",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "公告",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      },
+      {
+        "entityType": "CATALOG",
+        "semanticEntityIdentity": "通知",
+        "slot": "COVER",
+        "required": true,
+        "expectedCoverage": "100%",
+        "semanticSubject": "通知",
+        "minimumGalleryCount": 0,
+        "provenanceRequired": true,
+        "runtimeLocalAssetRequired": true,
+        "generatedImageForbidden": true
+      }
+    ]
+  },
+  "analytics": {
+    "executiveDashboardRequired": false,
+    "kpis": [],
+    "charts": [],
+    "noFakeDatasets": true
+  },
+  "validationPlan": {
+    "expectedGates": [
+      "localization",
+      "demo-media",
+      "role-surfaces",
+      "executive-analytics"
+    ]
+  },
+  "delivery": {
+    "manifest": "delivery-manifest.yaml",
+    "mode": "DEMO_SHOWCASE"
+  }
+}

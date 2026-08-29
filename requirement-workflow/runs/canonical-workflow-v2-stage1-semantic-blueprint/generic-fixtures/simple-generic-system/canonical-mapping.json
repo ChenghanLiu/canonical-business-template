@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "requirementMappings": [
+    {
+      "mappingId": "BP-MAP-001",
+      "requirementId": "CAP-001-0A4E22",
+      "classification": "DOMAIN_EXTENSION",
+      "module": "CATALOG",
+      "rationale": "Blueprint capability-level mapping; atomic details remain in Blueprint specifications.",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-0A4E22"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-12E091",
+          "DET-005-894BEF",
+          "DET-006-B6F993"
+        ]
+      }
+    },
+    {
+      "mappingId": "BP-MAP-002",
+      "requirementId": "CAP-002-72CFE5",
+      "classification": "DOMAIN_EXTENSION",
+      "module": "CATALOG",
+      "rationale": "Blueprint capability-level mapping; atomic details remain in Blueprint specifications.",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-72CFE5"
+        ],
+        "sourceRequirementRefs": [
+          "DET-009-9DE6B3",
+          "DET-010-9CF4E8"
+        ]
+      }
+    },
+    {
+      "mappingId": "BP-MAP-003",
+      "requirementId": "CAP-003-7B3861",
+      "classification": "DOMAIN_EXTENSION",
+      "module": "CATALOG",
+      "rationale": "Blueprint capability-level mapping; atomic details remain in Blueprint specifications.",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-004-7B3861"
+        ],
+        "sourceRequirementRefs": [
+          "DET-013-27FC3F",
+          "DET-014-697F98",
+          "DET-015-F3C54B",
+          "DET-016-38F807",
+          "DET-017-79B212",
+          "DET-019-6C8B6E"
+        ]
+      }
+    }
+  ],
+  "traceabilityContract": {
+    "majorSourceSections": [
+      {
+        "sectionId": "SEC-002-0A4E22",
+        "title": "Warehouse Clerk"
+      },
+      {
+        "sectionId": "SEC-003-72CFE5",
+        "title": "Operations Manager"
+      },
+      {
+        "sectionId": "SEC-004-7B3861",
+        "title": "Stock Adjustment Flow"
+      }
+    ],
+    "capabilitySourceRefs": [
+      {
+        "capabilityId": "CAP-001-0A4E22",
+        "sourceSections": [
+          "SEC-002-0A4E22"
+        ]
+      },
+      {
+        "capabilityId": "CAP-002-72CFE5",
+        "sourceSections": [
+          "SEC-003-72CFE5"
+        ]
+      },
+      {
+        "capabilityId": "CAP-003-7B3861",
+        "sourceSections": [
+          "SEC-004-7B3861"
+        ]
+      }
+    ],
+    "atomicDetailRefs": [
+      {
+        "detailId": "DET-004-12E091",
+        "parentConstructId": "CAP-001-0A4E22",
+        "sourceSectionId": "SEC-002-0A4E22"
+      },
+      {
+        "detailId": "DET-005-894BEF",
+        "parentConstructId": "CAP-001-0A4E22",
+        "sourceSectionId": "SEC-002-0A4E22"
+      },
+      {
+        "detailId": "DET-006-B6F993",
+        "parentConstructId": "CAP-001-0A4E22",
+        "sourceSectionId": "SEC-002-0A4E22"
+      },
+      {
+        "detailId": "DET-009-9DE6B3",
+        "parentConstructId": "CAP-002-72CFE5",
+        "sourceSectionId": "SEC-003-72CFE5"
+      },
+      {
+        "detailId": "DET-010-9CF4E8",
+        "parentConstructId": "CAP-002-72CFE5",
+        "sourceSectionId": "SEC-003-72CFE5"
+      },
+      {
+        "detailId": "DET-013-27FC3F",
+        "parentConstructId": "CAP-003-7B3861",
+        "sourceSectionId": "SEC-004-7B3861"
+      },
+      {
+        "detailId": "DET-014-697F98",
+        "parentConstructId": "CAP-003-7B3861",
+        "sourceSectionId": "SEC-004-7B3861"
+      },
+      {
+        "detailId": "DET-015-F3C54B",
+        "parentConstructId": "CAP-003-7B3861",
+        "sourceSectionId": "SEC-004-7B3861"
+      },
+      {
+        "detailId": "DET-016-38F807",
+        "parentConstructId": "CAP-003-7B3861",
+        "sourceSectionId": "SEC-004-7B3861"
+      },
+      {
+        "detailId": "DET-017-79B212",
+        "parentConstructId": "CAP-003-7B3861",
+        "sourceSectionId": "SEC-004-7B3861"
+      },
+      {
+        "detailId": "DET-019-6C8B6E",
+        "parentConstructId": "CAP-003-7B3861",
+        "sourceSectionId": "SEC-004-7B3861"
+      }
+    ],
+    "compressionEvidence": [
+      {
+        "capabilityId": "CAP-001-0A4E22",
+        "sourceSections": [
+          "SEC-002-0A4E22"
+        ],
+        "includedAtomicDetailCount": 3,
+        "rationaleTags": [
+          "same-source-section",
+          "shared-business-surface"
+        ]
+      },
+      {
+        "capabilityId": "CAP-002-72CFE5",
+        "sourceSections": [
+          "SEC-003-72CFE5"
+        ],
+        "includedAtomicDetailCount": 2,
+        "rationaleTags": [
+          "same-source-section",
+          "shared-business-surface"
+        ]
+      },
+      {
+        "capabilityId": "CAP-003-7B3861",
+        "sourceSections": [
+          "SEC-004-7B3861"
+        ],
+        "includedAtomicDetailCount": 6,
+        "rationaleTags": [
+          "same-source-section",
+          "shared-business-surface"
+        ]
+      }
+    ],
+    "coverage": {
+      "majorRawSectionsTotal": 3,
+      "majorRawSectionsAccounted": 3,
+      "capabilitiesTotal": 3,
+      "atomicDetailsTotal": 11,
+      "atomicDetailsAccounted": 11,
+      "atomicDetailsOrphaned": 0,
+      "crossCuttingRequirementsTotal": 2,
+      "crossCuttingRequirementsAccounted": 2
+    }
+  },
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

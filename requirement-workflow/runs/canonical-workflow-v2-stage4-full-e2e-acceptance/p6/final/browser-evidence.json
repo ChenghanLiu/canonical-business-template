@@ -1,0 +1,1347 @@
+{
+  "browserCacheStrategy": "P6_LIVE_BROWSER_SAMPLE_COLLECTOR",
+  "assetIdentity": {
+    "scripts": [
+      "http://localhost:8094/assets/index-CUJOlSLJ.js"
+    ],
+    "styles": 1
+  },
+  "pages": [
+    {
+      "title": "系统用于展示和管理",
+      "visibleText": "系统用于展示和管理\n\n系统名称\n\nUsername\nPassword\nLocal demo accounts\n为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的: role_001_8b5397 / user123\n客户租赁申请: role_002_053e91 / user123\n客户资料: role_003_deae1a / user123\n用户角色: role_004_247c9e / user123\n至少支持以下角色: role_005_0b25bc / user123\n1. 客户: role_006_6fc2c5 / user123\n2. 运营员工: role_007_503639 / user123\n审核客户租赁申请: role_008_193643 / user123\nLogin\nCreate local account\n\nUsername or password is incorrect",
+      "mainTextLength": 413,
+      "finalRoute": "/login",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 390
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-2203-2",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "Username",
+            "visibleText": "__p6_invalid_user__",
+            "value": "__p6_invalid_user__"
+          },
+          {
+            "tag": "input",
+            "type": "password",
+            "className": "el-input__inner",
+            "selector": "#el-id-2203-3",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "Password",
+            "visibleText": "__p6_invalid_password__",
+            "value": "__p6_invalid_password__"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "className": "el-button el-button--primary el-button--large",
+            "selector": "button.el-button[type=button]",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "Login",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "className": "el-button is-text",
+            "selector": "button.el-button[type=button]",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "Create local account",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 14,
+          "height": 14
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "loginUx": {
+        "formVisible": true,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": true,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "Username or password is incorrect",
+        "frontend": {
+          "classification": "BAD_CREDENTIALS",
+          "visibleFeedbackText": "Username or password is incorrect"
+        },
+        "badCredentialInteraction": {
+          "requestAttempted": true,
+          "testCredentialKind": "CONTROLLED_INVALID_CREDENTIAL"
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-CUJOlSLJ.js"
+        ],
+        "styles": 1
+      },
+      "route": "/login",
+      "role": "ANONYMOUS",
+      "kind": "login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "authState": "ANONYMOUS",
+      "sampleId": "da37f7ae9deb201d",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 1,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 413,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 390,
+        "documentElementScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "repairGroupId": "",
+      "attemptId": "",
+      "freshEvidenceAttemptId": "",
+      "sourcePatchHash": "",
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "59446",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 3567,
+        "browserLaunchMs": 3568,
+        "browserConnectionMs": 547,
+        "contextCreateMs": 575,
+        "authMs": 0,
+        "navigationAndReadinessMs": 883,
+        "evidenceCaptureMs": 37,
+        "totalMs": 6163
+      },
+      "requirementLevel": "REQUIRED",
+      "contextId": "BPCTX-LOGIN"
+    },
+    {
+      "title": "系统用于展示和管理",
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 984,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 390,
+        "documentScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 16,
+          "width": 390
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "Open navigation menu",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "Menu",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "Search",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-6388-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": false,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-CUJOlSLJ.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_001_8B5397",
+      "kind": "landing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "authState": "ROLE_001_8B5397",
+      "sampleId": "08147b1a04c02699",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 2,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 984,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 390,
+        "documentElementScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "overflowAmount": 16,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "repairGroupId": "",
+      "attemptId": "",
+      "freshEvidenceAttemptId": "",
+      "sourcePatchHash": "",
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "59486",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 2113,
+        "browserLaunchMs": 2113,
+        "browserConnectionMs": 542,
+        "contextCreateMs": 560,
+        "authMs": 1092,
+        "navigationAndReadinessMs": 372,
+        "evidenceCaptureMs": 2,
+        "totalMs": 4198
+      },
+      "requirementLevel": "REQUIRED",
+      "contextId": "BPCTX-ROLE-ROLE_001_8B5397"
+    },
+    {
+      "title": "系统用于展示和管理",
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n客户租赁申请\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 959,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 390,
+        "documentScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 16,
+          "width": 390
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "Open navigation menu",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "Menu",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "Search",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-8351-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "客户租赁申请",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": false,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-CUJOlSLJ.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_002_053E91",
+      "kind": "landing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "authState": "ROLE_002_053E91",
+      "sampleId": "ce7ef9a0b23ed429",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 3,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 959,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 390,
+        "documentElementScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "overflowAmount": 16,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "repairGroupId": "",
+      "attemptId": "",
+      "freshEvidenceAttemptId": "",
+      "sourcePatchHash": "",
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "59512",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1091,
+        "browserLaunchMs": 1091,
+        "browserConnectionMs": 558,
+        "contextCreateMs": 581,
+        "authMs": 899,
+        "navigationAndReadinessMs": 382,
+        "evidenceCaptureMs": 2,
+        "totalMs": 2983
+      },
+      "requirementLevel": "REQUIRED",
+      "contextId": "BPCTX-ROLE-ROLE_002_053E91"
+    },
+    {
+      "title": "系统用于展示和管理",
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n客户资料\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 957,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 390,
+        "documentScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 16,
+          "width": 390
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "Open navigation menu",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "Menu",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "Search",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-158-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "客户资料",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": false,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-CUJOlSLJ.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_003_DEAE1A",
+      "kind": "landing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "authState": "ROLE_003_DEAE1A",
+      "sampleId": "023bb18ff7e993e3",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 4,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 957,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 390,
+        "documentElementScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "overflowAmount": 16,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "repairGroupId": "",
+      "attemptId": "",
+      "freshEvidenceAttemptId": "",
+      "sourcePatchHash": "",
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "59528",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1006,
+        "browserLaunchMs": 1006,
+        "browserConnectionMs": 561,
+        "contextCreateMs": 597,
+        "authMs": 926,
+        "navigationAndReadinessMs": 364,
+        "evidenceCaptureMs": 4,
+        "totalMs": 2920
+      },
+      "requirementLevel": "REQUIRED",
+      "contextId": "BPCTX-ROLE-ROLE_003_DEAE1A"
+    },
+    {
+      "title": "系统用于展示和管理",
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n用户角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 957,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 390,
+        "documentScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 16,
+          "width": 390
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "Open navigation menu",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "Menu",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "Search",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-5932-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "用户角色",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": false,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-CUJOlSLJ.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_004_247C9E",
+      "kind": "landing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "authState": "ROLE_004_247C9E",
+      "sampleId": "e8e3cdd005cb2e8e",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 5,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 957,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 390,
+        "documentElementScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "overflowAmount": 16,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "repairGroupId": "",
+      "attemptId": "",
+      "freshEvidenceAttemptId": "",
+      "sourcePatchHash": "",
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "59547",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 991,
+        "browserLaunchMs": 991,
+        "browserConnectionMs": 625,
+        "contextCreateMs": 647,
+        "authMs": 961,
+        "navigationAndReadinessMs": 379,
+        "evidenceCaptureMs": 2,
+        "totalMs": 3006
+      },
+      "requirementLevel": "REQUIRED",
+      "contextId": "BPCTX-ROLE-ROLE_004_247C9E"
+    },
+    {
+      "title": "系统用于展示和管理",
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n至少支持以下角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 961,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 390,
+        "documentScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 16,
+          "width": 390
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "Open navigation menu",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "Menu",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "Search",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-983-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "至少支持以下角色",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": false,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-CUJOlSLJ.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_005_0B25BC",
+      "kind": "landing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "authState": "ROLE_005_0B25BC",
+      "sampleId": "5c14f058d2d0dc4e",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 6,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 961,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 390,
+        "documentElementScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "overflowAmount": 16,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "repairGroupId": "",
+      "attemptId": "",
+      "freshEvidenceAttemptId": "",
+      "sourcePatchHash": "",
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "59564",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1025,
+        "browserLaunchMs": 1025,
+        "browserConnectionMs": 551,
+        "contextCreateMs": 567,
+        "authMs": 917,
+        "navigationAndReadinessMs": 370,
+        "evidenceCaptureMs": 4,
+        "totalMs": 2905
+      },
+      "requirementLevel": "REQUIRED",
+      "contextId": "BPCTX-ROLE-ROLE_005_0B25BC"
+    },
+    {
+      "title": "系统用于展示和管理",
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n1. 客户\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 958,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 390,
+        "documentScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 16,
+          "width": 390
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "Open navigation menu",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "Menu",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "Search",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-5551-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "1. 客户",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": false,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-CUJOlSLJ.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_006_6FC2C5",
+      "kind": "landing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "authState": "ROLE_006_6FC2C5",
+      "sampleId": "1729b4f6fe4a2924",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 7,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 958,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 390,
+        "documentElementScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "overflowAmount": 16,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "repairGroupId": "",
+      "attemptId": "",
+      "freshEvidenceAttemptId": "",
+      "sourcePatchHash": "",
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "59582",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 984,
+        "browserLaunchMs": 984,
+        "browserConnectionMs": 547,
+        "contextCreateMs": 561,
+        "authMs": 878,
+        "navigationAndReadinessMs": 407,
+        "evidenceCaptureMs": 3,
+        "totalMs": 2860
+      },
+      "requirementLevel": "REQUIRED",
+      "contextId": "BPCTX-ROLE-ROLE_006_6FC2C5"
+    },
+    {
+      "title": "系统用于展示和管理",
+      "visibleText": "Menu\n系\n系统用于展示和管理 管理端\n2. 运营员工\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nActive\n3\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0\nOverview\nOperational\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\nStatus Distribution\nLive\nReservations\nOrders\nTasks\nReviews\nAlerts\nReview\nPending Reservations\n0\nPending Reviews\n0\nIssue Tasks\n0",
+      "mainTextLength": 960,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 390,
+        "documentScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 16,
+          "width": 390
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "Open navigation menu",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "Menu",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "Search",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-9162-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "2. 运营员工",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": false,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        },
+        {
+          "visible": true,
+          "width": 320,
+          "height": 220
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-CUJOlSLJ.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_007_503639",
+      "kind": "landing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "authState": "ROLE_007_503639",
+      "sampleId": "a587a3e0bd697b68",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 8,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 960,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 390,
+        "documentElementScrollWidth": 406,
+        "bodyScrollWidth": 406,
+        "overflowAmount": 16,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "repairGroupId": "",
+      "attemptId": "",
+      "freshEvidenceAttemptId": "",
+      "sourcePatchHash": "",
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "59600",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1039,
+        "browserLaunchMs": 1039,
+        "browserConnectionMs": 548,
+        "contextCreateMs": 565,
+        "authMs": 912,
+        "navigationAndReadinessMs": 370,
+        "evidenceCaptureMs": 1,
+        "totalMs": 2909
+      },
+      "requirementLevel": "REQUIRED",
+      "contextId": "BPCTX-ROLE-ROLE_007_503639"
+    }
+  ],
+  "collectorFailures": [],
+  "plannedContexts": [
+    {
+      "contextId": "BPCTX-LOGIN",
+      "requirementLevel": "REQUIRED",
+      "kind": "LOGIN",
+      "roleId": "ANONYMOUS",
+      "runtimeRoleId": "ANONYMOUS",
+      "route": "/login",
+      "reason": "Authentication entry must render in blueprint validation mode."
+    },
+    {
+      "contextId": "BPCTX-ROLE-ROLE_001_8B5397",
+      "requirementLevel": "REQUIRED",
+      "kind": "ROLE_LANDING",
+      "roleId": "ROLE-001-8B5397",
+      "runtimeRoleId": "ROLE_001_8B5397",
+      "route": "/admin",
+      "reason": "Each blueprint role requires a current-run landing context."
+    },
+    {
+      "contextId": "BPCTX-ROLE-ROLE_002_053E91",
+      "requirementLevel": "REQUIRED",
+      "kind": "ROLE_LANDING",
+      "roleId": "ROLE-002-053E91",
+      "runtimeRoleId": "ROLE_002_053E91",
+      "route": "/admin",
+      "reason": "Each blueprint role requires a current-run landing context."
+    },
+    {
+      "contextId": "BPCTX-ROLE-ROLE_003_DEAE1A",
+      "requirementLevel": "REQUIRED",
+      "kind": "ROLE_LANDING",
+      "roleId": "ROLE-003-DEAE1A",
+      "runtimeRoleId": "ROLE_003_DEAE1A",
+      "route": "/admin",
+      "reason": "Each blueprint role requires a current-run landing context."
+    },
+    {
+      "contextId": "BPCTX-ROLE-ROLE_004_247C9E",
+      "requirementLevel": "REQUIRED",
+      "kind": "ROLE_LANDING",
+      "roleId": "ROLE-004-247C9E",
+      "runtimeRoleId": "ROLE_004_247C9E",
+      "route": "/admin",
+      "reason": "Each blueprint role requires a current-run landing context."
+    },
+    {
+      "contextId": "BPCTX-ROLE-ROLE_005_0B25BC",
+      "requirementLevel": "REQUIRED",
+      "kind": "ROLE_LANDING",
+      "roleId": "ROLE-005-0B25BC",
+      "runtimeRoleId": "ROLE_005_0B25BC",
+      "route": "/admin",
+      "reason": "Each blueprint role requires a current-run landing context."
+    },
+    {
+      "contextId": "BPCTX-ROLE-ROLE_006_6FC2C5",
+      "requirementLevel": "REQUIRED",
+      "kind": "ROLE_LANDING",
+      "roleId": "ROLE-006-6FC2C5",
+      "runtimeRoleId": "ROLE_006_6FC2C5",
+      "route": "/admin",
+      "reason": "Each blueprint role requires a current-run landing context."
+    },
+    {
+      "contextId": "BPCTX-ROLE-ROLE_007_503639",
+      "requirementLevel": "REQUIRED",
+      "kind": "ROLE_LANDING",
+      "roleId": "ROLE-007-503639",
+      "runtimeRoleId": "ROLE_007_503639",
+      "route": "/admin",
+      "reason": "Each blueprint role requires a current-run landing context."
+    },
+    {
+      "contextId": "BPCTX-NAV-NAV_001_0EFC2E",
+      "requirementLevel": "OPTIONAL",
+      "kind": "NAVIGATION",
+      "roleId": "ROLE-001-8B5397",
+      "runtimeRoleId": "ROLE_001_8B5397",
+      "route": "/overview",
+      "reason": "Representative blueprint navigation route."
+    },
+    {
+      "contextId": "BPCTX-DIAG-CONSOLE",
+      "requirementLevel": "DIAGNOSTIC",
+      "kind": "CONSOLE",
+      "route": "/",
+      "reason": "Console/network diagnostics do not change required denominator."
+    },
+    {
+      "contextId": "BPCTX-DIAG-A11Y",
+      "requirementLevel": "DIAGNOSTIC",
+      "kind": "ACCESSIBILITY",
+      "route": "/",
+      "reason": "Accessibility diagnostics are reported separately."
+    }
+  ]
+}

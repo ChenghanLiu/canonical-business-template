@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "roles": [
+    {
+      "id": "ROLE-001-A74F16",
+      "name": "Reviewer",
+      "capabilities": [
+        {
+          "capability": "CAP-001-F79655",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-002-A74F16",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-003-BF49F8",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [
+        {
+          "navId": "NAV-001-F79655",
+          "label": "Internal Review Tool",
+          "targetPage": "PAGE-001-F79655",
+          "routeExpectation": "/internal_review_tool"
+        },
+        {
+          "navId": "NAV-002-A74F16",
+          "label": "Reviewer",
+          "targetPage": "PAGE-002-A74F16",
+          "routeExpectation": "/reviewer"
+        },
+        {
+          "navId": "NAV-003-BF49F8",
+          "label": "Case Workflow",
+          "targetPage": "PAGE-003-BF49F8",
+          "routeExpectation": "/case_workflow"
+        }
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-A74F16"
+        ],
+        "sourceRequirementRefs": []
+      }
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

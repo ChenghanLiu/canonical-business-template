@@ -1,0 +1,1121 @@
+{
+  "runId": "canonical-workflow-v2-stage4-full-e2e-acceptance",
+  "stage": 4,
+  "stageName": "FULL_BLUEPRINT_PIPELINE_E2E_ACCEPTANCE",
+  "timestamp": "2026-08-29T03:41:57.066139+00:00",
+  "frameworkSource": "/Users/liuchenghan/Desktop/canonical-business-template",
+  "freshCustomerTarget": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-full-e2e",
+  "deliveryTarget": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-delivery",
+  "rawRequirementsIdentity": {
+    "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v1-raw-requirements.md",
+    "copiedTo": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/input/cn-equipment-rental-generalization-v1-raw-requirements.md",
+    "language": "zh-CN",
+    "domain": "equipment rental and operations management",
+    "freshRawRequirementsUsed": true,
+    "freshCustomerTargetUsed": true
+  },
+  "versions": {
+    "semanticBlueprintVersion": 1,
+    "adapterVersion": 2,
+    "p7Version": "1.16"
+  },
+  "blueprint": {
+    "generationStatus": "PASS",
+    "validationStatus": "PASS",
+    "nextPhaseAllowed": "P4_COMPATIBILITY_ADAPTER",
+    "product": {
+      "name": "系统用于展示和管理",
+      "description": "系统名称",
+      "primaryLanguage": "zh-CN",
+      "productMode": "DEMO",
+      "demoPolicy": "Non-production demo data is allowed unless requirements say otherwise."
+    },
+    "coverage": {
+      "majorRawSectionsTotal": 42,
+      "majorRawSectionsAccounted": 42,
+      "capabilitiesTotal": 42,
+      "atomicDetailsTotal": 281,
+      "atomicDetailsAccounted": 281,
+      "atomicDetailsOrphaned": 0,
+      "crossCuttingRequirementsTotal": 13,
+      "crossCuttingRequirementsAccounted": 13
+    },
+    "semanticCapabilities": 42,
+    "atomicDetailsOrphaned": 0
+  },
+  "adapter": {
+    "status": "PASS",
+    "nextPhaseAllowed": null,
+    "requiredUnsupported": 0,
+    "requiredDropped": 0,
+    "silentlyDropped": 0,
+    "capabilityToP4Obligations": 336
+  },
+  "p4": {
+    "status": "PASS",
+    "nextPhaseAllowed": "P5",
+    "metrics": {
+      "executorVersion": "1.9",
+      "operationCount": 577,
+      "supportingEntitiesPlanned": 42,
+      "supportingEntitiesMaterialized": 42,
+      "supportingEntityMaterializationCoverage": 1.0,
+      "runtimeFilesCreated": 549,
+      "runtimeFilesModified": 4,
+      "migrationsCreated": 85,
+      "backendArtifactsCreated": 337,
+      "frontendArtifactsCreated": 168,
+      "testsCreated": 42,
+      "backendBuildVerified": true,
+      "frontendBuildVerified": true,
+      "dockerBuildVerified": true,
+      "runtimeDatabaseMigrationVerified": true,
+      "databaseHealthy": true,
+      "backendHealthy": true,
+      "frontendReachable": true,
+      "runtimeVerified": true,
+      "runtimePolicyVerified": true,
+      "defaultTemplateIdentityLeakCount": 0,
+      "semanticMaterializationVerified": true,
+      "explicitRolesPlanned": 8,
+      "explicitRolesMaterialized": 8,
+      "explicitRuntimeRoleCoverage": 1.0,
+      "roleSurfacesPlanned": 42,
+      "roleSurfacesMaterialized": 42,
+      "roleSurfaceCoverage": 1.0,
+      "capabilitiesSilentlyDropped": 0,
+      "localePrimary": "zh-CN",
+      "statefulWorkflowPrimitive": "IMPLEMENTED",
+      "crossEntityStateEffectPrimitive": "ALREADY_SUFFICIENT",
+      "roleScopedActionMaterialization": "IMPLEMENTED",
+      "roleScopedNavigationMaterialization": "IMPLEMENTED"
+    }
+  },
+  "initialP5": {
+    "status": "PASS",
+    "findingCount": 0,
+    "repairGroupCount": 0,
+    "metrics": {
+      "requirementsPlanned": 42,
+      "requirementsValidated": 42,
+      "requirementsPassed": 0,
+      "requirementsFailed": 0,
+      "requiredTraceRequirements": 42,
+      "requirementValidationCoverage": 1.0,
+      "traceabilityContractVersion": "SEMANTIC_BLUEPRINT_V1",
+      "validationMode": "SEMANTIC_BLUEPRINT_V1",
+      "blueprintIdentity": {
+        "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-full-e2e-acceptance/blueprint/business-blueprint.json",
+        "blueprintVersion": "1",
+        "hash": "d664a358cbc8c8de",
+        "productName": "系统用于展示和管理",
+        "productLanguage": "",
+        "capabilityCount": 42,
+        "entityCount": 42,
+        "workflowCount": 39,
+        "roleCount": 8
+      },
+      "validationExpectationVersion": "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V1",
+      "blueprintCapabilitiesEvaluated": 42,
+      "blueprintCapabilityPass": 42,
+      "blueprintCapabilityPartial": 0,
+      "blueprintCapabilityFail": 0,
+      "blueprintCapabilityUnverifiable": 0,
+      "blueprintWorkflowChecks": 39,
+      "blueprintRelationshipChecks": 0,
+      "blueprintSpecificationDetailChecks": 148,
+      "blueprintRepairabilityBreakdown": {
+        "CUSTOMER_CODE": 0,
+        "UNSUPPORTED_SEMANTIC_CAPABILITY": 0,
+        "OTHER": 0
+      },
+      "blueprintCapabilityResults": [
+        {
+          "capabilityId": "CAP-001-0EFC2E",
+          "name": "Overview",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-001-0EFC2E"
+          ],
+          "entitiesMaterialized": [
+            "ENT-001-0EFC2E"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 8,
+          "sampledDetailsChecked": 4,
+          "sampledDetailsMatched": 4
+        },
+        {
+          "capabilityId": "CAP-002-BA87C4",
+          "name": "系统用于展示和管理",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-002-BA87C4"
+          ],
+          "entitiesMaterialized": [
+            "ENT-002-BA87C4"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 14,
+          "sampledDetailsChecked": 8,
+          "sampledDetailsMatched": 8
+        },
+        {
+          "capabilityId": "CAP-003-BDA177",
+          "name": "主要能力",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-003-BDA177"
+          ],
+          "entitiesMaterialized": [
+            "ENT-003-BDA177"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 10,
+          "sampledDetailsChecked": 1,
+          "sampledDetailsMatched": 1
+        },
+        {
+          "capabilityId": "CAP-004-BDA177",
+          "name": "主要能力",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-004-BDA177"
+          ],
+          "entitiesMaterialized": [
+            "ENT-004-BDA177"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 10,
+          "sampledDetailsChecked": 1,
+          "sampledDetailsMatched": 1
+        },
+        {
+          "capabilityId": "CAP-005-BDA177",
+          "name": "主要能力",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-005-BDA177"
+          ],
+          "entitiesMaterialized": [
+            "ENT-005-BDA177"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 8,
+          "sampledDetailsChecked": 3,
+          "sampledDetailsMatched": 3
+        },
+        {
+          "capabilityId": "CAP-006-BDA177",
+          "name": "主要能力",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-006-BDA177"
+          ],
+          "entitiesMaterialized": [
+            "ENT-006-BDA177"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 9,
+          "sampledDetailsChecked": 6,
+          "sampledDetailsMatched": 6
+        },
+        {
+          "capabilityId": "CAP-007-80AE70",
+          "name": "设备至少包含",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-007-80AE70"
+          ],
+          "entitiesMaterialized": [
+            "ENT-007-80AE70"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 12,
+          "sampledDetailsChecked": 11,
+          "sampledDetailsMatched": 11
+        },
+        {
+          "capabilityId": "CAP-008-18AF04",
+          "name": "设备状态至少包含",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-008-18AF04"
+          ],
+          "entitiesMaterialized": [
+            "ENT-008-18AF04"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 5,
+          "sampledDetailsChecked": 2,
+          "sampledDetailsMatched": 2
+        },
+        {
+          "capabilityId": "CAP-009-556B2F",
+          "name": "设备类别示例",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-009-556B2F"
+          ],
+          "entitiesMaterialized": [
+            "ENT-009-556B2F"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 10,
+          "sampledDetailsChecked": 8,
+          "sampledDetailsMatched": 8
+        },
+        {
+          "capabilityId": "CAP-010-8ECC11",
+          "name": "客户可以",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-010-8ECC11"
+          ],
+          "entitiesMaterialized": [
+            "ENT-010-8ECC11"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 7,
+          "sampledDetailsChecked": 6,
+          "sampledDetailsMatched": 6
+        },
+        {
+          "capabilityId": "CAP-011-7A667F",
+          "name": "系统需要展示",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-011-7A667F"
+          ],
+          "entitiesMaterialized": [
+            "ENT-011-7A667F"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 6,
+          "sampledDetailsChecked": 5,
+          "sampledDetailsMatched": 5
+        },
+        {
+          "capabilityId": "CAP-012-A813AC",
+          "name": "申请状态至少",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-012-A813AC"
+          ],
+          "entitiesMaterialized": [
+            "ENT-012-A813AC"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 10,
+          "sampledDetailsChecked": 3,
+          "sampledDetailsMatched": 3
+        },
+        {
+          "capabilityId": "CAP-013-B3A471",
+          "name": "订单至少包含",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-013-B3A471"
+          ],
+          "entitiesMaterialized": [
+            "ENT-013-B3A471"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 10,
+          "sampledDetailsChecked": 7,
+          "sampledDetailsMatched": 7
+        },
+        {
+          "capabilityId": "CAP-014-C96D08",
+          "name": "订单状态至少",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-014-C96D08"
+          ],
+          "entitiesMaterialized": [
+            "ENT-014-C96D08"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 12,
+          "sampledDetailsChecked": 1,
+          "sampledDetailsMatched": 1
+        },
+        {
+          "capabilityId": "CAP-015-8FE351",
+          "name": "运营员工可以",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-015-8FE351"
+          ],
+          "entitiesMaterialized": [
+            "ENT-015-8FE351"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 4,
+          "sampledDetailsChecked": 1,
+          "sampledDetailsMatched": 1
+        },
+        {
+          "capabilityId": "CAP-016-CD0A23",
+          "name": "确认归还后",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-016-CD0A23"
+          ],
+          "entitiesMaterialized": [
+            "ENT-016-CD0A23"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 5,
+          "sampledDetailsChecked": 1,
+          "sampledDetailsMatched": 1
+        },
+        {
+          "capabilityId": "CAP-017-908FDB",
+          "name": "维修记录至少包含",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-017-908FDB"
+          ],
+          "entitiesMaterialized": [
+            "ENT-017-908FDB"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 9,
+          "sampledDetailsChecked": 7,
+          "sampledDetailsMatched": 7
+        },
+        {
+          "capabilityId": "CAP-018-CFB199",
+          "name": "维修类型示例",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-018-CFB199"
+          ],
+          "entitiesMaterialized": [
+            "ENT-018-CFB199"
+          ],
+          "workflowResults": [],
+          "atomicDetailsExpected": 4,
+          "sampledDetailsChecked": 4,
+          "sampledDetailsMatched": 4
+        },
+        {
+          "capabilityId": "CAP-019-06A21F",
+          "name": "维修状态",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-019-06A21F"
+          ],
+          "entitiesMaterialized": [
+            "ENT-019-06A21F"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 3,
+          "sampledDetailsChecked": 0,
+          "sampledDetailsMatched": 0
+        },
+        {
+          "capabilityId": "CAP-020-E75D35",
+          "name": "当设备存在进行中的维修记录时，系统应合理展示",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-020-E75D35"
+          ],
+          "entitiesMaterialized": [
+            "ENT-020-E75D35"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 1,
+          "sampledDetailsChecked": 0,
+          "sampledDetailsMatched": 0
+        },
+        {
+          "capabilityId": "CAP-021-064F2B",
+          "name": "维修完成后可以恢复",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-021-064F2B"
+          ],
+          "entitiesMaterialized": [
+            "ENT-021-064F2B"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 4,
+          "sampledDetailsChecked": 2,
+          "sampledDetailsMatched": 2
+        },
+        {
+          "capabilityId": "CAP-022-F29391",
+          "name": "运营员工可以查看",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-022-F29391"
+          ],
+          "entitiesMaterialized": [
+            "ENT-022-F29391"
+          ],
+          "workflowResults": [],
+          "atomicDetailsExpected": 5,
+          "sampledDetailsChecked": 5,
+          "sampledDetailsMatched": 5
+        },
+        {
+          "capabilityId": "CAP-023-781330",
+          "name": "客户详情页展示",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-023-781330"
+          ],
+          "entitiesMaterialized": [
+            "ENT-023-781330"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 6,
+          "sampledDetailsChecked": 4,
+          "sampledDetailsMatched": 4
+        },
+        {
+          "capabilityId": "CAP-024-CF5A43",
+          "name": "经理/管理员仪表盘至少展示",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-024-CF5A43"
+          ],
+          "entitiesMaterialized": [
+            "ENT-024-CF5A43"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 7,
+          "sampledDetailsChecked": 4,
+          "sampledDetailsMatched": 4
+        },
+        {
+          "capabilityId": "CAP-025-6FD72C",
+          "name": "并提供至少两种有业务意义的可视化/统计表现，例如",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-025-6FD72C"
+          ],
+          "entitiesMaterialized": [
+            "ENT-025-6FD72C"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 8,
+          "sampledDetailsChecked": 4,
+          "sampledDetailsMatched": 4
+        },
+        {
+          "capabilityId": "CAP-026-8E0B67",
+          "name": "至少支持",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-026-8E0B67"
+          ],
+          "entitiesMaterialized": [
+            "ENT-026-8E0B67"
+          ],
+          "workflowResults": [],
+          "atomicDetailsExpected": 3,
+          "sampledDetailsChecked": 3,
+          "sampledDetailsMatched": 3
+        },
+        {
+          "capabilityId": "CAP-027-BBBC17",
+          "name": "示例通知",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-027-BBBC17"
+          ],
+          "entitiesMaterialized": [
+            "ENT-027-BBBC17"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 5,
+          "sampledDetailsChecked": 0,
+          "sampledDetailsMatched": 0
+        },
+        {
+          "capabilityId": "CAP-028-A7BAF1",
+          "name": "7. UI / UX REQUIREMENTS",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-028-A7BAF1"
+          ],
+          "entitiesMaterialized": [
+            "ENT-028-A7BAF1"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 2,
+          "sampledDetailsChecked": 0,
+          "sampledDetailsMatched": 0
+        },
+        {
+          "capabilityId": "CAP-029-31D1B2",
+          "name": "Desired visual direction",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-029-31D1B2"
+          ],
+          "entitiesMaterialized": [
+            "ENT-029-31D1B2"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 8,
+          "sampledDetailsChecked": 6,
+          "sampledDetailsMatched": 6
+        },
+        {
+          "capabilityId": "CAP-030-33FC27",
+          "name": "Avoid",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-030-33FC27"
+          ],
+          "entitiesMaterialized": [
+            "ENT-030-33FC27"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 9,
+          "sampledDetailsChecked": 5,
+          "sampledDetailsMatched": 5
+        },
+        {
+          "capabilityId": "CAP-031-0E92D9",
+          "name": "8. NAVIGATION",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-031-0E92D9"
+          ],
+          "entitiesMaterialized": [
+            "ENT-031-0E92D9"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 2,
+          "sampledDetailsChecked": 0,
+          "sampledDetailsMatched": 0
+        },
+        {
+          "capabilityId": "CAP-032-3CDE67",
+          "name": "Example customer navigation",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-032-3CDE67"
+          ],
+          "entitiesMaterialized": [
+            "ENT-032-3CDE67"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 5,
+          "sampledDetailsChecked": 3,
+          "sampledDetailsMatched": 3
+        },
+        {
+          "capabilityId": "CAP-033-745ACA",
+          "name": "Example operations navigation",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-033-745ACA"
+          ],
+          "entitiesMaterialized": [
+            "ENT-033-745ACA"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 14,
+          "sampledDetailsChecked": 10,
+          "sampledDetailsMatched": 10
+        },
+        {
+          "capabilityId": "CAP-034-44F450",
+          "name": "9. SEARCH / FILTER UX",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-034-44F450"
+          ],
+          "entitiesMaterialized": [
+            "ENT-034-44F450"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 7,
+          "sampledDetailsChecked": 4,
+          "sampledDetailsMatched": 4
+        },
+        {
+          "capabilityId": "CAP-035-01F2C1",
+          "name": "设备",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-035-01F2C1"
+          ],
+          "entitiesMaterialized": [
+            "ENT-035-01F2C1"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 3,
+          "sampledDetailsChecked": 2,
+          "sampledDetailsMatched": 2
+        },
+        {
+          "capabilityId": "CAP-036-81B379",
+          "name": "订单",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-036-81B379"
+          ],
+          "entitiesMaterialized": [
+            "ENT-036-81B379"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 3,
+          "sampledDetailsChecked": 2,
+          "sampledDetailsMatched": 2
+        },
+        {
+          "capabilityId": "CAP-037-2B83A4",
+          "name": "维修",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-037-2B83A4"
+          ],
+          "entitiesMaterialized": [
+            "ENT-037-2B83A4"
+          ],
+          "workflowResults": [
+            "CRUD_OR_READ_MODEL_ACCEPTABLE"
+          ],
+          "atomicDetailsExpected": 4,
+          "sampledDetailsChecked": 2,
+          "sampledDetailsMatched": 2
+        },
+        {
+          "capabilityId": "CAP-038-FC8BAC",
+          "name": "10. DEMO DATA",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-038-FC8BAC"
+          ],
+          "entitiesMaterialized": [
+            "ENT-038-FC8BAC"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 3,
+          "sampledDetailsChecked": 0,
+          "sampledDetailsMatched": 0
+        },
+        {
+          "capabilityId": "CAP-039-725784",
+          "name": "Examples of equipment",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-039-725784"
+          ],
+          "entitiesMaterialized": [
+            "ENT-039-725784"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 7,
+          "sampledDetailsChecked": 5,
+          "sampledDetailsMatched": 5
+        },
+        {
+          "capabilityId": "CAP-040-6096F7",
+          "name": "At least include examples of",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-040-6096F7"
+          ],
+          "entitiesMaterialized": [
+            "ENT-040-6096F7"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 10,
+          "sampledDetailsChecked": 3,
+          "sampledDetailsMatched": 3
+        },
+        {
+          "capabilityId": "CAP-041-B2E599",
+          "name": "11. DEMO / NON-PRODUCTION POLICY",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-041-B2E599"
+          ],
+          "entitiesMaterialized": [
+            "ENT-041-B2E599"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 2,
+          "sampledDetailsChecked": 0,
+          "sampledDetailsMatched": 0
+        },
+        {
+          "capabilityId": "CAP-042-F3FD1B",
+          "name": "Do NOT implement",
+          "status": "PASS",
+          "entitiesExpected": [
+            "ENT-042-F3FD1B"
+          ],
+          "entitiesMaterialized": [
+            "ENT-042-F3FD1B"
+          ],
+          "workflowResults": [
+            "STATEFUL_WORKFLOW_IMPLEMENTED"
+          ],
+          "atomicDetailsExpected": 7,
+          "sampledDetailsChecked": 5,
+          "sampledDetailsMatched": 5
+        }
+      ],
+      "blueprintLanguageSource": "",
+      "blueprintRoleCount": 8,
+      "blueprintMissingRoleCount": 0,
+      "enabledModules": 8,
+      "enabledModulesValidated": 8,
+      "disabledModules": 0,
+      "notApplicableModules": 0,
+      "disabledModuleLeaks": 0,
+      "explicitRoles": 8,
+      "runtimeRoles": 8,
+      "generatedDemoAccounts": 8,
+      "roleCoverage": 1.0,
+      "defaultTemplateIdentityLeakCount": 0,
+      "localizationFindings": 0,
+      "generatedSyntheticImages": 0,
+      "runtimeHotlinks": 0,
+      "mediaFailures": 0,
+      "hardcodedChartDatasets": 0,
+      "analyticsFailures": 0,
+      "deliveryDryRunExecuted": 0,
+      "deliveryManifestOwner": "DELIVERY_PHASE",
+      "deliveryFindingActionable": false,
+      "deliveryCheckApplicability": "SKIPPED_NOT_APPLICABLE",
+      "customerFunctionalChangesByP5": 0
+    }
+  },
+  "initialP6": {
+    "status": "REPAIR_REQUIRED",
+    "findingCount": 11,
+    "repairGroupCount": 0
+  },
+  "p7": {
+    "maxRepairRounds": 2,
+    "repairRoundsExecuted": 2,
+    "thirdRepairRoundExecuted": false,
+    "rounds": [
+      {
+        "round": 1,
+        "status": "PARTIAL",
+        "groupsAttempted": 2,
+        "groupsRepaired": 0,
+        "groupsKept": 0,
+        "groupsRolledBackIneffective": 2,
+        "groupsRolledBackRegression": 0,
+        "customerFilesChanged": 0,
+        "frameworkChangesByP7": 0,
+        "upstreamArtifactChangesByP7": 0,
+        "manualBypassCount": 0,
+        "giantFallbackCount": 0
+      },
+      {
+        "round": 2,
+        "status": "PARTIAL",
+        "groupsAttempted": 2,
+        "groupsRepaired": 0,
+        "groupsKept": 0,
+        "groupsRolledBackIneffective": 2,
+        "groupsRolledBackRegression": 0,
+        "customerFilesChanged": 0,
+        "frameworkChangesByP7": 0,
+        "upstreamArtifactChangesByP7": 0,
+        "manualBypassCount": 0,
+        "giantFallbackCount": 0
+      }
+    ],
+    "summary": {
+      "groupsAttempted": 4,
+      "groupsRepaired": 0,
+      "groupsKept": 0,
+      "groupsRolledBackIneffective": 4,
+      "customerFilesChanged": 0
+    }
+  },
+  "finalP5": {
+    "status": "PASS",
+    "findingCount": 0,
+    "repairGroupCount": 0
+  },
+  "finalP6": {
+    "status": "REPAIR_REQUIRED",
+    "findingCount": 12,
+    "repairGroupCount": 0,
+    "categoryCounts": {
+      "RESPONSIVE_LAYOUT": 7,
+      "CUSTOMER_COPY": 5
+    },
+    "requiredContexts": 8,
+    "successfulRequiredContexts": 8,
+    "failedRequiredContexts": 0,
+    "consoleFindings": 0,
+    "networkFindings": 0,
+    "accessibilityFindings": 0,
+    "findings": [
+      {
+        "findingId": "P6-HORIZONTAL-OVERFLOW-74EDE6AB",
+        "category": "RESPONSIVE_LAYOUT",
+        "title": "Unexpected horizontal page overflow",
+        "actual": "16 overflow px on ROLE_001_8B5397 /admin 390x844"
+      },
+      {
+        "findingId": "P6-HORIZONTAL-OVERFLOW-83628222",
+        "category": "RESPONSIVE_LAYOUT",
+        "title": "Unexpected horizontal page overflow",
+        "actual": "16 overflow px on ROLE_002_053E91 /admin 390x844"
+      },
+      {
+        "findingId": "P6-HORIZONTAL-OVERFLOW-1EB8B007",
+        "category": "RESPONSIVE_LAYOUT",
+        "title": "Unexpected horizontal page overflow",
+        "actual": "16 overflow px on ROLE_003_DEAE1A /admin 390x844"
+      },
+      {
+        "findingId": "P6-HORIZONTAL-OVERFLOW-DCDA6202",
+        "category": "RESPONSIVE_LAYOUT",
+        "title": "Unexpected horizontal page overflow",
+        "actual": "16 overflow px on ROLE_004_247C9E /admin 390x844"
+      },
+      {
+        "findingId": "P6-HORIZONTAL-OVERFLOW-8A78C534",
+        "category": "RESPONSIVE_LAYOUT",
+        "title": "Unexpected horizontal page overflow",
+        "actual": "16 overflow px on ROLE_005_0B25BC /admin 390x844"
+      },
+      {
+        "findingId": "P6-HORIZONTAL-OVERFLOW-B15A42EB",
+        "category": "RESPONSIVE_LAYOUT",
+        "title": "Unexpected horizontal page overflow",
+        "actual": "16 overflow px on ROLE_006_6FC2C5 /admin 390x844"
+      },
+      {
+        "findingId": "P6-HORIZONTAL-OVERFLOW-86A0D740",
+        "category": "RESPONSIVE_LAYOUT",
+        "title": "Unexpected horizontal page overflow",
+        "actual": "16 overflow px on ROLE_007_503639 /admin 390x844"
+      },
+      {
+        "findingId": "P6-CUSTOMER-COPY-D2807D85",
+        "category": "CUSTOMER_COPY",
+        "title": "Required product language is not visible at runtime",
+        "actual": {
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户租赁申请\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\n"
+        }
+      },
+      {
+        "findingId": "P6-CUSTOMER-COPY-E902EDDC",
+        "category": "CUSTOMER_COPY",
+        "title": "Required product language is not visible at runtime",
+        "actual": {
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户资料\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+        }
+      },
+      {
+        "findingId": "P6-CUSTOMER-COPY-15099C48",
+        "category": "CUSTOMER_COPY",
+        "title": "Required product language is not visible at runtime",
+        "actual": {
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n用户角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+        }
+      },
+      {
+        "findingId": "P6-CUSTOMER-COPY-F4725540",
+        "category": "CUSTOMER_COPY",
+        "title": "Required product language is not visible at runtime",
+        "actual": {
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n1. 客户\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nA"
+        }
+      },
+      {
+        "findingId": "P6-CUSTOMER-COPY-D52E1090",
+        "category": "CUSTOMER_COPY",
+        "title": "Required product language is not visible at runtime",
+        "actual": {
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n2. 运营员工\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n"
+        }
+      }
+    ]
+  },
+  "businessQuality": {
+    "equipmentModule": "PASS",
+    "rentalApplicationModule": "PASS",
+    "rentalOrderModule": "PASS",
+    "returnWorkflow": "PASS",
+    "maintenanceModule": "PASS",
+    "customerModule": "PASS",
+    "dashboardModule": "PARTIAL",
+    "notificationAnnouncementModule": "PASS",
+    "roleBasedNavigation": "PASS",
+    "searchFilterUx": "PASS",
+    "demoData": "PASS",
+    "nonProductionPolicy": "PASS"
+  },
+  "languageQuality": {
+    "expectedLanguage": "zh-CN",
+    "customerUiPredominantlyChinese": false,
+    "reason": "Final P6 retained CUSTOMER_COPY findings showing English/generic dashboard text in required runtime contexts."
+  },
+  "workflowQuality": {
+    "statefulWorkflowPrimitive": "IMPLEMENTED",
+    "crossEntityStateEffectPrimitive": "ALREADY_SUFFICIENT",
+    "roleScopedActionMaterialization": "IMPLEMENTED",
+    "roleScopedNavigationMaterialization": "IMPLEMENTED"
+  },
+  "p8": {
+    "invoked": false,
+    "overallStatus": "NOT_RUN",
+    "petClinicCredentialFallbackUsed": false,
+    "reason": "Final P6 remained REPAIR_REQUIRED after two bounded P7 repair rounds."
+  },
+  "deliveryArchive": {
+    "created": false,
+    "path": null
+  },
+  "governance": {
+    "frameworkChangesDuringAcceptance": 0,
+    "frameworkChangedFiles": [],
+    "manualCustomerFunctionalPatches": 0,
+    "domainSpecificSemanticRulesAddedDuringAcceptance": 0,
+    "domainSpecificAdapterRulesAddedDuringAcceptance": 0,
+    "domainSpecificP4RulesAddedDuringAcceptance": 0,
+    "domainSpecificP5RulesAddedDuringAcceptance": 0,
+    "domainSpecificP6RulesAddedDuringAcceptance": 0,
+    "benchmarkSpecificP7StrategiesAdded": 0,
+    "manualBypass": 0,
+    "giantBespokePromptFallbackCount": 0,
+    "failedRequiredContextCanDisappearFromPassDenominator": false
+  },
+  "traceSamples": [
+    {
+      "capability": "Equipment module",
+      "status": "PASS",
+      "evidence": "P5 blueprint capability pass; P4 semantic materialization verified"
+    },
+    {
+      "capability": "Rental application module",
+      "status": "PASS",
+      "evidence": "P5 blueprint capability pass; P4 runtime operations passed"
+    },
+    {
+      "capability": "Rental order module",
+      "status": "PASS",
+      "evidence": "P5 blueprint capability pass"
+    },
+    {
+      "capability": "Return workflow",
+      "status": "PASS",
+      "evidence": "P4 stateful workflow primitive implemented / already sufficient"
+    },
+    {
+      "capability": "Maintenance module",
+      "status": "PASS",
+      "evidence": "P5 blueprint capability pass"
+    },
+    {
+      "capability": "Customer module",
+      "status": "PASS",
+      "evidence": "P5 blueprint capability pass"
+    },
+    {
+      "capability": "Dashboard module",
+      "status": "PARTIAL",
+      "evidence": "P6 CUSTOMER_COPY findings show generic English dashboard copy"
+    },
+    {
+      "capability": "Responsive runtime contexts",
+      "status": "PARTIAL",
+      "evidence": "P6 RESPONSIVE_LAYOUT findings show 16px mobile overflow"
+    }
+  ],
+  "domainCouplingMetrics": {
+    "frameworkChangesDuringAcceptance": 0,
+    "domainSpecificRuleAdditions": 0,
+    "benchmarkSpecificP7StrategiesAdded": 0
+  },
+  "finalWorkflowStatus": "TRUTHFULLY_BLOCKED",
+  "acceptanceOutcome": "BLOCKED_BEFORE_P8",
+  "primaryFailureClassification": "P7_BOUNDED_REPAIR_GAP",
+  "primaryFailureOwner": "P7 bounded customer-code repair loop after P6 detected real runtime issues",
+  "stopClassification": "EXPECTED_TRUTHFUL_BLOCK",
+  "recommendedNextExperiment": "READ_ONLY_DIAGNOSE_P7_CUSTOMER_COPY_AND_RESPONSIVE_REPAIR_INEFFECTIVE_ROLLBACKS"
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "productIdentity": {
+    "name": "宠康家宠物医院预约与就诊管理系统",
+    "shortName": "宠康家宠物医院预约与就诊管理系统",
+    "positioning": "宠康家宠物医院预约与就诊管理系统",
+    "taglineDirection": "Blueprint-driven operational product."
+  },
+  "locale": {
+    "primary": "zh-CN",
+    "customerVisibleLanguages": [
+      "zh-CN"
+    ],
+    "elementPlusLocale": "zh-CN",
+    "statusLabelsRequired": true,
+    "dateNumberCurrencyFormatting": "locale-aware"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-AA3E7C",
+      "label": "宠康家宠物医院预约与就诊管理系统",
+      "intent": "/page-001",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "roleLandingPages": [
+    {
+      "role": "ROLE-001-AA3E7C",
+      "landingType": "OPERATIONAL",
+      "route": "/page-001"
+    },
+    {
+      "role": "ROLE-002-684B10",
+      "landingType": "OPERATIONAL",
+      "route": "/"
+    },
+    {
+      "role": "ROLE-003-0F77B0",
+      "landingType": "OPERATIONAL",
+      "route": "/"
+    },
+    {
+      "role": "ROLE-004-20EB95",
+      "landingType": "OPERATIONAL",
+      "route": "/"
+    }
+  ],
+  "mediaPlan": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-AA3E7C",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-002-684B10",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-003-0F77B0",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-004-20EB95",
+        "required": true
+      }
+    ]
+  },
+  "analyticsPlan": [],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

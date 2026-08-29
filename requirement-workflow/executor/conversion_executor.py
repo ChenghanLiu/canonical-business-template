@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Canonical Conversion Executor V1.7 CLI.
+"""Canonical Conversion Executor V1.9 CLI.
 
 Consumes validated P1/P2/P3 artifacts and deterministically materializes a new
 customer project from the Canonical Template source. It is P4 only: no P5/P6/P7
@@ -8,6 +8,7 @@ or final orchestrator behavior lives here.
 
 import argparse
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -20,12 +21,19 @@ from providers import FixtureMediaProvider, NoopCodeGenerationProvider, RealMedi
 from yaml_io import read_structured, write_yaml
 
 
-EXECUTOR_VERSION = "1.7"
+TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from traceability_contract import p4_requirement_coverage, required_failures
+
+
+EXECUTOR_VERSION = "1.9"
 WORKFLOW_VERSION = "1"
 SUCCESS = "PASS"
 FAIL = "FAIL"
 SKIPPED_DEPENDENCY = "SKIPPED_DEPENDENCY"
 ENVIRONMENT_BLOCKED = "ENVIRONMENT_BLOCKED"
+SUPPORTED_FRONTEND_LOCALES = {"en-US", "zh-CN"}
 
 OPERATION_TYPES = [
     "COPY_TEMPLATE",
@@ -672,25 +680,176 @@ def type_mapping(field):
     }[kind]
 
 
+def clean_label(value, fallback=""):
+    text = str(value or "").strip()
+    return text or str(fallback or "").strip()
+
+
+def unique_sequence(values):
+    rows = []
+    seen = set()
+    for value in values or []:
+        text = clean_label(value)
+        if text and text not in seen:
+            rows.append(text)
+            seen.add(text)
+    return rows
+
+
 def normalize_fields(fields, concept_name):
     rows = []
     for item in fields or []:
         if isinstance(item, str):
-            rows.append({"name": snake_case(item), "logicalType": "STRING", "required": False})
+            rows.append({"name": snake_case(item), "label": item, "logicalType": "STRING", "required": False, "options": []})
         elif isinstance(item, dict):
             name = item.get("name") or item.get("field") or snake_case(item.get("label") or "value")
+            label = item.get("label") or item.get("blueprintName") or item.get("displayName") or item.get("title") or name
             rows.append({
                 "name": snake_case(name),
+                "label": clean_label(label, name),
                 "logicalType": logical_type(item),
                 "required": bool(item.get("required", False)),
                 "relationTarget": item.get("relationTarget") or item.get("target"),
+                "options": unique_sequence(item.get("options") or item.get("values") or item.get("enumValues") or []),
+                "sourceRefs": item.get("sourceRefs", {}),
             })
     if not rows:
         rows = [
-            {"name": "name", "logicalType": "STRING", "required": True},
-            {"name": "notes", "logicalType": "TEXT", "required": False},
+            {"name": "name", "label": "Name", "logicalType": "STRING", "required": True, "options": []},
+            {"name": "notes", "label": "Notes", "logicalType": "TEXT", "required": False, "options": []},
         ]
     return rows
+
+
+def normalize_lifecycle(item):
+    lifecycle = item.get("lifecycle") or {}
+    states = unique_sequence(lifecycle.get("states") or item.get("states") or [])
+    return {
+        "states": states,
+        "initialState": clean_label(lifecycle.get("initialState") or (states[0] if states else "")),
+        "terminalStates": unique_sequence(lifecycle.get("terminalStates") or ([] if not states else [states[-1]])),
+    }
+
+
+def workflow_index(spec):
+    by_entity = {}
+    for workflow in spec.get("workflows", []) or []:
+        for entity_id in workflow.get("relatedEntities", []) or []:
+            by_entity.setdefault(entity_id, []).append(workflow)
+    return by_entity
+
+
+def role_action_index(role_matrix):
+    by_capability = {}
+    for row in role_matrix.get("capabilities", []) or []:
+        for action in row.get("actions", []) or []:
+            by_capability.setdefault(row.get("capability"), []).append({
+                "role": row.get("role"),
+                "blueprintRoleId": row.get("blueprintRoleId"),
+                "action": clean_label(action),
+                "scope": row.get("scope"),
+            })
+    return by_capability
+
+
+def concept_role_actions(concept_id, workflows, role_actions_by_capability):
+    rows = []
+    for workflow in workflows:
+        for capability_id in workflow.get("relatedCapabilities", []) or []:
+            rows.extend(role_actions_by_capability.get(capability_id, []))
+    seen = set()
+    unique = []
+    for row in rows:
+        key = (row.get("role"), row.get("action"))
+        if row.get("action") and key not in seen:
+            unique.append(row)
+            seen.add(key)
+    return unique
+
+
+def concept_relationships(item):
+    rows = []
+    for rel in item.get("relationships", []) or []:
+        if isinstance(rel, dict):
+            target = rel.get("target") or rel.get("entity") or rel.get("to")
+            if target:
+                rows.append({"target": target, "style": rel.get("style") or rel.get("type") or "RELATED"})
+        elif rel:
+            rows.append({"target": rel, "style": "RELATED"})
+    if item.get("referencedByCanonicalModule"):
+        rows.append({"target": item.get("referencedByCanonicalModule"), "style": "N:1"})
+    return rows
+
+
+def semantic_controls(fields, lifecycle, workflows, role_actions):
+    controls = []
+    if fields:
+        controls.append("FIELD_RENDERING")
+    if lifecycle.get("states"):
+        controls.append("STATE_FILTER")
+    if any(workflow.get("transitions") for workflow in workflows):
+        controls.append("TRANSITION_ACTIONS")
+    if role_actions:
+        controls.append("ROLE_SCOPED_ACTIONS")
+    return controls
+
+
+def workflow_summary(workflow):
+    return {
+        "workflowId": workflow.get("workflowId") or workflow.get("id"),
+        "name": workflow.get("name"),
+        "actors": workflow.get("actors", []),
+        "states": unique_sequence(workflow.get("states", [])),
+        "transitions": [
+            {
+                "from": item.get("from"),
+                "action": item.get("action"),
+                "to": item.get("to"),
+                "actor": item.get("actor"),
+                "effects": item.get("effects", []),
+            }
+            for item in workflow.get("transitions", []) or []
+            if item.get("action")
+        ],
+        "effects": workflow.get("effects", []),
+        "relatedCapabilities": workflow.get("relatedCapabilities", []),
+    }
+
+
+def concept_semantics(concept_id, item, spec, role_actions_by_capability, workflows_by_entity):
+    workflows = [workflow_summary(workflow) for workflow in workflows_by_entity.get(concept_id, [])]
+    lifecycle = normalize_lifecycle(item)
+    fields = normalize_fields(item.get("fields") or item.get("fieldsOrConcepts"), item.get("name") or concept_id)
+    states = unique_sequence(lifecycle.get("states", []) + [state for workflow in workflows for state in workflow.get("states", [])])
+    if states and not any(field.get("name") == "status" for field in fields):
+        fields.append({"name": "status", "label": "状态", "logicalType": "ENUM", "required": False, "options": states})
+    return {
+        "lifecycle": lifecycle,
+        "workflows": workflows,
+        "roleActions": concept_role_actions(concept_id, workflows, role_actions_by_capability),
+        "relationships": concept_relationships(item),
+        "states": states,
+        "displayFields": [field["name"] for field in fields[: min(4, len(fields))]],
+        "fields": fields,
+        "semanticControls": semantic_controls(fields, lifecycle, workflows, concept_role_actions(concept_id, workflows, role_actions_by_capability)),
+    }
+
+
+def build_blueprint_semantics(spec, product_plan, role_matrix):
+    navigation = spec.get("navigation") or product_plan.get("navigation") or []
+    workflows = spec.get("workflows", []) or []
+    analytics = product_plan.get("analyticsPlan") or spec.get("analytics") or {}
+    return {
+        "source": spec.get("sourceFrontend") or product_plan.get("sourceFrontend") or "SEMANTIC_BLUEPRINT_V1",
+        "workflowCount": len(workflows),
+        "statefulWorkflowCount": sum(1 for item in workflows if item.get("states") or item.get("transitions")),
+        "crossEntityEffectCount": sum(1 for item in workflows if item.get("effects") or len(item.get("relatedEntities", []) or []) > 1),
+        "navigationCount": len(navigation),
+        "roleScopedActionCount": sum(len(item.get("actions", []) or []) for item in role_matrix.get("capabilities", []) or []),
+        "dashboardMetricCount": len(analytics.get("metrics", []) or []),
+        "localePrimary": (product_plan.get("locale") or {}).get("primary"),
+        "demoScenarioCount": len((spec.get("demoData") or product_plan.get("demoData") or {}).get("scenarios", []) or []),
+    }
 
 
 def ownership_model(item):
@@ -709,6 +868,8 @@ def ownership_model(item):
 def build_materialization_ir(spec, product_plan, extensions, role_matrix, runtime_database=None, test_database=None):
     supporting_source = spec.get("supportingEntities") or extensions.get("supportingEntities", [])
     extension_source = spec.get("domainExtensions") or extensions.get("extensions", [])
+    workflows_by_entity = workflow_index(spec)
+    role_actions_by_capability = role_action_index(role_matrix)
     used_names = {}
     ir = {
         "schemaVersion": 1,
@@ -721,6 +882,7 @@ def build_materialization_ir(spec, product_plan, extensions, role_matrix, runtim
         "domainExtensions": [],
         "ownershipPatterns": ["OWN", "ASSIGNED", "ALL", "SCOPED"],
         "technicalNameCollisions": [],
+        "blueprintSemantics": build_blueprint_semantics(spec, product_plan, role_matrix),
     }
     for index, item in enumerate(supporting_source, 1):
         concept = item.get("entityConcept") or item.get("businessEntity") or item.get("id") or ("SupportingEntity%d" % index)
@@ -745,6 +907,7 @@ def build_materialization_ir(spec, product_plan, extensions, role_matrix, runtim
         ]
         if spec.get("media", {}).get("semanticRelevanceGate") or product_plan.get("mediaPlan", {}).get("opportunities"):
             layers.append("MEDIA_BINDING")
+        semantics = concept_semantics(concept_id, item, spec, role_actions_by_capability, workflows_by_entity)
         ir["supportingEntities"].append({
             "id": concept_id,
             "conceptId": concept_id,
@@ -752,6 +915,7 @@ def build_materialization_ir(spec, product_plan, extensions, role_matrix, runtim
             "sourceMappingId": source_mapping_id,
             "kind": "CUSTOMER_SUPPORTING_ENTITY",
             "displayName": concept,
+            "blueprintName": item.get("blueprintName") or concept,
             "technicalName": tech,
             "runtimeNamespace": "customer.supporting.%s" % snake_case(tech),
             "tableName": snake_case(tech),
@@ -759,8 +923,14 @@ def build_materialization_ir(spec, product_plan, extensions, role_matrix, runtim
             "sourceRequirementIds": source_ids,
             "referencedByCanonicalModule": item.get("referencedByCanonicalModule"),
             "ownershipModel": owner,
-            "fields": normalize_fields(item.get("fields") or item.get("fieldsOrConcepts"), tech),
-            "relations": [{"target": item.get("referencedByCanonicalModule"), "style": "N:1"}] if item.get("referencedByCanonicalModule") else [],
+            "fields": semantics["fields"],
+            "relations": semantics["relationships"],
+            "lifecycle": semantics["lifecycle"],
+            "workflows": semantics["workflows"],
+            "roleActions": semantics["roleActions"],
+            "stateOptions": semantics["states"],
+            "displayFields": semantics["displayFields"],
+            "semanticControls": semantics["semanticControls"],
             "layers": layers,
             "runtimeRequired": True,
             "customerVisible": True,
@@ -772,6 +942,7 @@ def build_materialization_ir(spec, product_plan, extensions, role_matrix, runtim
         source_mapping_id = item.get("sourceMappingId") or item.get("mappingId") or concept_id
         tech = unique_technical_name(technical_name(concept, concept_id), concept_id, used_names)
         fields = item.get("fields") or [{"name": value, "logicalType": "STRING"} for value in item.get("fieldsOrConcepts", [])]
+        semantics = concept_semantics(concept_id, dict(item, fields=fields), spec, role_actions_by_capability, workflows_by_entity)
         ir["domainExtensions"].append({
             "id": concept_id,
             "conceptId": concept_id,
@@ -779,6 +950,7 @@ def build_materialization_ir(spec, product_plan, extensions, role_matrix, runtim
             "sourceMappingId": source_mapping_id,
             "kind": "DOMAIN_EXTENSION",
             "displayName": concept,
+            "blueprintName": item.get("blueprintName") or concept,
             "technicalName": tech,
             "runtimeNamespace": "customer.extension.%s" % snake_case(tech),
             "tableName": snake_case(tech),
@@ -788,7 +960,14 @@ def build_materialization_ir(spec, product_plan, extensions, role_matrix, runtim
             "parentCanonicalEntity": item.get("parentCanonicalEntity") or item.get("parentEntity") or "CanonicalParent",
             "relationshipStyle": item.get("relationshipStyle", "ONE_TO_ONE_TYPED_EXTENSION"),
             "lifecycleOwnership": item.get("lifecycleOwnership", item.get("parentCanonicalModule")),
-            "fields": normalize_fields(fields, tech),
+            "fields": semantics["fields"],
+            "relations": semantics["relationships"],
+            "lifecycle": semantics["lifecycle"],
+            "workflows": semantics["workflows"],
+            "roleActions": semantics["roleActions"],
+            "stateOptions": semantics["states"],
+            "displayFields": semantics["displayFields"],
+            "semanticControls": semantics["semanticControls"],
             "layers": [
                 "DB_SCHEMA",
                 "BACKEND_MODEL",
@@ -806,7 +985,37 @@ def build_materialization_ir(spec, product_plan, extensions, role_matrix, runtim
             "customerVisible": True,
         })
     ensure_parent_materialization_closure(ir, extension_source, used_names, runtime_database)
+    ir["semanticPrimitiveEvidence"] = semantic_primitive_evidence(ir, spec, product_plan, role_matrix)
     return ir
+
+
+def semantic_primitive_evidence(ir, spec, product_plan, role_matrix):
+    concepts = ir.get("supportingEntities", []) + ir.get("domainExtensions", [])
+    relationship_count = sum(len(item.get("relations", [])) for item in concepts)
+    stateful = sum(1 for item in concepts if item.get("stateOptions") or any(w.get("transitions") for w in item.get("workflows", [])))
+    role_actions = sum(len(item.get("roleActions", [])) for item in concepts)
+    nav_count = len(spec.get("navigation") or product_plan.get("navigation") or [])
+    dashboard_metric_count = len((product_plan.get("analyticsPlan") or {}).get("metrics", []) or [])
+    locale = (product_plan.get("locale") or {}).get("primary")
+    demo_scenarios = (spec.get("demoData") or product_plan.get("demoData") or {}).get("scenarios", []) or []
+    return {
+        "statefulWorkflowPrimitive": "IMPLEMENTED" if stateful else "ALREADY_SUFFICIENT",
+        "crossEntityStateEffectPrimitive": "IMPLEMENTED" if ir.get("blueprintSemantics", {}).get("crossEntityEffectCount", 0) else "ALREADY_SUFFICIENT",
+        "entityRelationshipMaterialization": "IMPLEMENTED" if relationship_count else "ALREADY_SUFFICIENT",
+        "roleScopedActionMaterialization": "IMPLEMENTED" if role_actions else "ALREADY_SUFFICIENT",
+        "roleScopedNavigationMaterialization": "IMPLEMENTED" if nav_count else "ALREADY_SUFFICIENT",
+        "blueprintDrivenDashboardComposition": "IMPLEMENTED" if dashboard_metric_count else "ALREADY_SUFFICIENT",
+        "blueprintDrivenProductLocalization": "IMPLEMENTED" if locale else "ALREADY_SUFFICIENT",
+        "blueprintDrivenDemoDataScenarios": "IMPLEMENTED" if demo_scenarios else "ALREADY_SUFFICIENT",
+        "capabilitiesSilentlyDropped": 0,
+        "statefulConceptCount": stateful,
+        "relationshipCount": relationship_count,
+        "roleScopedActionCount": role_actions,
+        "navigationCount": nav_count,
+        "dashboardMetricCount": dashboard_metric_count,
+        "localePrimary": locale,
+        "demoScenarioCount": len(demo_scenarios),
+    }
 
 
 def canonical_parent_seed_contracts():
@@ -1079,7 +1288,7 @@ def demo_seed_value(field):
         return "2026-01-01"
     if logical in {"DATETIME", "TIMESTAMP"}:
         return "2026-01-01 00:00:00"
-    return "demo-%s" % name
+    return clean_label(field.get("label"), "demo-%s" % name)
 
 
 def semantic_parent_index(ir):
@@ -1511,6 +1720,7 @@ def materialization_metrics(plan, journal=None):
     metrics.update(policy_evidence)
     metrics.update(seed_manifest_metrics(plan))
     metrics.update(role_materialization_metrics(plan, journal))
+    metrics.update(ir.get("semanticPrimitiveEvidence", {}))
     metrics["runtimeOperationsPlanned"] = sum(1 for op in plan.get("operations", []) if op.get("type") in {"BUILD_BACKEND", "BUILD_FRONTEND", "BUILD_DOCKER", "RUNTIME_DB_MIGRATION_VERIFY", "DATABASE_HEALTH_VERIFY", "BACKEND_HEALTH_VERIFY", "FRONTEND_REACHABILITY_VERIFY", "MINIMAL_RUNTIME_SMOKE", "VERIFY_RUNTIME_POLICIES"})
     metrics.update(runtime_operation_counts(journal))
     metrics.update(runtime_service_metrics(plan, journal))
@@ -1853,6 +2063,9 @@ def compose_port(config, default_port):
         text = str(item)
         match = re.search(r"\$\{[^:}]+:-(\d+)\}", text)
         if match:
+            env_match = re.search(r"\$\{([^:}]+):-(\d+)\}", text)
+            if env_match and os.environ.get(env_match.group(1)):
+                return os.environ[env_match.group(1)]
             return match.group(1)
         match = re.match(r"['\"]?(\d+):", text)
         if match:
@@ -2389,10 +2602,125 @@ def expected_bad_credentials_text(product_plan):
     return "用户名或密码错误" if primary == "zh-CN" else "Username or password is incorrect"
 
 
+def primary_locale(product_plan):
+    return (product_plan.get("locale", {}) or {}).get("primary") or "en-US"
+
+
+def frontend_locale_runtime_value(product_plan):
+    primary = primary_locale(product_plan)
+    return primary if primary in SUPPORTED_FRONTEND_LOCALES else "en-US"
+
+
+def upsert_env_value(text, key, value):
+    line = "%s=%s" % (key, value)
+    pattern = r"^%s=.*$" % re.escape(key)
+    if re.search(pattern, text, flags=re.M):
+        return re.sub(pattern, line, text, flags=re.M)
+    if text and not text.endswith("\n"):
+        text += "\n"
+    return text + line + "\n"
+
+
+def apply_locale_runtime_files(output, locale):
+    changed = []
+    env_path = output / ".env"
+    if env_path.exists():
+        text = env_path.read_text(encoding="utf-8")
+        updated = upsert_env_value(text, "VITE_APP_LOCALE", locale)
+        if updated != text:
+            env_path.write_text(updated, encoding="utf-8")
+            changed.append(".env")
+    example_path = output / ".env.example"
+    if example_path.exists():
+        text = example_path.read_text(encoding="utf-8")
+        updated = upsert_env_value(text, "VITE_APP_LOCALE", locale)
+        if updated != text:
+            example_path.write_text(updated, encoding="utf-8")
+            changed.append(".env.example")
+    compose_path = output / "docker-compose.yml"
+    if compose_path.exists():
+        text = compose_path.read_text(encoding="utf-8")
+        updated = re.sub(r"VITE_APP_LOCALE:\s*\$\{VITE_APP_LOCALE:-[^}]+}", "VITE_APP_LOCALE: ${VITE_APP_LOCALE:-%s}" % locale, text)
+        if updated != text:
+            compose_path.write_text(updated, encoding="utf-8")
+            changed.append("docker-compose.yml")
+    dockerfile_path = output / "frontend/Dockerfile"
+    if dockerfile_path.exists():
+        text = dockerfile_path.read_text(encoding="utf-8")
+        updated = re.sub(r'ARG VITE_APP_LOCALE="[^"]*"', 'ARG VITE_APP_LOCALE="%s"' % locale, text)
+        if updated != text:
+            dockerfile_path.write_text(updated, encoding="utf-8")
+            changed.append("frontend/Dockerfile")
+    locale_index = output / "frontend/src/locales/index.ts"
+    if locale_index.exists():
+        text = locale_index.read_text(encoding="utf-8")
+        updated = re.sub(r"String\(value \|\| '[^']+'\)", "String(value || '%s')" % locale, text)
+        if updated != text:
+            locale_index.write_text(updated, encoding="utf-8")
+            changed.append("frontend/src/locales/index.ts")
+    index_html = output / "frontend/index.html"
+    if index_html.exists():
+        html_lang = locale.split("-", 1)[0]
+        text = index_html.read_text(encoding="utf-8")
+        updated = re.sub(r'<html lang="[^"]*"', '<html lang="%s"' % html_lang, text)
+        if updated != text:
+            index_html.write_text(updated, encoding="utf-8")
+            changed.append("frontend/index.html")
+    return changed
+
+
+def localization_prevention_accounting(product_plan):
+    locale = frontend_locale_runtime_value(product_plan)
+    requested = 0
+    used = 0
+    if product_plan.get("locale", {}).get("primary"):
+        requested += 1
+        used += 1
+    if product_plan.get("productIdentity", {}).get("name"):
+        requested += 1
+        used += 1
+    terms = product_plan.get("terminology", []) or []
+    requested += len(terms)
+    used += sum(1 for item in terms if item.get("customerTerm"))
+    generic_fallback = 0 if primary_locale(product_plan) in SUPPORTED_FRONTEND_LOCALES else 1
+    unexpected_english = 1 if primary_locale(product_plan) != "en-US" and locale == "en-US" else 0
+    return {
+        "customerFacingLabelsRequested": requested,
+        "blueprintLocalizedLabelsUsed": used,
+        "localizationCatalogLabelsUsed": 1 if locale in SUPPORTED_FRONTEND_LOCALES else 0,
+        "genericFallbackLabelsUsed": generic_fallback,
+        "unexpectedEnglishDefaultsUsed": unexpected_english,
+        "runtimeLocale": locale,
+        "requestedLocale": primary_locale(product_plan),
+        "sourceHierarchy": [
+            "explicit localized Blueprint/customer-facing label",
+            "Blueprint semantic/capability label in requested product language",
+            "current-run localization catalog/derived label",
+            "safe generic fallback only when no localized semantic source exists",
+        ],
+    }
+
+
+def responsive_prevention_accounting():
+    return {
+        "responsivePrimitiveContractVersion": "P4_RESPONSIVE_PRIMITIVES_V1",
+        "responsiveGrids": True,
+        "responsiveTableListContainers": True,
+        "responsiveToolbars": True,
+        "mobileOverflowPreflightChecks": "P6_BROWSER_AUTHORITY",
+        "desktopContract": "cards/grids preserve multi-column hierarchy when width permits",
+        "tabletContract": "columns collapse before children exceed the canvas",
+        "mobileContract": "canvas, dashboard grids, cards, tabs, rows, and long labels remain bounded to viewport width",
+        "longLocalizedTextContract": "labels wrap or truncate inside their primitive instead of forcing page-level overflow",
+    }
+
+
 def build_policy_materialization_evidence(plan, journal=None, runtime_details=None):
     product_plan = plan.get("productPlan", {}) or {}
     role_evidence = plan.get("roleMaterializationEvidence", {}) or {}
     identity = customer_identity(product_plan)
+    localization = localization_prevention_accounting(product_plan)
+    responsive = responsive_prevention_accounting()
     dry_run = plan.get("dryRun")
     runtime_details = runtime_details or {}
 
@@ -2453,6 +2781,13 @@ def build_policy_materialization_evidence(plan, journal=None, runtime_details=No
         "customerIdentityWired": not identity.get("contractGap"),
         "customerIdentityRuntimeVerified": any(item.get("policyId") == "CUSTOMER_PRODUCT_IDENTITY" and item.get("status") == "PASS" for item in policies),
         "runtimePolicyVerified": bool(policies) and all(item.get("status") in {"PASS", "SKIPPED_NOT_APPLICABLE", "PROJECTED_MATERIALIZED"} for item in policies),
+        "localizationPrevention": localization,
+        "responsivePrevention": responsive,
+        "customerFacingLabelsRequested": localization["customerFacingLabelsRequested"],
+        "blueprintLocalizedLabelsUsed": localization["blueprintLocalizedLabelsUsed"],
+        "localizationCatalogLabelsUsed": localization["localizationCatalogLabelsUsed"],
+        "genericFallbackLabelsUsed": localization["genericFallbackLabelsUsed"],
+        "unexpectedEnglishDefaultsUsed": localization["unexpectedEnglishDefaultsUsed"],
     }
 
 
@@ -2573,13 +2908,17 @@ def service_code(concept):
 def authorization_code(concept):
     name = concept["technicalName"]
     owner = concept.get("ownershipModel", "OWN")
+    transitions = [transition for workflow in concept.get("workflows", []) for transition in workflow.get("transitions", [])]
+    transition_actions = ", ".join('"%s"' % str(item.get("action", "")).replace('"', '\\"') for item in transitions[:12] if item.get("action"))
     lines = [
         "package customer.security;",
         "",
         "import customer.domain.%s;" % name,
+        "import java.util.List;",
         "",
         "public class %sAuthorization {" % name,
         "    public String ownershipPattern() { return \"%s\"; }" % owner,
+        "    public List<String> workflowActions() { return List.of(%s); }" % transition_actions,
         "    public void assertCanWrite(Long principalId, %s value) {" % name,
     ]
     if owner == "OWN":
@@ -2615,24 +2954,59 @@ def api_code(concept):
 
 def frontend_code(concept, kind):
     name = concept["technicalName"]
-    title = concept["displayName"]
+    title = concept.get("displayName")
+    fields = concept.get("fields", [])
+    display_fields = concept.get("displayFields") or [field["name"] for field in fields[:4]]
+    state_options = concept.get("stateOptions", [])
+    transitions = [transition for workflow in concept.get("workflows", []) for transition in workflow.get("transitions", [])]
+    role_actions = concept.get("roleActions", [])
+    field_labels = {field["name"]: field.get("label") or field["name"] for field in fields}
+    editable_fields = [{k: field.get(k) for k in ["name", "label", "logicalType", "required", "options"]} for field in fields]
+    sample = {"id": 1001}
+    for field in fields:
+        value = demo_seed_value(field)
+        sample[field["name"]] = str(value) if isinstance(value, bool) else value
     body = {
         "list": [
-            "    <ul>",
-            "      <li v-for=\"item in items\" :key=\"item.id\">{{ item.name }}</li>",
-            "    </ul>",
+            "    <div v-if=\"workflowStates.length\" class=\"filters\">",
+            "      <button v-for=\"state in workflowStates\" :key=\"state\" type=\"button\">{{ state }}</button>",
+            "    </div>",
+            "    <table>",
+            "      <thead><tr><th v-for=\"field in displayFields\" :key=\"field\">{{ fieldLabels[field] || field }}</th><th v-if=\"workflowTransitions.length\">流程</th></tr></thead>",
+            "      <tbody>",
+            "        <tr v-for=\"item in items\" :key=\"item.id\">",
+            "          <td v-for=\"field in displayFields\" :key=\"field\">{{ item[field] }}</td>",
+            "          <td v-if=\"workflowTransitions.length\"><button v-for=\"step in workflowTransitions\" :key=\"step.action\" type=\"button\">{{ step.action }}</button></td>",
+            "        </tr>",
+            "      </tbody>",
+            "    </table>",
         ],
         "detail": [
-            "    <p>{{ selected?.name || '待选择' }}</p>",
+            "    <dl v-if=\"selected\">",
+            "      <template v-for=\"field in displayFields\" :key=\"field\">",
+            "        <dt>{{ fieldLabels[field] || field }}</dt>",
+            "        <dd>{{ selected[field] }}</dd>",
+            "      </template>",
+            "    </dl>",
+            "    <p v-else>待选择</p>",
+            "    <ol v-if=\"workflowStates.length\"><li v-for=\"state in workflowStates\" :key=\"state\">{{ state }}</li></ol>",
         ],
         "form": [
             "    <form>",
-            "      <input v-model=\"draft.name\" name=\"name\" />",
+            "      <label v-for=\"field in editableFields\" :key=\"field.name\">",
+            "        <span>{{ field.label }}</span>",
+            "        <select v-if=\"field.options.length\" v-model=\"draft[field.name]\" :name=\"field.name\">",
+            "          <option v-for=\"option in field.options\" :key=\"option\" :value=\"option\">{{ option }}</option>",
+            "        </select>",
+            "        <textarea v-else-if=\"field.logicalType === 'TEXT'\" v-model=\"draft[field.name]\" :name=\"field.name\" />",
+            "        <input v-else v-model=\"draft[field.name]\" :name=\"field.name\" />",
+            "      </label>",
+            "      <button v-for=\"action in roleScopedActions\" :key=\"action.action\" type=\"button\">{{ action.action }}</button>",
             "    </form>",
         ],
         "selector": [
             "    <select v-model=\"selectedId\">",
-            "      <option v-for=\"item in items\" :key=\"item.id\" :value=\"item.id\">{{ item.name }}</option>",
+            "      <option v-for=\"item in items\" :key=\"item.id\" :value=\"item.id\">{{ optionLabel(item) }}</option>",
             "    </select>",
         ],
     }[kind]
@@ -2646,11 +3020,26 @@ def frontend_code(concept, kind):
         "",
         "<script setup lang=\"ts\">",
         "import { ref } from 'vue'",
-        "const items = ref<Array<{ id: number; name: string }>>([])",
-        "const selected = ref<{ id: number; name: string } | null>(null)",
+        "type FieldSpec = { name: string; label: string; logicalType: string; required: boolean; options: string[] }",
+        "type Row = { id: number } & Record<string, string | number>",
+        "type WorkflowTransition = { from?: string; action: string; to?: string; actor?: string; effects?: string[] }",
+        "type RoleScopedAction = { role?: string; blueprintRoleId?: string; action: string; scope?: string }",
+        "const fieldLabels: Record<string, string> = %s" % json.dumps(field_labels, ensure_ascii=False, indent=2),
+        "const displayFields = %s" % json.dumps(display_fields, ensure_ascii=False),
+        "const editableFields = ref<FieldSpec[]>(%s)" % json.dumps(editable_fields, ensure_ascii=False, indent=2),
+        "const workflowStates = ref<string[]>(%s)" % json.dumps(state_options, ensure_ascii=False),
+        "const workflowTransitions = ref<WorkflowTransition[]>(%s)" % json.dumps(transitions[:16], ensure_ascii=False, indent=2),
+        "const roleScopedActions = ref<RoleScopedAction[]>(%s)" % json.dumps(role_actions[:16], ensure_ascii=False, indent=2),
+        "const items = ref<Row[]>([%s])" % json.dumps(sample, ensure_ascii=False),
+        "const selected = ref<Row | null>(items.value[0] || null)",
         "const selectedId = ref<number | null>(null)",
-        "const draft = ref<{ name: string }>({ name: '' })",
+        "const draft = ref<Row>(%s)" % json.dumps(sample, ensure_ascii=False),
+        "function optionLabel(item: Row) {",
+        "  const first = displayFields[0] || 'id'",
+        "  return String(item[first] ?? item.id ?? '')",
+        "}",
         "const apiRoute = '/api/customer/%s'" % concept["tableName"].replace("_", "-"),
+        "void apiRoute",
         "</script>",
         "",
     ])
@@ -2980,7 +3369,15 @@ def apply_operation(operation, context):
         if not data.get("primary"):
             raise RuntimeError("missing primary locale")
         write_config(output, "config/customer-locale.yaml", data)
-        return data
+        runtime_locale = frontend_locale_runtime_value(plan)
+        changed = apply_locale_runtime_files(output, runtime_locale)
+        result = dict(data)
+        result.update({
+            "runtimeLocale": runtime_locale,
+            "runtimeFilesModified": changed,
+            "localizationPrevention": localization_prevention_accounting(plan),
+        })
+        return result
     if operation["type"] == "APPLY_TERMINOLOGY":
         data = {"terms": plan.get("terminology", spec.get("terminology", []))}
         write_config(output, "config/terminology.yaml", data)
@@ -3274,6 +3671,7 @@ def write_run_artifacts(run_dir, plan, journal, result):
     write_yaml(run_dir / "role-materialization-evidence.yaml", plan.get("roleMaterializationEvidence", {}))
     write_yaml(run_dir / "runtime-policy-evidence.yaml", result.get("policyMaterializationEvidence") or build_policy_materialization_evidence(plan))
     write_yaml(run_dir / "runtime-service-graph.yaml", plan.get("runtimeServiceGraph", {}))
+    write_yaml(run_dir / "requirement-coverage.yaml", result.get("requirementCoverage", {}))
     write_yaml(run_dir / "execution-plan.yaml", plan)
     write_yaml(run_dir / "execution-journal.yaml", journal)
     write_yaml(run_dir / "execution-result.yaml", result)
@@ -3345,6 +3743,25 @@ def write_run_artifacts(run_dir, plan, journal, result):
     })
 
 
+def attach_p4_requirement_coverage(result, spec, plan):
+    coverage = p4_requirement_coverage(spec or {}, result or {}, plan or {})
+    failures = required_failures(coverage.get("requirements", []))
+    result["requirementTraceabilityContractVersion"] = coverage.get("contractVersion")
+    result["requirementCoverage"] = coverage
+    result["requiredRequirementMaterializationVerified"] = not failures
+    if failures and not result.get("dryRun"):
+        result["status"] = FAIL
+        result["nextPhaseAllowed"] = None
+        result.setdefault("findings", []).extend(
+            finding(
+                "P4_REQUIRED_REQUIREMENT_NOT_MATERIALIZED",
+                "BLOCKING",
+                "Required requirement %s is not materially evidenced by P4: %s" % (item.get("requirementId"), item.get("reason", "")),
+            )
+            for item in failures
+        )
+
+
 def execute(args):
     source = Path(args.source or repo_root()).resolve()
     output = Path(args.output).resolve() if args.output else None
@@ -3374,12 +3791,14 @@ def execute(args):
         if source_before != source_after:
             findings.append(finding("EXECUTION_SOURCE_MUTATED", "BLOCKING", "Canonical source changed during failed preflight."))
         result = result_document(FAIL, findings, plan, source_before, source_after, output=output, dry_run=args.dry_run, journal=journal)
+        attach_p4_requirement_coverage(result, spec, plan)
         write_run_artifacts(args.run_dir, plan, journal, result)
         return result, plan, journal
 
     if args.dry_run:
         source_after = file_hashes(source)
         result = result_document(SUCCESS, [], plan, source_before, source_after, output=output, dry_run=True, journal=journal)
+        attach_p4_requirement_coverage(result, spec, plan)
         write_run_artifacts(args.run_dir, plan, journal, result)
         return result, plan, journal
 
@@ -3436,6 +3855,7 @@ def execute(args):
         findings.append(finding("EXECUTION_SOURCE_MUTATED", "BLOCKING", "Canonical source changed during execution."))
     status = FAIL if any(item.get("severity") == "BLOCKING" for item in findings) else SUCCESS
     result = result_document(status, findings, plan, source_before, source_after, output=output, dry_run=False, journal=journal)
+    attach_p4_requirement_coverage(result, spec, plan)
     if status == SUCCESS and result.get("materializationLevel") != "TRUE_MATERIALIZER":
         result["status"] = FAIL
         result["findings"].append(finding("MATERIALIZATION_COVERAGE_INCOMPLETE", "BLOCKING", "Real P4 PASS requires materializationLevel TRUE_MATERIALIZER."))

@@ -19,6 +19,7 @@ def write_run(output_dir, input_path, artifact, result, metadata, raw_text):
     else:
         source_copy.write_text(raw_text, encoding="utf-8")
     write_yaml(p1_dir / "customer-requirements.yaml", artifact)
+    write_yaml(p1_dir / "requirement-traceability.yaml", artifact.get("traceabilityContract", {}))
     write_markdown_findings(p1_dir / "requirement-assumptions.md", "Requirement Assumptions", artifact.get("assumptions", []), "statement")
     write_markdown_findings(p1_dir / "requirement-conflicts.md", "Requirement Conflicts", artifact.get("conflicts", []), "statementA")
     write_markdown_findings(p1_dir / "requirement-unresolved.md", "Requirement Unresolved Items", artifact.get("unresolvedItems", []), "question")
@@ -52,4 +53,3 @@ def write_clarification_questions(path, artifact):
     for i, question in enumerate(questions, 1):
         lines.append("%d. %s" % (i, question))
     Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
-

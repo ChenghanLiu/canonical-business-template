@@ -1,0 +1,97 @@
+{
+  "stage": "2.3",
+  "stageName": "P4_GENERIC_BLUEPRINT_MATERIALIZATION_HARDENING",
+  "status": "PASS",
+  "originalStage22PrimaryBottleneck": "P4_GENERIC_MATERIALIZATION",
+  "originalAttemptStatus": "FAIL",
+  "originalAttemptFindings": [
+    {
+      "code": "P4_RUNTIME_OPERATION_FAILED",
+      "severity": "BLOCKING",
+      "message": "P4_RUNTIME_OPERATION_FAILED: command failed: npm run build"
+    },
+    {
+      "code": "P4_RUNTIME_DEPENDENCY_SKIPPED",
+      "severity": "BLOCKING",
+      "message": "Skipped because a dependency failed."
+    }
+  ],
+  "fixes": [
+    "Preserve Blueprint field labels/options/sourceRefs in normalized fields.",
+    "Attach lifecycle states, workflow transitions, role-scoped actions, relationships, navigation, dashboard, locale, and demo scenario counts to materialization IR.",
+    "Render generated customer Vue surfaces from generic field/state/action metadata.",
+    "Seed state fields from Blueprint state options instead of unlabeled placeholders.",
+    "Honor environment-overridden Docker compose ports in runtime reachability graph.",
+    "Correct validator false positive for seedManifest.rows[*].values.status business values."
+  ],
+  "genericFixtures": {
+    "statefulWorkflow": "PASS",
+    "crossEntityEffect": "PASS",
+    "multiRoleNavigation": "PASS",
+    "dashboardComposition": "PASS",
+    "localization": "PASS",
+    "relationship": "PASS",
+    "multiStateDemoData": "PASS"
+  },
+  "equipmentRental": {
+    "blueprintReusedWithoutSemanticRetuning": "YES",
+    "p4Status": "PASS",
+    "backendBuild": "PASS",
+    "frontendBuild": "PASS",
+    "dockerRuntime": "PASS",
+    "plannedRuntimeFiles": 516,
+    "writtenRuntimeFiles": 553,
+    "customerUiLanguage": "zh-CN",
+    "returnWorkflow": "IMPLEMENTED",
+    "maintenanceModule": "IMPLEMENTED",
+    "roleBasedNavigation": "IMPLEMENTED",
+    "dashboard": "IMPLEMENTED",
+    "demoData": "IMPLEMENTED",
+    "templateLeakage": "PASS_ZERO_DEFAULT_IDENTITY_LEAKS",
+    "p4Genericization": "IMPLEMENTED"
+  },
+  "validation": {
+    "executorTests": "PASS",
+    "executorTestCount": 156,
+    "validatorTests": "PASS",
+    "validatorTestCount": 2,
+    "combinedTests": "PASS",
+    "combinedTestCount": 158,
+    "backendPackage": "PASS",
+    "backendGeneratedTestCount": "68",
+    "frontendBuild": "PASS",
+    "dockerHealthy": "PASS",
+    "artifactValidator": {
+      "status": "PASS",
+      "findings": [],
+      "extra": {
+        "nextAllowablePhase": "P5"
+      }
+    }
+  },
+  "filesChanged": {
+    "p4": [
+      "requirement-workflow/executor/conversion_executor.py",
+      "requirement-workflow/executor/tests/test_conversion_executor.py"
+    ],
+    "validator": [
+      "requirement-workflow/tools/validate_workflow_artifacts.py",
+      "requirement-workflow/tools/tests/test_validate_workflow_artifacts.py"
+    ],
+    "customerTarget": [
+      "/Users/liuchenghan/Desktop/cn-equipment-rental-stage2-p4-generic-v1"
+    ],
+    "reports": [
+      "CANONICAL_P4_GENERIC_BLUEPRINT_MATERIALIZATION_REPORT.md",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage2-3-p4-generic-materialization/CANONICAL_WORKFLOW_V2_STAGE2_3_P4_GENERIC_MATERIALIZATION_REPORT.md"
+    ]
+  },
+  "phaseInvocations": {
+    "P5": "NO",
+    "P6": "NO",
+    "P7": "NO",
+    "P8": "NO",
+    "equipmentRentalV4": "NO"
+  },
+  "workflowRulesChanged": "NO"
+}

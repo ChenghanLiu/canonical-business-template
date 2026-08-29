@@ -1,0 +1,1535 @@
+{
+  "schemaVersion": 1,
+  "invariant": "NO CAPABILITY -> NO SURFACE",
+  "roles": [
+    {
+      "id": "ROLE",
+      "persona": "customer",
+      "dataScope": "OWN",
+      "p1RoleId": "P1ROLE-ITEM",
+      "displayName": "角色管理",
+      "traceability": {
+        "source": "p1.sourceExcerpt"
+      }
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "RCM-CAP-FUNC-001",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-001",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-002",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-002",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "查看设备详情",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-002"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-003",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-003",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "按类别/状态/关键字筛选设备",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-003"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-004",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-004",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "提交租赁申请",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-004"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-005",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-005",
+      "polarity": "ALLOW",
+      "dataScope": "OWN",
+      "canonicalModule": "ORDER",
+      "businessOperationIntent": "查看自己的租赁订单",
+      "surfaceIntent": [
+        "My Orders"
+      ],
+      "visibleSurfaces": [
+        "My Orders"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-005"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-006",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-006",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "查看预计归还日期",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-006"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-007",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-007",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "提交归还申请",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-007"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-008",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-008",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "ORDER",
+      "businessOperationIntent": "查看订单状态",
+      "surfaceIntent": [
+        "Order Management"
+      ],
+      "visibleSurfaces": [
+        "Order Management"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-008"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-009",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-009",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "查看个人资料",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-009"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-010",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-010",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "NOTIFICATION_IN_APP",
+      "businessOperationIntent": "查看通知",
+      "surfaceIntent": [
+        "Notification In App Surface"
+      ],
+      "visibleSurfaces": [
+        "Notification In App Surface"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "NOTIFICATION_READ_OWN"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-010"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-011",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-011",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "查看全部设备",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-011"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-012",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-012",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "创建设备",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-012"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-013",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-013",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "编辑设备",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-013"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-014",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-014",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "更新设备状态",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-014"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-015",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-015",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "审核客户租赁申请",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-015"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-016",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-016",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "ORDER",
+      "businessOperationIntent": "创建/更新租赁订单",
+      "surfaceIntent": [
+        "Order Management"
+      ],
+      "visibleSurfaces": [
+        "Order Management"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-016"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-017",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-017",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "处理归还",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-017"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-018",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-018",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "查看客户",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-018"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-019",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-019",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "查看维修记录",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-019"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-020",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-020",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "创建维修记录",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-020"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-021",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-021",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "访问运营仪表盘",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-021"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-022",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-022",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "查看设备利用率概览",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-022"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-023",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-023",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "查看不同设备状态数量",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-023"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-024",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-024",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "ORDER",
+      "businessOperationIntent": "查看租赁订单统计",
+      "surfaceIntent": [
+        "Order Management"
+      ],
+      "visibleSurfaces": [
+        "Order Management"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-024"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-025",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-025",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "ORDER",
+      "businessOperationIntent": "查看逾期订单",
+      "surfaceIntent": [
+        "Order Management"
+      ],
+      "visibleSurfaces": [
+        "Order Management"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-025"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-026",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-026",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "查看维修中的设备",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-026"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-027",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-027",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CONTENT",
+      "businessOperationIntent": "管理运营员工可见的公告",
+      "surfaceIntent": [
+        "Content Surface"
+      ],
+      "visibleSurfaces": [
+        "Content Surface"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CONTENT_USE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-027"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-028",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-028",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "可以访问运营员工主要功能",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-028"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-029",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-029",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "IDENTITY",
+      "businessOperationIntent": "用户管理",
+      "surfaceIntent": [
+        "Identity Surface"
+      ],
+      "visibleSurfaces": [
+        "Identity Surface"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "IDENTITY_USE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-029"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-030",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-030",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "角色管理",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-030"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-031",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-031",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "查看系统级概览",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-031"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-032",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-032",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "选择设备",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-032"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-033",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-033",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "选择计划开始日期",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-033"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-034",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-034",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "选择计划结束日期",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-034"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-035",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-035",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "填写项目名称",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-035"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-036",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-036",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "填写施工地点",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-036"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-037",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-037",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "填写备注",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-037"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-038",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-038",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "提交租赁申请",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-038"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-039",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-039",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "待审核",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-039"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-040",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-040",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "已批准",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-040"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-041",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-041",
+      "polarity": "ALLOW",
+      "dataScope": "OWN",
+      "canonicalModule": "ORDER",
+      "businessOperationIntent": "客户可以从自己的租赁订单发起归还申请",
+      "surfaceIntent": [
+        "My Orders"
+      ],
+      "visibleSurfaces": [
+        "My Orders"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-041"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-042",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-042",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "ORDER",
+      "businessOperationIntent": "查看待归还订单",
+      "surfaceIntent": [
+        "Order Management"
+      ],
+      "visibleSurfaces": [
+        "Order Management"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-042"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-043",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-043",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "确认设备已归还",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-043"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-044",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-044",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "填写设备状况备注",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-044"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-045",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-045",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "决定设备回到“可租”还是进入“维修中”",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-045"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-046",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-046",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "确认归还后：",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-046"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-047",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-047",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "ORDER",
+      "businessOperationIntent": "订单可进入“已完成”",
+      "surfaceIntent": [
+        "Order Management"
+      ],
+      "visibleSurfaces": [
+        "Order Management"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-047"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-048",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-048",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "设备状态相应更新",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-048"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-049",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-049",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "运营员工可以查看：",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-049"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-050",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-050",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "租赁申请已批准",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-050"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-051",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-051",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "归还申请已确认",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-051"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-052",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-052",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "维修完成",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-052"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-053",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-053",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "待审核申请",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-053"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-054",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-054",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "ORDER",
+      "businessOperationIntent": "已完成订单",
+      "surfaceIntent": [
+        "Order Management"
+      ],
+      "visibleSurfaces": [
+        "Order Management"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "ORDER_CREATE_SELF",
+        "ORDER_READ_OWN"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-054"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-055",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-055",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "待处理维修",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-055"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-CAP-FUNC-056",
+      "role": "ROLE",
+      "capability": "CAP-FUNC-056",
+      "polarity": "ALLOW",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "已完成维修",
+      "surfaceIntent": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "visibleSurfaces": [
+        "Catalog Listing",
+        "Catalog Detail"
+      ],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [
+        "CATALOG_MANAGE"
+      ],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-FUNC-056"
+      ],
+      "notes": "NO CAPABILITY -> NO SURFACE applies."
+    },
+    {
+      "id": "RCM-DENY-REQ-NEG-001",
+      "role": "ROLE",
+      "capability": "EXPLICITLY_PROHIBITED_CAPABILITY",
+      "polarity": "DENY",
+      "dataScope": "SCOPED",
+      "canonicalModule": "CATALOG",
+      "businessOperationIntent": "不得接入真实支付。",
+      "surfaceIntent": [],
+      "visibleSurfaces": [],
+      "routePolicy": "CAPABILITY_GUARDED",
+      "routes": [],
+      "actions": [],
+      "apiOperations": [],
+      "requirementIds": [
+        "REQ-NEG-001"
+      ],
+      "notes": "Explicit negative requirement preserved."
+    }
+  ],
+  "roleCoveragePolicy": "EXPLICIT_P1_ROLES_PRESERVED_BY_DEFAULT"
+}

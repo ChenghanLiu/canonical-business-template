@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "system": {
+    "id": "missing-actor-critical-action",
+    "name": "Missing Actor Critical Action",
+    "domain": "customer requirements",
+    "businessPurpose": "Missing Actor Critical Action"
+  },
+  "locale": {
+    "primary": "en-US",
+    "customerVisibleLanguages": [
+      "en-US"
+    ]
+  },
+  "actors": [
+    {
+      "id": "USER",
+      "name": "User",
+      "goals": [
+        "Use the requested system."
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-FUNC-001",
+      "actor": "USER",
+      "action": "批准订单",
+      "object": "订单",
+      "dataScope": "UNSPECIFIED",
+      "requirementIds": [
+        "REQ-FUNC-001"
+      ],
+      "source": {
+        "excerpt": "批准订单。"
+      }
+    }
+  ],
+  "negativeCapabilities": [],
+  "entities": [
+    {
+      "id": "Order",
+      "name": "Order",
+      "purpose": "Customer-stated business concept."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "name": "Primary workflow",
+      "actors": [
+        "USER"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "requirementIds": [
+        "REQ-WF-001"
+      ]
+    }
+  ],
+  "lifecycleExpectations": [],
+  "businessInvariants": [],
+  "nonFunctionalRequirements": [],
+  "technicalConstraints": [],
+  "presentationRequirements": [],
+  "integrations": [],
+  "mediaNeeds": [],
+  "reportingAnalytics": [],
+  "explicitExclusions": [],
+  "traceability": [
+    {
+      "sourceId": "SRC-001",
+      "excerpt": "# Missing Actor Critical Action",
+      "line": 1
+    },
+    {
+      "sourceId": "SRC-002",
+      "excerpt": "批准订单。",
+      "line": 2
+    }
+  ],
+  "unresolvedItems": [
+    {
+      "id": "UNR-001",
+      "question": "Which actor owns the referenced critical action?",
+      "severity": "HUMAN_REQUIRED",
+      "requirementId": "REQ-UNIT-002",
+      "sourceText": "批准订单。",
+      "semanticType": "HUMAN_ACTION",
+      "criticalAction": "批准订单",
+      "actorResolutionStatus": "UNRESOLVED",
+      "reason": "classified critical human action has no same-line or section actor"
+    }
+  ],
+  "conflicts": [],
+  "assumptions": []
+}

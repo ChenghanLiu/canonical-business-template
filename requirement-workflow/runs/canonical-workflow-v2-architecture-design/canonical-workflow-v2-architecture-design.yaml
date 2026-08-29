@@ -1,0 +1,127 @@
+{
+  "artifactVersion": "1.0",
+  "architectureTask": "DESIGN_ONLY",
+  "v4BenchmarkExecuted": false,
+  "currentP1P2P3Modified": false,
+  "currentP4P8Modified": false,
+  "customerFunctionalSourceChanges": 0,
+  "recommendedArchitecture": {
+    "pattern": "SOFT_SEMANTIC_FRONTEND_HARD_VERIFIED_BACKEND",
+    "selectedOption": "Option B plus explicit catalog composer and P4 compatibility adapter",
+    "flow": [
+      "RAW_REQUIREMENTS",
+      "SEMANTIC_BLUEPRINT_AGENT_V1",
+      "BLUEPRINT_VALIDATOR",
+      "TEMPLATE_CATALOG_COMPOSER",
+      "BLUEPRINT_TO_P4_ADAPTER",
+      "P4_MATERIALIZER",
+      "P5_VALIDATION",
+      "P6_BROWSER_QA",
+      "P7_BOUNDED_REPAIR",
+      "P8_DELIVERY"
+    ],
+    "mainSemanticMechanism": "Business Blueprint capabilities with embedded atomic specification details"
+  },
+  "businessBlueprintSchema": {
+    "blueprintVersion": "1.0",
+    "product": ["name", "description", "primaryLanguage", "productMode", "demoPolicy"],
+    "roles": ["roleId", "name", "description", "capabilities", "authExpectation"],
+    "capabilities": ["capabilityId", "name", "type", "description", "required", "roles", "entities", "actions", "workflows", "pages", "filters", "navigation", "validationExpectations", "templateHints", "sourceRefs"],
+    "entities": ["entityId", "name", "fields", "relationships", "lifecycle"],
+    "workflows": ["workflowId", "name", "actors", "states", "transitions", "effects", "relatedCapabilities"],
+    "navigation": ["role", "entries", "route expectations"],
+    "ui": ["layout intent", "page hierarchy", "reusable UI modules", "dashboard expectations", "responsive requirements"],
+    "demoData": ["required data scenarios", "role/account expectations"],
+    "crossCutting": ["product language", "non-production constraints", "security/demo constraints", "accessibility expectations", "global rules"],
+    "traceability": ["capability-level source references", "atomic specification references", "compression evidence"]
+  },
+  "semanticFrontendResponsibilities": [
+    "semantic grouping",
+    "capability identification",
+    "entity inference",
+    "relationship inference",
+    "workflow interpretation",
+    "template/module selection",
+    "UI composition planning",
+    "Chinese/English semantic understanding",
+    "requirement compression"
+  ],
+  "deterministicBackendResponsibilities": [
+    "schema validation",
+    "reference integrity",
+    "template availability checks",
+    "major raw section coverage",
+    "atomic detail attachment checks",
+    "giant capability guard",
+    "over-fragmentation guard",
+    "build/runtime/browser verification",
+    "bounded repair",
+    "delivery sanitization"
+  ],
+  "traceabilityRedesign": {
+    "strictLevel": "SEMANTIC_CAPABILITY_TRACEABILITY",
+    "specificationLevel": "CAPABILITY_DETAIL_TRACEABILITY",
+    "atomicRequirementIndependentMappingRequired": false,
+    "requirementTraceabilityContractV1Disposition": "REPURPOSE"
+  },
+  "templateCatalogDesign": {
+    "source": "repository templates/rules plus compact generated catalog",
+    "entryFields": ["templateFamilyId", "supportedCapabilityTypes", "supportedPagePatterns", "supportedEntityPatterns", "supportedWorkflowPatterns", "supportedUiModules", "constraints", "extensionPoints", "dependencies", "conflicts", "validationHooks"],
+    "genericPrimitives": ["CRUD_ENTITY", "TABLE_FILTER", "DETAIL_PAGE", "STATUS_WORKFLOW", "DASHBOARD_METRIC", "FILE_UPLOAD", "ROLE_NAVIGATION"]
+  },
+  "moduleExtensionModel": {
+    "defaultRequiresCentralParserModification": false,
+    "steps": ["add module implementation", "register metadata/catalog entry", "declare inputs/artifacts/dependencies/conflicts/validation hooks", "optionally add reusable rules"]
+  },
+  "uiModuleExtensionModel": {
+    "defaultRequiresCentralParserModification": false,
+    "steps": ["add component/template", "register UI metadata", "declare supported data/workflow shapes", "declare accessibility/responsive validation hooks"]
+  },
+  "p1Disposition": "REPURPOSE",
+  "p2Disposition": "DEPRECATE_AS_PRIMARY_FRONTEND_AFTER_AB_EVIDENCE",
+  "p3Disposition": "MERGE_OVER_TIME",
+  "p4Integration": {
+    "initialMode": "BLUEPRINT_TO_EXISTING_P4_COMPATIBILITY_ADAPTER",
+    "reuseEstimate": "MOST",
+    "executionIntegrityPreserved": true
+  },
+  "p5BlueprintValidationModel": "Validate capability expectations against source/runtime materialization evidence.",
+  "p6BlueprintRuntimeModel": "Derive representative runtime/browser contexts from roles, routes, language, workflows, and UI patterns.",
+  "p7Boundary": "Finding-based bounded customer-code repair only.",
+  "p8Boundary": "Delivery authority using current-run evidence and sanitized manifest.",
+  "promptArchitecture": {
+    "strongSemanticPromptIsFrameworkAsset": true,
+    "systemPromptPath": "requirement-workflow/semantic-blueprint/prompts/system.md",
+    "repairPromptPath": "requirement-workflow/semantic-blueprint/prompts/repair.md",
+    "normalGenerationPromptTarget": "SHORT"
+  },
+  "migrationPlan": ["Stage 0 design only", "Stage 1 semantic blueprint in parallel compatibility mode", "Stage 2 Blueprint to P4 adapter", "Stage 3 Blueprint-aware P5/P6", "Stage 4 deprecate atomic P2 after evidence", "Stage 5 simplify normal invocation"],
+  "compatibilityPlan": {
+    "oldFrontend": "P1->P2->P3",
+    "newFrontend": "Semantic Blueprint->Validator->Adapter",
+    "rollbackPath": "Keep legacy frontend as default until A/B evidence justifies deprecation."
+  },
+  "abBenchmarkPlan": {
+    "benchmarks": ["pet-clinic golden", "equipment-rental V3 raw requirements", "future third Chinese domain"],
+    "metrics": ["capability coverage", "atomic detail preservation", "Chinese UI quality", "build success", "P5 findings", "P6 findings", "repair rounds", "delivery success", "prompt size", "domain-specific framework changes"]
+  },
+  "patchHellStopRule": {
+    "defined": true,
+    "acceptOnlyIf": ["generic abstraction", "multi-requirement applicability", "domain-neutral", "reduces special-case work"],
+    "rejectIf": ["one benchmark keyword", "one domain noun mapping", "validation exception for PASS", "special-case repair without cross-domain proof"]
+  },
+  "scalabilityMetrics": ["Semantic Capabilities Count", "Atomic Details Preserved", "Raw Sections Covered", "Blueprint Validation Attempts", "Template Modules Reused", "New Domain-Specific Rules Added", "Domain-Specific Framework Changes Required Per New System", "P5 Findings", "P6 Findings", "P7 Repair Rounds", "P8 Delivery Success", "Normal Prompt Length"],
+  "couplingAssessment": {
+    "templateCoupling": {"current": "MEDIUM", "proposed": "LOW"},
+    "ruleCoupling": {"current": "HIGH", "proposed": "MEDIUM"},
+    "phaseCoupling": {"current": "HIGH", "proposed": "MEDIUM"},
+    "domainCoupling": {"current": "HIGH", "proposed": "LOW"},
+    "validationCoupling": {"current": "MEDIUM", "proposed": "MEDIUM"}
+  },
+  "implementationScope": {
+    "estimate": "LARGE",
+    "reuseEstimate": {"P4": "MOST", "P5": "SUBSTANTIAL", "P6": "MOST", "P7": "MOST", "P8": "MOST"}
+  },
+  "risks": ["over-compression", "over-fragmentation", "adapter recreating old P2 semantics", "catalog too vague", "under-sampled runtime checks"],
+  "firstImplementationTask": "IMPLEMENT_SEMANTIC_BLUEPRINT_V1_IN_PARALLEL_COMPATIBILITY_MODE"
+}

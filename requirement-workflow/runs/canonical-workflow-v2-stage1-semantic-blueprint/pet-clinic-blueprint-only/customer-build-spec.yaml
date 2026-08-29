@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "sources": {
+    "businessBlueprint": "business-blueprint.yaml",
+    "adapterResult": "adapter-result.yaml"
+  },
+  "modules": [
+    {
+      "id": "CATALOG",
+      "status": "ENABLED"
+    },
+    {
+      "id": "DATA_TABLE",
+      "status": "ENABLED"
+    },
+    {
+      "id": "FORM",
+      "status": "ENABLED"
+    },
+    {
+      "id": "IDENTITY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "TASK",
+      "status": "ENABLED"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ROLE-001-AA3E7C",
+      "name": "系统包含四种角色：宠物主人、兽医、前台、系统管理员。",
+      "capabilities": [
+        "CAP-001-D222B8"
+      ]
+    },
+    {
+      "id": "ROLE-002-684B10",
+      "name": "宠物档案是这个系统的重要客户领域数据。宠物主人可以创建多个宠物。其他普通客户不能看到。预约必须关联一个属于当前宠物主人的宠物。",
+      "capabilities": [
+        "CAP-001-D222B8"
+      ]
+    },
+    {
+      "id": "ROLE-003-0F77B0",
+      "name": "宠物主人可以提交反馈。前台或管理员可以处理/回复。",
+      "capabilities": [
+        "CAP-001-D222B8"
+      ]
+    },
+    {
+      "id": "ROLE-004-20EB95",
+      "name": "打开系统根地址时，未登录用户优先进入登录页面。登录后进入符合当前角色的首页/工作台。",
+      "capabilities": [
+        "CAP-001-D222B8"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "path": "/page-001",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-AA3E7C"
+      ]
+    }
+  ],
+  "supportingEntities": [
+    {
+      "entityId": "ENT-001-D222B8",
+      "name": "Entity001",
+      "fields": [
+        {
+          "fieldId": "DET-003-FBBBA3",
+          "name": "简称：宠康家",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-007-AA3E7C",
+          "name": "系统包含四种角色：宠物主人、兽医、前台、系统管理员。",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-021-ED78F2",
+          "name": "系统需要展示兽医。兽医资料包括姓名、职称/岗位、擅长方向、简介、头像/照片、是否可预约。首页或医生列表中应该有真实兽医/宠物医院相关图片元素。",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-029-F89DF3",
+          "name": "医院可以发布营业时间调整、节假日安排、健康提醒、医院通知。",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-D222B8"
+        ],
+        "sourceRequirementRefs": [
+          "DET-003-FBBBA3",
+          "DET-005-4A3CB8",
+          "DET-007-AA3E7C",
+          "DET-009-4E0F20",
+          "DET-011-2E554A",
+          "DET-013-3D4735",
+          "DET-015-1CE247",
+          "DET-017-F5ADC4",
+          "DET-019-88FB4E",
+          "DET-021-ED78F2",
+          "DET-023-684B10",
+          "DET-025-8ADD31",
+          "DET-027-0F77B0",
+          "DET-029-F89DF3",
+          "DET-031-115F84",
+          "DET-033-E937CE",
+          "DET-035-AD58E9",
+          "DET-037-E98350",
+          "DET-039-20EB95",
+          "DET-041-2C7C07"
+        ]
+      }
+    }
+  ],
+  "domainExtensions": [
+    {
+      "id": "ENT-001-D222B8",
+      "name": "Entity001",
+      "fields": [
+        {
+          "fieldId": "DET-003-FBBBA3",
+          "name": "简称：宠康家",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-007-AA3E7C",
+          "name": "系统包含四种角色：宠物主人、兽医、前台、系统管理员。",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-021-ED78F2",
+          "name": "系统需要展示兽医。兽医资料包括姓名、职称/岗位、擅长方向、简介、头像/照片、是否可预约。首页或医生列表中应该有真实兽医/宠物医院相关图片元素。",
+          "typeHint": "string",
+          "required": true
+        },
+        {
+          "fieldId": "DET-029-F89DF3",
+          "name": "医院可以发布营业时间调整、节假日安排、健康提醒、医院通知。",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-D222B8"
+        ],
+        "sourceRequirementRefs": [
+          "DET-003-FBBBA3",
+          "DET-005-4A3CB8",
+          "DET-007-AA3E7C",
+          "DET-009-4E0F20",
+          "DET-011-2E554A",
+          "DET-013-3D4735",
+          "DET-015-1CE247",
+          "DET-017-F5ADC4",
+          "DET-019-88FB4E",
+          "DET-021-ED78F2",
+          "DET-023-684B10",
+          "DET-025-8ADD31",
+          "DET-027-0F77B0",
+          "DET-029-F89DF3",
+          "DET-031-115F84",
+          "DET-033-E937CE",
+          "DET-035-AD58E9",
+          "DET-037-E98350",
+          "DET-039-20EB95",
+          "DET-041-2C7C07"
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "WF-001-D222B8",
+      "name": "宠康家宠物医院预约与就诊管理系统 workflow",
+      "actors": [
+        "ROLE-001-AA3E7C",
+        "ROLE-002-684B10",
+        "ROLE-003-0F77B0",
+        "ROLE-004-20EB95"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "系统管理员可以查看系统管理统计，管理用户，管理角色/权限，管理兽医资料，管理基础医院信息，管理公告，查看所有预约，审计就诊记录，管理反馈，管理媒体，查看通知，查看统计图表。管理员不是所有业务角色的合集。管理员不能因为自己是管理员就自动以宠物主人身份创建自己的预约、以兽医身份完成诊疗、进入宠物主人的个人账户中心。",
+          "to": "completed",
+          "actor": "ROLE-001-AA3E7C",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "预约需要包含宠物、兽医、日期、时间、就诊原因、联系人、联系电话、备注。预约至少支持待确认、已确认、就诊中、已完成、已取消。同一个兽医在冲突时间段内不能被重复预约。已经取消/完成的预约不能继续开始就诊。",
+          "to": "completed",
+          "actor": "ROLE-001-AA3E7C",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "每次实际完成的就诊应产生一条宠物就诊记录。就诊记录属于某个宠物、某次预约、某个兽医，至少包含就诊时间、主诉、初步诊断、处理建议、备注、兽医。宠物主人只能查看自己宠物的记录。兽医可以查看自己参与的就诊。前台可以查看业务所需的就诊状态和必要摘要。管理员可以审计。",
+          "to": "completed",
+          "actor": "ROLE-001-AA3E7C",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "至少需要站内通知，例如预约已提交、预约已确认、预约已取消、就诊已完成。",
+          "to": "completed",
+          "actor": "ROLE-001-AA3E7C",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "宠物主人可以提交反馈。前台或管理员可以处理/回复。",
+          "to": "completed",
+          "actor": "ROLE-001-AA3E7C",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-001-D222B8"
+      ],
+      "relatedCapabilities": [
+        "CAP-001-D222B8"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-001-D222B8"
+        ],
+        "sourceRequirementRefs": [
+          "DET-005-4A3CB8",
+          "DET-009-4E0F20",
+          "DET-011-2E554A",
+          "DET-013-3D4735",
+          "DET-015-1CE247",
+          "DET-017-F5ADC4",
+          "DET-019-88FB4E",
+          "DET-023-684B10",
+          "DET-025-8ADD31",
+          "DET-027-0F77B0",
+          "DET-031-115F84",
+          "DET-033-E937CE",
+          "DET-035-AD58E9",
+          "DET-037-E98350",
+          "DET-039-20EB95",
+          "DET-041-2C7C07"
+        ]
+      }
+    }
+  ],
+  "terminology": [
+    {
+      "source": "CAP-001-D222B8",
+      "preferred": "宠康家宠物医院预约与就诊管理系统"
+    }
+  ],
+  "uiDna": {
+    "preset": "OPERATIONAL",
+    "source": "BLUEPRINT"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-AA3E7C",
+      "label": "宠康家宠物医院预约与就诊管理系统",
+      "intent": "/page-001",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-AA3E7C",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-002-684B10",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-003-0F77B0",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-004-20EB95",
+        "required": true
+      }
+    ]
+  },
+  "media": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "analytics": [],
+  "validationPlan": {
+    "expectedGates": [
+      "blueprint-capability-coverage",
+      "role-surfaces",
+      "runtime-smoke"
+    ]
+  },
+  "delivery": {
+    "manifest": "delivery-manifest.yaml",
+    "mode": "DEMO"
+  },
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

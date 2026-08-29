@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "roles": [
+    {
+      "id": "ROLE-001-9F8A23",
+      "name": "User",
+      "capabilities": [
+        {
+          "capability": "CAP-001-8275D8",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [
+        {
+          "navId": "NAV-001-8275D8",
+          "label": "Record Management",
+          "targetPage": "PAGE-001-8275D8",
+          "routeExpectation": "/record_management"
+        }
+      ],
+      "sourceRefs": {
+        "sourceSections": [],
+        "sourceRequirementRefs": []
+      }
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

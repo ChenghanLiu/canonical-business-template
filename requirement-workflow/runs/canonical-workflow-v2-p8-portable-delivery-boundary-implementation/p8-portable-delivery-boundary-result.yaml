@@ -1,0 +1,80 @@
+{
+  "implementation": "P8_PORTABLE_DELIVERY_BOUNDARY",
+  "oldP8Version": "1.2",
+  "newP8Version": "2.0",
+  "rootCause": "INTERNAL_AND_CUSTOMER_EVIDENCE_CONFLATION",
+  "recommendedArchitectureModelImplemented": "SPLIT_INTERNAL_EVIDENCE_AND_PORTABLE_DELIVERY_MANIFEST",
+  "internalEvidencePath": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage4-p8-portable-boundary-final-replay/p8/internal-delivery-evidence.json",
+  "portableManifestPath": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-portable-final-delivery/delivery-manifest.json",
+  "finalPayloadRoot": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-portable-final-delivery",
+  "finalPayloadIdentity": {
+    "root": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-portable-final-delivery",
+    "fileCount": 612,
+    "sha256": "4e0242b2131dd9617301e3bb1befe71d3400991799c05554223b3cd1fc7f6993"
+  },
+  "archivePath": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage4-portable-final-delivery.tar.gz",
+  "archiveVerified": true,
+  "sourceIdentityBeforeReplay": {
+    "fileCount": 20583,
+    "sha256": "3324bfa6475611c714217f077da4c8a7174134b4537eeb4a97b2966ac044c8ed"
+  },
+  "sourceIdentityAfterReplay": {
+    "fileCount": 20583,
+    "sha256": "3324bfa6475611c714217f077da4c8a7174134b4537eeb4a97b2966ac044c8ed"
+  },
+  "customerFunctionalSourceChangesDuringHardening": 0,
+  "stage4CustomerChangedSinceFinalP5P6Pass": "NO",
+  "tests": {
+    "p8FocusedTests": "PASS 12 tests",
+    "orchestratorCompatibility": "PASS 26 combined tests",
+    "prepareCustomerDelivery": "PASS 18 tests",
+    "pyCompile": "PASS",
+    "combinedDeliveryOrchestratorPrepare": "PASS 44 tests",
+    "portableManifestArtifactValidator": "PASS"
+  },
+  "replay": {
+    "mode": "P8_ONLY_AFTER_PORTABLE_DELIVERY_BOUNDARY_IMPLEMENTATION",
+    "semanticBlueprintReexecuted": "NO",
+    "adapterReexecuted": "NO",
+    "p4Reexecuted": "NO",
+    "p5Reexecuted": "NO",
+    "p6Reexecuted": "NO",
+    "p7Invoked": "NO",
+    "status": "PASS",
+    "archiveCreated": true,
+    "archiveVerified": true
+  },
+  "scanCounts": {
+    "secretFindings": 0,
+    "developerAbsolutePathFindings": 0,
+    "internalTerminologyFindings": 0,
+    "internalWorkflowArtifactFindings": 0,
+    "realEnvFilesInFinalPayload": 0,
+    "archiveFindings": 0,
+    "developerAbsolutePathFindingsInPortableManifest": 0,
+    "frameworkRepositoryPathFindingsInPortableManifest": 0,
+    "internalRunPathFindingsInPortableManifest": 0
+  },
+  "validations": {
+    "backendTest": "PASS",
+    "backendPackage": "PASS",
+    "frontendInstall": "PASS",
+    "frontendBuild": "PASS",
+    "zhCnBuild": "PASS",
+    "localizationScan": "PASS",
+    "mediaScan": "PASS",
+    "dockerRuntime": "PASS",
+    "customerSmoke": "PASS",
+    "dockerComposeUp": "PASS"
+  },
+  "filesChanged": [
+    "requirement-workflow/delivery/delivery_agent.py",
+    "requirement-workflow/delivery/tests/test_delivery_agent.py",
+    "requirement-workflow/schemas/delivery-manifest.schema.yaml",
+    "requirement-workflow/tools/validate_workflow_artifacts.py"
+  ],
+  "schemaAndToolingChanges": [
+    "requirement-workflow/schemas/delivery-manifest.schema.yaml",
+    "requirement-workflow/tools/validate_workflow_artifacts.py"
+  ]
+}

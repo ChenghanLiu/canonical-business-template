@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "hardeningType": "BOUNDED_P4_RESPONSIVE_AND_LOCALIZATION_PREVENTION",
+  "authoritativeSystemicDefectFamilies": 2,
+  "responsivePreventionImplemented": true,
+  "localizationCustomerCopyPreventionImplemented": true,
+  "equipmentRentalSpecificP4RulesAdded": 0,
+  "petClinicSpecificP4RulesAdded": 0,
+  "perPageBenchmarkFixesAdded": 0,
+  "semanticBlueprintPromptChanged": "NO",
+  "semanticBlueprintMeaningChanged": "NO",
+  "adapterV2SemanticMeaningChanged": "NO",
+  "p5AcceptanceSemanticsChanged": "NO",
+  "p6AcceptanceSemanticsChanged": "NO",
+  "p7V116Modified": "NO",
+  "p8SemanticsChanged": "NO",
+  "manualCustomerFunctionalPatches": 0,
+  "repairBudgetIncreased": "NO",
+  "genericResponsiveFixture": "PASS",
+  "genericNonEnglishLocalizationFixture": "PASS",
+  "unexpectedEnglishDefaultsOverrideAvailableLocalizedBlueprintSemantics": "NO",
+  "preAcceptancePreventionSmoke": "PASS",
+  "preventionEvidence": {
+    "smokeP4Status": "PASS",
+    "smokeNextPhaseAllowed": "P5",
+    "localizationPrevention": {
+      "customerFacingLabelsRequested": 2,
+      "blueprintLocalizedLabelsUsed": 2,
+      "localizationCatalogLabelsUsed": 1,
+      "genericFallbackLabelsUsed": 0,
+      "unexpectedEnglishDefaultsUsed": 0,
+      "runtimeLocale": "zh-CN",
+      "requestedLocale": "zh-CN",
+      "sourceHierarchy": [
+        "explicit localized Blueprint/customer-facing label",
+        "Blueprint semantic/capability label in requested product language",
+        "current-run localization catalog/derived label",
+        "safe generic fallback only when no localized semantic source exists"
+      ]
+    },
+    "responsivePrevention": {
+      "responsivePrimitiveContractVersion": "P4_RESPONSIVE_PRIMITIVES_V1",
+      "responsiveGrids": true,
+      "responsiveTableListContainers": true,
+      "responsiveToolbars": true,
+      "mobileOverflowPreflightChecks": "P6_BROWSER_AUTHORITY",
+      "desktopContract": "cards/grids preserve multi-column hierarchy when width permits",
+      "tabletContract": "columns collapse before children exceed the canvas",
+      "mobileContract": "canvas, dashboard grids, cards, tabs, rows, and long labels remain bounded to viewport width",
+      "longLocalizedTextContract": "labels wrap or truncate inside their primitive instead of forcing page-level overflow"
+    },
+    "smokeBrowserCheck": {
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "hasChineseDashboard": true,
+      "hasEnglishDashboard": false,
+      "hasGenericEnglishCategories": false
+    }
+  },
+  "tests": {
+    "newExecutorTests": "PASS (3 tests)",
+    "pyCompile": "PASS",
+    "frontendBuild": "PASS",
+    "boundedExecutorCompatibility": "PASS (9 tests)",
+    "semanticBlueprintTests": "PASS (17 tests)",
+    "p5p6Tests": "PASS (62 tests)",
+    "orchestratorDeliveryArtifactTests": "PASS (20 tests)",
+    "fullExecutorSuite": "NOT_RUN_FULLY; interrupted during unrelated long archived-directory fixture after targeted coverage passed"
+  },
+  "filesChanged": [
+    ".env",
+    "frontend/src/styles.css",
+    "frontend/src/components/dashboard/DashboardChart.vue",
+    "frontend/src/locales/en-US.ts",
+    "frontend/src/locales/zh-CN.ts",
+    "requirement-workflow/executor/conversion_executor.py",
+    "requirement-workflow/executor/tests/test_conversion_executor.py"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "roles": [
+    {
+      "id": "ROLE-001-0A4E22",
+      "name": "Warehouse Clerk",
+      "capabilities": [
+        {
+          "capability": "CAP-001-0A4E22",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-002-72CFE5",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-003-7B3861",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [
+        {
+          "navId": "NAV-001-0A4E22",
+          "label": "Warehouse Clerk",
+          "targetPage": "PAGE-001-0A4E22",
+          "routeExpectation": "/warehouse_clerk"
+        },
+        {
+          "navId": "NAV-002-72CFE5",
+          "label": "Operations Manager",
+          "targetPage": "PAGE-002-72CFE5",
+          "routeExpectation": "/operations_manager"
+        },
+        {
+          "navId": "NAV-003-7B3861",
+          "label": "Stock Adjustment Flow",
+          "targetPage": "PAGE-003-7B3861",
+          "routeExpectation": "/stock_adjustment_flow"
+        }
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-0A4E22"
+        ],
+        "sourceRequirementRefs": []
+      }
+    },
+    {
+      "id": "ROLE-002-72CFE5",
+      "name": "Operations Manager",
+      "capabilities": [
+        {
+          "capability": "CAP-001-0A4E22",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-002-72CFE5",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-003-7B3861",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-72CFE5"
+        ],
+        "sourceRequirementRefs": []
+      }
+    },
+    {
+      "id": "ROLE-003-03B027",
+      "name": "clerk submits adjustment -> manager approves adjustment",
+      "capabilities": [
+        {
+          "capability": "CAP-001-0A4E22",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-002-72CFE5",
+          "allowed": true,
+          "scope": "ALL"
+        },
+        {
+          "capability": "CAP-003-7B3861",
+          "allowed": true,
+          "scope": "ALL"
+        }
+      ],
+      "navigation": [],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-004-7B3861"
+        ],
+        "sourceRequirementRefs": []
+      }
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

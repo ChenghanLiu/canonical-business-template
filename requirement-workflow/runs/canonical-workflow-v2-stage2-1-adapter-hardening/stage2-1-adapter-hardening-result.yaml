@@ -1,0 +1,78 @@
+{
+  "stage": "2.1",
+  "stageName": "BLUEPRINT_TO_P4_ADAPTER_HARDENING",
+  "overallStatus": "PASS",
+  "semanticBlueprintVersionChanged": false,
+  "semanticBlueprintPromptChanged": false,
+  "legacyP1P2P3SemanticsChanged": false,
+  "p4CoreMaterializationSemanticsChanged": false,
+  "p5SemanticsChanged": false,
+  "p6SemanticsChanged": false,
+  "p7V116Modified": false,
+  "p8SemanticsChanged": false,
+  "domainSpecificAdapterRulesAdded": 0,
+  "equipmentRentalSpecificAdapterRulesAdded": 0,
+  "petClinicSpecificAdapterRulesAdded": 0,
+  "unsupportedOperationalLiteralReachesP4": false,
+  "explicitBlueprintRoleIdentityPreservedThroughAdapter": true,
+  "adapterPreFlightValidationImplemented": true,
+  "adapterPassGuaranteesP4ContractCompatibility": true,
+  "requiredBlueprintConstructsSilentlyDropped": 0,
+  "manualCustomerFunctionalPatches": 0,
+  "p5Invoked": false,
+  "p6Invoked": false,
+  "p7Invoked": false,
+  "p8Invoked": false,
+  "equipmentRentalBlueprintReusedWithoutSemanticRetuning": true,
+  "equipmentRentalAdapterPreFlight": "PASS",
+  "equipmentRentalP4Status": "PASS",
+  "equipmentRentalPlannedRuntimeFiles": 516,
+  "equipmentRentalWrittenRuntimeFiles": 553,
+  "petClinicAdapterRegression": "NOT_RUN",
+  "p4Target": "/Users/liuchenghan/Desktop/cn-equipment-rental-stage2-blueprint-adapter-v2",
+  "oldStage2P4Status": "FAIL",
+  "oldStage2P4FirstFailures": [
+    "EXECUTION_UI_DNA_UNSUPPORTED",
+    "P4_EXPLICIT_ROLE_MATERIALIZATION_INCOMPLETE",
+    "P4_UNAPPROVED_RUNTIME_ROLE_COLLAPSE"
+  ],
+  "newP4Runtime": {
+    "backendBuildVerified": true,
+    "frontendBuildVerified": true,
+    "dockerBuildVerified": true,
+    "databaseHealthy": true,
+    "backendHealthy": true,
+    "frontendReachable": true,
+    "runtimeVerified": true,
+    "runtimePolicyVerified": true,
+    "nextPhaseAllowed": "P5"
+  },
+  "tests": {
+    "semanticBlueprintTests": {
+      "count": 17,
+      "status": "PASS"
+    },
+    "executorCompatibilityTests": {
+      "count": 151,
+      "status": "PASS"
+    },
+    "artifactSchemaValidation": {
+      "status": "PASS",
+      "nextAllowablePhase": "P5"
+    },
+    "pyCompile": {
+      "status": "PASS"
+    }
+  },
+  "changedFilesThisPass": [
+    "requirement-workflow/semantic-blueprint/adapter.py",
+    "requirement-workflow/semantic-blueprint/semantic_blueprint_agent.py",
+    "requirement-workflow/semantic-blueprint/tests/test_semantic_blueprint.py",
+    "requirement-workflow/executor/tests/test_conversion_executor.py",
+    "requirement-workflow/runs/canonical-workflow-v2-stage2-1-adapter-hardening/stage2-1-adapter-hardening-result.json",
+    "requirement-workflow/runs/canonical-workflow-v2-stage2-1-adapter-hardening/stage2-1-adapter-hardening-result.yaml",
+    "requirement-workflow/runs/canonical-workflow-v2-stage2-1-adapter-hardening/CANONICAL_WORKFLOW_V2_STAGE2_1_ADAPTER_HARDENING_REPORT.md",
+    "CANONICAL_BLUEPRINT_TO_P4_ADAPTER_V2_REPORT.md"
+  ],
+  "nextAction": "RUN_STAGE2_2_BLUEPRINT_P4_MATERIALIZATION_QUALITY_EVALUATION"
+}

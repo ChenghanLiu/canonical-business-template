@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "productIdentity": {
+    "name": "Inventory Operations",
+    "shortName": "Inventory Operations",
+    "positioning": "Inventory Operations",
+    "taglineDirection": "Blueprint-driven operational product."
+  },
+  "locale": {
+    "primary": "en-US",
+    "customerVisibleLanguages": [
+      "en-US"
+    ],
+    "elementPlusLocale": "en-US",
+    "statusLabelsRequired": true,
+    "dateNumberCurrencyFormatting": "locale-aware"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-0A4E22",
+      "label": "Warehouse Clerk",
+      "intent": "/warehouse_clerk",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-0A4E22",
+      "label": "Operations Manager",
+      "intent": "/operations_manager",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-0A4E22",
+      "label": "Stock Adjustment Flow",
+      "intent": "/stock_adjustment_flow",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "roleLandingPages": [
+    {
+      "role": "ROLE-001-0A4E22",
+      "landingType": "OPERATIONAL",
+      "route": "/warehouse_clerk"
+    },
+    {
+      "role": "ROLE-002-72CFE5",
+      "landingType": "OPERATIONAL",
+      "route": "/"
+    },
+    {
+      "role": "ROLE-003-03B027",
+      "landingType": "OPERATIONAL",
+      "route": "/"
+    }
+  ],
+  "mediaPlan": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-0A4E22",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-002-72CFE5",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-003-03B027",
+        "required": true
+      }
+    ]
+  },
+  "analyticsPlan": [
+    {
+      "id": "BLUEPRINT-METRIC-002",
+      "capabilityId": "CAP-002-72CFE5",
+      "title": "Operations Manager"
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

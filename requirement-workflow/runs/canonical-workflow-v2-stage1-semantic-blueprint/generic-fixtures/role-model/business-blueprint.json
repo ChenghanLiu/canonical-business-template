@@ -1,0 +1,485 @@
+{
+  "blueprintVersion": "1",
+  "product": {
+    "name": "Review Board",
+    "description": "Review Board",
+    "primaryLanguage": "en-US",
+    "productMode": "DEMO",
+    "demoPolicy": "Non-production demo data is allowed unless requirements say otherwise."
+  },
+  "roles": [
+    {
+      "roleId": "ROLE-001-83DA98",
+      "name": "Intake Specialist",
+      "description": "Role inferred from source requirement language.",
+      "capabilities": [
+        "CAP-001-83DA98",
+        "CAP-002-5E7F89"
+      ],
+      "authExpectation": {
+        "loginRequired": true,
+        "demoAccountRequired": false
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ],
+        "sourceRequirementRefs": []
+      }
+    },
+    {
+      "roleId": "ROLE-002-5E7F89",
+      "name": "Quality Reviewer",
+      "description": "Role inferred from source requirement language.",
+      "capabilities": [
+        "CAP-001-83DA98",
+        "CAP-002-5E7F89"
+      ],
+      "authExpectation": {
+        "loginRequired": true,
+        "demoAccountRequired": false
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ],
+        "sourceRequirementRefs": []
+      }
+    }
+  ],
+  "capabilities": [
+    {
+      "capabilityId": "CAP-001-83DA98",
+      "name": "Intake Specialist",
+      "type": "CRUD",
+      "description": "Semantic capability grouped from one major source section.",
+      "required": true,
+      "roles": [
+        "ROLE-001-83DA98",
+        "ROLE-002-5E7F89"
+      ],
+      "entities": [
+        "ENT-001-83DA98"
+      ],
+      "actions": [
+        "create case"
+      ],
+      "workflows": [
+        "WF-001-83DA98"
+      ],
+      "pages": [
+        "PAGE-001-83DA98"
+      ],
+      "filters": [],
+      "navigation": [
+        "NAV-001-83DA98"
+      ],
+      "validationExpectations": [
+        "capability materialized",
+        "atomic details preserved"
+      ],
+      "templateHints": {
+        "templateFamilyIds": [
+          "CATALOG",
+          "DATA_TABLE",
+          "FORM"
+        ],
+        "uiPatterns": [
+          "DATA_TABLE",
+          "FORM",
+          "TABLE_FILTER"
+        ],
+        "backendPatterns": [
+          "CRUD_ENTITY",
+          "STATUS_WORKFLOW"
+        ],
+        "selectionReason": "Selected from compact catalog by generic detail and workflow cues."
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-E5D68A",
+          "DET-005-06942C"
+        ]
+      },
+      "includedAtomicDetails": [
+        {
+          "detailId": "DET-004-E5D68A",
+          "sourceText": "create case",
+          "detailType": "ACTION",
+          "sourceSectionId": "SEC-002-83DA98",
+          "sourceLine": 4
+        },
+        {
+          "detailId": "DET-005-06942C",
+          "sourceText": "edit case",
+          "detailType": "FIELD",
+          "sourceSectionId": "SEC-002-83DA98",
+          "sourceLine": 5
+        }
+      ]
+    },
+    {
+      "capabilityId": "CAP-002-5E7F89",
+      "name": "Quality Reviewer",
+      "type": "CRUD",
+      "description": "Semantic capability grouped from one major source section.",
+      "required": true,
+      "roles": [
+        "ROLE-001-83DA98",
+        "ROLE-002-5E7F89"
+      ],
+      "entities": [
+        "ENT-002-5E7F89"
+      ],
+      "actions": [
+        "review case",
+        "approve case"
+      ],
+      "workflows": [
+        "WF-002-5E7F89"
+      ],
+      "pages": [
+        "PAGE-002-5E7F89"
+      ],
+      "filters": [],
+      "navigation": [
+        "NAV-002-5E7F89"
+      ],
+      "validationExpectations": [
+        "capability materialized",
+        "atomic details preserved"
+      ],
+      "templateHints": {
+        "templateFamilyIds": [
+          "CATALOG",
+          "DATA_TABLE",
+          "FORM"
+        ],
+        "uiPatterns": [
+          "DATA_TABLE",
+          "FORM",
+          "TABLE_FILTER"
+        ],
+        "backendPatterns": [
+          "CRUD_ENTITY",
+          "STATUS_WORKFLOW"
+        ],
+        "selectionReason": "Selected from compact catalog by generic detail and workflow cues."
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ],
+        "sourceRequirementRefs": [
+          "DET-008-D8C4D7",
+          "DET-009-655F80"
+        ]
+      },
+      "includedAtomicDetails": [
+        {
+          "detailId": "DET-008-D8C4D7",
+          "sourceText": "review case",
+          "detailType": "ACTION",
+          "sourceSectionId": "SEC-003-5E7F89",
+          "sourceLine": 8
+        },
+        {
+          "detailId": "DET-009-655F80",
+          "sourceText": "approve case",
+          "detailType": "ACTION",
+          "sourceSectionId": "SEC-003-5E7F89",
+          "sourceLine": 9
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "entityId": "ENT-001-83DA98",
+      "name": "Intake_Specialist",
+      "fields": [
+        {
+          "fieldId": "DET-005-06942C",
+          "name": "edit case",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-E5D68A",
+          "DET-005-06942C"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-002-5E7F89",
+      "name": "Quality_Reviewer",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ],
+        "sourceRequirementRefs": [
+          "DET-008-D8C4D7",
+          "DET-009-655F80"
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "WF-001-83DA98",
+      "name": "Intake Specialist workflow",
+      "actors": [
+        "ROLE-001-83DA98",
+        "ROLE-002-5E7F89"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "create case",
+          "to": "completed",
+          "actor": "ROLE-001-83DA98",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-001-83DA98"
+      ],
+      "relatedCapabilities": [
+        "CAP-001-83DA98"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-E5D68A"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-002-5E7F89",
+      "name": "Quality Reviewer workflow",
+      "actors": [
+        "ROLE-001-83DA98",
+        "ROLE-002-5E7F89"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "review case",
+          "to": "completed",
+          "actor": "ROLE-001-83DA98",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "approve case",
+          "to": "completed",
+          "actor": "ROLE-001-83DA98",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-002-5E7F89"
+      ],
+      "relatedCapabilities": [
+        "CAP-002-5E7F89"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ],
+        "sourceRequirementRefs": [
+          "DET-008-D8C4D7",
+          "DET-009-655F80"
+        ]
+      }
+    }
+  ],
+  "navigation": [
+    {
+      "roleId": "ROLE-001-83DA98",
+      "entries": [
+        {
+          "navId": "NAV-001-83DA98",
+          "label": "Intake Specialist",
+          "targetPage": "PAGE-001-83DA98",
+          "routeExpectation": "/intake_specialist"
+        }
+      ]
+    },
+    {
+      "roleId": "ROLE-001-83DA98",
+      "entries": [
+        {
+          "navId": "NAV-002-5E7F89",
+          "label": "Quality Reviewer",
+          "targetPage": "PAGE-002-5E7F89",
+          "routeExpectation": "/quality_reviewer"
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "layoutIntent": "role-aware operational interface",
+    "pageHierarchy": [
+      {
+        "pageId": "PAGE-001-83DA98",
+        "name": "PAGE-001-83DA98",
+        "purpose": "Capability surface"
+      },
+      {
+        "pageId": "PAGE-002-5E7F89",
+        "name": "PAGE-002-5E7F89",
+        "purpose": "Capability surface"
+      }
+    ],
+    "reusableUiModules": [
+      "DATA_TABLE",
+      "FORM",
+      "TABLE_FILTER"
+    ],
+    "dashboardExpectations": [],
+    "responsiveExpectations": [
+      "desktop and mobile usable surfaces"
+    ]
+  },
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-83DA98",
+        "required": false
+      },
+      {
+        "roleId": "ROLE-002-5E7F89",
+        "required": false
+      }
+    ]
+  },
+  "crossCutting": {
+    "productLanguage": "en-US",
+    "demoNonProductionPolicies": [],
+    "globalUiConstraints": [],
+    "accessibilityExpectations": [],
+    "globalRules": []
+  },
+  "traceability": {
+    "majorSourceSections": [
+      {
+        "sectionId": "SEC-002-83DA98",
+        "title": "Intake Specialist"
+      },
+      {
+        "sectionId": "SEC-003-5E7F89",
+        "title": "Quality Reviewer"
+      }
+    ],
+    "capabilitySourceRefs": [
+      {
+        "capabilityId": "CAP-001-83DA98",
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ]
+      },
+      {
+        "capabilityId": "CAP-002-5E7F89",
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ]
+      }
+    ],
+    "atomicDetailRefs": [
+      {
+        "detailId": "DET-004-E5D68A",
+        "parentConstructId": "CAP-001-83DA98",
+        "sourceSectionId": "SEC-002-83DA98"
+      },
+      {
+        "detailId": "DET-005-06942C",
+        "parentConstructId": "CAP-001-83DA98",
+        "sourceSectionId": "SEC-002-83DA98"
+      },
+      {
+        "detailId": "DET-008-D8C4D7",
+        "parentConstructId": "CAP-002-5E7F89",
+        "sourceSectionId": "SEC-003-5E7F89"
+      },
+      {
+        "detailId": "DET-009-655F80",
+        "parentConstructId": "CAP-002-5E7F89",
+        "sourceSectionId": "SEC-003-5E7F89"
+      }
+    ],
+    "compressionEvidence": [
+      {
+        "capabilityId": "CAP-001-83DA98",
+        "sourceSections": [
+          "SEC-002-83DA98"
+        ],
+        "includedAtomicDetailCount": 2,
+        "rationaleTags": [
+          "same-source-section",
+          "shared-business-surface"
+        ]
+      },
+      {
+        "capabilityId": "CAP-002-5E7F89",
+        "sourceSections": [
+          "SEC-003-5E7F89"
+        ],
+        "includedAtomicDetailCount": 2,
+        "rationaleTags": [
+          "same-source-section",
+          "shared-business-surface"
+        ]
+      }
+    ],
+    "coverage": {
+      "majorRawSectionsTotal": 2,
+      "majorRawSectionsAccounted": 2,
+      "capabilitiesTotal": 2,
+      "atomicDetailsTotal": 4,
+      "atomicDetailsAccounted": 4,
+      "atomicDetailsOrphaned": 0,
+      "crossCuttingRequirementsTotal": 1,
+      "crossCuttingRequirementsAccounted": 1
+    }
+  }
+}

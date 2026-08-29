@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "sources": {
+    "businessBlueprint": "business-blueprint.yaml",
+    "adapterResult": "adapter-result.yaml"
+  },
+  "modules": [
+    {
+      "id": "CATALOG",
+      "status": "ENABLED"
+    },
+    {
+      "id": "DASHBOARD",
+      "status": "ENABLED"
+    },
+    {
+      "id": "DATA_TABLE",
+      "status": "ENABLED"
+    },
+    {
+      "id": "FORM",
+      "status": "ENABLED"
+    },
+    {
+      "id": "IDENTITY",
+      "status": "ENABLED"
+    },
+    {
+      "id": "TASK",
+      "status": "ENABLED"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ROLE-001-0A4E22",
+      "name": "Warehouse Clerk",
+      "capabilities": [
+        "CAP-001-0A4E22",
+        "CAP-002-72CFE5",
+        "CAP-003-7B3861"
+      ]
+    },
+    {
+      "id": "ROLE-002-72CFE5",
+      "name": "Operations Manager",
+      "capabilities": [
+        "CAP-001-0A4E22",
+        "CAP-002-72CFE5",
+        "CAP-003-7B3861"
+      ]
+    },
+    {
+      "id": "ROLE-003-03B027",
+      "name": "clerk submits adjustment -> manager approves adjustment",
+      "capabilities": [
+        "CAP-001-0A4E22",
+        "CAP-002-72CFE5",
+        "CAP-003-7B3861"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "path": "/warehouse_clerk",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-0A4E22"
+      ]
+    },
+    {
+      "path": "/operations_manager",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-0A4E22"
+      ]
+    },
+    {
+      "path": "/stock_adjustment_flow",
+      "module": "BLUEPRINT",
+      "visibleToRoles": [
+        "ROLE-001-0A4E22"
+      ]
+    }
+  ],
+  "supportingEntities": [
+    {
+      "entityId": "ENT-001-0A4E22",
+      "name": "Warehouse_Clerk",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-0A4E22"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-12E091",
+          "DET-005-894BEF",
+          "DET-006-B6F993"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-002-72CFE5",
+      "name": "Operations_Manager",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-72CFE5"
+        ],
+        "sourceRequirementRefs": [
+          "DET-009-9DE6B3",
+          "DET-010-9CF4E8"
+        ]
+      }
+    },
+    {
+      "entityId": "ENT-003-7B3861",
+      "name": "Stock_Adjustment_Flow",
+      "fields": [
+        {
+          "fieldId": "DET-013-27FC3F",
+          "name": "draft",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-004-7B3861"
+        ],
+        "sourceRequirementRefs": [
+          "DET-013-27FC3F",
+          "DET-014-697F98",
+          "DET-015-F3C54B",
+          "DET-016-38F807",
+          "DET-017-79B212",
+          "DET-019-6C8B6E"
+        ]
+      }
+    }
+  ],
+  "domainExtensions": [
+    {
+      "id": "ENT-001-0A4E22",
+      "name": "Warehouse_Clerk",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-0A4E22"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-12E091",
+          "DET-005-894BEF",
+          "DET-006-B6F993"
+        ]
+      }
+    },
+    {
+      "id": "ENT-002-72CFE5",
+      "name": "Operations_Manager",
+      "fields": [],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-72CFE5"
+        ],
+        "sourceRequirementRefs": [
+          "DET-009-9DE6B3",
+          "DET-010-9CF4E8"
+        ]
+      }
+    },
+    {
+      "id": "ENT-003-7B3861",
+      "name": "Stock_Adjustment_Flow",
+      "fields": [
+        {
+          "fieldId": "DET-013-27FC3F",
+          "name": "draft",
+          "typeHint": "string",
+          "required": true
+        }
+      ],
+      "relationships": [],
+      "lifecycle": {
+        "states": [],
+        "initialState": "",
+        "terminalStates": []
+      },
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-004-7B3861"
+        ],
+        "sourceRequirementRefs": [
+          "DET-013-27FC3F",
+          "DET-014-697F98",
+          "DET-015-F3C54B",
+          "DET-016-38F807",
+          "DET-017-79B212",
+          "DET-019-6C8B6E"
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "WF-001-0A4E22",
+      "name": "Warehouse Clerk workflow",
+      "actors": [
+        "ROLE-001-0A4E22",
+        "ROLE-002-72CFE5",
+        "ROLE-003-03B027"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "view item list",
+          "to": "completed",
+          "actor": "ROLE-001-0A4E22",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "search by name",
+          "to": "completed",
+          "actor": "ROLE-001-0A4E22",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "submit stock adjustment",
+          "to": "completed",
+          "actor": "ROLE-001-0A4E22",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-001-0A4E22"
+      ],
+      "relatedCapabilities": [
+        "CAP-001-0A4E22"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-0A4E22"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-12E091",
+          "DET-005-894BEF",
+          "DET-006-B6F993"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-002-72CFE5",
+      "name": "Operations Manager workflow",
+      "actors": [
+        "ROLE-001-0A4E22",
+        "ROLE-002-72CFE5",
+        "ROLE-003-03B027"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "approve stock adjustment",
+          "to": "completed",
+          "actor": "ROLE-001-0A4E22",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "view dashboard metrics",
+          "to": "completed",
+          "actor": "ROLE-001-0A4E22",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-002-72CFE5"
+      ],
+      "relatedCapabilities": [
+        "CAP-002-72CFE5"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-72CFE5"
+        ],
+        "sourceRequirementRefs": [
+          "DET-009-9DE6B3",
+          "DET-010-9CF4E8"
+        ]
+      }
+    },
+    {
+      "workflowId": "WF-003-7B3861",
+      "name": "Stock Adjustment Flow workflow",
+      "actors": [
+        "ROLE-001-0A4E22",
+        "ROLE-002-72CFE5",
+        "ROLE-003-03B027"
+      ],
+      "states": [
+        "requested",
+        "completed"
+      ],
+      "transitions": [
+        {
+          "from": "requested",
+          "action": "submitted",
+          "to": "completed",
+          "actor": "ROLE-001-0A4E22",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "approved",
+          "to": "completed",
+          "actor": "ROLE-001-0A4E22",
+          "guards": [],
+          "effects": []
+        },
+        {
+          "from": "requested",
+          "action": "rejected",
+          "to": "completed",
+          "actor": "ROLE-001-0A4E22",
+          "guards": [],
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "relatedEntities": [
+        "ENT-003-7B3861"
+      ],
+      "relatedCapabilities": [
+        "CAP-003-7B3861"
+      ],
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-004-7B3861"
+        ],
+        "sourceRequirementRefs": [
+          "DET-014-697F98",
+          "DET-015-F3C54B",
+          "DET-016-38F807",
+          "DET-017-79B212",
+          "DET-019-6C8B6E"
+        ]
+      }
+    }
+  ],
+  "terminology": [
+    {
+      "source": "CAP-001-0A4E22",
+      "preferred": "Warehouse Clerk"
+    },
+    {
+      "source": "CAP-002-72CFE5",
+      "preferred": "Operations Manager"
+    },
+    {
+      "source": "CAP-003-7B3861",
+      "preferred": "Stock Adjustment Flow"
+    }
+  ],
+  "uiDna": {
+    "preset": "OPERATIONAL",
+    "source": "BLUEPRINT"
+  },
+  "navigation": [
+    {
+      "role": "ROLE-001-0A4E22",
+      "label": "Warehouse Clerk",
+      "intent": "/warehouse_clerk",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-0A4E22",
+      "label": "Operations Manager",
+      "intent": "/operations_manager",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE-001-0A4E22",
+      "label": "Stock Adjustment Flow",
+      "intent": "/stock_adjustment_flow",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-0A4E22",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-002-72CFE5",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-003-03B027",
+        "required": true
+      }
+    ]
+  },
+  "media": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": []
+  },
+  "analytics": [
+    {
+      "id": "BLUEPRINT-METRIC-002",
+      "capabilityId": "CAP-002-72CFE5",
+      "title": "Operations Manager"
+    }
+  ],
+  "validationPlan": {
+    "expectedGates": [
+      "blueprint-capability-coverage",
+      "role-surfaces",
+      "runtime-smoke"
+    ]
+  },
+  "delivery": {
+    "manifest": "delivery-manifest.yaml",
+    "mode": "DEMO"
+  },
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "requirementMappings": [
+    {
+      "mappingId": "BP-MAP-001",
+      "requirementId": "CAP-001-B74D0D",
+      "classification": "DOMAIN_EXTENSION",
+      "module": "CATALOG",
+      "rationale": "Blueprint capability-level mapping; atomic details remain in Blueprint specifications.",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-B74D0D"
+        ],
+        "sourceRequirementRefs": [
+          "DET-004-5C3160"
+        ]
+      }
+    },
+    {
+      "mappingId": "BP-MAP-002",
+      "requirementId": "CAP-002-0EC7B9",
+      "classification": "DOMAIN_EXTENSION",
+      "module": "CATALOG",
+      "rationale": "Blueprint capability-level mapping; atomic details remain in Blueprint specifications.",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-003-0EC7B9"
+        ],
+        "sourceRequirementRefs": [
+          "DET-007-27FC3F",
+          "DET-008-697F98",
+          "DET-009-F3C54B",
+          "DET-010-38F807",
+          "DET-011-44233E"
+        ]
+      }
+    }
+  ],
+  "traceabilityContract": {
+    "majorSourceSections": [
+      {
+        "sectionId": "SEC-002-B74D0D",
+        "title": "Processor"
+      },
+      {
+        "sectionId": "SEC-003-0EC7B9",
+        "title": "Review Workflow"
+      }
+    ],
+    "capabilitySourceRefs": [
+      {
+        "capabilityId": "CAP-001-B74D0D",
+        "sourceSections": [
+          "SEC-002-B74D0D"
+        ]
+      },
+      {
+        "capabilityId": "CAP-002-0EC7B9",
+        "sourceSections": [
+          "SEC-003-0EC7B9"
+        ]
+      }
+    ],
+    "atomicDetailRefs": [
+      {
+        "detailId": "DET-004-5C3160",
+        "parentConstructId": "CAP-001-B74D0D",
+        "sourceSectionId": "SEC-002-B74D0D"
+      },
+      {
+        "detailId": "DET-007-27FC3F",
+        "parentConstructId": "CAP-002-0EC7B9",
+        "sourceSectionId": "SEC-003-0EC7B9"
+      },
+      {
+        "detailId": "DET-008-697F98",
+        "parentConstructId": "CAP-002-0EC7B9",
+        "sourceSectionId": "SEC-003-0EC7B9"
+      },
+      {
+        "detailId": "DET-009-F3C54B",
+        "parentConstructId": "CAP-002-0EC7B9",
+        "sourceSectionId": "SEC-003-0EC7B9"
+      },
+      {
+        "detailId": "DET-010-38F807",
+        "parentConstructId": "CAP-002-0EC7B9",
+        "sourceSectionId": "SEC-003-0EC7B9"
+      },
+      {
+        "detailId": "DET-011-44233E",
+        "parentConstructId": "CAP-002-0EC7B9",
+        "sourceSectionId": "SEC-003-0EC7B9"
+      }
+    ],
+    "compressionEvidence": [
+      {
+        "capabilityId": "CAP-001-B74D0D",
+        "sourceSections": [
+          "SEC-002-B74D0D"
+        ],
+        "includedAtomicDetailCount": 1,
+        "rationaleTags": [
+          "same-source-section",
+          "shared-business-surface"
+        ]
+      },
+      {
+        "capabilityId": "CAP-002-0EC7B9",
+        "sourceSections": [
+          "SEC-003-0EC7B9"
+        ],
+        "includedAtomicDetailCount": 5,
+        "rationaleTags": [
+          "same-source-section",
+          "shared-business-surface"
+        ]
+      }
+    ],
+    "coverage": {
+      "majorRawSectionsTotal": 2,
+      "majorRawSectionsAccounted": 2,
+      "capabilitiesTotal": 2,
+      "atomicDetailsTotal": 6,
+      "atomicDetailsAccounted": 6,
+      "atomicDetailsOrphaned": 0,
+      "crossCuttingRequirementsTotal": 1,
+      "crossCuttingRequirementsAccounted": 1
+    }
+  },
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

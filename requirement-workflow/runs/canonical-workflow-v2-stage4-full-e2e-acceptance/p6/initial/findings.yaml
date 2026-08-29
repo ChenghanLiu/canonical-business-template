@@ -1,0 +1,807 @@
+[
+  {
+    "findingId": "P6-HORIZONTAL-OVERFLOW-74EDE6AB",
+    "checkId": "P6-HORIZONTAL-OVERFLOW",
+    "category": "RESPONSIVE_LAYOUT",
+    "severity": "HIGH",
+    "title": "Unexpected horizontal page overflow",
+    "description": "The page document is wider than the viewport during normal rendering.",
+    "expected": "document scrollWidth <= clientWidth + tolerance",
+    "actual": "16 overflow px on ROLE_001_8B5397 /admin 390x844",
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ROLE_001_8B5397",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "RESPONSIVE_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_001_8B5397"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "74ede6abddb0e922",
+    "priority": "P1",
+    "checkVersion": "1.1",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "",
+    "repairGroupKey": "",
+    "contexts": []
+  },
+  {
+    "findingId": "P6-HORIZONTAL-OVERFLOW-1EB8B007",
+    "checkId": "P6-HORIZONTAL-OVERFLOW",
+    "category": "RESPONSIVE_LAYOUT",
+    "severity": "HIGH",
+    "title": "Unexpected horizontal page overflow",
+    "description": "The page document is wider than the viewport during normal rendering.",
+    "expected": "document scrollWidth <= clientWidth + tolerance",
+    "actual": "16 overflow px on ROLE_003_DEAE1A /admin 390x844",
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ROLE_003_DEAE1A",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "RESPONSIVE_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_003_DEAE1A"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "1eb8b0070b0a790e",
+    "priority": "P1",
+    "checkVersion": "1.1",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "",
+    "repairGroupKey": "",
+    "contexts": []
+  },
+  {
+    "findingId": "P6-HORIZONTAL-OVERFLOW-DCDA6202",
+    "checkId": "P6-HORIZONTAL-OVERFLOW",
+    "category": "RESPONSIVE_LAYOUT",
+    "severity": "HIGH",
+    "title": "Unexpected horizontal page overflow",
+    "description": "The page document is wider than the viewport during normal rendering.",
+    "expected": "document scrollWidth <= clientWidth + tolerance",
+    "actual": "16 overflow px on ROLE_004_247C9E /admin 390x844",
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ROLE_004_247C9E",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "RESPONSIVE_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_004_247C9E"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "dcda62022d6d574f",
+    "priority": "P1",
+    "checkVersion": "1.1",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "",
+    "repairGroupKey": "",
+    "contexts": []
+  },
+  {
+    "findingId": "P6-HORIZONTAL-OVERFLOW-8A78C534",
+    "checkId": "P6-HORIZONTAL-OVERFLOW",
+    "category": "RESPONSIVE_LAYOUT",
+    "severity": "HIGH",
+    "title": "Unexpected horizontal page overflow",
+    "description": "The page document is wider than the viewport during normal rendering.",
+    "expected": "document scrollWidth <= clientWidth + tolerance",
+    "actual": "16 overflow px on ROLE_005_0B25BC /admin 390x844",
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ROLE_005_0B25BC",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "RESPONSIVE_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_005_0B25BC"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "8a78c5341580dfd2",
+    "priority": "P1",
+    "checkVersion": "1.1",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "",
+    "repairGroupKey": "",
+    "contexts": []
+  },
+  {
+    "findingId": "P6-HORIZONTAL-OVERFLOW-B15A42EB",
+    "checkId": "P6-HORIZONTAL-OVERFLOW",
+    "category": "RESPONSIVE_LAYOUT",
+    "severity": "HIGH",
+    "title": "Unexpected horizontal page overflow",
+    "description": "The page document is wider than the viewport during normal rendering.",
+    "expected": "document scrollWidth <= clientWidth + tolerance",
+    "actual": "16 overflow px on ROLE_006_6FC2C5 /admin 390x844",
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ROLE_006_6FC2C5",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "RESPONSIVE_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_006_6FC2C5"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "b15a42ebd7464df5",
+    "priority": "P1",
+    "checkVersion": "1.1",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "",
+    "repairGroupKey": "",
+    "contexts": []
+  },
+  {
+    "findingId": "P6-HORIZONTAL-OVERFLOW-86A0D740",
+    "checkId": "P6-HORIZONTAL-OVERFLOW",
+    "category": "RESPONSIVE_LAYOUT",
+    "severity": "HIGH",
+    "title": "Unexpected horizontal page overflow",
+    "description": "The page document is wider than the viewport during normal rendering.",
+    "expected": "document scrollWidth <= clientWidth + tolerance",
+    "actual": "16 overflow px on ROLE_007_503639 /admin 390x844",
+    "evidence": [
+      {
+        "type": "GEOMETRY",
+        "route": "/admin",
+        "role": "ROLE_007_503639",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "clientWidth": 390,
+          "documentScrollWidth": 406,
+          "bodyScrollWidth": 406,
+          "mainContainer": {
+            "leftGutter": 0,
+            "rightGutter": 16,
+            "width": 390
+          }
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "RESPONSIVE_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_007_503639"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "86a0d740a501cd81",
+    "priority": "P1",
+    "checkVersion": "1.1",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "",
+    "repairGroupKey": "",
+    "contexts": []
+  },
+  {
+    "findingId": "P6-CUSTOMER-COPY-D2807D85",
+    "checkId": "P6-CUSTOMER-COPY",
+    "category": "CUSTOMER_COPY",
+    "severity": "HIGH",
+    "title": "Required product language is not visible at runtime",
+    "description": "The runtime page text is a gross mismatch for the required customer-visible locale.",
+    "expected": "zh-CN",
+    "actual": {
+      "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户租赁申请\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition."
+    },
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/admin",
+        "role": "ROLE_002_053E91",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "locale": "zh-CN",
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户租赁申请\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition."
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "CUSTOMER_COPY_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_002_053E91"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "d2807d85a96ba7f5",
+    "priority": "P1",
+    "checkVersion": "1.1",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "",
+    "repairGroupKey": "",
+    "contexts": []
+  },
+  {
+    "findingId": "P6-CUSTOMER-COPY-E902EDDC",
+    "checkId": "P6-CUSTOMER-COPY",
+    "category": "CUSTOMER_COPY",
+    "severity": "HIGH",
+    "title": "Required product language is not visible at runtime",
+    "description": "The runtime page text is a gross mismatch for the required customer-visible locale.",
+    "expected": "zh-CN",
+    "actual": {
+      "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户资料\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+    },
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/admin",
+        "role": "ROLE_003_DEAE1A",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "locale": "zh-CN",
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n客户资料\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "CUSTOMER_COPY_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_003_DEAE1A"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "e902eddc9d986922",
+    "priority": "P1",
+    "checkVersion": "1.1",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "",
+    "repairGroupKey": "",
+    "contexts": []
+  },
+  {
+    "findingId": "P6-CUSTOMER-COPY-15099C48",
+    "checkId": "P6-CUSTOMER-COPY",
+    "category": "CUSTOMER_COPY",
+    "severity": "HIGH",
+    "title": "Required product language is not visible at runtime",
+    "description": "The runtime page text is a gross mismatch for the required customer-visible locale.",
+    "expected": "zh-CN",
+    "actual": {
+      "textSample": "Menu\n系\n系统用于展示和管理 管理端\n用户角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+    },
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/admin",
+        "role": "ROLE_004_247C9E",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "locale": "zh-CN",
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n用户角色\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nAc"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "CUSTOMER_COPY_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_004_247C9E"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "15099c48ba70b25c",
+    "priority": "P1",
+    "checkVersion": "1.1",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "",
+    "repairGroupKey": "",
+    "contexts": []
+  },
+  {
+    "findingId": "P6-CUSTOMER-COPY-F4725540",
+    "checkId": "P6-CUSTOMER-COPY",
+    "category": "CUSTOMER_COPY",
+    "severity": "HIGH",
+    "title": "Required product language is not visible at runtime",
+    "description": "The runtime page text is a gross mismatch for the required customer-visible locale.",
+    "expected": "zh-CN",
+    "actual": {
+      "textSample": "Menu\n系\n系统用于展示和管理 管理端\n1. 客户\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nA"
+    },
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/admin",
+        "role": "ROLE_006_6FC2C5",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "locale": "zh-CN",
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n1. 客户\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n\nA"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "CUSTOMER_COPY_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_006_6FC2C5"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "f4725540ac5debf0",
+    "priority": "P1",
+    "checkVersion": "1.1",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "",
+    "repairGroupKey": "",
+    "contexts": []
+  },
+  {
+    "findingId": "P6-CUSTOMER-COPY-D52E1090",
+    "checkId": "P6-CUSTOMER-COPY",
+    "category": "CUSTOMER_COPY",
+    "severity": "HIGH",
+    "title": "Required product language is not visible at runtime",
+    "description": "The runtime page text is a gross mismatch for the required customer-visible locale.",
+    "expected": "zh-CN",
+    "actual": {
+      "textSample": "Menu\n系\n系统用于展示和管理 管理端\n2. 运营员工\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n"
+    },
+    "evidence": [
+      {
+        "type": "DOM",
+        "route": "/admin",
+        "role": "ROLE_007_503639",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "actual": {
+          "locale": "zh-CN",
+          "textSample": "Menu\n系\n系统用于展示和管理 管理端\n2. 运营员工\nDashboard\n\nReusable overview, operations, personal workspace, and account-center dashboard composition.\n\nTotal Users\n11\nTotal Catalog Items\n3\nTotal Categories\n3\nTotal Reservations\n0\nTotal Orders\n0\nPaid Revenue\nUS$0.00\nOpen Tasks\n0\nOpen Feedback\n0\nVisible Reviews\n0\nForum Posts\n1\n\nCATALOG\n\nCatalog by category\n\nCurrent catalog records grouped by business category.\n\nEquipment\n1\nFacility\n1\nService\n1\n\nCATALOG\n\nCatalog status mix\n\nCurrent catalog records grouped by status.\n"
+        }
+      }
+    ],
+    "blocking": false,
+    "repairScope": "CUSTOMER_CODE",
+    "suggestedRepairClass": "CUSTOMER_COPY_REPAIR",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_007_503639"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "d52e1090f41d123b",
+    "priority": "P1",
+    "checkVersion": "1.1",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "",
+    "repairGroupKey": "",
+    "contexts": []
+  }
+]

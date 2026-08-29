@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "extensions": [
+    {
+      "id": "EXT-REQ-INV-001",
+      "requirementIds": [
+        "REQ-INV-001"
+      ],
+      "parentCanonicalModule": "CATALOG",
+      "parentCanonicalEntity": "CatalogItem",
+      "extensionConcept": "CustomerRequirementsCatalogItemDetail",
+      "purpose": "Capture customer-specific typed fields without duplicating Canonical lifecycle.",
+      "fieldsOrConcepts": [
+        "typed customer domain attributes"
+      ],
+      "relationshipStyle": "ONE_TO_ONE_TYPED_EXTENSION",
+      "lifecycleOwnership": "CATALOG",
+      "configurationInsufficientReason": "Customer domain data is more specific than terminology/configuration."
+    }
+  ],
+  "supportingEntities": []
+}

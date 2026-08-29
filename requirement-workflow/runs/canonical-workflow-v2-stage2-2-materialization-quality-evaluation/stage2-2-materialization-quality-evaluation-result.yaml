@@ -1,0 +1,106 @@
+stage: "2.2"
+stageName: "BLUEPRINT_TO_P4_MATERIALIZATION_QUALITY_EVALUATION"
+evaluationMode: "READ_ONLY"
+frameworkSource: "/Users/liuchenghan/Desktop/canonical-business-template"
+generatedCustomer: "/Users/liuchenghan/Desktop/cn-equipment-rental-stage2-blueprint-adapter-v2"
+frameworkLogicChanges: 0
+generatedCustomerFunctionalSourceChanges: 0
+manualCustomerFunctionalPatches: 0
+p5Invoked: false
+p6Invoked: false
+p7Invoked: false
+p8Invoked: false
+equipmentRentalV4Invoked: false
+controllingStage21:
+  p4Status: "PASS"
+  runtimeFilesPlanned: 516
+  runtimeFilesWritten: 553
+  backendBuild: "PASS"
+  frontendBuild: "PASS"
+  dockerBuildStartupHealth: "PASS"
+  runtimePolicyVerification: "PASS"
+  explicitRolesPlannedMaterialized: "8/8"
+  runtimeRoleCollapses: 0
+  roleSurfaceCoverage: 1.0
+  requiredBlueprintConstructsSilentlyDropped: 0
+  p5p6p7p8: "NOT_RUN"
+blueprint:
+  artifact: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/canonical-workflow-v2-stage2-1-adapter-hardening/equipment-rental-replay/adapter/business-blueprint.json"
+  sha256: "78fb82c4d3718af4ed9037d99be5dfcb7fcf0ec7389fa93f70d21fd21ef57983"
+  version: 1
+  capabilityCount: 42
+  entityCount: 42
+  workflowCount: 39
+  roleCount: 8
+  navigationCount: 42
+  productLanguage: "zh-CN"
+verdict:
+  generatedCustomerClass: "GENERIC_BUSINESS_SHELL_WITH_SUPERFICIAL_DOMAIN_LABELS"
+  overallSemanticFidelity: "VERY_LOW"
+  blueprintFidelity: "PARTIAL"
+  adapterFidelity: "GOOD_WITH_MINOR_LOSS"
+  p4Fidelity: "GENERICIZED"
+  stage3Eligibility: "NOT_ELIGIBLE"
+  primaryBottleneck: "P4_GENERIC_MATERIALIZATION"
+capabilityStatuses:
+  Equipment: "PARTIAL"
+  RentalApplication: "PARTIAL"
+  RentalOrder: "PARTIAL"
+  ReturnWorkflow: "PARTIAL"
+  Maintenance: "MISSING"
+  CustomerManagement: "PARTIAL"
+  Dashboard: "PARTIAL"
+  NotificationAnnouncement: "PARTIAL"
+  RoleModel: "CONTRADICTORY"
+  RoleBasedNavigation: "PARTIAL"
+  SearchFilter: "PARTIAL"
+  ProductLanguage: "ENGLISH_PREDOMINANT"
+  DemoData: "ENGLISH_GENERIC_SPARSE"
+  NonProductionPolicy: "PRESENT"
+qualityCounters:
+  majorCapabilitiesEvaluated: 14
+  fullyMaterialized: 1
+  functionallyMaterializedWithGaps: 5
+  crudOnly: 3
+  labelPlaceholderOnly: 3
+  missing: 2
+  notEvaluable: 0
+workflowCounters:
+  requiredWorkflowsEvaluated: 5
+  realStatefulWorkflows: 0
+  boundedFunctionalWorkflows: 1
+  crudWithStatusOnly: 2
+  staticLabelOnly: 1
+  missing: 1
+gapOwnership:
+  RAW_REQUIREMENT_AMBIGUITY: 0
+  BLUEPRINT_SEMANTIC_GAP: 4
+  BLUEPRINT_VALIDATOR_GAP: 2
+  ADAPTER_TRANSLATION_GAP: 1
+  P4_PLANNING_GAP: 3
+  P4_MATERIALIZATION_GAP: 7
+  TEMPLATE_CATALOG_GAP: 4
+  RUNTIME_GAP: 2
+  OTHER: 0
+hypotheses:
+  softFrontend: "PARTIALLY_SUPPORTED"
+  hardBackend: "PARTIALLY_SUPPORTED"
+  p4PassDoesNotGuaranteeSemanticQuality: "SUPPORTED"
+v2Comparison: "BLUEPRINT_MATERIALIZATION_MODESTLY_BETTER"
+templateLeakage: "CUSTOMER_IS_MOSTLY_TEMPLATE"
+uiStructuralQuality: "GENERIC_BUT_USABLE"
+productLanguage:
+  required: "zh-CN"
+  observedDominant: "English/generic template English"
+  severity: "ENGLISH_PREDOMINANT"
+  chineseUiQuality: "MIXED_GENERIC_TRANSLATED"
+screenshots:
+  - "screenshots/01-home.png"
+  - "screenshots/02-resources.png"
+  - "screenshots/03-resource-detail.png"
+  - "screenshots/04-login.png"
+  - "screenshots/05-admin-dashboard.png"
+  - "screenshots/06-admin-resources.png"
+  - "screenshots/07-admin-banners.png"
+  - "screenshots/08-account.png"
+recommendedNextExperiment: "Reusable P4 domain-module/workflow materialization hardening plus Blueprint validator checks for coherent roles/entities; no equipment-rental-specific keyword patching."

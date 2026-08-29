@@ -1,0 +1,132 @@
+---
+runId: cn-equipment-rental-generalization-v1
+mode: P1_ACTION_VS_DATA_FIELD_CLASSIFICATION_HARDENING
+generatedAt: '2026-08-28T03:18:37Z'
+p1Version: '1.1'
+scope: P1 compiler logic/tests/docs only
+originalGeneralizationFailure:
+  owner: P1
+  trigger: "- 负责人"
+  triggerWasClassifiedCriticalAction: 'NO'
+  triggerHadExtractedActor: 'NO'
+  primaryRootCause: ACTION_OUTCOME_CLASSIFICATION_GAP
+  architecturalOwner: P1_ACTION_CLASSIFIER
+  originalP1Status: MANUAL_REVIEW_REQUIRED
+  originalUnresolvedItems:
+  - id: UNR-001
+    question: Which actor owns the referenced critical action?
+    severity: HUMAN_REQUIRED
+designContract:
+  wholeRawTextKeywordMatchCanDirectlyTriggerActorClarification: 'NO'
+  actorClarificationRequiresClassifiedCriticalAction: 'YES'
+  dataFieldCanTriggerActorClarificationByKeywordAlone: 'NO'
+  systemActionRequiresHumanActorClarification: 'NO'
+  stateOutcomeRequiresIndependentHumanActorByDefault: 'NO'
+implementation:
+  equipmentRentalSpecificRuleAdded: 'NO'
+  changedFiles:
+  - requirement-workflow/compiler/models.py
+  - requirement-workflow/compiler/tests/test_requirement_compiler.py
+  - requirement-workflow/compiler/README.md
+  - requirement-workflow/compiler/fixtures/inputs/chinese-data-field-owner.md
+  - requirement-workflow/compiler/fixtures/inputs/english-data-field-owner.md
+  - requirement-workflow/compiler/fixtures/inputs/missing-actor-critical-action.md
+  - requirement-workflow/compiler/fixtures/inputs/chinese-structured-actions.md
+  - requirement-workflow/compiler/fixtures/inputs/mixed-data-field-and-action.md
+  - CANONICAL_P1_ACTION_VS_DATA_FIELD_CLASSIFICATION_REPORT.md
+  hashes:
+    requirement-workflow/compiler/models.py: 40006200a9db4c209557e2e9a7e8eb47fa53459576c12e35bae6b7175ca22ecc
+    requirement-workflow/compiler/tests/test_requirement_compiler.py: d33c6c7be01ee1c72c4f157113dfab2255d2438c55bec986fe2a54f6e6dbd430
+    requirement-workflow/compiler/README.md: 9b919650409d943efe57a4f881709c6b390e66e37d801e1f29856ed342a13118
+    requirement-workflow/compiler/fixtures/inputs/chinese-data-field-owner.md: 99df6c6764dc58be3f72dd8aa47b9def7e9f1d1f0d694b7a703d4d896c746431
+    requirement-workflow/compiler/fixtures/inputs/english-data-field-owner.md: 4458d05df2ead83dd7e9ece5d5bc936c28f20fd58a9f18c6e1b0491307a63261
+    requirement-workflow/compiler/fixtures/inputs/missing-actor-critical-action.md: 5a6ba67552a6efc22911f73f706ef10b559cbadc9a4d19bd9e89085ec43dc4e8
+    requirement-workflow/compiler/fixtures/inputs/chinese-structured-actions.md: 3646808d1fbecb26e33abd003e2f95ad2a89b72139c845ac94c281b33a5923c9
+    requirement-workflow/compiler/fixtures/inputs/mixed-data-field-and-action.md: caacb7678bb0a680555d2350d2e22f7857423a7a3be0a937f94f14479a33fcca
+  summary: Heuristic P1 now classifies structured requirement units before actor clarification,
+    preserving section actor context and distinguishing data fields, display/system
+    behavior, and state outcomes from human actions.
+fixtureEvidence:
+  chineseOwnerDataField:
+    status: PASS
+    nextPhaseAllowed: P2
+    unresolvedCount: 0
+    unresolvedItems: []
+  englishOwnerDataField:
+    status: PASS
+    nextPhaseAllowed: P2
+    unresolvedCount: 0
+    unresolvedItems: []
+  missingActorCriticalAction:
+    status: MANUAL_REVIEW_REQUIRED
+    nextPhaseAllowed: 
+    unresolvedCount: 1
+    unresolvedItems:
+    - id: UNR-001
+      question: Which actor owns the referenced critical action?
+      severity: HUMAN_REQUIRED
+      requirementId: REQ-UNIT-002
+      sourceText: 批准订单。
+      semanticType: HUMAN_ACTION
+      criticalAction: 批准订单
+      actorResolutionStatus: UNRESOLVED
+      reason: classified critical human action has no same-line or section actor
+  chineseStructuredActions:
+    status: PASS
+    nextPhaseAllowed: P2
+    unresolvedCount: 0
+    unresolvedItems: []
+  mixedDataFieldAndAction:
+    status: MANUAL_REVIEW_REQUIRED
+    nextPhaseAllowed: 
+    unresolvedCount: 1
+    unresolvedItems:
+    - id: UNR-001
+      question: Which actor owns the referenced critical action?
+      severity: HUMAN_REQUIRED
+      requirementId: REQ-UNIT-005
+      sourceText: 可以确认维修完成。
+      semanticType: HUMAN_ACTION
+      criticalAction: 可以确认维修完成
+      actorResolutionStatus: UNRESOLVED
+      reason: classified critical human action has no same-line or section actor
+tests:
+  p1Focused: 'PASS: python3 -m unittest requirement-workflow/compiler/tests/test_requirement_compiler.py
+    (25 tests)'
+  pyCompile: PASS
+  orchestratorCompatibility: 'PASS: python3 -m unittest requirement-workflow/orchestrator/tests/test_workflow_orchestrator.py
+    (14 tests)'
+  sharedArtifactValidation: 'PASS: python3 -m unittest requirement-workflow/tests/test_validate_workflow_artifacts.py
+    (12 tests)'
+petClinicRegression:
+  status: PASS
+  unresolvedCount: 0
+  result: PASS
+equipmentRentalP1OnlyReplay:
+  executed: 'YES'
+  status: PASS
+  unresolvedCount: 0
+  originalResponsiblePersonFalseClarificationStillPresent: 'NO'
+  nextPhaseAllowed: P2
+phaseControls:
+  p2OrLaterPhasesExecuted: 'NO'
+  fullCrossDomainBenchmarkRerun: 'NO'
+  rawRequirementsModified: 'NO'
+  customerFunctionalSourceChanges: 0
+hardPassGate:
+  originalBugReproducedByRegressionFixture: 'YES'
+  rootCauseMatchesDiagnosis: 'YES'
+  responsiblePersonFieldNoLongerTriggersActorClarification: 'YES'
+  noEquipmentRentalSpecificException: 'YES'
+  actorClarificationDownstreamOfActionClassification: 'YES'
+  trueMissingActorCriticalActionStillClarifies: 'YES'
+  explicitChineseActorHandlingStillWorks: 'YES'
+  systemStateOutcomesNotForcedToHumanActorOwnership: 'YES'
+  englishStructuredFieldFixturePasses: 'YES'
+  p1FocusedTestsPass: 'YES'
+  p1OnlyReplayRemovesOriginalFalseBlocker: 'YES'
+  noP2PlusPhaseExecutes: 'YES'
+  fullBenchmarkNotRerun: 'YES'
+  rawRequirementsRemainUnchanged: 'YES'
+recommendedNextStep: RESTART_CN_EQUIPMENT_RENTAL_GENERALIZATION_BENCHMARK_FROM_RAW_REQUIREMENTS
+finalVerdict: COMPLETE

@@ -1,0 +1,36 @@
+{
+  "replaySource": {
+    "diagnosisReport": "requirement-workflow/runs/cn-equipment-rental-generalization-v2/false-pass-chain-diagnosis/CN_EQUIPMENT_RENTAL_V2_FALSE_PASS_CHAIN_DIAGNOSIS_REPORT.md",
+    "diagnosisJson": "requirement-workflow/runs/cn-equipment-rental-generalization-v2/false-pass-chain-diagnosis/false-pass-chain-diagnosis.json",
+    "fullBenchmarkRerun": false
+  },
+  "replayMode": "READ_ONLY_DIAGNOSIS_REPLAY_THROUGH_NEW_CONTRACT",
+  "overall": "DETECTS_PREVIOUS_FALSE_PASS_CHAIN",
+  "detections": {
+    "moduleGaps": {
+      "status": "YES",
+      "newGate": "P2_REQUIRED_REQUIREMENT_UNMAPPED plus P5 requirement coverage denominator",
+      "diagnosisEvidence": "Maintenance lost: zero 维修/保养 mapping hits; TASK NOT_APPLICABLE; no normal maintenance module."
+    },
+    "productLanguageGap": {
+      "status": "YES",
+      "newGate": "P3 PRODUCT_LANGUAGE obligation plus P6 visible_language_mismatch(locale, visibleText)",
+      "diagnosisEvidence": "Raw final UI MUST be Chinese; runtime/P6 found English/generic visible text."
+    },
+    "requiredRoleContextGap": {
+      "status": "YES",
+      "newGate": "P2 role trace plus P6-REQUIRED-CONTEXTS current-run role landing denominator",
+      "diagnosisEvidence": "Collector tried OWNER, VET, ADMIN, but no enabled demo accounts existed for those role contexts."
+    },
+    "stalePetClinicCredentials": {
+      "status": "YES",
+      "newGate": "P8 generated_demo_accounts(delivery) with fail-closed no-account behavior",
+      "diagnosisEvidence": "P8 README/default smoke retained pet-clinic accounts owner1/vet1/reception1/admin1."
+    }
+  },
+  "limits": {
+    "customerRuntimeRevalidated": false,
+    "reason": "User explicitly requested no full equipment-rental benchmark rerun.",
+    "confidence": "HIGH for detector wiring; runtime outcome requires a future full benchmark."
+  }
+}

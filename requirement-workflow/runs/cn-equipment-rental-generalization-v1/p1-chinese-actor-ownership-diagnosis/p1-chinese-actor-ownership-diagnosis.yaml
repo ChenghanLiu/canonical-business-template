@@ -1,0 +1,318 @@
+---
+runId: cn-equipment-rental-generalization-v1
+mode: READ_ONLY
+benchmarkFailure:
+  finalWorkflowStatus: CLARIFICATION_REQUIRED
+  benchmarkOutcome: FRAMEWORK_GENERALIZATION_FAILURE
+  failureOwner: P1
+  failureClassification: CHINESE_LANGUAGE_GAP
+  p1Status: MANUAL_REVIEW_REQUIRED
+  finding: Which actor owns the referenced critical action?
+triggeringRequirement:
+  requirementId: UNR-001 / SRC-170
+  rawLine: 225
+  traceabilitySourceId: SRC-170
+  sourceSection: 核心业务模块
+  sourceSubsection: E. 维修与保养
+  exactChineseText: "- 负责人"
+  normalizedText: 负责人
+  criticalActionExtracted: 
+  actorExtracted: 
+  actorConfidence: 
+  clarificationReason: 'HeuristicModelClient._unresolved scans the entire raw text
+    for ambiguity terms and treats the keyword 负责人 as requiring human clarification:
+    Which actor owns the referenced critical action?'
+  triggerMechanism: WHOLE_TEXT_REGEX_KEYWORD_MATCH
+  regexEvidence: re.search(r"unclear|related staff|相关人员|负责人|处理人员|谁|待定|不确定", text,
+    re.I)
+triggeringRequirementContext:
+  sectionHeading: 核心业务模块
+  subsectionHeading: E. 维修与保养
+  activeRoleHeading: 
+  leadIn: 维修记录至少包含：
+  previousItems:
+  - "- 处理说明"
+  - "- 开始日期"
+  - "- 完成日期"
+  - "- 状态"
+  triggerItem: "- 负责人"
+  followingItems:
+  - 维修类型示例：
+  - "- 故障维修"
+  - "- 定期保养"
+  - "- 安全检查"
+  rawContextLines:
+  - line: 215
+    text: 维修记录至少包含：
+  - line: 216
+    text: ''
+  - line: 217
+    text: "- 记录编号"
+  - line: 218
+    text: "- 设备"
+  - line: 219
+    text: "- 类型"
+  - line: 220
+    text: "- 问题描述"
+  - line: 221
+    text: "- 处理说明"
+  - line: 222
+    text: "- 开始日期"
+  - line: 223
+    text: "- 完成日期"
+  - line: 224
+    text: "- 状态"
+  - line: 225
+    text: "- 负责人"
+  - line: 226
+    text: ''
+  - line: 227
+    text: 维修类型示例：
+  - line: 228
+    text: ''
+  - line: 229
+    text: "- 故障维修"
+  - line: 230
+    text: "- 定期保养"
+  - line: 231
+    text: "- 安全检查"
+  - line: 232
+    text: "- 清洁整备"
+  - line: 233
+    text: ''
+  - line: 234
+    text: 维修状态：
+  - line: 235
+    text: ''
+  - line: 236
+    text: "- 待处理"
+  - line: 237
+    text: "- 处理中"
+  - line: 238
+    text: "- 已完成"
+  - line: 239
+    text: ''
+  - line: 240
+    text: 当设备存在进行中的维修记录时，系统应合理展示：
+  actorOwnershipClassification: TRULY_UNSPECIFIED_FOR_PERSON_FIELD_BUT_NOT_AN_ACTION
+  actorExplicitInSentence: 'NO'
+  actorRecoverableFromSectionContext: 'NO'
+  humanContext: A competent reader understands this as a maintenance-record data field,
+    not a critical action needing an owning actor.
+rawToNormalizedTrace:
+- stage: RAW_CHINESE
+  value: E. 维修与保养 / 维修记录至少包含： / - 负责人
+- stage: CHUNK_SECTION
+  value: No persisted section chunk artifact exists; heuristic compile strips blank
+    lines and processes independent non-empty lines.
+- stage: NORMALIZED_REQUIREMENT
+  value: Traceability contains SRC-170 excerpt "- 负责人" with compact non-empty line
+    170; no capability requirement ID is created for this line.
+- stage: ACTION_EXTRACTION
+  value: No capability action is extracted because 负责人 does not contain verbs from
+    the hard-coded capability verb list.
+- stage: ACTOR_EXTRACTION
+  value: No actor is extracted for this line; the unresolved gate does not call first_role_for_text
+    for the trigger.
+- stage: CRITICAL_ACTION_CLASSIFICATION
+  value: No true critical-action classifier output exists; the wording "critical action"
+    is the generic unresolved question emitted by _unresolved().
+- stage: CLARIFICATION_DECISION
+  value: _unresolved() performs a whole-text regex search and emits UNR-001 because
+    the raw text contains 负责人.
+actorExtractionAnalysis:
+  rolesRecognized:
+  - ADMIN
+  - CUSTOMER
+  - OPERATOR
+  recognizedChineseRoleTerms:
+  - 管理员
+  - 后台
+  - 客户
+  - 用户
+  - 会员
+  - 运营
+  unrecognizedOrUnsupportedRoleTermsObserved:
+  - 经理 as MANAGER
+  - 系统 as SYSTEM
+  - 负责人 as data/person field
+  triggerActorExtracted: 
+  sameSentenceActorExplicit: 'NO'
+  actorConfidenceAvailable: false
+  notes: first_role_for_text only checks same-line keywords and otherwise falls back
+    to the first role, usually ADMIN. The unresolved trigger bypasses actor extraction
+    entirely.
+sectionContextAnalysis:
+  p1RecognizesChineseRoleScopedLeadIns: PARTIAL
+  examplesRecognized:
+  - 运营员工可以查看： -> OPERATOR
+  - 经理/管理员仪表盘至少展示： -> ADMIN
+  sectionActorCarryover: MISSING
+  evidence: Bullets under 客户可以 and 运营员工可以 are treated independently. For example -
+    提交租赁申请 under 客户可以 became ADMIN, and - 确认设备已归还 under 运营员工可以 became ADMIN.
+  triggerHasRoleSectionContext: false
+impliedSubjectAnalysis:
+  chineseImpliedSubjectInvolved: PARTIAL
+  assessment: Subject omission/list scoping is broadly present in the benchmark and
+    P1 loses it for bullets, but the actual blocking trigger is not an omitted-subject
+    action; it is a data field named 负责人.
+actionOutcomeAnalysis:
+  triggerClassification: DATA_REQUIREMENT
+  isHumanAction: 'NO'
+  couldBeSystemActionOrOutcome: NO_FOR_TRIGGER; YES_FOR_OTHER_NEARBY_LINES_SUCH_AS
+    订单可进入“已完成” AND 维修完成后可以恢复：
+  actionOutcomeGapInvolved: 'YES'
+  notes: P1 asks who owns a critical action even though the trigger is a maintenance-record
+    field. Nearby state/outcome lines are also captured as capabilities/workflows,
+    showing broader action/outcome confusion.
+systemActorAnalysis:
+  systemActorSupported: 'NO'
+  supportedSystemLikeActors: []
+  systemTermsObserved:
+  - 系统用于展示和管理：
+  - 系统需要展示：
+  - 系统应使用合理 demo 逻辑避免明显冲突。
+  - 系统应合理展示：
+  evidence: ROLE_PATTERNS and first_role_for_text do not include 系统/SYSTEM. System-owned
+    display lines fall back to ADMIN unless another actor keyword appears.
+  systemActorAssignmentGapInvolved: PARTIAL
+listStructureAnalysis:
+  chineseListStructureInvolved: 'YES'
+  punctuationInvolved:
+  - Chinese colon ：
+  - Markdown bullet -
+  flatteningBehavior: P1 compiles stripped non-empty lines independently, so lead-ins
+    such as 客户可以： and 运营员工可以： are not propagated to following bullets.
+  firstContextLossStage: CHUNK_SECTION / LINE_FLATTENING before capability actor extraction
+  triggerSpecific: The trigger itself is a bullet under a data-field lead-in, and
+    the unresolved regex ignores this list context.
+clarificationPolicyAnalysis:
+  assessment: CLARIFICATION_POLICY_CONTEXT_BLIND
+  triggerRule: Any occurrence of 负责人 anywhere in raw text emits HUMAN_REQUIRED unresolved
+    UNR-001.
+  tooStrictForStructuredChineseRequirements: 'YES'
+  blockingGate: gates.evaluate_semantic_gate converts unresolvedItems with HUMAN_REQUIRED
+    into MANUAL_REVIEW_REQUIRED.
+passingRequirementComparison:
+  passingRequirements:
+  - feature: same-line actor recognition
+    source: 运营员工可以查看：
+    p1Actor: OPERATOR
+    requirementId: CAP-FUNC-045
+    whyPassed: The actor keyword 运营 appears in the same normalized line.
+  - feature: same-line actor recognition
+    source: 经理/管理员仪表盘至少展示：
+    p1Actor: ADMIN
+    requirementId: CAP-FUNC-046
+    whyPassed: The same line contains 管理员; P1 lacks MANAGER but assigns ADMIN.
+  - feature: same-line actor recognition
+    source: "- 管理运营员工可见的公告"
+    p1Actor: OPERATOR
+    requirementId: CAP-FUNC-025
+    whyPassed: The line contains 运营, so first_role_for_text returns OPERATOR even
+      though the role is grammatically the object/qualifier.
+  - feature: same-line actor recognition
+    source: "- 系统公告管理"
+    p1Actor: ADMIN
+    requirementId: CAP-FUNC-029
+    whyPassed: The line contains 管理 and no role keyword; P1 falls back to first role
+      ADMIN.
+  - feature: same-line actor recognition
+    source: "- 审核客户租赁申请"
+    p1Actor: CUSTOMER
+    requirementId: CAP-FUNC-015
+    whyPassed: The line contains 客户, so first_role_for_text returns CUSTOMER, even
+      though 客户 is the object, not the acting subject.
+  matrix:
+  - feature: subject explicitly present
+    passingRequirements: Sometimes same-line role keyword exists, though sometimes
+      as object/qualifier
+    failingRequirement: No subject; data field only
+  - feature: actor in same sentence
+    passingRequirements: Required for non-default actor detection
+    failingRequirement: 'No'
+  - feature: actor inherited from heading
+    passingRequirements: Not preserved for bullets
+    failingRequirement: No role heading; data-field lead-in only
+  - feature: imperative/bullet
+    passingRequirements: Bullets are processed independently
+    failingRequirement: Bullet processed only by whole-text unresolved keyword regex
+  - feature: state/outcome wording
+    passingRequirements: Some state lines incorrectly become capabilities/workflows
+    failingRequirement: Data field, not outcome
+  - feature: Chinese punctuation
+    passingRequirements: Chinese colon lead-ins are kept as separate lines, not context
+    failingRequirement: Lead-in 维修记录至少包含： not used to classify field list
+  - feature: critical action class
+    passingRequirements: Verb-list match creates capability
+    failingRequirement: No action class; generic clarification wording only
+humanAmbiguityAssessment:
+  classification: HUMAN_CLEAR
+  explanation: A competent reader would not ask which actor owns “负责人” in this context.
+    It is a required field on a maintenance record, meaning responsible person/assignee.
+languageSpecificityAssessment:
+  classification: LANGUAGE_AND_STRUCTURE_INTERACTION
+  failureIsChineseSpecific: PARTIAL
+  englishComparison: An English field list item such as “- responsible person” might
+    also be over-flagged if the keyword list matched it, but the observed failure
+    depends on Chinese keyword 负责人 plus list-context blindness.
+primaryRootCause: ACTION_OUTCOME_CLASSIFICATION_GAP
+secondaryRootCauses:
+- CLARIFICATION_POLICY_CONTEXT_GAP
+- CHINESE_LIST_PARSING_GAP
+- SECTION_CONTEXT_CARRYOVER_GAP
+- SYSTEM_ACTOR_ASSIGNMENT_GAP
+architecturalOwner: P1_ACTION_CLASSIFIER
+genericFixPossible: 'YES'
+recommendedNextAction: C
+recommendedScope: HARDEN_P1_ACTION_VS_OUTCOME_CLASSIFICATION by distinguishing data-field/list
+  items and state/outcome requirements from actor-owned critical actions before creating
+  blocking unresolvedItems. Keep the fix generic and avoid equipment-rental-specific
+  terms.
+recommendedRestartPoint: Fresh benchmark restart from raw requirements after any future
+  P1 hardening.
+confidence: HIGH
+frameworkChanges: 0
+rawRequirementChanges: 0
+customerFunctionalSourceChanges: 0
+benchmarkReruns: 0
+hardDiagnosticGateAnswers:
+  1_exactChineseSentence: "- 负责人"
+  2_sectionSubsection: 核心业务模块 / E. 维修与保养 / 维修记录至少包含：
+  3_criticalActionExtracted: None; P1 emitted generic critical-action wording from
+    unresolved regex.
+  4_actorExtracted: None for the trigger.
+  5_actorExplicitInExactSentence: No.
+  6_actorExplicitInSurroundingSectionContext: No role actor; context identifies a
+    maintenance-record field list.
+  7_p1PreserveSectionActorIntoBullet: No; section actor carryover is missing generally.
+  8_chineseSubjectOmissionInvolved: Partial; present in benchmark, but trigger is
+    a data field.
+  9_extractedPhraseActuallyHumanAction: No.
+  10_systemActionOrBusinessOutcome: For trigger, it is a data requirement; nearby
+    lines include system/state outcomes.
+  11_humanActorRequiredForAutomaticTransition: Not for this trigger; broader artifacts
+    show outcome/action confusion.
+  12_systemSupportedAsActor: No.
+  13_chinesePunctuationListStructureCauseContextLoss: Yes.
+  14_exactStageActorContextLost: Line flattening/whole-text unresolved scan before
+    structured data-field classification.
+  15_similarChineseRequirementsPassed: 运营员工可以查看：, 经理/管理员仪表盘至少展示：, 管理运营员工可见的公告, 系统公告管理,
+    审核客户租赁申请.
+  16_distinguishingFeature: Passing lines contain same-line role/verb keywords or
+    fall back to ADMIN; failing line contains ambiguity keyword 负责人 inside a data-field
+    list and no action verb.
+  17_humanNeedClarification: No.
+  18_chineseSpecificOrGeneric: Partial Chinese-specific; primarily Chinese keyword
+    plus generic scoped-list/context problem.
+  19_p1ComponentOwnsDefect: P1_ACTION_CLASSIFIER / _unresolved clarification policy.
+  20_smallestGenericFix: Classify field-list/data requirements and action/outcome
+    types before missing-actor clarification; do not treat 负责人 in a data schema list
+    as an actor-owned critical action.
+sourceEvidence:
+  compilerModelsPy: requirement-workflow/compiler/models.py lines 234-238 for _unresolved
+    trigger; lines 151-175 for per-line capability extraction; lines 263-273 for same-line
+    actor matching.
+  rawInput: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v1/input/cn-equipment-rental-generalization-v1-raw-requirements.md"
+  p1Artifact: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v1/p1/customer-requirements.yaml"
+  clarificationQuestions: requirement-workflow/runs/cn-equipment-rental-generalization-v1/p1/clarification-questions.md

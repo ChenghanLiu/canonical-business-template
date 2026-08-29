@@ -1,0 +1,1144 @@
+runId: "cn-equipment-rental-generalization-v3"
+mode: FRAMEWORK_HARDENING
+hardeningType: BOUNDED_P2_AND_TRACEABILITY_ACCOUNTING
+authoritativeDiagnosis: "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/cn-equipment-rental-generalization-v3/p2-required-mapping-gap-diagnosis"
+p1RequirementCounts:
+  total: 367
+  required: 319
+  requiredPassed: 319
+  requiredFailed: 0
+  optional: 0
+  informational: 48
+p2OriginalMappingCounts:
+  required: 319
+  directlyMapped: 150
+  unmapped: 169
+implementedStates:
+  - DIRECTLY_MAPPED
+  - ACCOUNTED_BY_PARENT_MAPPING
+  - CROSS_CUTTING_PASSTHROUGH
+  - UNMAPPED
+  - BLOCKED
+  - NOT_APPLICABLE
+safetyProperties:
+  requiredAtomicRequirementsDeleted: 0
+  requiredAtomicRequirementsDowngradedToOptional: 0
+  unsafeAmbiguousParentAssignmentAllowed: false
+  requiredUnmappedCanCoexistWithCleanP2Pass: false
+  requiredBlockedCanCoexistWithCleanP2Pass: false
+  productLanguageRequiresFakeCapabilityMapping: false
+  nonProductionPolicyRequiresFakeCapabilityMapping: false
+  childIdsPreservedIntoP3: true
+v3Replay:
+  originalUnmapped: 169
+  directlyMapped: 43
+  accountedByParent: 66
+  crossCuttingPassthrough: 1
+  blocked: 0
+  unmapped: 59
+  notApplicable: 0
+  all169RequirementIdsPreserved: true
+  overallRequiredStateCounts:
+    DIRECTLY_MAPPED: 184
+    UNMAPPED: 59
+    CROSS_CUTTING_PASSTHROUGH: 10
+    ACCOUNTED_BY_PARENT_MAPPING: 66
+  p2WouldPass: false
+  traceSummary:
+    total: 367
+    required: 319
+    requiredPassed: 260
+    requiredFailed: 59
+    optional: 0
+    informational: 48
+    directlyMapped: 184
+    accountedByParent: 66
+    crossCuttingPassthrough: 10
+    notApplicable: 0
+    blocked: 0
+    unmapped: 59
+    accountedTotal: 260
+    unaccountedTotal: 59
+replayQualityAudit:
+  accountedByParentSample:
+    -
+      requirementId: "REQ-UNIT-0096-81942C29"
+      sourceLine: 96
+      sourceText: "- 设备编号"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: ACCOUNTED_BY_PARENT_MAPPING
+      reason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      sourceSectionRequirementId: "REQ-UNIT-0092-97503062"
+      rootRequirementId: "REQ-UNIT-0092-97503062"
+      semanticScope: ATOMIC_DETAIL
+      phase: P2
+      accountingState: ACCOUNTED_BY_PARENT_MAPPING
+      accountingReason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      parentRequirementId: "REQ-UNIT-0092-97503062"
+      mappingId: null
+      evidence:
+        -
+          artifact: "requirement-traceability.yaml"
+          relationship: SOURCE_HIERARCHY_PARENT
+          parentRequirementId: "REQ-UNIT-0092-97503062"
+    -
+      requirementId: "REQ-UNIT-0097-4A105658"
+      sourceLine: 97
+      sourceText: "- 设备名称"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: ACCOUNTED_BY_PARENT_MAPPING
+      reason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      sourceSectionRequirementId: "REQ-UNIT-0092-97503062"
+      rootRequirementId: "REQ-UNIT-0092-97503062"
+      semanticScope: ATOMIC_DETAIL
+      phase: P2
+      accountingState: ACCOUNTED_BY_PARENT_MAPPING
+      accountingReason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      parentRequirementId: "REQ-UNIT-0092-97503062"
+      mappingId: null
+      evidence:
+        -
+          artifact: "requirement-traceability.yaml"
+          relationship: SOURCE_HIERARCHY_PARENT
+          parentRequirementId: "REQ-UNIT-0092-97503062"
+    -
+      requirementId: "REQ-UNIT-0098-B28EE7AC"
+      sourceLine: 98
+      sourceText: "- 设备类别"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: ACCOUNTED_BY_PARENT_MAPPING
+      reason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      sourceSectionRequirementId: "REQ-UNIT-0092-97503062"
+      rootRequirementId: "REQ-UNIT-0092-97503062"
+      semanticScope: ATOMIC_DETAIL
+      phase: P2
+      accountingState: ACCOUNTED_BY_PARENT_MAPPING
+      accountingReason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      parentRequirementId: "REQ-UNIT-0092-97503062"
+      mappingId: null
+      evidence:
+        -
+          artifact: "requirement-traceability.yaml"
+          relationship: SOURCE_HIERARCHY_PARENT
+          parentRequirementId: "REQ-UNIT-0092-97503062"
+    -
+      requirementId: "REQ-UNIT-0099-8F4BCF3B"
+      sourceLine: 99
+      sourceText: "- 品牌"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: ACCOUNTED_BY_PARENT_MAPPING
+      reason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      sourceSectionRequirementId: "REQ-UNIT-0092-97503062"
+      rootRequirementId: "REQ-UNIT-0092-97503062"
+      semanticScope: ATOMIC_DETAIL
+      phase: P2
+      accountingState: ACCOUNTED_BY_PARENT_MAPPING
+      accountingReason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      parentRequirementId: "REQ-UNIT-0092-97503062"
+      mappingId: null
+      evidence:
+        -
+          artifact: "requirement-traceability.yaml"
+          relationship: SOURCE_HIERARCHY_PARENT
+          parentRequirementId: "REQ-UNIT-0092-97503062"
+    -
+      requirementId: "REQ-UNIT-0100-E4A16ADB"
+      sourceLine: 100
+      sourceText: "- 型号"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: ACCOUNTED_BY_PARENT_MAPPING
+      reason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      sourceSectionRequirementId: "REQ-UNIT-0092-97503062"
+      rootRequirementId: "REQ-UNIT-0092-97503062"
+      semanticScope: ATOMIC_DETAIL
+      phase: P2
+      accountingState: ACCOUNTED_BY_PARENT_MAPPING
+      accountingReason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      parentRequirementId: "REQ-UNIT-0092-97503062"
+      mappingId: null
+      evidence:
+        -
+          artifact: "requirement-traceability.yaml"
+          relationship: SOURCE_HIERARCHY_PARENT
+          parentRequirementId: "REQ-UNIT-0092-97503062"
+    -
+      requirementId: "REQ-UNIT-0101-E946FCF7"
+      sourceLine: 101
+      sourceText: "- 简短描述"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: ACCOUNTED_BY_PARENT_MAPPING
+      reason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      sourceSectionRequirementId: "REQ-UNIT-0092-97503062"
+      rootRequirementId: "REQ-UNIT-0092-97503062"
+      semanticScope: ATOMIC_DETAIL
+      phase: P2
+      accountingState: ACCOUNTED_BY_PARENT_MAPPING
+      accountingReason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      parentRequirementId: "REQ-UNIT-0092-97503062"
+      mappingId: null
+      evidence:
+        -
+          artifact: "requirement-traceability.yaml"
+          relationship: SOURCE_HIERARCHY_PARENT
+          parentRequirementId: "REQ-UNIT-0092-97503062"
+    -
+      requirementId: "REQ-UNIT-0102-C479886D"
+      sourceLine: 102
+      sourceText: "- 日租参考价"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: ACCOUNTED_BY_PARENT_MAPPING
+      reason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      sourceSectionRequirementId: "REQ-UNIT-0092-97503062"
+      rootRequirementId: "REQ-UNIT-0092-97503062"
+      semanticScope: ATOMIC_DETAIL
+      phase: P2
+      accountingState: ACCOUNTED_BY_PARENT_MAPPING
+      accountingReason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      parentRequirementId: "REQ-UNIT-0092-97503062"
+      mappingId: null
+      evidence:
+        -
+          artifact: "requirement-traceability.yaml"
+          relationship: SOURCE_HIERARCHY_PARENT
+          parentRequirementId: "REQ-UNIT-0092-97503062"
+    -
+      requirementId: "REQ-UNIT-0104-D6CE9A98"
+      sourceLine: 104
+      sourceText: "- 所在位置"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: ACCOUNTED_BY_PARENT_MAPPING
+      reason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      sourceSectionRequirementId: "REQ-UNIT-0092-97503062"
+      rootRequirementId: "REQ-UNIT-0092-97503062"
+      semanticScope: ATOMIC_DETAIL
+      phase: P2
+      accountingState: ACCOUNTED_BY_PARENT_MAPPING
+      accountingReason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      parentRequirementId: "REQ-UNIT-0092-97503062"
+      mappingId: null
+      evidence:
+        -
+          artifact: "requirement-traceability.yaml"
+          relationship: SOURCE_HIERARCHY_PARENT
+          parentRequirementId: "REQ-UNIT-0092-97503062"
+    -
+      requirementId: "REQ-UNIT-0106-F6ECE540"
+      sourceLine: 106
+      sourceText: "- 最近保养日期"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: ACCOUNTED_BY_PARENT_MAPPING
+      reason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      sourceSectionRequirementId: "REQ-UNIT-0092-97503062"
+      rootRequirementId: "REQ-UNIT-0092-97503062"
+      semanticScope: ATOMIC_DETAIL
+      phase: P2
+      accountingState: ACCOUNTED_BY_PARENT_MAPPING
+      accountingReason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      parentRequirementId: "REQ-UNIT-0092-97503062"
+      mappingId: null
+      evidence:
+        -
+          artifact: "requirement-traceability.yaml"
+          relationship: SOURCE_HIERARCHY_PARENT
+          parentRequirementId: "REQ-UNIT-0092-97503062"
+    -
+      requirementId: "REQ-UNIT-0107-BBDE47C0"
+      sourceLine: 107
+      sourceText: "- 下次建议保养日期"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: ACCOUNTED_BY_PARENT_MAPPING
+      reason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      sourceSectionRequirementId: "REQ-UNIT-0092-97503062"
+      rootRequirementId: "REQ-UNIT-0092-97503062"
+      semanticScope: ATOMIC_DETAIL
+      phase: P2
+      accountingState: ACCOUNTED_BY_PARENT_MAPPING
+      accountingReason: "Atomic requirement accounted by source hierarchy under mapped parent REQ-UNIT-0092-97503062; child ID remains downstream-visible."
+      parentRequirementId: "REQ-UNIT-0092-97503062"
+      mappingId: null
+      evidence:
+        -
+          artifact: "requirement-traceability.yaml"
+          relationship: SOURCE_HIERARCHY_PARENT
+          parentRequirementId: "REQ-UNIT-0092-97503062"
+  directlyMappedSample:
+    -
+      requirementId: "REQ-UNIT-0010-7EA15EE4"
+      sourceLine: 10
+      sourceText: 为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的
+      requirementType: MODULE
+      criticality: REQUIRED
+      state: DIRECTLY_MAPPED
+      reason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      sourceSectionRequirementId: null
+      rootRequirementId: null
+      semanticScope: MODULE
+      phase: P2
+      accountingState: DIRECTLY_MAPPED
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      mappingId: "MAP-REQ-FUNC-001"
+      canonicalModule: CATALOG
+      implementationOwner: CATALOG
+      evidence:
+        -
+          artifact: "canonical-mapping.yaml"
+          requirementId: "REQ-FUNC-001"
+          mappingId: "MAP-REQ-FUNC-001"
+    -
+      requirementId: "REQ-UNIT-0040-4F5021F4"
+      sourceLine: 40
+      sourceText: "- 查看设备详情"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: DIRECTLY_MAPPED
+      reason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      sourceSectionRequirementId: "REQ-UNIT-0035-15726A0F"
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      semanticScope: GENERAL
+      phase: P2
+      accountingState: DIRECTLY_MAPPED
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      mappingId: "MAP-REQ-FUNC-002"
+      canonicalModule: CATALOG
+      implementationOwner: CATALOG
+      evidence:
+        -
+          artifact: "canonical-mapping.yaml"
+          requirementId: "REQ-FUNC-002"
+          mappingId: "MAP-REQ-FUNC-002"
+    -
+      requirementId: "REQ-UNIT-0042-E119FCD9"
+      sourceLine: 42
+      sourceText: "- 提交租赁申请"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: DIRECTLY_MAPPED
+      reason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      sourceSectionRequirementId: "REQ-UNIT-0035-15726A0F"
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      semanticScope: GENERAL
+      phase: P2
+      accountingState: DIRECTLY_MAPPED
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      mappingId: "MAP-REQ-FUNC-038"
+      canonicalModule: CATALOG
+      implementationOwner: CATALOG
+      evidence:
+        -
+          artifact: "canonical-mapping.yaml"
+          requirementId: "REQ-FUNC-038"
+          mappingId: "MAP-REQ-FUNC-038"
+    -
+      requirementId: "REQ-UNIT-0043-E8ACA830"
+      sourceLine: 43
+      sourceText: "- 查看自己的租赁订单"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: DIRECTLY_MAPPED
+      reason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      sourceSectionRequirementId: "REQ-UNIT-0035-15726A0F"
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      semanticScope: GENERAL
+      phase: P2
+      accountingState: DIRECTLY_MAPPED
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      mappingId: "MAP-REQ-FUNC-005"
+      canonicalModule: ORDER
+      implementationOwner: ORDER
+      evidence:
+        -
+          artifact: "canonical-mapping.yaml"
+          requirementId: "REQ-FUNC-005"
+          mappingId: "MAP-REQ-FUNC-005"
+    -
+      requirementId: "REQ-UNIT-0044-B1C11F84"
+      sourceLine: 44
+      sourceText: "- 查看预计归还日期"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: DIRECTLY_MAPPED
+      reason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      sourceSectionRequirementId: "REQ-UNIT-0035-15726A0F"
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      semanticScope: GENERAL
+      phase: P2
+      accountingState: DIRECTLY_MAPPED
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      mappingId: "MAP-REQ-FUNC-006"
+      canonicalModule: CATALOG
+      implementationOwner: CATALOG
+      evidence:
+        -
+          artifact: "canonical-mapping.yaml"
+          requirementId: "REQ-FUNC-006"
+          mappingId: "MAP-REQ-FUNC-006"
+    -
+      requirementId: "REQ-UNIT-0045-C0DDEEE0"
+      sourceLine: 45
+      sourceText: "- 提交归还申请"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: DIRECTLY_MAPPED
+      reason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      sourceSectionRequirementId: "REQ-UNIT-0035-15726A0F"
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      semanticScope: GENERAL
+      phase: P2
+      accountingState: DIRECTLY_MAPPED
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      mappingId: "MAP-REQ-FUNC-007"
+      canonicalModule: CATALOG
+      implementationOwner: CATALOG
+      evidence:
+        -
+          artifact: "canonical-mapping.yaml"
+          requirementId: "REQ-FUNC-007"
+          mappingId: "MAP-REQ-FUNC-007"
+    -
+      requirementId: "REQ-UNIT-0047-BF59CCA5"
+      sourceLine: 47
+      sourceText: "- 查看个人资料"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: DIRECTLY_MAPPED
+      reason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      sourceSectionRequirementId: "REQ-UNIT-0035-15726A0F"
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      semanticScope: GENERAL
+      phase: P2
+      accountingState: DIRECTLY_MAPPED
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      mappingId: "MAP-REQ-FUNC-009"
+      canonicalModule: CATALOG
+      implementationOwner: CATALOG
+      evidence:
+        -
+          artifact: "canonical-mapping.yaml"
+          requirementId: "REQ-FUNC-009"
+          mappingId: "MAP-REQ-FUNC-009"
+    -
+      requirementId: "REQ-UNIT-0048-440E7E1F"
+      sourceLine: 48
+      sourceText: "- 查看通知"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: DIRECTLY_MAPPED
+      reason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      sourceSectionRequirementId: "REQ-UNIT-0035-15726A0F"
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      semanticScope: GENERAL
+      phase: P2
+      accountingState: DIRECTLY_MAPPED
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      mappingId: "MAP-REQ-FUNC-010"
+      canonicalModule: NOTIFICATION_IN_APP
+      implementationOwner: NOTIFICATION_IN_APP
+      evidence:
+        -
+          artifact: "canonical-mapping.yaml"
+          requirementId: "REQ-FUNC-010"
+          mappingId: "MAP-REQ-FUNC-010"
+    -
+      requirementId: "REQ-UNIT-0054-CBAE2427"
+      sourceLine: 54
+      sourceText: "- 查看全部设备"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: DIRECTLY_MAPPED
+      reason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      sourceSectionRequirementId: "REQ-UNIT-0050-EDA418A3"
+      rootRequirementId: "REQ-UNIT-0050-EDA418A3"
+      semanticScope: GENERAL
+      phase: P2
+      accountingState: DIRECTLY_MAPPED
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      mappingId: "MAP-REQ-FUNC-011"
+      canonicalModule: CATALOG
+      implementationOwner: CATALOG
+      evidence:
+        -
+          artifact: "canonical-mapping.yaml"
+          requirementId: "REQ-FUNC-011"
+          mappingId: "MAP-REQ-FUNC-011"
+    -
+      requirementId: "REQ-UNIT-0055-449A56EB"
+      sourceLine: 55
+      sourceText: "- 创建设备"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: DIRECTLY_MAPPED
+      reason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      sourceSectionRequirementId: "REQ-UNIT-0050-EDA418A3"
+      rootRequirementId: "REQ-UNIT-0050-EDA418A3"
+      semanticScope: GENERAL
+      phase: P2
+      accountingState: DIRECTLY_MAPPED
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      mappingId: "MAP-REQ-FUNC-012"
+      canonicalModule: CATALOG
+      implementationOwner: CATALOG
+      evidence:
+        -
+          artifact: "canonical-mapping.yaml"
+          requirementId: "REQ-FUNC-012"
+          mappingId: "MAP-REQ-FUNC-012"
+  crossCuttingPassthroughAll:
+    -
+      requirementId: "REQ-UNIT-0321-DBB2FB32"
+      sourceLine: 321
+      sourceText: "- responsive layouts"
+      requirementType: OTHER
+      criticality: REQUIRED
+      state: CROSS_CUTTING_PASSTHROUGH
+      reason: Requirement carried as product/runtime policy metadata without fake capability mapping.
+      sourceSectionRequirementId: "REQ-UNIT-0307-25D01662"
+      rootRequirementId: "REQ-UNIT-0307-25D01662"
+      semanticScope: ATOMIC_DETAIL
+      phase: P2
+      accountingState: CROSS_CUTTING_PASSTHROUGH
+      accountingReason: Requirement carried as product/runtime policy metadata without fake capability mapping.
+      passthroughType: OTHER
+      evidence:
+        -
+          artifact: "customer-requirements.yaml"
+          passthroughType: OTHER
+  remainingHighLevelUnmappedOrBlocked:
+  qualityConclusion: "Defensible: accounted rows have parentRequirementId/evidence; passthrough row is cross-cutting; remaining high-level unmapped rows keep P2 failing closed."
+v3CoreRequirementReplay:
+  -
+    requirement: Equipment
+    states:
+      DIRECTLY_MAPPED: 27
+      UNMAPPED: 10
+      ACCOUNTED_BY_PARENT_MAPPING: 12
+      NOT_APPLICABLE: 2
+    sample:
+      -
+        requirementId: "REQ-UNIT-0004-23B63A77"
+        sourceText: 工程设备租赁与运维管理系统
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0010-7EA15EE4"
+        sourceText: 为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0011-676DCA27"
+        sourceText: 设备租赁管理系统。
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0015-D4B6C0C4"
+        sourceText: "- 工程设备库存"
+        state: UNMAPPED
+      -
+        requirementId: "REQ-UNIT-0016-4E599616"
+        sourceText: "- 设备状态"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0019-BCCC4381"
+        sourceText: "- 设备归还"
+        state: UNMAPPED
+      -
+        requirementId: "REQ-UNIT-0020-ED03066D"
+        sourceText: "- 设备维修与保养"
+        state: UNMAPPED
+      -
+        requirementId: "REQ-UNIT-0039-FF4FBED8"
+        sourceText: "- 浏览可租设备"
+        state: UNMAPPED
+  -
+    requirement: Rental Application
+    states:
+      UNMAPPED: 1
+      DIRECTLY_MAPPED: 4
+      NOT_APPLICABLE: 2
+      ACCOUNTED_BY_PARENT_MAPPING: 1
+    sample:
+      -
+        requirementId: "REQ-UNIT-0017-85B6CF0B"
+        sourceText: "- 客户租赁申请"
+        state: UNMAPPED
+      -
+        requirementId: "REQ-UNIT-0042-E119FCD9"
+        sourceText: "- 提交租赁申请"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0058-2F176A8D"
+        sourceText: "- 审核客户租赁申请"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0128-063B8216"
+        sourceText: B. 租赁申请
+        state: NOT_APPLICABLE
+      -
+        requirementId: "REQ-UNIT-0139-724CDD35"
+        sourceText: "- 提交租赁申请"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0301-FC57FC94"
+        sourceText: "- 租赁申请已批准"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0353-85AF1566"
+        sourceText: "- 租赁申请"
+        state: ACCOUNTED_BY_PARENT_MAPPING
+      -
+        requirementId: "REQ-UNIT-0376-626B06FD"
+        sourceText: 租赁申请
+        state: NOT_APPLICABLE
+  -
+    requirement: Rental Order
+    states:
+      UNMAPPED: 1
+      DIRECTLY_MAPPED: 5
+      NOT_APPLICABLE: 2
+      ACCOUNTED_BY_PARENT_MAPPING: 2
+    sample:
+      -
+        requirementId: "REQ-UNIT-0018-1B86D98F"
+        sourceText: "- 租赁订单"
+        state: UNMAPPED
+      -
+        requirementId: "REQ-UNIT-0043-E8ACA830"
+        sourceText: "- 查看自己的租赁订单"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0059-4E82B62C"
+        sourceText: "- 创建/更新租赁订单"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0072-370D4C9C"
+        sourceText: "- 查看租赁订单统计"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0162-13F4A2F5"
+        sourceText: C. 租赁订单
+        state: NOT_APPLICABLE
+      -
+        requirementId: "REQ-UNIT-0165-27387EC0"
+        sourceText: 批准后的申请可以形成租赁订单。
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0197-6C984D5E"
+        sourceText: 客户可以从自己的租赁订单发起归还申请。
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0283-294957BC"
+        sourceText: "- 最近租赁订单"
+        state: ACCOUNTED_BY_PARENT_MAPPING
+  -
+    requirement: Return Workflow
+    states:
+      UNMAPPED: 2
+      DIRECTLY_MAPPED: 10
+      ACCOUNTED_BY_PARENT_MAPPING: 2
+    sample:
+      -
+        requirementId: "REQ-UNIT-0019-BCCC4381"
+        sourceText: "- 设备归还"
+        state: UNMAPPED
+      -
+        requirementId: "REQ-UNIT-0044-B1C11F84"
+        sourceText: "- 查看预计归还日期"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0045-C0DDEEE0"
+        sourceText: "- 提交归还申请"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0060-92F4C089"
+        sourceText: "- 处理归还"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0173-8C2C5955"
+        sourceText: "- 应归还日期"
+        state: ACCOUNTED_BY_PARENT_MAPPING
+      -
+        requirementId: "REQ-UNIT-0174-BBAB3E90"
+        sourceText: "- 实际归还日期"
+        state: ACCOUNTED_BY_PARENT_MAPPING
+      -
+        requirementId: "REQ-UNIT-0184-EB34470B"
+        sourceText: "- 待归还确认"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0194-ABE9818D"
+        sourceText: D. 归还流程
+        state: DIRECTLY_MAPPED
+  -
+    requirement: Maintenance
+    states:
+      UNMAPPED: 2
+      DIRECTLY_MAPPED: 14
+      ACCOUNTED_BY_PARENT_MAPPING: 4
+      NOT_APPLICABLE: 3
+    sample:
+      -
+        requirementId: "REQ-UNIT-0020-ED03066D"
+        sourceText: "- 设备维修与保养"
+        state: UNMAPPED
+      -
+        requirementId: "REQ-UNIT-0062-BD491163"
+        sourceText: "- 查看维修记录"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0063-2DAAC9EE"
+        sourceText: "- 创建维修记录"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0074-67F5A15A"
+        sourceText: "- 查看维修中的设备"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0114-6BA767C8"
+        sourceText: "- 维修中"
+        state: ACCOUNTED_BY_PARENT_MAPPING
+      -
+        requirementId: "REQ-UNIT-0204-BFE05449"
+        sourceText: "- 决定设备回到“可租”还是进入“维修中”"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0212-034FACF8"
+        sourceText: E. 维修与保养
+        state: NOT_APPLICABLE
+      -
+        requirementId: "REQ-UNIT-0215-313FA751"
+        sourceText: 维修记录至少包含：
+        state: DIRECTLY_MAPPED
+  -
+    requirement: Customer
+    states:
+      DIRECTLY_MAPPED: 8
+      UNMAPPED: 3
+      NOT_APPLICABLE: 2
+      ACCOUNTED_BY_PARENT_MAPPING: 3
+    sample:
+      -
+        requirementId: "REQ-UNIT-0010-7EA15EE4"
+        sourceText: 为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0017-85B6CF0B"
+        sourceText: "- 客户租赁申请"
+        state: UNMAPPED
+      -
+        requirementId: "REQ-UNIT-0021-2690672C"
+        sourceText: "- 客户资料"
+        state: UNMAPPED
+      -
+        requirementId: "REQ-UNIT-0035-15726A0F"
+        sourceText: 1. 客户
+        state: NOT_APPLICABLE
+      -
+        requirementId: "REQ-UNIT-0058-2F176A8D"
+        sourceText: "- 审核客户租赁申请"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0061-5DD2F164"
+        sourceText: "- 查看客户"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0131-62C75C44"
+        sourceText: 客户可以：
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0144-398CCC18"
+        sourceText: "- 客户"
+        state: ACCOUNTED_BY_PARENT_MAPPING
+  -
+    requirement: Dashboard
+    states:
+      UNMAPPED: 1
+      ACCOUNTED_BY_PARENT_MAPPING: 1
+    sample:
+      -
+        requirementId: "REQ-UNIT-0022-E0817308"
+        sourceText: "- 运营概览"
+        state: UNMAPPED
+      -
+        requirementId: "REQ-UNIT-0351-2A87E021"
+        sourceText: "- 运营概览"
+        state: ACCOUNTED_BY_PARENT_MAPPING
+  -
+    requirement: Notification/Announcement
+    states:
+      UNMAPPED: 1
+      DIRECTLY_MAPPED: 2
+      NOT_APPLICABLE: 2
+      ACCOUNTED_BY_PARENT_MAPPING: 1
+    sample:
+      -
+        requirementId: "REQ-UNIT-0023-57C30758"
+        sourceText: "- 通知与公告"
+        state: UNMAPPED
+      -
+        requirementId: "REQ-UNIT-0048-440E7E1F"
+        sourceText: "- 查看通知"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0290-D62B789C"
+        sourceText: H. 通知与公告
+        state: NOT_APPLICABLE
+      -
+        requirementId: "REQ-UNIT-0296-09AB3539"
+        sourceText: "- 客户通知列表"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0299-BC906873"
+        sourceText: 示例通知：
+        state: NOT_APPLICABLE
+      -
+        requirementId: "REQ-UNIT-0346-C2BD64F9"
+        sourceText: "- 通知"
+        state: ACCOUNTED_BY_PARENT_MAPPING
+  -
+    requirement: "Role-Based Navigation"
+    states:
+      ACCOUNTED_BY_PARENT_MAPPING: 1
+    sample:
+      -
+        requirementId: "REQ-UNIT-0343-6662CD1E"
+        sourceText: "- 首页"
+        state: ACCOUNTED_BY_PARENT_MAPPING
+  -
+    requirement: Roles
+    states:
+      DIRECTLY_MAPPED: 4
+    sample:
+      -
+        requirementId: "REQ-UNIT-0030-25AF831C"
+        sourceText: 用户角色
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0033-BC1834D9"
+        sourceText: 至少支持以下角色：
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0083-D4C59431"
+        sourceText: "- 角色管理"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0363-CF42AC9E"
+        sourceText: "- 角色管理"
+        state: DIRECTLY_MAPPED
+  -
+    requirement: Product Language
+    states:
+      CROSS_CUTTING_PASSTHROUGH: 1
+      DIRECTLY_MAPPED: 1
+      UNMAPPED: 1
+    sample:
+      -
+        requirementId: "REQ-UNIT-0310-3E3F8BCF"
+        sourceText: The final customer UI MUST be Chinese.
+        state: CROSS_CUTTING_PASSTHROUGH
+      -
+        requirementId: "REQ-UNIT-0405-2AC4AC7B"
+        sourceText: Generate useful Chinese demo data.
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0407-C5BF0828"
+        sourceText: Use realistic Chinese names and business content.
+        state: UNMAPPED
+  -
+    requirement: "Non-Production Policy"
+    states:
+      CROSS_CUTTING_PASSTHROUGH: 4
+      DIRECTLY_MAPPED: 3
+    sample:
+      -
+        requirementId: "REQ-UNIT-0027-29C33DD6"
+        sourceText: 所有支付、押金、费用结算相关功能使用 demo/showcase 逻辑。
+        state: CROSS_CUTTING_PASSTHROUGH
+      -
+        requirementId: "REQ-UNIT-0159-4381BBEB"
+        sourceText: 但系统应使用合理 demo 逻辑避免明显冲突。
+        state: CROSS_CUTTING_PASSTHROUGH
+      -
+        requirementId: "REQ-UNIT-0189-F0E1F7FD"
+        sourceText: 费用与押金均为 demo 展示逻辑。
+        state: CROSS_CUTTING_PASSTHROUGH
+      -
+        requirementId: "REQ-UNIT-0331-D3EBCD0A"
+        sourceText: "- stock/demo generated synthetic imagery"
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0405-2AC4AC7B"
+        sourceText: Generate useful Chinese demo data.
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0419-3FBBD804"
+        sourceText: Ensure demo data exercises multiple states.
+        state: DIRECTLY_MAPPED
+      -
+        requirementId: "REQ-UNIT-0437-4655688A"
+        sourceText: This is a demonstration system.
+        state: CROSS_CUTTING_PASSTHROUGH
+p3ChildTracePreservation:
+  executedHelperOnly: true
+  phaseCliExecuted: false
+  accountedReplayIds: 110
+  obligationCount: 260
+  allAccountedReplayIdsInObligations: true
+  sampleObligations:
+    -
+      obligationId: "OBL-REQ-UNIT-0010-7EA15EE4"
+      requirementId: "REQ-UNIT-0010-7EA15EE4"
+      requirementType: MODULE
+      criticality: REQUIRED
+      accountingState: DIRECTLY_MAPPED
+      parentRequirementId: null
+      rootRequirementId: null
+      mappingId: "MAP-REQ-FUNC-001"
+      passthroughType: null
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      expectedEvidence:
+        - MODULE_SOURCE
+        - ROUTE_OR_NAVIGATION
+      state: PLANNED
+      sourceText: 为中小型工程设备租赁公司提供一个内部业务管理与客户自助相结合的
+    -
+      obligationId: "OBL-REQ-UNIT-0040-4F5021F4"
+      requirementId: "REQ-UNIT-0040-4F5021F4"
+      requirementType: OTHER
+      criticality: REQUIRED
+      accountingState: DIRECTLY_MAPPED
+      parentRequirementId: null
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      mappingId: "MAP-REQ-FUNC-002"
+      passthroughType: null
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      expectedEvidence:
+        - CUSTOMER_SOURCE_EVIDENCE
+      state: PLANNED
+      sourceText: "- 查看设备详情"
+    -
+      obligationId: "OBL-REQ-UNIT-0042-E119FCD9"
+      requirementId: "REQ-UNIT-0042-E119FCD9"
+      requirementType: OTHER
+      criticality: REQUIRED
+      accountingState: DIRECTLY_MAPPED
+      parentRequirementId: null
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      mappingId: "MAP-REQ-FUNC-038"
+      passthroughType: null
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      expectedEvidence:
+        - CUSTOMER_SOURCE_EVIDENCE
+      state: PLANNED
+      sourceText: "- 提交租赁申请"
+    -
+      obligationId: "OBL-REQ-UNIT-0043-E8ACA830"
+      requirementId: "REQ-UNIT-0043-E8ACA830"
+      requirementType: OTHER
+      criticality: REQUIRED
+      accountingState: DIRECTLY_MAPPED
+      parentRequirementId: null
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      mappingId: "MAP-REQ-FUNC-005"
+      passthroughType: null
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      expectedEvidence:
+        - CUSTOMER_SOURCE_EVIDENCE
+      state: PLANNED
+      sourceText: "- 查看自己的租赁订单"
+    -
+      obligationId: "OBL-REQ-UNIT-0044-B1C11F84"
+      requirementId: "REQ-UNIT-0044-B1C11F84"
+      requirementType: OTHER
+      criticality: REQUIRED
+      accountingState: DIRECTLY_MAPPED
+      parentRequirementId: null
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      mappingId: "MAP-REQ-FUNC-006"
+      passthroughType: null
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      expectedEvidence:
+        - CUSTOMER_SOURCE_EVIDENCE
+      state: PLANNED
+      sourceText: "- 查看预计归还日期"
+    -
+      obligationId: "OBL-REQ-UNIT-0045-C0DDEEE0"
+      requirementId: "REQ-UNIT-0045-C0DDEEE0"
+      requirementType: OTHER
+      criticality: REQUIRED
+      accountingState: DIRECTLY_MAPPED
+      parentRequirementId: null
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      mappingId: "MAP-REQ-FUNC-007"
+      passthroughType: null
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      expectedEvidence:
+        - CUSTOMER_SOURCE_EVIDENCE
+      state: PLANNED
+      sourceText: "- 提交归还申请"
+    -
+      obligationId: "OBL-REQ-UNIT-0047-BF59CCA5"
+      requirementId: "REQ-UNIT-0047-BF59CCA5"
+      requirementType: OTHER
+      criticality: REQUIRED
+      accountingState: DIRECTLY_MAPPED
+      parentRequirementId: null
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      mappingId: "MAP-REQ-FUNC-009"
+      passthroughType: null
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      expectedEvidence:
+        - CUSTOMER_SOURCE_EVIDENCE
+      state: PLANNED
+      sourceText: "- 查看个人资料"
+    -
+      obligationId: "OBL-REQ-UNIT-0048-440E7E1F"
+      requirementId: "REQ-UNIT-0048-440E7E1F"
+      requirementType: OTHER
+      criticality: REQUIRED
+      accountingState: DIRECTLY_MAPPED
+      parentRequirementId: null
+      rootRequirementId: "REQ-UNIT-0035-15726A0F"
+      mappingId: "MAP-REQ-FUNC-010"
+      passthroughType: null
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      expectedEvidence:
+        - CUSTOMER_SOURCE_EVIDENCE
+      state: PLANNED
+      sourceText: "- 查看通知"
+    -
+      obligationId: "OBL-REQ-UNIT-0054-CBAE2427"
+      requirementId: "REQ-UNIT-0054-CBAE2427"
+      requirementType: OTHER
+      criticality: REQUIRED
+      accountingState: DIRECTLY_MAPPED
+      parentRequirementId: null
+      rootRequirementId: "REQ-UNIT-0050-EDA418A3"
+      mappingId: "MAP-REQ-FUNC-011"
+      passthroughType: null
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      expectedEvidence:
+        - CUSTOMER_SOURCE_EVIDENCE
+      state: PLANNED
+      sourceText: "- 查看全部设备"
+    -
+      obligationId: "OBL-REQ-UNIT-0055-449A56EB"
+      requirementId: "REQ-UNIT-0055-449A56EB"
+      requirementType: OTHER
+      criticality: REQUIRED
+      accountingState: DIRECTLY_MAPPED
+      parentRequirementId: null
+      rootRequirementId: "REQ-UNIT-0050-EDA418A3"
+      mappingId: "MAP-REQ-FUNC-012"
+      passthroughType: null
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      expectedEvidence:
+        - CUSTOMER_SOURCE_EVIDENCE
+      state: PLANNED
+      sourceText: "- 创建设备"
+    -
+      obligationId: "OBL-REQ-UNIT-0056-73B91003"
+      requirementId: "REQ-UNIT-0056-73B91003"
+      requirementType: OTHER
+      criticality: REQUIRED
+      accountingState: DIRECTLY_MAPPED
+      parentRequirementId: null
+      rootRequirementId: "REQ-UNIT-0050-EDA418A3"
+      mappingId: "MAP-REQ-FUNC-013"
+      passthroughType: null
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      expectedEvidence:
+        - CUSTOMER_SOURCE_EVIDENCE
+      state: PLANNED
+      sourceText: "- 编辑设备"
+    -
+      obligationId: "OBL-REQ-UNIT-0058-2F176A8D"
+      requirementId: "REQ-UNIT-0058-2F176A8D"
+      requirementType: OTHER
+      criticality: REQUIRED
+      accountingState: DIRECTLY_MAPPED
+      parentRequirementId: null
+      rootRequirementId: "REQ-UNIT-0050-EDA418A3"
+      mappingId: "MAP-REQ-FUNC-015"
+      passthroughType: null
+      accountingReason: "P1 structured requirement exact source text maps to canonical or role-capability evidence."
+      expectedEvidence:
+        - CUSTOMER_SOURCE_EVIDENCE
+      state: PLANNED
+      sourceText: "- 审核客户租赁申请"
+syntheticLargeAtomicRequirementAccounting:
+  status: PASS
+  directMappingRows: 1
+  requiredRows: 35
+  stateCounts:
+    ACCOUNTED_BY_PARENT_MAPPING: 35
+  p3ObligationCount: 35
+  linearStrategy: single pass over ordered requirement rows with current parent context
+petClinicBoundedCompatibility:
+  status: PASS
+  mappingStatus: PASS
+  explicitRoleCoverage: 1.0
+  blockingEscapeCount: 0
+  moduleMappingConflictCount: 0
+couplingImpact:
+  equipmentRentalSpecificMappingRulesAdded: 0
+  petClinicSpecificMappingRulesAdded: 0
+  domainSpecificExecutableMappingRulesAdded: 0
+  couplingLowered: true
+versioning:
+  traceabilityContractVersion: 2
+  mapperVersion: 1.3
+  plannerVersion: 1.3
+  p4ToP8VersionsChanged: false
+tests:
+  -
+    command: "python3 requirement-workflow/tools/tests/test_traceability_contract.py"
+    status: PASS
+    count: 5
+  -
+    command: "python3 requirement-workflow/mapper/tests/test_canonical_mapper.py"
+    status: PASS
+    count: 56
+  -
+    command: "python3 requirement-workflow/planner/tests/test_product_planner.py"
+    status: PASS
+    count: 51
+  -
+    command: "python3 requirement-workflow/tests/test_validate_workflow_artifacts.py"
+    status: PASS
+    count: 12
+  -
+    command: "python3 requirement-workflow/orchestrator/tests/test_workflow_orchestrator.py"
+    status: PASS
+    count: 14
+  -
+    command: "python3 -m py_compile affected modules"
+    status: PASS
+frameworkChanges:
+  changedFiles:
+    - "requirement-workflow/tools/traceability_contract.py"
+    - "requirement-workflow/mapper/models.py"
+    - "requirement-workflow/mapper/mapping_validator.py"
+    - "requirement-workflow/planner/models.py"
+    - "requirement-workflow/tools/validate_workflow_artifacts.py"
+    - "requirement-workflow/mapper/README.md"
+    - CANONICAL_REQUIREMENT_TRACEABILITY_CONTRACT_V1_REPORT.md
+    - "requirement-workflow/tools/tests/test_traceability_contract.py"
+    - "requirement-workflow/planner/tests/test_product_planner.py"
+    - "requirement-workflow/compiler/tests/test_requirement_compiler.py"
+  hashes:
+    requirement-workflow/tools/traceability_contract.py: 79ce83f95d9f898f75c76148f09d00b9461456df30995d78e623b799704e1174
+    requirement-workflow/mapper/models.py: c6d2f27a79cfea3193fc54d782a1fdf908557be5cb4c8cf81e775a5de2af751e
+    requirement-workflow/mapper/mapping_validator.py: 09a883de33c80ad95aeebd320e0702e25c72ddcc6d064d3ae33e4b927fb14aea
+    requirement-workflow/planner/models.py: ce89b47be27806d45fb7b3e1d7427d6825a1f0ff61817d09f4f338939ca5bd34
+    requirement-workflow/tools/validate_workflow_artifacts.py: c8a380ea98e1ec622f3cc211810854d1c799982fd04678740b166425dfc25d9c
+benchmarkRuns:
+  v3FullBenchmarkRerun: false
+  p3OrLaterFullPipelineExecuted: false
+  additionalBenchmarkRunsExecuted: 0
+recommendedNextStep: RESTART_CN_EQUIPMENT_RENTAL_GENERALIZATION_V4_FROM_RAW_REQUIREMENTS
