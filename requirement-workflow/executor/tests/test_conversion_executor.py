@@ -829,8 +829,8 @@ class ConversionExecutorTests(unittest.TestCase):
         spec.loader.exec_module(validator)
         return validator
 
-    def test_103_v19_executor_version_is_19(self):
-        self.assertEqual("1.9", executor.EXECUTOR_VERSION)
+    def test_103_v110_executor_version_is_110(self):
+        self.assertEqual("1.10", executor.EXECUTOR_VERSION)
 
     def test_103b_v16_pet_clinic_preserves_explicit_runtime_roles(self):
         result, plan = self.pet_clinic_dry_run()
@@ -1328,6 +1328,78 @@ class ConversionExecutorTests(unittest.TestCase):
             else:
                 os.environ["SERVER_PORT"] = old
         self.assertEqual("19093", port)
+
+    def role_navigation_evidence_for(self, roles, capabilities):
+        spec = {"demoData": {"accountsRequired": True}, "routes": [{"path": nav.get("routeExpectation"), "module": "BLUEPRINT"} for role in roles for nav in role.get("navigation", [])]}
+        product_plan = {"entry": {"publicEntryBehavior": "public_home_allowed"}, "roleLandingPages": []}
+        role_matrix = {"roles": roles, "capabilities": capabilities}
+        return executor.build_role_materialization_evidence(spec, product_plan, role_matrix, 50)
+
+    def test_142_v110_generic_distinct_navigation_fixture(self):
+        roles = [
+            {"id": "ROLE_A", "runtimeRoleId": "ROLE_A", "landingType": "OPERATIONAL", "landingRoute": "/page-x", "capabilityIds": ["CAP-X", "CAP-Y"], "navigation": [{"navId": "NAV-X", "label": "Page X", "routeExpectation": "/page-x"}, {"navId": "NAV-Y", "label": "Page Y", "routeExpectation": "/page-y"}]},
+            {"id": "ROLE_B", "runtimeRoleId": "ROLE_B", "landingType": "OPERATIONAL", "landingRoute": "/page-z", "capabilityIds": ["CAP-Y", "CAP-Z"], "navigation": [{"navId": "NAV-Y", "label": "Page Y", "routeExpectation": "/page-y"}, {"navId": "NAV-Z", "label": "Page Z", "routeExpectation": "/page-z"}]},
+            {"id": "ROLE_C", "runtimeRoleId": "ROLE_C", "landingType": "OPERATIONAL", "landingRoute": "/page-w", "capabilityIds": ["CAP-W"], "navigation": [{"navId": "NAV-W", "label": "Page W", "routeExpectation": "/page-w"}]},
+        ]
+        evidence = self.role_navigation_evidence_for(roles, [])
+        routes = {role["runtimeRoleId"]: role["landingRoute"] for role in evidence["roles"]}
+        nav = {role["runtimeRoleId"]: {item["path"] for item in role["navigation"]} for role in evidence["roles"]}
+        self.assertEqual({"ROLE_A": "/page-x", "ROLE_B": "/page-z", "ROLE_C": "/page-w"}, routes)
+        self.assertEqual({"/page-x", "/page-y"}, nav["ROLE_A"])
+        self.assertEqual({"/page-y", "/page-z"}, nav["ROLE_B"])
+        self.assertEqual({"/page-w"}, nav["ROLE_C"])
+
+    def test_142b_v110_role_navigation_materializes_exact_router_paths(self):
+        roles = [
+            {"id": "ROLE_A", "runtimeRoleId": "ROLE_A", "landingType": "OPERATIONAL", "landingRoute": "/page-x", "capabilityIds": ["CAP-X"], "navigation": [{"navId": "NAV-X", "label": "Page X", "routeExpectation": "/page-x"}]},
+            {"id": "ROLE_B", "runtimeRoleId": "ROLE_B", "landingType": "OPERATIONAL", "landingRoute": "/page-y", "capabilityIds": ["CAP-Y"], "navigation": [{"navId": "NAV-Y", "label": "Page Y", "routeExpectation": "/page-y"}]},
+        ]
+        evidence = self.role_navigation_evidence_for(roles, [])
+        target = self.base / "router-target"
+        shutil.copytree(str(ROOT), str(target), ignore=shutil.ignore_patterns(".git", "node_modules", "target", "dist", "runs"))
+        changed = executor.apply_generated_blueprint_routes(target, evidence)
+        router = (target / "frontend/src/router/index.ts").read_text(encoding="utf-8")
+        self.assertEqual(["frontend/src/router/index.ts"], changed)
+        self.assertIn("path: 'page-x'", router)
+        self.assertIn("path: 'page-y'", router)
+        self.assertIn("blueprintRoute: '/page-x'", router)
+
+    def test_143_v110_generic_broad_role_navigation_fixture(self):
+        roles = [
+            {"id": "ROLE_NARROW", "runtimeRoleId": "ROLE_NARROW", "landingRoute": "/page-x", "capabilityIds": ["CAP-X"], "navigation": [{"label": "Page X", "routeExpectation": "/page-x"}]},
+            {"id": "ROLE_BROAD", "runtimeRoleId": "ROLE_BROAD", "landingRoute": "/page-x", "capabilityIds": ["CAP-X", "CAP-Y", "CAP-Z"], "navigation": [{"label": "Page X", "routeExpectation": "/page-x"}, {"label": "Page Y", "routeExpectation": "/page-y"}, {"label": "Page Z", "routeExpectation": "/page-z"}]},
+        ]
+        evidence = self.role_navigation_evidence_for(roles, [])
+        nav = {role["runtimeRoleId"]: {item["path"] for item in role["navigation"]} for role in evidence["roles"]}
+        self.assertEqual({"/page-x"}, nav["ROLE_NARROW"])
+        self.assertEqual({"/page-x", "/page-y", "/page-z"}, nav["ROLE_BROAD"])
+
+    def test_144_v110_generic_shared_navigation_fixture(self):
+        roles = [
+            {"id": "AUTHOR", "runtimeRoleId": "AUTHOR", "landingRoute": "/shared", "capabilityIds": ["CAP-SHARED"], "navigation": [{"label": "Shared", "routeExpectation": "/shared"}]},
+            {"id": "REVIEWER", "runtimeRoleId": "REVIEWER", "landingRoute": "/shared", "capabilityIds": ["CAP-SHARED"], "navigation": [{"label": "Shared", "routeExpectation": "/shared"}]},
+        ]
+        evidence = self.role_navigation_evidence_for(roles, [])
+        nav_sets = {tuple(item["path"] for item in role["navigation"]) for role in evidence["roles"]}
+        self.assertEqual({("/shared",)}, nav_sets)
+
+    def test_145_v110_generic_open_world_role_names_navigation_fixture(self):
+        roles = [
+            {"id": "COORDINATOR", "name": "Coordinator", "runtimeRoleId": "COORDINATOR", "landingType": "OPERATIONAL", "landingRoute": "/coordinate", "capabilityIds": ["CAP-C"], "navigation": [{"label": "Coordinate", "routeExpectation": "/coordinate"}]},
+            {"id": "OBSERVER", "name": "Observer", "runtimeRoleId": "OBSERVER", "landingType": "OPERATIONAL", "landingRoute": "/observe", "capabilityIds": ["CAP-O"], "navigation": [{"label": "Observe", "routeExpectation": "/observe"}]},
+        ]
+        evidence = self.role_navigation_evidence_for(roles, [])
+        routes = {role["runtimeRoleId"]: role["landingRoute"] for role in evidence["roles"]}
+        self.assertEqual({"COORDINATOR": "/coordinate", "OBSERVER": "/observe"}, routes)
+
+    def test_146_v110_generic_non_english_role_navigation_fixture(self):
+        roles = [
+            {"id": "ROLE_UNO", "name": "Revisor", "runtimeRoleId": "ROLE_UNO", "landingType": "OPERATIONAL", "landingRoute": "/pagina-uno", "capabilityIds": ["CAP-UNO"], "navigation": [{"label": "Pagina Uno", "routeExpectation": "/pagina-uno"}]},
+            {"id": "ROLE_DEUX", "name": "Observateur", "runtimeRoleId": "ROLE_DEUX", "landingType": "OPERATIONAL", "landingRoute": "/page-deux", "capabilityIds": ["CAP-DEUX"], "navigation": [{"label": "Page Deux", "routeExpectation": "/page-deux"}]},
+        ]
+        evidence = self.role_navigation_evidence_for(roles, [])
+        routes = {role["runtimeRoleId"]: role["landingRoute"] for role in evidence["roles"]}
+        self.assertEqual({"ROLE_UNO": "/pagina-uno", "ROLE_DEUX": "/page-deux"}, routes)
 
 
 if __name__ == "__main__":

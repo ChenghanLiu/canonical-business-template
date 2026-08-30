@@ -16,8 +16,20 @@ export type GeneratedRoleLanding = {
   workspace: 'admin' | 'operations' | 'account' | 'worker' | 'home'
 }
 
+export type GeneratedRoleNavigation = {
+  role: string
+  runtimeRole: string
+  label: string
+  path: string
+  navId: string
+  targetPage: string
+  capabilityId: string
+}
+
 export const authEntryPolicy: 'PUBLIC_HOME' | 'AUTH_FIRST' = 'PUBLIC_HOME'
 
 export const generatedRoleLandings: GeneratedRoleLanding[] = []
 
 export const generatedDemoAccounts: GeneratedDemoAccount[] = []
+
+export const generatedRoleNavigation: GeneratedRoleNavigation[] = []

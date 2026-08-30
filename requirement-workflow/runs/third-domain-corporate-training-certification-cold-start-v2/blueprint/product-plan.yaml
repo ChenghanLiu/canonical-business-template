@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 1,
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "productIdentity": {
+    "name": "企业培训与认证管理系统",
+    "shortName": "企业培训与认证管理系统",
+    "positioning": "企业培训与认证管理系统",
+    "taglineDirection": "Blueprint-driven operational product."
+  },
+  "locale": {
+    "primary": "zh-CN",
+    "customerVisibleLanguages": [
+      "zh-CN"
+    ],
+    "elementPlusLocale": "zh-CN",
+    "statusLabelsRequired": true,
+    "dateNumberCurrencyFormatting": "locale-aware"
+  },
+  "uiDna": {
+    "preset": "INDUSTRIAL_SERVICE",
+    "palette": "INDUSTRIAL_DARK",
+    "homepageArchetype": "SERVICE_FIRST",
+    "heroArchetype": "SERVICE_HERO",
+    "listingArchetype": "DENSE_LIST",
+    "detailArchetype": "TECHNICAL_DETAIL",
+    "authArchetype": "MINIMAL",
+    "mediaIntensity": "MEDIUM"
+  },
+  "navigation": [
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "一、产品定位",
+      "intent": "/page-001",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "产品主要语言为",
+      "intent": "/page-002",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "员工可以",
+      "intent": "/page-003",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "部门主管可以",
+      "intent": "/page-004",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_004_F1BFD6",
+      "blueprintRoleId": "ROLE-004-F1BFD6",
+      "label": "培训管理员可以",
+      "intent": "/page-005",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_006_4C7226",
+      "blueprintRoleId": "ROLE-006-4C7226",
+      "label": "系统管理员可以",
+      "intent": "/page-006",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "课程至少包含",
+      "intent": "/page-007",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "课程类别示例",
+      "intent": "/page-008",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "培训形式",
+      "intent": "/page-009",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "课程状态",
+      "intent": "/page-010",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "四、培训场次",
+      "intent": "/page-011",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "场次至少包含",
+      "intent": "/page-012",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "场次状态",
+      "intent": "/page-013",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "系统应能够展示",
+      "intent": "/page-014",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "五、培训报名",
+      "intent": "/page-015",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "报名至少包含",
+      "intent": "/page-016",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "如果课程",
+      "intent": "/page-017",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "则报名可以直接进入",
+      "intent": "/page-018",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "如果课程",
+      "intent": "/page-019",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "则报名进入",
+      "intent": "/page-020",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "报名状态至少包含",
+      "intent": "/page-021",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "对于需要审批的培训",
+      "intent": "/page-022",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_003_4D2720",
+      "blueprintRoleId": "ROLE-003-4D2720",
+      "label": "部门主管可以",
+      "intent": "/page-023",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "批准后",
+      "intent": "/page-024",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "拒绝后",
+      "intent": "/page-025",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "主管应能够填写",
+      "intent": "/page-026",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "系统应记录",
+      "intent": "/page-027",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "如果该员工已经存在另一个",
+      "intent": "/page-028",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "本演示系统允许",
+      "intent": "/page-029",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "系统应展示",
+      "intent": "/page-030",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "场次应显示",
+      "intent": "/page-031",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_004_F1BFD6",
+      "blueprintRoleId": "ROLE-004-F1BFD6",
+      "label": "九、签到",
+      "intent": "/page-032",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "签到状态",
+      "intent": "/page-033",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "签到记录至少包含",
+      "intent": "/page-034",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "培训结束后可以查看",
+      "intent": "/page-035",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_004_F1BFD6",
+      "blueprintRoleId": "ROLE-004-F1BFD6",
+      "label": "培训管理员可以录入",
+      "intent": "/page-036",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "考核结果",
+      "intent": "/page-037",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "一个培训报名可以在满足业务条件后进入",
+      "intent": "/page-038",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "例如",
+      "intent": "/page-039",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "如果课程不要求考核",
+      "intent": "/page-040",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "如果课程要求考核",
+      "intent": "/page-041",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "对于",
+      "intent": "/page-042",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "且",
+      "intent": "/page-043",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "且",
+      "intent": "/page-044",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "证书至少包含",
+      "intent": "/page-045",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "证书状态",
+      "intent": "/page-046",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "证书应根据",
+      "intent": "/page-047",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "计算",
+      "intent": "/page-048",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "系统应能够展示",
+      "intent": "/page-049",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "可以显示",
+      "intent": "/page-050",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "员工可以对",
+      "intent": "/page-051",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "续期申请至少包含",
+      "intent": "/page-052",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_004_F1BFD6",
+      "blueprintRoleId": "ROLE-004-F1BFD6",
+      "label": "状态",
+      "intent": "/page-053",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "批准后可以通过演示逻辑",
+      "intent": "/page-054",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "员工可以收到演示通知，例如",
+      "intent": "/page-055",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "通知至少包含",
+      "intent": "/page-056",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_004_F1BFD6",
+      "blueprintRoleId": "ROLE-004-F1BFD6",
+      "label": "十六、培训公告",
+      "intent": "/page-057",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "公告至少包含",
+      "intent": "/page-058",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "状态",
+      "intent": "/page-059",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "员工个人中心至少展示",
+      "intent": "/page-060",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "部门主管可以查看本部门",
+      "intent": "/page-061",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "并能够查看",
+      "intent": "/page-062",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_004_F1BFD6",
+      "blueprintRoleId": "ROLE-004-F1BFD6",
+      "label": "培训管理员仪表盘至少展示",
+      "intent": "/page-063",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "可视化内容至少包括部分",
+      "intent": "/page-064",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "课程",
+      "intent": "/page-065",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "场次",
+      "intent": "/page-066",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "报名",
+      "intent": "/page-067",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "证书",
+      "intent": "/page-068",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "续期",
+      "intent": "/page-069",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "不同角色登录后",
+      "intent": "/page-070",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "二十二、演示账号",
+      "intent": "/page-071",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "至少覆盖",
+      "intent": "/page-072",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "二十三、演示数据",
+      "intent": "/page-073",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "至少应能观察到类似",
+      "intent": "/page-074",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "二十四、UI / UX",
+      "intent": "/ui_ux",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "要求",
+      "intent": "/page-076",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "二十五、演示系统边界",
+      "intent": "/page-077",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "不要求",
+      "intent": "/page-078",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "需要",
+      "intent": "/page-079",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "roleLandingPages": [
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "landingType": "OPERATIONAL",
+      "landingRoute": "/page-001"
+    },
+    {
+      "role": "ROLE_003_4D2720",
+      "blueprintRoleId": "ROLE-003-4D2720",
+      "landingType": "OPERATIONAL",
+      "landingRoute": "/page-023"
+    },
+    {
+      "role": "ROLE_004_F1BFD6",
+      "blueprintRoleId": "ROLE-004-F1BFD6",
+      "landingType": "OPERATIONAL",
+      "landingRoute": "/page-005"
+    },
+    {
+      "role": "ROLE_006_4C7226",
+      "blueprintRoleId": "ROLE-006-4C7226",
+      "landingType": "OPERATIONAL",
+      "landingRoute": "/page-006"
+    }
+  ],
+  "mediaPlan": {
+    "intensity": "MEDIUM",
+    "generatedSyntheticImages": 0,
+    "semanticRelevanceGate": "MEDIA_SEMANTIC_RELEVANCE",
+    "runtimeLocalAssetsRequired": true,
+    "hotlinksForbidden": true,
+    "opportunities": [
+      {
+        "id": "BLUEPRINT-MEDIA-001",
+        "ownerType": "PRODUCT_HOME",
+        "slot": "HERO",
+        "slots": [
+          "HERO",
+          "COVER"
+        ],
+        "semanticSubject": "企业培训与认证管理系统",
+        "purpose": "Customer-facing product visual derived from Blueprint product identity."
+      }
+    ]
+  },
+  "demoData": {
+    "scenarios": [
+      "representative records for each required capability"
+    ],
+    "roleAccountExpectations": [
+      {
+        "roleId": "ROLE-001-9834F8",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-003-4D2720",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-004-F1BFD6",
+        "required": true
+      },
+      {
+        "roleId": "ROLE-006-4C7226",
+        "required": true
+      }
+    ]
+  },
+  "analyticsPlan": {
+    "metrics": [
+      {
+        "id": "BLUEPRINT-METRIC-006",
+        "capabilityId": "CAP-006-C3FB75",
+        "title": "系统管理员可以"
+      }
+    ],
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  },
+  "blueprintRoleCompatibility": [
+    {
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "p4RoleId": "ROLE_001_9834F8"
+    },
+    {
+      "blueprintRoleId": "ROLE-003-4D2720",
+      "p4RoleId": "ROLE_003_4D2720"
+    },
+    {
+      "blueprintRoleId": "ROLE-004-F1BFD6",
+      "p4RoleId": "ROLE_004_F1BFD6"
+    },
+    {
+      "blueprintRoleId": "ROLE-006-4C7226",
+      "p4RoleId": "ROLE_006_4C7226"
+    }
+  ],
+  "semanticBlueprintMetadata": {
+    "blueprintVersion": "1",
+    "sourceFrontend": "SEMANTIC_BLUEPRINT_V1"
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "baselineId": "canonical-workflow-v2-generalization-baseline",
+  "status": "FROZEN",
+  "architectureName": "SOFT_SEMANTIC_FRONTEND_HARD_VERIFIED_BACKEND",
+  "createdAt": "2026-08-30T02:01:51Z",
+  "createdFromEvidence": {
+    "architectureClosureReport": "CANONICAL_WORKFLOW_V2_ARCHITECTURE_CLOSURE_REPORT.md",
+    "thirdDomainResult": "requirement-workflow/runs/third-domain-corporate-training-certification-v2-role-nav-continuation/post-environment-recovery-result.json",
+    "thirdDomainReport": "requirement-workflow/runs/third-domain-corporate-training-certification-v2-role-nav-continuation/THIRD_DOMAIN_V2_POST_ENVIRONMENT_RECOVERY_VALIDATION_REPORT.md",
+    "thirdDomainDeliveryArchive": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v2/delivery.tar.gz",
+    "classification": "FULL_GENERALIZATION_PASS"
+  },
+  "componentVersions": {
+    "Semantic Blueprint": {
+      "agent": "2",
+      "schema": "1",
+      "workflow": "2",
+      "prompt": "2"
+    },
+    "Blueprint Validator": "2",
+    "Adapter": "2",
+    "P4": "1.10",
+    "P5": "1.5",
+    "P6": {
+      "agent": "1.2",
+      "liveCollector": "P6_BROWSER_SAMPLE_PIPELINE_V1"
+    },
+    "P7": "1.16",
+    "P8": "2.0",
+    "Orchestrator": "1.0",
+    "shared validation contract": "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V3",
+    "artifact validator": "validate_workflow_artifacts.py (no explicit version constant)"
+  },
+  "frameworkHashManifest": "requirement-workflow/baselines/v2-generalization/framework-hashes.json",
+  "preferredPipeline": [
+    "RAW_REQUIREMENTS",
+    "SEMANTIC_BLUEPRINT_V1",
+    "BLUEPRINT_VALIDATOR",
+    "ADAPTER_V2",
+    "P4_GENERIC_BLUEPRINT_MATERIALIZER",
+    "P5_BLUEPRINT_AWARE_VALIDATION",
+    "P6_BLUEPRINT_AWARE_BROWSER_QA",
+    "P7_V1_16_BOUNDED_REPAIR_IF_ELIGIBLE",
+    "P8_V2_0_PORTABLE_DELIVERY",
+    "VERIFIED_ARCHIVE"
+  ],
+  "legacyPipelineStatus": "LEGACY_COMPATIBILITY_PATH; not preferred for new Canonical Workflow V2 generation; retained for compatibility and historical inspection",
+  "repairPolicy": {
+    "p7Version": "1.16",
+    "maxRepairRounds": 2,
+    "thirdRepairRound": "FORBIDDEN",
+    "scope": "bounded CUSTOMER_CODE repairs only",
+    "wholeCapabilityReconstruction": "NOT_ALLOWED"
+  },
+  "deliveryPolicy": {
+    "p8Version": "2.0",
+    "portableDeliveryBoundary": "internal evidence stays internal; customer-safe manifest only; final payload verified after metadata generation; .env and developer absolute paths do not ship"
+  },
+  "regressionBenchmarks": [
+    {
+      "id": "PET_CLINIC_GOLDEN_LINEAGE",
+      "domain": "pet clinic",
+      "classification": "historical/golden lineage evidence",
+      "rawRequirementsPath": "requirement-workflow/runs/pet-clinic-materialization-v1-raw-requirements.md",
+      "authoritativeCustomerPath": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1",
+      "authoritativeResultReport": "requirement-workflow/runs/pet-clinic-final-p7-v1.14-acceptance/FINAL_FROZEN_PET_CLINIC_E2E_ACCEPTANCE_REPORT.md",
+      "expectedStageOutcome": "legacy/golden compatibility preserved; not cold-start proof",
+      "keyRegressionDimensions": [
+        "P7 exact-DOM/accessibility",
+        "historical repair transaction behavior",
+        "legacy compatibility"
+      ],
+      "expensive": true,
+      "recommendedRerunTriggers": [
+        "P7 strategy/repair transaction change",
+        "accessibility repair contract change",
+        "legacy compatibility audit"
+      ]
+    },
+    {
+      "id": "EQUIPMENT_RENTAL_CROSS_DOMAIN_LINEAGE",
+      "domain": "equipment rental / ski resort rental",
+      "classification": "cross-domain architectural evolution evidence",
+      "rawRequirementsPath": "requirement-workflow/runs/cn-equipment-rental-generalization-v1-raw-requirements.md",
+      "authoritativeCustomerPath": "selective retained benchmark/customer fixtures under /Users/liuchenghan/Desktop",
+      "authoritativeResultReport": "CANONICAL_WORKFLOW_V2_STAGE4_FULL_E2E_ACCEPTANCE_REPORT.md",
+      "expectedStageOutcome": "Stage 4 lineage demonstrates Blueprint->P4/P5/P6/P8 cross-domain behavior",
+      "keyRegressionDimensions": [
+        "P4 workflow/materialization",
+        "P5/P6 Blueprint validation",
+        "responsive/localization",
+        "P8 delivery boundary"
+      ],
+      "expensive": true,
+      "recommendedRerunTriggers": [
+        "P4 materialization semantic change",
+        "P5/P6 acceptance semantic change",
+        "P8 delivery boundary change"
+      ]
+    },
+    {
+      "id": "CORPORATE_TRAINING_CERTIFICATION_COLD_START",
+      "domain": "corporate training and certification",
+      "classification": "third-domain cold-start generalization proof",
+      "rawRequirementsPath": "requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v2/raw-requirements.md if retained; otherwise see run report embedded requirement reference",
+      "authoritativeCustomerPath": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v2/customer-role-nav-rematerialized",
+      "authoritativeResultReport": "requirement-workflow/runs/third-domain-corporate-training-certification-v2-role-nav-continuation/THIRD_DOMAIN_V2_POST_ENVIRONMENT_RECOVERY_VALIDATION_REPORT.md",
+      "expectedStageOutcome": "P5 PASS, P6 PASS, P7 rounds 0, P8 PASS, verified archive",
+      "keyRegressionDimensions": [
+        "cold-start role semantics",
+        "role-scoped navigation",
+        "Blueprint-aware P5/P6",
+        "P8 portable delivery",
+        "deterministic P4 viability"
+      ],
+      "expensive": true,
+      "recommendedRerunTriggers": [
+        "Semantic Blueprint semantic contract change",
+        "Adapter contract change",
+        "P4 materialization semantic change",
+        "P5/P6 validation contract change",
+        "P8 delivery boundary change",
+        "explicit baseline promotion"
+      ]
+    }
+  ],
+  "regressionTiers": {
+    "TIER_1_FAST_CONTRACT_TESTS": [
+      "Semantic Blueprint",
+      "role integrity/shared contract",
+      "Adapter",
+      "P4 executor",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "orchestrator",
+      "artifact validation",
+      "baseline hash verifier"
+    ],
+    "TIER_2_INTEGRATION_REGRESSION": [
+      "Blueprint to P4 fixtures",
+      "role navigation fixture",
+      "bounded P5/P6 fixtures",
+      "P8 portable delivery fixture"
+    ],
+    "TIER_3_GOLDEN_GENERALIZATION_REGRESSION": [
+      "pet clinic golden lineage",
+      "equipment rental cross-domain lineage",
+      "corporate training/certification cold-start v2"
+    ]
+  },
+  "supportedInvocationModes": {
+    "normalMode": "short wrapper or direct orchestrator CLI",
+    "benchmarkMode": "explicit acceptance harness with lineage/evidence accounting"
+  },
+  "normalInvocation": {
+    "wrapper": "python3 requirement-workflow/tools/run_canonical_workflow_v2.py --requirements <requirements.md> --name <display-name>",
+    "customOutput": "python3 requirement-workflow/tools/run_canonical_workflow_v2.py --requirements <requirements.md> --output <customer-dir>",
+    "directOrchestrator": "python3 requirement-workflow/orchestrator/workflow_orchestrator.py --requirements <requirements.md> --run-id <run-id> --customer-output <output-dir> --delivery-output <delivery-dir>",
+    "minimalInputs": [
+      "requirements file/text",
+      "name or output path"
+    ],
+    "optionalInputs": [
+      "workspace",
+      "delivery output",
+      "run id",
+      "runtime URLs",
+      "resume",
+      "max repair rounds 0-2",
+      "explicit baseline drift override"
+    ]
+  },
+  "knownBoundaries": {
+    "agenticMaterializationRequiredNow": "NO",
+    "deterministicP4Viability": "CONTINUE",
+    "patchHellThresholdReached": "NO",
+    "nonProductionDefaults": [
+      "payments",
+      "external messaging",
+      "identity integrations",
+      "high-concurrency locking",
+      "real financial settlement",
+      "real certification/institution integrations"
+    ]
+  },
+  "capabilityBoundaryDoc": "CANONICAL_WORKFLOW_V2_CAPABILITY_BOUNDARIES.md",
+  "benchmarkWorkspaceConvention": {
+    "canonicalBenchmarkWorkspace": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks",
+    "ordinaryCustomerOutputs": "user-selected; not forced into benchmark workspace"
+  },
+  "baselinePromotionPolicy": "Do not overwrite frozen hashes for ordinary code changes; distinguish CURRENT_WORKTREE from FROZEN_BASELINE; promotion is explicit.",
+  "toolingRevision": {
+    "id": "v2-generalization-baseline-tooling-revision-1",
+    "createdAt": "2026-08-30T21:52:18Z",
+    "kind": "V2 GENERALIZATION BASELINE TOOLING REVISION",
+    "businessGeneralizationSemanticsChanged": "NO",
+    "semanticBlueprintMeaningChanged": "NO",
+    "adapterV2SemanticsChanged": "NO",
+    "p4MaterializationSemanticsChanged": "NO",
+    "p5ValidationSemanticsChanged": "NO",
+    "p6ValidationSemanticsChanged": "NO",
+    "p7RepairSemanticsChanged": "NO",
+    "p8DeliverySemanticsChanged": "NO",
+    "changes": [
+      "Normal Generation Interface V1.0",
+      "strict baseline gate before normal generation",
+      "safe workspace/output path handling",
+      "compact run-summary result writer",
+      "normal-generation-result schema",
+      "IDE metadata excluded from executable hash scope"
+    ]
+  }
+}

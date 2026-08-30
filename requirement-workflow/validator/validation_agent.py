@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Canonical P5 Validation Agent V1.1.
+"""Canonical P5 Validation Agent V1.5.
 
 P5 is a read-only customer validator. It consumes approved P1/P2/P3 artifacts,
 P4 materialization evidence, and the generated customer project, then emits a
@@ -40,6 +40,7 @@ from blueprint_validation_contract import (
     index_materialized_entities,
     is_stateful_workflow,
     materialized_role_ids,
+    normalize_materialized_role_capability_ids,
     normalize_expected_role_id,
     read_structured as read_blueprint_structured,
     source_text_for_project,
@@ -47,7 +48,7 @@ from blueprint_validation_contract import (
 )
 
 
-VERSION = "1.3"
+VERSION = "1.5"
 STATUSES = {"PASS", "REPAIR_REQUIRED", "BLOCKED"}
 CHECK_STATUSES = {"PASS", "FAIL", "SKIPPED_NOT_APPLICABLE", "BLOCKED_ENVIRONMENT"}
 SEVERITIES = {"BLOCKER", "HIGH", "MEDIUM", "LOW", "INFO"}
@@ -1191,6 +1192,23 @@ def blueprint_contract_check(ctx):
     workflow_by_id = {item.get("workflowId"): item for item in expectations.get("workflows") or []}
     entity_by_id = {item.get("entityId"): item for item in expectations.get("entities") or []}
     source_roles = materialized_role_ids(ctx.artifacts.get("p4_roles") or {})
+    role_integrity = expectations.get("roleIntegrity") or {}
+    role_fidelity_findings = []
+    if role_integrity.get("roleCapabilityCollapse"):
+        role_fidelity_findings.append("ROLE_CAPABILITY_SEPARATION_COLLAPSE")
+        ctx.add_finding(
+            "ROLE_IDENTITY",
+            "HIGH",
+            "Semantic Blueprint role capability model is collapsed",
+            "P5 rejects Blueprint-mode validation when multiple roles are assigned every capability without assignment evidence.",
+            expected="Distinct actor roles have source-supported capability sets.",
+            actual=role_integrity,
+            evidence=[evidence_item("ARTIFACT", source="Semantic Blueprint role integrity", location=ctx.artifacts.get("semantic_blueprint_path"), actual=role_integrity)],
+            repairScope="P4_FRAMEWORK",
+            suggestedRepairClass="FRAMEWORK_HARDENING_REQUIRED",
+            affectedRoles=role_integrity.get("universalAllCapabilityRoles") or [],
+            repairScopeClassification="SEMANTIC_BLUEPRINT",
+        )
 
     capability_results = []
     counters = {"PASS": 0, "PARTIAL": 0, "FAIL": 0, "UNVERIFIABLE": 0}
@@ -1297,6 +1315,69 @@ def blueprint_contract_check(ctx):
             roleId=",".join(missing_roles[:5]),
             repairScopeClassification="P4_FRAMEWORK",
         )
+    p4_role_rows = ctx.artifacts.get("p4_roles", {}).get("roles", [])
+    p4_capability_sets = {}
+    p4_routes = {}
+    malformed_capability_shapes = []
+    for role in p4_role_rows:
+        runtime_id = normalize_expected_role_id(role.get("p1RoleId") or role.get("runtimeRoleId") or role.get("id"))
+        normalized_caps = normalize_materialized_role_capability_ids(role)
+        caps = normalized_caps.get("capabilityIds") or []
+        for item in normalized_caps.get("invalidEntries") or []:
+            malformed = dict(item)
+            malformed["roleId"] = runtime_id
+            malformed["sourceField"] = normalized_caps.get("sourceField")
+            malformed_capability_shapes.append(malformed)
+        p4_capability_sets[runtime_id] = set(caps)
+        p4_routes[runtime_id] = role.get("landingRoute") or ""
+    if malformed_capability_shapes:
+        role_fidelity_findings.append("MALFORMED_ROLE_CAPABILITY_EVIDENCE")
+        ctx.add_finding(
+            "ROLE_IDENTITY",
+            "BLOCKER",
+            "Materialized role capability evidence has invalid shape",
+            "P5 normalizes supported role capability evidence shapes before fidelity checks and fails closed when entries cannot be interpreted as capability ids.",
+            expected="Each role capability entry is a non-empty string id or an object with capability/capabilityId/id.",
+            actual=json.dumps(malformed_capability_shapes, ensure_ascii=False),
+            evidence=[evidence_item("ARTIFACT", source="role-materialization-evidence", location=ctx.artifacts["paths"].get("p4_roles"), actual=ctx.artifacts.get("p4_roles"))],
+            repairScope="P4_FRAMEWORK",
+            suggestedRepairClass="FRAMEWORK_HARDENING_REQUIRED",
+            affectedRoles=sorted({item.get("roleId") for item in malformed_capability_shapes if item.get("roleId")}),
+            repairScopeClassification="P4_FRAMEWORK",
+        )
+    if len(p4_capability_sets) >= 2:
+        unique_p4_sets = {tuple(sorted(values)) for values in p4_capability_sets.values()}
+        all_caps = {cap.get("capabilityId") for cap in expectations.get("capabilities") or [] if cap.get("capabilityId")}
+        if len(unique_p4_sets) == 1 and all_caps and next(iter(unique_p4_sets), tuple()) == tuple(sorted(all_caps)):
+            role_fidelity_findings.append("ROLE_ACTION_SCOPE_COLLAPSE")
+            ctx.add_finding(
+                "ROLE_IDENTITY",
+                "HIGH",
+                "Materialized role action scope is collapsed",
+                "P5 compares current-run role materialization with Blueprint role separation instead of accepting role object existence alone.",
+                expected="Materialized roles preserve source-supported capability separation.",
+                actual={"runtimeRoleCapabilitySets": {k: sorted(v) for k, v in p4_capability_sets.items()}},
+                evidence=[evidence_item("ARTIFACT", source="role-materialization-evidence", location=ctx.artifacts["paths"].get("p4_roles"), actual=ctx.artifacts.get("p4_roles"))],
+                repairScope="P4_FRAMEWORK",
+                suggestedRepairClass="FRAMEWORK_HARDENING_REQUIRED",
+                affectedRoles=sorted(p4_capability_sets),
+                repairScopeClassification="P4_FRAMEWORK",
+            )
+        if len({route for route in p4_routes.values() if route}) == 1 and len([route for route in p4_routes.values() if route]) >= 2:
+            role_fidelity_findings.append("ROLE_NAVIGATION_SEPARATION_COLLAPSE")
+            ctx.add_finding(
+                "ROLE_IDENTITY",
+                "HIGH",
+                "Materialized role navigation is collapsed",
+                "P5 checks whether distinct roles all land on the same route when Blueprint-mode role separation exists.",
+                expected="Role landings/navigation preserve meaningful separation.",
+                actual=p4_routes,
+                evidence=[evidence_item("ARTIFACT", source="role-materialization-evidence", location=ctx.artifacts["paths"].get("p4_roles"), actual=ctx.artifacts.get("p4_roles"))],
+                repairScope="P4_FRAMEWORK",
+                suggestedRepairClass="FRAMEWORK_HARDENING_REQUIRED",
+                affectedRoles=sorted(p4_routes),
+                repairScopeClassification="P4_FRAMEWORK",
+            )
 
     metrics = {
         "validationMode": ctx.validation_mode,
@@ -1315,13 +1396,17 @@ def blueprint_contract_check(ctx):
         "blueprintLanguageSource": expectations.get("productLanguage", ""),
         "blueprintRoleCount": len(expected_roles),
         "blueprintMissingRoleCount": len(missing_roles),
+        "blueprintRoleIntegrity": role_integrity,
+        "roleFidelityFindings": role_fidelity_findings,
+        "roleCapabilitySeparationFindings": len([item for item in role_fidelity_findings if "CAPABILITY" in item or "ACTION_SCOPE" in item]),
+        "roleNavigationSeparationFindings": len([item for item in role_fidelity_findings if "NAVIGATION" in item]),
     }
     ctx.metrics.update(metrics)
     evidence = [
         evidence_item("ARTIFACT", source="Semantic Blueprint", location=ctx.artifacts.get("semantic_blueprint_path"), actual=expectations.get("blueprintIdentity", {})),
         evidence_item("ARTIFACT", source="P4 materialization IR", location=ctx.artifacts["paths"].get("p4_materialization_ir"), actual={"materializedEntityCount": len(materialized)}),
     ]
-    return ("PASS" if not missing_roles and counters.get("FAIL", 0) == 0 and counters.get("PARTIAL", 0) == 0 else "FAIL"), "Semantic Blueprint capability contract checked", evidence, metrics
+    return ("PASS" if not missing_roles and not role_fidelity_findings and counters.get("FAIL", 0) == 0 and counters.get("PARTIAL", 0) == 0 else "FAIL"), "Semantic Blueprint capability and role-fidelity contract checked", evidence, metrics
 
 
 CHECKS = [

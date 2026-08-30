@@ -1,0 +1,1788 @@
+{
+  "baselineId": "canonical-workflow-v2-generalization-baseline",
+  "toolingRevisionId": "v2-generalization-baseline-tooling-revision-1",
+  "createdAt": "2026-08-30T21:52:18Z",
+  "hashAlgorithm": "sha256",
+  "scope": "executable framework files only; excludes runs, generated benchmark customers, caches, build outputs, IDE metadata, and baseline metadata",
+  "fileCount": 296,
+  "businessGeneralizationSemanticsChanged": "NO",
+  "toolingRevisionReason": "Normal generation interface productization and baseline verifier IDE-metadata scope correction.",
+  "files": [
+    {
+      "path": "backend/Dockerfile",
+      "sha256": "e3c38465d98084af6e7f7794086742e83f26e8104f7c7fb22079d84dd31c4802",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/pom.xml",
+      "sha256": "33363a9020084faa3d95fe96a3521a48184b3b1934b2806534b6cb2a32f89393",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/OpsTemplateApplication.java",
+      "sha256": "88d94624af2408d77210cb792893dcfbb8c3ce0e0acf8e682fc41a3d9b4d9db9",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/common/ApiResponse.java",
+      "sha256": "018fc1199502d320ad51f10771fd5b839d6565bdcbac3537ecfc017d49c6d153",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/common/GlobalExceptionHandler.java",
+      "sha256": "aa74f9f67d8d018fcc620d95648020c7d8f4798bd5b17cffb3f5437b6b03d962",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/CanonicalAliasController.java",
+      "sha256": "dc8690f53eebdefe91f785f7e379d1f126540a07fdbac761746bb217810a1048",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/CatalogControllers.java",
+      "sha256": "f5e93f99c78816e5bf4a57dca9ca6b86d6f322976610e4d6d3a0b3e87c002c0e",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/CategoryRuntime.java",
+      "sha256": "e3a7be77196c716caf8a80027e84d501e00686eaa7c678e2aeb5351841526aba",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/CommunityControllers.java",
+      "sha256": "4842c9e632ab9de355a5ec387befec95ff7054135a1a3460c5500abdbad429b7",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/CompatibilityControllers.java",
+      "sha256": "550b79020ede05ed2f24fe7185f6798b6b5aeda3fba35b62902deb600eaff441",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/ContentControllers.java",
+      "sha256": "4b05f989fcd73e64a4edcb5f3e72712e5a9cd9583404f77f9af9b972cee7aa60",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/Controllers.java",
+      "sha256": "cea065250edbbb4bcde2ce73eeeb4a3172c9cbd846213032936f42745ef5d918",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/DashboardAnalyticsRuntime.java",
+      "sha256": "17fb7780b7bfe53add7400dfe55dfb942456938222c6fb4eec8296a1a602f949",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/DashboardRuntime.java",
+      "sha256": "6ca2d63f1ee1ba51e5fddd482e2bbd2946195b9b5e51dca47bcb5979564f8f7c",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/DemoMediaRuntime.java",
+      "sha256": "d8fbfd63b35dea8ac88b858ab73e51a9382796daa72e2d488c2b8061b5d39a7e",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/Entities.java",
+      "sha256": "7a5a0ac63ee0bb348320f3be0a010fd7312cf461b6a5e8a4a015959ae1fd79c7",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/Enums.java",
+      "sha256": "2203e181fca78053f9f524c385e5385fc73baec4db737ff18e32389f4d339e0e",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/IdentityControllers.java",
+      "sha256": "89b625d18add59a6839d59778cc96b0d2da85c58481be6ba0d2db531b881284c",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/IdentityRuntime.java",
+      "sha256": "1a5f07ef1fdec5caef5884f6f0018600ade1525a3d6bdb2aa1680f74acf6fd99",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/MediaRuntime.java",
+      "sha256": "b23021ba61bf78e67b9938bf198bb4f981edac92abf2e57fec17c611ccd34e5f",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/ModuleConfig.java",
+      "sha256": "cc10f9292329faf7ce4ee412785e7672c20cda2b68fc2cb8bff03d4d2f1c9a64",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/NotificationControllers.java",
+      "sha256": "bcb81e47d599e506223bc37566fde30a879573257da8141a44514eff39eef470",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/NotificationRuntime.java",
+      "sha256": "2e2c40844df4a2b70b979cd8b5654d375e8b7b5295a88b427f7b78751b3fc8b2",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/PublicControllers.java",
+      "sha256": "827ffcd95f3337cd4cdbf4c9c24eca68294fb6d5e2820719e0509e6a246e215d",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/Repositories.java",
+      "sha256": "451f828ceae7004d7dbbe03eb2aff64841c46978de3022ec217e3995247899b6",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/ReservationOrderControllers.java",
+      "sha256": "18b16a8b6c179031f70904e25cccfdbdddbde219e03a4e9919e406b220b8b07b",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/ReviewControllers.java",
+      "sha256": "ac6e7290d5b24af9f60205994e5559fa9fc7eeb46b9f6c6e95250748f1c430b8",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/ReviewRuntime.java",
+      "sha256": "a4c4ca2a5e8199a858cd6a433c0c1b0bbd70ada9596bdc39216c37206b1e038b",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/SecuritySupport.java",
+      "sha256": "781cac879eba60fa063bdaff592b94c082f115996239ade6688a3ecf71b6adea",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/Services.java",
+      "sha256": "d43d878ca196693c485c4d888afffe171e49ece932bf86407841dc36e07de490",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/TaskControllers.java",
+      "sha256": "80ac6ebcc7a1b99c19dcf6032bfbc68f551e2df4994a6ecf4fc50b7303be9efa",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/TaskRuntime.java",
+      "sha256": "2c48625321ecd90de636e7e378444049b878d4600d1108e28b545b059a8a7d5f",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/UtilityMediaControllers.java",
+      "sha256": "e5b79f09eeadad737909eede01c6f1590401ae9c0f3bbc38b9d28d39a816d99f",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/java/com/example/ops/model/WalletControllers.java",
+      "sha256": "2bfd81dac472277e4263ea26814043e992e5bc96cf56bcd168a0748a9e110589",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "af9defc8f192dafb4d259a98a05091e5805ddd5578484f84aaa79e7d3754ba97",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__initial_schema.sql",
+      "sha256": "f727d33fc27ff6b1a823b6841a66f879a5e8bd1b1f0ca06b7e7366edece92c8a",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__seed_template_data.sql",
+      "sha256": "96eb4c85d204b49daa66e437672ca2d0b35c094e366980cf7aa9369f94ea013f",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__media_assets.sql",
+      "sha256": "794821c06785a84676ca5068007c1d08cb0af8aaf62ff034c609f7cf91af9749",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__golden_master_reference_data.sql",
+      "sha256": "8b7f883486e52b4bb9befb175ba4f30824aa339fed2e127c1bc0b8f28779a41e",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__fix_demo_account_passwords.sql",
+      "sha256": "73f0341e96868f7b4ed800da12a734662bdcbc57ad69d97a462602f54753c433",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V6__canonicalize_reference_copy.sql",
+      "sha256": "0ebb219beccf7d6480ae6dc12ec7c8d6df35c9a3a4ff5ecc50e734ef8078d498",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V7__canonicalize_catalog_copy.sql",
+      "sha256": "7ed6a3ead24b00ba70ff6890ca5d94440d4db7fcf99ba98915cbd2a675f51c42",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V8__canonical_runtime_completion.sql",
+      "sha256": "b100b171f9ce0c32dc169748d0bc474d898c143b603096fdc9c8106ee1016a4f",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/test/java/com/example/ops/model/TemplateIntegrationTest.java",
+      "sha256": "42dc8d2bdf1fc69d2dd842aec092d874591e113adefafeaccb7d910fd274be8e",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "backend/src/test/resources/application-test.yml",
+      "sha256": "f6144a24cb3b3efec45f6fc899a03bc42a1d87c335b2bc2e3d4b2b404893ac5c",
+      "component": "Canonical Backend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-business-model.yaml",
+      "sha256": "e1490813f76c38983d151b34ec0961c66989d418ce43051b544121350c03ca50",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-mapping.yaml",
+      "sha256": "3d15c019e877e57306a54e6843da1327741837cc028535bad2593ac61e47d66a",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/catalog/module.yaml",
+      "sha256": "4464e99ba473dbb4b8836ff09d4a4642974a7ef41b8cb5d25c4f788c258444fc",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/category/module.yaml",
+      "sha256": "552af418d0bc5d816af44cb8b3330c36098f8388d796255a6a0d60ed5ce3b1fe",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/content/module.yaml",
+      "sha256": "ecab7d3f794d464b179c34416f8809e61cf6c668166895bf17f7cab8adbfcfe7",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/dashboard/module.yaml",
+      "sha256": "7baca47b59254a4da2e7e9a5844cd57a3e174861cb8d1fa06a034ea6b157f467",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/feedback/module.yaml",
+      "sha256": "dee93053de6e23c9c27e425a69f0db2d331dfe8c8437a8685413cebd58d61fc8",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/forum/module.yaml",
+      "sha256": "cfd3808668a04184547234a0f6f1e1b7a8e7eee93f6dc9697d6e4ffa22efcfb3",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/identity/module.yaml",
+      "sha256": "5ee0f39344b3c18f24dda85a3f05f688743816eadfaf324670979f6b03219ec1",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/media/module.yaml",
+      "sha256": "5958bedbc0d11124bc175d5925b9ec70948be43dfafbf860cd2740f9f0ee26bf",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/notification-in-app/module.yaml",
+      "sha256": "2c5a98bd55a2b784019c8c18bdb8311064d9afc79cdd99ccf174dbfba0942399",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/order/module.yaml",
+      "sha256": "b66cfb633e57a33dc363d9f8b45b853f89c66f9ae96dd99bf1a9166c4cbff04a",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/reservation/module.yaml",
+      "sha256": "18cef052be6f5548f879a2a60e6d39bc365851f76cb0311828d054a7034538c5",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/review/module.yaml",
+      "sha256": "2de897f4a0ce18e371a25e32eb4ddb97045345f116994e09d9b89ef549b1ac44",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/task/module.yaml",
+      "sha256": "18ecc2dd32108b565883e7ca94710765d14a65458390eabf4ca8589f1487fc24",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "canonical-modules/wallet-demo/module.yaml",
+      "sha256": "dc8ab7b00cf1db0b052f62f36fa7c180d47aeee1633f9bf667f77acfdf1a561b",
+      "component": "Canonical Module Catalog",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "config/demo-media.yaml",
+      "sha256": "dd6e88bcaf82581c94e533132082e4fab36c7a99c9e8155d18c13266f45952b3",
+      "component": "Canonical Template Config",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "config/modules.yaml",
+      "sha256": "df7e183279393ce11a28e448e531cc7d42a931f947d08fdbb83b55608475795d",
+      "component": "Canonical Template Config",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "config/runtime-stack.yaml",
+      "sha256": "cb93f7027f1b0022f7cc18375a6c19d0c73ddc6bec8284ff386e79eafd334a1f",
+      "component": "Canonical Template Config",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "config/ui-dna.yaml",
+      "sha256": "3af4a3a90f4161edf4c04424d521286fca6e297b64835ca0ac0f12782f4b5f54",
+      "component": "Canonical Template Config",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "ee94475084b2d082869cb91b1faf56e96fb1228714a9f08e2e00ea6d9e3a8fd4",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/Dockerfile",
+      "sha256": "4e1f5efaf129f991172c30091832a6cfa00bde482b88e119ff7f88c69419b1be",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "4ccada83ff171c42929e2572b275c79c5c0d7cf094bfc244fa53f24616c27307",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "1c7f60715065897b22b0b05eda7e693a9a7eb3b1cacf05cdfc6e155daf2c6ca8",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/App.vue",
+      "sha256": "56fffeaacb61a7ea458e15c3fa552d29dd8663a9ea757502375f683b716668fd",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/api/http.ts",
+      "sha256": "c18790fa437c992b60ec914967845742562ad1f3f3a721dde91e14bcb13dee9a",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/appMeta.ts",
+      "sha256": "bb4b86a76dc9cf8bd88a8eefbc8a2ff5f7cd73752da6856254f0a4f576c44be8",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/dashboard/DashboardChart.vue",
+      "sha256": "a544c8d3384854744df1eb0eed5c0ad75e8f46c84ddcb5b4d3ff0f940fa769d6",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/AppHeader.vue",
+      "sha256": "6ec370b5454f6c21cc8cc392486bfb2e56994ecb207a8b0029308c8ac661984d",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/ConfirmDialog.vue",
+      "sha256": "37a200fb607caca860654f7ddb4b9da69d3c969ef3cea2dad9a780a6b442cf70",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/DataTable.vue",
+      "sha256": "049abae0ab16a97ea81eb091a82c301e08ffcd40e774008005d1bd6b75af2f18",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/DetailSection.vue",
+      "sha256": "84d9440cd33e3fd804360972669ae2734c7ccb666955eee9e3ccf867958438cb",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/DrawerForm.vue",
+      "sha256": "09e0a4422a867e6131346c728282145c5c1a08819068a17e2ee26f77b173db10",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/EmptyState.vue",
+      "sha256": "7b46ce5b0763cb5869694a4532ccc4a467e65328cef5e77001411761db71b10a",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/EntityCard.vue",
+      "sha256": "438c559b859fb0c1a00a45809cfde680b3a9c6cec7a587766f6f9dbd1d9cb324",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/EntityMediaEditor.vue",
+      "sha256": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/ErrorState.vue",
+      "sha256": "d38499629c4a981e4a77dbd7dac88b0f1f639c070b43040debc24947c204a6cd",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/FilterBar.vue",
+      "sha256": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/FormSection.vue",
+      "sha256": "31b978b425023dcea278c4b16a5e7ee7463a8672373942a67890f6da831f4f0c",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/HeroSection.vue",
+      "sha256": "bda214b7b936f235243ce835e6f0a2554322b9a876b2831e9668465dbc4c3bbe",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/ImageUploader.vue",
+      "sha256": "e73eb9db40e14c10d60bb8d12594875b46a1ca7338d1e53f637453f9f4e48e56",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/LoadingState.vue",
+      "sha256": "febbeff1667c108debfeb940f3ac0a05a24e226e90d4781cbe93e741e44ae865",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/MediaGallery.vue",
+      "sha256": "34574363462d8c4ac649ef10c2f72df67126e80a70ada1ab045848c60c4887c2",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/MediaPlaceholder.vue",
+      "sha256": "fdd7019c256bcf9ad437f473f4a1de30587d6d79db1dd7029e62111b68dc8a5b",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/MegaMenu.vue",
+      "sha256": "9bb4a7e1b7d696ab2ac1dc5cbe9dba4371245af08608d271877ea79c4b182d35",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/MenuTrigger.vue",
+      "sha256": "21a754a42a08e8687154f95de402b62b284bc7472495f6f6083df6c9054c750b",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/MetricCard.vue",
+      "sha256": "0231f1ec4c7e2b8f8b1d5bcd39c9979e03d678b869215212326f09700ff2eaa4",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/MobileMenu.vue",
+      "sha256": "cd2d91aaae396ce468477f7e8222b05955ef42cbea4a82cda902e4c0cd12c565",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/PageHeader.vue",
+      "sha256": "aa2c940b4782936722f723829e37e29e7f4eaa4fd4f5b660935556e748ddb08f",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/PaginationBar.vue",
+      "sha256": "053e59fce67f575ecc01a612eaec26f327cb40b72260122dd770472eb76e7480",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/QuickActionCard.vue",
+      "sha256": "d428c549bfb550ce9e92a2c15abd37186e6be765782538c595f4d10013ebb240",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/SearchInput.vue",
+      "sha256": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/SectionHeader.vue",
+      "sha256": "887423f26afbd841895984c46dc83a4f21ad172076b6ac623d2f9fb32c30b50b",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/SortableMediaList.vue",
+      "sha256": "3607a1ae6d51c68c7e4b2b0732fe41823f34bd065713f9ad02b96ca2e51f32d6",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/StatCard.vue",
+      "sha256": "df51707d522c55fc407b99a17e157394543db6b8c5d008f1e3eae48680646f3d",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/StatusBadge.vue",
+      "sha256": "d038fe9394a731b2751c9e4aba033cb5098d1bac375d6469db886f128e64d108",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/components/ui/WorkflowTimeline.vue",
+      "sha256": "eb475741951dd9c6cfd1b3f7cc4e1e086e0a4d73f0d8b56968d633622f2697ba",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/config/demoContent.ts",
+      "sha256": "a130d97d8ebcd47430c78128e6eb285e9b1123964873be334ff2a6b514bc05e0",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/config/generatedRolePolicy.ts",
+      "sha256": "edcc1d12c35ee3d070b4f68177af7d5a57739fd59001d9b222a5664bf2274052",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/config/moduleConfig.ts",
+      "sha256": "dc5e12667bb7db66808b075f6094b0cec92e71f7b4b8e7402a0321946736d16d",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/config/surfacePolicy.ts",
+      "sha256": "564db978718960596bee781316a8090fd200d8168d07dc1c42bf0df020eac025",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/config/terminology.ts",
+      "sha256": "95709fbb60a5f709467e2e89b1e527067ff938ea4bb2b4fa7e2890644db8f689",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/config/uiDna.ts",
+      "sha256": "1f26d2fd395d05e1c757bb058b4c90f041b9957a399317f6659d8c4e3b31e155",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/config/uiProfile.ts",
+      "sha256": "c74699ee0665ee85de0a0918f69570931cfcd8f2391b1206c5aed84e684e4f9e",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/layouts/AdminLayout.vue",
+      "sha256": "9ac8a32187e28c3f0262ee9e8cb53c42c9e8d6e604d7442aa7f501175f107991",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/layouts/PublicLayout.vue",
+      "sha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/locales/en-US.ts",
+      "sha256": "bd0543db2febe086e8d5725b2901804133dc85056b526d2f73c8fcaa5b74855b",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/locales/index.ts",
+      "sha256": "1ac3cc4109cd36e0b0738e75f453e186bd42cc2aed69d95cff420e23fc2838ec",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/locales/zh-CN.ts",
+      "sha256": "370eccbc69edd7e1c9760512aeab802336e445aa65c3cd6938f6fc9221b46beb",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/main.ts",
+      "sha256": "371817d8f7d98341d969b33f7fdc7c40683b593318994dc784aee048415a8b0a",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/router/index.ts",
+      "sha256": "158eae48ca13dadd43a9fa95ba700f80ec60b19b1f9779cbc7aa2f5eca876783",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/stores/auth.ts",
+      "sha256": "f661f2360bd770e9fe9c0e08327bbc5f554f7dd56835b8f309c682c5f5315a12",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/utils/media.ts",
+      "sha256": "bae9afaa3bb3c0c914e14bba6bc2e1e6ac70e863fcb922ad0a21e8a98fc726e8",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/utils/presentation.ts",
+      "sha256": "5954bdbdc645ec6b6959669ed63146cb8edba8f233a1768442649a22d868a47c",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/AccessDeniedView.vue",
+      "sha256": "ac6474a7da14674936ff66f123be7591d64233d6763fc9b8186fac12ffd4b178",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/BlueprintPageView.vue",
+      "sha256": "712a18721f758b7b1f8f042370f5e2fc456483434d8eb714bd4c9ca5475e8c1a",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/HomeView.vue",
+      "sha256": "ada6a95737eb3b2596b5b39c513241f6a009918b96d1597acc02131210b5aa94",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/LoginView.vue",
+      "sha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/admin/AdminTableView.vue",
+      "sha256": "02d836b4bb9024738c6681a4025232106ac057ed56b79e8705b65224832cc78e",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/admin/DashboardView.vue",
+      "sha256": "5e44661d5844c28b787a4e33938b8ff183978b0e94a3f72a0268577a5d14c804",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/admin/MediaAdminView.vue",
+      "sha256": "2495f829e300b552659a0a3f53e2914448eef93f142065c82a031c619367b351",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/admin/ReviewAdminView.vue",
+      "sha256": "7f9b4982d044158c01fbd30acc7c59e8030684ce2d548d1e01589a6a246b1c24",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/admin/RoleMatrixView.vue",
+      "sha256": "307425f7a2a7b06abc28585e61c41c9a96ab142e98d20f23b09aadf81f983ca5",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/dev/UIShowcaseView.vue",
+      "sha256": "71809d458b089c8226323511ec55d3affb67d46bca0ca2924806b3ab72e6ec80",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/user/AccountCenterView.vue",
+      "sha256": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/user/FeedbackView.vue",
+      "sha256": "2df3988d17ef0db6450e64d607b9998142525870bef37f1284687611b36beb49",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/user/ForumView.vue",
+      "sha256": "0076bd600a225c54051c00c5d9a971f1b765ba6e5912026cd6209c2b8b8f2865",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/user/NotificationsView.vue",
+      "sha256": "9c595648f8b207e2d476a75d7b90414ef24b391f0b6cda9b6962d6c793d54964",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/user/ResourceDetailView.vue",
+      "sha256": "a2ead9629667a4c4aca7ca55dc7860334bb00922ce253b5f7c2f24f10c119810",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/user/ResourcesView.vue",
+      "sha256": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/user/ReviewsView.vue",
+      "sha256": "5ef41a3575729e686874fae6a906f6cd90e93a245b9b29575be4cdd7e693be08",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/src/views/user/TaskWorkspaceView.vue",
+      "sha256": "50bb586bb0c2a364e7122c217c1002fd710cca149e0d369017c0869a806004ec",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "sha256": "ed42125ee250ce9ef56b70e265a5d820df6cfe7abcdc34c566226ec56e58e818",
+      "component": "Canonical Frontend Template",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/compiler/fixtures/clarifications/ambiguous-resolved.yaml",
+      "sha256": "9b1a87c233a3b4cc4bf5caa9c19f812e5fce6af986d47b8a8f822ded9e0d7470",
+      "component": "Legacy P1 Compiler",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/compiler/gates.py",
+      "sha256": "c265b12e2c127c6859380810bdb36291064ba835e7c311e5238764189d3ab0d4",
+      "component": "Legacy P1 Compiler",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/compiler/models.py",
+      "sha256": "ff4041982129b54e99faa2e1c683340a8d6fee1f2985f90fbc13a1cd7e3dc41b",
+      "component": "Legacy P1 Compiler",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/compiler/normalizer.py",
+      "sha256": "c2fb4f8ef166c128b0127863b3d40b1deefc50f24114e8d5882db1e0423e1d35",
+      "component": "Legacy P1 Compiler",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/compiler/output_writer.py",
+      "sha256": "3044bc674c0441ee37d5a9ee45192e26b8e07d054774fd47829da3a0e374ca73",
+      "component": "Legacy P1 Compiler",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/compiler/policy_loader.py",
+      "sha256": "551149e234eba24c0d8e7c520f64547dbfdaeaf358ebf65fd619b6c68c1f31d3",
+      "component": "Legacy P1 Compiler",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/compiler/prompt_builder.py",
+      "sha256": "cf8c1bc815d437707fd364a4c8278386a710c28a8e08b887bef2c99d5b311bb4",
+      "component": "Legacy P1 Compiler",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/compiler/requirement_compiler.py",
+      "sha256": "2adda2716b956eb02f4b62b23ff00cb46c4ec80d42fe0fcc0fe76751f35cef42",
+      "component": "Legacy P1 Compiler",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/compiler/tests/test_requirement_compiler.py",
+      "sha256": "d8b7538c2c21c7e61cbe188cd623c5c2f5b239e292faa3cc289326ee3ac4939b",
+      "component": "Legacy P1 Compiler",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/compiler/yaml_io.py",
+      "sha256": "807e9b211fc5cbcbd16cf9260c57fccd76783c687a4199db54741de0302dfc2e",
+      "component": "Legacy P1 Compiler",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/default-decision-policy.yaml",
+      "sha256": "25c458a4d8c00f0f4342c351e80695af63c97f3ac3d50ae5444be4cc3d718bf1",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/delivery/delivery_agent.py",
+      "sha256": "68fb40ddbbb53db50b3638e91414386be4ebb47c033af05750b3bba4ae1bee00",
+      "component": "P8 Portable Delivery",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/delivery/tests/test_delivery_agent.py",
+      "sha256": "759d09573d7c606a4ec10dabdbd5a38db216e4ef867fdc02517f4c7848eabe81",
+      "component": "P8 Portable Delivery",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/examples/service-rental/normalized/customer-spec.yaml",
+      "sha256": "eb86aa45fa09aef4df5aab9cc7225476a0492a16b2e608c3a1c68a0de14326c5",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/conversion_executor.py",
+      "sha256": "3cca3b91322ee42aed3d3bdc7bc1b87e1602d7280b3c8a75ba02710bd46f50e5",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/fixtures/run/p1/requirement-result.yaml",
+      "sha256": "e368eea84a105e3ecc1b7091cb5b661343955c24e315d6358e9934abb97f12eb",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/fixtures/run/p2/domain-extension-plan.yaml",
+      "sha256": "f60e9f272eef711ade9ea16d99091bdf697dfe191e72f035265d13d2fc65f948",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/fixtures/run/p2/mapping-result.yaml",
+      "sha256": "2a8e569ad89bec854059ea0b579860b5e664a31aa28f89cd9fecee7bbfa02e11",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/fixtures/run/p2/module-selection.yaml",
+      "sha256": "cd4edd3bf718eb7f36ba3c58698c29add4eb04871aa7ec38305a81b7c13be024",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/fixtures/run/p2/role-capability-matrix.yaml",
+      "sha256": "224e35700e582df769b4d285830f208e1ad4a228342ac038851d12045139ac82",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/fixtures/run/p3/customer-build-spec.yaml",
+      "sha256": "cadfd4f4cba94b1745dd4bd4763097862487e381e2440e83beb1e2672cf7a9c6",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/fixtures/run/p3/planning-result.yaml",
+      "sha256": "1badd818a1e59c094f16d7b11615aa6a14ae36f89b2ad508c8501b89ba62e2f1",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/fixtures/run/p3/product-plan.yaml",
+      "sha256": "44e60cf20912f9efa68e8fb27e9b0da760a4ed1bd69726ca1f4bf34c8819b328",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/fixtures/source-template/config/base.yaml",
+      "sha256": "89b40522e95c819d4eb2185deb2d78de60f9d77195e4c6de73e588528f8f56d3",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/providers.py",
+      "sha256": "b70816ddb8d8bb038e6fde96a7109877e757024b7d267d1f13e4118245db6381",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/tests/test_conversion_executor.py",
+      "sha256": "0e21bdefd227fd00d99fb8c4e3b7dac91acbf89096ab56fa09e8833343781236",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/executor/yaml_io.py",
+      "sha256": "89555a722bc698ecfd1540a5edd8b47eb3a7af85d03eeca1eeb6a0a87689a954",
+      "component": "P4 Generic Blueprint Materializer",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/experiments/element-plus-accessible-name-proof/package.json",
+      "sha256": "b179082211d517930cf4e58003e805e5433be99b87a13648db1b9c860d8564c1",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/experiments/element-plus-accessible-name-proof/src/main.js",
+      "sha256": "18fbd1fe57965ae9d5afaa21f623f5e98e0a9ad5726deaa133709c5e97b4eda6",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/experiments/search-select-exact-dom-proof/package.json",
+      "sha256": "17968b4cfa9c0f45a9de2cade107abf85dd83591d1e715ae9742c9ee3400c3bf",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/experiments/search-select-exact-dom-proof/src/main.ts",
+      "sha256": "1fa521d4f4fbed59ce641f7138bc96d54cb140011df0e17cb689d91bd2081ebb",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/env-project/delivery-manifest.yaml",
+      "sha256": "28cb0eef312a53a83b70dbd4131530f0402fd49baf34e69c54aeda3adce2ff70",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/invalid-manifest.yaml",
+      "sha256": "77b447b1c1a21708a14bb139137218b587fbc5d024e83d68199c2a782f878ec9",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/leak-project/delivery-manifest.yaml",
+      "sha256": "cd6caca069d8a6e566dccbe714af54c58c8d6e145ad79c734c3b90c7ef0eb843",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/runtime-missing-project/config/app.yaml",
+      "sha256": "abbcfe86aa9f7bbfb8e4072637809286db5f4e513de7ae077edf5c8fe1926964",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/runtime-missing-project/delivery-manifest.yaml",
+      "sha256": "a02c73e5c2a9a8d30b59c43afef2177b10455acde1f513d6f8114ea420289bf0",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/valid-project/config/app.yaml",
+      "sha256": "6f2957e777e59d9d8c08990c05d9edce7e629f4f14d29ea5e43afd2443d5cbda",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/valid-project/delivery-manifest.yaml",
+      "sha256": "35cbe12202aabd555271ea1e0a5311de021e2f796fc7badedfcf70cc9d68ae43",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/valid-project/docker-compose.yml",
+      "sha256": "af91e6d984e177957f1b4571616db75774261c8f597c4ec691fcd7582342cf8f",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/valid-project/requirement-workflow/runs/demo/p2/canonical-mapping.yaml",
+      "sha256": "e6e5855673038e3f50823959eef44a8af52b78cd3b3dcdf41de8f0882867b5ea",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/valid-project/requirement-workflow/runs/demo/p3/product-plan.yaml",
+      "sha256": "57b2352640a1485d806de04cb149d512efd2d001e8c5d6dc3eb819e5e7c867da",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/valid-project/requirement-workflow/runs/demo/p4/execution-journal.yaml",
+      "sha256": "709aaa6b17e29d89f558636040ff9e3dec95ce71e320d822a90ea60f385d830f",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/valid-project/requirement-workflow/runs/demo/p4/execution-plan.yaml",
+      "sha256": "709aaa6b17e29d89f558636040ff9e3dec95ce71e320d822a90ea60f385d830f",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/delivery/valid-project/requirement-workflow/runs/demo/p4/execution-result.yaml",
+      "sha256": "709aaa6b17e29d89f558636040ff9e3dec95ce71e320d822a90ea60f385d830f",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/invalid/canonical-mapping.yaml",
+      "sha256": "36cddd65912fcd4a78fbff11d2ce85f2cc332fe746d6be187cc156a8a654570c",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/invalid/customer-build-spec.yaml",
+      "sha256": "7cef0a5e1fd2022dc25052d1b28fc8febbf4e1a43887142147349668f39e1e6f",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/invalid/customer-requirements-invalid.yaml",
+      "sha256": "4b01b57ecbb4c8cdce035df0b1e8d330ffd85b97f383d50b207aa7554c5827f7",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/invalid/customer-requirements.yaml",
+      "sha256": "fbb0c3c0cee38c6ea17e8daf67fa13b11cd16528277ba1bf02deefa0b9dfa356",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/invalid/human-acceptance.yaml",
+      "sha256": "e3479f4bfb23b674dbe605c578f72daa3045db22c1a41c596888c75c27b4869d",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/invalid/product-plan-disabled-surface.yaml",
+      "sha256": "ee5ffad8b072f4de8c1e2a76225ae7f8aa358ac5639f45e46c2e0c69d40859cb",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/invalid/product-plan.yaml",
+      "sha256": "5bdaf26fa6a87267c34fe0324a199d3cce25cbd8a56eda79b25c8ddd66dcc356",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/invalid/role-capability-matrix-invalid.yaml",
+      "sha256": "139b6be8e57f3f287c2fd9108c87bd993318da85f33d9f79fbc7b2f69c5dcf13",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/invalid/role-capability-matrix.yaml",
+      "sha256": "139b6be8e57f3f287c2fd9108c87bd993318da85f33d9f79fbc7b2f69c5dcf13",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/invalid/validation-runtime.yaml",
+      "sha256": "20092019d07d427305d2b6cd8da887377f2c0c3e633ff45a689c778c32aca567",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/invalid/validation-static.yaml",
+      "sha256": "216b52f41dc717c1a9a9c1e6e351156c0a4aa1bdbca9134c503ebf0ca21fb395",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/valid-ski-v1/canonical-mapping.yaml",
+      "sha256": "57f4823b3d490aba5fc13b5cfcd04111f84a1c72e7726cf6a5bc6e1a7a4c3935",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/valid-ski-v1/customer-build-spec.yaml",
+      "sha256": "b666ae05e9681d1ce514a5553c2cd6ad51a6162b9dea0e4530594bb6206aa1a7",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/valid-ski-v1/customer-requirements.yaml",
+      "sha256": "5bc357e1ef868a89263c999a0f9063691a2149357168fbd7041a29d98c7b7c7f",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/valid-ski-v1/human-acceptance.yaml",
+      "sha256": "091cebc26696374c753a773e0d7df63cf90753918c1b8f76b3820f2fd59c83ee",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/valid-ski-v1/product-plan.yaml",
+      "sha256": "2af7733e2031b41c6e27c6d610d7736cf13a3ae87a555607ce00b16590f837f6",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/valid-ski-v1/role-capability-matrix.yaml",
+      "sha256": "1e4044f09ee4f94a679085a01821f73019b06e9e75ef74d78e04bae00444c1cd",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/valid-ski-v1/validation-runtime.yaml",
+      "sha256": "a1c21e4c608fe0a55791f2af13bc87fa49590af987cb1f1c35cd6dada3f2caab",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/fixtures/valid-ski-v1/validation-static.yaml",
+      "sha256": "f07aefaa6a789f54c2bb41c9d44ddb872de879ea704d0f5778d146d6221de754",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/knowledge/canonical-module-capabilities.yaml",
+      "sha256": "4df28a998030256e672c32f73766d7637bac0bae376e6631f05c31bfc6c84baa",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/canonical_mapper.py",
+      "sha256": "346dea2d30022eb2ec9528425c977c2bd09cfd9bf014291cd68a10c6da908050",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/fixtures/customer-requirements/escape.yaml",
+      "sha256": "d150a8a04145e3ce74756db4eb8948914ec8d27b6d3617fdc62a48f37673ba3f",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/fixtures/customer-requirements/grocery.yaml",
+      "sha256": "2d32a52b09e1768a03d8d35e2e9cdbb1fbb0395f2a9d783907e059f2fa41eef9",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/fixtures/customer-requirements/non-pass.yaml",
+      "sha256": "2f584b1e9c717a063c10ec5ab1a160a86da94fa57d0b51918843f397b84c2195",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/fixtures/customer-requirements/relabel.yaml",
+      "sha256": "619027eb20f5ce5c9837978119d32638b115dec46a9be7bcea4da55a3fd0bd1d",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/fixtures/decisions/force-escape.yaml",
+      "sha256": "4c8f8963c000523e62cac37d7fd45732d5c5e152f6f6a6842401159556703c39",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/fixtures/model-responses/p3-leak.yaml",
+      "sha256": "54cfdab54a00f7105b083c8484796652690e139ea372a12ad4214307f8ff4431",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/fixtures/model-responses/p4-leak.yaml",
+      "sha256": "f2c4573b284412915f5e47dafafa0dd5cf24d238c8e6a58092d5c6c4bab1caea",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/fixtures/model-responses/schema-repair-exhausted.yaml",
+      "sha256": "9b1e21b68249bbf79ec82f6957528798a05c98954d7f33ecb078a0263aaea833",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/fixtures/model-responses/schema-repair.yaml",
+      "sha256": "7d385a91dab306c8f584869becfe952ef6addc401420bba2a97afebadd2de043",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/mapping_validator.py",
+      "sha256": "09a883de33c80ad95aeebd320e0702e25c72ddcc6d064d3ae33e4b927fb14aea",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/models.py",
+      "sha256": "c6d2f27a79cfea3193fc54d782a1fdf908557be5cb4c8cf81e775a5de2af751e",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/policy_loader.py",
+      "sha256": "10066c1fe180568853150b5c636716410b29b59b1a45826989132196b11c7579",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/prompt_builder.py",
+      "sha256": "3eb2d9c38bd9a28d9723484f947f31456545af60067193408b6978a13ff63c77",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/tests/test_canonical_mapper.py",
+      "sha256": "23a5316ab1d6edcf3dab21fa8c6996559955a22aa356ec0dddfc0b5a9e3a04ff",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/mapper/yaml_io.py",
+      "sha256": "066a260d5645c80c1163bb502cfdd52c9ee6b7be0f497f2a8dd72d04b9d155c1",
+      "component": "Legacy P2 Mapper",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/orchestrator/tests/test_workflow_orchestrator.py",
+      "sha256": "3d2058cbde343b1c1ad3947f59420bfe63e52768fdcdb432fe9030096c7fe4ba",
+      "component": "Orchestrator",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/orchestrator/workflow_orchestrator.py",
+      "sha256": "c5f61e45e1c011f162a67b947dadde8c68663485f99964adc1986c06289ad09a",
+      "component": "Orchestrator",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/planner/fixtures/model-responses/invalid-ui.yaml",
+      "sha256": "92baed8c43e7ffe50963b344712d8dd13df03e0118a9863323dbc1a0a2f6fb0e",
+      "component": "Legacy P3 Planner",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/planner/fixtures/model-responses/media-insufficient.yaml",
+      "sha256": "5095f6836733cdd16411606f61edee5e1838ebb98b6a9fa53b043130df197eaa",
+      "component": "Legacy P3 Planner",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/planner/fixtures/model-responses/p4-leak.yaml",
+      "sha256": "1bbf5c747942bfafa292c5fc3714973e9cd5be97d61785c62a6451fa5e374bed",
+      "component": "Legacy P3 Planner",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/planner/fixtures/model-responses/schema-repair.yaml",
+      "sha256": "b3a817ea14055ef72c443abd7dc836f483fae7f3396c1367d8330b8759248981",
+      "component": "Legacy P3 Planner",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/planner/models.py",
+      "sha256": "ce89b47be27806d45fb7b3e1d7427d6825a1f0ff61817d09f4f338939ca5bd34",
+      "component": "Legacy P3 Planner",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/planner/planning_validator.py",
+      "sha256": "1de62fa9cb2fc05955f02f595dbd8eb3343b54f07ba0277180333b5e46760727",
+      "component": "Legacy P3 Planner",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/planner/policy_loader.py",
+      "sha256": "29560908cf09341a62c9936838e0b9583334d751a76eeccb6bc071855b272b9a",
+      "component": "Legacy P3 Planner",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/planner/product_planner.py",
+      "sha256": "daedd8fd38387c45b9def1f1cd67813a768be7429cd54f6a86c0b1948a04023f",
+      "component": "Legacy P3 Planner",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/planner/prompt_builder.py",
+      "sha256": "74e1a77bb853524304e68ca281fa3d18453d0d0174d0fc45e8c8c33f4db05d99",
+      "component": "Legacy P3 Planner",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/planner/tests/test_product_planner.py",
+      "sha256": "6f80c3c5efceb369e692218c6184c7b34647c47136fa9bed20390bca26ee850c",
+      "component": "Legacy P3 Planner",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/planner/yaml_io.py",
+      "sha256": "05d03fd0b4ceda785eff6c6205a758856f6172d45b6df92f42f33cbcbaff7711",
+      "component": "Legacy P3 Planner",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/policy-index.yaml",
+      "sha256": "86d8913f9b5d02c4a6e4ea2404b34db27fbdbfb346ba52e407823cc93834eb30",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/repair/repair_agent.py",
+      "sha256": "7f572ff85aad7ab4c1cbf8f8592c54aeb79b25552b36988751e205ebc236d811",
+      "component": "P7 Bounded Repair",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/repair/tests/test_repair_agent.py",
+      "sha256": "7aaf7188012fd556241d50162b7596c64230e509dd4db3aaaf2e0d4707c2a1f9",
+      "component": "P7 Bounded Repair",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/business-blueprint-v1.schema.yaml",
+      "sha256": "8a5c50f798c167e7450d93f1d3a5d40cedf5578b810496701a8eac4e955b4cba",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/canonical-escape-plan.schema.yaml",
+      "sha256": "98dc0c1ab94ec68128d7289660f21ae547d643da7b37ed93d7a6b92fd2734431",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/canonical-mapping.schema.yaml",
+      "sha256": "a21ea4499eeb535e29518c7f38d9f78bd2efb780e119cc14ed5d5d83ee5af596",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/customer-build-spec.schema.yaml",
+      "sha256": "122ca7fb07b9641745c0bd4fca71485ef60c26eda62eb8e237dbebc256065349",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/customer-requirements.schema.yaml",
+      "sha256": "24600297d67770f187812ea2f88781258e42ed155cc2f036e2243e619d4f1225",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/delivery-manifest.schema.yaml",
+      "sha256": "594c2def7bcd6ea02210892cd8054cd1bc19ed939364acb179c353573539bfbc",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/domain-extension-plan.schema.yaml",
+      "sha256": "f5fecb2c4f4a3413804ce254ab6146096bf7b7f649aed17bae7cf64503faac5e",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/execution-journal.schema.yaml",
+      "sha256": "d34042ece52227fbc7d7149100d58979975aa163a77b7ab1d0852d93f32c07d7",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/execution-plan.schema.yaml",
+      "sha256": "eeff4a93171a85c59f9f02c989aaed11d542c94fd0122506c17e5892132f5dd8",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/execution-result.schema.yaml",
+      "sha256": "ea4ca7a4dc0fcb13a047ec99b367cf9cfdfca1d880a24530dda64c9fbf32cd2c",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/human-acceptance.schema.yaml",
+      "sha256": "5e53fcc3bdb0e2f64479ef211255c6a07409c87e6de3dd44fde6681f48d72f91",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/mapping-result.schema.yaml",
+      "sha256": "2cb51507043087aa252cbadda2a87dda9410d6a2dd6c408969d056a5d6efa400",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/module-selection.schema.yaml",
+      "sha256": "4ff871029fa6754f979ae4bf9489d23f036ff60152f4fbbebcaff0e37c98c0c8",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/normal-generation-result.schema.yaml",
+      "sha256": "fc780b57eaa4bbd63c38d0fcb78be4e9ed241daf77c10c0731829b44411f27eb",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/p5-finding.schema.yaml",
+      "sha256": "7639d2021289c630e39b761a5d4eb7cb806aed08286e89ece2beca05cebabe5a",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/p5-repair-handoff.schema.yaml",
+      "sha256": "6644b06345d2dca6e74bbb9a65c720696d228e5b976167487499590f3ff72d26",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/p5-validation-result.schema.yaml",
+      "sha256": "efe6db18472b45af0499df84cef195ab1c1401637332cb711d0592388c3d9329",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/p6-finding.schema.yaml",
+      "sha256": "295d2f0f28619f3d4497b595d2d320bcde2242a5c0f2e1ce560754935e776508",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/p6-repair-handoff.schema.yaml",
+      "sha256": "c798fa21d718095e6b528699df4818988eb20b56e61ac579ad5e184bf3c007ed",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/p6-visual-validation-result.schema.yaml",
+      "sha256": "e4db13fbe9ab607b4656cd74f6647e485661277cc8fc4c1536819a1ea3d52b97",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/p7-repair-plan.schema.yaml",
+      "sha256": "646dd26947c7fc5516a8a66fe004b6efeb660d6e8b0d0ddbc3e6b54a6a2d6880",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/p7-repair-result.schema.yaml",
+      "sha256": "df5c8cd98c5b142b50161396919270d706d8d78d3387b4ccf5c31a74b0c8346b",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/p7-revalidation-handoff.schema.yaml",
+      "sha256": "95c229a4fa9ba8c05ba829ad54492cccc68b95677ece69c0ed59731b27114c36",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/planning-result.schema.yaml",
+      "sha256": "4714d9913452481f64ccab3c7ca4b06a8413b2a537039944b1b21aa28af654be",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/product-plan.schema.yaml",
+      "sha256": "bd77dc36473bd12a89de7bc626ec6604bd73933cfcc92ef2768ebb5b03c83cd3",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/role-capability-matrix.schema.yaml",
+      "sha256": "4f93f83a9518b524f624848dd3b543ee57c95ab1e43a002060d5376e5092314b",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/schemas/validation-result.schema.yaml",
+      "sha256": "637b7e5426299eb27bec81dce1e1f9ef44145a018adae79a59703d987d342070",
+      "component": "Artifact Schemas",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/semantic-blueprint/adapter.py",
+      "sha256": "929d37d8172b3ee056192ba7059b6d837bc64ca4c9d35872b1f39912cbb160e0",
+      "component": "Semantic Blueprint / Adapter / Blueprint Validator",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/semantic-blueprint/catalog.py",
+      "sha256": "0776fc91b606611638fee79b6e2580aff27ebc8cb836177bad32d894abf8749c",
+      "component": "Semantic Blueprint / Adapter / Blueprint Validator",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/semantic-blueprint/models.py",
+      "sha256": "1b89aaf7d351dfdf5a146a987d52556ea91577c2752ea781f6cbcb6578c3fd9e",
+      "component": "Semantic Blueprint / Adapter / Blueprint Validator",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/semantic-blueprint/prompt_builder.py",
+      "sha256": "402dbf7e893b8cf5788cbaacd36b4e81e57c8215d953f54fd6241303cd3c65cf",
+      "component": "Semantic Blueprint / Adapter / Blueprint Validator",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/semantic-blueprint/semantic_blueprint_agent.py",
+      "sha256": "e940fbb8310762b41f3b81335aa6de9cb5f0fc58fe2aebd29b863e0e7010ef42",
+      "component": "Semantic Blueprint / Adapter / Blueprint Validator",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/semantic-blueprint/tests/test_semantic_blueprint.py",
+      "sha256": "85ebc03ffd3d1c76f7ec5f94318b3ead4106a2760c78c1b9c4be8dd0cb11d233",
+      "component": "Semantic Blueprint / Adapter / Blueprint Validator",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/semantic-blueprint/validator.py",
+      "sha256": "bcb09cab1e114d2f5c29fb26ceefd97901b7e26b9a01c4a2c003e3a97c5187db",
+      "component": "Semantic Blueprint / Adapter / Blueprint Validator",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/semantic-blueprint/yaml_io.py",
+      "sha256": "56a9ee44fae5c37eb40471f1091f872aefac87bedbce8469ba444cbb2f157345",
+      "component": "Semantic Blueprint / Adapter / Blueprint Validator",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/templates/conversion-validation.yaml",
+      "sha256": "0e8f5be35d2a21fab797aa14b751de9d26e03ce284b8152b835c2fdbf56682c9",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/templates/customer-spec.yaml",
+      "sha256": "78971cea6127027c9c476fe847f61fa978e9068bd4bf579bd97bf9b67f435ce5",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tests/test_prepare_customer_delivery.py",
+      "sha256": "c6c114c3cdd235889df55ba19a440d6c7b99365ff02becd75adc0472f96f6fb4",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tests/test_validate_workflow_artifacts.py",
+      "sha256": "4741f4f9f2d0e732afc0069e811b058c76aacc5feecec6d9d265abbde6811d3a",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/action_traceability_scan.py",
+      "sha256": "45b9b06606cec8993d34fe30f975a4626ba1df76a1466df61842ec8cbadaecae",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/blueprint_validation_contract.py",
+      "sha256": "d6da5873759c232ebcb80ca4b78c4427b830d7f75e6730537742366f042bb5f1",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/customer_facing_term_scan.py",
+      "sha256": "d5763de8224589859ebad56c81931f5ee137135960cad5c62a860119c7f961c9",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/demo_media_scan.py",
+      "sha256": "403d39fb10475f94707ebe9e1dd84e808058395997031b6e11f709ca46d27150",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/java_layer_mixing_scan.py",
+      "sha256": "0e9078a37e689258a934d3ade91feaf3b05a87643049474bf8412575dc0cb531",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/localization_scan.py",
+      "sha256": "14e0de4a52fb01bfa19b7fd75ad27b5a95b95be6512ddf29785dcce9398f09b1",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/prepare_customer_delivery.py",
+      "sha256": "2422d6afac34574be8c56e26fcdab2f9dfd51d492c142af97c99f87942a8c550",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/route_nav_role_scan.py",
+      "sha256": "b6b2ce44914ad7ce6ed58852ef0c5a82707734389289675a83935fc315760e0a",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/run_canonical_workflow_v2.py",
+      "sha256": "b2b70be53d94c704aaf3d880405ea367ec5ab8f55eaa312af465e1efb365825b",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/tests/test_run_canonical_workflow_v2.py",
+      "sha256": "7672ffe32db293f5b84d7a5ba821503ee49ebc54045d0be978e3110ea3dca6f6",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/tests/test_traceability_contract.py",
+      "sha256": "c294115ddb3e0109b8bacbfb7c912b172db5e6733a877f2f5910b5ccb7c4e3b6",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/tests/test_validate_workflow_artifacts.py",
+      "sha256": "034a09307883668b230a9a974571cb9c33b4e8f9eecea1a69921b3d7658fa691",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/tests/test_verify_v2_baseline.py",
+      "sha256": "6be96d870c6f900a776f8c623f8ef511d7064bb8bfbe419013b9f9fe6e5cef51",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/traceability_contract.py",
+      "sha256": "79ce83f95d9f898f75c76148f09d00b9461456df30995d78e623b799704e1174",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/validate_conversion.py",
+      "sha256": "c46a861191f7fd2a8f52c795851f15e312f8aa530f8a102e9b62816c8c2f8757",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/validate_workflow_artifacts.py",
+      "sha256": "e0da3b2391fcc26aa5813f75cba2ef12247d835d5f700d26fa8be39d005205b2",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/tools/verify_v2_baseline.py",
+      "sha256": "7b261761c3d2f07ca42ab9514ee8733c716a8840d087f890356481d6908c043b",
+      "component": "Shared Tools / Normal Interface / Baseline Verification",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/validation/ski-resort-operations/normalized/customer-spec.yaml",
+      "sha256": "14cc8e12dc5793d52fed95df527437d90f91602d28a99c552754aedbbd0a8719",
+      "component": "Repository Executable Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/validator/tests/test_validation_agent.py",
+      "sha256": "b1c82ed23f0ac0259142479e57773ce658eb0bbe8f618f0b47c1699792615258",
+      "component": "P5 Blueprint-Aware Validation",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/validator/validation_agent.py",
+      "sha256": "ba2510ab15fdf67cea627e41e1109eefb904fc12bddeb6166e0551f84f24819f",
+      "component": "P5 Blueprint-Aware Validation",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/visual-validator/tests/test_visual_qa_agent.py",
+      "sha256": "f7f172e0e1097d642bc49b4e1968cd31236175d72ab0188717213cf1e19bc1d1",
+      "component": "P6 Blueprint-Aware Browser QA",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/visual-validator/visual_qa_agent.py",
+      "sha256": "3f13afdec5bb1500522e54f407dc972a9fc8f1f46a9f17ecacc1e8d67219b7f5",
+      "component": "P6 Blueprint-Aware Browser QA",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    },
+    {
+      "path": "requirement-workflow/workflow/canonical-conversion-v1.yaml",
+      "sha256": "9aad00b4145532228c7a831ff0c5d717f4800aeacc23103639f24bef8a1a08c4",
+      "component": "Workflow Contract",
+      "baselineVersion": "canonical-workflow-v2-generalization-baseline"
+    }
+  ]
+}

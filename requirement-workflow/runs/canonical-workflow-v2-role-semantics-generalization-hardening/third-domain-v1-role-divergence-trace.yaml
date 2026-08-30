@@ -1,0 +1,901 @@
+{
+  "mode": "CANONICAL_WORKFLOW_V2_ROLE_DIVERGENCE_TRACE",
+  "rawActors": [
+    {
+      "sourceSection": "## 1. 员工",
+      "line": 26,
+      "actorLabel": "员工",
+      "responsibilities": [
+        "浏览培训课程",
+        "搜索课程",
+        "按类别筛选课程",
+        "查看课程详情",
+        "提交培训报名",
+        "查看自己的报名记录",
+        "查看待参加培训",
+        "查看历史培训",
+        "查看考核结果",
+        "查看自己的证书",
+        "查看证书到期时间",
+        "发起证书续期申请",
+        "查看个人通知"
+      ],
+      "actions": [
+        "浏览培训课程",
+        "搜索课程",
+        "按类别筛选课程",
+        "查看课程详情",
+        "提交培训报名",
+        "查看自己的报名记录",
+        "查看待参加培训",
+        "查看历史培训",
+        "查看考核结果",
+        "查看自己的证书",
+        "查看证书到期时间",
+        "查看个人通知"
+      ],
+      "scopedEntities": [
+        "浏览培训课程",
+        "搜索课程",
+        "按类别筛选课程",
+        "查看课程详情",
+        "提交培训报名",
+        "查看自己的报名记录",
+        "查看待参加培训",
+        "查看历史培训",
+        "查看自己的证书",
+        "查看证书到期时间",
+        "发起证书续期申请"
+      ],
+      "workflowParticipation": [
+        "提交培训报名",
+        "查看自己的报名记录",
+        "查看考核结果",
+        "查看自己的证书",
+        "查看证书到期时间",
+        "发起证书续期申请"
+      ],
+      "navigationExpectations": [
+        "浏览培训课程",
+        "查看课程详情",
+        "查看自己的报名记录",
+        "查看待参加培训",
+        "查看历史培训",
+        "查看考核结果",
+        "查看自己的证书",
+        "查看证书到期时间",
+        "查看个人通知"
+      ]
+    },
+    {
+      "sourceSection": "## 2. 部门主管",
+      "line": 44,
+      "actorLabel": "部门主管",
+      "responsibilities": [
+        "查看本部门员工的培训申请",
+        "审批培训申请",
+        "拒绝培训申请",
+        "查看部门培训情况",
+        "查看部门证书到期情况"
+      ],
+      "actions": [
+        "查看本部门员工的培训申请",
+        "审批培训申请",
+        "拒绝培训申请",
+        "查看部门培训情况",
+        "查看部门证书到期情况"
+      ],
+      "scopedEntities": [
+        "查看本部门员工的培训申请",
+        "审批培训申请",
+        "拒绝培训申请",
+        "查看部门培训情况",
+        "查看部门证书到期情况"
+      ],
+      "workflowParticipation": [
+        "审批培训申请",
+        "查看部门证书到期情况"
+      ],
+      "navigationExpectations": [
+        "查看本部门员工的培训申请",
+        "查看部门培训情况",
+        "查看部门证书到期情况"
+      ]
+    },
+    {
+      "sourceSection": "## 3. 培训管理员",
+      "line": 54,
+      "actorLabel": "培训管理员",
+      "responsibilities": [
+        "管理培训课程",
+        "创建培训场次",
+        "编辑培训场次",
+        "设置场次容量",
+        "管理报名",
+        "查看签到情况",
+        "录入培训考核结果",
+        "管理证书",
+        "处理证书续期",
+        "发布培训公告",
+        "查看培训运营仪表盘"
+      ],
+      "actions": [
+        "管理培训课程",
+        "创建培训场次",
+        "编辑培训场次",
+        "设置场次容量",
+        "管理报名",
+        "查看签到情况",
+        "录入培训考核结果",
+        "管理证书",
+        "发布培训公告",
+        "查看培训运营仪表盘"
+      ],
+      "scopedEntities": [
+        "管理培训课程",
+        "创建培训场次",
+        "编辑培训场次",
+        "设置场次容量",
+        "管理报名",
+        "查看签到情况",
+        "录入培训考核结果",
+        "管理证书",
+        "处理证书续期",
+        "发布培训公告",
+        "查看培训运营仪表盘"
+      ],
+      "workflowParticipation": [
+        "管理报名",
+        "查看签到情况",
+        "录入培训考核结果",
+        "管理证书",
+        "处理证书续期"
+      ],
+      "navigationExpectations": [
+        "管理培训课程",
+        "管理报名",
+        "查看签到情况",
+        "管理证书",
+        "查看培训运营仪表盘"
+      ]
+    },
+    {
+      "sourceSection": "## 4. 系统管理员",
+      "line": 70,
+      "actorLabel": "系统管理员",
+      "responsibilities": [
+        "管理用户",
+        "管理角色",
+        "查看全部业务模块",
+        "管理基础配置",
+        "查看系统级统计信息",
+        "课程编号",
+        "课程名称",
+        "课程类别",
+        "课程简介",
+        "培训目标",
+        "培训时长",
+        "培训形式",
+        "是否需要主管审批",
+        "是否包含考核",
+        "是否可签发证书",
+        "证书有效期",
+        "状态",
+        "安全培训",
+        "技术培训",
+        "管理培训",
+        "合规培训",
+        "新员工培训",
+        "线下",
+        "在线",
+        "混合",
+        "草稿",
+        "已发布",
+        "已停用",
+        "场次编号",
+        "课程",
+        "开始日期",
+        "开始时间",
+        "结束时间",
+        "培训地点",
+        "培训讲师",
+        "最大人数",
+        "当前报名人数",
+        "状态",
+        "开放报名",
+        "已满",
+        "已关闭",
+        "已完成",
+        "已取消",
+        "剩余名额",
+        "是否已满",
+        "报名编号",
+        "员工",
+        "课程",
+        "场次",
+        "提交时间",
+        "申请理由",
+        "状态",
+        "主管审批意见",
+        "审批时间",
+        "待主管审批",
+        "已批准",
+        "已拒绝",
+        "已取消",
+        "已完成",
+        "未签到",
+        "已签到",
+        "缺席",
+        "员工",
+        "场次",
+        "签到状态",
+        "签到时间",
+        "备注",
+        "考核分数",
+        "是否通过",
+        "考核备注",
+        "考核时间",
+        "待考核",
+        "已通过",
+        "未通过",
+        "证书编号",
+        "员工",
+        "课程",
+        "签发日期",
+        "到期日期",
+        "状态",
+        "有效",
+        "即将到期",
+        "已过期",
+        "已撤销",
+        "申请编号",
+        "证书",
+        "员工",
+        "申请时间",
+        "原因",
+        "状态",
+        "处理意见",
+        "处理时间",
+        "待处理",
+        "已批准",
+        "已拒绝",
+        "已完成",
+        "培训报名已提交",
+        "培训申请已批准",
+        "培训申请已拒绝",
+        "培训即将开始",
+        "考核结果已发布",
+        "证书已生成",
+        "证书即将到期",
+        "证书续期已处理",
+        "标题",
+        "内容",
+        "时间",
+        "是否已读",
+        "类型",
+        "标题",
+        "内容",
+        "发布时间",
+        "发布人",
+        "状态",
+        "草稿",
+        "已发布",
+        "已撤回",
+        "基本资料",
+        "当前待参加培训",
+        "历史培训",
+        "待审批报名",
+        "培训完成数量",
+        "当前有效证书",
+        "即将到期证书",
+        "通知",
+        "员工数量",
+        "待审批培训申请",
+        "当前培训人数",
+        "已完成培训数量",
+        "即将到期证书数量",
+        "已发布课程数",
+        "开放培训场次数",
+        "本月报名数",
+        "待主管审批数",
+        "本月完成培训数",
+        "当前有效证书数",
+        "即将到期证书数",
+        "已过期证书数",
+        "课程类别分布",
+        "报名状态分布",
+        "培训完成趋势",
+        "证书状态分布",
+        "热门课程",
+        "关键字",
+        "类别",
+        "培训形式",
+        "状态",
+        "课程",
+        "日期",
+        "状态",
+        "员工",
+        "课程",
+        "状态",
+        "日期",
+        "员工",
+        "课程",
+        "状态",
+        "到期时间",
+        "员工",
+        "状态",
+        "日期",
+        "员工",
+        "部门主管",
+        "培训管理员",
+        "系统管理员",
+        "已发布课程",
+        "草稿课程",
+        "开放场次",
+        "已满场次",
+        "待主管审批报名",
+        "已批准报名",
+        "已拒绝报名",
+        "已完成培训",
+        "已签到员工",
+        "缺席员工",
+        "已通过考核",
+        "未通过考核",
+        "有效证书",
+        "即将到期证书",
+        "已过期证书",
+        "待处理续期申请",
+        "已发布培训公告",
+        "未读通知",
+        "中文界面",
+        "清晰的导航层级",
+        "Dashboard 有明显信息层次",
+        "列表、筛选、详情、表单层次清晰",
+        "状态使用统一视觉表达",
+        "工作流操作明确",
+        "桌面端布局完整",
+        "手机端不得出现明显页面级横向溢出",
+        "长中文标签应正常显示",
+        "不应出现大面积空白或明显模板残留",
+        "不应出现与本业务无关的旧系统文案",
+        "真实邮件",
+        "真实短信",
+        "真实支付",
+        "真实企业 HR / SSO 集成",
+        "真实第三方认证平台",
+        "生产级并发名额锁",
+        "生产级消息队列",
+        "真实证书签名",
+        "真实文件签章",
+        "真实组织目录同步",
+        "完整可演示业务流程",
+        "合理状态变化",
+        "合理角色权限",
+        "可观察的业务数据",
+        "可用的中文 UI",
+        "Docker 可运行",
+        "最终可生成安全 portable delivery archive"
+      ],
+      "actions": [
+        "管理用户",
+        "管理角色",
+        "查看全部业务模块",
+        "管理基础配置",
+        "查看系统级统计信息",
+        "是否需要主管审批",
+        "管理培训",
+        "已发布",
+        "已取消",
+        "提交时间",
+        "主管审批意见",
+        "审批时间",
+        "待主管审批",
+        "已拒绝",
+        "已取消",
+        "已拒绝",
+        "培训报名已提交",
+        "培训申请已拒绝",
+        "考核结果已发布",
+        "发布时间",
+        "发布人",
+        "已发布",
+        "待审批报名",
+        "待审批培训申请",
+        "已发布课程数",
+        "待主管审批数",
+        "培训管理员",
+        "系统管理员",
+        "已发布课程",
+        "待主管审批报名",
+        "已拒绝报名",
+        "已发布培训公告",
+        "列表、筛选、详情、表单层次清晰"
+      ],
+      "scopedEntities": [
+        "管理用户",
+        "管理角色",
+        "管理基础配置",
+        "查看系统级统计信息",
+        "课程编号",
+        "课程名称",
+        "课程类别",
+        "课程简介",
+        "培训目标",
+        "培训时长",
+        "培训形式",
+        "是否可签发证书",
+        "证书有效期",
+        "安全培训",
+        "技术培训",
+        "管理培训",
+        "合规培训",
+        "新员工培训",
+        "场次编号",
+        "课程",
+        "培训地点",
+        "培训讲师",
+        "当前报名人数",
+        "开放报名",
+        "报名编号",
+        "课程",
+        "场次",
+        "申请理由",
+        "未签到",
+        "已签到",
+        "场次",
+        "签到状态",
+        "签到时间",
+        "证书编号",
+        "课程",
+        "申请编号",
+        "证书",
+        "申请时间",
+        "培训报名已提交",
+        "培训申请已批准",
+        "培训申请已拒绝",
+        "培训即将开始",
+        "证书已生成",
+        "证书即将到期",
+        "证书续期已处理",
+        "当前待参加培训",
+        "历史培训",
+        "待审批报名",
+        "培训完成数量",
+        "当前有效证书",
+        "即将到期证书",
+        "待审批培训申请",
+        "当前培训人数",
+        "已完成培训数量",
+        "即将到期证书数量",
+        "已发布课程数",
+        "开放培训场次数",
+        "本月报名数",
+        "本月完成培训数",
+        "当前有效证书数",
+        "即将到期证书数",
+        "已过期证书数",
+        "课程类别分布",
+        "报名状态分布",
+        "培训完成趋势",
+        "证书状态分布",
+        "热门课程",
+        "培训形式",
+        "课程",
+        "课程",
+        "课程",
+        "培训管理员",
+        "已发布课程",
+        "草稿课程",
+        "开放场次",
+        "已满场次",
+        "待主管审批报名",
+        "已批准报名",
+        "已拒绝报名",
+        "已完成培训",
+        "已签到员工",
+        "有效证书",
+        "即将到期证书",
+        "已过期证书",
+        "待处理续期申请",
+        "已发布培训公告",
+        "真实证书签名",
+        "合理角色权限"
+      ],
+      "workflowParticipation": [
+        "是否需要主管审批",
+        "是否包含考核",
+        "是否可签发证书",
+        "证书有效期",
+        "当前报名人数",
+        "开放报名",
+        "报名编号",
+        "主管审批意见",
+        "审批时间",
+        "待主管审批",
+        "未签到",
+        "已签到",
+        "签到状态",
+        "签到时间",
+        "考核分数",
+        "考核备注",
+        "考核时间",
+        "待考核",
+        "证书编号",
+        "证书",
+        "培训报名已提交",
+        "考核结果已发布",
+        "证书已生成",
+        "证书即将到期",
+        "证书续期已处理",
+        "待审批报名",
+        "当前有效证书",
+        "即将到期证书",
+        "待审批培训申请",
+        "即将到期证书数量",
+        "本月报名数",
+        "待主管审批数",
+        "当前有效证书数",
+        "即将到期证书数",
+        "已过期证书数",
+        "报名状态分布",
+        "证书状态分布",
+        "待主管审批报名",
+        "已批准报名",
+        "已拒绝报名",
+        "已签到员工",
+        "已通过考核",
+        "未通过考核",
+        "有效证书",
+        "即将到期证书",
+        "已过期证书",
+        "待处理续期申请",
+        "真实证书签名"
+      ],
+      "navigationExpectations": [
+        "管理用户",
+        "管理角色",
+        "查看全部业务模块",
+        "管理基础配置",
+        "查看系统级统计信息",
+        "管理培训",
+        "培训管理员",
+        "系统管理员"
+      ]
+    }
+  ],
+  "blueprintRoles": [
+    {
+      "roleId": "ROLE-001-61117D",
+      "name": "构建一个用于企业内部员工培训、课程报名、培训审批、场次安排、签到、",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-5711C4"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "RESPONSIBILITY_FRAGMENT",
+      "normalizedLabel": "构建一个用于企业内部员工培训、课程报名、培训审批、场次安排、签到、"
+    },
+    {
+      "roleId": "ROLE-002-F1BFA5",
+      "name": "系统用于展示完整业务流程和多角色协作。",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-5711C4"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "RESPONSIBILITY_FRAGMENT",
+      "normalizedLabel": "系统用于展示完整业务流程和多角色协作。"
+    },
+    {
+      "roleId": "ROLE-003-FF861C",
+      "name": "二、用户角色",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-004-FF861C"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "SECTION_HEADING_FRAGMENT",
+      "normalizedLabel": "用户角色"
+    },
+    {
+      "roleId": "ROLE-004-D0821D",
+      "name": "系统至少包含以下角色",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-005-D0821D"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "SECTION_HEADING_FRAGMENT",
+      "normalizedLabel": "系统至少包含以下角色"
+    },
+    {
+      "roleId": "ROLE-005-A227CF",
+      "name": "1. 员工",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-006-A227CF"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "TRUE_ACTOR",
+      "normalizedLabel": "员工"
+    },
+    {
+      "roleId": "ROLE-006-68628F",
+      "name": "员工可以",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-007-68628F",
+          "SEC-023-2CD4EF",
+          "SEC-029-E15A1A"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "ACTION_PARTICIPANT_FRAGMENT",
+      "normalizedLabel": "员工可以"
+    },
+    {
+      "roleId": "ROLE-007-EE73DC",
+      "name": "查看本部门员工的培训申请",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-009-053E43"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "ACTION_PARTICIPANT_FRAGMENT",
+      "normalizedLabel": "查看本部门员工的培训申请"
+    },
+    {
+      "roleId": "ROLE-008-9388A4",
+      "name": "3. 培训管理员",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-010-9388A4"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "TRUE_ACTOR",
+      "normalizedLabel": "培训管理员"
+    }
+  ],
+  "malformedRoleFragments": [
+    {
+      "roleId": "ROLE-001-61117D",
+      "name": "构建一个用于企业内部员工培训、课程报名、培训审批、场次安排、签到、",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-5711C4"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "RESPONSIBILITY_FRAGMENT",
+      "normalizedLabel": "构建一个用于企业内部员工培训、课程报名、培训审批、场次安排、签到、"
+    },
+    {
+      "roleId": "ROLE-002-F1BFA5",
+      "name": "系统用于展示完整业务流程和多角色协作。",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-002-5711C4"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "RESPONSIBILITY_FRAGMENT",
+      "normalizedLabel": "系统用于展示完整业务流程和多角色协作。"
+    },
+    {
+      "roleId": "ROLE-003-FF861C",
+      "name": "二、用户角色",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-004-FF861C"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "SECTION_HEADING_FRAGMENT",
+      "normalizedLabel": "用户角色"
+    },
+    {
+      "roleId": "ROLE-004-D0821D",
+      "name": "系统至少包含以下角色",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-005-D0821D"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "SECTION_HEADING_FRAGMENT",
+      "normalizedLabel": "系统至少包含以下角色"
+    },
+    {
+      "roleId": "ROLE-006-68628F",
+      "name": "员工可以",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-007-68628F",
+          "SEC-023-2CD4EF",
+          "SEC-029-E15A1A"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "ACTION_PARTICIPANT_FRAGMENT",
+      "normalizedLabel": "员工可以"
+    },
+    {
+      "roleId": "ROLE-007-EE73DC",
+      "name": "查看本部门员工的培训申请",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-009-053E43"
+        ],
+        "sourceRequirementRefs": []
+      },
+      "capabilityCount": 79,
+      "hasAllCapabilities": true,
+      "classification": "ACTION_PARTICIPANT_FRAGMENT",
+      "normalizedLabel": "查看本部门员工的培训申请"
+    }
+  ],
+  "roleCapabilityAssignments": {
+    "capabilitiesTotal": 79,
+    "perRole": [
+      {
+        "roleId": "ROLE-001-61117D",
+        "name": "构建一个用于企业内部员工培训、课程报名、培训审批、场次安排、签到、",
+        "capabilityCount": 79,
+        "hasAllCapabilities": true
+      },
+      {
+        "roleId": "ROLE-002-F1BFA5",
+        "name": "系统用于展示完整业务流程和多角色协作。",
+        "capabilityCount": 79,
+        "hasAllCapabilities": true
+      },
+      {
+        "roleId": "ROLE-003-FF861C",
+        "name": "二、用户角色",
+        "capabilityCount": 79,
+        "hasAllCapabilities": true
+      },
+      {
+        "roleId": "ROLE-004-D0821D",
+        "name": "系统至少包含以下角色",
+        "capabilityCount": 79,
+        "hasAllCapabilities": true
+      },
+      {
+        "roleId": "ROLE-005-A227CF",
+        "name": "1. 员工",
+        "capabilityCount": 79,
+        "hasAllCapabilities": true
+      },
+      {
+        "roleId": "ROLE-006-68628F",
+        "name": "员工可以",
+        "capabilityCount": 79,
+        "hasAllCapabilities": true
+      },
+      {
+        "roleId": "ROLE-007-EE73DC",
+        "name": "查看本部门员工的培训申请",
+        "capabilityCount": 79,
+        "hasAllCapabilities": true
+      },
+      {
+        "roleId": "ROLE-008-9388A4",
+        "name": "3. 培训管理员",
+        "capabilityCount": 79,
+        "hasAllCapabilities": true
+      }
+    ],
+    "uniqueCapabilitySets": 1,
+    "identicalRoleCapabilitySets": true
+  },
+  "firstDivergence": "SEMANTIC_AGENT_OUTPUT",
+  "assignmentCollapseOrigin": "DETERMINISTIC_OFFLINE_BUILD_SEMANTICS_UNIVERSAL_ROLE_ASSIGNMENT",
+  "validatorMiss": {
+    "v1Status": "PASS",
+    "v1Findings": [],
+    "hardenedReplayStatus": "FAIL",
+    "hardenedReplayFindings": [
+      "ROLE_CAPABILITY_COLLAPSE",
+      "ROLE_WORKFLOW_SCOPE_CONTRADICTION"
+    ]
+  },
+  "adapterDisposition": {
+    "status": "PASS",
+    "roleIdentityPreservedThroughAdapter": true,
+    "createdRoles": false,
+    "preservedMalformedRoles": true
+  },
+  "p4Disposition": {
+    "status": "PASS",
+    "roleEvidenceFile": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/p4/role-materialization-evidence.yaml",
+    "preservedMalformedRoles": true
+  },
+  "p5Disposition": {
+    "v1Status": "PASS",
+    "v1FindingCount": 0,
+    "hardenedReplayStatus": "BLOCKED",
+    "hardenedReplayFindings": [
+      "Semantic Blueprint role capability model is collapsed",
+      "P5 check crashed"
+    ]
+  },
+  "p6ContextEvidenceFailure": {
+    "collectorFailures": [
+      {
+        "route": {
+          "role": "OWNER",
+          "path": "/resources",
+          "kind": "owner-business",
+          "account": {}
+        },
+        "status": "MISSING_ROLE_ACCOUNT",
+        "notes": "enabled demo account is required for role OWNER",
+        "timeoutStage": null
+      },
+      {
+        "route": {
+          "role": "VET",
+          "path": "/tasks",
+          "kind": "vet-work",
+          "account": {}
+        },
+        "status": "MISSING_ROLE_ACCOUNT",
+        "notes": "enabled demo account is required for role VET",
+        "timeoutStage": null
+      },
+      {
+        "route": {
+          "role": "ADMIN",
+          "path": "/admin",
+          "kind": "chart",
+          "account": {}
+        },
+        "status": "MISSING_ROLE_ACCOUNT",
+        "notes": "enabled demo account is required for role ADMIN",
+        "timeoutStage": null
+      }
+    ],
+    "v1CrashRoot": "collectorFailures route value was a dict and was used as part of a dict key",
+    "hardenedReplayStatus": "REPAIR_REQUIRED",
+    "hardenedUnhandledException": false,
+    "hardenedFindings": [
+      "INVALID_REQUIRED_CONTEXT_EVIDENCE",
+      "INVALID_REQUIRED_CONTEXT_EVIDENCE",
+      "INVALID_REQUIRED_CONTEXT_EVIDENCE"
+    ]
+  }
+}

@@ -18,7 +18,7 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 
-VALIDATION_EXPECTATION_VERSION = "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V1"
+VALIDATION_EXPECTATION_VERSION = "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V3"
 BLUEPRINT_MODE = "SEMANTIC_BLUEPRINT_V1"
 LEGACY_MODE = "LEGACY"
 VALIDATION_MODES = {LEGACY_MODE, BLUEPRINT_MODE}
@@ -109,6 +109,57 @@ def normalize_expected_role_id(role_id):
     return normalize_id(role_id)
 
 
+def normalize_materialized_role_capability_ids(role):
+    """Normalize P4 role capability evidence into capability id strings.
+
+    Semantic Blueprint roles use a compact string list. Adapter/build-spec role
+    rows also expose expanded capability objects. P5 accepts both evidence
+    shapes here and returns malformed entries for fail-closed validation.
+    """
+    if not isinstance(role, dict):
+        return {
+            "capabilityIds": [],
+            "sourceField": "",
+            "invalidEntries": [{"path": "role", "type": type(role).__name__, "value": repr(role)[:200]}],
+        }
+    if role.get("capabilityIds"):
+        source_field = "capabilityIds"
+        entries = role.get("capabilityIds") or []
+    else:
+        source_field = "capabilities"
+        entries = role.get("capabilities") or []
+    capability_ids = []
+    invalid = []
+    if not isinstance(entries, list):
+        return {
+            "capabilityIds": [],
+            "sourceField": source_field,
+            "invalidEntries": [{"path": source_field, "type": type(entries).__name__, "value": repr(entries)[:200]}],
+        }
+    for index, entry in enumerate(entries):
+        path = "%s[%d]" % (source_field, index)
+        if isinstance(entry, str):
+            value = entry.strip()
+            if value:
+                capability_ids.append(value)
+            else:
+                invalid.append({"path": path, "type": "str", "value": repr(entry)})
+            continue
+        if isinstance(entry, dict):
+            value = entry.get("capability") or entry.get("capabilityId") or entry.get("id")
+            if value:
+                capability_ids.append(str(value))
+            else:
+                invalid.append({"path": path, "type": "dict", "value": repr(entry)[:200]})
+            continue
+        invalid.append({"path": path, "type": type(entry).__name__, "value": repr(entry)[:200]})
+    return {
+        "capabilityIds": capability_ids,
+        "sourceField": source_field,
+        "invalidEntries": invalid,
+    }
+
+
 def derive_validation_expectations(blueprint, path=None):
     capabilities = []
     workflows = workflow_map(blueprint)
@@ -140,6 +191,117 @@ def derive_validation_expectations(blueprint, path=None):
         "roles": list(role_map(blueprint).values()),
         "navigation": navigation_entries(blueprint),
         "productLanguage": product_language(blueprint),
+        "roleIntegrity": role_integrity_report(blueprint),
+    }
+
+
+def role_capability_distribution(blueprint):
+    all_capabilities = {cap.get("capabilityId") for cap in blueprint.get("capabilities") or [] if cap.get("capabilityId")}
+    distribution = []
+    for role in blueprint.get("roles") or []:
+        caps = sorted({cap for cap in role.get("capabilities") or [] if cap})
+        distribution.append({
+            "roleId": role.get("roleId") or "",
+            "name": role.get("name") or "",
+            "capabilities": caps,
+            "capabilityCount": len(caps),
+            "capabilityCoverage": round(len(caps) / len(all_capabilities), 4) if all_capabilities else 0,
+            "sourceRefs": role.get("sourceRefs") or {},
+            "assignmentEvidence": role.get("capabilityAssignmentEvidence") or [],
+        })
+    return distribution
+
+
+def role_integrity_report(blueprint):
+    roles = [role for role in blueprint.get("roles") or [] if role.get("roleId")]
+    capabilities = [cap for cap in blueprint.get("capabilities") or [] if cap.get("capabilityId")]
+    cap_ids = {cap.get("capabilityId") for cap in capabilities}
+    nav_by_role = {}
+    for entry in navigation_entries(blueprint):
+        nav_by_role.setdefault(entry.get("roleId"), []).append(entry)
+    workflow_by_role = {}
+    for workflow in blueprint.get("workflows") or []:
+        for actor in workflow.get("actors") or []:
+            workflow_by_role.setdefault(actor, []).append(workflow.get("workflowId"))
+    distribution = role_capability_distribution(blueprint)
+    invalid_provenance = [
+        role.get("roleId") for role in roles
+        if not ((role.get("sourceRefs") or {}).get("sourceSections") or (role.get("sourceRefs") or {}).get("sourceRequirementRefs"))
+    ]
+    invalid_cap_refs = []
+    for role in roles:
+        for cap_id in role.get("capabilities") or []:
+            if cap_id not in cap_ids:
+                invalid_cap_refs.append({"roleId": role.get("roleId"), "capabilityId": cap_id})
+    sets = {item["roleId"]: set(item["capabilities"]) for item in distribution}
+    unique_sets = {tuple(item["capabilities"]) for item in distribution}
+    universal_roles = [item for item in distribution if cap_ids and set(item["capabilities"]) == cap_ids]
+    identical_all_sets = bool(roles and cap_ids and len(unique_sets) == 1 and next(iter(unique_sets), tuple()) == tuple(sorted(cap_ids)))
+    assignment_evidence_count = sum(len(item.get("assignmentEvidence") or []) for item in distribution)
+    navigation_sets = {role.get("roleId"): {entry.get("routeExpectation") for entry in nav_by_role.get(role.get("roleId"), []) if entry.get("routeExpectation")} for role in roles}
+    workflow_sets = {role.get("roleId"): set(workflow_by_role.get(role.get("roleId"), [])) for role in roles}
+    role_capability_collapse = (
+        len(roles) >= 2
+        and len(cap_ids) >= 2
+        and identical_all_sets
+        and assignment_evidence_count == 0
+    )
+    navigation_collapse = (
+        role_capability_collapse
+        and len({tuple(sorted(values)) for values in navigation_sets.values()}) <= 1
+    )
+    workflow_scope_contradiction = (
+        role_capability_collapse
+        and len({tuple(sorted(values)) for values in workflow_sets.values()}) <= 1
+        and bool(blueprint.get("workflows"))
+    )
+    findings = []
+    if invalid_provenance:
+        findings.append({
+            "code": "INVALID_ROLE_PROVENANCE",
+            "severity": "BLOCKING",
+            "message": "One or more roles lack actor source provenance.",
+            "roles": invalid_provenance,
+        })
+    if invalid_cap_refs:
+        findings.append({
+            "code": "UNRESOLVED_ROLE_ASSIGNMENT",
+            "severity": "BLOCKING",
+            "message": "One or more role capability references are invalid.",
+            "references": invalid_cap_refs,
+        })
+    if role_capability_collapse:
+        findings.append({
+            "code": "ROLE_CAPABILITY_COLLAPSE",
+            "severity": "BLOCKING",
+            "message": "Multiple roles carry every capability without assignment evidence.",
+            "roles": [item["roleId"] for item in universal_roles],
+        })
+    if navigation_collapse:
+        findings.append({
+            "code": "ROLE_NAVIGATION_COLLAPSE",
+            "severity": "WARNING",
+            "message": "Role navigation does not provide meaningful separation alongside collapsed capabilities.",
+        })
+    if workflow_scope_contradiction:
+        findings.append({
+            "code": "ROLE_WORKFLOW_SCOPE_CONTRADICTION",
+            "severity": "WARNING",
+            "message": "Workflow actor scope is indistinguishable alongside collapsed capabilities.",
+        })
+    return {
+        "roleCount": len(roles),
+        "capabilityCount": len(cap_ids),
+        "rolesWithSourceProvenance": len(roles) - len(invalid_provenance),
+        "rolesWithNavigation": len([role for role in roles if nav_by_role.get(role.get("roleId"))]),
+        "rolesWithWorkflowParticipation": len([role for role in roles if workflow_by_role.get(role.get("roleId"))]),
+        "distinctCapabilitySets": len(unique_sets),
+        "universalAllCapabilityRoles": [item["roleId"] for item in universal_roles],
+        "roleCapabilityCollapse": role_capability_collapse,
+        "navigationCollapse": navigation_collapse,
+        "workflowScopeContradiction": workflow_scope_contradiction,
+        "capabilityDistribution": distribution,
+        "findings": findings,
     }
 
 
@@ -260,4 +422,3 @@ def plan_runtime_contexts(expectations, role_evidence=None, max_required=8, max_
         {"contextId": "BPCTX-DIAG-A11Y", "requirementLevel": "DIAGNOSTIC", "kind": "ACCESSIBILITY", "route": "/", "reason": "Accessibility diagnostics are reported separately."},
     ])
     return contexts
-

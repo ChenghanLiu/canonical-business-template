@@ -31,9 +31,9 @@ P6 Modified = NO
 P7 V1.16 Modified = NO
 Customer Functional Source Changes During Hardening = 0
 Source Customer Functional Mutations By P8 = 0
-Delivery Output = /private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpq2cs9exd/delivery
-Internal Evidence Path = /private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmp9cz12e0w/internal-delivery-evidence.json
-Portable Manifest Path = /private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpq2cs9exd/delivery/delivery-manifest.json
+Delivery Output = /private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpo1cvqlbk/delivery
+Internal Evidence Path = /private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpnykx563i/internal-delivery-evidence.json
+Portable Manifest Path = /private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpo1cvqlbk/delivery/delivery-manifest.json
 Final Payload Identity = dd1ffacaf67e64b95201d6f244755003582988dbbfeadfd4752abb63dd736c8c
 Archive Verified = NO
 Files Scanned = 16
@@ -73,8 +73,8 @@ Validation runs against the delivery copy only: backend tests, backend package, 
 
 ## Customer Delivery
 
-Source path: `/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmp2fyk8pqf/project`
-Delivery path: `/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpq2cs9exd/delivery`
+Source path: `/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpa9dvd_x1/project`
+Delivery path: `/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpo1cvqlbk/delivery`
 Source mutation count: `0`
 Files scanned/included/excluded: `16/14/6`
 Delivery runtime result: `PASS`

@@ -5,7 +5,7 @@ from pathlib import Path
 from yaml_io import read_text
 
 
-PROMPT_VERSION = "1"
+PROMPT_VERSION = "2"
 
 
 def build_request(raw_text, input_path, catalog, root=None, correction_findings=None):

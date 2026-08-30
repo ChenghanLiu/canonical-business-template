@@ -1,0 +1,970 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.10",
+  "authEntryPolicy": "PUBLIC_HOME",
+  "authEntryMaterialized": true,
+  "roleSeedMigrationVersion": 167,
+  "roleSeedMigrationPath": "backend/src/main/resources/db/migration/V167__customer_role_identity.sql",
+  "frontendPolicyPath": "frontend/src/config/generatedRolePolicy.ts",
+  "roles": [
+    {
+      "plannedRoleId": "ROLE_001_9834F8",
+      "p1RoleId": "ROLE-001-9834F8",
+      "p2RoleId": "ROLE_001_9834F8",
+      "displayName": "员工",
+      "technicalRoleId": "ROLE_001_9834F8",
+      "runtimeRoleId": "ROLE_001_9834F8",
+      "personaType": null,
+      "dataScope": "ALL",
+      "dataScopes": [],
+      "capabilities": [
+        "CAP-001-5711C4",
+        "CAP-002-C977FA",
+        "CAP-003-68628F",
+        "CAP-004-053E43",
+        "CAP-007-7557E6",
+        "CAP-008-67E974",
+        "CAP-009-4A73D1",
+        "CAP-010-04BA57",
+        "CAP-011-0C78AF",
+        "CAP-012-64A527",
+        "CAP-013-20966A",
+        "CAP-014-0172FB",
+        "CAP-015-2CD4EF",
+        "CAP-016-F3A707",
+        "CAP-017-09F08B",
+        "CAP-018-FFE152",
+        "CAP-019-09F08B",
+        "CAP-020-E48103",
+        "CAP-021-E15A1A",
+        "CAP-022-DEA993",
+        "CAP-024-F87317",
+        "CAP-025-54EE2A",
+        "CAP-026-763C5A",
+        "CAP-027-72EB42",
+        "CAP-028-57030F",
+        "CAP-029-E07493",
+        "CAP-030-79F658",
+        "CAP-031-BDA8B4",
+        "CAP-033-D2975B",
+        "CAP-034-B91EBB",
+        "CAP-035-5114A5",
+        "CAP-037-73CDFD",
+        "CAP-038-72FEA5",
+        "CAP-039-46930B",
+        "CAP-040-CA82FD",
+        "CAP-041-A229BC",
+        "CAP-042-BBD547",
+        "CAP-043-0B2C44",
+        "CAP-044-0B2C44",
+        "CAP-045-D7B469",
+        "CAP-046-B8BF4B",
+        "CAP-047-48B3A3",
+        "CAP-048-27849E",
+        "CAP-049-0172FB",
+        "CAP-050-4E8D34",
+        "CAP-051-D4A835",
+        "CAP-052-07C706",
+        "CAP-054-C95AE6",
+        "CAP-055-3988A9",
+        "CAP-056-F9A079",
+        "CAP-058-84A62F",
+        "CAP-059-62E951",
+        "CAP-060-229EC1",
+        "CAP-061-071E81",
+        "CAP-062-A53810",
+        "CAP-064-92B7AE",
+        "CAP-065-1842B1",
+        "CAP-066-061E0F",
+        "CAP-067-6836F0",
+        "CAP-068-4CB58D",
+        "CAP-069-199D45",
+        "CAP-070-C61413",
+        "CAP-071-CA9290",
+        "CAP-072-25E9E2",
+        "CAP-073-00B753",
+        "CAP-074-0F6D16",
+        "CAP-075-704CFB",
+        "CAP-076-A0C3AD",
+        "CAP-077-804867",
+        "CAP-078-69C67C",
+        "CAP-079-D6E5DE"
+      ],
+      "negativeCapabilities": [],
+      "navigation": [
+        {
+          "navId": "NAV-001-5711C4",
+          "label": "一、产品定位",
+          "path": "/page-001",
+          "targetPage": "PAGE-001-5711C4",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-002-C977FA",
+          "label": "产品主要语言为",
+          "path": "/page-002",
+          "targetPage": "PAGE-002-C977FA",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-003-68628F",
+          "label": "员工可以",
+          "path": "/page-003",
+          "targetPage": "PAGE-003-68628F",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-004-053E43",
+          "label": "部门主管可以",
+          "path": "/page-004",
+          "targetPage": "PAGE-004-053E43",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-007-7557E6",
+          "label": "课程至少包含",
+          "path": "/page-007",
+          "targetPage": "PAGE-007-7557E6",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-008-67E974",
+          "label": "课程类别示例",
+          "path": "/page-008",
+          "targetPage": "PAGE-008-67E974",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-009-4A73D1",
+          "label": "培训形式",
+          "path": "/page-009",
+          "targetPage": "PAGE-009-4A73D1",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-010-04BA57",
+          "label": "课程状态",
+          "path": "/page-010",
+          "targetPage": "PAGE-010-04BA57",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-011-0C78AF",
+          "label": "四、培训场次",
+          "path": "/page-011",
+          "targetPage": "PAGE-011-0C78AF",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-012-64A527",
+          "label": "场次至少包含",
+          "path": "/page-012",
+          "targetPage": "PAGE-012-64A527",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-013-20966A",
+          "label": "场次状态",
+          "path": "/page-013",
+          "targetPage": "PAGE-013-20966A",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-014-0172FB",
+          "label": "系统应能够展示",
+          "path": "/page-014",
+          "targetPage": "PAGE-014-0172FB",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-015-2CD4EF",
+          "label": "五、培训报名",
+          "path": "/page-015",
+          "targetPage": "PAGE-015-2CD4EF",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-016-F3A707",
+          "label": "报名至少包含",
+          "path": "/page-016",
+          "targetPage": "PAGE-016-F3A707",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-017-09F08B",
+          "label": "如果课程",
+          "path": "/page-017",
+          "targetPage": "PAGE-017-09F08B",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-018-FFE152",
+          "label": "则报名可以直接进入",
+          "path": "/page-018",
+          "targetPage": "PAGE-018-FFE152",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-019-09F08B",
+          "label": "如果课程",
+          "path": "/page-019",
+          "targetPage": "PAGE-019-09F08B",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-020-E48103",
+          "label": "则报名进入",
+          "path": "/page-020",
+          "targetPage": "PAGE-020-E48103",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-021-E15A1A",
+          "label": "报名状态至少包含",
+          "path": "/page-021",
+          "targetPage": "PAGE-021-E15A1A",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-022-DEA993",
+          "label": "对于需要审批的培训",
+          "path": "/page-022",
+          "targetPage": "PAGE-022-DEA993",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-024-F87317",
+          "label": "批准后",
+          "path": "/page-024",
+          "targetPage": "PAGE-024-F87317",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-025-54EE2A",
+          "label": "拒绝后",
+          "path": "/page-025",
+          "targetPage": "PAGE-025-54EE2A",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-026-763C5A",
+          "label": "主管应能够填写",
+          "path": "/page-026",
+          "targetPage": "PAGE-026-763C5A",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-027-72EB42",
+          "label": "系统应记录",
+          "path": "/page-027",
+          "targetPage": "PAGE-027-72EB42",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-028-57030F",
+          "label": "如果该员工已经存在另一个",
+          "path": "/page-028",
+          "targetPage": "PAGE-028-57030F",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-029-E07493",
+          "label": "本演示系统允许",
+          "path": "/page-029",
+          "targetPage": "PAGE-029-E07493",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-030-79F658",
+          "label": "系统应展示",
+          "path": "/page-030",
+          "targetPage": "PAGE-030-79F658",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-031-BDA8B4",
+          "label": "场次应显示",
+          "path": "/page-031",
+          "targetPage": "PAGE-031-BDA8B4",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-033-D2975B",
+          "label": "签到状态",
+          "path": "/page-033",
+          "targetPage": "PAGE-033-D2975B",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-034-B91EBB",
+          "label": "签到记录至少包含",
+          "path": "/page-034",
+          "targetPage": "PAGE-034-B91EBB",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-035-5114A5",
+          "label": "培训结束后可以查看",
+          "path": "/page-035",
+          "targetPage": "PAGE-035-5114A5",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-037-73CDFD",
+          "label": "考核结果",
+          "path": "/page-037",
+          "targetPage": "PAGE-037-73CDFD",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-038-72FEA5",
+          "label": "一个培训报名可以在满足业务条件后进入",
+          "path": "/page-038",
+          "targetPage": "PAGE-038-72FEA5",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-039-46930B",
+          "label": "例如",
+          "path": "/page-039",
+          "targetPage": "PAGE-039-46930B",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-040-CA82FD",
+          "label": "如果课程不要求考核",
+          "path": "/page-040",
+          "targetPage": "PAGE-040-CA82FD",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-041-A229BC",
+          "label": "如果课程要求考核",
+          "path": "/page-041",
+          "targetPage": "PAGE-041-A229BC",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-042-BBD547",
+          "label": "对于",
+          "path": "/page-042",
+          "targetPage": "PAGE-042-BBD547",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-043-0B2C44",
+          "label": "且",
+          "path": "/page-043",
+          "targetPage": "PAGE-043-0B2C44",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-044-0B2C44",
+          "label": "且",
+          "path": "/page-044",
+          "targetPage": "PAGE-044-0B2C44",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-045-D7B469",
+          "label": "证书至少包含",
+          "path": "/page-045",
+          "targetPage": "PAGE-045-D7B469",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-046-B8BF4B",
+          "label": "证书状态",
+          "path": "/page-046",
+          "targetPage": "PAGE-046-B8BF4B",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-047-48B3A3",
+          "label": "证书应根据",
+          "path": "/page-047",
+          "targetPage": "PAGE-047-48B3A3",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-048-27849E",
+          "label": "计算",
+          "path": "/page-048",
+          "targetPage": "PAGE-048-27849E",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-049-0172FB",
+          "label": "系统应能够展示",
+          "path": "/page-049",
+          "targetPage": "PAGE-049-0172FB",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-050-4E8D34",
+          "label": "可以显示",
+          "path": "/page-050",
+          "targetPage": "PAGE-050-4E8D34",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-051-D4A835",
+          "label": "员工可以对",
+          "path": "/page-051",
+          "targetPage": "PAGE-051-D4A835",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-052-07C706",
+          "label": "续期申请至少包含",
+          "path": "/page-052",
+          "targetPage": "PAGE-052-07C706",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-054-C95AE6",
+          "label": "批准后可以通过演示逻辑",
+          "path": "/page-054",
+          "targetPage": "PAGE-054-C95AE6",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-055-3988A9",
+          "label": "员工可以收到演示通知，例如",
+          "path": "/page-055",
+          "targetPage": "PAGE-055-3988A9",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-056-F9A079",
+          "label": "通知至少包含",
+          "path": "/page-056",
+          "targetPage": "PAGE-056-F9A079",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-058-84A62F",
+          "label": "公告至少包含",
+          "path": "/page-058",
+          "targetPage": "PAGE-058-84A62F",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-059-62E951",
+          "label": "状态",
+          "path": "/page-059",
+          "targetPage": "PAGE-059-62E951",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-060-229EC1",
+          "label": "员工个人中心至少展示",
+          "path": "/page-060",
+          "targetPage": "PAGE-060-229EC1",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-061-071E81",
+          "label": "部门主管可以查看本部门",
+          "path": "/page-061",
+          "targetPage": "PAGE-061-071E81",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-062-A53810",
+          "label": "并能够查看",
+          "path": "/page-062",
+          "targetPage": "PAGE-062-A53810",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-064-92B7AE",
+          "label": "可视化内容至少包括部分",
+          "path": "/page-064",
+          "targetPage": "PAGE-064-92B7AE",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-065-1842B1",
+          "label": "课程",
+          "path": "/page-065",
+          "targetPage": "PAGE-065-1842B1",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-066-061E0F",
+          "label": "场次",
+          "path": "/page-066",
+          "targetPage": "PAGE-066-061E0F",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-067-6836F0",
+          "label": "报名",
+          "path": "/page-067",
+          "targetPage": "PAGE-067-6836F0",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-068-4CB58D",
+          "label": "证书",
+          "path": "/page-068",
+          "targetPage": "PAGE-068-4CB58D",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-069-199D45",
+          "label": "续期",
+          "path": "/page-069",
+          "targetPage": "PAGE-069-199D45",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-070-C61413",
+          "label": "不同角色登录后",
+          "path": "/page-070",
+          "targetPage": "PAGE-070-C61413",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-071-CA9290",
+          "label": "二十二、演示账号",
+          "path": "/page-071",
+          "targetPage": "PAGE-071-CA9290",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-072-25E9E2",
+          "label": "至少覆盖",
+          "path": "/page-072",
+          "targetPage": "PAGE-072-25E9E2",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-073-00B753",
+          "label": "二十三、演示数据",
+          "path": "/page-073",
+          "targetPage": "PAGE-073-00B753",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-074-0F6D16",
+          "label": "至少应能观察到类似",
+          "path": "/page-074",
+          "targetPage": "PAGE-074-0F6D16",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-075-704CFB",
+          "label": "二十四、UI / UX",
+          "path": "/ui_ux",
+          "targetPage": "PAGE-075-704CFB",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-076-A0C3AD",
+          "label": "要求",
+          "path": "/page-076",
+          "targetPage": "PAGE-076-A0C3AD",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-077-804867",
+          "label": "二十五、演示系统边界",
+          "path": "/page-077",
+          "targetPage": "PAGE-077-804867",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-078-69C67C",
+          "label": "不要求",
+          "path": "/page-078",
+          "targetPage": "PAGE-078-69C67C",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-079-D6E5DE",
+          "label": "需要",
+          "path": "/page-079",
+          "targetPage": "PAGE-079-D6E5DE",
+          "capabilityId": ""
+        }
+      ],
+      "runtimePermissions": [
+        "ANNOUNCEMENT_MANAGE",
+        "BANNER_MANAGE",
+        "BOOKING_APPROVE",
+        "BOOKING_READ_ALL",
+        "CATEGORY_READ",
+        "DASHBOARD_READ",
+        "FEEDBACK_MANAGE",
+        "MEDIA_MANAGE",
+        "ORDER_MANAGE",
+        "RENTAL_MANAGE",
+        "RESOURCE_READ",
+        "REVIEW_MODERATE",
+        "TASK_MANAGE",
+        "TASK_READ_ALL",
+        "USER_READ"
+      ],
+      "landingArchetype": "OPERATIONAL",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/page-001",
+      "landingRouteExists": true,
+      "workspace": "home",
+      "surfaceGroups": [
+        "一、产品定位",
+        "产品主要语言为",
+        "员工可以",
+        "部门主管可以",
+        "课程至少包含",
+        "课程类别示例",
+        "培训形式",
+        "课程状态",
+        "四、培训场次",
+        "场次至少包含",
+        "场次状态",
+        "系统应能够展示",
+        "五、培训报名",
+        "报名至少包含",
+        "如果课程",
+        "则报名可以直接进入",
+        "如果课程",
+        "则报名进入",
+        "报名状态至少包含",
+        "对于需要审批的培训",
+        "批准后",
+        "拒绝后",
+        "主管应能够填写",
+        "系统应记录",
+        "如果该员工已经存在另一个",
+        "本演示系统允许",
+        "系统应展示",
+        "场次应显示",
+        "签到状态",
+        "签到记录至少包含",
+        "培训结束后可以查看",
+        "考核结果",
+        "一个培训报名可以在满足业务条件后进入",
+        "例如",
+        "如果课程不要求考核",
+        "如果课程要求考核",
+        "对于",
+        "且",
+        "且",
+        "证书至少包含",
+        "证书状态",
+        "证书应根据",
+        "计算",
+        "系统应能够展示",
+        "可以显示",
+        "员工可以对",
+        "续期申请至少包含",
+        "批准后可以通过演示逻辑",
+        "员工可以收到演示通知，例如",
+        "通知至少包含",
+        "公告至少包含",
+        "状态",
+        "员工个人中心至少展示",
+        "部门主管可以查看本部门",
+        "并能够查看",
+        "可视化内容至少包括部分",
+        "课程",
+        "场次",
+        "报名",
+        "证书",
+        "续期",
+        "不同角色登录后",
+        "二十二、演示账号",
+        "至少覆盖",
+        "二十三、演示数据",
+        "至少应能观察到类似",
+        "二十四、UI / UX",
+        "要求",
+        "二十五、演示系统边界",
+        "不要求",
+        "需要"
+      ],
+      "authorizationBindings": [
+        {
+          "authority": "ROLE_ROLE_001_9834F8"
+        }
+      ],
+      "demoAccountRequired": false,
+      "demoAccount": {
+        "username": "role_001_9834f8",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "员工",
+        "role": "ROLE_001_9834F8"
+      },
+      "loginVerified": "PROJECTED_STATIC",
+      "collapseStatus": "PRESERVED",
+      "materializationStatus": "COMPLETE_EVIDENCE"
+    },
+    {
+      "plannedRoleId": "ROLE_003_4D2720",
+      "p1RoleId": "ROLE-003-4D2720",
+      "p2RoleId": "ROLE_003_4D2720",
+      "displayName": "部门主管",
+      "technicalRoleId": "ROLE_003_4D2720",
+      "runtimeRoleId": "ROLE_003_4D2720",
+      "personaType": null,
+      "dataScope": "ALL",
+      "dataScopes": [],
+      "capabilities": [
+        "CAP-004-053E43",
+        "CAP-023-053E43",
+        "CAP-061-071E81",
+        "CAP-072-25E9E2"
+      ],
+      "negativeCapabilities": [],
+      "navigation": [
+        {
+          "navId": "NAV-023-053E43",
+          "label": "部门主管可以",
+          "path": "/page-023",
+          "targetPage": "PAGE-023-053E43",
+          "capabilityId": ""
+        }
+      ],
+      "runtimePermissions": [
+        "ANNOUNCEMENT_MANAGE",
+        "BANNER_MANAGE",
+        "BOOKING_APPROVE",
+        "BOOKING_READ_ALL",
+        "CATEGORY_READ",
+        "DASHBOARD_READ",
+        "FEEDBACK_MANAGE",
+        "MEDIA_MANAGE",
+        "ORDER_MANAGE",
+        "RENTAL_MANAGE",
+        "RESOURCE_READ",
+        "REVIEW_MODERATE",
+        "TASK_MANAGE",
+        "TASK_READ_ALL",
+        "USER_READ"
+      ],
+      "landingArchetype": "OPERATIONAL",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/page-023",
+      "landingRouteExists": true,
+      "workspace": "home",
+      "surfaceGroups": [
+        "部门主管可以"
+      ],
+      "authorizationBindings": [
+        {
+          "authority": "ROLE_ROLE_003_4D2720"
+        }
+      ],
+      "demoAccountRequired": false,
+      "demoAccount": {
+        "username": "role_003_4d2720",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "部门主管",
+        "role": "ROLE_003_4D2720"
+      },
+      "loginVerified": "PROJECTED_STATIC",
+      "collapseStatus": "PRESERVED",
+      "materializationStatus": "COMPLETE_EVIDENCE"
+    },
+    {
+      "plannedRoleId": "ROLE_004_F1BFD6",
+      "p1RoleId": "ROLE-004-F1BFD6",
+      "p2RoleId": "ROLE_004_F1BFD6",
+      "displayName": "培训管理员",
+      "technicalRoleId": "ROLE_004_F1BFD6",
+      "runtimeRoleId": "ROLE_004_F1BFD6",
+      "personaType": null,
+      "dataScope": "ALL",
+      "dataScopes": [],
+      "capabilities": [
+        "CAP-005-215479",
+        "CAP-032-05996E",
+        "CAP-036-F68A07",
+        "CAP-053-62E951",
+        "CAP-057-96884D",
+        "CAP-063-617814",
+        "CAP-070-C61413",
+        "CAP-072-25E9E2"
+      ],
+      "negativeCapabilities": [],
+      "navigation": [
+        {
+          "navId": "NAV-005-215479",
+          "label": "培训管理员可以",
+          "path": "/page-005",
+          "targetPage": "PAGE-005-215479",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-032-05996E",
+          "label": "九、签到",
+          "path": "/page-032",
+          "targetPage": "PAGE-032-05996E",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-036-F68A07",
+          "label": "培训管理员可以录入",
+          "path": "/page-036",
+          "targetPage": "PAGE-036-F68A07",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-053-62E951",
+          "label": "状态",
+          "path": "/page-053",
+          "targetPage": "PAGE-053-62E951",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-057-96884D",
+          "label": "十六、培训公告",
+          "path": "/page-057",
+          "targetPage": "PAGE-057-96884D",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-063-617814",
+          "label": "培训管理员仪表盘至少展示",
+          "path": "/page-063",
+          "targetPage": "PAGE-063-617814",
+          "capabilityId": ""
+        }
+      ],
+      "runtimePermissions": [
+        "ANNOUNCEMENT_MANAGE",
+        "BANNER_MANAGE",
+        "BOOKING_APPROVE",
+        "BOOKING_READ_ALL",
+        "CATEGORY_READ",
+        "DASHBOARD_READ",
+        "FEEDBACK_MANAGE",
+        "MEDIA_MANAGE",
+        "ORDER_MANAGE",
+        "RENTAL_MANAGE",
+        "RESOURCE_READ",
+        "REVIEW_MODERATE",
+        "TASK_MANAGE",
+        "TASK_READ_ALL",
+        "USER_READ"
+      ],
+      "landingArchetype": "OPERATIONAL",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/page-005",
+      "landingRouteExists": true,
+      "workspace": "home",
+      "surfaceGroups": [
+        "培训管理员可以",
+        "九、签到",
+        "培训管理员可以录入",
+        "状态",
+        "十六、培训公告",
+        "培训管理员仪表盘至少展示"
+      ],
+      "authorizationBindings": [
+        {
+          "authority": "ROLE_ROLE_004_F1BFD6"
+        }
+      ],
+      "demoAccountRequired": false,
+      "demoAccount": {
+        "username": "role_004_f1bfd6",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "培训管理员",
+        "role": "ROLE_004_F1BFD6"
+      },
+      "loginVerified": "PROJECTED_STATIC",
+      "collapseStatus": "PRESERVED",
+      "materializationStatus": "COMPLETE_EVIDENCE"
+    },
+    {
+      "plannedRoleId": "ROLE_006_4C7226",
+      "p1RoleId": "ROLE-006-4C7226",
+      "p2RoleId": "ROLE_006_4C7226",
+      "displayName": "系统管理员",
+      "technicalRoleId": "ROLE_006_4C7226",
+      "runtimeRoleId": "ROLE_006_4C7226",
+      "personaType": null,
+      "dataScope": "ALL",
+      "dataScopes": [],
+      "capabilities": [
+        "CAP-006-C3FB75",
+        "CAP-070-C61413",
+        "CAP-072-25E9E2"
+      ],
+      "negativeCapabilities": [],
+      "navigation": [
+        {
+          "navId": "NAV-006-C3FB75",
+          "label": "系统管理员可以",
+          "path": "/page-006",
+          "targetPage": "PAGE-006-C3FB75",
+          "capabilityId": ""
+        }
+      ],
+      "runtimePermissions": [
+        "ANNOUNCEMENT_MANAGE",
+        "BANNER_MANAGE",
+        "BOOKING_APPROVE",
+        "BOOKING_READ_ALL",
+        "CATEGORY_READ",
+        "DASHBOARD_READ",
+        "FEEDBACK_MANAGE",
+        "MEDIA_MANAGE",
+        "ORDER_MANAGE",
+        "RENTAL_MANAGE",
+        "RESOURCE_READ",
+        "REVIEW_MODERATE",
+        "TASK_MANAGE",
+        "TASK_READ_ALL",
+        "USER_READ"
+      ],
+      "landingArchetype": "OPERATIONAL",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/page-006",
+      "landingRouteExists": true,
+      "workspace": "home",
+      "surfaceGroups": [
+        "系统管理员可以"
+      ],
+      "authorizationBindings": [
+        {
+          "authority": "ROLE_ROLE_006_4C7226"
+        }
+      ],
+      "demoAccountRequired": false,
+      "demoAccount": {
+        "username": "role_006_4c7226",
+        "password": "user123",
+        "enabled": true,
+        "displayName": "系统管理员",
+        "role": "ROLE_006_4C7226"
+      },
+      "loginVerified": "PROJECTED_STATIC",
+      "collapseStatus": "PRESERVED",
+      "materializationStatus": "COMPLETE_EVIDENCE"
+    }
+  ],
+  "metrics": {
+    "explicitRolesPlanned": 4,
+    "explicitRolesMaterialized": 4,
+    "explicitRuntimeRoleCoverage": 1.0,
+    "runtimeRoleCollapses": 0,
+    "unapprovedRuntimeRoleCollapseCount": 0,
+    "demoRolesRequired": 0,
+    "demoRolesWithWorkingAccounts": 0,
+    "demoRoleAccountCoverage": 1.0,
+    "rolesWithPlannedLanding": 4,
+    "rolesWithMaterializedLanding": 4,
+    "roleLandingMaterializationCoverage": 1.0,
+    "roleSurfacesPlanned": 79,
+    "roleSurfacesMaterialized": 79,
+    "roleSurfaceCoverage": 1.0,
+    "deadSurfacePlanCount": 0
+  }
+}

@@ -1,0 +1,1422 @@
+{
+  "sourceEvidenceKind": "FRESH_ORCHESTRATED_FULL_P6_EVIDENCE",
+  "browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+  "assetIdentity": {
+    "scripts": [
+      "http://localhost:8094/assets/index-DEP9WM7y.js"
+    ],
+    "styles": 1
+  },
+  "generatedAt": "2026-08-29T07:23:34Z",
+  "pages": [
+    {
+      "title": "企业培训与认证管理系统",
+      "visibleText": "企业培训与认证管理系统\n\n企业培训与认证管理系统\n\n用户名\n密码\n本地演示账号\n构建一个用于企业内部员工培训、课程报名、培训审批、场次安排、签到、: role_001_61117d / user123\n系统用于展示完整业务流程和多角色协作。: role_002_f1bfa5 / user123\n二、用户角色: role_003_ff861c / user123\n系统至少包含以下角色: role_004_d0821d / user123\n1. 员工: role_005_a227cf / user123\n员工可以: role_006_68628f / user123\n查看本部门员工的培训申请: role_007_ee73dc / user123\n3. 培训管理员: role_008_9388a4 / user123\n登录\n创建本地账号\n\n用户名或密码错误",
+      "mainTextLength": 380,
+      "finalRoute": "/login",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-1464-2",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "用户名",
+            "visibleText": "__p6_invalid_user__",
+            "value": "__p6_invalid_user__"
+          },
+          {
+            "tag": "input",
+            "type": "password",
+            "className": "el-input__inner",
+            "selector": "#el-id-1464-3",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "密码",
+            "visibleText": "__p6_invalid_password__",
+            "value": "__p6_invalid_password__"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "className": "el-button el-button--primary el-button--large",
+            "selector": "button.el-button[type=button]",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "登录",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "className": "el-button is-text",
+            "selector": "button.el-button[type=button]",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "创建本地账号",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 14,
+          "height": 14
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "loginUx": {
+        "formVisible": true,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": true,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "用户名或密码错误",
+        "frontend": {
+          "classification": "BAD_CREDENTIALS",
+          "visibleFeedbackText": "用户名或密码错误"
+        },
+        "badCredentialInteraction": {
+          "requestAttempted": true,
+          "testCredentialKind": "CONTROLLED_INVALID_CREDENTIAL"
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-DEP9WM7y.js"
+        ],
+        "styles": 1
+      },
+      "route": "/login",
+      "role": "ANONYMOUS",
+      "kind": "login",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "ANONYMOUS",
+      "sampleId": "613b84d4cd320e4d",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 1,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 380,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "61224",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 3511,
+        "browserLaunchMs": 3511,
+        "browserConnectionMs": 556,
+        "contextCreateMs": 616,
+        "authMs": 0,
+        "navigationAndReadinessMs": 384,
+        "evidenceCaptureMs": 5,
+        "totalMs": 5558
+      }
+    },
+    {
+      "title": "企业培训与认证管理系统",
+      "visibleText": "菜单\n标\n标准管理端\n可复用的业务系统能力演示集合。\n构建一个用于企业内部员工培训、课程报名、培训审批、场次安排、签到、\n仪表盘\n\n可复用的总览、运营、个人工作台和账户中心布局。\n\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n\n目录\n\n目录分类对比\n\n按业务分类汇总当前目录记录。\n\n分类项\n1\n分类项\n1\n分类项\n1\n\n目录\n\n目录状态分布\n\n按状态汇总当前目录记录。\n\n启用\n3\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0\n总览\n运营\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0",
+      "mainTextLength": 435,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "打开导航菜单",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "菜单",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "搜索",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-2386-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "构建一个用于企业内部员工培训、课程报名、培训审批、场次安排、签到、",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-DEP9WM7y.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_001_61117D",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "ROLE_001_61117D",
+      "sampleId": "42cb4efcc36b01ca",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 2,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 435,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "61262",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1430,
+        "browserLaunchMs": 1430,
+        "browserConnectionMs": 559,
+        "contextCreateMs": 592,
+        "authMs": 591,
+        "navigationAndReadinessMs": 360,
+        "evidenceCaptureMs": 57,
+        "totalMs": 3068
+      }
+    },
+    {
+      "title": "企业培训与认证管理系统",
+      "visibleText": "菜单\n标\n标准管理端\n可复用的业务系统能力演示集合。\n系统用于展示完整业务流程和多角色协作。\n仪表盘\n\n可复用的总览、运营、个人工作台和账户中心布局。\n\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n\n目录\n\n目录分类对比\n\n按业务分类汇总当前目录记录。\n\n分类项\n1\n分类项\n1\n分类项\n1\n\n目录\n\n目录状态分布\n\n按状态汇总当前目录记录。\n\n启用\n3\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0\n总览\n运营\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0",
+      "mainTextLength": 421,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "打开导航菜单",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "菜单",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "搜索",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-9938-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "系统用于展示完整业务流程和多角色协作。",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-DEP9WM7y.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_002_F1BFA5",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "ROLE_002_F1BFA5",
+      "sampleId": "26c6edc823954315",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 3,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 421,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "61282",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1110,
+        "browserLaunchMs": 1110,
+        "browserConnectionMs": 564,
+        "contextCreateMs": 583,
+        "authMs": 492,
+        "navigationAndReadinessMs": 275,
+        "evidenceCaptureMs": 291,
+        "totalMs": 2792
+      }
+    },
+    {
+      "title": "企业培训与认证管理系统",
+      "visibleText": "菜单\n标\n标准管理端\n可复用的业务系统能力演示集合。\n二、用户角色\n仪表盘\n\n可复用的总览、运营、个人工作台和账户中心布局。\n\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n\n目录\n\n目录分类对比\n\n按业务分类汇总当前目录记录。\n\n分类项\n1\n分类项\n1\n分类项\n1\n\n目录\n\n目录状态分布\n\n按状态汇总当前目录记录。\n\n启用\n3\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0\n总览\n运营\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0",
+      "mainTextLength": 408,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "打开导航菜单",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "菜单",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "搜索",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-3857-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "二、用户角色",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-DEP9WM7y.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_003_FF861C",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "ROLE_003_FF861C",
+      "sampleId": "b82533abe184955e",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 4,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 408,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "61300",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1031,
+        "browserLaunchMs": 1031,
+        "browserConnectionMs": 569,
+        "contextCreateMs": 599,
+        "authMs": 575,
+        "navigationAndReadinessMs": 369,
+        "evidenceCaptureMs": 3,
+        "totalMs": 2601
+      }
+    },
+    {
+      "title": "企业培训与认证管理系统",
+      "visibleText": "菜单\n标\n标准管理端\n可复用的业务系统能力演示集合。\n系统至少包含以下角色\n仪表盘\n\n可复用的总览、运营、个人工作台和账户中心布局。\n\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n\n目录\n\n目录分类对比\n\n按业务分类汇总当前目录记录。\n\n分类项\n1\n分类项\n1\n分类项\n1\n\n目录\n\n目录状态分布\n\n按状态汇总当前目录记录。\n\n启用\n3\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0\n总览\n运营\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0",
+      "mainTextLength": 412,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "打开导航菜单",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "菜单",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "搜索",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-9826-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "系统至少包含以下角色",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-DEP9WM7y.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_004_D0821D",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "ROLE_004_D0821D",
+      "sampleId": "944bd568566f3744",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 5,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 412,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "61318",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1076,
+        "browserLaunchMs": 1076,
+        "browserConnectionMs": 569,
+        "contextCreateMs": 584,
+        "authMs": 517,
+        "navigationAndReadinessMs": 374,
+        "evidenceCaptureMs": 3,
+        "totalMs": 2596
+      }
+    },
+    {
+      "title": "企业培训与认证管理系统",
+      "visibleText": "菜单\n标\n标准管理端\n可复用的业务系统能力演示集合。\n1. 员工\n仪表盘\n\n可复用的总览、运营、个人工作台和账户中心布局。\n\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n\n目录\n\n目录分类对比\n\n按业务分类汇总当前目录记录。\n\n分类项\n1\n分类项\n1\n分类项\n1\n\n目录\n\n目录状态分布\n\n按状态汇总当前目录记录。\n\n启用\n3\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0\n总览\n运营\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0",
+      "mainTextLength": 407,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "打开导航菜单",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "菜单",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "搜索",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-369-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "1. 员工",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-DEP9WM7y.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_005_A227CF",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "ROLE_005_A227CF",
+      "sampleId": "26e14bc6b777ddd8",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 6,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 407,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "61336",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1222,
+        "browserLaunchMs": 1222,
+        "browserConnectionMs": 570,
+        "contextCreateMs": 581,
+        "authMs": 547,
+        "navigationAndReadinessMs": 373,
+        "evidenceCaptureMs": 5,
+        "totalMs": 2770
+      }
+    },
+    {
+      "title": "企业培训与认证管理系统",
+      "visibleText": "菜单\n标\n标准管理端\n可复用的业务系统能力演示集合。\n员工可以\n仪表盘\n\n可复用的总览、运营、个人工作台和账户中心布局。\n\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n\n目录\n\n目录分类对比\n\n按业务分类汇总当前目录记录。\n\n分类项\n1\n分类项\n1\n分类项\n1\n\n目录\n\n目录状态分布\n\n按状态汇总当前目录记录。\n\n启用\n3\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0\n总览\n运营\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0",
+      "mainTextLength": 406,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "打开导航菜单",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "菜单",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "搜索",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-3908-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "员工可以",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-DEP9WM7y.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_006_68628F",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "ROLE_006_68628F",
+      "sampleId": "609f3f047ae77312",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 7,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 406,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "61355",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1477,
+        "browserLaunchMs": 1477,
+        "browserConnectionMs": 555,
+        "contextCreateMs": 574,
+        "authMs": 488,
+        "navigationAndReadinessMs": 359,
+        "evidenceCaptureMs": 3,
+        "totalMs": 2949
+      }
+    },
+    {
+      "title": "企业培训与认证管理系统",
+      "visibleText": "菜单\n标\n标准管理端\n可复用的业务系统能力演示集合。\n查看本部门员工的培训申请\n仪表盘\n\n可复用的总览、运营、个人工作台和账户中心布局。\n\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n\n目录\n\n目录分类对比\n\n按业务分类汇总当前目录记录。\n\n分类项\n1\n分类项\n1\n分类项\n1\n\n目录\n\n目录状态分布\n\n按状态汇总当前目录记录。\n\n启用\n3\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0\n总览\n运营\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0",
+      "mainTextLength": 414,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "打开导航菜单",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "菜单",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "搜索",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-3015-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "查看本部门员工的培训申请",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-DEP9WM7y.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_007_EE73DC",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "ROLE_007_EE73DC",
+      "sampleId": "6cea213e29475f61",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 8,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 414,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "61372",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1086,
+        "browserLaunchMs": 1086,
+        "browserConnectionMs": 557,
+        "contextCreateMs": 570,
+        "authMs": 551,
+        "navigationAndReadinessMs": 391,
+        "evidenceCaptureMs": 2,
+        "totalMs": 2629
+      }
+    },
+    {
+      "title": "企业培训与认证管理系统",
+      "visibleText": "菜单\n标\n标准管理端\n可复用的业务系统能力演示集合。\n3. 培训管理员\n仪表盘\n\n可复用的总览、运营、个人工作台和账户中心布局。\n\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n\n目录\n\n目录分类对比\n\n按业务分类汇总当前目录记录。\n\n分类项\n1\n分类项\n1\n分类项\n1\n\n目录\n\n目录状态分布\n\n按状态汇总当前目录记录。\n\n启用\n3\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0\n总览\n运营\n用户总数\n11\n目录总数\n3\n分类总数\n3\n预约总数\n0\n订单总数\n0\n已支付收入\nUS$0.00\n待处理任务\n0\n待处理反馈\n0\n可见评价\n0\n社区帖子\n1\n状态分布\n实时\n预约\n订单\n任务\n评价\n提醒\n待关注\n待审核预约\n0\n待审核评价\n0\n异常任务\n0",
+      "mainTextLength": 410,
+      "finalRoute": "/admin",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 1440
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "button",
+            "type": null,
+            "className": "menu-trigger",
+            "selector": "button.menu-trigger",
+            "accessibleName": "",
+            "ariaLabel": "打开导航菜单",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "菜单",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "icon-button",
+            "selector": "button.icon-button",
+            "accessibleName": "",
+            "ariaLabel": "搜索",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": null,
+            "className": "account-chip el-tooltip__trigger el-tooltip__trigger",
+            "selector": "#el-id-1550-0",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "3. 培训管理员",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        },
+        {
+          "visible": true,
+          "width": 626,
+          "height": 260
+        }
+      ],
+      "loginUx": {
+        "formVisible": false,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": false,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "",
+        "frontend": {
+          "classification": "",
+          "visibleFeedbackText": ""
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-DEP9WM7y.js"
+        ],
+        "styles": 1
+      },
+      "route": "/admin",
+      "role": "ROLE_008_9388A4",
+      "kind": "landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "authState": "ROLE_008_9388A4",
+      "sampleId": "f90067e5e6178efd",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 9,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 410,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 1440,
+        "documentElementScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "repairGroupId": "ORCHESTRATOR-FULL-P6",
+      "attemptId": "round-0",
+      "freshEvidenceAttemptId": "round-0",
+      "sourcePatchHash": "orchestrated",
+      "checkId": "FULL-P6-ORCHESTRATED",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "61390",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 1209,
+        "browserLaunchMs": 1209,
+        "browserConnectionMs": 554,
+        "contextCreateMs": 575,
+        "authMs": 495,
+        "navigationAndReadinessMs": 364,
+        "evidenceCaptureMs": 2,
+        "totalMs": 2672
+      }
+    }
+  ],
+  "collectorFailures": [
+    {
+      "route": {
+        "role": "OWNER",
+        "path": "/resources",
+        "kind": "owner-business",
+        "account": {}
+      },
+      "status": "MISSING_ROLE_ACCOUNT",
+      "notes": "enabled demo account is required for role OWNER",
+      "timeoutStage": null
+    },
+    {
+      "route": {
+        "role": "VET",
+        "path": "/tasks",
+        "kind": "vet-work",
+        "account": {}
+      },
+      "status": "MISSING_ROLE_ACCOUNT",
+      "notes": "enabled demo account is required for role VET",
+      "timeoutStage": null
+    },
+    {
+      "route": {
+        "role": "ADMIN",
+        "path": "/admin",
+        "kind": "chart",
+        "account": {}
+      },
+      "status": "MISSING_ROLE_ACCOUNT",
+      "notes": "enabled demo account is required for role ADMIN",
+      "timeoutStage": null
+    }
+  ]
+}

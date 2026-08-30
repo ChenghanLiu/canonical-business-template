@@ -1,0 +1,1210 @@
+{
+  "schemaVersion": 1,
+  "phase": "P6",
+  "validatorVersion": "1.2",
+  "mode": "SEMANTIC_BLUEPRINT_V1",
+  "blueprintIdentity": {
+    "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/business-blueprint.yaml",
+    "blueprintVersion": "1",
+    "hash": "98d7b2c08269dfae",
+    "productName": "企业培训与认证管理系统",
+    "productLanguage": "",
+    "capabilityCount": 79,
+    "entityCount": 79,
+    "workflowCount": 67,
+    "roleCount": 8
+  },
+  "validationExpectationVersion": "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V2",
+  "status": "REPAIR_REQUIRED",
+  "project": {
+    "path": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v1/customer",
+    "identity": {
+      "name": "企业培训与认证管理系统",
+      "shortName": "企业培训与认证管理系统",
+      "positioning": "企业培训与认证管理系统",
+      "taglineDirection": "Blueprint-driven operational product."
+    }
+  },
+  "lineage": {
+    "p1Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint",
+    "p2Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint",
+    "p3Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint",
+    "p4Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/p4",
+    "p5Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/p5-round-0"
+  },
+  "environment": {
+    "workspaceFreeBytes": 1989971968,
+    "workspaceTotalBytes": 245107195904,
+    "workspaceFreePercent": 0.8119,
+    "dockerAvailable": true,
+    "dockerVersion": "28.3.3",
+    "dockerError": "",
+    "dockerProbeSeconds": 0.04,
+    "frontendReachable": true,
+    "frontendStatus": "SKIPPED",
+    "backendHealthStatus": "SKIPPED",
+    "browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+    "browserEvidencePages": 9,
+    "minFreeBytesRequired": 67108864
+  },
+  "browser": {
+    "baseUrl": "http://localhost:8094",
+    "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+    "assetIdentity": {
+      "scripts": [
+        "http://localhost:8094/assets/index-DEP9WM7y.js"
+      ],
+      "styles": 1
+    },
+    "pagesChecked": 9,
+    "viewportsChecked": [
+      [
+        1440,
+        900
+      ]
+    ],
+    "rolesChecked": [
+      "ROLE_001_61117D",
+      "ROLE_002_F1BFA5",
+      "ROLE_003_FF861C",
+      "ROLE_004_D0821D",
+      "ROLE_005_A227CF",
+      "ROLE_006_68628F",
+      "ROLE_007_EE73DC",
+      "ROLE_008_9388A4"
+    ],
+    "blueprintPlannedContexts": 18,
+    "blueprintRequiredContexts": 8,
+    "blueprintOptionalContexts": 8,
+    "blueprintSuccessfulRequiredContexts": 8,
+    "blueprintFailedRequiredContexts": 0
+  },
+  "summary": {
+    "checksRun": 16,
+    "checksSkipped": 2,
+    "findingCount": 3,
+    "actionableFindingCount": 3,
+    "repairGroupCount": 3,
+    "environmentBlockerCount": 0,
+    "infoCount": 0,
+    "mediumCount": 0,
+    "highCount": 0,
+    "blockerCount": 3,
+    "lowCount": 0
+  },
+  "metrics": {
+    "p5InputStatus": "PASS",
+    "requiredRuntimeContexts": 0,
+    "requiredRuntimeContextFailures": 0,
+    "blueprintPlannerAuthoritative": true,
+    "validationMode": "SEMANTIC_BLUEPRINT_V1",
+    "blueprintIdentity": {
+      "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/business-blueprint.yaml",
+      "blueprintVersion": "1",
+      "hash": "98d7b2c08269dfae",
+      "productName": "企业培训与认证管理系统",
+      "productLanguage": "",
+      "capabilityCount": 79,
+      "entityCount": 79,
+      "workflowCount": 67,
+      "roleCount": 8
+    },
+    "validationExpectationVersion": "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V2",
+    "blueprintPlannedContexts": 18,
+    "blueprintRequiredContexts": 8,
+    "blueprintOptionalContexts": 8,
+    "blueprintDiagnosticContexts": 2,
+    "blueprintSuccessfulRequiredContexts": 8,
+    "blueprintFailedRequiredContexts": 0,
+    "blueprintSuccessfulOptionalContexts": 0,
+    "blueprintFailedOptionalContexts": 8,
+    "blueprintCollectorFailures": 3,
+    "evidenceShapeValidation": "FAIL",
+    "malformedRequiredEvidenceFindings": 3,
+    "blueprintRuntimeLanguage": "",
+    "blueprintLanguageFindings": 0,
+    "blueprintRoleCoverage": {
+      "expected": 8,
+      "validatedRequired": 8,
+      "failedRequired": 0
+    },
+    "blueprintContextPlan": [
+      {
+        "contextId": "BPCTX-LOGIN",
+        "requirementLevel": "REQUIRED",
+        "kind": "LOGIN",
+        "roleId": "ANONYMOUS",
+        "runtimeRoleId": "ANONYMOUS",
+        "route": "/login",
+        "reason": "Authentication entry must render in blueprint validation mode."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_001_61117D",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_002_F1BFA5",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-002-F1BFA5",
+        "runtimeRoleId": "ROLE_002_F1BFA5",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_003_FF861C",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-003-FF861C",
+        "runtimeRoleId": "ROLE_003_FF861C",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_004_D0821D",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-004-D0821D",
+        "runtimeRoleId": "ROLE_004_D0821D",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_005_A227CF",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-005-A227CF",
+        "runtimeRoleId": "ROLE_005_A227CF",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_006_68628F",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-006-68628F",
+        "runtimeRoleId": "ROLE_006_68628F",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-ROLE-ROLE_007_EE73DC",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-007-EE73DC",
+        "runtimeRoleId": "ROLE_007_EE73DC",
+        "route": "/admin",
+        "reason": "Each blueprint role requires a current-run landing context."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_001_5711C4",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-001",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_002_C977FA",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-002",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_003_68628F",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-003",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_004_053E43",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-004",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_005_215479",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-005",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_006_C3FB75",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-006",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_007_7557E6",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-007",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_008_67E974",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-008",
+        "reason": "Representative blueprint navigation route."
+      },
+      {
+        "contextId": "BPCTX-DIAG-CONSOLE",
+        "requirementLevel": "DIAGNOSTIC",
+        "kind": "CONSOLE",
+        "route": "/",
+        "reason": "Console/network diagnostics do not change required denominator."
+      },
+      {
+        "contextId": "BPCTX-DIAG-A11Y",
+        "requirementLevel": "DIAGNOSTIC",
+        "kind": "ACCESSIBILITY",
+        "route": "/",
+        "reason": "Accessibility diagnostics are reported separately."
+      }
+    ],
+    "blueprintOptionalContextWarnings": [
+      {
+        "contextId": "BPCTX-NAV-NAV_001_5711C4",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-001",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_002_C977FA",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-002",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_003_68628F",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-003",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_004_053E43",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-004",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_005_215479",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-005",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_006_C3FB75",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-006",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_007_7557E6",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-007",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      },
+      {
+        "contextId": "BPCTX-NAV-NAV_008_67E974",
+        "requirementLevel": "OPTIONAL",
+        "kind": "NAVIGATION",
+        "roleId": "ROLE-001-61117D",
+        "runtimeRoleId": "ROLE_001_61117D",
+        "route": "/page-008",
+        "reason": "Representative blueprint navigation route.",
+        "collectorFailure": null
+      }
+    ],
+    "horizontalOverflowFindings": 0,
+    "visualLayoutFindings": 0,
+    "mediaPresentationFindings": 0,
+    "customerCopyFindings": 0,
+    "customerIdentityFindings": 0,
+    "deadSurfaceFindings": 0,
+    "mediaSemanticMismatchFindings": 0,
+    "browserConsoleFindings": 0,
+    "browserNetworkFindings": 0,
+    "accessibilityFindings": 0,
+    "viewportsChecked": 1,
+    "rolesChecked": 8,
+    "screenshotsGenerated": 0,
+    "customerFunctionalChangesByP6": 0,
+    "responsiveFindings": 0,
+    "chartRenderingFindings": 0
+  },
+  "checks": [
+    {
+      "checkId": "P6-ENVIRONMENT",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "summary": "Environment preflight complete",
+      "executionMode": "STATIC",
+      "severityOnFailure": "BLOCKER",
+      "evidence": [
+        {
+          "type": "RUNTIME",
+          "source": "environment",
+          "actual": {
+            "workspaceFreeBytes": 1989971968,
+            "workspaceTotalBytes": 245107195904,
+            "workspaceFreePercent": 0.8119,
+            "dockerAvailable": true,
+            "dockerVersion": "28.3.3",
+            "dockerError": "",
+            "dockerProbeSeconds": 0.04,
+            "frontendReachable": true,
+            "frontendStatus": "SKIPPED",
+            "backendHealthStatus": "SKIPPED",
+            "browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+            "browserEvidencePages": 9,
+            "minFreeBytesRequired": 67108864
+          }
+        }
+      ],
+      "metrics": {
+        "workspaceFreeBytes": 1989971968,
+        "workspaceTotalBytes": 245107195904,
+        "workspaceFreePercent": 0.8119,
+        "dockerAvailable": true,
+        "dockerVersion": "28.3.3",
+        "dockerError": "",
+        "dockerProbeSeconds": 0.04,
+        "frontendReachable": true,
+        "frontendStatus": "SKIPPED",
+        "backendHealthStatus": "SKIPPED",
+        "browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+        "browserEvidencePages": 9,
+        "minFreeBytesRequired": 67108864
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P6-P5-INPUT",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "summary": "P5 input status loaded",
+      "executionMode": "STATIC",
+      "severityOnFailure": "BLOCKER",
+      "evidence": [
+        {
+          "type": "ARTIFACT",
+          "source": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/p5-round-0/validation-result.json",
+          "actual": "PASS"
+        }
+      ],
+      "metrics": {
+        "p5InputStatus": "PASS"
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P6-REQUIRED-CONTEXTS",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "status": "SKIPPED_NOT_APPLICABLE",
+      "summary": "Required runtime contexts are planned by Semantic Blueprint contract",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "BLOCKER",
+      "evidence": [
+        {
+          "type": "BROWSER",
+          "source": "required-contexts",
+          "actual": {
+            "requiredRuntimeContexts": 0,
+            "requiredRuntimeContextFailures": 0,
+            "blueprintPlannerAuthoritative": true
+          }
+        }
+      ],
+      "metrics": {
+        "requiredRuntimeContexts": 0,
+        "requiredRuntimeContextFailures": 0,
+        "blueprintPlannerAuthoritative": true
+      },
+      "repairScopeHint": "P4_FRAMEWORK",
+      "repairClassHint": "FRAMEWORK_HARDENING_REQUIRED"
+    },
+    {
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "status": "FAIL",
+      "summary": "Semantic Blueprint runtime context plan checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "BLOCKER",
+      "evidence": [
+        {
+          "type": "ARTIFACT",
+          "source": "Semantic Blueprint",
+          "location": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/business-blueprint.yaml",
+          "actual": {
+            "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/business-blueprint.yaml",
+            "blueprintVersion": "1",
+            "hash": "98d7b2c08269dfae",
+            "productName": "企业培训与认证管理系统",
+            "productLanguage": "",
+            "capabilityCount": 79,
+            "entityCount": 79,
+            "workflowCount": 67,
+            "roleCount": 8
+          }
+        }
+      ],
+      "metrics": {
+        "validationMode": "SEMANTIC_BLUEPRINT_V1",
+        "blueprintIdentity": {
+          "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/business-blueprint.yaml",
+          "blueprintVersion": "1",
+          "hash": "98d7b2c08269dfae",
+          "productName": "企业培训与认证管理系统",
+          "productLanguage": "",
+          "capabilityCount": 79,
+          "entityCount": 79,
+          "workflowCount": 67,
+          "roleCount": 8
+        },
+        "validationExpectationVersion": "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V2",
+        "blueprintPlannedContexts": 18,
+        "blueprintRequiredContexts": 8,
+        "blueprintOptionalContexts": 8,
+        "blueprintDiagnosticContexts": 2,
+        "blueprintSuccessfulRequiredContexts": 8,
+        "blueprintFailedRequiredContexts": 0,
+        "blueprintSuccessfulOptionalContexts": 0,
+        "blueprintFailedOptionalContexts": 8,
+        "blueprintCollectorFailures": 3,
+        "evidenceShapeValidation": "FAIL",
+        "malformedRequiredEvidenceFindings": 3,
+        "blueprintRuntimeLanguage": "",
+        "blueprintLanguageFindings": 0,
+        "blueprintRoleCoverage": {
+          "expected": 8,
+          "validatedRequired": 8,
+          "failedRequired": 0
+        },
+        "blueprintContextPlan": [
+          {
+            "contextId": "BPCTX-LOGIN",
+            "requirementLevel": "REQUIRED",
+            "kind": "LOGIN",
+            "roleId": "ANONYMOUS",
+            "runtimeRoleId": "ANONYMOUS",
+            "route": "/login",
+            "reason": "Authentication entry must render in blueprint validation mode."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_001_61117D",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_002_F1BFA5",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-002-F1BFA5",
+            "runtimeRoleId": "ROLE_002_F1BFA5",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_003_FF861C",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-003-FF861C",
+            "runtimeRoleId": "ROLE_003_FF861C",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_004_D0821D",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-004-D0821D",
+            "runtimeRoleId": "ROLE_004_D0821D",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_005_A227CF",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-005-A227CF",
+            "runtimeRoleId": "ROLE_005_A227CF",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_006_68628F",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-006-68628F",
+            "runtimeRoleId": "ROLE_006_68628F",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-ROLE-ROLE_007_EE73DC",
+            "requirementLevel": "REQUIRED",
+            "kind": "ROLE_LANDING",
+            "roleId": "ROLE-007-EE73DC",
+            "runtimeRoleId": "ROLE_007_EE73DC",
+            "route": "/admin",
+            "reason": "Each blueprint role requires a current-run landing context."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_001_5711C4",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-001",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_002_C977FA",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-002",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_003_68628F",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-003",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_004_053E43",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-004",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_005_215479",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-005",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_006_C3FB75",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-006",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_007_7557E6",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-007",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_008_67E974",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-008",
+            "reason": "Representative blueprint navigation route."
+          },
+          {
+            "contextId": "BPCTX-DIAG-CONSOLE",
+            "requirementLevel": "DIAGNOSTIC",
+            "kind": "CONSOLE",
+            "route": "/",
+            "reason": "Console/network diagnostics do not change required denominator."
+          },
+          {
+            "contextId": "BPCTX-DIAG-A11Y",
+            "requirementLevel": "DIAGNOSTIC",
+            "kind": "ACCESSIBILITY",
+            "route": "/",
+            "reason": "Accessibility diagnostics are reported separately."
+          }
+        ],
+        "blueprintOptionalContextWarnings": [
+          {
+            "contextId": "BPCTX-NAV-NAV_001_5711C4",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-001",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_002_C977FA",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-002",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_003_68628F",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-003",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_004_053E43",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-004",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_005_215479",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-005",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_006_C3FB75",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-006",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_007_7557E6",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-007",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          },
+          {
+            "contextId": "BPCTX-NAV-NAV_008_67E974",
+            "requirementLevel": "OPTIONAL",
+            "kind": "NAVIGATION",
+            "roleId": "ROLE-001-61117D",
+            "runtimeRoleId": "ROLE_001_61117D",
+            "route": "/page-008",
+            "reason": "Representative blueprint navigation route.",
+            "collectorFailure": null
+          }
+        ]
+      },
+      "repairScopeHint": "P4_FRAMEWORK",
+      "repairClassHint": "FRAMEWORK_HARDENING_REQUIRED"
+    },
+    {
+      "checkId": "P6-ROUTE-RENDERING",
+      "category": "ROUTE_RENDERING",
+      "status": "PASS",
+      "summary": "Route rendering checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "routeRenderingFailures": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "ROUTE_REPAIR"
+    },
+    {
+      "checkId": "P6-HORIZONTAL-OVERFLOW",
+      "category": "RESPONSIVE_LAYOUT",
+      "status": "PASS",
+      "summary": "Horizontal overflow checked",
+      "executionMode": "GEOMETRY",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "horizontalOverflowFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "RESPONSIVE_REPAIR"
+    },
+    {
+      "checkId": "P6-GUTTER-CENTERING",
+      "category": "VISUAL_LAYOUT",
+      "status": "PASS",
+      "summary": "Gutter/centering checked",
+      "executionMode": "GEOMETRY",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "visualLayoutFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LAYOUT_REPAIR"
+    },
+    {
+      "checkId": "P6-CARD-MEDIA-CONSISTENCY",
+      "category": "MEDIA_PRESENTATION",
+      "status": "PASS",
+      "summary": "Card/media consistency checked",
+      "executionMode": "GEOMETRY",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "cardMediaFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "MEDIA_PRESENTATION_REPAIR"
+    },
+    {
+      "checkId": "P6-LOGIN-UX",
+      "category": "LOGIN_UX",
+      "status": "PASS",
+      "summary": "Login UX checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "loginUxFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LOGIN_UX_REPAIR"
+    },
+    {
+      "checkId": "P6-CUSTOMER-COPY",
+      "category": "CUSTOMER_COPY",
+      "status": "PASS",
+      "summary": "Customer identity/copy checked",
+      "executionMode": "DOM",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "customerCopyFindings": 0,
+        "customerIdentityFindings": 0,
+        "locale": "zh-CN"
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "CUSTOMER_COPY_REPAIR"
+    },
+    {
+      "checkId": "P6-ROLE-SURFACE",
+      "category": "SURFACE_UX",
+      "status": "PASS",
+      "summary": "Role surface UX checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "roleSurfaceFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "SURFACE_POLICY_REPAIR"
+    },
+    {
+      "checkId": "P6-MEDIA-PRESENTATION",
+      "category": "MEDIA_PRESENTATION",
+      "status": "PASS",
+      "summary": "Media presentation checked",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "brokenImageCount": 0,
+        "mediaSemanticMismatchFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "MEDIA_PRESENTATION_REPAIR"
+    },
+    {
+      "checkId": "P6-CHART-RENDERING",
+      "category": "CHART_RENDERING",
+      "status": "SKIPPED_NOT_APPLICABLE",
+      "summary": "No chart required by P3",
+      "executionMode": "BROWSER",
+      "severityOnFailure": "HIGH",
+      "evidence": [],
+      "metrics": {
+        "chartRequired": false
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "CHART_RENDERING_REPAIR"
+    },
+    {
+      "checkId": "P6-CONSOLE",
+      "category": "BROWSER_CONSOLE",
+      "status": "PASS",
+      "summary": "Console errors checked",
+      "executionMode": "CONSOLE",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "browserConsoleFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "UNKNOWN_REPAIR"
+    },
+    {
+      "checkId": "P6-NETWORK",
+      "category": "BROWSER_NETWORK",
+      "status": "PASS",
+      "summary": "Network failures checked",
+      "executionMode": "NETWORK",
+      "severityOnFailure": "MEDIUM",
+      "evidence": [],
+      "metrics": {
+        "browserNetworkFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "UNKNOWN_REPAIR"
+    },
+    {
+      "checkId": "P6-ACCESSIBILITY-BASIC",
+      "category": "ACCESSIBILITY_BASIC",
+      "status": "PASS",
+      "summary": "Basic accessibility checked",
+      "executionMode": "DOM",
+      "severityOnFailure": "LOW",
+      "evidence": [],
+      "metrics": {
+        "accessibilityFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LAYOUT_REPAIR"
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "P6-BLUEPRINT-CONTEXT-PLAN-48A97524",
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "severity": "BLOCKER",
+      "title": "Invalid required context evidence shape",
+      "description": "P6 validates browser evidence shape before consuming collector failures and fails closed instead of crashing.",
+      "expected": "collectorFailures entries contain scalar role and route, or a route object with path/role.",
+      "actual": {
+        "route": {
+          "role": "OWNER",
+          "path": "/resources",
+          "kind": "owner-business",
+          "account": {}
+        },
+        "status": "MISSING_ROLE_ACCOUNT",
+        "notes": "enabled demo account is required for role OWNER",
+        "timeoutStage": null
+      },
+      "evidence": [
+        {
+          "type": "BROWSER",
+          "source": "browser-evidence.collectorFailures",
+          "actual": {
+            "route": {
+              "role": "OWNER",
+              "path": "/resources",
+              "kind": "owner-business",
+              "account": {}
+            },
+            "status": "MISSING_ROLE_ACCOUNT",
+            "notes": "enabled demo account is required for role OWNER",
+            "timeoutStage": null
+          }
+        }
+      ],
+      "blocking": true,
+      "repairScope": "P4_FRAMEWORK",
+      "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/resources"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "OWNER"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "48a97524017385d4",
+      "priority": "P0",
+      "checkVersion": "1.2",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "INVALID_REQUIRED_CONTEXT_EVIDENCE",
+      "repairGroupKey": "P6|INVALID_REQUIRED_CONTEXT_EVIDENCE",
+      "contexts": []
+    },
+    {
+      "findingId": "P6-BLUEPRINT-CONTEXT-PLAN-7B0CF382",
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "severity": "BLOCKER",
+      "title": "Invalid required context evidence shape",
+      "description": "P6 validates browser evidence shape before consuming collector failures and fails closed instead of crashing.",
+      "expected": "collectorFailures entries contain scalar role and route, or a route object with path/role.",
+      "actual": {
+        "route": {
+          "role": "VET",
+          "path": "/tasks",
+          "kind": "vet-work",
+          "account": {}
+        },
+        "status": "MISSING_ROLE_ACCOUNT",
+        "notes": "enabled demo account is required for role VET",
+        "timeoutStage": null
+      },
+      "evidence": [
+        {
+          "type": "BROWSER",
+          "source": "browser-evidence.collectorFailures",
+          "actual": {
+            "route": {
+              "role": "VET",
+              "path": "/tasks",
+              "kind": "vet-work",
+              "account": {}
+            },
+            "status": "MISSING_ROLE_ACCOUNT",
+            "notes": "enabled demo account is required for role VET",
+            "timeoutStage": null
+          }
+        }
+      ],
+      "blocking": true,
+      "repairScope": "P4_FRAMEWORK",
+      "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/tasks"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "VET"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "7b0cf382031566f0",
+      "priority": "P0",
+      "checkVersion": "1.2",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "INVALID_REQUIRED_CONTEXT_EVIDENCE",
+      "repairGroupKey": "P6|INVALID_REQUIRED_CONTEXT_EVIDENCE",
+      "contexts": []
+    },
+    {
+      "findingId": "P6-BLUEPRINT-CONTEXT-PLAN-B0BC1F0A",
+      "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "severity": "BLOCKER",
+      "title": "Invalid required context evidence shape",
+      "description": "P6 validates browser evidence shape before consuming collector failures and fails closed instead of crashing.",
+      "expected": "collectorFailures entries contain scalar role and route, or a route object with path/role.",
+      "actual": {
+        "route": {
+          "role": "ADMIN",
+          "path": "/admin",
+          "kind": "chart",
+          "account": {}
+        },
+        "status": "MISSING_ROLE_ACCOUNT",
+        "notes": "enabled demo account is required for role ADMIN",
+        "timeoutStage": null
+      },
+      "evidence": [
+        {
+          "type": "BROWSER",
+          "source": "browser-evidence.collectorFailures",
+          "actual": {
+            "route": {
+              "role": "ADMIN",
+              "path": "/admin",
+              "kind": "chart",
+              "account": {}
+            },
+            "status": "MISSING_ROLE_ACCOUNT",
+            "notes": "enabled demo account is required for role ADMIN",
+            "timeoutStage": null
+          }
+        }
+      ],
+      "blocking": true,
+      "repairScope": "P4_FRAMEWORK",
+      "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [
+        "/admin"
+      ],
+      "affectedApis": [],
+      "affectedRoles": [
+        "ADMIN"
+      ],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "b0bc1f0ab047b5cd",
+      "priority": "P0",
+      "checkVersion": "1.2",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "INVALID_REQUIRED_CONTEXT_EVIDENCE",
+      "repairGroupKey": "P6|INVALID_REQUIRED_CONTEXT_EVIDENCE",
+      "contexts": []
+    }
+  ],
+  "screenshots": [],
+  "customerFunctionalChangesByP6": 0,
+  "schemaValidation": {
+    "findingSchemaValidation": "PASS",
+    "visualValidationResultSchemaValidation": "PASS",
+    "repairHandoffSchemaValidation": "PASS"
+  }
+}

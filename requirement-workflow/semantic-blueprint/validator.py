@@ -1,9 +1,17 @@
-"""Deterministic Blueprint Validator V1."""
+"""Deterministic Blueprint Validator V2."""
+
+import sys
+from pathlib import Path
 
 from catalog import catalog_ids
 
+TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from blueprint_validation_contract import role_integrity_report
 
-BLUEPRINT_VALIDATOR_VERSION = "1"
+
+BLUEPRINT_VALIDATOR_VERSION = "2"
 VALID_STATUSES = {"PASS", "REPAIR_REQUIRED", "FAIL"}
 
 
@@ -24,6 +32,7 @@ def validate_blueprint(blueprint, catalog):
     validate_templates(blueprint, catalog_ids(catalog), findings)
     validate_giant_capabilities(blueprint, findings)
     validate_over_fragmentation(blueprint, findings)
+    validate_role_integrity(blueprint, findings)
     validate_required_shells(blueprint, findings)
 
     status = "PASS"
@@ -188,6 +197,13 @@ def validate_required_shells(blueprint, findings):
     for cap in blueprint.get("capabilities", []):
         if cap.get("required") and not (cap.get("includedAtomicDetails") or cap.get("actions") or cap.get("entities") or cap.get("workflows")):
             findings.append(finding("INVALID_BLUEPRINT", "BLOCKING", "Required capability is empty.", capabilityId=cap.get("capabilityId")))
+
+
+def validate_role_integrity(blueprint, findings):
+    report = role_integrity_report(blueprint)
+    for item in report.get("findings") or []:
+        severity = "BLOCKING" if item.get("severity") == "BLOCKING" else "WARNING"
+        findings.append(finding(item.get("code") or "INVALID_ROLE_MODEL", severity, item.get("message") or "Role model integrity failed.", roleIntegrity=report))
 
 
 def compute_coverage(blueprint):

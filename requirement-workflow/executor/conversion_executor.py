@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Canonical Conversion Executor V1.9 CLI.
+"""Canonical Conversion Executor V1.10 CLI.
 
 Consumes validated P1/P2/P3 artifacts and deterministically materializes a new
 customer project from the Canonical Template source. It is P4 only: no P5/P6/P7
@@ -27,7 +27,7 @@ if str(TOOLS_DIR) not in sys.path:
 from traceability_contract import p4_requirement_coverage, required_failures
 
 
-EXECUTOR_VERSION = "1.9"
+EXECUTOR_VERSION = "1.10"
 WORKFLOW_VERSION = "1"
 SUCCESS = "PASS"
 FAIL = "FAIL"
@@ -314,6 +314,27 @@ def landing_route_for(value):
     }.get(landing.upper(), "/")
 
 
+def role_navigation_entries(role):
+    entries = []
+    seen = set()
+    for entry in role.get("navigation", []) or []:
+        path = entry.get("routeExpectation") or entry.get("path") or entry.get("route") or entry.get("intent")
+        if not path:
+            continue
+        key = (path, entry.get("navId") or entry.get("label") or entry.get("targetPage"))
+        if key in seen:
+            continue
+        seen.add(key)
+        entries.append({
+            "navId": entry.get("navId") or "",
+            "label": entry.get("label") or entry.get("targetPage") or path,
+            "path": path,
+            "targetPage": entry.get("targetPage") or "",
+            "capabilityId": entry.get("capabilityId") or entry.get("capability") or "",
+        })
+    return entries
+
+
 def landing_workspace_for(value):
     landing = str(value or "").strip().upper()
     if landing == "ACCOUNT_CENTER":
@@ -407,14 +428,14 @@ def build_role_materialization_evidence(spec, product_plan, role_matrix, next_mi
         role = dict(p2)
         role.update(item)
         runtime_id = runtime_role_id(role)
-        landing = role.get("landingType") or role.get("landingRoute") or (product_plan.get("uiDna", {}).get("dashboardArchetypes", {}) or {}).get(rid)
+        landing_archetype = role.get("landingType") or (product_plan.get("uiDna", {}).get("dashboardArchetypes", {}) or {}).get(rid)
+        route = landing_route_for(role.get("landingRoute") or landing_archetype)
         role_caps = [cap for cap in role_matrix.get("capabilities", []) if cap.get("role") == rid]
         allowed_caps = [cap.get("capability") for cap in role_caps if cap.get("polarity") == "ALLOW"]
         denied_caps = [cap.get("capability") for cap in role_caps if cap.get("polarity") == "DENY"] + list(role.get("negativeCapabilityIds", []) or [])
         account = accounts.get(rid, {})
         username = demo_username_for(role, account, used_usernames)
         password = str(account.get("password") or "user123")
-        route = landing_route_for(landing)
         collapse = "PRESERVED" if runtime_id == rid.upper() else "APPROVED_COLLAPSE" if role.get("roleEquivalenceContract") else "UNAPPROVED_COLLAPSE"
         roles.append({
             "plannedRoleId": rid,
@@ -428,12 +449,13 @@ def build_role_materialization_evidence(spec, product_plan, role_matrix, next_mi
             "dataScopes": role.get("dataScopes", []),
             "capabilities": allowed_caps or list(role.get("capabilityIds", []) or []),
             "negativeCapabilities": denied_caps,
+            "navigation": role_navigation_entries(role),
             "runtimePermissions": permissions_for_role(role, role_caps),
-            "landingArchetype": landing,
-            "landing": landing,
+            "landingArchetype": landing_archetype,
+            "landing": landing_archetype or route,
             "landingRoute": route,
             "landingRouteExists": route in available_routes or route.startswith("/admin"),
-            "workspace": landing_workspace_for(landing),
+            "workspace": landing_workspace_for(route or landing_archetype),
             "surfaceGroups": role.get("visibleSurfaceGroups", []),
             "authorizationBindings": [{"authority": "ROLE_%s" % runtime_id}],
             "demoAccountRequired": demo_required,
@@ -2811,6 +2833,16 @@ def generated_role_policy_ts(evidence):
         "  workspace: 'admin' | 'operations' | 'account' | 'worker' | 'home'",
         "}",
         "",
+        "export type GeneratedRoleNavigation = {",
+        "  role: string",
+        "  runtimeRole: string",
+        "  label: string",
+        "  path: string",
+        "  navId: string",
+        "  targetPage: string",
+        "  capabilityId: string",
+        "}",
+        "",
         "export const authEntryPolicy: 'PUBLIC_HOME' | 'AUTH_FIRST' = %s" % ts_quote(evidence.get("authEntryPolicy", "PUBLIC_HOME")),
         "",
         "export const generatedRoleLandings: GeneratedRoleLanding[] = [",
@@ -2827,8 +2859,63 @@ def generated_role_policy_ts(evidence):
         account = role["demoAccount"]
         lines.append("  { role: %s, username: %s, password: %s, displayName: %s, enabled: true, landing: %s, route: %s }," % (
             ts_quote(role["runtimeRoleId"]), ts_quote(account["username"]), ts_quote(account["password"]), ts_quote(account["displayName"]), ts_quote(role.get("landing") or ""), ts_quote(role["landingRoute"])))
+    lines.extend([
+        "]",
+        "",
+        "export const generatedRoleNavigation: GeneratedRoleNavigation[] = [",
+    ])
+    for role in evidence.get("roles", []):
+        for item in role.get("navigation", []) or []:
+            lines.append("  { role: %s, runtimeRole: %s, label: %s, path: %s, navId: %s, targetPage: %s, capabilityId: %s }," % (
+                ts_quote(role["plannedRoleId"]),
+                ts_quote(role["runtimeRoleId"]),
+                ts_quote(item.get("label") or ""),
+                ts_quote(item.get("path") or ""),
+                ts_quote(item.get("navId") or ""),
+                ts_quote(item.get("targetPage") or ""),
+                ts_quote(item.get("capabilityId") or ""),
+            ))
     lines.append("]")
     return "\n".join(lines) + "\n"
+
+
+def generated_blueprint_route_paths(evidence):
+    paths = []
+    seen = set()
+    for role in evidence.get("roles", []) or []:
+        candidates = [role.get("landingRoute")]
+        candidates.extend(item.get("path") for item in role.get("navigation", []) or [])
+        for path in candidates:
+            path = str(path or "").strip()
+            if not path or not path.startswith("/"):
+                continue
+            if path in {"/", "/login", "/account", "/tasks", "/resources"} or path.startswith("/admin"):
+                continue
+            if path not in seen:
+                paths.append(path)
+                seen.add(path)
+    return paths
+
+
+def apply_generated_blueprint_routes(output, evidence):
+    router = Path(output) / "frontend/src/router/index.ts"
+    if not router.exists():
+        return []
+    text = router.read_text(encoding="utf-8")
+    if "BlueprintPageView" not in text:
+        text = text.replace("import HomeView from '../views/HomeView.vue'\n", "import HomeView from '../views/HomeView.vue'\nimport BlueprintPageView from '../views/BlueprintPageView.vue'\n")
+    marker = "        { path: 'page-:pageId', component: BlueprintPageView, meta: { auth: true } },"
+    if marker not in text:
+        return []
+    route_lines = []
+    for path in generated_blueprint_route_paths(evidence):
+        child_path = path.strip("/")
+        route_lines.append("        { path: %s, component: BlueprintPageView, meta: { auth: true, blueprintRoute: %s } }," % (ts_quote(child_path), ts_quote(path)))
+    if route_lines:
+        text = text.replace(marker, "\n".join(route_lines + [marker]))
+        router.write_text(text, encoding="utf-8")
+        return ["frontend/src/router/index.ts"]
+    return []
 
 
 def java_entity(concept):
@@ -3401,9 +3488,10 @@ def apply_operation(operation, context):
         created.append("config/role-materialization-evidence.yaml")
         write_runtime_file(output, policy_rel, generated_role_policy_ts(evidence))
         created.append(policy_rel)
+        modified = apply_generated_blueprint_routes(output, evidence)
         return {
             "runtimeFilesCreated": created,
-            "runtimeFilesModified": [],
+            "runtimeFilesModified": modified,
             "validationState": "STATIC_VALIDATED",
             "explicitRolesMaterialized": evidence.get("metrics", {}).get("explicitRolesMaterialized", 0),
             "explicitRuntimeRoleCoverage": evidence.get("metrics", {}).get("explicitRuntimeRoleCoverage", 0),

@@ -259,6 +259,20 @@ class P6VisualQaAgentTests(unittest.TestCase):
         self.assertGreater(result["metrics"]["blueprintFailedRequiredContexts"], 0)
         self.assertTrue(any(f["requirementLevel"] == "REQUIRED" for f in result["findings"]))
 
+    def test_generic_p6_malformed_evidence_fails_closed(self):
+        malformed = evidence(
+            page("/login", "ANONYMOUS", visibleText="Fixture Login"),
+            page("/operator", "ROLE_A", visibleText="Fixture Operator")
+        )
+        malformed["collectorFailures"] = [
+            {"route": {"role": "ROLE_A", "path": "/operator", "kind": "landing"}, "status": "MISSING_ROLE_ACCOUNT"}
+        ]
+        result, _ = run_fixture(malformed, blueprint_fixture())
+        self.assertNotEqual("PASS", result["status"])
+        self.assertEqual("FAIL", result["metrics"]["evidenceShapeValidation"])
+        self.assertEqual(1, result["metrics"]["malformedRequiredEvidenceFindings"])
+        self.assertTrue(any(f["rootCauseKey"] == "INVALID_REQUIRED_CONTEXT_EVIDENCE" for f in result["findings"]))
+
     def test_generic_optional_context_failure_p6_fixture(self):
         result, _ = run_fixture(evidence(
             page("/login", "ANONYMOUS", visibleText="Fixture Login"),
@@ -453,8 +467,8 @@ class P6VisualQaAgentTests(unittest.TestCase):
         self.assertEqual([], handoff["repairGroups"])
         self.assertEqual(1, len(handoff["environmentBlockers"]))
 
-    def test_p6_version_is_1_1(self):
-        self.assertEqual("1.1", agent.VERSION)
+    def test_p6_version_is_1_2(self):
+        self.assertEqual("1.2", agent.VERSION)
 
     def test_login_bad_credentials_correct_ux_passes(self):
         result, _ = run_fixture(evidence(login_page(
@@ -477,7 +491,7 @@ class P6VisualQaAgentTests(unittest.TestCase):
         self.assertEqual("AUTH_ERROR_CLASSIFICATION", finding["rootCauseKey"])
         self.assertEqual("LOGIN_BAD_CREDENTIAL_FEEDBACK", finding["logicalElement"])
         self.assertEqual("LOGIN_UX_REPAIR", finding["suggestedRepairClass"])
-        self.assertEqual("1.1", finding["checkVersion"])
+        self.assertEqual("1.2", finding["checkVersion"])
         self.assertEqual(1, handoff["repairGroupCount"])
         self.assertEqual("AUTH_ERROR_CLASSIFICATION", handoff["repairGroups"][0]["groupRootCause"].split("|")[-1])
 

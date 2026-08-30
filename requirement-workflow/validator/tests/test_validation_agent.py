@@ -220,10 +220,10 @@ export const generatedDemoAccounts = [
         return {
             "blueprintVersion": "1",
             "product": {"name": "Fixture", "language": "en-US"},
-            "roles": [{"roleId": "ROLE-A", "name": "Operator", "capabilities": ["CAP-1"]}],
-            "entities": [{"entityId": "ENT-1", "name": "Thing", "fields": [{"name": "Name"}], "relationships": relationships or []}],
-            "workflows": [workflow],
-            "capabilities": [{"capabilityId": "CAP-1", "name": "Thing management", "required": True, "entities": ["ENT-1"], "workflows": ["WF-1"], "roles": ["ROLE-A"], "includedAtomicDetails": [{"detailId": "D1", "sourceText": "Name"}]}],
+            "roles": [{"roleId": "ROLE-A", "name": "Operator", "capabilities": ["CAP-1"], "sourceRefs": {"sourceSections": ["SEC-A"]}, "capabilityAssignmentEvidence": [{"roleId": "ROLE-A", "sourceSections": ["SEC-1"]}]}],
+            "entities": [{"entityId": "ENT-1", "name": "Thing", "fields": [{"name": "Name"}], "relationships": relationships or [], "sourceRefs": {"sourceSections": ["SEC-1"]}}],
+            "workflows": [dict(workflow, sourceRefs={"sourceSections": ["SEC-1"]})],
+            "capabilities": [{"capabilityId": "CAP-1", "name": "Thing management", "required": True, "entities": ["ENT-1"], "workflows": ["WF-1"], "roles": ["ROLE-A"], "includedAtomicDetails": [{"detailId": "D1", "sourceText": "Name"}], "sourceRefs": {"sourceSections": ["SEC-1"]}, "roleAssignmentEvidence": [{"roleId": "ROLE-A", "sourceSections": ["SEC-1"]}]}],
             "navigation": [],
         }
 
@@ -275,6 +275,68 @@ export const generatedDemoAccounts = [
             status, _, _, metrics = agent.blueprint_contract_check(ctx)
         self.assertEqual("FAIL", status)
         self.assertEqual(1, metrics["blueprintMissingRoleCount"])
+
+    def test_p5_role_fidelity_accepts_string_capability_evidence_shape(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            blueprint = self._sample_blueprint()
+            ir = {"supportingEntities": [{"id": "ENT-1", "technicalName": "Thing", "fields": [{"label": "Name"}]}]}
+            ctx = self._blueprint_ctx(root, blueprint, ir, "CAP-1 Thing Name")
+            ctx.artifacts["p4_roles"] = {"roles": [
+                {"p1RoleId": "ROLE-A", "runtimeRoleId": "ROLE_A", "landingRoute": "/operator", "capabilities": ["CAP-1"]},
+            ]}
+            status, _, _, metrics = agent.blueprint_contract_check(ctx)
+        self.assertEqual("PASS", status)
+        self.assertEqual([], metrics["roleFidelityFindings"])
+
+    def test_p5_role_fidelity_accepts_object_capability_evidence_shape(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            blueprint = self._sample_blueprint()
+            ir = {"supportingEntities": [{"id": "ENT-1", "technicalName": "Thing", "fields": [{"label": "Name"}]}]}
+            ctx = self._blueprint_ctx(root, blueprint, ir, "CAP-1 Thing Name")
+            ctx.artifacts["p4_roles"] = {"roles": [
+                {"p1RoleId": "ROLE-A", "runtimeRoleId": "ROLE_A", "landingRoute": "/operator", "capabilities": [{"capability": "CAP-1", "allowed": True, "scope": "ALL"}]},
+            ]}
+            status, _, _, metrics = agent.blueprint_contract_check(ctx)
+        self.assertEqual("PASS", status)
+        self.assertEqual([], metrics["roleFidelityFindings"])
+
+    def test_p5_role_fidelity_fails_closed_on_malformed_capability_evidence_shape(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            blueprint = self._sample_blueprint()
+            ir = {"supportingEntities": [{"id": "ENT-1", "technicalName": "Thing", "fields": [{"label": "Name"}]}]}
+            ctx = self._blueprint_ctx(root, blueprint, ir, "CAP-1 Thing Name")
+            ctx.artifacts["p4_roles"] = {"roles": [
+                {"p1RoleId": "ROLE-A", "runtimeRoleId": "ROLE_A", "landingRoute": "/operator", "capabilities": [{"allowed": True}, 42]},
+            ]}
+            status, _, _, metrics = agent.blueprint_contract_check(ctx)
+        self.assertEqual("FAIL", status)
+        self.assertIn("MALFORMED_ROLE_CAPABILITY_EVIDENCE", metrics["roleFidelityFindings"])
+        self.assertEqual("BLOCKER", ctx.findings[0].severity)
+        self.assertEqual("P4_FRAMEWORK", ctx.findings[0].repairScope)
+
+    def test_p5_rejects_role_capability_collapse_false_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            blueprint = self._sample_blueprint()
+            blueprint["roles"].append({"roleId": "ROLE-B", "name": "Reviewer", "capabilities": ["CAP-1"], "sourceRefs": {"sourceSections": ["SEC-B"]}})
+            blueprint["capabilities"].append({"capabilityId": "CAP-2", "name": "Review", "required": True, "entities": ["ENT-1"], "workflows": [], "roles": ["ROLE-A", "ROLE-B"], "includedAtomicDetails": [{"detailId": "D2", "sourceText": "Review"}], "sourceRefs": {"sourceSections": ["SEC-2"]}})
+            for role in blueprint["roles"]:
+                role["capabilities"] = ["CAP-1", "CAP-2"]
+                role.pop("capabilityAssignmentEvidence", None)
+            blueprint["capabilities"][0]["roles"] = ["ROLE-A", "ROLE-B"]
+            blueprint["capabilities"][0].pop("roleAssignmentEvidence", None)
+            ir = {"supportingEntities": [{"id": "ENT-1", "technicalName": "Thing", "fields": [{"label": "Name"}]}]}
+            ctx = self._blueprint_ctx(root, blueprint, ir, "CAP-1 CAP-2 Thing Name Review")
+            ctx.artifacts["p4_roles"] = {"roles": [
+                {"p1RoleId": "ROLE-A", "runtimeRoleId": "ROLE_A", "landingRoute": "/admin", "capabilityIds": ["CAP-1", "CAP-2"]},
+                {"p1RoleId": "ROLE-B", "runtimeRoleId": "ROLE_B", "landingRoute": "/admin", "capabilityIds": ["CAP-1", "CAP-2"]},
+            ]}
+            status, _, _, metrics = agent.blueprint_contract_check(ctx)
+        self.assertEqual("FAIL", status)
+        self.assertIn("ROLE_CAPABILITY_SEPARATION_COLLAPSE", metrics["roleFidelityFindings"])
 
     def test_generic_p7_boundary_classification_fixture(self):
         self.assertEqual("UNSUPPORTED_SEMANTIC_CAPABILITY", agent.classify_repair_scope_for_capability({"status": "MISSING_CAPABILITY"}))

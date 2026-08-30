@@ -1,0 +1,169 @@
+{
+  "sourceEvidenceKind": "FRESH_POST_PATCH_EVIDENCE",
+  "browserCacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR",
+  "assetIdentity": {
+    "scripts": [
+      "http://localhost:8094/assets/index-0nhMPpmY.js"
+    ],
+    "styles": 1
+  },
+  "pages": [
+    {
+      "title": "企业培训与认证管理系统",
+      "visibleText": "企业培训与认证管理系统\n\n企业培训与认证管理系统\n\n用户名\n密码\n本地演示账号\n员工: role_001_9834f8 / user123\n部门主管: role_003_4d2720 / user123\n培训管理员: role_004_f1bfd6 / user123\n系统管理员: role_006_4c7226 / user123\n登录\n创建本地账号\n\n用户名或密码错误",
+      "mainTextLength": 187,
+      "finalRoute": "/login",
+      "renderStatus": "OK",
+      "httpStatus": 200,
+      "geometry": {
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "mainContainer": {
+          "leftGutter": 0,
+          "rightGutter": 0,
+          "width": 390
+        }
+      },
+      "images": [],
+      "accessibility": {
+        "missingControlNames": [],
+        "allControls": [
+          {
+            "tag": "input",
+            "type": "text",
+            "className": "el-input__inner",
+            "selector": "#el-id-3645-2",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "用户名",
+            "visibleText": "__p6_invalid_user__",
+            "value": "__p6_invalid_user__"
+          },
+          {
+            "tag": "input",
+            "type": "password",
+            "className": "el-input__inner",
+            "selector": "#el-id-3645-3",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "密码",
+            "visibleText": "__p6_invalid_password__",
+            "value": "__p6_invalid_password__"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "className": "el-button el-button--primary el-button--large",
+            "selector": "button.el-button[type=button]",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "登录",
+            "value": ""
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "className": "el-button is-text",
+            "selector": "button.el-button[type=button]",
+            "accessibleName": "",
+            "ariaLabel": "",
+            "title": "",
+            "associatedLabel": "",
+            "visibleText": "创建本地账号",
+            "value": ""
+          }
+        ]
+      },
+      "charts": [
+        {
+          "visible": true,
+          "width": 14,
+          "height": 14
+        },
+        {
+          "visible": true,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "loginUx": {
+        "formVisible": true,
+        "formClipped": false,
+        "badCredentialFeedbackVisible": true,
+        "sessionExpiredFeedbackVisible": false,
+        "feedbackText": "用户名或密码错误",
+        "frontend": {
+          "classification": "BAD_CREDENTIALS",
+          "visibleFeedbackText": "用户名或密码错误"
+        },
+        "badCredentialInteraction": {
+          "requestAttempted": true,
+          "testCredentialKind": "CONTROLLED_INVALID_CREDENTIAL"
+        }
+      },
+      "assetIdentity": {
+        "scripts": [
+          "http://localhost:8094/assets/index-0nhMPpmY.js"
+        ],
+        "styles": 1
+      },
+      "route": "/login",
+      "role": "ANONYMOUS",
+      "kind": "login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "authState": "ANONYMOUS",
+      "sampleId": "0b70d9f3c618ed54",
+      "collectorVersion": "P6_BROWSER_SAMPLE_PIPELINE_V1",
+      "sampleCollector": "P6_BROWSER_SAMPLE_PIPELINE",
+      "captureSequence": 6,
+      "pageReady": true,
+      "readiness": {
+        "renderStatus": "OK",
+        "blank": false,
+        "mainTextLength": 187,
+        "httpStatus": 200,
+        "cacheStrategy": "P6_LIVE_CHROME_CDP_COLLECTOR"
+      },
+      "geometryDebug": {
+        "windowInnerWidth": null,
+        "documentElementClientWidth": 390,
+        "documentElementScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "overflowAmount": 0,
+        "devicePixelRatio": null,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "repairGroupId": "POST-ENV-FULL-P6",
+      "attemptId": "mobile",
+      "freshEvidenceAttemptId": "mobile",
+      "sourcePatchHash": "no-customer-patch",
+      "checkId": "FULL-P6-POST-ENV",
+      "baseUrl": "http://localhost:8094",
+      "browserBackend": "CHROME_CDP",
+      "browserExecutable": "/Users/liuchenghan/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "fullFidelity": true,
+      "debuggingPort": "50275",
+      "devToolsReadyStrategy": "jsonVersion",
+      "captureTiming": {
+        "devToolsReadyMs": 2550,
+        "browserLaunchMs": 2551,
+        "browserConnectionMs": 552,
+        "contextCreateMs": 600,
+        "authMs": 0,
+        "navigationAndReadinessMs": 391,
+        "evidenceCaptureMs": 9
+      }
+    }
+  ]
+}

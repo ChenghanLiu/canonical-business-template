@@ -10,7 +10,7 @@ from pathlib import Path
 from yaml_io import read_structured
 
 
-BLUEPRINT_AGENT_VERSION = "1"
+BLUEPRINT_AGENT_VERSION = "2"
 BLUEPRINT_SCHEMA_VERSION = "1"
 WORKFLOW_VERSION = "2"
 
@@ -156,6 +156,7 @@ class HeuristicBlueprintModelClient(BlueprintModelClient):
     STATUS_HINTS = ["status", "state", "pending", "approved", "rejected", "active", "completed", "状态", "待", "已", "中", "完成"]
     FIELD_HINTS = ["name", "date", "time", "amount", "price", "phone", "email", "number", "id", "姓名", "日期", "时间", "金额", "价格", "电话", "编号", "数量", "地址", "备注", "类型", "规格"]
     WORKFLOW_HINTS = ["->", "→", "then", "after", "before", "流程", "步骤", "状态流转", "从", "到", "后"]
+    ACTOR_ACTION_MARKERS = [" can ", " may ", " should ", "负责", "可以", "能够"]
     LANGUAGE_HINTS = {
         "zh-CN": ["zh-CN", "中文", "Chinese", "简体中文"],
         "en-US": ["en-US", "English"],
@@ -240,35 +241,121 @@ def clean_marker(text):
 
 def infer_roles(sections, raw_text, role_hints):
     candidates = []
-    for section in sections:
-        if any(hint.lower() in section["title"].lower() for hint in role_hints):
-            candidates.append(section["title"])
-        for item in section["items"]:
-            text = item["sourceText"]
-            if any(hint.lower() in text.lower() for hint in role_hints) and len(text) <= 80:
-                candidates.append(text)
+    for index, section in enumerate(sections):
+        title = clean_marker(section["title"])
+        items = section.get("items") or []
+        next_section = sections[index + 1] if index + 1 < len(sections) else {}
+        candidate = role_candidate_from_section(section, next_section, role_hints)
+        if candidate:
+            candidates.append(candidate)
+        for item in items:
+            candidate = role_candidate_from_text(item["sourceText"], role_hints)
+            if candidate:
+                candidates.append(dict(candidate, sourceSections=[section["sectionId"]], sourceRequirementRefs=[item["detailId"]]))
     if not candidates:
         candidates = ["User", "Administrator"] if "admin" in raw_text.lower() else ["User"]
     roles = []
     seen = set()
-    for index, name in enumerate(candidates, start=1):
+    for index, candidate in enumerate(candidates, start=1):
+        name = candidate["name"] if isinstance(candidate, dict) else candidate
         role_id = stable_id("ROLE", name, index)
         if normalized(name) in seen:
             continue
         seen.add(normalized(name))
+        source_sections = candidate.get("sourceSections") if isinstance(candidate, dict) else source_sections_for_text(sections, name)
+        source_requirement_refs = candidate.get("sourceRequirementRefs") if isinstance(candidate, dict) else []
         roles.append(
             {
                 "roleId": role_id,
                 "name": clean_marker(name)[:80],
-                "description": "Role inferred from source requirement language.",
+                "description": "Role inferred from actor responsibility/access semantics in source requirements.",
                 "capabilities": [],
                 "authExpectation": {"loginRequired": True, "demoAccountRequired": False},
-                "sourceRefs": {"sourceSections": source_sections_for_text(sections, name), "sourceRequirementRefs": []},
+                "sourceRefs": {"sourceSections": source_sections[:5], "sourceRequirementRefs": source_requirement_refs[:10]},
             }
         )
         if len(roles) >= 8:
             break
     return roles or [{"roleId": "ROLE-001-DEFAULT", "name": "User", "description": "Default user role.", "capabilities": [], "authExpectation": {"loginRequired": True, "demoAccountRequired": False}, "sourceRefs": {"sourceSections": [], "sourceRequirementRefs": []}}]
+
+
+def role_candidate_from_section(section, next_section, role_hints):
+    title = clean_marker(section["title"])
+    stripped = strip_enumeration(title)
+    items = section.get("items") or []
+    source_sections = [section["sectionId"]]
+    if looks_like_actor_action_heading(stripped):
+        actor = actor_name_from_action_heading(stripped)
+        if looks_like_actor_label(actor, role_hints):
+            return {"name": actor, "sourceSections": source_sections, "sourceRequirementRefs": [item["detailId"] for item in items[:10]]}
+    next_title = clean_marker(next_section.get("title") or "")
+    if not items and next_title and actor_name_from_action_heading(next_title) == stripped:
+        source_sections.append(next_section.get("sectionId"))
+        return {"name": stripped, "sourceSections": source_sections, "sourceRequirementRefs": [item["detailId"] for item in (next_section.get("items") or [])[:10]]}
+    if items and looks_like_actor_label(stripped, role_hints):
+        return {"name": stripped, "sourceSections": source_sections, "sourceRequirementRefs": [item["detailId"] for item in items[:10]]}
+    return None
+
+
+def role_candidate_from_text(text, role_hints):
+    stripped = strip_enumeration(clean_marker(text))
+    if not (len(stripped) <= 80 and looks_like_actor_action_heading(stripped)):
+        return None
+    name = actor_name_from_action_heading(stripped)
+    if looks_like_actor_label(name, role_hints):
+        return {"name": name, "sourceSections": [], "sourceRequirementRefs": []}
+    return None
+
+
+def strip_enumeration(text):
+    text = re.sub(r"^第?[一二三四五六七八九十0-9]+[、.．)]\s*", "", str(text or "")).strip()
+    return text.strip(" ：:")
+
+
+def looks_like_actor_action_heading(text):
+    return actor_name_from_action_heading(text) != text
+
+
+def actor_name_from_action_heading(text):
+    text = strip_enumeration(text)
+    for marker in [" can ", " may ", " should "]:
+        low = text.lower()
+        if marker in low:
+            return text[: low.index(marker)].strip(" ：:")
+    for marker in ["负责", "可以", "能够"]:
+        if marker in text and text.index(marker) > 0:
+            return text[: text.index(marker)].strip(" ：:")
+    return text
+
+
+def looks_like_actor_label(text, role_hints):
+    stripped = strip_enumeration(text)
+    if not stripped or len(stripped) > 60:
+        return False
+    low = stripped.lower()
+    if low in {"ui", "ux", "ui ux", "ui/ux", "ui / ux"} or "interface" in low:
+        return False
+    if any(term in low for term in [" field", " fields", " data", " status", " workflow", " report", " dashboard", " page", " screen"]):
+        return False
+    if re.search(r"[\u4e00-\u9fff]", stripped):
+        if len(stripped) > 12:
+            return False
+        structural_terms = ["如果", "至少", "不同", "个人中心", "仪表盘", "列表", "详情", "状态", "流程", "场景"]
+        if any(term in stripped for term in structural_terms):
+            return False
+    if any(hint.lower() in low for hint in role_hints):
+        return True
+    return bool(re.match(r"^[A-Z][A-Za-z0-9 _-]{2,40}$", stripped))
+
+
+def has_action_responsibilities(items):
+    for item in items:
+        text = item.get("sourceText", "")
+        if any(marker in text.lower() for marker in ["create", "update", "delete", "view", "submit", "approve", "review", "manage"]):
+            return True
+        if any(marker in text for marker in ["新增", "创建", "修改", "删除", "查看", "查询", "提交", "审批", "批准", "拒绝", "管理", "浏览", "搜索", "筛选"]):
+            return True
+    return False
 
 
 def build_semantics(sections, roles, catalog, client):
@@ -290,6 +377,7 @@ def build_semantics(sections, roles, catalog, client):
         fields = [item for item in details if item["detailType"] == "FIELD"]
         statuses = [item["sourceText"] for item in details if item["detailType"] == "STATUS"][:20]
         cap_type = capability_type(details, actions, statuses)
+        assigned_role_ids, assignment_evidence = roles_for_section(section, details, roles)
         capabilities.append(
             {
                 "capabilityId": capability_id,
@@ -297,7 +385,7 @@ def build_semantics(sections, roles, catalog, client):
                 "type": cap_type,
                 "description": "Semantic capability grouped from one major source section.",
                 "required": True,
-                "roles": role_ids[:],
+                "roles": assigned_role_ids,
                 "entities": [entity_id],
                 "actions": actions,
                 "workflows": [],
@@ -308,6 +396,7 @@ def build_semantics(sections, roles, catalog, client):
                 "templateHints": selected,
                 "sourceRefs": {"sourceSections": [section["sectionId"]], "sourceRequirementRefs": [item["detailId"] for item in details]},
                 "includedAtomicDetails": details,
+                "roleAssignmentEvidence": assignment_evidence,
             }
         )
         entities.append(
@@ -327,9 +416,9 @@ def build_semantics(sections, roles, catalog, client):
                 {
                     "workflowId": workflow_id,
                     "name": section["title"] + " workflow",
-                    "actors": role_ids[:],
+                    "actors": assigned_role_ids or role_ids[:1],
                     "states": statuses or ["requested", "completed"],
-                    "transitions": transitions_for(actions, statuses, role_ids),
+                    "transitions": transitions_for(actions, statuses, assigned_role_ids or role_ids[:1]),
                     "effects": [],
                     "relatedEntities": [entity_id],
                     "relatedCapabilities": [capability_id],
@@ -338,7 +427,7 @@ def build_semantics(sections, roles, catalog, client):
             )
         navigation.append(
             {
-                "roleId": role_ids[0],
+                "roleId": (assigned_role_ids or role_ids[:1])[0],
                 "entries": [
                     {
                         "navId": stable_id("NAV", section["title"], index),
@@ -351,7 +440,60 @@ def build_semantics(sections, roles, catalog, client):
         )
     for role in roles:
         role["capabilities"] = [cap["capabilityId"] for cap in capabilities if role["roleId"] in cap.get("roles", [])]
+        role["capabilityAssignmentEvidence"] = [
+            evidence for cap in capabilities for evidence in cap.get("roleAssignmentEvidence", [])
+            if evidence.get("roleId") == role["roleId"]
+        ][:20]
     return capabilities, entities, workflows, navigation
+
+
+def roles_for_section(section, details, roles):
+    section_text = " ".join([section.get("title", "")] + [detail.get("sourceText", "") for detail in details])
+    assigned = []
+    evidence = []
+    for role in roles:
+        name = role.get("name") or ""
+        if not name:
+            continue
+        matched = False
+        if name in section_text:
+            matched = True
+        else:
+            compact_name = normalized(name)
+            matched = bool(compact_name and compact_name in normalized(section_text))
+        if matched:
+            assigned.append(role["roleId"])
+            evidence.append({
+                "roleId": role["roleId"],
+                "sourceSections": [section["sectionId"]],
+                "reason": "role name appears in capability source section or action details",
+            })
+    if assigned:
+        return assigned, evidence
+    broad = [role for role in roles if role_has_broad_access_evidence(role, section)]
+    if broad:
+        return [role["roleId"] for role in broad[:1]], [{
+            "roleId": broad[0]["roleId"],
+            "sourceSections": [section["sectionId"]],
+            "reason": "role source responsibilities explicitly describe broad access",
+        }]
+    return role_ids_with_product_access(roles, section)
+
+
+def role_has_broad_access_evidence(role, section):
+    text = " ".join([role.get("name", ""), role.get("description", ""), " ".join((role.get("sourceRefs") or {}).get("sourceSections", []))])
+    return False
+
+
+def role_ids_with_product_access(roles, section):
+    if not roles:
+        return [], []
+    role = roles[0]
+    return [role["roleId"]], [{
+        "roleId": role["roleId"],
+        "sourceSections": [section["sectionId"]],
+        "reason": "unscoped capability assigned to primary actor rather than all roles",
+    }]
 
 
 def detail_for(item, section, client):

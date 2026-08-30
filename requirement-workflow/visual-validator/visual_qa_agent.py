@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Canonical P6 Visual + Browser QA Agent V1.1.
+"""Canonical P6 Visual + Browser QA Agent V1.2.
 
 P6 is a read-only runtime UX validation phase. It consumes P1-P5 artifacts plus
 browser evidence from the materialized customer app, emits structured visual
@@ -47,7 +47,7 @@ from blueprint_validation_contract import (
 )
 
 
-VERSION = "1.1"
+VERSION = "1.2"
 LIVE_COLLECTOR_VERSION = "P6_BROWSER_SAMPLE_PIPELINE_V1"
 STATUSES = {"PASS", "REPAIR_REQUIRED", "BLOCKED"}
 CHECK_STATUSES = {"PASS", "FAIL", "SKIPPED_NOT_APPLICABLE", "BLOCKED_ENVIRONMENT"}
@@ -1658,7 +1658,8 @@ def check_blueprint_context_plan(ctx, definition):
     page_samples = pages(ctx)
     seen = {(page.get("role") or "ANONYMOUS", page.get("route") or page.get("path") or ""): page for page in page_samples}
     collector_failures = ctx.browser_evidence.get("collectorFailures", []) if isinstance(ctx.browser_evidence, dict) else []
-    collector_failure_keys = {(item.get("role") or "ANONYMOUS", item.get("route") or ""): item for item in collector_failures}
+    malformed_collector_failures = [item for item in collector_failures if not valid_collector_failure_shape(item)]
+    collector_failure_keys = {collector_failure_key(item): item for item in collector_failures if isinstance(item, dict)}
     required = [item for item in planned if item.get("requirementLevel") == "REQUIRED"]
     optional = [item for item in planned if item.get("requirementLevel") == "OPTIONAL"]
     diagnostics = [item for item in planned if item.get("requirementLevel") == "DIAGNOSTIC"]
@@ -1700,6 +1701,22 @@ def check_blueprint_context_plan(ctx, definition):
             rootCauseKey="BLUEPRINT_REQUIRED_CONTEXT_MISSING",
             repairGroupKey="P6|BLUEPRINT_REQUIRED_CONTEXT|%s|%s" % (context.get("runtimeRoleId"), context.get("route")),
         )
+    for failure in malformed_collector_failures:
+        ctx.add_finding(
+            "REQUIREMENT_TRACEABILITY",
+            "BLOCKER",
+            "Invalid required context evidence shape",
+            "P6 validates browser evidence shape before consuming collector failures and fails closed instead of crashing.",
+            expected="collectorFailures entries contain scalar role and route, or a route object with path/role.",
+            actual=failure,
+            evidence=[evidence_item("BROWSER", source="browser-evidence.collectorFailures", actual=failure)],
+            affectedRoles=[collector_failure_key(failure)[0]],
+            affectedRoutes=[collector_failure_key(failure)[1]],
+            repairScope="P4_FRAMEWORK",
+            suggestedRepairClass="FRAMEWORK_HARDENING_REQUIRED",
+            rootCauseKey="INVALID_REQUIRED_CONTEXT_EVIDENCE",
+            repairGroupKey="P6|INVALID_REQUIRED_CONTEXT_EVIDENCE",
+        )
 
     expected_language = expectations.get("productLanguage") or ""
     language_findings = 0
@@ -1734,6 +1751,8 @@ def check_blueprint_context_plan(ctx, definition):
         "blueprintSuccessfulOptionalContexts": len(successful_optional),
         "blueprintFailedOptionalContexts": len(failed_optional),
         "blueprintCollectorFailures": len(collector_failures),
+        "evidenceShapeValidation": "FAIL" if malformed_collector_failures else "PASS",
+        "malformedRequiredEvidenceFindings": len(malformed_collector_failures),
         "blueprintRuntimeLanguage": expected_language,
         "blueprintLanguageFindings": language_findings,
         "blueprintRoleCoverage": {
@@ -1745,7 +1764,28 @@ def check_blueprint_context_plan(ctx, definition):
         "blueprintOptionalContextWarnings": failed_optional,
     }
     ctx.metrics.update(metrics)
-    return CheckResult(definition.checkId, definition.category, "PASS" if not failed_required and not language_findings else "FAIL", "Semantic Blueprint runtime context plan checked", definition.executionMode, definition.severityOnFailure, [evidence_item("ARTIFACT", source="Semantic Blueprint", location=ctx.artifacts.get("semantic_blueprint_path"), actual=expectations.get("blueprintIdentity", {}))], metrics, definition.repairScopeHint, definition.repairClassHint)
+    return CheckResult(definition.checkId, definition.category, "PASS" if not failed_required and not language_findings and not malformed_collector_failures else "FAIL", "Semantic Blueprint runtime context plan checked", definition.executionMode, definition.severityOnFailure, [evidence_item("ARTIFACT", source="Semantic Blueprint", location=ctx.artifacts.get("semantic_blueprint_path"), actual=expectations.get("blueprintIdentity", {}))], metrics, definition.repairScopeHint, definition.repairClassHint)
+
+
+def valid_collector_failure_shape(item):
+    if not isinstance(item, dict):
+        return False
+    route = item.get("route")
+    if isinstance(route, dict):
+        return False
+    return route is None or isinstance(route, str)
+
+
+def collector_failure_key(item):
+    if not isinstance(item, dict):
+        return ("ANONYMOUS", "")
+    route = item.get("route")
+    role = item.get("role") or "ANONYMOUS"
+    path = route or ""
+    if isinstance(route, dict):
+        role = item.get("role") or route.get("role") or "ANONYMOUS"
+        path = route.get("path") or route.get("route") or ""
+    return (role, path)
 
 
 def check_route_rendering(ctx, definition):
@@ -2515,7 +2555,23 @@ def run_checks(ctx):
     checks = []
     for definition in CHECKS:
         ctx.current_check_id = definition.checkId
-        result = definition.runner(ctx, definition)
+        try:
+            result = definition.runner(ctx, definition)
+        except Exception as exc:  # pragma: no cover - defensive validator containment
+            ctx.add_finding(
+                definition.category,
+                "BLOCKER",
+                "P6 check failed closed after malformed evidence",
+                "P6 converted an unexpected check exception into structured validation evidence.",
+                expected="No unhandled exception during browser evidence processing.",
+                actual=repr(exc),
+                evidence=[evidence_item("VALIDATOR", source=definition.checkId, actual=repr(exc))],
+                repairScope="P4_FRAMEWORK",
+                suggestedRepairClass="FRAMEWORK_HARDENING_REQUIRED",
+                rootCauseKey="INVALID_REQUIRED_CONTEXT_EVIDENCE",
+                repairGroupKey="P6|FAIL_CLOSED|%s" % definition.checkId,
+            )
+            result = CheckResult(definition.checkId, definition.category, "FAIL", "P6 check failed closed", definition.executionMode, definition.severityOnFailure, [evidence_item("VALIDATOR", source=definition.checkId, actual=repr(exc))], {"failClosed": True}, definition.repairScopeHint, definition.repairClassHint)
         checks.append(result)
         if result.checkId == "P6-ENVIRONMENT" and result.status == "BLOCKED_ENVIRONMENT":
             break

@@ -1,0 +1,2999 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.9",
+  "rows": [
+    {
+      "seedId": "SEED-ENT-001-5711C4",
+      "conceptId": "ENT-001-5711C4",
+      "table": "entity001",
+      "seedKey": "entity001-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det01019c31a": "系统不是生产级人力资源系统。",
+        "field_det0142e84a5": "所有外部通知、认证、证书签发等行为均使用演示逻辑。",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity001.owner_id",
+          "childConceptId": "ENT-001-5711C4",
+          "childTable": "entity001",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-002-C977FA",
+      "conceptId": "ENT-002-C977FA",
+      "table": "entity002",
+      "seedKey": "entity002-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det02058b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity002.owner_id",
+          "childConceptId": "ENT-002-C977FA",
+          "childTable": "entity002",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-003-68628F",
+      "conceptId": "ENT-003-68628F",
+      "table": "entity003",
+      "seedKey": "entity003-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det0305c2a64": "浏览培训课程",
+        "field_det041_c05166": "发起证书续期申请",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity003.owner_id",
+          "childConceptId": "ENT-003-68628F",
+          "childTable": "entity003",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-004-053E43",
+      "conceptId": "ENT-004-053E43",
+      "table": "entity004",
+      "seedKey": "entity004-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det049_c492d4": "审批培训申请",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity004.owner_id",
+          "childConceptId": "ENT-004-053E43",
+          "childTable": "entity004",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-005-215479",
+      "conceptId": "ENT-005-215479",
+      "table": "entity005",
+      "seedKey": "entity005-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det0580acc57": "管理培训课程",
+        "field_det060_f5d969": "编辑培训场次",
+        "field_det061_de81b7": "设置场次容量",
+        "field_det0621bc897": "管理报名",
+        "field_det064_b3ce5a": "录入培训考核结果",
+        "field_det0652c445e": "管理证书",
+        "field_det066150962": "处理证书续期",
+        "field_det067_e21565": "发布培训公告",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity005.owner_id",
+          "childConceptId": "ENT-005-215479",
+          "childTable": "entity005",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-006-C3FB75",
+      "conceptId": "ENT-006-C3FB75",
+      "table": "entity006",
+      "seedKey": "entity006-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det074696d4b": "管理用户",
+        "field_det075_ae32ef": "管理角色",
+        "field_det077_ac6e7c": "管理基础配置",
+        "field_det08058b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity006.owner_id",
+          "childConceptId": "ENT-006-C3FB75",
+          "childTable": "entity006",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-007-7557E6",
+      "conceptId": "ENT-007-7557E6",
+      "table": "entity007",
+      "seedKey": "entity007-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det08666ae77": "课程编号",
+        "field_det087_be7d94": "课程名称",
+        "field_det08854dd76": "课程类别",
+        "field_det089_d22a14": "课程简介",
+        "field_det090_b1b2c9": "培训目标",
+        "field_det091842266": "培训时长",
+        "field_det092611adf": "培训形式",
+        "field_det093_fdc996": "是否需要主管审批",
+        "field_det09490aa91": "是否包含考核",
+        "field_det095_c63b10": "是否可签发证书",
+        "field_det096397222": "证书有效期",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity007.owner_id",
+          "childConceptId": "ENT-007-7557E6",
+          "childTable": "entity007",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-008-67E974",
+      "conceptId": "ENT-008-67E974",
+      "table": "entity008",
+      "seedKey": "entity008-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det101_eb3221": "安全培训",
+        "field_det1025ba94b": "技术培训",
+        "field_det10328468e": "管理培训",
+        "field_det104_fbbc8c": "合规培训",
+        "field_det105_f47458": "新员工培训"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity008.owner_id",
+          "childConceptId": "ENT-008-67E974",
+          "childTable": "entity008",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-009-4A73D1",
+      "conceptId": "ENT-009-4A73D1",
+      "table": "entity009",
+      "seedKey": "entity009-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det109_d2f889": "线下",
+        "field_det110443ec7": "在线",
+        "field_det111366b02": "混合"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity009.owner_id",
+          "childConceptId": "ENT-009-4A73D1",
+          "childTable": "entity009",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-010-04BA57",
+      "conceptId": "ENT-010-04BA57",
+      "table": "entity010",
+      "seedKey": "entity010-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det11519f033": "草稿",
+        "field_det12158b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity010.owner_id",
+          "childConceptId": "ENT-010-04BA57",
+          "childTable": "entity010",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-011-0C78AF",
+      "conceptId": "ENT-011-0C78AF",
+      "table": "entity011",
+      "seedKey": "entity011-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity011.owner_id",
+          "childConceptId": "ENT-011-0C78AF",
+          "childTable": "entity011",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-012-64A527",
+      "conceptId": "ENT-012-64A527",
+      "table": "entity012",
+      "seedKey": "entity012-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det129227788": "场次编号",
+        "field_det130_b73119": "课程",
+        "field_det13182f436": "开始日期",
+        "field_det13287e1fd": "开始时间",
+        "field_det133_dcb48e": "结束时间",
+        "field_det134_f52353": "培训地点",
+        "field_det13567cd51": "培训讲师",
+        "field_det136_cdef0a": "最大人数",
+        "field_det137_cce80e": "当前报名人数",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity012.owner_id",
+          "childConceptId": "ENT-012-64A527",
+          "childTable": "entity012",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-013-20966A",
+      "conceptId": "ENT-013-20966A",
+      "table": "entity013",
+      "seedKey": "entity013-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det142264a7f": "开放报名",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity013.owner_id",
+          "childConceptId": "ENT-013-20966A",
+          "childTable": "entity013",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-014-0172FB",
+      "conceptId": "ENT-014-0172FB",
+      "table": "entity014",
+      "seedKey": "entity014-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det1507294fd": "剩余名额",
+        "field_det153_bf9480": "同一场次报名人数不得超过最大人数。",
+        "field_det155011ae2": "本系统为演示系统，不要求实现高并发生产级抢位锁。",
+        "field_det15758b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity014.owner_id",
+          "childConceptId": "ENT-014-0172FB",
+          "childTable": "entity014",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-015-2CD4EF",
+      "conceptId": "ENT-015-2CD4EF",
+      "table": "entity015",
+      "seedKey": "entity015-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity015.owner_id",
+          "childConceptId": "ENT-015-2CD4EF",
+          "childTable": "entity015",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-016-F3A707",
+      "conceptId": "ENT-016-F3A707",
+      "table": "entity016",
+      "seedKey": "entity016-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det165_a59ec4": "报名编号",
+        "field_det16600cb1e": "员工",
+        "field_det167_b73119": "课程",
+        "field_det16880d106": "场次",
+        "field_det17002a6e2": "申请理由",
+        "field_det1724b633d": "主管审批意见",
+        "field_det173_ee13a9": "审批时间",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity016.owner_id",
+          "childConceptId": "ENT-016-F3A707",
+          "childTable": "entity016",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-017-09F08B",
+      "conceptId": "ENT-017-09F08B",
+      "table": "entity017",
+      "seedKey": "entity017-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det177974bc3": "不需要主管审批"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity017.owner_id",
+          "childConceptId": "ENT-017-09F08B",
+          "childTable": "entity017",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-018-FFE152",
+      "conceptId": "ENT-018-FFE152",
+      "table": "entity018",
+      "seedKey": "entity018-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity018.owner_id",
+          "childConceptId": "ENT-018-FFE152",
+          "childTable": "entity018",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-019-09F08B",
+      "conceptId": "ENT-019-09F08B",
+      "table": "entity019",
+      "seedKey": "entity019-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det185_cc5b4e": "需要主管审批"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity019.owner_id",
+          "childConceptId": "ENT-019-09F08B",
+          "childTable": "entity019",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-020-E48103",
+      "conceptId": "ENT-020-E48103",
+      "table": "entity020",
+      "seedKey": "entity020-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity020.owner_id",
+          "childConceptId": "ENT-020-E48103",
+          "childTable": "entity020",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-021-E15A1A",
+      "conceptId": "ENT-021-E15A1A",
+      "table": "entity021",
+      "seedKey": "entity021-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det20158b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity021.owner_id",
+          "childConceptId": "ENT-021-E15A1A",
+          "childTable": "entity021",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-022-DEA993",
+      "conceptId": "ENT-022-DEA993",
+      "table": "entity022",
+      "seedKey": "entity022-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity022.owner_id",
+          "childConceptId": "ENT-022-DEA993",
+          "childTable": "entity022",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-023-053E43",
+      "conceptId": "ENT-023-053E43",
+      "table": "entity023",
+      "seedKey": "entity023-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det21530f4d7": "或",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity023.owner_id",
+          "childConceptId": "ENT-023-053E43",
+          "childTable": "entity023",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-024-F87317",
+      "conceptId": "ENT-024-F87317",
+      "table": "entity024",
+      "seedKey": "entity024-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity024.owner_id",
+          "childConceptId": "ENT-024-F87317",
+          "childTable": "entity024",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-025-54EE2A",
+      "conceptId": "ENT-025-54EE2A",
+      "table": "entity025",
+      "seedKey": "entity025-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity025.owner_id",
+          "childConceptId": "ENT-025-54EE2A",
+          "childTable": "entity025",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-026-763C5A",
+      "conceptId": "ENT-026-763C5A",
+      "table": "entity026",
+      "seedKey": "entity026-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det229801ab0": "审批意见"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity026.owner_id",
+          "childConceptId": "ENT-026-763C5A",
+          "childTable": "entity026",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-027-72EB42",
+      "conceptId": "ENT-027-72EB42",
+      "table": "entity027",
+      "seedKey": "entity027-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det2338df1c0": "审批时间",
+        "field_det23705b26d": "主管只能审批自己部门员工的培训申请。",
+        "field_det23958b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity027.owner_id",
+          "childConceptId": "ENT-027-72EB42",
+          "childTable": "entity027",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-028-57030F",
+      "conceptId": "ENT-028-57030F",
+      "table": "entity028",
+      "seedKey": "entity028-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det2492b40b1": "且时间范围重叠的培训场次，",
+        "field_det251_bfb095": "系统应提示存在培训时间冲突。",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity028.owner_id",
+          "childConceptId": "ENT-028-57030F",
+          "childTable": "entity028",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-029-E07493",
+      "conceptId": "ENT-029-E07493",
+      "table": "entity029",
+      "seedKey": "entity029-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det25730f4d7": "或",
+        "field_det26358b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity029.owner_id",
+          "childConceptId": "ENT-029-E07493",
+          "childTable": "entity029",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-030-79F658",
+      "conceptId": "ENT-030-79F658",
+      "table": "entity030",
+      "seedKey": "entity030-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det269_d4b3f9": "最大人数",
+        "field_det273_ff7645": "剩余名额",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity030.owner_id",
+          "childConceptId": "ENT-030-79F658",
+          "childTable": "entity030",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-031-BDA8B4",
+      "conceptId": "ENT-031-BDA8B4",
+      "table": "entity031",
+      "seedKey": "entity031-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det283_a9bc07": "本系统不要求生产级分布式锁。",
+        "field_det28558b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity031.owner_id",
+          "childConceptId": "ENT-031-BDA8B4",
+          "childTable": "entity031",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-032-05996E",
+      "conceptId": "ENT-032-05996E",
+      "table": "entity032",
+      "seedKey": "entity032-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity032.owner_id",
+          "childConceptId": "ENT-032-05996E",
+          "childTable": "entity032",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-033-D2975B",
+      "conceptId": "ENT-033-D2975B",
+      "table": "entity033",
+      "seedKey": "entity033-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det295932793": "缺席",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity033.owner_id",
+          "childConceptId": "ENT-033-D2975B",
+          "childTable": "entity033",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-034-B91EBB",
+      "conceptId": "ENT-034-B91EBB",
+      "table": "entity034",
+      "seedKey": "entity034-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det29900cb1e": "员工",
+        "field_det30080d106": "场次",
+        "field_det3039c6401": "备注",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity034.owner_id",
+          "childConceptId": "ENT-034-B91EBB",
+          "childTable": "entity034",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-035-5114A5",
+      "conceptId": "ENT-035-5114A5",
+      "table": "entity035",
+      "seedKey": "entity035-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det30902fae1": "缺席人数",
+        "field_det31158b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity035.owner_id",
+          "childConceptId": "ENT-035-5114A5",
+          "childTable": "entity035",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-036-F68A07",
+      "conceptId": "ENT-036-F68A07",
+      "table": "entity036",
+      "seedKey": "entity036-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det31918723e": "考核分数",
+        "field_det3202f9d3c": "是否通过",
+        "field_det321267e7a": "考核备注",
+        "field_det32227cb72": "考核时间"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity036.owner_id",
+          "childConceptId": "ENT-036-F68A07",
+          "childTable": "entity036",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-037-73CDFD",
+      "conceptId": "ENT-037-73CDFD",
+      "table": "entity037",
+      "seedKey": "entity037-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det3282ae594": "未通过",
+        "field_det33258b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity037.owner_id",
+          "childConceptId": "ENT-037-73CDFD",
+          "childTable": "entity037",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-038-72FEA5",
+      "conceptId": "ENT-038-72FEA5",
+      "table": "entity038",
+      "seedKey": "entity038-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity038.owner_id",
+          "childConceptId": "ENT-038-72FEA5",
+          "childTable": "entity038",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-039-46930B",
+      "conceptId": "ENT-039-46930B",
+      "table": "entity039",
+      "seedKey": "entity039-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det342_b5216d": "员工参加培训",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity039.owner_id",
+          "childConceptId": "ENT-039-46930B",
+          "childTable": "entity039",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-040-CA82FD",
+      "conceptId": "ENT-040-CA82FD",
+      "table": "entity040",
+      "seedKey": "entity040-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity040.owner_id",
+          "childConceptId": "ENT-040-CA82FD",
+          "childTable": "entity040",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-041-A229BC",
+      "conceptId": "ENT-041-A229BC",
+      "table": "entity041",
+      "seedKey": "entity041-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det35458b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity041.owner_id",
+          "childConceptId": "ENT-041-A229BC",
+          "childTable": "entity041",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-042-BBD547",
+      "conceptId": "ENT-042-BBD547",
+      "table": "entity042",
+      "seedKey": "entity042-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det3606d292f": "允许签发证书"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity042.owner_id",
+          "childConceptId": "ENT-042-BBD547",
+          "childTable": "entity042",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-043-0B2C44",
+      "conceptId": "ENT-043-0B2C44",
+      "table": "entity043",
+      "seedKey": "entity043-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity043.owner_id",
+          "childConceptId": "ENT-043-0B2C44",
+          "childTable": "entity043",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-044-0B2C44",
+      "conceptId": "ENT-044-0B2C44",
+      "table": "entity044",
+      "seedKey": "entity044-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det3702a45ef": "的课程，",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity044.owner_id",
+          "childConceptId": "ENT-044-0B2C44",
+          "childTable": "entity044",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-045-D7B469",
+      "conceptId": "ENT-045-D7B469",
+      "table": "entity045",
+      "seedKey": "entity045-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det37651c7f6": "证书编号",
+        "field_det37700cb1e": "员工",
+        "field_det378_b73119": "课程",
+        "field_det3790c9ce5": "签发日期",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity045.owner_id",
+          "childConceptId": "ENT-045-D7B469",
+          "childTable": "entity045",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-046-B8BF4B",
+      "conceptId": "ENT-046-B8BF4B",
+      "table": "entity046",
+      "seedKey": "entity046-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det3857920ce": "有效",
+        "field_det390676f24": "证书仅为演示记录。",
+        "field_det392249df9": "不调用真实第三方认证平台。",
+        "field_det39458b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity046.owner_id",
+          "childConceptId": "ENT-046-B8BF4B",
+          "childTable": "entity046",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-047-48B3A3",
+      "conceptId": "ENT-047-48B3A3",
+      "table": "entity047",
+      "seedKey": "entity047-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det4020b8bcd": "签发日期"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity047.owner_id",
+          "childConceptId": "ENT-047-48B3A3",
+          "childTable": "entity047",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-048-27849E",
+      "conceptId": "ENT-048-27849E",
+      "table": "entity048",
+      "seedKey": "entity048-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity048.owner_id",
+          "childConceptId": "ENT-048-27849E",
+          "childTable": "entity048",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-049-0172FB",
+      "conceptId": "ENT-049-0172FB",
+      "table": "entity049",
+      "seedKey": "entity049-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity049.owner_id",
+          "childConceptId": "ENT-049-0172FB",
+          "childTable": "entity049",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-050-4E8D34",
+      "conceptId": "ENT-050-4E8D34",
+      "table": "entity050",
+      "seedKey": "entity050-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det4183dfc74": "本演示系统可以使用固定阈值，例如 30 天。",
+        "field_det42058b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity050.owner_id",
+          "childConceptId": "ENT-050-4E8D34",
+          "childTable": "entity050",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-051-D4A835",
+      "conceptId": "ENT-051-D4A835",
+      "table": "entity051",
+      "seedKey": "entity051-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det42830f4d7": "或",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity051.owner_id",
+          "childConceptId": "ENT-051-D4A835",
+          "childTable": "entity051",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-052-07C706",
+      "conceptId": "ENT-052-07C706",
+      "table": "entity052",
+      "seedKey": "entity052-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det43602003d": "申请编号",
+        "field_det4379c921c": "证书",
+        "field_det43800cb1e": "员工",
+        "field_det439177ed1": "申请时间",
+        "field_det440_d27a37": "原因",
+        "field_det44204f61d": "处理意见",
+        "field_det443532f40": "处理时间",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity052.owner_id",
+          "childConceptId": "ENT-052-07C706",
+          "childTable": "entity052",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-053-62E951",
+      "conceptId": "ENT-053-62E951",
+      "table": "entity053",
+      "seedKey": "entity053-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det45296d714": "培训管理员可以处理续期申请。",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity053.owner_id",
+          "childConceptId": "ENT-053-62E951",
+          "childTable": "entity053",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-054-C95AE6",
+      "conceptId": "ENT-054-C95AE6",
+      "table": "entity054",
+      "seedKey": "entity054-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det456_ebdec6": "更新证书有效期",
+        "field_det45830f4d7": "或",
+        "field_det46258b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity054.owner_id",
+          "childConceptId": "ENT-054-C95AE6",
+          "childTable": "entity054",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-055-3988A9",
+      "conceptId": "ENT-055-3988A9",
+      "table": "entity055",
+      "seedKey": "entity055-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det471_f765a2": "培训即将开始",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity055.owner_id",
+          "childConceptId": "ENT-055-3988A9",
+          "childTable": "entity055",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-056-F9A079",
+      "conceptId": "ENT-056-F9A079",
+      "table": "entity056",
+      "seedKey": "entity056-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det4795c8351": "标题",
+        "field_det48018ac3d": "内容",
+        "field_det4816b53ba": "时间",
+        "field_det4834b73f5": "类型",
+        "field_det485_a4dfe6": "不接入真实短信或邮件。",
+        "field_det48758b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity056.owner_id",
+          "childConceptId": "ENT-056-F9A079",
+          "childTable": "entity056",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-057-96884D",
+      "conceptId": "ENT-057-96884D",
+      "table": "entity057",
+      "seedKey": "entity057-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det49152054d": "培训管理员可以发布培训公告。"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity057.owner_id",
+          "childConceptId": "ENT-057-96884D",
+          "childTable": "entity057",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-058-84A62F",
+      "conceptId": "ENT-058-84A62F",
+      "table": "entity058",
+      "seedKey": "entity058-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det4955c8351": "标题",
+        "field_det49618ac3d": "内容",
+        "field_det4979d0624": "发布时间",
+        "field_det4981bc8c1": "发布人",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity058.owner_id",
+          "childConceptId": "ENT-058-84A62F",
+          "childTable": "entity058",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-059-62E951",
+      "conceptId": "ENT-059-62E951",
+      "table": "entity059",
+      "seedKey": "entity059-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det50319f033": "草稿",
+        "field_det50958b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity059.owner_id",
+          "childConceptId": "ENT-059-62E951",
+          "childTable": "entity059",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-060-229EC1",
+      "conceptId": "ENT-060-229EC1",
+      "table": "entity060",
+      "seedKey": "entity060-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det5152221a8": "基本资料",
+        "field_det5175c911c": "历史培训",
+        "field_det5200e7404": "当前有效证书",
+        "field_det52219f114": "通知",
+        "field_det52458b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity060.owner_id",
+          "childConceptId": "ENT-060-229EC1",
+          "childTable": "entity060",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-061-071E81",
+      "conceptId": "ENT-061-071E81",
+      "table": "entity061",
+      "seedKey": "entity061-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det5305532b0": "员工数量",
+        "field_det532995808": "当前培训人数",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity061.owner_id",
+          "childConceptId": "ENT-061-071E81",
+          "childTable": "entity061",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-062-A53810",
+      "conceptId": "ENT-062-A53810",
+      "table": "entity062",
+      "seedKey": "entity062-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det5388d4915": "最近培训申请",
+        "field_det54258b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity062.owner_id",
+          "childConceptId": "ENT-062-A53810",
+          "childTable": "entity062",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-063-617814",
+      "conceptId": "ENT-063-617814",
+      "table": "entity063",
+      "seedKey": "entity063-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det549645a92": "开放培训场次数",
+        "field_det550_d6ec48": "本月报名数",
+        "field_det553859cae": "当前有效证书数",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity063.owner_id",
+          "childConceptId": "ENT-063-617814",
+          "childTable": "entity063",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-064-92B7AE",
+      "conceptId": "ENT-064-92B7AE",
+      "table": "entity064",
+      "seedKey": "entity064-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det5590b3763": "课程类别分布",
+        "field_det5635ed3fb": "热门课程",
+        "field_det5655454c7": "数据应来自系统演示业务数据。",
+        "field_det567634ade": "不得只是静态装饰数字。",
+        "field_det56958b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity064.owner_id",
+          "childConceptId": "ENT-064-92B7AE",
+          "childTable": "entity064",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-065-1842B1",
+      "conceptId": "ENT-065-1842B1",
+      "table": "entity065",
+      "seedKey": "entity065-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det5755ce21d": "关键字",
+        "field_det5769c170c": "类别",
+        "field_det577611adf": "培训形式",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity065.owner_id",
+          "childConceptId": "ENT-065-1842B1",
+          "childTable": "entity065",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-066-061E0F",
+      "conceptId": "ENT-066-061E0F",
+      "table": "entity066",
+      "seedKey": "entity066-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det582_b73119": "课程",
+        "field_det583_c1d6e5": "日期",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity066.owner_id",
+          "childConceptId": "ENT-066-061E0F",
+          "childTable": "entity066",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-067-6836F0",
+      "conceptId": "ENT-067-6836F0",
+      "table": "entity067",
+      "seedKey": "entity067-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det58800cb1e": "员工",
+        "field_det589_b73119": "课程",
+        "field_det591_c1d6e5": "日期",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity067.owner_id",
+          "childConceptId": "ENT-067-6836F0",
+          "childTable": "entity067",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-068-4CB58D",
+      "conceptId": "ENT-068-4CB58D",
+      "table": "entity068",
+      "seedKey": "entity068-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det59500cb1e": "员工",
+        "field_det596_b73119": "课程",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity068.owner_id",
+          "childConceptId": "ENT-068-4CB58D",
+          "childTable": "entity068",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-069-199D45",
+      "conceptId": "ENT-069-199D45",
+      "table": "entity069",
+      "seedKey": "entity069-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det60200cb1e": "员工",
+        "field_det604_c1d6e5": "日期",
+        "field_det60658b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity069.owner_id",
+          "childConceptId": "ENT-069-199D45",
+          "childTable": "entity069",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-070-C61413",
+      "conceptId": "ENT-070-C61413",
+      "table": "entity070",
+      "seedKey": "entity070-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det6129834f8": "员工",
+        "field_det614_f77511": "主管",
+        "field_det616_f1bfd6": "培训管理员",
+        "field_det6184c7226": "系统管理员",
+        "field_det62229349d": "不得仅仅显示不同角色名称但所有菜单完全相同。",
+        "field_det62458b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity070.owner_id",
+          "childConceptId": "ENT-070-C61413",
+          "childTable": "entity070",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-071-CA9290",
+      "conceptId": "ENT-071-CA9290",
+      "table": "entity071",
+      "seedKey": "entity071-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det628_e8129e": "系统应提供可用的演示身份，以便验证主要角色。"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity071.owner_id",
+          "childConceptId": "ENT-071-CA9290",
+          "childTable": "entity071",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-072-25E9E2",
+      "conceptId": "ENT-072-25E9E2",
+      "table": "entity072",
+      "seedKey": "entity072-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det63200cb1e": "员工",
+        "field_det6330c9937": "部门主管",
+        "field_det634_aaf701": "培训管理员",
+        "field_det6356b22d4": "系统管理员",
+        "field_det64158b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity072.owner_id",
+          "childConceptId": "ENT-072-25E9E2",
+          "childTable": "entity072",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-073-00B753",
+      "conceptId": "ENT-073-00B753",
+      "table": "entity073",
+      "seedKey": "entity073-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "name": "Name",
+        "notes": "Notes",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity073.owner_id",
+          "childConceptId": "ENT-073-00B753",
+          "childTable": "entity073",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-074-0F6D16",
+      "conceptId": "ENT-074-0F6D16",
+      "table": "entity074",
+      "seedKey": "entity074-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det650415176": "草稿课程",
+        "field_det6519637ce": "开放场次",
+        "field_det658_d06751": "缺席员工",
+        "field_det6604954cb": "未通过考核",
+        "field_det661012cdb": "有效证书",
+        "field_det666_fc6ffb": "未读通知",
+        "field_det67058b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity074.owner_id",
+          "childConceptId": "ENT-074-0F6D16",
+          "childTable": "entity074",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-075-704CFB",
+      "conceptId": "ENT-075-704CFB",
+      "table": "u_i_u_x",
+      "seedKey": "u_i_u_x-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "saa_s": "系统应呈现为完整的企业内部 SaaS 管理系统。"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "u_i_u_x.owner_id",
+          "childConceptId": "ENT-075-704CFB",
+          "childTable": "u_i_u_x",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-076-A0C3AD",
+      "conceptId": "ENT-076-A0C3AD",
+      "table": "entity076",
+      "seedKey": "entity076-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det6799e185f": "清晰的导航层级",
+        "dashboard": "Dashboard 有明显信息层次",
+        "field_det683012d72": "工作流操作明确",
+        "field_det68402728c": "桌面端布局完整",
+        "field_det6851fbc66": "手机端不得出现明显页面级横向溢出",
+        "field_det6877772a3": "不应出现大面积空白或明显模板残留",
+        "field_det688_f06336": "不应出现与本业务无关的旧系统文案",
+        "field_det69058b63e": "--",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity076.owner_id",
+          "childConceptId": "ENT-076-A0C3AD",
+          "childTable": "entity076",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-077-804867",
+      "conceptId": "ENT-077-804867",
+      "table": "entity077",
+      "seedKey": "entity077-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "benchmark": "这是展示/benchmark 系统。"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity077.owner_id",
+          "childConceptId": "ENT-077-804867",
+          "childTable": "entity077",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-078-69C67C",
+      "conceptId": "ENT-078-69C67C",
+      "table": "entity078",
+      "seedKey": "entity078-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det698_d1f32f": "真实邮件",
+        "field_det699030f67": "真实短信",
+        "h_r_s_s_o": "真实企业 HR / SSO 集成",
+        "field_det7031edbd9": "真实第三方认证平台",
+        "field_det70490b590": "生产级并发名额锁",
+        "field_det705_fec880": "生产级消息队列",
+        "field_det706_c742d0": "真实证书签名",
+        "field_det70752d4ca": "真实文件签章",
+        "field_det708768755": "真实组织目录同步",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity078.owner_id",
+          "childConceptId": "ENT-078-69C67C",
+          "childTable": "entity078",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    },
+    {
+      "seedId": "SEED-ENT-079-D6E5DE",
+      "conceptId": "ENT-079-D6E5DE",
+      "table": "entity079",
+      "seedKey": "entity079-demo",
+      "values": {
+        "id": 1001,
+        "owner_id": 1,
+        "field_det7140db3c6": "合理角色权限",
+        "field_det715_fd292a": "可观察的业务数据",
+        "docker": "Docker 可运行",
+        "status": "状态"
+      },
+      "requiredRelations": [
+        {
+          "relationId": "entity079.owner_id",
+          "childConceptId": "ENT-079-D6E5DE",
+          "childTable": "entity079",
+          "childColumn": "owner_id",
+          "column": "owner_id",
+          "source": "CANONICAL_BASE",
+          "parentConceptId": "CANONICAL-OWNER",
+          "parentRuntimeResource": "users",
+          "parentPersistenceVerified": true,
+          "parentSeedStrategy": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "parentSeedKey": "owner1",
+          "parentSeedVerified": true,
+          "referenceKey": "owner1",
+          "resolvedValue": 1,
+          "resolutionStatus": "RESOLVED_EXISTING_CANONICAL_SEED",
+          "usesMagicLiteral": false
+        }
+      ],
+      "dependencies": [
+        "demo_user_owner1"
+      ],
+      "validationStatus": "PASS"
+    }
+  ],
+  "dependencyCount": 79,
+  "requiredRelationCount": 79,
+  "syntacticallyPopulatedRelationCount": 79,
+  "resolvedRelationCount": 79,
+  "semanticallyResolvedRelationCount": 79,
+  "unresolvedParentRuntimeRelations": [],
+  "unresolvedParentSeedRelations": [],
+  "magicLiteralRelationCount": 0,
+  "unresolvedRelations": [],
+  "semanticValidationStatus": "PASS",
+  "semanticMaterializationVerified": true,
+  "validationStatus": "PASS"
+}

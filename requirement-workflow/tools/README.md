@@ -11,6 +11,8 @@ These scripts are report-oriented checks for converted fixture projects. They do
 | `localization_scan.py` | Reports likely visible untranslated UI literals so localized builds get manual review before acceptance. |
 | `validate_conversion.py` | Runs Conversion Validator v1 and writes consolidated console, JSON, and Markdown reports. |
 | `validate_workflow_artifacts.py` | Validates Canonical Conversion Workflow V1 artifacts, phase transitions, cross-artifact references, and repair routing. |
+| `verify_v2_baseline.py` | Verifies the frozen Canonical Workflow V2 executable framework hash manifest before normal generation. |
+| `run_canonical_workflow_v2.py` | Runs the normal Canonical Workflow V2 interface from requirements plus a name or output path, delegating to the orchestrator. |
 | `../compiler/requirement_compiler.py` | Compiles raw `.md`/`.txt` customer requirements into P1 `customer-requirements.yaml` artifacts and controlled P1 results. |
 | `../mapper/canonical_mapper.py` | Maps P1 PASS requirements into P2 Canonical mapping artifacts without product planning or customer code generation. |
 | `../planner/product_planner.py` | Plans P3 product presentation and P4 handoff artifacts without media acquisition or customer code generation. |
@@ -78,6 +80,29 @@ features:
 Place the manifest at `conversion-validation.yaml`, `conversion-validation.yml`, or in the supplied spec directory. A starter lives at `requirement-workflow/templates/conversion-validation.yaml`.
 
 The validator is intentionally evidence-oriented. It does not replace browser-based visual QA or human acceptance, and conversion agents must explain warnings instead of silently ignoring them.
+
+Canonical Workflow V2 normal generation:
+
+```bash
+python3 requirement-workflow/tools/run_canonical_workflow_v2.py \
+  --requirements ~/Desktop/my-system-requirements.md \
+  --name "我的管理系统"
+```
+
+Default generated-system workspace:
+
+```text
+~/Desktop/canonical-workflow-benchmarks
+```
+
+The normal interface verifies the frozen V2 baseline before generation and refuses baseline drift unless `--allow-baseline-drift` is explicitly supplied.
+
+Baseline verifier:
+
+```bash
+python3 requirement-workflow/tools/verify_v2_baseline.py \
+  --repo /Users/liuchenghan/Desktop/canonical-business-template
+```
 
 Workflow artifact validation example:
 

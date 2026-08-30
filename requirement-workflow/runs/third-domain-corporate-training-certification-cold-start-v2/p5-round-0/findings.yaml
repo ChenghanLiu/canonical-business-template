@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "findingId": "P5-BLUEPRINT-CONTRACT-D97D1966",
+      "checkId": "P5-BLUEPRINT-CONTRACT",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "severity": "BLOCKER",
+      "title": "P5 check crashed",
+      "description": "Check P5-BLUEPRINT-CONTRACT raised an unexpected exception.",
+      "expected": "",
+      "actual": "",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "source": "P5-BLUEPRINT-CONTRACT",
+          "actual": "AttributeError(\"'str' object has no attribute 'get'\",)"
+        }
+      ],
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "repairScopeClassification": "",
+      "affectedRoles": [],
+      "affectedModules": [],
+      "affectedRoutes": [],
+      "affectedApis": [],
+      "affectedFiles": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "d97d196649bc4292",
+      "priority": "P0",
+      "repairScope": "P4_FRAMEWORK",
+      "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+      "blocking": true
+    }
+  ]
+}

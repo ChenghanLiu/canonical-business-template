@@ -1,0 +1,91 @@
+schemaVersion: 1
+artifact: normal-generation-result
+required:
+  - interfaceVersion
+  - runId
+  - displayName
+  - slug
+  - status
+  - baseline
+  - requirements
+  - workspace
+  - phaseStatuses
+  - repairRounds
+  - customerCreated
+  - deliveryCreated
+  - archiveCreated
+  - archivePath
+  - runArtifacts
+properties:
+  interfaceVersion:
+    type: string
+  runId:
+    type: string
+  displayName:
+    type: string
+  slug:
+    type: string
+  status:
+    enum:
+      - COMPLETE
+      - TRUTHFULLY_BLOCKED
+      - FAILED
+      - BASELINE_DRIFT
+      - ENVIRONMENT_BLOCKED
+      - INTERRUPTED
+      - PLANNED
+  baseline:
+    required:
+      - identity
+      - status
+      - mode
+    properties:
+      identity:
+        type: string
+      status:
+        enum:
+          - MATCH
+          - DIVERGED
+          - UNKNOWN
+      mode:
+        enum:
+          - STRICT
+          - NON_BASELINE_RUN
+  requirements:
+    required:
+      - source
+      - hash
+      - storedRequirementsPath
+  workspace:
+    required:
+      - root
+      - customer
+      - delivery
+      - summary
+  phaseStatuses:
+    type: object
+  phaseVersions:
+    type: object
+  repairRounds:
+    type: integer
+  maxRepairRounds:
+    type: integer
+  customerCreated:
+    type: boolean
+  deliveryCreated:
+    type: boolean
+  archiveCreated:
+    type: boolean
+  archivePath:
+    type: string
+  firstBlockingOwner:
+    type: string
+  firstBlockingReason:
+    type: string
+  primaryFailure:
+    type: string
+  runArtifacts:
+    type: string
+  benchmarkAcceptanceHarnessUsed:
+    enum:
+      - "NO"

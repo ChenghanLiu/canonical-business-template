@@ -1,0 +1,3323 @@
+{
+  "schemaVersion": 1,
+  "phase": "P5",
+  "validatorVersion": "1.3",
+  "mode": "SEMANTIC_BLUEPRINT_V1",
+  "blueprintIdentity": {
+    "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/business-blueprint.yaml",
+    "blueprintVersion": "1",
+    "hash": "98d7b2c08269dfae",
+    "productName": "企业培训与认证管理系统",
+    "productLanguage": "",
+    "capabilityCount": 79,
+    "entityCount": 79,
+    "workflowCount": 67,
+    "roleCount": 8
+  },
+  "validationExpectationVersion": "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V1",
+  "status": "PASS",
+  "project": {
+    "path": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v1/customer",
+    "identity": {
+      "name": "企业培训与认证管理系统",
+      "shortName": "企业培训与认证管理系统",
+      "positioning": "企业培训与认证管理系统",
+      "taglineDirection": "Blueprint-driven operational product."
+    }
+  },
+  "lineage": {
+    "p1Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint",
+    "p2Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint",
+    "p3Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint",
+    "p4Dir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/p4",
+    "p4ExecutorVersion": "1.9",
+    "p4Status": "PASS",
+    "p4NextPhaseAllowed": "P5"
+  },
+  "summary": {
+    "checksRun": 15,
+    "checksSkipped": 1,
+    "findingCount": 0,
+    "blockerCount": 0,
+    "highCount": 0,
+    "mediumCount": 0,
+    "lowCount": 0,
+    "infoCount": 0,
+    "actionableFindingCount": 0,
+    "upstreamEscalationCount": 0,
+    "customerRepairFindingCount": 0,
+    "environmentBlockerCount": 0
+  },
+  "coverage": {
+    "requirementsPlanned": 79,
+    "requirementsValidated": 79,
+    "requirementsPassed": 0,
+    "requirementsFailed": 0,
+    "requirementValidationCoverage": 1.0,
+    "enabledModules": 8,
+    "enabledModulesValidated": 8,
+    "explicitRoles": 8,
+    "generatedDemoAccounts": 8,
+    "blueprintCapabilitiesEvaluated": 79,
+    "blueprintCapabilityPass": 79,
+    "blueprintCapabilityPartial": 0,
+    "blueprintCapabilityFail": 0,
+    "blueprintCapabilityUnverifiable": 0
+  },
+  "environment": {
+    "workspaceFreeBytes": 1076920320,
+    "workspaceTotalBytes": 245107195904,
+    "workspaceFreePercent": 0.4394,
+    "dockerAvailable": true,
+    "dockerVersion": "28.3.3",
+    "dockerError": "",
+    "minFreeBytesRequired": 67108864,
+    "backendHealthPrefightStatus": 200,
+    "frontendUrl": "http://localhost:8094",
+    "backendUrl": "http://localhost:8093",
+    "customerFunctionalChangesByP5": 0
+  },
+  "metrics": {
+    "requirementsPlanned": 79,
+    "requirementsValidated": 79,
+    "requirementsPassed": 0,
+    "requirementsFailed": 0,
+    "requiredTraceRequirements": 79,
+    "requirementValidationCoverage": 1.0,
+    "traceabilityContractVersion": "SEMANTIC_BLUEPRINT_V1",
+    "validationMode": "SEMANTIC_BLUEPRINT_V1",
+    "blueprintIdentity": {
+      "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/business-blueprint.yaml",
+      "blueprintVersion": "1",
+      "hash": "98d7b2c08269dfae",
+      "productName": "企业培训与认证管理系统",
+      "productLanguage": "",
+      "capabilityCount": 79,
+      "entityCount": 79,
+      "workflowCount": 67,
+      "roleCount": 8
+    },
+    "validationExpectationVersion": "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V1",
+    "blueprintCapabilitiesEvaluated": 79,
+    "blueprintCapabilityPass": 79,
+    "blueprintCapabilityPartial": 0,
+    "blueprintCapabilityFail": 0,
+    "blueprintCapabilityUnverifiable": 0,
+    "blueprintWorkflowChecks": 67,
+    "blueprintRelationshipChecks": 0,
+    "blueprintSpecificationDetailChecks": 200,
+    "blueprintRepairabilityBreakdown": {
+      "CUSTOMER_CODE": 0,
+      "UNSUPPORTED_SEMANTIC_CAPABILITY": 0,
+      "OTHER": 0
+    },
+    "blueprintCapabilityResults": [
+      {
+        "capabilityId": "CAP-001-5711C4",
+        "name": "一、产品定位",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-001-5711C4"
+        ],
+        "entitiesMaterialized": [
+          "ENT-001-5711C4"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 6,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-002-C977FA",
+        "name": "产品主要语言为",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-002-C977FA"
+        ],
+        "entitiesMaterialized": [
+          "ENT-002-C977FA"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 2,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-003-68628F",
+        "name": "员工可以",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-003-68628F"
+        ],
+        "entitiesMaterialized": [
+          "ENT-003-68628F"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 13,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-004-053E43",
+        "name": "部门主管可以",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-004-053E43"
+        ],
+        "entitiesMaterialized": [
+          "ENT-004-053E43"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 5,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-005-215479",
+        "name": "培训管理员可以",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-005-215479"
+        ],
+        "entitiesMaterialized": [
+          "ENT-005-215479"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 11,
+        "sampledDetailsChecked": 8,
+        "sampledDetailsMatched": 8
+      },
+      {
+        "capabilityId": "CAP-006-C3FB75",
+        "name": "系统管理员可以",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-006-C3FB75"
+        ],
+        "entitiesMaterialized": [
+          "ENT-006-C3FB75"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 6,
+        "sampledDetailsChecked": 4,
+        "sampledDetailsMatched": 4
+      },
+      {
+        "capabilityId": "CAP-007-7557E6",
+        "name": "课程至少包含",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-007-7557E6"
+        ],
+        "entitiesMaterialized": [
+          "ENT-007-7557E6"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 12,
+        "sampledDetailsChecked": 11,
+        "sampledDetailsMatched": 11
+      },
+      {
+        "capabilityId": "CAP-008-67E974",
+        "name": "课程类别示例",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-008-67E974"
+        ],
+        "entitiesMaterialized": [
+          "ENT-008-67E974"
+        ],
+        "workflowResults": [],
+        "atomicDetailsExpected": 5,
+        "sampledDetailsChecked": 5,
+        "sampledDetailsMatched": 5
+      },
+      {
+        "capabilityId": "CAP-009-4A73D1",
+        "name": "培训形式",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-009-4A73D1"
+        ],
+        "entitiesMaterialized": [
+          "ENT-009-4A73D1"
+        ],
+        "workflowResults": [],
+        "atomicDetailsExpected": 3,
+        "sampledDetailsChecked": 3,
+        "sampledDetailsMatched": 3
+      },
+      {
+        "capabilityId": "CAP-010-04BA57",
+        "name": "课程状态",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-010-04BA57"
+        ],
+        "entitiesMaterialized": [
+          "ENT-010-04BA57"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 5,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-011-0C78AF",
+        "name": "四、培训场次",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-011-0C78AF"
+        ],
+        "entitiesMaterialized": [
+          "ENT-011-0C78AF"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-012-64A527",
+        "name": "场次至少包含",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-012-64A527"
+        ],
+        "entitiesMaterialized": [
+          "ENT-012-64A527"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 10,
+        "sampledDetailsChecked": 9,
+        "sampledDetailsMatched": 9
+      },
+      {
+        "capabilityId": "CAP-013-20966A",
+        "name": "场次状态",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-013-20966A"
+        ],
+        "entitiesMaterialized": [
+          "ENT-013-20966A"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 5,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-014-0172FB",
+        "name": "系统应能够展示",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-014-0172FB"
+        ],
+        "entitiesMaterialized": [
+          "ENT-014-0172FB"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 5,
+        "sampledDetailsChecked": 4,
+        "sampledDetailsMatched": 4
+      },
+      {
+        "capabilityId": "CAP-015-2CD4EF",
+        "name": "五、培训报名",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-015-2CD4EF"
+        ],
+        "entitiesMaterialized": [
+          "ENT-015-2CD4EF"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-016-F3A707",
+        "name": "报名至少包含",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-016-F3A707"
+        ],
+        "entitiesMaterialized": [
+          "ENT-016-F3A707"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 9,
+        "sampledDetailsChecked": 7,
+        "sampledDetailsMatched": 7
+      },
+      {
+        "capabilityId": "CAP-017-09F08B",
+        "name": "如果课程",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-017-09F08B"
+        ],
+        "entitiesMaterialized": [
+          "ENT-017-09F08B"
+        ],
+        "workflowResults": [],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-018-FFE152",
+        "name": "则报名可以直接进入",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-018-FFE152"
+        ],
+        "entitiesMaterialized": [
+          "ENT-018-FFE152"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-019-09F08B",
+        "name": "如果课程",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-019-09F08B"
+        ],
+        "entitiesMaterialized": [
+          "ENT-019-09F08B"
+        ],
+        "workflowResults": [],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-020-E48103",
+        "name": "则报名进入",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-020-E48103"
+        ],
+        "entitiesMaterialized": [
+          "ENT-020-E48103"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-021-E15A1A",
+        "name": "报名状态至少包含",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-021-E15A1A"
+        ],
+        "entitiesMaterialized": [
+          "ENT-021-E15A1A"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 7,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-022-DEA993",
+        "name": "对于需要审批的培训",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-022-DEA993"
+        ],
+        "entitiesMaterialized": [
+          "ENT-022-DEA993"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 2,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-023-053E43",
+        "name": "部门主管可以",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-023-053E43"
+        ],
+        "entitiesMaterialized": [
+          "ENT-023-053E43"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 3,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-024-F87317",
+        "name": "批准后",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-024-F87317"
+        ],
+        "entitiesMaterialized": [
+          "ENT-024-F87317"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-025-54EE2A",
+        "name": "拒绝后",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-025-54EE2A"
+        ],
+        "entitiesMaterialized": [
+          "ENT-025-54EE2A"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-026-763C5A",
+        "name": "主管应能够填写",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-026-763C5A"
+        ],
+        "entitiesMaterialized": [
+          "ENT-026-763C5A"
+        ],
+        "workflowResults": [],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-027-72EB42",
+        "name": "系统应记录",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-027-72EB42"
+        ],
+        "entitiesMaterialized": [
+          "ENT-027-72EB42"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 4,
+        "sampledDetailsChecked": 3,
+        "sampledDetailsMatched": 3
+      },
+      {
+        "capabilityId": "CAP-028-57030F",
+        "name": "如果该员工已经存在另一个",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-028-57030F"
+        ],
+        "entitiesMaterialized": [
+          "ENT-028-57030F"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 3,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-029-E07493",
+        "name": "本演示系统允许",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-029-E07493"
+        ],
+        "entitiesMaterialized": [
+          "ENT-029-E07493"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 5,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-030-79F658",
+        "name": "系统应展示",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-030-79F658"
+        ],
+        "entitiesMaterialized": [
+          "ENT-030-79F658"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 3,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-031-BDA8B4",
+        "name": "场次应显示",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-031-BDA8B4"
+        ],
+        "entitiesMaterialized": [
+          "ENT-031-BDA8B4"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 4,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-032-05996E",
+        "name": "九、签到",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-032-05996E"
+        ],
+        "entitiesMaterialized": [
+          "ENT-032-05996E"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-033-D2975B",
+        "name": "签到状态",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-033-D2975B"
+        ],
+        "entitiesMaterialized": [
+          "ENT-033-D2975B"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 3,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-034-B91EBB",
+        "name": "签到记录至少包含",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-034-B91EBB"
+        ],
+        "entitiesMaterialized": [
+          "ENT-034-B91EBB"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 5,
+        "sampledDetailsChecked": 3,
+        "sampledDetailsMatched": 3
+      },
+      {
+        "capabilityId": "CAP-035-5114A5",
+        "name": "培训结束后可以查看",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-035-5114A5"
+        ],
+        "entitiesMaterialized": [
+          "ENT-035-5114A5"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 3,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-036-F68A07",
+        "name": "培训管理员可以录入",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-036-F68A07"
+        ],
+        "entitiesMaterialized": [
+          "ENT-036-F68A07"
+        ],
+        "workflowResults": [],
+        "atomicDetailsExpected": 4,
+        "sampledDetailsChecked": 4,
+        "sampledDetailsMatched": 4
+      },
+      {
+        "capabilityId": "CAP-037-73CDFD",
+        "name": "考核结果",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-037-73CDFD"
+        ],
+        "entitiesMaterialized": [
+          "ENT-037-73CDFD"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 5,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-038-72FEA5",
+        "name": "一个培训报名可以在满足业务条件后进入",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-038-72FEA5"
+        ],
+        "entitiesMaterialized": [
+          "ENT-038-72FEA5"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-039-46930B",
+        "name": "例如",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-039-46930B"
+        ],
+        "entitiesMaterialized": [
+          "ENT-039-46930B"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 2,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-040-CA82FD",
+        "name": "如果课程不要求考核",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-040-CA82FD"
+        ],
+        "entitiesMaterialized": [
+          "ENT-040-CA82FD"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-041-A229BC",
+        "name": "如果课程要求考核",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-041-A229BC"
+        ],
+        "entitiesMaterialized": [
+          "ENT-041-A229BC"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 2,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-042-BBD547",
+        "name": "对于",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-042-BBD547"
+        ],
+        "entitiesMaterialized": [
+          "ENT-042-BBD547"
+        ],
+        "workflowResults": [],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-043-0B2C44",
+        "name": "且",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-043-0B2C44"
+        ],
+        "entitiesMaterialized": [
+          "ENT-043-0B2C44"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-044-0B2C44",
+        "name": "且",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-044-0B2C44"
+        ],
+        "entitiesMaterialized": [
+          "ENT-044-0B2C44"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 3,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-045-D7B469",
+        "name": "证书至少包含",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-045-D7B469"
+        ],
+        "entitiesMaterialized": [
+          "ENT-045-D7B469"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 6,
+        "sampledDetailsChecked": 4,
+        "sampledDetailsMatched": 4
+      },
+      {
+        "capabilityId": "CAP-046-B8BF4B",
+        "name": "证书状态",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-046-B8BF4B"
+        ],
+        "entitiesMaterialized": [
+          "ENT-046-B8BF4B"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 7,
+        "sampledDetailsChecked": 4,
+        "sampledDetailsMatched": 4
+      },
+      {
+        "capabilityId": "CAP-047-48B3A3",
+        "name": "证书应根据",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-047-48B3A3"
+        ],
+        "entitiesMaterialized": [
+          "ENT-047-48B3A3"
+        ],
+        "workflowResults": [],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-048-27849E",
+        "name": "计算",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-048-27849E"
+        ],
+        "entitiesMaterialized": [
+          "ENT-048-27849E"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-049-0172FB",
+        "name": "系统应能够展示",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-049-0172FB"
+        ],
+        "entitiesMaterialized": [
+          "ENT-049-0172FB"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-050-4E8D34",
+        "name": "可以显示",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-050-4E8D34"
+        ],
+        "entitiesMaterialized": [
+          "ENT-050-4E8D34"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 3,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-051-D4A835",
+        "name": "员工可以对",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-051-D4A835"
+        ],
+        "entitiesMaterialized": [
+          "ENT-051-D4A835"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 4,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-052-07C706",
+        "name": "续期申请至少包含",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-052-07C706"
+        ],
+        "entitiesMaterialized": [
+          "ENT-052-07C706"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 8,
+        "sampledDetailsChecked": 7,
+        "sampledDetailsMatched": 7
+      },
+      {
+        "capabilityId": "CAP-053-62E951",
+        "name": "状态",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-053-62E951"
+        ],
+        "entitiesMaterialized": [
+          "ENT-053-62E951"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 5,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-054-C95AE6",
+        "name": "批准后可以通过演示逻辑",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-054-C95AE6"
+        ],
+        "entitiesMaterialized": [
+          "ENT-054-C95AE6"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 4,
+        "sampledDetailsChecked": 3,
+        "sampledDetailsMatched": 3
+      },
+      {
+        "capabilityId": "CAP-055-3988A9",
+        "name": "员工可以收到演示通知，例如",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-055-3988A9"
+        ],
+        "entitiesMaterialized": [
+          "ENT-055-3988A9"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 8,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-056-F9A079",
+        "name": "通知至少包含",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-056-F9A079"
+        ],
+        "entitiesMaterialized": [
+          "ENT-056-F9A079"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 7,
+        "sampledDetailsChecked": 6,
+        "sampledDetailsMatched": 6
+      },
+      {
+        "capabilityId": "CAP-057-96884D",
+        "name": "十六、培训公告",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-057-96884D"
+        ],
+        "entitiesMaterialized": [
+          "ENT-057-96884D"
+        ],
+        "workflowResults": [],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-058-84A62F",
+        "name": "公告至少包含",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-058-84A62F"
+        ],
+        "entitiesMaterialized": [
+          "ENT-058-84A62F"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 5,
+        "sampledDetailsChecked": 4,
+        "sampledDetailsMatched": 4
+      },
+      {
+        "capabilityId": "CAP-059-62E951",
+        "name": "状态",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-059-62E951"
+        ],
+        "entitiesMaterialized": [
+          "ENT-059-62E951"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 5,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-060-229EC1",
+        "name": "员工个人中心至少展示",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-060-229EC1"
+        ],
+        "entitiesMaterialized": [
+          "ENT-060-229EC1"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 9,
+        "sampledDetailsChecked": 5,
+        "sampledDetailsMatched": 5
+      },
+      {
+        "capabilityId": "CAP-061-071E81",
+        "name": "部门主管可以查看本部门",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-061-071E81"
+        ],
+        "entitiesMaterialized": [
+          "ENT-061-071E81"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 5,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-062-A53810",
+        "name": "并能够查看",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-062-A53810"
+        ],
+        "entitiesMaterialized": [
+          "ENT-062-A53810"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 3,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-063-617814",
+        "name": "培训管理员仪表盘至少展示",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-063-617814"
+        ],
+        "entitiesMaterialized": [
+          "ENT-063-617814"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 8,
+        "sampledDetailsChecked": 3,
+        "sampledDetailsMatched": 3
+      },
+      {
+        "capabilityId": "CAP-064-92B7AE",
+        "name": "可视化内容至少包括部分",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-064-92B7AE"
+        ],
+        "entitiesMaterialized": [
+          "ENT-064-92B7AE"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 8,
+        "sampledDetailsChecked": 5,
+        "sampledDetailsMatched": 5
+      },
+      {
+        "capabilityId": "CAP-065-1842B1",
+        "name": "课程",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-065-1842B1"
+        ],
+        "entitiesMaterialized": [
+          "ENT-065-1842B1"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 4,
+        "sampledDetailsChecked": 3,
+        "sampledDetailsMatched": 3
+      },
+      {
+        "capabilityId": "CAP-066-061E0F",
+        "name": "场次",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-066-061E0F"
+        ],
+        "entitiesMaterialized": [
+          "ENT-066-061E0F"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 3,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-067-6836F0",
+        "name": "报名",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-067-6836F0"
+        ],
+        "entitiesMaterialized": [
+          "ENT-067-6836F0"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 4,
+        "sampledDetailsChecked": 3,
+        "sampledDetailsMatched": 3
+      },
+      {
+        "capabilityId": "CAP-068-4CB58D",
+        "name": "证书",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-068-4CB58D"
+        ],
+        "entitiesMaterialized": [
+          "ENT-068-4CB58D"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 4,
+        "sampledDetailsChecked": 2,
+        "sampledDetailsMatched": 2
+      },
+      {
+        "capabilityId": "CAP-069-199D45",
+        "name": "续期",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-069-199D45"
+        ],
+        "entitiesMaterialized": [
+          "ENT-069-199D45"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 4,
+        "sampledDetailsChecked": 3,
+        "sampledDetailsMatched": 3
+      },
+      {
+        "capabilityId": "CAP-070-C61413",
+        "name": "不同角色登录后",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-070-C61413"
+        ],
+        "entitiesMaterialized": [
+          "ENT-070-C61413"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 7,
+        "sampledDetailsChecked": 6,
+        "sampledDetailsMatched": 6
+      },
+      {
+        "capabilityId": "CAP-071-CA9290",
+        "name": "二十二、演示账号",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-071-CA9290"
+        ],
+        "entitiesMaterialized": [
+          "ENT-071-CA9290"
+        ],
+        "workflowResults": [],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-072-25E9E2",
+        "name": "至少覆盖",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-072-25E9E2"
+        ],
+        "entitiesMaterialized": [
+          "ENT-072-25E9E2"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 7,
+        "sampledDetailsChecked": 5,
+        "sampledDetailsMatched": 5
+      },
+      {
+        "capabilityId": "CAP-073-00B753",
+        "name": "二十三、演示数据",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-073-00B753"
+        ],
+        "entitiesMaterialized": [
+          "ENT-073-00B753"
+        ],
+        "workflowResults": [
+          "CRUD_OR_READ_MODEL_ACCEPTABLE"
+        ],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 0,
+        "sampledDetailsMatched": 0
+      },
+      {
+        "capabilityId": "CAP-074-0F6D16",
+        "name": "至少应能观察到类似",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-074-0F6D16"
+        ],
+        "entitiesMaterialized": [
+          "ENT-074-0F6D16"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 20,
+        "sampledDetailsChecked": 7,
+        "sampledDetailsMatched": 7
+      },
+      {
+        "capabilityId": "CAP-075-704CFB",
+        "name": "二十四、UI / UX",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-075-704CFB"
+        ],
+        "entitiesMaterialized": [
+          "ENT-075-704CFB"
+        ],
+        "workflowResults": [],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-076-A0C3AD",
+        "name": "要求",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-076-A0C3AD"
+        ],
+        "entitiesMaterialized": [
+          "ENT-076-A0C3AD"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 12,
+        "sampledDetailsChecked": 8,
+        "sampledDetailsMatched": 8
+      },
+      {
+        "capabilityId": "CAP-077-804867",
+        "name": "二十五、演示系统边界",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-077-804867"
+        ],
+        "entitiesMaterialized": [
+          "ENT-077-804867"
+        ],
+        "workflowResults": [],
+        "atomicDetailsExpected": 1,
+        "sampledDetailsChecked": 1,
+        "sampledDetailsMatched": 1
+      },
+      {
+        "capabilityId": "CAP-078-69C67C",
+        "name": "不要求",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-078-69C67C"
+        ],
+        "entitiesMaterialized": [
+          "ENT-078-69C67C"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 10,
+        "sampledDetailsChecked": 9,
+        "sampledDetailsMatched": 9
+      },
+      {
+        "capabilityId": "CAP-079-D6E5DE",
+        "name": "需要",
+        "status": "PASS",
+        "entitiesExpected": [
+          "ENT-079-D6E5DE"
+        ],
+        "entitiesMaterialized": [
+          "ENT-079-D6E5DE"
+        ],
+        "workflowResults": [
+          "STATEFUL_WORKFLOW_IMPLEMENTED"
+        ],
+        "atomicDetailsExpected": 7,
+        "sampledDetailsChecked": 3,
+        "sampledDetailsMatched": 3
+      }
+    ],
+    "blueprintLanguageSource": "",
+    "blueprintRoleCount": 8,
+    "blueprintMissingRoleCount": 0,
+    "enabledModules": 8,
+    "enabledModulesValidated": 8,
+    "disabledModules": 0,
+    "notApplicableModules": 0,
+    "disabledModuleLeaks": 0,
+    "explicitRoles": 8,
+    "runtimeRoles": 8,
+    "generatedDemoAccounts": 8,
+    "roleCoverage": 1.0,
+    "defaultTemplateIdentityLeakCount": 0,
+    "demoAccountsValidated": 8,
+    "authProbeFailures": 0,
+    "authorizationProbeFailures": 0,
+    "deadSurfaceCount": 0,
+    "localizationFindings": 0,
+    "generatedSyntheticImages": 0,
+    "runtimeHotlinks": 0,
+    "mediaFailures": 0,
+    "hardcodedChartDatasets": 0,
+    "analyticsFailures": 0,
+    "deliveryDryRunExecuted": 0,
+    "deliveryManifestOwner": "DELIVERY_PHASE",
+    "deliveryFindingActionable": false,
+    "deliveryCheckApplicability": "SKIPPED_NOT_APPLICABLE",
+    "customerFunctionalChangesByP5": 0
+  },
+  "checks": [
+    {
+      "checkId": "P5-ENVIRONMENT",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "failureSeverity": "BLOCKER",
+      "summary": "Environment preflight complete",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "RUNTIME",
+          "source": "disk",
+          "expected": "free >= 67108864",
+          "actual": {
+            "workspaceFreeBytes": 1076920320,
+            "workspaceTotalBytes": 245107195904,
+            "workspaceFreePercent": 0.4394
+          }
+        },
+        {
+          "type": "RUNTIME",
+          "source": "docker",
+          "expected": "Docker daemon available",
+          "actual": {
+            "dockerAvailable": true,
+            "dockerVersion": "28.3.3",
+            "dockerError": ""
+          }
+        },
+        {
+          "type": "API",
+          "request": "GET http://localhost:8093/actuator/health",
+          "response": {
+            "status": 200
+          }
+        }
+      ],
+      "metrics": {
+        "workspaceFreeBytes": 1076920320,
+        "workspaceTotalBytes": 245107195904,
+        "workspaceFreePercent": 0.4394,
+        "dockerAvailable": true,
+        "dockerVersion": "28.3.3",
+        "dockerError": "",
+        "minFreeBytesRequired": 67108864,
+        "backendHealthPrefightStatus": 200,
+        "frontendUrl": "http://localhost:8094",
+        "backendUrl": "http://localhost:8093"
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P5-INPUTS",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "failureSeverity": "BLOCKER",
+      "summary": "All required inputs are present",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/customer-requirements.yaml"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/compilation-result.yaml"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/module-selection.yaml"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/role-capability-matrix.yaml"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/domain-extension-plan.yaml"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/mapping-result.yaml"
+        }
+      ],
+      "metrics": {
+        "missingInputs": 0
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P5-REQ-INVENTORY",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "status": "PASS",
+      "failureSeverity": "BLOCKER",
+      "summary": "Legacy atom inventory skipped because Semantic Blueprint is authoritative",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "ARTIFACT",
+          "source": "Semantic Blueprint",
+          "location": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/business-blueprint.yaml",
+          "actual": {
+            "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/business-blueprint.yaml",
+            "blueprintVersion": "1",
+            "hash": "98d7b2c08269dfae",
+            "productName": "企业培训与认证管理系统",
+            "productLanguage": "",
+            "capabilityCount": 79,
+            "entityCount": 79,
+            "workflowCount": 67,
+            "roleCount": 8
+          }
+        }
+      ],
+      "metrics": {
+        "requirementsPlanned": 79,
+        "requirementsValidated": 79,
+        "requirementsPassed": 0,
+        "requirementsFailed": 0,
+        "requiredTraceRequirements": 79,
+        "requirementValidationCoverage": 1.0,
+        "traceabilityContractVersion": "SEMANTIC_BLUEPRINT_V1"
+      },
+      "repairScopeHint": "P1_REQUIREMENT",
+      "repairClassHint": "UPSTREAM_REPLAN_REQUIRED"
+    },
+    {
+      "checkId": "P5-BLUEPRINT-CONTRACT",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Semantic Blueprint capability contract checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "ARTIFACT",
+          "source": "Semantic Blueprint",
+          "location": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/business-blueprint.yaml",
+          "actual": {
+            "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/business-blueprint.yaml",
+            "blueprintVersion": "1",
+            "hash": "98d7b2c08269dfae",
+            "productName": "企业培训与认证管理系统",
+            "productLanguage": "",
+            "capabilityCount": 79,
+            "entityCount": 79,
+            "workflowCount": 67,
+            "roleCount": 8
+          }
+        },
+        {
+          "type": "ARTIFACT",
+          "source": "P4 materialization IR",
+          "location": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/p4/materialization-ir.yaml",
+          "actual": {
+            "materializedEntityCount": 79
+          }
+        }
+      ],
+      "metrics": {
+        "validationMode": "SEMANTIC_BLUEPRINT_V1",
+        "blueprintIdentity": {
+          "path": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/business-blueprint.yaml",
+          "blueprintVersion": "1",
+          "hash": "98d7b2c08269dfae",
+          "productName": "企业培训与认证管理系统",
+          "productLanguage": "",
+          "capabilityCount": 79,
+          "entityCount": 79,
+          "workflowCount": 67,
+          "roleCount": 8
+        },
+        "validationExpectationVersion": "SEMANTIC_BLUEPRINT_VALIDATION_EXPECTATION_V1",
+        "blueprintCapabilitiesEvaluated": 79,
+        "blueprintCapabilityPass": 79,
+        "blueprintCapabilityPartial": 0,
+        "blueprintCapabilityFail": 0,
+        "blueprintCapabilityUnverifiable": 0,
+        "blueprintWorkflowChecks": 67,
+        "blueprintRelationshipChecks": 0,
+        "blueprintSpecificationDetailChecks": 200,
+        "blueprintRepairabilityBreakdown": {
+          "CUSTOMER_CODE": 0,
+          "UNSUPPORTED_SEMANTIC_CAPABILITY": 0,
+          "OTHER": 0
+        },
+        "blueprintCapabilityResults": [
+          {
+            "capabilityId": "CAP-001-5711C4",
+            "name": "一、产品定位",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-001-5711C4"
+            ],
+            "entitiesMaterialized": [
+              "ENT-001-5711C4"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 6,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-002-C977FA",
+            "name": "产品主要语言为",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-002-C977FA"
+            ],
+            "entitiesMaterialized": [
+              "ENT-002-C977FA"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 2,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-003-68628F",
+            "name": "员工可以",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-003-68628F"
+            ],
+            "entitiesMaterialized": [
+              "ENT-003-68628F"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 13,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-004-053E43",
+            "name": "部门主管可以",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-004-053E43"
+            ],
+            "entitiesMaterialized": [
+              "ENT-004-053E43"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 5,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-005-215479",
+            "name": "培训管理员可以",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-005-215479"
+            ],
+            "entitiesMaterialized": [
+              "ENT-005-215479"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 11,
+            "sampledDetailsChecked": 8,
+            "sampledDetailsMatched": 8
+          },
+          {
+            "capabilityId": "CAP-006-C3FB75",
+            "name": "系统管理员可以",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-006-C3FB75"
+            ],
+            "entitiesMaterialized": [
+              "ENT-006-C3FB75"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 6,
+            "sampledDetailsChecked": 4,
+            "sampledDetailsMatched": 4
+          },
+          {
+            "capabilityId": "CAP-007-7557E6",
+            "name": "课程至少包含",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-007-7557E6"
+            ],
+            "entitiesMaterialized": [
+              "ENT-007-7557E6"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 12,
+            "sampledDetailsChecked": 11,
+            "sampledDetailsMatched": 11
+          },
+          {
+            "capabilityId": "CAP-008-67E974",
+            "name": "课程类别示例",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-008-67E974"
+            ],
+            "entitiesMaterialized": [
+              "ENT-008-67E974"
+            ],
+            "workflowResults": [],
+            "atomicDetailsExpected": 5,
+            "sampledDetailsChecked": 5,
+            "sampledDetailsMatched": 5
+          },
+          {
+            "capabilityId": "CAP-009-4A73D1",
+            "name": "培训形式",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-009-4A73D1"
+            ],
+            "entitiesMaterialized": [
+              "ENT-009-4A73D1"
+            ],
+            "workflowResults": [],
+            "atomicDetailsExpected": 3,
+            "sampledDetailsChecked": 3,
+            "sampledDetailsMatched": 3
+          },
+          {
+            "capabilityId": "CAP-010-04BA57",
+            "name": "课程状态",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-010-04BA57"
+            ],
+            "entitiesMaterialized": [
+              "ENT-010-04BA57"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 5,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-011-0C78AF",
+            "name": "四、培训场次",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-011-0C78AF"
+            ],
+            "entitiesMaterialized": [
+              "ENT-011-0C78AF"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-012-64A527",
+            "name": "场次至少包含",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-012-64A527"
+            ],
+            "entitiesMaterialized": [
+              "ENT-012-64A527"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 10,
+            "sampledDetailsChecked": 9,
+            "sampledDetailsMatched": 9
+          },
+          {
+            "capabilityId": "CAP-013-20966A",
+            "name": "场次状态",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-013-20966A"
+            ],
+            "entitiesMaterialized": [
+              "ENT-013-20966A"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 5,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-014-0172FB",
+            "name": "系统应能够展示",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-014-0172FB"
+            ],
+            "entitiesMaterialized": [
+              "ENT-014-0172FB"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 5,
+            "sampledDetailsChecked": 4,
+            "sampledDetailsMatched": 4
+          },
+          {
+            "capabilityId": "CAP-015-2CD4EF",
+            "name": "五、培训报名",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-015-2CD4EF"
+            ],
+            "entitiesMaterialized": [
+              "ENT-015-2CD4EF"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-016-F3A707",
+            "name": "报名至少包含",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-016-F3A707"
+            ],
+            "entitiesMaterialized": [
+              "ENT-016-F3A707"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 9,
+            "sampledDetailsChecked": 7,
+            "sampledDetailsMatched": 7
+          },
+          {
+            "capabilityId": "CAP-017-09F08B",
+            "name": "如果课程",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-017-09F08B"
+            ],
+            "entitiesMaterialized": [
+              "ENT-017-09F08B"
+            ],
+            "workflowResults": [],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-018-FFE152",
+            "name": "则报名可以直接进入",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-018-FFE152"
+            ],
+            "entitiesMaterialized": [
+              "ENT-018-FFE152"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-019-09F08B",
+            "name": "如果课程",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-019-09F08B"
+            ],
+            "entitiesMaterialized": [
+              "ENT-019-09F08B"
+            ],
+            "workflowResults": [],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-020-E48103",
+            "name": "则报名进入",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-020-E48103"
+            ],
+            "entitiesMaterialized": [
+              "ENT-020-E48103"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-021-E15A1A",
+            "name": "报名状态至少包含",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-021-E15A1A"
+            ],
+            "entitiesMaterialized": [
+              "ENT-021-E15A1A"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 7,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-022-DEA993",
+            "name": "对于需要审批的培训",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-022-DEA993"
+            ],
+            "entitiesMaterialized": [
+              "ENT-022-DEA993"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 2,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-023-053E43",
+            "name": "部门主管可以",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-023-053E43"
+            ],
+            "entitiesMaterialized": [
+              "ENT-023-053E43"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 3,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-024-F87317",
+            "name": "批准后",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-024-F87317"
+            ],
+            "entitiesMaterialized": [
+              "ENT-024-F87317"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-025-54EE2A",
+            "name": "拒绝后",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-025-54EE2A"
+            ],
+            "entitiesMaterialized": [
+              "ENT-025-54EE2A"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-026-763C5A",
+            "name": "主管应能够填写",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-026-763C5A"
+            ],
+            "entitiesMaterialized": [
+              "ENT-026-763C5A"
+            ],
+            "workflowResults": [],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-027-72EB42",
+            "name": "系统应记录",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-027-72EB42"
+            ],
+            "entitiesMaterialized": [
+              "ENT-027-72EB42"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 4,
+            "sampledDetailsChecked": 3,
+            "sampledDetailsMatched": 3
+          },
+          {
+            "capabilityId": "CAP-028-57030F",
+            "name": "如果该员工已经存在另一个",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-028-57030F"
+            ],
+            "entitiesMaterialized": [
+              "ENT-028-57030F"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 3,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-029-E07493",
+            "name": "本演示系统允许",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-029-E07493"
+            ],
+            "entitiesMaterialized": [
+              "ENT-029-E07493"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 5,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-030-79F658",
+            "name": "系统应展示",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-030-79F658"
+            ],
+            "entitiesMaterialized": [
+              "ENT-030-79F658"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 3,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-031-BDA8B4",
+            "name": "场次应显示",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-031-BDA8B4"
+            ],
+            "entitiesMaterialized": [
+              "ENT-031-BDA8B4"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 4,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-032-05996E",
+            "name": "九、签到",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-032-05996E"
+            ],
+            "entitiesMaterialized": [
+              "ENT-032-05996E"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-033-D2975B",
+            "name": "签到状态",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-033-D2975B"
+            ],
+            "entitiesMaterialized": [
+              "ENT-033-D2975B"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 3,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-034-B91EBB",
+            "name": "签到记录至少包含",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-034-B91EBB"
+            ],
+            "entitiesMaterialized": [
+              "ENT-034-B91EBB"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 5,
+            "sampledDetailsChecked": 3,
+            "sampledDetailsMatched": 3
+          },
+          {
+            "capabilityId": "CAP-035-5114A5",
+            "name": "培训结束后可以查看",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-035-5114A5"
+            ],
+            "entitiesMaterialized": [
+              "ENT-035-5114A5"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 3,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-036-F68A07",
+            "name": "培训管理员可以录入",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-036-F68A07"
+            ],
+            "entitiesMaterialized": [
+              "ENT-036-F68A07"
+            ],
+            "workflowResults": [],
+            "atomicDetailsExpected": 4,
+            "sampledDetailsChecked": 4,
+            "sampledDetailsMatched": 4
+          },
+          {
+            "capabilityId": "CAP-037-73CDFD",
+            "name": "考核结果",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-037-73CDFD"
+            ],
+            "entitiesMaterialized": [
+              "ENT-037-73CDFD"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 5,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-038-72FEA5",
+            "name": "一个培训报名可以在满足业务条件后进入",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-038-72FEA5"
+            ],
+            "entitiesMaterialized": [
+              "ENT-038-72FEA5"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-039-46930B",
+            "name": "例如",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-039-46930B"
+            ],
+            "entitiesMaterialized": [
+              "ENT-039-46930B"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 2,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-040-CA82FD",
+            "name": "如果课程不要求考核",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-040-CA82FD"
+            ],
+            "entitiesMaterialized": [
+              "ENT-040-CA82FD"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-041-A229BC",
+            "name": "如果课程要求考核",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-041-A229BC"
+            ],
+            "entitiesMaterialized": [
+              "ENT-041-A229BC"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 2,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-042-BBD547",
+            "name": "对于",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-042-BBD547"
+            ],
+            "entitiesMaterialized": [
+              "ENT-042-BBD547"
+            ],
+            "workflowResults": [],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-043-0B2C44",
+            "name": "且",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-043-0B2C44"
+            ],
+            "entitiesMaterialized": [
+              "ENT-043-0B2C44"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-044-0B2C44",
+            "name": "且",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-044-0B2C44"
+            ],
+            "entitiesMaterialized": [
+              "ENT-044-0B2C44"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 3,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-045-D7B469",
+            "name": "证书至少包含",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-045-D7B469"
+            ],
+            "entitiesMaterialized": [
+              "ENT-045-D7B469"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 6,
+            "sampledDetailsChecked": 4,
+            "sampledDetailsMatched": 4
+          },
+          {
+            "capabilityId": "CAP-046-B8BF4B",
+            "name": "证书状态",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-046-B8BF4B"
+            ],
+            "entitiesMaterialized": [
+              "ENT-046-B8BF4B"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 7,
+            "sampledDetailsChecked": 4,
+            "sampledDetailsMatched": 4
+          },
+          {
+            "capabilityId": "CAP-047-48B3A3",
+            "name": "证书应根据",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-047-48B3A3"
+            ],
+            "entitiesMaterialized": [
+              "ENT-047-48B3A3"
+            ],
+            "workflowResults": [],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-048-27849E",
+            "name": "计算",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-048-27849E"
+            ],
+            "entitiesMaterialized": [
+              "ENT-048-27849E"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-049-0172FB",
+            "name": "系统应能够展示",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-049-0172FB"
+            ],
+            "entitiesMaterialized": [
+              "ENT-049-0172FB"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-050-4E8D34",
+            "name": "可以显示",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-050-4E8D34"
+            ],
+            "entitiesMaterialized": [
+              "ENT-050-4E8D34"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 3,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-051-D4A835",
+            "name": "员工可以对",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-051-D4A835"
+            ],
+            "entitiesMaterialized": [
+              "ENT-051-D4A835"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 4,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-052-07C706",
+            "name": "续期申请至少包含",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-052-07C706"
+            ],
+            "entitiesMaterialized": [
+              "ENT-052-07C706"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 8,
+            "sampledDetailsChecked": 7,
+            "sampledDetailsMatched": 7
+          },
+          {
+            "capabilityId": "CAP-053-62E951",
+            "name": "状态",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-053-62E951"
+            ],
+            "entitiesMaterialized": [
+              "ENT-053-62E951"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 5,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-054-C95AE6",
+            "name": "批准后可以通过演示逻辑",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-054-C95AE6"
+            ],
+            "entitiesMaterialized": [
+              "ENT-054-C95AE6"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 4,
+            "sampledDetailsChecked": 3,
+            "sampledDetailsMatched": 3
+          },
+          {
+            "capabilityId": "CAP-055-3988A9",
+            "name": "员工可以收到演示通知，例如",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-055-3988A9"
+            ],
+            "entitiesMaterialized": [
+              "ENT-055-3988A9"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 8,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-056-F9A079",
+            "name": "通知至少包含",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-056-F9A079"
+            ],
+            "entitiesMaterialized": [
+              "ENT-056-F9A079"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 7,
+            "sampledDetailsChecked": 6,
+            "sampledDetailsMatched": 6
+          },
+          {
+            "capabilityId": "CAP-057-96884D",
+            "name": "十六、培训公告",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-057-96884D"
+            ],
+            "entitiesMaterialized": [
+              "ENT-057-96884D"
+            ],
+            "workflowResults": [],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-058-84A62F",
+            "name": "公告至少包含",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-058-84A62F"
+            ],
+            "entitiesMaterialized": [
+              "ENT-058-84A62F"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 5,
+            "sampledDetailsChecked": 4,
+            "sampledDetailsMatched": 4
+          },
+          {
+            "capabilityId": "CAP-059-62E951",
+            "name": "状态",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-059-62E951"
+            ],
+            "entitiesMaterialized": [
+              "ENT-059-62E951"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 5,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-060-229EC1",
+            "name": "员工个人中心至少展示",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-060-229EC1"
+            ],
+            "entitiesMaterialized": [
+              "ENT-060-229EC1"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 9,
+            "sampledDetailsChecked": 5,
+            "sampledDetailsMatched": 5
+          },
+          {
+            "capabilityId": "CAP-061-071E81",
+            "name": "部门主管可以查看本部门",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-061-071E81"
+            ],
+            "entitiesMaterialized": [
+              "ENT-061-071E81"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 5,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-062-A53810",
+            "name": "并能够查看",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-062-A53810"
+            ],
+            "entitiesMaterialized": [
+              "ENT-062-A53810"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 3,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-063-617814",
+            "name": "培训管理员仪表盘至少展示",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-063-617814"
+            ],
+            "entitiesMaterialized": [
+              "ENT-063-617814"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 8,
+            "sampledDetailsChecked": 3,
+            "sampledDetailsMatched": 3
+          },
+          {
+            "capabilityId": "CAP-064-92B7AE",
+            "name": "可视化内容至少包括部分",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-064-92B7AE"
+            ],
+            "entitiesMaterialized": [
+              "ENT-064-92B7AE"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 8,
+            "sampledDetailsChecked": 5,
+            "sampledDetailsMatched": 5
+          },
+          {
+            "capabilityId": "CAP-065-1842B1",
+            "name": "课程",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-065-1842B1"
+            ],
+            "entitiesMaterialized": [
+              "ENT-065-1842B1"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 4,
+            "sampledDetailsChecked": 3,
+            "sampledDetailsMatched": 3
+          },
+          {
+            "capabilityId": "CAP-066-061E0F",
+            "name": "场次",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-066-061E0F"
+            ],
+            "entitiesMaterialized": [
+              "ENT-066-061E0F"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 3,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-067-6836F0",
+            "name": "报名",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-067-6836F0"
+            ],
+            "entitiesMaterialized": [
+              "ENT-067-6836F0"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 4,
+            "sampledDetailsChecked": 3,
+            "sampledDetailsMatched": 3
+          },
+          {
+            "capabilityId": "CAP-068-4CB58D",
+            "name": "证书",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-068-4CB58D"
+            ],
+            "entitiesMaterialized": [
+              "ENT-068-4CB58D"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 4,
+            "sampledDetailsChecked": 2,
+            "sampledDetailsMatched": 2
+          },
+          {
+            "capabilityId": "CAP-069-199D45",
+            "name": "续期",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-069-199D45"
+            ],
+            "entitiesMaterialized": [
+              "ENT-069-199D45"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 4,
+            "sampledDetailsChecked": 3,
+            "sampledDetailsMatched": 3
+          },
+          {
+            "capabilityId": "CAP-070-C61413",
+            "name": "不同角色登录后",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-070-C61413"
+            ],
+            "entitiesMaterialized": [
+              "ENT-070-C61413"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 7,
+            "sampledDetailsChecked": 6,
+            "sampledDetailsMatched": 6
+          },
+          {
+            "capabilityId": "CAP-071-CA9290",
+            "name": "二十二、演示账号",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-071-CA9290"
+            ],
+            "entitiesMaterialized": [
+              "ENT-071-CA9290"
+            ],
+            "workflowResults": [],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-072-25E9E2",
+            "name": "至少覆盖",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-072-25E9E2"
+            ],
+            "entitiesMaterialized": [
+              "ENT-072-25E9E2"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 7,
+            "sampledDetailsChecked": 5,
+            "sampledDetailsMatched": 5
+          },
+          {
+            "capabilityId": "CAP-073-00B753",
+            "name": "二十三、演示数据",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-073-00B753"
+            ],
+            "entitiesMaterialized": [
+              "ENT-073-00B753"
+            ],
+            "workflowResults": [
+              "CRUD_OR_READ_MODEL_ACCEPTABLE"
+            ],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 0,
+            "sampledDetailsMatched": 0
+          },
+          {
+            "capabilityId": "CAP-074-0F6D16",
+            "name": "至少应能观察到类似",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-074-0F6D16"
+            ],
+            "entitiesMaterialized": [
+              "ENT-074-0F6D16"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 20,
+            "sampledDetailsChecked": 7,
+            "sampledDetailsMatched": 7
+          },
+          {
+            "capabilityId": "CAP-075-704CFB",
+            "name": "二十四、UI / UX",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-075-704CFB"
+            ],
+            "entitiesMaterialized": [
+              "ENT-075-704CFB"
+            ],
+            "workflowResults": [],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-076-A0C3AD",
+            "name": "要求",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-076-A0C3AD"
+            ],
+            "entitiesMaterialized": [
+              "ENT-076-A0C3AD"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 12,
+            "sampledDetailsChecked": 8,
+            "sampledDetailsMatched": 8
+          },
+          {
+            "capabilityId": "CAP-077-804867",
+            "name": "二十五、演示系统边界",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-077-804867"
+            ],
+            "entitiesMaterialized": [
+              "ENT-077-804867"
+            ],
+            "workflowResults": [],
+            "atomicDetailsExpected": 1,
+            "sampledDetailsChecked": 1,
+            "sampledDetailsMatched": 1
+          },
+          {
+            "capabilityId": "CAP-078-69C67C",
+            "name": "不要求",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-078-69C67C"
+            ],
+            "entitiesMaterialized": [
+              "ENT-078-69C67C"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 10,
+            "sampledDetailsChecked": 9,
+            "sampledDetailsMatched": 9
+          },
+          {
+            "capabilityId": "CAP-079-D6E5DE",
+            "name": "需要",
+            "status": "PASS",
+            "entitiesExpected": [
+              "ENT-079-D6E5DE"
+            ],
+            "entitiesMaterialized": [
+              "ENT-079-D6E5DE"
+            ],
+            "workflowResults": [
+              "STATEFUL_WORKFLOW_IMPLEMENTED"
+            ],
+            "atomicDetailsExpected": 7,
+            "sampledDetailsChecked": 3,
+            "sampledDetailsMatched": 3
+          }
+        ],
+        "blueprintLanguageSource": "",
+        "blueprintRoleCount": 8,
+        "blueprintMissingRoleCount": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "BUSINESS_LOGIC_REPAIR"
+    },
+    {
+      "checkId": "P5-MODULES",
+      "category": "MODULE_COMPLETENESS",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Module completeness checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [],
+      "metrics": {
+        "enabledModules": 8,
+        "enabledModulesValidated": 8,
+        "disabledModules": 0,
+        "notApplicableModules": 0,
+        "disabledModuleLeaks": 0
+      },
+      "repairScopeHint": "UNKNOWN",
+      "repairClassHint": "UI_WIRING_REPAIR"
+    },
+    {
+      "checkId": "P5-ROLES",
+      "category": "ROLE_IDENTITY",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Role identity checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_001_61117D"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_002_F1BFA5"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_003_FF861C"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_004_D0821D"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_005_A227CF"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_006_68628F"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_007_EE73DC"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_008_9388A4"
+        }
+      ],
+      "metrics": {
+        "explicitRoles": 8,
+        "runtimeRoles": 8,
+        "generatedDemoAccounts": 8,
+        "roleCoverage": 1.0
+      },
+      "repairScopeHint": "P4_FRAMEWORK",
+      "repairClassHint": "ROLE_POLICY_REPAIR"
+    },
+    {
+      "checkId": "P5-IDENTITY",
+      "category": "CUSTOMER_IDENTITY",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Customer identity checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "frontend/src/appMeta.ts contains expected=True"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "frontend/index.html contains expected=True"
+        }
+      ],
+      "metrics": {
+        "defaultTemplateIdentityLeakCount": 0
+      },
+      "repairScopeHint": "P4_FRAMEWORK",
+      "repairClassHint": "FRAMEWORK_HARDENING_REQUIRED"
+    },
+    {
+      "checkId": "P5-ROUTES",
+      "category": "ROUTE_WIRING",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Route wiring checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v1/customer/frontend/src/router/index.ts"
+        }
+      ],
+      "metrics": {
+        "requiredRoutes": 2,
+        "missingRoutes": 0
+      },
+      "repairScopeHint": "UNKNOWN",
+      "repairClassHint": "ROUTE_REPAIR"
+    },
+    {
+      "checkId": "P5-RUNTIME-HEALTH",
+      "category": "RUNTIME",
+      "status": "PASS",
+      "failureSeverity": "BLOCKER",
+      "summary": "Runtime health endpoints reachable",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "backend health status=200 body={\"status\":\"UP\"}"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "frontend status=200"
+        }
+      ],
+      "metrics": {
+        "backendStatus": 200,
+        "frontendStatus": 200
+      },
+      "repairScopeHint": "ENVIRONMENT",
+      "repairClassHint": "ENVIRONMENT_RECOVERY"
+    },
+    {
+      "checkId": "P5-AUTH",
+      "category": "AUTHORIZATION",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Authentication probes complete",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_001_61117D login=200 me=200 route=/admin"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_002_F1BFA5 login=200 me=200 route=/admin"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_003_FF861C login=200 me=200 route=/admin"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_004_D0821D login=200 me=200 route=/admin"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_005_A227CF login=200 me=200 route=/admin"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_006_68628F login=200 me=200 route=/admin"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_007_EE73DC login=200 me=200 route=/admin"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "ROLE_008_9388A4 login=200 me=200 route=/admin"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "wrong credentials status=401"
+        },
+        {
+          "type": "VALIDATOR",
+          "actual": "invalid token status=401"
+        }
+      ],
+      "metrics": {
+        "demoAccountsValidated": 8,
+        "authProbeFailures": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "AUTHORIZATION_REPAIR"
+    },
+    {
+      "checkId": "P5-AUTHZ",
+      "category": "AUTHORIZATION",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Representative authorization probes complete",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [],
+      "metrics": {
+        "authorizationProbeFailures": 0,
+        "deadSurfaceCount": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "AUTHORIZATION_REPAIR"
+    },
+    {
+      "checkId": "P5-LOCALIZATION",
+      "category": "LOCALIZATION",
+      "status": "PASS",
+      "failureSeverity": "MEDIUM",
+      "summary": "Localization scan complete",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "primaryLocale=zh-CN"
+        }
+      ],
+      "metrics": {
+        "localizationFindings": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "LOCALIZATION_REPAIR"
+    },
+    {
+      "checkId": "P5-MEDIA",
+      "category": "MEDIA_WIRING",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Media wiring checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "generatedSyntheticImages=0 runtimeHotlinks=0"
+        }
+      ],
+      "metrics": {
+        "generatedSyntheticImages": 0,
+        "runtimeHotlinks": 0,
+        "mediaFailures": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "MEDIA_REPAIR"
+    },
+    {
+      "checkId": "P5-ANALYTICS",
+      "category": "ANALYTICS",
+      "status": "PASS",
+      "failureSeverity": "HIGH",
+      "summary": "Analytics checked",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "actual": "hardcodedChartDatasets=0"
+        }
+      ],
+      "metrics": {
+        "hardcodedChartDatasets": 0,
+        "analyticsFailures": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "ANALYTICS_REPAIR"
+    },
+    {
+      "checkId": "P5-BUILDS",
+      "category": "BUILD",
+      "status": "PASS",
+      "failureSeverity": "BLOCKER",
+      "summary": "Build commands skipped by read-only default; enable with --run-builds",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [],
+      "metrics": {
+        "buildsExecuted": 0
+      },
+      "repairScopeHint": "CUSTOMER_CODE",
+      "repairClassHint": "DELIVERY_REPAIR"
+    },
+    {
+      "checkId": "P5-DELIVERY",
+      "category": "DELIVERY",
+      "status": "SKIPPED_NOT_APPLICABLE",
+      "failureSeverity": "MEDIUM",
+      "summary": "Delivery sanitizer skipped: manifest is P8/delivery-phase owned",
+      "executionMode": "DETERMINISTIC",
+      "evidence": [
+        {
+          "type": "CONFIG",
+          "source": "P3 customer-build-spec delivery",
+          "location": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/blueprint/customer-build-spec.yaml",
+          "actual": {
+            "manifest": "delivery-manifest.yaml",
+            "mode": "DEMO"
+          }
+        },
+        {
+          "type": "ARTIFACT",
+          "source": "delivery manifest schema",
+          "location": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/schemas/delivery-manifest.schema.yaml",
+          "actual": {
+            "phase": "P8"
+          }
+        },
+        {
+          "type": "ARTIFACT",
+          "source": "P4 documented outputs",
+          "location": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/executor/README.md",
+          "actual": "P4 README outputs do not list delivery-manifest.yaml"
+        },
+        {
+          "type": "SOURCE",
+          "source": "customer project",
+          "location": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v1/customer/delivery-manifest.yaml",
+          "expected": "Required when entering delivery sanitizer/P8",
+          "actual": "missing"
+        }
+      ],
+      "metrics": {
+        "deliveryDryRunExecuted": 0,
+        "deliveryManifestOwner": "DELIVERY_PHASE",
+        "deliveryFindingActionable": false,
+        "deliveryCheckApplicability": "SKIPPED_NOT_APPLICABLE"
+      },
+      "repairScopeHint": "UNKNOWN",
+      "repairClassHint": "DELIVERY_REPAIR"
+    }
+  ],
+  "findings": [],
+  "repairHandoff": {
+    "pathYaml": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/p5-round-0/repair-handoff.yaml",
+    "pathJson": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v1/p5-round-0/repair-handoff.json"
+  },
+  "highSeverityEvidenceComplete": true,
+  "nextRecommendedPhase": "P6",
+  "schemaValidation": {
+    "findingSchemaValidation": "PASS",
+    "validationResultSchemaValidation": "PASS",
+    "validationResultSchemaMessage": "PASS",
+    "repairHandoffSchemaValidation": "PASS",
+    "repairHandoffSchemaMessage": "PASS"
+  }
+}

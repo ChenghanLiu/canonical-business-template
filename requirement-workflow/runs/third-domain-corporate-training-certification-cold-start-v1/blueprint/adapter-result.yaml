@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "blueprintP4AdapterVersion": "2",
+  "status": "PASS",
+  "sourceFrontend": "SEMANTIC_BLUEPRINT_V1",
+  "legacyFrontendDefaultChanged": false,
+  "atomicP2Emulation": false,
+  "capabilityMappings": 79,
+  "atomicDetailIndependentMappings": 0,
+  "p4ContractCompatibility": "PASS",
+  "adapterPassGuaranteesP4ContractCompatibility": true,
+  "roleIdentityPreservedThroughAdapter": true,
+  "unsupportedOperationalLiteralReachesP4": false,
+  "lossAccounting": {
+    "requiredUnsupported": 0,
+    "requiredDropped": 0,
+    "silentlyDropped": 0,
+    "atomicDetailIndependentMappings": 0,
+    "capabilityToP4Obligations": 632,
+    "rows": [
+      {
+        "category": "product_language",
+        "count": 1,
+        "status": "TRANSLATED",
+        "required": true,
+        "silent": false,
+        "reason": "Preserved as P4-compatible configuration."
+      },
+      {
+        "category": "roles",
+        "count": 8,
+        "status": "TRANSLATED",
+        "required": true,
+        "silent": false,
+        "reason": "Preserved as P4-compatible configuration."
+      },
+      {
+        "category": "capabilities",
+        "count": 79,
+        "status": "TRANSLATED",
+        "required": true,
+        "silent": false,
+        "reason": "Preserved as P4-compatible configuration."
+      },
+      {
+        "category": "entities",
+        "count": 79,
+        "status": "TRANSLATED",
+        "required": true,
+        "silent": false,
+        "reason": "Preserved as P4-compatible configuration."
+      },
+      {
+        "category": "fields",
+        "count": 200,
+        "status": "TRANSLATED",
+        "required": true,
+        "silent": false,
+        "reason": "Preserved as P4-compatible configuration."
+      },
+      {
+        "category": "relationships",
+        "count": 0,
+        "status": "DEFERRED",
+        "required": true,
+        "silent": false,
+        "reason": "Explicitly retained as Blueprint relationship metadata for later P4 generalization."
+      },
+      {
+        "category": "workflows",
+        "count": 67,
+        "status": "TRANSLATED",
+        "required": true,
+        "silent": false,
+        "reason": "Preserved as P4-compatible configuration."
+      },
+      {
+        "category": "navigation",
+        "count": 79,
+        "status": "TRANSLATED",
+        "required": true,
+        "silent": false,
+        "reason": "Preserved as P4-compatible configuration."
+      },
+      {
+        "category": "ui_composition",
+        "count": 1,
+        "status": "TRANSLATED",
+        "required": true,
+        "silent": false,
+        "reason": "Preserved as P4-compatible configuration."
+      },
+      {
+        "category": "demo_data",
+        "count": 1,
+        "status": "TRANSLATED",
+        "required": true,
+        "silent": false,
+        "reason": "Preserved as P4-compatible configuration."
+      },
+      {
+        "category": "cross_cutting_policies",
+        "count": 5,
+        "status": "TRANSLATED",
+        "required": true,
+        "silent": false,
+        "reason": "Preserved as P4-compatible configuration."
+      },
+      {
+        "category": "role_capability_obligations",
+        "count": 632,
+        "status": "TRANSLATED",
+        "required": true,
+        "silent": false,
+        "reason": "Preserved as P4-compatible configuration."
+      }
+    ]
+  },
+  "adapterPreflight": {
+    "status": "PASS",
+    "findings": [],
+    "roleIdentityPreserved": true,
+    "unsupportedOperationalLiteralReachesP4": false,
+    "checks": [
+      "P4_SUPPORTED_UI_DNA",
+      "NO_OPERATIONAL_UI_DNA_LITERAL",
+      "ROLE_IDS_P4_SAFE",
+      "ROLE_CAPABILITY_MATRIX_TOP_LEVEL_ROWS",
+      "MODULE_STATUS_ALIGNMENT",
+      "ANALYTICS_PLAN_MAPPING_SHAPE",
+      "JAVA_SAFE_ENTITY_AND_FIELD_NAMES",
+      "MYSQL_SAFE_ENTITY_IDENTIFIER_LENGTH",
+      "LOSS_ACCOUNTING_NO_REQUIRED_DROPS"
+    ]
+  },
+  "outputs": {
+    "customerBuildSpec": "customer-build-spec.yaml",
+    "productPlan": "product-plan.yaml",
+    "moduleSelection": "module-selection.yaml",
+    "roleCapabilityMatrix": "role-capability-matrix.yaml",
+    "canonicalMapping": "canonical-mapping.yaml",
+    "domainExtensionPlan": "domain-extension-plan.yaml",
+    "canonicalEscapePlan": "canonical-escape-plan.yaml"
+  }
+}

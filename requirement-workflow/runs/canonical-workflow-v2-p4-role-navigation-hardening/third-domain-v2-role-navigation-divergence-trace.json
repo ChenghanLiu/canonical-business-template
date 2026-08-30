@@ -1,0 +1,1338 @@
+{
+  "mode": "THIRD_DOMAIN_V2_ROLE_NAVIGATION_DIVERGENCE_TRACE",
+  "blueprintNavigationClassification": "BLUEPRINT_NAVIGATION_DISTINCT",
+  "adapterClassification": "ADAPTER_PRESERVES_NAVIGATION_SCOPE",
+  "blueprintRoles": [
+    {
+      "roleId": "ROLE-001-9834F8",
+      "name": "员工",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-006-A227CF",
+          "SEC-007-68628F"
+        ],
+        "sourceRequirementRefs": [
+          "DET-030-5C2A64",
+          "DET-031-07C4FB",
+          "DET-032-D568A2",
+          "DET-033-951B55",
+          "DET-034-C5A964",
+          "DET-035-7BD945",
+          "DET-036-9F72D9",
+          "DET-037-CCC098",
+          "DET-038-CB54C6",
+          "DET-039-5DEA42"
+        ]
+      },
+      "capabilityIds": [
+        "CAP-001-5711C4",
+        "CAP-002-C977FA",
+        "CAP-003-68628F",
+        "CAP-004-053E43",
+        "CAP-007-7557E6",
+        "CAP-008-67E974",
+        "CAP-009-4A73D1",
+        "CAP-010-04BA57",
+        "CAP-011-0C78AF",
+        "CAP-012-64A527",
+        "CAP-013-20966A",
+        "CAP-014-0172FB",
+        "CAP-015-2CD4EF",
+        "CAP-016-F3A707",
+        "CAP-017-09F08B",
+        "CAP-018-FFE152",
+        "CAP-019-09F08B",
+        "CAP-020-E48103",
+        "CAP-021-E15A1A",
+        "CAP-022-DEA993",
+        "CAP-024-F87317",
+        "CAP-025-54EE2A",
+        "CAP-026-763C5A",
+        "CAP-027-72EB42",
+        "CAP-028-57030F",
+        "CAP-029-E07493",
+        "CAP-030-79F658",
+        "CAP-031-BDA8B4",
+        "CAP-033-D2975B",
+        "CAP-034-B91EBB",
+        "CAP-035-5114A5",
+        "CAP-037-73CDFD",
+        "CAP-038-72FEA5",
+        "CAP-039-46930B",
+        "CAP-040-CA82FD",
+        "CAP-041-A229BC",
+        "CAP-042-BBD547",
+        "CAP-043-0B2C44",
+        "CAP-044-0B2C44",
+        "CAP-045-D7B469",
+        "CAP-046-B8BF4B",
+        "CAP-047-48B3A3",
+        "CAP-048-27849E",
+        "CAP-049-0172FB",
+        "CAP-050-4E8D34",
+        "CAP-051-D4A835",
+        "CAP-052-07C706",
+        "CAP-054-C95AE6",
+        "CAP-055-3988A9",
+        "CAP-056-F9A079",
+        "CAP-058-84A62F",
+        "CAP-059-62E951",
+        "CAP-060-229EC1",
+        "CAP-061-071E81",
+        "CAP-062-A53810",
+        "CAP-064-92B7AE",
+        "CAP-065-1842B1",
+        "CAP-066-061E0F",
+        "CAP-067-6836F0",
+        "CAP-068-4CB58D",
+        "CAP-069-199D45",
+        "CAP-070-C61413",
+        "CAP-071-CA9290",
+        "CAP-072-25E9E2",
+        "CAP-073-00B753",
+        "CAP-074-0F6D16",
+        "CAP-075-704CFB",
+        "CAP-076-A0C3AD",
+        "CAP-077-804867",
+        "CAP-078-69C67C",
+        "CAP-079-D6E5DE"
+      ],
+      "capabilityCount": 71,
+      "navigationExpectations": [
+        {
+          "navId": "NAV-001-5711C4",
+          "label": "一、产品定位",
+          "targetPage": "PAGE-001-5711C4",
+          "routeExpectation": "/page-001"
+        },
+        {
+          "navId": "NAV-002-C977FA",
+          "label": "产品主要语言为",
+          "targetPage": "PAGE-002-C977FA",
+          "routeExpectation": "/page-002"
+        },
+        {
+          "navId": "NAV-003-68628F",
+          "label": "员工可以",
+          "targetPage": "PAGE-003-68628F",
+          "routeExpectation": "/page-003"
+        },
+        {
+          "navId": "NAV-004-053E43",
+          "label": "部门主管可以",
+          "targetPage": "PAGE-004-053E43",
+          "routeExpectation": "/page-004"
+        },
+        {
+          "navId": "NAV-007-7557E6",
+          "label": "课程至少包含",
+          "targetPage": "PAGE-007-7557E6",
+          "routeExpectation": "/page-007"
+        },
+        {
+          "navId": "NAV-008-67E974",
+          "label": "课程类别示例",
+          "targetPage": "PAGE-008-67E974",
+          "routeExpectation": "/page-008"
+        },
+        {
+          "navId": "NAV-009-4A73D1",
+          "label": "培训形式",
+          "targetPage": "PAGE-009-4A73D1",
+          "routeExpectation": "/page-009"
+        },
+        {
+          "navId": "NAV-010-04BA57",
+          "label": "课程状态",
+          "targetPage": "PAGE-010-04BA57",
+          "routeExpectation": "/page-010"
+        },
+        {
+          "navId": "NAV-011-0C78AF",
+          "label": "四、培训场次",
+          "targetPage": "PAGE-011-0C78AF",
+          "routeExpectation": "/page-011"
+        },
+        {
+          "navId": "NAV-012-64A527",
+          "label": "场次至少包含",
+          "targetPage": "PAGE-012-64A527",
+          "routeExpectation": "/page-012"
+        },
+        {
+          "navId": "NAV-013-20966A",
+          "label": "场次状态",
+          "targetPage": "PAGE-013-20966A",
+          "routeExpectation": "/page-013"
+        },
+        {
+          "navId": "NAV-014-0172FB",
+          "label": "系统应能够展示",
+          "targetPage": "PAGE-014-0172FB",
+          "routeExpectation": "/page-014"
+        },
+        {
+          "navId": "NAV-015-2CD4EF",
+          "label": "五、培训报名",
+          "targetPage": "PAGE-015-2CD4EF",
+          "routeExpectation": "/page-015"
+        },
+        {
+          "navId": "NAV-016-F3A707",
+          "label": "报名至少包含",
+          "targetPage": "PAGE-016-F3A707",
+          "routeExpectation": "/page-016"
+        },
+        {
+          "navId": "NAV-017-09F08B",
+          "label": "如果课程",
+          "targetPage": "PAGE-017-09F08B",
+          "routeExpectation": "/page-017"
+        },
+        {
+          "navId": "NAV-018-FFE152",
+          "label": "则报名可以直接进入",
+          "targetPage": "PAGE-018-FFE152",
+          "routeExpectation": "/page-018"
+        },
+        {
+          "navId": "NAV-019-09F08B",
+          "label": "如果课程",
+          "targetPage": "PAGE-019-09F08B",
+          "routeExpectation": "/page-019"
+        },
+        {
+          "navId": "NAV-020-E48103",
+          "label": "则报名进入",
+          "targetPage": "PAGE-020-E48103",
+          "routeExpectation": "/page-020"
+        },
+        {
+          "navId": "NAV-021-E15A1A",
+          "label": "报名状态至少包含",
+          "targetPage": "PAGE-021-E15A1A",
+          "routeExpectation": "/page-021"
+        },
+        {
+          "navId": "NAV-022-DEA993",
+          "label": "对于需要审批的培训",
+          "targetPage": "PAGE-022-DEA993",
+          "routeExpectation": "/page-022"
+        },
+        {
+          "navId": "NAV-024-F87317",
+          "label": "批准后",
+          "targetPage": "PAGE-024-F87317",
+          "routeExpectation": "/page-024"
+        },
+        {
+          "navId": "NAV-025-54EE2A",
+          "label": "拒绝后",
+          "targetPage": "PAGE-025-54EE2A",
+          "routeExpectation": "/page-025"
+        },
+        {
+          "navId": "NAV-026-763C5A",
+          "label": "主管应能够填写",
+          "targetPage": "PAGE-026-763C5A",
+          "routeExpectation": "/page-026"
+        },
+        {
+          "navId": "NAV-027-72EB42",
+          "label": "系统应记录",
+          "targetPage": "PAGE-027-72EB42",
+          "routeExpectation": "/page-027"
+        },
+        {
+          "navId": "NAV-028-57030F",
+          "label": "如果该员工已经存在另一个",
+          "targetPage": "PAGE-028-57030F",
+          "routeExpectation": "/page-028"
+        },
+        {
+          "navId": "NAV-029-E07493",
+          "label": "本演示系统允许",
+          "targetPage": "PAGE-029-E07493",
+          "routeExpectation": "/page-029"
+        },
+        {
+          "navId": "NAV-030-79F658",
+          "label": "系统应展示",
+          "targetPage": "PAGE-030-79F658",
+          "routeExpectation": "/page-030"
+        },
+        {
+          "navId": "NAV-031-BDA8B4",
+          "label": "场次应显示",
+          "targetPage": "PAGE-031-BDA8B4",
+          "routeExpectation": "/page-031"
+        },
+        {
+          "navId": "NAV-033-D2975B",
+          "label": "签到状态",
+          "targetPage": "PAGE-033-D2975B",
+          "routeExpectation": "/page-033"
+        },
+        {
+          "navId": "NAV-034-B91EBB",
+          "label": "签到记录至少包含",
+          "targetPage": "PAGE-034-B91EBB",
+          "routeExpectation": "/page-034"
+        },
+        {
+          "navId": "NAV-035-5114A5",
+          "label": "培训结束后可以查看",
+          "targetPage": "PAGE-035-5114A5",
+          "routeExpectation": "/page-035"
+        },
+        {
+          "navId": "NAV-037-73CDFD",
+          "label": "考核结果",
+          "targetPage": "PAGE-037-73CDFD",
+          "routeExpectation": "/page-037"
+        },
+        {
+          "navId": "NAV-038-72FEA5",
+          "label": "一个培训报名可以在满足业务条件后进入",
+          "targetPage": "PAGE-038-72FEA5",
+          "routeExpectation": "/page-038"
+        },
+        {
+          "navId": "NAV-039-46930B",
+          "label": "例如",
+          "targetPage": "PAGE-039-46930B",
+          "routeExpectation": "/page-039"
+        },
+        {
+          "navId": "NAV-040-CA82FD",
+          "label": "如果课程不要求考核",
+          "targetPage": "PAGE-040-CA82FD",
+          "routeExpectation": "/page-040"
+        },
+        {
+          "navId": "NAV-041-A229BC",
+          "label": "如果课程要求考核",
+          "targetPage": "PAGE-041-A229BC",
+          "routeExpectation": "/page-041"
+        },
+        {
+          "navId": "NAV-042-BBD547",
+          "label": "对于",
+          "targetPage": "PAGE-042-BBD547",
+          "routeExpectation": "/page-042"
+        },
+        {
+          "navId": "NAV-043-0B2C44",
+          "label": "且",
+          "targetPage": "PAGE-043-0B2C44",
+          "routeExpectation": "/page-043"
+        },
+        {
+          "navId": "NAV-044-0B2C44",
+          "label": "且",
+          "targetPage": "PAGE-044-0B2C44",
+          "routeExpectation": "/page-044"
+        },
+        {
+          "navId": "NAV-045-D7B469",
+          "label": "证书至少包含",
+          "targetPage": "PAGE-045-D7B469",
+          "routeExpectation": "/page-045"
+        },
+        {
+          "navId": "NAV-046-B8BF4B",
+          "label": "证书状态",
+          "targetPage": "PAGE-046-B8BF4B",
+          "routeExpectation": "/page-046"
+        },
+        {
+          "navId": "NAV-047-48B3A3",
+          "label": "证书应根据",
+          "targetPage": "PAGE-047-48B3A3",
+          "routeExpectation": "/page-047"
+        },
+        {
+          "navId": "NAV-048-27849E",
+          "label": "计算",
+          "targetPage": "PAGE-048-27849E",
+          "routeExpectation": "/page-048"
+        },
+        {
+          "navId": "NAV-049-0172FB",
+          "label": "系统应能够展示",
+          "targetPage": "PAGE-049-0172FB",
+          "routeExpectation": "/page-049"
+        },
+        {
+          "navId": "NAV-050-4E8D34",
+          "label": "可以显示",
+          "targetPage": "PAGE-050-4E8D34",
+          "routeExpectation": "/page-050"
+        },
+        {
+          "navId": "NAV-051-D4A835",
+          "label": "员工可以对",
+          "targetPage": "PAGE-051-D4A835",
+          "routeExpectation": "/page-051"
+        },
+        {
+          "navId": "NAV-052-07C706",
+          "label": "续期申请至少包含",
+          "targetPage": "PAGE-052-07C706",
+          "routeExpectation": "/page-052"
+        },
+        {
+          "navId": "NAV-054-C95AE6",
+          "label": "批准后可以通过演示逻辑",
+          "targetPage": "PAGE-054-C95AE6",
+          "routeExpectation": "/page-054"
+        },
+        {
+          "navId": "NAV-055-3988A9",
+          "label": "员工可以收到演示通知，例如",
+          "targetPage": "PAGE-055-3988A9",
+          "routeExpectation": "/page-055"
+        },
+        {
+          "navId": "NAV-056-F9A079",
+          "label": "通知至少包含",
+          "targetPage": "PAGE-056-F9A079",
+          "routeExpectation": "/page-056"
+        },
+        {
+          "navId": "NAV-058-84A62F",
+          "label": "公告至少包含",
+          "targetPage": "PAGE-058-84A62F",
+          "routeExpectation": "/page-058"
+        },
+        {
+          "navId": "NAV-059-62E951",
+          "label": "状态",
+          "targetPage": "PAGE-059-62E951",
+          "routeExpectation": "/page-059"
+        },
+        {
+          "navId": "NAV-060-229EC1",
+          "label": "员工个人中心至少展示",
+          "targetPage": "PAGE-060-229EC1",
+          "routeExpectation": "/page-060"
+        },
+        {
+          "navId": "NAV-061-071E81",
+          "label": "部门主管可以查看本部门",
+          "targetPage": "PAGE-061-071E81",
+          "routeExpectation": "/page-061"
+        },
+        {
+          "navId": "NAV-062-A53810",
+          "label": "并能够查看",
+          "targetPage": "PAGE-062-A53810",
+          "routeExpectation": "/page-062"
+        },
+        {
+          "navId": "NAV-064-92B7AE",
+          "label": "可视化内容至少包括部分",
+          "targetPage": "PAGE-064-92B7AE",
+          "routeExpectation": "/page-064"
+        },
+        {
+          "navId": "NAV-065-1842B1",
+          "label": "课程",
+          "targetPage": "PAGE-065-1842B1",
+          "routeExpectation": "/page-065"
+        },
+        {
+          "navId": "NAV-066-061E0F",
+          "label": "场次",
+          "targetPage": "PAGE-066-061E0F",
+          "routeExpectation": "/page-066"
+        },
+        {
+          "navId": "NAV-067-6836F0",
+          "label": "报名",
+          "targetPage": "PAGE-067-6836F0",
+          "routeExpectation": "/page-067"
+        },
+        {
+          "navId": "NAV-068-4CB58D",
+          "label": "证书",
+          "targetPage": "PAGE-068-4CB58D",
+          "routeExpectation": "/page-068"
+        },
+        {
+          "navId": "NAV-069-199D45",
+          "label": "续期",
+          "targetPage": "PAGE-069-199D45",
+          "routeExpectation": "/page-069"
+        },
+        {
+          "navId": "NAV-070-C61413",
+          "label": "不同角色登录后",
+          "targetPage": "PAGE-070-C61413",
+          "routeExpectation": "/page-070"
+        },
+        {
+          "navId": "NAV-071-CA9290",
+          "label": "二十二、演示账号",
+          "targetPage": "PAGE-071-CA9290",
+          "routeExpectation": "/page-071"
+        },
+        {
+          "navId": "NAV-072-25E9E2",
+          "label": "至少覆盖",
+          "targetPage": "PAGE-072-25E9E2",
+          "routeExpectation": "/page-072"
+        },
+        {
+          "navId": "NAV-073-00B753",
+          "label": "二十三、演示数据",
+          "targetPage": "PAGE-073-00B753",
+          "routeExpectation": "/page-073"
+        },
+        {
+          "navId": "NAV-074-0F6D16",
+          "label": "至少应能观察到类似",
+          "targetPage": "PAGE-074-0F6D16",
+          "routeExpectation": "/page-074"
+        },
+        {
+          "navId": "NAV-075-704CFB",
+          "label": "二十四、UI / UX",
+          "targetPage": "PAGE-075-704CFB",
+          "routeExpectation": "/ui_ux"
+        },
+        {
+          "navId": "NAV-076-A0C3AD",
+          "label": "要求",
+          "targetPage": "PAGE-076-A0C3AD",
+          "routeExpectation": "/page-076"
+        },
+        {
+          "navId": "NAV-077-804867",
+          "label": "二十五、演示系统边界",
+          "targetPage": "PAGE-077-804867",
+          "routeExpectation": "/page-077"
+        },
+        {
+          "navId": "NAV-078-69C67C",
+          "label": "不要求",
+          "targetPage": "PAGE-078-69C67C",
+          "routeExpectation": "/page-078"
+        },
+        {
+          "navId": "NAV-079-D6E5DE",
+          "label": "需要",
+          "targetPage": "PAGE-079-D6E5DE",
+          "routeExpectation": "/page-079"
+        }
+      ],
+      "navigationCount": 71,
+      "workflowParticipation": [
+        "WF-001-5711C4",
+        "WF-002-C977FA",
+        "WF-003-68628F",
+        "WF-004-053E43",
+        "WF-007-7557E6",
+        "WF-008-04BA57",
+        "WF-009-0C78AF",
+        "WF-010-64A527",
+        "WF-011-20966A",
+        "WF-012-0172FB",
+        "WF-013-2CD4EF",
+        "WF-014-F3A707",
+        "WF-015-FFE152",
+        "WF-016-E48103",
+        "WF-017-E15A1A",
+        "WF-018-DEA993",
+        "WF-020-F87317",
+        "WF-021-54EE2A",
+        "WF-022-72EB42",
+        "WF-023-57030F",
+        "WF-024-E07493",
+        "WF-025-79F658",
+        "WF-026-BDA8B4",
+        "WF-028-D2975B",
+        "WF-029-B91EBB",
+        "WF-030-5114A5",
+        "WF-031-73CDFD",
+        "WF-032-72FEA5",
+        "WF-033-46930B",
+        "WF-034-CA82FD",
+        "WF-035-A229BC",
+        "WF-036-0B2C44",
+        "WF-037-0B2C44",
+        "WF-038-D7B469",
+        "WF-039-B8BF4B",
+        "WF-040-27849E",
+        "WF-041-0172FB",
+        "WF-042-4E8D34",
+        "WF-043-D4A835",
+        "WF-044-07C706",
+        "WF-046-C95AE6",
+        "WF-047-3988A9",
+        "WF-048-F9A079",
+        "WF-049-84A62F",
+        "WF-050-62E951",
+        "WF-051-229EC1",
+        "WF-052-071E81",
+        "WF-053-A53810",
+        "WF-055-92B7AE",
+        "WF-056-1842B1",
+        "WF-057-061E0F",
+        "WF-058-6836F0",
+        "WF-059-4CB58D",
+        "WF-060-199D45",
+        "WF-061-C61413",
+        "WF-062-25E9E2",
+        "WF-063-00B753",
+        "WF-064-0F6D16",
+        "WF-065-A0C3AD",
+        "WF-066-69C67C",
+        "WF-067-D6E5DE"
+      ],
+      "workflowCount": 61,
+      "expectedRouteFamilies": [
+        "/page-001",
+        "/page-002",
+        "/page-003",
+        "/page-004",
+        "/page-007",
+        "/page-008",
+        "/page-009",
+        "/page-010",
+        "/page-011",
+        "/page-012",
+        "/page-013",
+        "/page-014",
+        "/page-015",
+        "/page-016",
+        "/page-017",
+        "/page-018",
+        "/page-019",
+        "/page-020",
+        "/page-021",
+        "/page-022",
+        "/page-024",
+        "/page-025",
+        "/page-026",
+        "/page-027",
+        "/page-028",
+        "/page-029",
+        "/page-030",
+        "/page-031",
+        "/page-033",
+        "/page-034",
+        "/page-035",
+        "/page-037",
+        "/page-038",
+        "/page-039",
+        "/page-040",
+        "/page-041",
+        "/page-042",
+        "/page-043",
+        "/page-044",
+        "/page-045",
+        "/page-046",
+        "/page-047",
+        "/page-048",
+        "/page-049",
+        "/page-050",
+        "/page-051",
+        "/page-052",
+        "/page-054",
+        "/page-055",
+        "/page-056",
+        "/page-058",
+        "/page-059",
+        "/page-060",
+        "/page-061",
+        "/page-062",
+        "/page-064",
+        "/page-065",
+        "/page-066",
+        "/page-067",
+        "/page-068",
+        "/page-069",
+        "/page-070",
+        "/page-071",
+        "/page-072",
+        "/page-073",
+        "/page-074",
+        "/page-076",
+        "/page-077",
+        "/page-078",
+        "/page-079",
+        "/ui_ux"
+      ]
+    },
+    {
+      "roleId": "ROLE-003-4D2720",
+      "name": "部门主管",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-008-A7DA5E",
+          "SEC-009-053E43"
+        ],
+        "sourceRequirementRefs": [
+          "DET-048-5A4025",
+          "DET-049-C492D4",
+          "DET-050-F0A7FE",
+          "DET-051-66AAFA",
+          "DET-052-B27528"
+        ]
+      },
+      "capabilityIds": [
+        "CAP-004-053E43",
+        "CAP-023-053E43",
+        "CAP-061-071E81",
+        "CAP-072-25E9E2"
+      ],
+      "capabilityCount": 4,
+      "navigationExpectations": [
+        {
+          "navId": "NAV-023-053E43",
+          "label": "部门主管可以",
+          "targetPage": "PAGE-023-053E43",
+          "routeExpectation": "/page-023"
+        }
+      ],
+      "navigationCount": 1,
+      "workflowParticipation": [
+        "WF-004-053E43",
+        "WF-019-053E43",
+        "WF-052-071E81",
+        "WF-062-25E9E2"
+      ],
+      "workflowCount": 4,
+      "expectedRouteFamilies": [
+        "/page-023"
+      ]
+    },
+    {
+      "roleId": "ROLE-004-F1BFD6",
+      "name": "培训管理员",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-010-9388A4",
+          "SEC-011-215479"
+        ],
+        "sourceRequirementRefs": [
+          "DET-058-0ACC57",
+          "DET-059-BBDBFC",
+          "DET-060-F5D969",
+          "DET-061-DE81B7",
+          "DET-062-1BC897",
+          "DET-063-3C903E",
+          "DET-064-B3CE5A",
+          "DET-065-2C445E",
+          "DET-066-150962",
+          "DET-067-E21565"
+        ]
+      },
+      "capabilityIds": [
+        "CAP-005-215479",
+        "CAP-032-05996E",
+        "CAP-036-F68A07",
+        "CAP-053-62E951",
+        "CAP-057-96884D",
+        "CAP-063-617814",
+        "CAP-070-C61413",
+        "CAP-072-25E9E2"
+      ],
+      "capabilityCount": 8,
+      "navigationExpectations": [
+        {
+          "navId": "NAV-005-215479",
+          "label": "培训管理员可以",
+          "targetPage": "PAGE-005-215479",
+          "routeExpectation": "/page-005"
+        },
+        {
+          "navId": "NAV-032-05996E",
+          "label": "九、签到",
+          "targetPage": "PAGE-032-05996E",
+          "routeExpectation": "/page-032"
+        },
+        {
+          "navId": "NAV-036-F68A07",
+          "label": "培训管理员可以录入",
+          "targetPage": "PAGE-036-F68A07",
+          "routeExpectation": "/page-036"
+        },
+        {
+          "navId": "NAV-053-62E951",
+          "label": "状态",
+          "targetPage": "PAGE-053-62E951",
+          "routeExpectation": "/page-053"
+        },
+        {
+          "navId": "NAV-057-96884D",
+          "label": "十六、培训公告",
+          "targetPage": "PAGE-057-96884D",
+          "routeExpectation": "/page-057"
+        },
+        {
+          "navId": "NAV-063-617814",
+          "label": "培训管理员仪表盘至少展示",
+          "targetPage": "PAGE-063-617814",
+          "routeExpectation": "/page-063"
+        }
+      ],
+      "navigationCount": 6,
+      "workflowParticipation": [
+        "WF-005-215479",
+        "WF-027-05996E",
+        "WF-045-62E951",
+        "WF-054-617814",
+        "WF-061-C61413",
+        "WF-062-25E9E2"
+      ],
+      "workflowCount": 6,
+      "expectedRouteFamilies": [
+        "/page-005",
+        "/page-032",
+        "/page-036",
+        "/page-053",
+        "/page-057",
+        "/page-063"
+      ]
+    },
+    {
+      "roleId": "ROLE-006-4C7226",
+      "name": "系统管理员",
+      "sourceRefs": {
+        "sourceSections": [
+          "SEC-012-870778",
+          "SEC-013-C3FB75"
+        ],
+        "sourceRequirementRefs": [
+          "DET-074-696D4B",
+          "DET-075-AE32EF",
+          "DET-076-B455A2",
+          "DET-077-AC6E7C",
+          "DET-078-909D0C",
+          "DET-080-58B63E"
+        ]
+      },
+      "capabilityIds": [
+        "CAP-006-C3FB75",
+        "CAP-070-C61413",
+        "CAP-072-25E9E2"
+      ],
+      "capabilityCount": 3,
+      "navigationExpectations": [
+        {
+          "navId": "NAV-006-C3FB75",
+          "label": "系统管理员可以",
+          "targetPage": "PAGE-006-C3FB75",
+          "routeExpectation": "/page-006"
+        }
+      ],
+      "navigationCount": 1,
+      "workflowParticipation": [
+        "WF-006-C3FB75",
+        "WF-061-C61413",
+        "WF-062-25E9E2"
+      ],
+      "workflowCount": 3,
+      "expectedRouteFamilies": [
+        "/page-006"
+      ]
+    }
+  ],
+  "adapterRepresentation": [
+    {
+      "id": "ROLE_001_9834F8",
+      "p1RoleId": "ROLE-001-9834F8",
+      "runtimeRoleId": "ROLE_001_9834F8",
+      "name": "员工",
+      "landingRoute": "/page-001",
+      "capabilityCount": 71,
+      "navigationCount": 71,
+      "navigationSample": [
+        {
+          "navId": "NAV-001-5711C4",
+          "label": "一、产品定位",
+          "targetPage": "PAGE-001-5711C4",
+          "routeExpectation": "/page-001"
+        },
+        {
+          "navId": "NAV-002-C977FA",
+          "label": "产品主要语言为",
+          "targetPage": "PAGE-002-C977FA",
+          "routeExpectation": "/page-002"
+        },
+        {
+          "navId": "NAV-003-68628F",
+          "label": "员工可以",
+          "targetPage": "PAGE-003-68628F",
+          "routeExpectation": "/page-003"
+        },
+        {
+          "navId": "NAV-004-053E43",
+          "label": "部门主管可以",
+          "targetPage": "PAGE-004-053E43",
+          "routeExpectation": "/page-004"
+        },
+        {
+          "navId": "NAV-007-7557E6",
+          "label": "课程至少包含",
+          "targetPage": "PAGE-007-7557E6",
+          "routeExpectation": "/page-007"
+        }
+      ]
+    },
+    {
+      "id": "ROLE_003_4D2720",
+      "p1RoleId": "ROLE-003-4D2720",
+      "runtimeRoleId": "ROLE_003_4D2720",
+      "name": "部门主管",
+      "landingRoute": "/page-023",
+      "capabilityCount": 4,
+      "navigationCount": 1,
+      "navigationSample": [
+        {
+          "navId": "NAV-023-053E43",
+          "label": "部门主管可以",
+          "targetPage": "PAGE-023-053E43",
+          "routeExpectation": "/page-023"
+        }
+      ]
+    },
+    {
+      "id": "ROLE_004_F1BFD6",
+      "p1RoleId": "ROLE-004-F1BFD6",
+      "runtimeRoleId": "ROLE_004_F1BFD6",
+      "name": "培训管理员",
+      "landingRoute": "/page-005",
+      "capabilityCount": 8,
+      "navigationCount": 6,
+      "navigationSample": [
+        {
+          "navId": "NAV-005-215479",
+          "label": "培训管理员可以",
+          "targetPage": "PAGE-005-215479",
+          "routeExpectation": "/page-005"
+        },
+        {
+          "navId": "NAV-032-05996E",
+          "label": "九、签到",
+          "targetPage": "PAGE-032-05996E",
+          "routeExpectation": "/page-032"
+        },
+        {
+          "navId": "NAV-036-F68A07",
+          "label": "培训管理员可以录入",
+          "targetPage": "PAGE-036-F68A07",
+          "routeExpectation": "/page-036"
+        },
+        {
+          "navId": "NAV-053-62E951",
+          "label": "状态",
+          "targetPage": "PAGE-053-62E951",
+          "routeExpectation": "/page-053"
+        },
+        {
+          "navId": "NAV-057-96884D",
+          "label": "十六、培训公告",
+          "targetPage": "PAGE-057-96884D",
+          "routeExpectation": "/page-057"
+        }
+      ]
+    },
+    {
+      "id": "ROLE_006_4C7226",
+      "p1RoleId": "ROLE-006-4C7226",
+      "runtimeRoleId": "ROLE_006_4C7226",
+      "name": "系统管理员",
+      "landingRoute": "/page-006",
+      "capabilityCount": 3,
+      "navigationCount": 1,
+      "navigationSample": [
+        {
+          "navId": "NAV-006-C3FB75",
+          "label": "系统管理员可以",
+          "targetPage": "PAGE-006-C3FB75",
+          "routeExpectation": "/page-006"
+        }
+      ]
+    }
+  ],
+  "productPlanRoleLandingPages": [
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "landingType": "OPERATIONAL",
+      "landingRoute": "/page-001"
+    },
+    {
+      "role": "ROLE_003_4D2720",
+      "blueprintRoleId": "ROLE-003-4D2720",
+      "landingType": "OPERATIONAL",
+      "landingRoute": "/page-023"
+    },
+    {
+      "role": "ROLE_004_F1BFD6",
+      "blueprintRoleId": "ROLE-004-F1BFD6",
+      "landingType": "OPERATIONAL",
+      "landingRoute": "/page-005"
+    },
+    {
+      "role": "ROLE_006_4C7226",
+      "blueprintRoleId": "ROLE-006-4C7226",
+      "landingType": "OPERATIONAL",
+      "landingRoute": "/page-006"
+    }
+  ],
+  "productPlanNavigationSample": [
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "一、产品定位",
+      "intent": "/page-001",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "产品主要语言为",
+      "intent": "/page-002",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "员工可以",
+      "intent": "/page-003",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "部门主管可以",
+      "intent": "/page-004",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_004_F1BFD6",
+      "blueprintRoleId": "ROLE-004-F1BFD6",
+      "label": "培训管理员可以",
+      "intent": "/page-005",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_006_4C7226",
+      "blueprintRoleId": "ROLE-006-4C7226",
+      "label": "系统管理员可以",
+      "intent": "/page-006",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "课程至少包含",
+      "intent": "/page-007",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "课程类别示例",
+      "intent": "/page-008",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "培训形式",
+      "intent": "/page-009",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "课程状态",
+      "intent": "/page-010",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "四、培训场次",
+      "intent": "/page-011",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "场次至少包含",
+      "intent": "/page-012",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "场次状态",
+      "intent": "/page-013",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "系统应能够展示",
+      "intent": "/page-014",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "五、培训报名",
+      "intent": "/page-015",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "报名至少包含",
+      "intent": "/page-016",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "如果课程",
+      "intent": "/page-017",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "则报名可以直接进入",
+      "intent": "/page-018",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "如果课程",
+      "intent": "/page-019",
+      "module": "BLUEPRINT"
+    },
+    {
+      "role": "ROLE_001_9834F8",
+      "blueprintRoleId": "ROLE-001-9834F8",
+      "label": "则报名进入",
+      "intent": "/page-020",
+      "module": "BLUEPRINT"
+    }
+  ],
+  "oldP4RoleMaterialization": [
+    {
+      "runtimeRoleId": "ROLE_001_9834F8",
+      "displayName": "员工",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/admin",
+      "workspace": "operations",
+      "capabilityCount": 71,
+      "navigationCount": 0,
+      "navigationSample": []
+    },
+    {
+      "runtimeRoleId": "ROLE_003_4D2720",
+      "displayName": "部门主管",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/admin",
+      "workspace": "operations",
+      "capabilityCount": 4,
+      "navigationCount": 0,
+      "navigationSample": []
+    },
+    {
+      "runtimeRoleId": "ROLE_004_F1BFD6",
+      "displayName": "培训管理员",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/admin",
+      "workspace": "operations",
+      "capabilityCount": 8,
+      "navigationCount": 0,
+      "navigationSample": []
+    },
+    {
+      "runtimeRoleId": "ROLE_006_4C7226",
+      "displayName": "系统管理员",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/admin",
+      "workspace": "operations",
+      "capabilityCount": 3,
+      "navigationCount": 0,
+      "navigationSample": []
+    }
+  ],
+  "newP4RoleMaterialization": [
+    {
+      "runtimeRoleId": "ROLE_001_9834F8",
+      "displayName": "员工",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/page-001",
+      "workspace": "home",
+      "capabilityCount": 71,
+      "navigationCount": 71,
+      "navigationSample": [
+        {
+          "navId": "NAV-001-5711C4",
+          "label": "一、产品定位",
+          "path": "/page-001",
+          "targetPage": "PAGE-001-5711C4",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-002-C977FA",
+          "label": "产品主要语言为",
+          "path": "/page-002",
+          "targetPage": "PAGE-002-C977FA",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-003-68628F",
+          "label": "员工可以",
+          "path": "/page-003",
+          "targetPage": "PAGE-003-68628F",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-004-053E43",
+          "label": "部门主管可以",
+          "path": "/page-004",
+          "targetPage": "PAGE-004-053E43",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-007-7557E6",
+          "label": "课程至少包含",
+          "path": "/page-007",
+          "targetPage": "PAGE-007-7557E6",
+          "capabilityId": ""
+        }
+      ]
+    },
+    {
+      "runtimeRoleId": "ROLE_003_4D2720",
+      "displayName": "部门主管",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/page-023",
+      "workspace": "home",
+      "capabilityCount": 4,
+      "navigationCount": 1,
+      "navigationSample": [
+        {
+          "navId": "NAV-023-053E43",
+          "label": "部门主管可以",
+          "path": "/page-023",
+          "targetPage": "PAGE-023-053E43",
+          "capabilityId": ""
+        }
+      ]
+    },
+    {
+      "runtimeRoleId": "ROLE_004_F1BFD6",
+      "displayName": "培训管理员",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/page-005",
+      "workspace": "home",
+      "capabilityCount": 8,
+      "navigationCount": 6,
+      "navigationSample": [
+        {
+          "navId": "NAV-005-215479",
+          "label": "培训管理员可以",
+          "path": "/page-005",
+          "targetPage": "PAGE-005-215479",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-032-05996E",
+          "label": "九、签到",
+          "path": "/page-032",
+          "targetPage": "PAGE-032-05996E",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-036-F68A07",
+          "label": "培训管理员可以录入",
+          "path": "/page-036",
+          "targetPage": "PAGE-036-F68A07",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-053-62E951",
+          "label": "状态",
+          "path": "/page-053",
+          "targetPage": "PAGE-053-62E951",
+          "capabilityId": ""
+        },
+        {
+          "navId": "NAV-057-96884D",
+          "label": "十六、培训公告",
+          "path": "/page-057",
+          "targetPage": "PAGE-057-96884D",
+          "capabilityId": ""
+        }
+      ]
+    },
+    {
+      "runtimeRoleId": "ROLE_006_4C7226",
+      "displayName": "系统管理员",
+      "landing": "OPERATIONAL",
+      "landingRoute": "/page-006",
+      "workspace": "home",
+      "capabilityCount": 3,
+      "navigationCount": 1,
+      "navigationSample": [
+        {
+          "navId": "NAV-006-C3FB75",
+          "label": "系统管理员可以",
+          "path": "/page-006",
+          "targetPage": "PAGE-006-C3FB75",
+          "capabilityId": ""
+        }
+      ]
+    }
+  ],
+  "generatedNavRepresentation": {
+    "generatedRolePolicy": "frontend/src/config/generatedRolePolicy.ts",
+    "router": "frontend/src/router/index.ts",
+    "landingRoutes": {
+      "ROLE_001_9834F8": "/page-001",
+      "ROLE_003_4D2720": "/page-023",
+      "ROLE_004_F1BFD6": "/page-005",
+      "ROLE_006_4C7226": "/page-006"
+    },
+    "navigationCounts": {
+      "ROLE_001_9834F8": 71,
+      "ROLE_003_4D2720": 1,
+      "ROLE_004_F1BFD6": 6,
+      "ROLE_006_4C7226": 1
+    }
+  },
+  "p5FindingBefore": [
+    {
+      "title": "Materialized role navigation is collapsed",
+      "severity": "HIGH",
+      "repairScope": "P4_FRAMEWORK",
+      "actual": {
+        "ROLE_001_9834F8": "/admin",
+        "ROLE_003_4D2720": "/admin",
+        "ROLE_004_F1BFD6": "/admin",
+        "ROLE_006_4C7226": "/admin"
+      }
+    }
+  ],
+  "p5FindingAfter": [],
+  "firstDivergence": "P4_ROLE_MATERIALIZATION_BUILD_ROLE_MATERIALIZATION_EVIDENCE_LANDING_TYPE_PRECEDENCE",
+  "rootCause": "P4_ROLE_CAPABILITY_TO_NAVIGATION_MAPPING_GAP",
+  "exactCodePath": {
+    "file": "requirement-workflow/executor/conversion_executor.py",
+    "oldBehavior": "landing = role.landingType before role.landingRoute; landing_route_for(OPERATIONAL) => /admin",
+    "newBehavior": "role.landingRoute is resolved before landing archetype; generated role navigation and exact router paths are emitted"
+  }
+}

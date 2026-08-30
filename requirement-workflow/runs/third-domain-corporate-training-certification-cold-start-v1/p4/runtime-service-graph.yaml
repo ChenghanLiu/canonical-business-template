@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "executorVersion": "1.9",
+  "runtimeMode": "DOCKER_COMPOSE",
+  "services": [
+    {
+      "serviceId": "database",
+      "serviceType": "DATABASE",
+      "composeServiceName": "mysql",
+      "required": true,
+      "dependencies": [],
+      "startupMode": "DOCKER_COMPOSE",
+      "healthCheck": {
+        "type": "COMPOSE_HEALTH"
+      },
+      "reachabilityCheck": null,
+      "startupTimeout": 180,
+      "requiredForRuntimeVerified": true,
+      "requiredForSmoke": false
+    },
+    {
+      "serviceId": "backend",
+      "serviceType": "BACKEND",
+      "composeServiceName": "backend",
+      "required": true,
+      "dependencies": [
+        "database"
+      ],
+      "startupMode": "DOCKER_COMPOSE",
+      "healthCheck": null,
+      "reachabilityCheck": {
+        "url": "http://localhost:8093/actuator/health",
+        "expect": "UP"
+      },
+      "startupTimeout": 180,
+      "requiredForRuntimeVerified": true,
+      "requiredForSmoke": true
+    },
+    {
+      "serviceId": "frontend",
+      "serviceType": "FRONTEND",
+      "composeServiceName": "frontend",
+      "required": true,
+      "dependencies": [
+        "backend"
+      ],
+      "startupMode": "DOCKER_COMPOSE",
+      "healthCheck": null,
+      "reachabilityCheck": {
+        "url": "http://localhost:8094/"
+      },
+      "startupTimeout": 180,
+      "requiredForRuntimeVerified": true,
+      "requiredForSmoke": true
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "database",
+      "to": "backend"
+    },
+    {
+      "from": "backend",
+      "to": "frontend"
+    }
+  ],
+  "requiredServiceClosure": [
+    "backend",
+    "database",
+    "frontend"
+  ],
+  "startupOrder": [
+    "database",
+    "backend",
+    "frontend"
+  ],
+  "verificationMapping": {
+    "DATABASE_HEALTH_VERIFY": "database",
+    "BACKEND_HEALTH_VERIFY": "backend",
+    "FRONTEND_REACHABILITY_VERIFY": "frontend"
+  }
+}

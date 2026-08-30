@@ -1,0 +1,54 @@
+{
+  "orchestratorVersion": "1.0",
+  "runId": "third-domain-corporate-training-certification-cold-start-v1-browser-collection",
+  "workflowStatus": "PENDING",
+  "requirementsInput": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v1/requirements/requirements.zh-CN.md",
+  "customerProject": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v1/customer",
+  "deliveryProject": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v1/delivery",
+  "phaseVersions": {
+    "P1": "1.2",
+    "P2": "1.3",
+    "P3": "1.3",
+    "P4": "1.9",
+    "P5": "1.3",
+    "P6": "1.1",
+    "P7": "1.16",
+    "P8": "2.0"
+  },
+  "phaseStatuses": {},
+  "phaseMarkers": {},
+  "phaseInvoked": {
+    "P1": false,
+    "P2": false,
+    "P3": false,
+    "P4": false,
+    "P5": false,
+    "P6": false,
+    "P7": false,
+    "P8": false
+  },
+  "repairRoundsExecuted": 0,
+  "maxRepairRounds": 2,
+  "repairBudgetExhausted": false,
+  "noProgressStopTriggered": false,
+  "findingLineage": [],
+  "upstreamRoutedGroups": [],
+  "environmentBlocks": [],
+  "manualBypassCount": 0,
+  "giantFallbackCount": 0,
+  "p8Status": "NOT_RUN",
+  "deliveryArchive": "",
+  "inputHashes": {
+    "requirements": "f6d49e9d0692d33ca42b470f64cb74ce559fe09ab2e6d7dc15675d5b96095fa9",
+    "phaseExecutables": {
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/compiler/requirement_compiler.py": "2adda2716b956eb02f4b62b23ff00cb46c4ec80d42fe0fcc0fe76751f35cef42",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/mapper/canonical_mapper.py": "346dea2d30022eb2ec9528425c977c2bd09cfd9bf014291cd68a10c6da908050",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/planner/product_planner.py": "daedd8fd38387c45b9def1f1cd67813a768be7429cd54f6a86c0b1948a04023f",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/executor/conversion_executor.py": "06bea183802b129b5c8cbf0f955bcc95eb8a5561c7b4f9b522cb4554fc0ef80a",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/validator/validation_agent.py": "f9658bf920950a8ddb73a645c2b8830526795926857c9b968ea1687330ff3c1f",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/visual-validator/visual_qa_agent.py": "a0abc6e99c833b4c5e1612ceb1313870b3670cb9267115065460f60ed93a83e3",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/repair/repair_agent.py": "7f572ff85aad7ab4c1cbf8f8592c54aeb79b25552b36988751e205ebc236d811",
+      "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/delivery/delivery_agent.py": "68fb40ddbbb53db50b3638e91414386be4ebb47c033af05750b3bba4ae1bee00"
+    }
+  }
+}

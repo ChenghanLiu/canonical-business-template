@@ -1,0 +1,494 @@
+[
+  {
+    "findingId": "P6-BLUEPRINT-CONTEXT-PLAN-4CF647B6",
+    "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+    "category": "REQUIREMENT_TRACEABILITY",
+    "severity": "BLOCKER",
+    "title": "Required Blueprint runtime context was not validated",
+    "description": "Required contexts are kept in the denominator when collection fails; they cannot disappear from a PASS result.",
+    "expected": "Browser sample exists and pageReady=true for ROLE_001_9834F8 /page-001",
+    "actual": {
+      "contextId": "BPCTX-ROLE-ROLE_001_9834F8",
+      "requirementLevel": "REQUIRED",
+      "kind": "ROLE_LANDING",
+      "roleId": "ROLE-001-9834F8",
+      "runtimeRoleId": "ROLE_001_9834F8",
+      "route": "/page-001",
+      "reason": "Each blueprint role requires a current-run landing context.",
+      "collectorFailure": {
+        "role": "ROLE_001_9834F8",
+        "route": "/page-001",
+        "viewport": {
+          "name": "mobile",
+          "width": 390,
+          "height": 844
+        },
+        "status": "CAPTURE_FAILED",
+        "notes": "page readiness failed: {'ready': 'complete', 'textLength': 0, 'path': '/page-001'}",
+        "timeoutStage": "readiness"
+      }
+    },
+    "evidence": [
+      {
+        "type": "BROWSER",
+        "source": "blueprint-context-plan",
+        "actual": {
+          "contextId": "BPCTX-ROLE-ROLE_001_9834F8",
+          "requirementLevel": "REQUIRED",
+          "kind": "ROLE_LANDING",
+          "roleId": "ROLE-001-9834F8",
+          "runtimeRoleId": "ROLE_001_9834F8",
+          "route": "/page-001",
+          "reason": "Each blueprint role requires a current-run landing context.",
+          "collectorFailure": {
+            "role": "ROLE_001_9834F8",
+            "route": "/page-001",
+            "viewport": {
+              "name": "mobile",
+              "width": 390,
+              "height": 844
+            },
+            "status": "CAPTURE_FAILED",
+            "notes": "page readiness failed: {'ready': 'complete', 'textLength': 0, 'path': '/page-001'}",
+            "timeoutStage": "readiness"
+          }
+        }
+      }
+    ],
+    "blocking": true,
+    "repairScope": "P4_FRAMEWORK",
+    "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "ROLE-001-9834F8",
+    "blueprintRef": "BPCTX-ROLE-ROLE_001_9834F8",
+    "requirementLevel": "REQUIRED",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/page-001"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_001_9834F8"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "4cf647b6fd0264f7",
+    "priority": "P0",
+    "checkVersion": "1.2",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "BLUEPRINT_REQUIRED_CONTEXT_MISSING",
+    "repairGroupKey": "P6|BLUEPRINT_REQUIRED_CONTEXT|ROLE_001_9834F8|/page-001",
+    "contexts": [
+      {
+        "contextId": "BPCTX-ROLE-ROLE_001_9834F8",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-001-9834F8",
+        "runtimeRoleId": "ROLE_001_9834F8",
+        "route": "/page-001",
+        "reason": "Each blueprint role requires a current-run landing context.",
+        "collectorFailure": {
+          "role": "ROLE_001_9834F8",
+          "route": "/page-001",
+          "viewport": {
+            "name": "mobile",
+            "width": 390,
+            "height": 844
+          },
+          "status": "CAPTURE_FAILED",
+          "notes": "page readiness failed: {'ready': 'complete', 'textLength': 0, 'path': '/page-001'}",
+          "timeoutStage": "readiness"
+        }
+      }
+    ]
+  },
+  {
+    "findingId": "P6-BLUEPRINT-CONTEXT-PLAN-6333434D",
+    "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+    "category": "REQUIREMENT_TRACEABILITY",
+    "severity": "BLOCKER",
+    "title": "Required Blueprint runtime context was not validated",
+    "description": "Required contexts are kept in the denominator when collection fails; they cannot disappear from a PASS result.",
+    "expected": "Browser sample exists and pageReady=true for ROLE_003_4D2720 /page-023",
+    "actual": {
+      "contextId": "BPCTX-ROLE-ROLE_003_4D2720",
+      "requirementLevel": "REQUIRED",
+      "kind": "ROLE_LANDING",
+      "roleId": "ROLE-003-4D2720",
+      "runtimeRoleId": "ROLE_003_4D2720",
+      "route": "/page-023",
+      "reason": "Each blueprint role requires a current-run landing context.",
+      "collectorFailure": {
+        "role": "ROLE_003_4D2720",
+        "route": "/page-023",
+        "viewport": {
+          "name": "mobile",
+          "width": 390,
+          "height": 844
+        },
+        "status": "CAPTURE_FAILED",
+        "notes": "page readiness failed: {'ready': 'complete', 'textLength': 0, 'path': '/page-023'}",
+        "timeoutStage": "readiness"
+      }
+    },
+    "evidence": [
+      {
+        "type": "BROWSER",
+        "source": "blueprint-context-plan",
+        "actual": {
+          "contextId": "BPCTX-ROLE-ROLE_003_4D2720",
+          "requirementLevel": "REQUIRED",
+          "kind": "ROLE_LANDING",
+          "roleId": "ROLE-003-4D2720",
+          "runtimeRoleId": "ROLE_003_4D2720",
+          "route": "/page-023",
+          "reason": "Each blueprint role requires a current-run landing context.",
+          "collectorFailure": {
+            "role": "ROLE_003_4D2720",
+            "route": "/page-023",
+            "viewport": {
+              "name": "mobile",
+              "width": 390,
+              "height": 844
+            },
+            "status": "CAPTURE_FAILED",
+            "notes": "page readiness failed: {'ready': 'complete', 'textLength': 0, 'path': '/page-023'}",
+            "timeoutStage": "readiness"
+          }
+        }
+      }
+    ],
+    "blocking": true,
+    "repairScope": "P4_FRAMEWORK",
+    "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "ROLE-003-4D2720",
+    "blueprintRef": "BPCTX-ROLE-ROLE_003_4D2720",
+    "requirementLevel": "REQUIRED",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/page-023"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_003_4D2720"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "6333434d2fff662d",
+    "priority": "P0",
+    "checkVersion": "1.2",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "BLUEPRINT_REQUIRED_CONTEXT_MISSING",
+    "repairGroupKey": "P6|BLUEPRINT_REQUIRED_CONTEXT|ROLE_003_4D2720|/page-023",
+    "contexts": [
+      {
+        "contextId": "BPCTX-ROLE-ROLE_003_4D2720",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-003-4D2720",
+        "runtimeRoleId": "ROLE_003_4D2720",
+        "route": "/page-023",
+        "reason": "Each blueprint role requires a current-run landing context.",
+        "collectorFailure": {
+          "role": "ROLE_003_4D2720",
+          "route": "/page-023",
+          "viewport": {
+            "name": "mobile",
+            "width": 390,
+            "height": 844
+          },
+          "status": "CAPTURE_FAILED",
+          "notes": "page readiness failed: {'ready': 'complete', 'textLength': 0, 'path': '/page-023'}",
+          "timeoutStage": "readiness"
+        }
+      }
+    ]
+  },
+  {
+    "findingId": "P6-BLUEPRINT-CONTEXT-PLAN-8EFEE0DF",
+    "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+    "category": "REQUIREMENT_TRACEABILITY",
+    "severity": "BLOCKER",
+    "title": "Required Blueprint runtime context was not validated",
+    "description": "Required contexts are kept in the denominator when collection fails; they cannot disappear from a PASS result.",
+    "expected": "Browser sample exists and pageReady=true for ROLE_004_F1BFD6 /page-005",
+    "actual": {
+      "contextId": "BPCTX-ROLE-ROLE_004_F1BFD6",
+      "requirementLevel": "REQUIRED",
+      "kind": "ROLE_LANDING",
+      "roleId": "ROLE-004-F1BFD6",
+      "runtimeRoleId": "ROLE_004_F1BFD6",
+      "route": "/page-005",
+      "reason": "Each blueprint role requires a current-run landing context.",
+      "collectorFailure": {
+        "role": "ROLE_004_F1BFD6",
+        "route": "/page-005",
+        "viewport": {
+          "name": "mobile",
+          "width": 390,
+          "height": 844
+        },
+        "status": "CAPTURE_FAILED",
+        "notes": "page readiness failed: {'ready': 'complete', 'textLength': 0, 'path': '/page-005'}",
+        "timeoutStage": "readiness"
+      }
+    },
+    "evidence": [
+      {
+        "type": "BROWSER",
+        "source": "blueprint-context-plan",
+        "actual": {
+          "contextId": "BPCTX-ROLE-ROLE_004_F1BFD6",
+          "requirementLevel": "REQUIRED",
+          "kind": "ROLE_LANDING",
+          "roleId": "ROLE-004-F1BFD6",
+          "runtimeRoleId": "ROLE_004_F1BFD6",
+          "route": "/page-005",
+          "reason": "Each blueprint role requires a current-run landing context.",
+          "collectorFailure": {
+            "role": "ROLE_004_F1BFD6",
+            "route": "/page-005",
+            "viewport": {
+              "name": "mobile",
+              "width": 390,
+              "height": 844
+            },
+            "status": "CAPTURE_FAILED",
+            "notes": "page readiness failed: {'ready': 'complete', 'textLength': 0, 'path': '/page-005'}",
+            "timeoutStage": "readiness"
+          }
+        }
+      }
+    ],
+    "blocking": true,
+    "repairScope": "P4_FRAMEWORK",
+    "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "ROLE-004-F1BFD6",
+    "blueprintRef": "BPCTX-ROLE-ROLE_004_F1BFD6",
+    "requirementLevel": "REQUIRED",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/page-005"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_004_F1BFD6"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "8efee0df293f6b80",
+    "priority": "P0",
+    "checkVersion": "1.2",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "BLUEPRINT_REQUIRED_CONTEXT_MISSING",
+    "repairGroupKey": "P6|BLUEPRINT_REQUIRED_CONTEXT|ROLE_004_F1BFD6|/page-005",
+    "contexts": [
+      {
+        "contextId": "BPCTX-ROLE-ROLE_004_F1BFD6",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-004-F1BFD6",
+        "runtimeRoleId": "ROLE_004_F1BFD6",
+        "route": "/page-005",
+        "reason": "Each blueprint role requires a current-run landing context.",
+        "collectorFailure": {
+          "role": "ROLE_004_F1BFD6",
+          "route": "/page-005",
+          "viewport": {
+            "name": "mobile",
+            "width": 390,
+            "height": 844
+          },
+          "status": "CAPTURE_FAILED",
+          "notes": "page readiness failed: {'ready': 'complete', 'textLength': 0, 'path': '/page-005'}",
+          "timeoutStage": "readiness"
+        }
+      }
+    ]
+  },
+  {
+    "findingId": "P6-BLUEPRINT-CONTEXT-PLAN-73516D51",
+    "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+    "category": "REQUIREMENT_TRACEABILITY",
+    "severity": "BLOCKER",
+    "title": "Required Blueprint runtime context was not validated",
+    "description": "Required contexts are kept in the denominator when collection fails; they cannot disappear from a PASS result.",
+    "expected": "Browser sample exists and pageReady=true for ROLE_006_4C7226 /page-006",
+    "actual": {
+      "contextId": "BPCTX-ROLE-ROLE_006_4C7226",
+      "requirementLevel": "REQUIRED",
+      "kind": "ROLE_LANDING",
+      "roleId": "ROLE-006-4C7226",
+      "runtimeRoleId": "ROLE_006_4C7226",
+      "route": "/page-006",
+      "reason": "Each blueprint role requires a current-run landing context.",
+      "collectorFailure": {
+        "role": "ROLE_006_4C7226",
+        "route": "/page-006",
+        "viewport": {
+          "name": "mobile",
+          "width": 390,
+          "height": 844
+        },
+        "status": "CAPTURE_FAILED",
+        "notes": "page readiness failed: {'ready': 'complete', 'textLength': 0, 'path': '/page-006'}",
+        "timeoutStage": "readiness"
+      }
+    },
+    "evidence": [
+      {
+        "type": "BROWSER",
+        "source": "blueprint-context-plan",
+        "actual": {
+          "contextId": "BPCTX-ROLE-ROLE_006_4C7226",
+          "requirementLevel": "REQUIRED",
+          "kind": "ROLE_LANDING",
+          "roleId": "ROLE-006-4C7226",
+          "runtimeRoleId": "ROLE_006_4C7226",
+          "route": "/page-006",
+          "reason": "Each blueprint role requires a current-run landing context.",
+          "collectorFailure": {
+            "role": "ROLE_006_4C7226",
+            "route": "/page-006",
+            "viewport": {
+              "name": "mobile",
+              "width": 390,
+              "height": 844
+            },
+            "status": "CAPTURE_FAILED",
+            "notes": "page readiness failed: {'ready': 'complete', 'textLength': 0, 'path': '/page-006'}",
+            "timeoutStage": "readiness"
+          }
+        }
+      }
+    ],
+    "blocking": true,
+    "repairScope": "P4_FRAMEWORK",
+    "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "ROLE-006-4C7226",
+    "blueprintRef": "BPCTX-ROLE-ROLE_006_4C7226",
+    "requirementLevel": "REQUIRED",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/page-006"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ROLE_006_4C7226"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "73516d5190d4046f",
+    "priority": "P0",
+    "checkVersion": "1.2",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "BLUEPRINT_REQUIRED_CONTEXT_MISSING",
+    "repairGroupKey": "P6|BLUEPRINT_REQUIRED_CONTEXT|ROLE_006_4C7226|/page-006",
+    "contexts": [
+      {
+        "contextId": "BPCTX-ROLE-ROLE_006_4C7226",
+        "requirementLevel": "REQUIRED",
+        "kind": "ROLE_LANDING",
+        "roleId": "ROLE-006-4C7226",
+        "runtimeRoleId": "ROLE_006_4C7226",
+        "route": "/page-006",
+        "reason": "Each blueprint role requires a current-run landing context.",
+        "collectorFailure": {
+          "role": "ROLE_006_4C7226",
+          "route": "/page-006",
+          "viewport": {
+            "name": "mobile",
+            "width": 390,
+            "height": 844
+          },
+          "status": "CAPTURE_FAILED",
+          "notes": "page readiness failed: {'ready': 'complete', 'textLength': 0, 'path': '/page-006'}",
+          "timeoutStage": "readiness"
+        }
+      }
+    ]
+  }
+]

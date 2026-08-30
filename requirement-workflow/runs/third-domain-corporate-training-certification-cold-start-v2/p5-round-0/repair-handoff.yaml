@@ -1,0 +1,119 @@
+{
+  "p5Version": "1.4",
+  "validationRunId": "p5-round-0",
+  "projectIdentity": {
+    "path": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v2/customer",
+    "identity": {
+      "name": "企业培训与认证管理系统",
+      "shortName": "企业培训与认证管理系统",
+      "positioning": "企业培训与认证管理系统",
+      "taglineDirection": "Blueprint-driven operational product."
+    }
+  },
+  "overallStatus": "BLOCKED",
+  "generatedAt": "2026-08-29T08:15:05Z",
+  "repairRequired": true,
+  "blockingFindingCount": 1,
+  "actionableFindingCount": 1,
+  "findings": [
+    {
+      "findingId": "P5-BLUEPRINT-CONTRACT-D97D1966",
+      "checkId": "P5-BLUEPRINT-CONTRACT",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "severity": "BLOCKER",
+      "title": "P5 check crashed",
+      "description": "Check P5-BLUEPRINT-CONTRACT raised an unexpected exception.",
+      "expected": "",
+      "actual": "",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "source": "P5-BLUEPRINT-CONTRACT",
+          "actual": "AttributeError(\"'str' object has no attribute 'get'\",)"
+        }
+      ],
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "repairScopeClassification": "",
+      "affectedRoles": [],
+      "affectedModules": [],
+      "affectedRoutes": [],
+      "affectedApis": [],
+      "affectedFiles": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "d97d196649bc4292",
+      "priority": "P0",
+      "repairScope": "P4_FRAMEWORK",
+      "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+      "blocking": true
+    }
+  ],
+  "repairGroups": [
+    {
+      "repairGroupId": "P5-RG-001",
+      "repairScope": "P4_FRAMEWORK",
+      "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+      "findingIds": [
+        "P5-BLUEPRINT-CONTRACT-D97D1966"
+      ],
+      "affectedAreas": {
+        "files": [],
+        "routes": [],
+        "apis": [],
+        "roles": [],
+        "modules": []
+      },
+      "priority": "P0"
+    }
+  ],
+  "upstreamEscalations": [
+    {
+      "findingId": "P5-BLUEPRINT-CONTRACT-D97D1966",
+      "checkId": "P5-BLUEPRINT-CONTRACT",
+      "category": "REQUIREMENT_TRACEABILITY",
+      "severity": "BLOCKER",
+      "title": "P5 check crashed",
+      "description": "Check P5-BLUEPRINT-CONTRACT raised an unexpected exception.",
+      "expected": "",
+      "actual": "",
+      "evidence": [
+        {
+          "type": "VALIDATOR",
+          "source": "P5-BLUEPRINT-CONTRACT",
+          "actual": "AttributeError(\"'str' object has no attribute 'get'\",)"
+        }
+      ],
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "repairScopeClassification": "",
+      "affectedRoles": [],
+      "affectedModules": [],
+      "affectedRoutes": [],
+      "affectedApis": [],
+      "affectedFiles": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "OPEN",
+      "fingerprint": "d97d196649bc4292",
+      "priority": "P0",
+      "repairScope": "P4_FRAMEWORK",
+      "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+      "blocking": true
+    }
+  ],
+  "environmentBlockers": []
+}

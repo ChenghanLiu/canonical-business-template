@@ -1,0 +1,68 @@
+{
+  "status": "ENVIRONMENT_FAILURE",
+  "freshV2BlueprintSemanticMeaningReused": "YES",
+  "customerRematerializedThroughCanonicalP4": "YES",
+  "manualCustomerNavigationPatch": "NO",
+  "frameworkChangesDuringContinuation": 0,
+  "p4Status": "FAIL",
+  "p4Findings": [
+    {
+      "code": "P4_RUNTIME_DATABASE_UNAVAILABLE",
+      "severity": "BLOCKING",
+      "message": "P4_RUNTIME_DATABASE_UNAVAILABLE: Docker daemon unavailable: Cannot connect to the Docker daemon at unix:///Users/liuchenghan/.docker/run/docker.sock. Is the docker daemon running?"
+    },
+    {
+      "code": "P4_RUNTIME_DEPENDENCY_SKIPPED",
+      "severity": "BLOCKING",
+      "message": "Skipped because a dependency failed."
+    }
+  ],
+  "p5RoleNavigationCollapseFindingAfterFix": "NO",
+  "continuationP5Status": "PASS",
+  "continuationP5FindingCount": 0,
+  "continuationP6Status": "BLOCKED",
+  "continuationP6Findings": [
+    {
+      "title": "Frontend runtime unavailable",
+      "severity": "BLOCKER",
+      "repairScope": "ENVIRONMENT",
+      "actual": "{'ok': False, 'status': 0, 'url': 'http://localhost:8094/?p6CacheBust=1788043495', 'error': '<urlopen error [Errno 61] Connection refused>'}"
+    },
+    {
+      "title": "Browser evidence unavailable",
+      "severity": "BLOCKER",
+      "repairScope": "ENVIRONMENT",
+      "actual": "0 pages"
+    }
+  ],
+  "continuationP7Rounds": 0,
+  "continuationP8Status": "NOT_RUN",
+  "verifiedDeliveryArchiveCreated": "NO",
+  "newP4SemanticGapFamiliesAfterNavigationFix": 0,
+  "boundedCustomerDefectFamilies": 0,
+  "validatorRuntimeDefectFamilies": 0,
+  "frameworkCrashFamilies": 0,
+  "domainSpecificFixesRequired": 0,
+  "deterministicP4Viability": "CONTINUE",
+  "patchHellThresholdReached": "NO",
+  "recommendedNextAction": "CONTINUE_CANONICAL_V2_THIRD_DOMAIN_VALIDATION_AFTER_ENVIRONMENT_RECOVERY",
+  "businessChecks": {
+    "Role-Based Navigation": "PASS_P5",
+    "Course Catalog": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Training Sessions": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Enrollment": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Supervisor Approval": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Time Conflict": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Capacity": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Attendance": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Assessment": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Completion Conditions": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Certificate Issuance": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Certificate Expiration": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Certificate Renewal": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Notifications": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Announcements": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Chinese UI": "STATIC_BUILD_PASS_RUNTIME_ENVIRONMENT_BLOCKED",
+    "Responsive UI": "NOT_ASSESSED_RUNTIME_ENVIRONMENT_BLOCKED"
+  }
+}

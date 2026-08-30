@@ -1,0 +1,245 @@
+[
+  {
+    "findingId": "P6-BLUEPRINT-CONTEXT-PLAN-48A97524",
+    "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+    "category": "REQUIREMENT_TRACEABILITY",
+    "severity": "BLOCKER",
+    "title": "Invalid required context evidence shape",
+    "description": "P6 validates browser evidence shape before consuming collector failures and fails closed instead of crashing.",
+    "expected": "collectorFailures entries contain scalar role and route, or a route object with path/role.",
+    "actual": {
+      "route": {
+        "role": "OWNER",
+        "path": "/resources",
+        "kind": "owner-business",
+        "account": {}
+      },
+      "status": "MISSING_ROLE_ACCOUNT",
+      "notes": "enabled demo account is required for role OWNER",
+      "timeoutStage": null
+    },
+    "evidence": [
+      {
+        "type": "BROWSER",
+        "source": "browser-evidence.collectorFailures",
+        "actual": {
+          "route": {
+            "role": "OWNER",
+            "path": "/resources",
+            "kind": "owner-business",
+            "account": {}
+          },
+          "status": "MISSING_ROLE_ACCOUNT",
+          "notes": "enabled demo account is required for role OWNER",
+          "timeoutStage": null
+        }
+      }
+    ],
+    "blocking": true,
+    "repairScope": "P4_FRAMEWORK",
+    "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/resources"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "OWNER"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "48a97524017385d4",
+    "priority": "P0",
+    "checkVersion": "1.2",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "INVALID_REQUIRED_CONTEXT_EVIDENCE",
+    "repairGroupKey": "P6|INVALID_REQUIRED_CONTEXT_EVIDENCE",
+    "contexts": []
+  },
+  {
+    "findingId": "P6-BLUEPRINT-CONTEXT-PLAN-7B0CF382",
+    "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+    "category": "REQUIREMENT_TRACEABILITY",
+    "severity": "BLOCKER",
+    "title": "Invalid required context evidence shape",
+    "description": "P6 validates browser evidence shape before consuming collector failures and fails closed instead of crashing.",
+    "expected": "collectorFailures entries contain scalar role and route, or a route object with path/role.",
+    "actual": {
+      "route": {
+        "role": "VET",
+        "path": "/tasks",
+        "kind": "vet-work",
+        "account": {}
+      },
+      "status": "MISSING_ROLE_ACCOUNT",
+      "notes": "enabled demo account is required for role VET",
+      "timeoutStage": null
+    },
+    "evidence": [
+      {
+        "type": "BROWSER",
+        "source": "browser-evidence.collectorFailures",
+        "actual": {
+          "route": {
+            "role": "VET",
+            "path": "/tasks",
+            "kind": "vet-work",
+            "account": {}
+          },
+          "status": "MISSING_ROLE_ACCOUNT",
+          "notes": "enabled demo account is required for role VET",
+          "timeoutStage": null
+        }
+      }
+    ],
+    "blocking": true,
+    "repairScope": "P4_FRAMEWORK",
+    "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/tasks"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "VET"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "7b0cf382031566f0",
+    "priority": "P0",
+    "checkVersion": "1.2",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "INVALID_REQUIRED_CONTEXT_EVIDENCE",
+    "repairGroupKey": "P6|INVALID_REQUIRED_CONTEXT_EVIDENCE",
+    "contexts": []
+  },
+  {
+    "findingId": "P6-BLUEPRINT-CONTEXT-PLAN-B0BC1F0A",
+    "checkId": "P6-BLUEPRINT-CONTEXT-PLAN",
+    "category": "REQUIREMENT_TRACEABILITY",
+    "severity": "BLOCKER",
+    "title": "Invalid required context evidence shape",
+    "description": "P6 validates browser evidence shape before consuming collector failures and fails closed instead of crashing.",
+    "expected": "collectorFailures entries contain scalar role and route, or a route object with path/role.",
+    "actual": {
+      "route": {
+        "role": "ADMIN",
+        "path": "/admin",
+        "kind": "chart",
+        "account": {}
+      },
+      "status": "MISSING_ROLE_ACCOUNT",
+      "notes": "enabled demo account is required for role ADMIN",
+      "timeoutStage": null
+    },
+    "evidence": [
+      {
+        "type": "BROWSER",
+        "source": "browser-evidence.collectorFailures",
+        "actual": {
+          "route": {
+            "role": "ADMIN",
+            "path": "/admin",
+            "kind": "chart",
+            "account": {}
+          },
+          "status": "MISSING_ROLE_ACCOUNT",
+          "notes": "enabled demo account is required for role ADMIN",
+          "timeoutStage": null
+        }
+      }
+    ],
+    "blocking": true,
+    "repairScope": "P4_FRAMEWORK",
+    "suggestedRepairClass": "FRAMEWORK_HARDENING_REQUIRED",
+    "sourceRequirementRefs": [],
+    "sourceP2Refs": [],
+    "sourceP3Refs": [],
+    "sourceP4Refs": [],
+    "sourceP5Refs": [],
+    "capabilityId": "",
+    "workflowId": "",
+    "roleId": "",
+    "blueprintRef": "",
+    "requirementLevel": "",
+    "affectedFiles": [],
+    "affectedRoutes": [
+      "/admin"
+    ],
+    "affectedApis": [],
+    "affectedRoles": [
+      "ADMIN"
+    ],
+    "affectedModules": [],
+    "detectedBy": "DETERMINISTIC",
+    "confidence": "HIGH",
+    "status": "OPEN",
+    "fingerprint": "b0bc1f0ab047b5cd",
+    "priority": "P0",
+    "checkVersion": "1.2",
+    "role": "",
+    "route": "",
+    "finalRoute": "",
+    "viewport": {},
+    "logicalElement": "",
+    "selector": "",
+    "componentHint": "",
+    "sourceHint": "",
+    "sourceHintConfidence": "",
+    "expectedStructured": {},
+    "actualStructured": {},
+    "failureSemantics": "",
+    "evidenceRefs": [],
+    "rootCauseKey": "INVALID_REQUIRED_CONTEXT_EVIDENCE",
+    "repairGroupKey": "P6|INVALID_REQUIRED_CONTEXT_EVIDENCE",
+    "contexts": []
+  }
+]

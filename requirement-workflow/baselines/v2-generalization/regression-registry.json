@@ -1,0 +1,73 @@
+{
+  "baselineId": "canonical-workflow-v2-generalization-baseline",
+  "createdAt": "2026-08-30T02:01:51Z",
+  "canonicalBenchmarkWorkspace": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks",
+  "benchmarks": [
+    {
+      "id": "PET_CLINIC_GOLDEN_LINEAGE",
+      "domain": "pet clinic",
+      "classification": "historical/golden lineage evidence",
+      "rawRequirementsPath": "requirement-workflow/runs/pet-clinic-materialization-v1-raw-requirements.md",
+      "authoritativeCustomerPath": "/Users/liuchenghan/Desktop/pet-clinic-canonical-materialization-v1",
+      "authoritativeResultReport": "requirement-workflow/runs/pet-clinic-final-p7-v1.14-acceptance/FINAL_FROZEN_PET_CLINIC_E2E_ACCEPTANCE_REPORT.md",
+      "expectedStageOutcome": "legacy/golden compatibility preserved; not cold-start proof",
+      "keyRegressionDimensions": [
+        "P7 exact-DOM/accessibility",
+        "historical repair transaction behavior",
+        "legacy compatibility"
+      ],
+      "expensive": true,
+      "recommendedRerunTriggers": [
+        "P7 strategy/repair transaction change",
+        "accessibility repair contract change",
+        "legacy compatibility audit"
+      ]
+    },
+    {
+      "id": "EQUIPMENT_RENTAL_CROSS_DOMAIN_LINEAGE",
+      "domain": "equipment rental / ski resort rental",
+      "classification": "cross-domain architectural evolution evidence",
+      "rawRequirementsPath": "requirement-workflow/runs/cn-equipment-rental-generalization-v1-raw-requirements.md",
+      "authoritativeCustomerPath": "selective retained benchmark/customer fixtures under /Users/liuchenghan/Desktop",
+      "authoritativeResultReport": "CANONICAL_WORKFLOW_V2_STAGE4_FULL_E2E_ACCEPTANCE_REPORT.md",
+      "expectedStageOutcome": "Stage 4 lineage demonstrates Blueprint->P4/P5/P6/P8 cross-domain behavior",
+      "keyRegressionDimensions": [
+        "P4 workflow/materialization",
+        "P5/P6 Blueprint validation",
+        "responsive/localization",
+        "P8 delivery boundary"
+      ],
+      "expensive": true,
+      "recommendedRerunTriggers": [
+        "P4 materialization semantic change",
+        "P5/P6 acceptance semantic change",
+        "P8 delivery boundary change"
+      ]
+    },
+    {
+      "id": "CORPORATE_TRAINING_CERTIFICATION_COLD_START",
+      "domain": "corporate training and certification",
+      "classification": "third-domain cold-start generalization proof",
+      "rawRequirementsPath": "requirement-workflow/runs/third-domain-corporate-training-certification-cold-start-v2/raw-requirements.md if retained; otherwise see run report embedded requirement reference",
+      "authoritativeCustomerPath": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v2/customer-role-nav-rematerialized",
+      "authoritativeResultReport": "requirement-workflow/runs/third-domain-corporate-training-certification-v2-role-nav-continuation/THIRD_DOMAIN_V2_POST_ENVIRONMENT_RECOVERY_VALIDATION_REPORT.md",
+      "expectedStageOutcome": "P5 PASS, P6 PASS, P7 rounds 0, P8 PASS, verified archive",
+      "keyRegressionDimensions": [
+        "cold-start role semantics",
+        "role-scoped navigation",
+        "Blueprint-aware P5/P6",
+        "P8 portable delivery",
+        "deterministic P4 viability"
+      ],
+      "expensive": true,
+      "recommendedRerunTriggers": [
+        "Semantic Blueprint semantic contract change",
+        "Adapter contract change",
+        "P4 materialization semantic change",
+        "P5/P6 validation contract change",
+        "P8 delivery boundary change",
+        "explicit baseline promotion"
+      ]
+    }
+  ]
+}

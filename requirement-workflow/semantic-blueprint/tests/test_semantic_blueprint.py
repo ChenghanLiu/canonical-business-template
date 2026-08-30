@@ -139,6 +139,8 @@ Primary language: fr-FR.
         role_names = {role["name"] for role in blueprint["roles"]}
         self.assertIn("Intake Specialist", role_names)
         self.assertIn("Quality Reviewer", role_names)
+        capability_sets = {role["name"]: set(role["capabilities"]) for role in blueprint["roles"]}
+        self.assertNotEqual(capability_sets["Intake Specialist"], capability_sets["Quality Reviewer"])
 
     def test_06_workflow_states_transitions_actors_represented(self):
         text = """# Approval Console
@@ -323,6 +325,97 @@ Primary language: zh-CN.
             for field in entity["fields"]:
                 self.assertFalse(field["name"][0].isdigit())
                 field["name"].encode("ascii")
+
+    def test_18_generic_distinct_roles_fixture(self):
+        blueprint, validation, _ = self.run_text("""# Generic Workflow Desk
+
+## Alpha Handler
+- create intake
+- update intake
+
+## Beta Reviewer
+- view intake
+- approve intake
+
+## Gamma Observer
+- view audit summary
+""")
+        self.assertEqual("PASS", validation["status"])
+        names = {role["name"] for role in blueprint["roles"]}
+        self.assertEqual({"Alpha Handler", "Beta Reviewer", "Gamma Observer"}, names)
+        self.assertEqual(3, len({tuple(role["capabilities"]) for role in blueprint["roles"]}))
+
+    def test_19_generic_shared_capabilities_allowed_with_evidence(self):
+        blueprint = {
+            "blueprintVersion": "1",
+            "product": {"name": "Shared Desk", "description": "Shared work", "primaryLanguage": "en-US", "productMode": "DEMO", "demoPolicy": "demo"},
+            "roles": [
+                {"roleId": "ROLE-A", "name": "Alpha Handler", "description": "actor", "capabilities": ["CAP-1"], "authExpectation": {"loginRequired": True}, "sourceRefs": {"sourceSections": ["SEC-A"]}, "capabilityAssignmentEvidence": [{"roleId": "ROLE-A", "sourceSections": ["SEC-1"]}]},
+                {"roleId": "ROLE-B", "name": "Beta Handler", "description": "actor", "capabilities": ["CAP-1"], "authExpectation": {"loginRequired": True}, "sourceRefs": {"sourceSections": ["SEC-B"]}, "capabilityAssignmentEvidence": [{"roleId": "ROLE-B", "sourceSections": ["SEC-1"]}]},
+            ],
+            "capabilities": [{"capabilityId": "CAP-1", "name": "Shared queue", "type": "CRUD", "description": "shared", "required": True, "roles": ["ROLE-A", "ROLE-B"], "entities": ["ENT-1"], "actions": ["view queue"], "workflows": [], "pages": ["PAGE-1"], "filters": [], "navigation": ["NAV-1"], "validationExpectations": [], "templateHints": {"templateFamilyIds": ["DATA_TABLE"]}, "sourceRefs": {"sourceSections": ["SEC-1"]}, "includedAtomicDetails": [{"detailId": "D1"}], "roleAssignmentEvidence": [{"roleId": "ROLE-A"}, {"roleId": "ROLE-B"}]}],
+            "entities": [{"entityId": "ENT-1", "name": "Queue", "fields": [], "relationships": [], "lifecycle": {}, "sourceRefs": {"sourceSections": ["SEC-1"]}}],
+            "workflows": [],
+            "navigation": [{"roleId": "ROLE-A", "entries": [{"navId": "NAV-1", "targetPage": "PAGE-1", "routeExpectation": "/queue"}]}],
+            "ui": {}, "demoData": {}, "crossCutting": {"productLanguage": "en-US"}, "traceability": {"majorSourceSections": [{"sectionId": "SEC-1"}], "atomicDetailRefs": [{"detailId": "D1", "parentConstructId": "CAP-1", "sourceSectionId": "SEC-1"}]},
+        }
+        result = validate_blueprint(blueprint, build_catalog(root=ROOT))
+        self.assertEqual("PASS", result["status"])
+
+    def test_20_generic_role_capability_collapse_fixture(self):
+        blueprint, _, _ = self.run_text("""# Role Collapse Source
+
+## Alpha Handler
+- create item
+
+## Beta Reviewer
+- approve item
+
+## Gamma Observer
+- view report
+""")
+        all_caps = [cap["capabilityId"] for cap in blueprint["capabilities"]]
+        for role in blueprint["roles"]:
+            role["capabilities"] = all_caps[:]
+            role.pop("capabilityAssignmentEvidence", None)
+        for cap in blueprint["capabilities"]:
+            cap["roles"] = [role["roleId"] for role in blueprint["roles"]]
+            cap.pop("roleAssignmentEvidence", None)
+        result = validate_blueprint(blueprint, build_catalog(root=ROOT))
+        self.assertEqual("FAIL", result["status"])
+        self.assertIn("ROLE_CAPABILITY_COLLAPSE", {item["code"] for item in result["findings"]})
+
+    def test_21_generic_false_actor_fragments_are_not_roles(self):
+        blueprint, validation, _ = self.run_text("""# Assignment Desk
+
+## Requester
+- submit request
+
+## Reviewer
+- approve request
+
+## Request Fields
+- Owner
+- Assignee
+- Created By
+- Approver Name
+- Contact Person
+""")
+        self.assertEqual("PASS", validation["status"])
+        role_names = {role["name"] for role in blueprint["roles"]}
+        self.assertEqual({"Requester", "Reviewer"}, role_names)
+
+    def test_22_generic_open_world_role_names_fixture(self):
+        blueprint, validation, _ = self.run_text("""# Unusual Actor Desk
+
+## Nebula Curator
+- create sample
+
+## Quartz Arbiter
+- review sample
+""")
+        self.assertEqual("PASS", validation["status"])
+        self.assertEqual({"Nebula Curator", "Quartz Arbiter"}, {role["name"] for role in blueprint["roles"]})
 
 
 if __name__ == "__main__":

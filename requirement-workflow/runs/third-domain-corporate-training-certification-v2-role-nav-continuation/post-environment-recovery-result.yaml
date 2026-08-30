@@ -1,0 +1,163 @@
+{
+  "mode": "AFTER_ENVIRONMENT_RECOVERY",
+  "customerImmutability": {
+    "p5AcceptedCustomerIdentity": {
+      "path": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v2/customer-role-nav-rematerialized",
+      "identity": {
+        "name": "企业培训与认证管理系统",
+        "shortName": "企业培训与认证管理系统",
+        "positioning": "企业培训与认证管理系统",
+        "taglineDirection": "Blueprint-driven operational product."
+      }
+    },
+    "currentCustomerIdentity": {
+      "path": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v2/customer-role-nav-rematerialized",
+      "sourceHashExcludingGeneratedDeps": "fb76163b6462a3a6aafa56cd7e58418517db13d5d45d2dd7fdc85c29cdd78301"
+    },
+    "customerChangedSinceP5Pass": "NO",
+    "evidence": "No non-generated customer files newer than P5 PASS artifact; P8 sourceMutationCount=0."
+  },
+  "environmentRecovery": {
+    "dockerDaemon": "AVAILABLE",
+    "backend": "PASS",
+    "frontend": "PASS",
+    "runtime": "PASS",
+    "actions": [
+      "Started Docker Desktop normally",
+      "Recreated compose stack from rematerialized customer path",
+      "Reset stale compose-managed MySQL/uploads volumes after Flyway checksum mismatch from older customer path"
+    ]
+  },
+  "reusedEvidence": {
+    "blueprint": "YES",
+    "adapter": "YES",
+    "p4": "YES",
+    "p5": "YES"
+  },
+  "p6": {
+    "status": "PASS",
+    "contextCounters": {
+      "planned": 15,
+      "required": 5,
+      "optional": 8,
+      "successfulRequired": 5,
+      "failedRequired": 0,
+      "browserSamples": 10,
+      "mobileSamples": 5,
+      "desktopSamples": 5
+    },
+    "findings": [],
+    "semanticGapFamilies": [],
+    "runtimeDefects": [],
+    "evidenceShapeValidation": {
+      "findingSchemaValidation": "PASS",
+      "visualValidationResultSchemaValidation": "PASS",
+      "repairHandoffSchemaValidation": "PASS"
+    },
+    "unhandledException": "NO",
+    "rolesChecked": [
+      "ROLE_001_9834F8",
+      "ROLE_003_4D2720",
+      "ROLE_004_F1BFD6",
+      "ROLE_006_4C7226"
+    ]
+  },
+  "p7": {
+    "invoked": "NO",
+    "rounds": 0,
+    "result": "NOT_RUN",
+    "reason": "P6 PASS; no legitimate repair work."
+  },
+  "finalP5": {
+    "status": "PASS",
+    "findings": 0
+  },
+  "finalP6": {
+    "status": "PASS",
+    "findings": 0
+  },
+  "p8": {
+    "version": "2.0",
+    "invoked": "YES",
+    "status": "PASS",
+    "archiveCreated": "YES",
+    "archiveVerified": "YES",
+    "archivePath": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v2/delivery.tar.gz",
+    "deliveryProject": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v2/delivery",
+    "sourceMutationCount": 0,
+    "validations": {
+      "backendTest": "PASS",
+      "backendPackage": "PASS",
+      "frontendInstall": "PASS",
+      "frontendBuild": "PASS",
+      "zhCnBuild": "PASS",
+      "localizationScan": "PASS",
+      "mediaScan": "PASS",
+      "dockerRuntime": "PASS",
+      "customerSmoke": "PASS",
+      "dockerComposeUp": "PASS"
+    }
+  },
+  "businessQuality": {
+    "Course Catalog": "BOUNDED_FUNCTIONAL_SURFACE_VERIFIED_BY_ROUTE_AND_SOURCE_LABELS",
+    "Training Sessions": "BOUNDED_FUNCTIONAL_SURFACE_VERIFIED_BY_ROUTE_AND_SOURCE_LABELS",
+    "Enrollment": "CRUD_WITH_STATUS_ONLY_SOURCE_EVIDENCE",
+    "Supervisor Approval Workflow": "CRUD_WITH_STATUS_ONLY_SOURCE_EVIDENCE",
+    "Time Conflict Constraint": "DISPLAY_ONLY_SOURCE_EVIDENCE",
+    "Capacity Constraint": "DISPLAY_ONLY_OR_PARTIAL_SOURCE_EVIDENCE",
+    "Attendance": "CRUD_WITH_STATUS_ONLY_SOURCE_EVIDENCE",
+    "Assessment": "CRUD_WITH_STATUS_ONLY_SOURCE_EVIDENCE",
+    "Completion Conditions": "STATIC_LABELS_OR_STATUS_ONLY_SOURCE_EVIDENCE",
+    "Certificate Issuance": "DEMO_LOGIC_STATUS_ONLY_SOURCE_EVIDENCE",
+    "Certificate Expiration": "DISPLAY_ONLY_OR_STATUS_ONLY_SOURCE_EVIDENCE",
+    "Certificate Renewal": "CRUD_WITH_STATUS_ONLY_SOURCE_EVIDENCE",
+    "Notifications": "BOUNDED_FUNCTIONAL_SURFACE_VERIFIED_BY_SOURCE_LABELS",
+    "Announcements": "BOUNDED_FUNCTIONAL_SURFACE_VERIFIED_BY_SOURCE_LABELS",
+    "Employee Center": "ROLE_SURFACE_VERIFIED",
+    "Supervisor Department View": "ROLE_SURFACE_VERIFIED",
+    "Training Admin Dashboard": "ROLE_SURFACE_VERIFIED",
+    "Role-Based Navigation": "PASS_RUNTIME_VERIFIED",
+    "Search/Filter": "SOURCE_SURFACE_PRESENT_NOT_DEEP_RUNTIME_EXERCISED",
+    "Chinese UI": "PASS_RUNTIME_REQUIRED_CONTEXTS",
+    "Chinese Demo Data": "PASS_SOURCE_AND_RUNTIME_SAMPLE",
+    "Responsive UI": "PASS_DESKTOP_AND_MOBILE_SAMPLES"
+  },
+  "workflowQuality": {
+    "Enrollment Approval": "CRUD_WITH_STATUS_ONLY",
+    "Attendance → Completion": "CRUD_WITH_STATUS_ONLY",
+    "Assessment → Completion": "CRUD_WITH_STATUS_ONLY",
+    "Certificate Issuance": "CRUD_WITH_STATUS_ONLY",
+    "Certificate Renewal": "CRUD_WITH_STATUS_ONLY"
+  },
+  "constraintQuality": {
+    "Capacity Limit": "PARTIAL",
+    "Time Conflict": "DISPLAY_ONLY",
+    "Department Approval Scope": "PARTIAL",
+    "Certificate Eligibility": "DISPLAY_ONLY",
+    "Certificate Expiration": "DISPLAY_ONLY"
+  },
+  "strategicAssessment": {
+    "newP4SemanticGapFamilies": 0,
+    "deterministicP4Viability": "CONTINUE",
+    "patchHellThreshold": "NO",
+    "agenticReassessmentNeeded": "NO",
+    "evidence": [
+      "Navigation fix held at runtime for four role landings across desktop/mobile.",
+      "P6 PASS with 5/5 required contexts and zero findings.",
+      "P8 PASS with verified delivery archive.",
+      "Source spot check shows rich concepts present mainly as generated CRUD/status/demo-logic surfaces; deeper transactional workflow semantics were not exercised by this continuation, so no new P4 gap family is counted from P6."
+    ]
+  },
+  "frameworkChanges": {
+    "duringContinuation": 0,
+    "hashAfterPostEnvironmentRecovery": "af0063e64e07a3bc4509b109138ee4ab22f6083698ef1c68f665ddd70df4afaa"
+  },
+  "customerManualChanges": {
+    "functionalPatches": 0,
+    "cssPatches": 0,
+    "localizationPatches": 0,
+    "semanticHints": 0
+  },
+  "finalClassification": "FULL_GENERALIZATION_PASS",
+  "recommendedNextAction": "FREEZE_CANONICAL_WORKFLOW_V2_GENERALIZATION_BASELINE"
+}

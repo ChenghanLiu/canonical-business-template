@@ -5,6 +5,7 @@ import AdminLayout from '../layouts/AdminLayout.vue'
 import LoginView from '../views/LoginView.vue'
 import AccessDeniedView from '../views/AccessDeniedView.vue'
 import HomeView from '../views/HomeView.vue'
+import BlueprintPageView from '../views/BlueprintPageView.vue'
 import ResourcesView from '../views/user/ResourcesView.vue'
 import AccountCenterView from '../views/user/AccountCenterView.vue'
 import ResourceDetailView from '../views/user/ResourceDetailView.vue'
@@ -35,6 +36,7 @@ const router = createRouter({
       component: PublicLayout,
       children: [
         { path: '', component: HomeView },
+        { path: 'page-:pageId', component: BlueprintPageView, meta: { auth: true } },
         { path: 'resources', component: ResourcesView, meta: { module: 'catalog' } },
         { path: 'resources/:id', component: ResourceDetailView, meta: { module: 'catalog' } },
         { path: 'account', component: AccountCenterView, meta: { auth: true, capability: 'account.center.view' } },

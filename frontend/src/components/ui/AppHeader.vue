@@ -5,6 +5,7 @@ import { Search, Bell } from '@element-plus/icons-vue'
 import { appMeta } from '../../appMeta'
 import { useAuthStore } from '../../stores/auth'
 import { demoNavGroups } from '../../config/demoContent'
+import { generatedRoleNavigation } from '../../config/generatedRolePolicy'
 import { enabledItems } from '../../config/moduleConfig'
 import { canSurface, defaultRouteFor, workspaceKind } from '../../config/surfacePolicy'
 import MenuTrigger from './MenuTrigger.vue'
@@ -29,7 +30,14 @@ function showOperationsLink() {
   return defaultRouteFor(auth) !== '/admin' && (canSurface(auth, 'operations.workspace.view') || canSurface(auth, 'admin.dashboard.view'))
 }
 function visibleGroups() {
-  return demoNavGroups
+  const roles = auth.user?.roles || []
+  const generatedItems = generatedRoleNavigation
+    .filter((item) => roles.includes(item.runtimeRole) || roles.includes(item.role))
+    .map((item) => ({ label: item.label, path: item.path, description: item.capabilityId || item.targetPage, module: 'BLUEPRINT' }))
+  return [
+    ...demoNavGroups,
+    ...(generatedItems.length ? [{ title: workspaceLabel(), items: generatedItems }] : [])
+  ]
     .map((group) => ({ ...group, items: enabledItems(group.items).filter((item: any) => (!item.permission || auth.can(item.permission)) && canSurface(auth, item.capability)) }))
     .filter((group) => group.items.length)
 }

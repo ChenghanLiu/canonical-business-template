@@ -1,0 +1,87 @@
+{
+  "mode": "CANONICAL_WORKFLOW_V2_P5_ROLE_FIDELITY_CONTRACT_ROBUSTNESS_TRACE",
+  "crash": {
+    "exception": "AttributeError(\"str object has no attribute get\")",
+    "sourceFile": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/validator/validation_agent.py",
+    "function": "blueprint_contract_check",
+    "lineBeforeFix": 1322,
+    "variable": "row",
+    "runtimeValueExample": "CAP-001-5711C4",
+    "runtimeType": "str",
+    "expectedByCrashingCode": "dict with capability key",
+    "caller": "P5-BLUEPRINT-CONTRACT Check.run",
+    "upstreamSourceField": "p4/role-materialization-evidence.yaml roles[].capabilities"
+  },
+  "fieldOrigin": [
+    {
+      "artifact": "business-blueprint.json",
+      "field": "roles[].capabilities",
+      "shape": "list[str]",
+      "example": "CAP-001-5711C4",
+      "roleCount": 4
+    },
+    {
+      "artifact": "role-capability-matrix.json",
+      "field": "roles[].capabilityIds",
+      "shape": "list[str]",
+      "example": "CAP-001-5711C4",
+      "roleCount": 4
+    },
+    {
+      "artifact": "role-capability-matrix.json",
+      "field": "roles[].capabilities",
+      "shape": "list[object] with capability/allowed/scope",
+      "example": {
+        "capability": "CAP-001-5711C4",
+        "allowed": true,
+        "scope": "ALL"
+      },
+      "roleCount": 4
+    },
+    {
+      "artifact": "customer-build-spec.json",
+      "field": "roles[].capabilityIds + roles[].capabilities",
+      "shape": "list[str] + list[object]",
+      "roleCount": 4
+    },
+    {
+      "artifact": "p4/role-materialization-evidence.yaml",
+      "field": "roles[].capabilities",
+      "shape": "list[str]",
+      "example": "CAP-001-5711C4",
+      "roleCount": 4
+    }
+  ],
+  "classification": "LEGITIMATE_UNION_STRING_OR_OBJECT",
+  "contractOwner": "P5_NORMALIZATION with shared Blueprint contract helper",
+  "fix": {
+    "helper": "normalize_materialized_role_capability_ids",
+    "accepts": [
+      "non-empty string capability ids",
+      "objects with capability",
+      "objects with capabilityId",
+      "objects with id"
+    ],
+    "failsClosedOn": [
+      "non-list capability fields",
+      "empty strings",
+      "objects without a capability id",
+      "unsupported entry types"
+    ],
+    "trainingSpecificLogicAdded": 0,
+    "roleSemanticsReopened": false,
+    "fullThirdDomainBenchmarkRerun": false
+  },
+  "boundedRerun": {
+    "outputDir": "/Users/liuchenghan/Desktop/canonical-business-template/requirement-workflow/runs/p5-role-fidelity-contract-robustness-hardening/p5-v2-rerun",
+    "status": "REPAIR_REQUIRED",
+    "findingCount": 1,
+    "roleFidelityFindings": [
+      "ROLE_NAVIGATION_SEPARATION_COLLAPSE"
+    ],
+    "shapeCrashResolved": true,
+    "remainingFindingTitles": [
+      "Materialized role navigation is collapsed"
+    ]
+  }
+}

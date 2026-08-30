@@ -1,0 +1,81 @@
+{
+  "p6Version": "1.1",
+  "validationRunId": "p6-round-0",
+  "projectIdentity": {
+    "path": "/Users/liuchenghan/Desktop/canonical-workflow-benchmarks/corporate-training-certification-cold-start-v1/customer",
+    "identity": {
+      "name": "企业培训与认证管理系统",
+      "shortName": "企业培训与认证管理系统",
+      "positioning": "企业培训与认证管理系统",
+      "taglineDirection": "Blueprint-driven operational product."
+    }
+  },
+  "overallStatus": "BLOCKED",
+  "generatedAt": "2026-08-29T07:22:39Z",
+  "repairRequired": false,
+  "blockingFindingCount": 1,
+  "actionableFindingCount": 0,
+  "repairGroupCount": 0,
+  "findings": [],
+  "repairGroups": [],
+  "upstreamEscalations": [],
+  "environmentBlockers": [
+    {
+      "findingId": "P6-ENVIRONMENT-EB7B54C9",
+      "checkId": "P6-ENVIRONMENT",
+      "category": "RUNTIME",
+      "severity": "BLOCKER",
+      "title": "Browser evidence unavailable",
+      "description": "P6 requires real browser evidence captured from the customer frontend.",
+      "expected": "browser-evidence.json with pages",
+      "actual": "0 pages",
+      "evidence": [
+        {
+          "type": "BROWSER",
+          "source": "browser-evidence",
+          "actual": {}
+        }
+      ],
+      "blocking": true,
+      "repairScope": "ENVIRONMENT",
+      "suggestedRepairClass": "ENVIRONMENT_RECOVERY",
+      "sourceRequirementRefs": [],
+      "sourceP2Refs": [],
+      "sourceP3Refs": [],
+      "sourceP4Refs": [],
+      "sourceP5Refs": [],
+      "capabilityId": "",
+      "workflowId": "",
+      "roleId": "",
+      "blueprintRef": "",
+      "requirementLevel": "",
+      "affectedFiles": [],
+      "affectedRoutes": [],
+      "affectedApis": [],
+      "affectedRoles": [],
+      "affectedModules": [],
+      "detectedBy": "DETERMINISTIC",
+      "confidence": "HIGH",
+      "status": "BLOCKED_BY_ENVIRONMENT",
+      "fingerprint": "eb7b54c93103616f",
+      "priority": "P0",
+      "checkVersion": "1.1",
+      "role": "",
+      "route": "",
+      "finalRoute": "",
+      "viewport": {},
+      "logicalElement": "",
+      "selector": "",
+      "componentHint": "",
+      "sourceHint": "",
+      "sourceHintConfidence": "",
+      "expectedStructured": {},
+      "actualStructured": {},
+      "failureSemantics": "",
+      "evidenceRefs": [],
+      "rootCauseKey": "",
+      "repairGroupKey": "",
+      "contexts": []
+    }
+  ]
+}

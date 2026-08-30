@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETE",
+  "hardeningType": "BOUNDED_P4_ROLE_SCOPED_NAVIGATION_MATERIALIZATION",
+  "roleNavigationFirstDivergence": "P4_ROLE_MATERIALIZATION_BUILD_ROLE_MATERIALIZATION_EVIDENCE_LANDING_TYPE_PRECEDENCE",
+  "primaryRootCause": "P4_ROLE_CAPABILITY_TO_NAVIGATION_MAPPING_GAP",
+  "trainingSpecificNavigationRulesAdded": 0,
+  "benchmarkRoleNamesHardCoded": "NO",
+  "roleNameVocabularyUsedForPermissionDecisions": "NO",
+  "navigationVisibilityDerivedFromRoleCapabilitySemantics": "YES",
+  "broadRoleSupportedBySourceCapabilityEvidence": "YES",
+  "sharedNavigationSupported": "YES",
+  "p5RoleNavigationFidelitySemanticsWeakened": "NO",
+  "semanticBlueprintRoleSemanticsChanged": "NO",
+  "adapterV2SemanticsChanged": "NO",
+  "p6SemanticsChanged": "NO",
+  "p7V116Modified": "NO",
+  "p8V20Modified": "NO",
+  "manualCustomerFunctionalPatches": 0,
+  "genericFixtures": {
+    "distinctNavigation": "PASS",
+    "broadRoleNavigation": "PASS",
+    "sharedNavigation": "PASS",
+    "collapsedNavigationDetection": "PASS",
+    "openWorldRoleNamesNavigation": "PASS",
+    "nonEnglishRoleNavigation": "PASS"
+  },
+  "tests": {
+    "pyCompile": "PASS",
+    "executorFullSuiteBeforeExactRoutePatch": "164 PASS",
+    "executorFocusedRoleNavigationAfterExactRoutePatch": "7 PASS",
+    "templateFrontendBuild": "PASS",
+    "p5Tests": "23 PASS",
+    "semanticBlueprintRoleTests": "22 PASS",
+    "p6CompatibilityTests": "44 PASS",
+    "orchestratorCompatibility": "14 PASS",
+    "artifactSchemaTests": "14 PASS",
+    "historicalPetRoleLandingSafety": "PASS"
+  },
+  "changedFiles": [
+    "requirement-workflow/executor/conversion_executor.py",
+    "requirement-workflow/executor/tests/test_conversion_executor.py",
+    "frontend/src/config/generatedRolePolicy.ts",
+    "frontend/src/components/ui/AppHeader.vue",
+    "frontend/src/router/index.ts",
+    "frontend/src/views/BlueprintPageView.vue"
+  ]
+}
