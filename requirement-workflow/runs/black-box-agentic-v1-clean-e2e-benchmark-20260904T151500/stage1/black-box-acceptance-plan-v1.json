@@ -1,0 +1,747 @@
+{
+  "schemaVersion": 1,
+  "acceptancePlanVersion": "black-box-acceptance-plan-v1",
+  "principle": "OBSERVABLE_BEHAVIOR",
+  "source": {
+    "inputPath": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+    "requirementsHash": "942c3bde22f3c82a365e417369bf472923c4134b883ae4142df6ca0efd66678e"
+  },
+  "sourceRequirements": [
+    {
+      "requirementId": "REQ-001",
+      "text": "The application must provide a validated demo for a custom print shop to manage customer print orders from draft submission through proof approval, production, and completion.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Business Purpose",
+        "lineStart": 3,
+        "lineEnd": 3,
+        "textHash": "95106531e27ded2f"
+      }
+    },
+    {
+      "requirementId": "REQ-002",
+      "text": "Customer can register, login, and view only the customer's own print orders.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Actors And Access",
+        "lineStart": 7,
+        "lineEnd": 7,
+        "textHash": "52d77b06bc243029"
+      }
+    },
+    {
+      "requirementId": "REQ-003",
+      "text": "Designer can login, view submitted print orders, and upload a proof image or proof document for an assigned order.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Actors And Access",
+        "lineStart": 8,
+        "lineEnd": 8,
+        "textHash": "32e18aecaec66523"
+      }
+    },
+    {
+      "requirementId": "REQ-004",
+      "text": "Production Manager can login, view all orders, and move approved orders through production to completion.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Actors And Access",
+        "lineStart": 9,
+        "lineEnd": 9,
+        "textHash": "c1674e286f8243aa"
+      }
+    },
+    {
+      "requirementId": "REQ-005",
+      "text": "Unauthorized Customer cannot view or approve another customer's print order.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Actors And Access",
+        "lineStart": 10,
+        "lineEnd": 10,
+        "textHash": "de3043df21a81994"
+      }
+    },
+    {
+      "requirementId": "REQ-006",
+      "text": "Customer can create a draft print order with title, product type, quantity, due date, artwork notes, and contact details.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Order Workflow",
+        "lineStart": 14,
+        "lineEnd": 14,
+        "textHash": "e63b732e7ff1e1af"
+      }
+    },
+    {
+      "requirementId": "REQ-007",
+      "text": "Customer can submit a draft order and the persisted order status must become SUBMITTED.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Order Workflow",
+        "lineStart": 15,
+        "lineEnd": 15,
+        "textHash": "65d724c6cb322d0c"
+      }
+    },
+    {
+      "requirementId": "REQ-008",
+      "text": "Designer can assign the submitted order to the designer and publish a proof, changing the persisted status to PROOF_READY.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Order Workflow",
+        "lineStart": 16,
+        "lineEnd": 16,
+        "textHash": "da80258cdd546a0c"
+      }
+    },
+    {
+      "requirementId": "REQ-009",
+      "text": "Customer can approve the proof for the customer's own order, changing the persisted status to APPROVED.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Order Workflow",
+        "lineStart": 17,
+        "lineEnd": 17,
+        "textHash": "22ae3073d22806c8"
+      }
+    },
+    {
+      "requirementId": "REQ-010",
+      "text": "Customer can reject the proof with required feedback, changing the persisted status to CHANGES_REQUESTED so the designer can publish a revised proof.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Order Workflow",
+        "lineStart": 18,
+        "lineEnd": 18,
+        "textHash": "74cbe6d438c2a932"
+      }
+    },
+    {
+      "requirementId": "REQ-011",
+      "text": "Production Manager can start production only for an APPROVED order, changing the persisted status to IN_PRODUCTION.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Order Workflow",
+        "lineStart": 19,
+        "lineEnd": 19,
+        "textHash": "749476bf7abd4c21"
+      }
+    },
+    {
+      "requirementId": "REQ-012",
+      "text": "Production Manager can complete an IN_PRODUCTION order, changing the persisted status to COMPLETED.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Order Workflow",
+        "lineStart": 20,
+        "lineEnd": 20,
+        "textHash": "9459ecad0441fe3e"
+      }
+    },
+    {
+      "requirementId": "REQ-013",
+      "text": "The system must reject invalid workflow transitions and preserve the prior persisted status.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Order Workflow",
+        "lineStart": 21,
+        "lineEnd": 21,
+        "textHash": "be077427582c5a18"
+      }
+    },
+    {
+      "requirementId": "REQ-014",
+      "text": "The application must persist users, print orders, proof metadata, proof decisions, status history, and timestamps in a relational database across service restarts.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Data And API",
+        "lineStart": 25,
+        "lineEnd": 25,
+        "textHash": "d96e994e24ec0a94"
+      }
+    },
+    {
+      "requirementId": "REQ-015",
+      "text": "The backend must expose authenticated APIs needed by the frontend for login, order creation, order listing, order detail, proof publication, proof approval or rejection, and production status transitions.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Data And API",
+        "lineStart": 26,
+        "lineEnd": 26,
+        "textHash": "76e9ac572fe46338"
+      }
+    },
+    {
+      "requirementId": "REQ-016",
+      "text": "The frontend must provide role-appropriate navigation, searchable order lists, order detail with visible status history, order creation, proof review, and production queue interactions.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "User Interface",
+        "lineStart": 30,
+        "lineEnd": 30,
+        "textHash": "6993f2288de4db53"
+      }
+    },
+    {
+      "requirementId": "REQ-017",
+      "text": "The frontend must show clear validation and authorization errors without silently changing order state.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "User Interface",
+        "lineStart": 31,
+        "lineEnd": 31,
+        "textHash": "15bddd04497ff10e"
+      }
+    },
+    {
+      "requirementId": "REQ-018",
+      "text": "The UI must be responsive at desktop, tablet, and mobile widths, with no horizontal overflow and with primary workflow actions visible and usable.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "User Interface",
+        "lineStart": 32,
+        "lineEnd": 32,
+        "textHash": "c7e66814af955a02"
+      }
+    },
+    {
+      "requirementId": "REQ-019",
+      "text": "The visual design should suit a modern print-production workspace, distinguish workflow statuses clearly, and avoid a generic one-page CRUD layout.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "User Interface",
+        "lineStart": 33,
+        "lineEnd": 33,
+        "textHash": "c8fe8f22ea00865d"
+      }
+    },
+    {
+      "requirementId": "REQ-020",
+      "text": "The delivered demo must include documented synthetic accounts for Customer, Designer, and Production Manager and must not contain real credentials.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Demo Runtime",
+        "lineStart": 37,
+        "lineEnd": 37,
+        "textHash": "0779978f41ef3574"
+      }
+    },
+    {
+      "requirementId": "REQ-021",
+      "text": "The full-stack demo must run with Docker Compose, initialize its own database state, expose reachable backend and frontend services, and include concise startup and shutdown instructions.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500/requirements/custom-print-production-requirements.md",
+        "section": "Demo Runtime",
+        "lineStart": 38,
+        "lineEnd": 38,
+        "textHash": "5ff96947fa044a11"
+      }
+    }
+  ],
+  "acceptanceObligations": [
+    {
+      "obligationId": "ACC-001",
+      "sourceRequirementIds": [
+        "REQ-001"
+      ],
+      "title": "The application must provide a validated demo for a custom print shop to manage customer p...",
+      "actor": "the application",
+      "preconditions": [],
+      "action": "The application must provide a validated demo for a custom print shop to manage customer print orders from draft submission through proof approval, production, and completion.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-002",
+      "sourceRequirementIds": [
+        "REQ-002"
+      ],
+      "title": "Customer can register, login, and view only the customer's own print orders.",
+      "actor": "customer",
+      "preconditions": [],
+      "action": "Customer can register, login, and view only the customer's own print orders.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "AUTHORIZATION"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-003",
+      "sourceRequirementIds": [
+        "REQ-003"
+      ],
+      "title": "Designer can login, view submitted print orders, and upload a proof image or proof documen...",
+      "actor": "designer",
+      "preconditions": [
+        "related business item is submitted"
+      ],
+      "action": "Designer can login, view submitted print orders, and upload a proof image or proof document for an assigned order.",
+      "expectedResult": "The user-facing experience presents the required UI behavior with acceptable visual quality.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "AUTHORIZATION",
+        "VISUAL"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-004",
+      "sourceRequirementIds": [
+        "REQ-004"
+      ],
+      "title": "Production Manager can login, view all orders, and move approved orders through production...",
+      "actor": "production manager",
+      "preconditions": [
+        "related business item is approved"
+      ],
+      "action": "Production Manager can login, view all orders, and move approved orders through production to completion.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "AUTHORIZATION"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-005",
+      "sourceRequirementIds": [
+        "REQ-005"
+      ],
+      "title": "Unauthorized Customer cannot view or approve another customer's print order.",
+      "actor": "unauthorized customer cannot view or",
+      "preconditions": [
+        "actor lacks permission for the action"
+      ],
+      "action": "Unauthorized Customer cannot view or approve another customer's print order.",
+      "expectedResult": "The prohibited or invalid business action is rejected and affected business state remains valid.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "AUTHORIZATION",
+        "NEGATIVE_BEHAVIOR"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": true,
+      "negativeCaseType": "UNAUTHORIZED_ACTION",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-006",
+      "sourceRequirementIds": [
+        "REQ-006"
+      ],
+      "title": "Customer can create a draft print order with title, product type, quantity, due date, artw...",
+      "actor": "customer can",
+      "preconditions": [],
+      "action": "Customer can create a draft print order with title, product type, quantity, due date, artwork notes, and contact details.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "AUTHORIZATION"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-007",
+      "sourceRequirementIds": [
+        "REQ-007"
+      ],
+      "title": "Customer can submit a draft order and the persisted order status must become SUBMITTED.",
+      "actor": "customer can",
+      "preconditions": [
+        "related business item is submitted"
+      ],
+      "action": "Customer can submit a draft order and the persisted order status must become SUBMITTED.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "AUTHORIZATION"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-008",
+      "sourceRequirementIds": [
+        "REQ-008"
+      ],
+      "title": "Designer can assign the submitted order to the designer and publish a proof, changing the ...",
+      "actor": "designer",
+      "preconditions": [
+        "related business item is submitted"
+      ],
+      "action": "Designer can assign the submitted order to the designer and publish a proof, changing the persisted status to PROOF_READY.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "AUTHORIZATION"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-009",
+      "sourceRequirementIds": [
+        "REQ-009"
+      ],
+      "title": "Customer can approve the proof for the customer's own order, changing the persisted status...",
+      "actor": "customer can",
+      "preconditions": [
+        "related business item is approved"
+      ],
+      "action": "Customer can approve the proof for the customer's own order, changing the persisted status to APPROVED.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "AUTHORIZATION"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-010",
+      "sourceRequirementIds": [
+        "REQ-010"
+      ],
+      "title": "Customer can reject the proof with required feedback, changing the persisted status to CHA...",
+      "actor": "customer",
+      "preconditions": [],
+      "action": "Customer can reject the proof with required feedback, changing the persisted status to CHANGES_REQUESTED so the designer can publish a revised proof.",
+      "expectedResult": "The prohibited or invalid business action is rejected and affected business state remains valid.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "AUTHORIZATION",
+        "VISUAL",
+        "NEGATIVE_BEHAVIOR"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": true,
+      "negativeCaseType": "NEGATIVE_BEHAVIOR",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-011",
+      "sourceRequirementIds": [
+        "REQ-011"
+      ],
+      "title": "Production Manager can start production only for an APPROVED order, changing the persisted...",
+      "actor": "production manager",
+      "preconditions": [
+        "related business item is approved"
+      ],
+      "action": "Production Manager can start production only for an APPROVED order, changing the persisted status to IN_PRODUCTION.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "AUTHORIZATION"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-012",
+      "sourceRequirementIds": [
+        "REQ-012"
+      ],
+      "title": "Production Manager can complete an IN_PRODUCTION order, changing the persisted status to C...",
+      "actor": "production manager",
+      "preconditions": [],
+      "action": "Production Manager can complete an IN_PRODUCTION order, changing the persisted status to COMPLETED.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "AUTHORIZATION"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-013",
+      "sourceRequirementIds": [
+        "REQ-013"
+      ],
+      "title": "The system must reject invalid workflow transitions and preserve the prior persisted statu...",
+      "actor": "the system",
+      "preconditions": [],
+      "action": "The system must reject invalid workflow transitions and preserve the prior persisted status.",
+      "expectedResult": "The prohibited or invalid business action is rejected and affected business state remains valid.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "PERSISTENCE",
+        "NEGATIVE_BEHAVIOR"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": true,
+      "negativeCaseType": "INVALID_INPUT_OR_TRANSITION",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-014",
+      "sourceRequirementIds": [
+        "REQ-014"
+      ],
+      "title": "The application must persist users, print orders, proof metadata, proof decisions, status ...",
+      "actor": "the application",
+      "preconditions": [],
+      "action": "The application must persist users, print orders, proof metadata, proof decisions, status history, and timestamps in a relational database across service restarts.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "PERSISTENCE"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-015",
+      "sourceRequirementIds": [
+        "REQ-015"
+      ],
+      "title": "The backend must expose authenticated APIs needed by the frontend for login, order creatio...",
+      "actor": "the backend",
+      "preconditions": [],
+      "action": "The backend must expose authenticated APIs needed by the frontend for login, order creation, order listing, order detail, proof publication, proof approval or rejection, and production status transitions.",
+      "expectedResult": "The prohibited or invalid business action is rejected and affected business state remains valid.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "NEGATIVE_BEHAVIOR"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": true,
+      "negativeCaseType": "NEGATIVE_BEHAVIOR",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-016",
+      "sourceRequirementIds": [
+        "REQ-017"
+      ],
+      "title": "The frontend must show clear validation and authorization errors without silently changing...",
+      "actor": "the frontend",
+      "preconditions": [],
+      "action": "The frontend must show clear validation and authorization errors without silently changing order state.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "PERSISTENCE"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-017",
+      "sourceRequirementIds": [
+        "REQ-018"
+      ],
+      "title": "The UI must be responsive at desktop, tablet, and mobile widths, with no horizontal overfl...",
+      "actor": "the ui",
+      "preconditions": [],
+      "action": "The UI must be responsive at desktop, tablet, and mobile widths, with no horizontal overflow and with primary workflow actions visible and usable.",
+      "expectedResult": "The user-facing experience presents the required UI behavior with acceptable visual quality.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "VISUAL"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-018",
+      "sourceRequirementIds": [
+        "REQ-019"
+      ],
+      "title": "The visual design should suit a modern print-production workspace, distinguish workflow st...",
+      "actor": "the visual design",
+      "preconditions": [],
+      "action": "The visual design should suit a modern print-production workspace, distinguish workflow statuses clearly, and avoid a generic one-page CRUD layout.",
+      "expectedResult": "The user-facing experience presents the required UI behavior with acceptable visual quality.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "PERSISTENCE",
+        "VISUAL"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-019",
+      "sourceRequirementIds": [
+        "REQ-020"
+      ],
+      "title": "The delivered demo must include documented synthetic accounts for Customer, Designer, and ...",
+      "actor": "the delivered demo",
+      "preconditions": [],
+      "action": "The delivered demo must include documented synthetic accounts for Customer, Designer, and Production Manager and must not contain real credentials.",
+      "expectedResult": "The prohibited or invalid business action is rejected and affected business state remains valid.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "NEGATIVE_BEHAVIOR"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": true,
+      "negativeCaseType": "NEGATIVE_BEHAVIOR",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-020",
+      "sourceRequirementIds": [
+        "REQ-021"
+      ],
+      "title": "The full-stack demo must run with Docker Compose, initialize its own database state, expos...",
+      "actor": "unspecified business actor",
+      "preconditions": [],
+      "action": "The full-stack demo must run with Docker Compose, initialize its own database state, expose reachable backend and frontend services, and include concise startup and shutdown instructions.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "PERSISTENCE"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    }
+  ],
+  "ambiguities": [
+    {
+      "ambiguityId": "AMB-001",
+      "sourceRequirementId": "REQ-016",
+      "issue": "Requirement is too ambiguous to define a stable acceptance oracle.",
+      "impact": "Stage 1 cannot freeze an executable-ready acceptance obligation without clarification.",
+      "blocking": true
+    }
+  ],
+  "coverageSummary": {
+    "sourceRequirementCount": 21,
+    "requiredSourceRequirementCount": 21,
+    "acceptanceObligationCount": 20,
+    "negativeObligationCount": 5,
+    "backendApiEvidenceCount": 20,
+    "browserEvidenceCount": 12,
+    "persistenceEvidenceCount": 16,
+    "authorizationEvidenceCount": 11,
+    "visualEvidenceCount": 4,
+    "unaccountedRequiredRequirementCount": 1,
+    "ambiguityCount": 1
+  },
+  "status": "NEEDS_REQUIREMENT_CLARIFICATION",
+  "qualityGate": {
+    "status": "NEEDS_REQUIREMENT_CLARIFICATION",
+    "findings": [
+      {
+        "code": "UNACCOUNTED_REQUIRED_REQUIREMENT",
+        "requirementId": "REQ-016"
+      },
+      {
+        "code": "BLOCKING_AMBIGUITY",
+        "ambiguityId": "AMB-001",
+        "sourceRequirementId": "REQ-016"
+      }
+    ],
+    "unaccountedRequiredRequirements": [
+      "REQ-016"
+    ]
+  }
+}

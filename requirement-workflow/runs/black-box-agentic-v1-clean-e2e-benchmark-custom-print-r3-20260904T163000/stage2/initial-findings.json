@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "id": "R3-STAGE2-BACKEND-BUILD-001",
+      "owner": "CUSTOMER_CODE",
+      "severity": "REQUIRED",
+      "summary": "Generated backend package.json has no npm test script, so the independent backend build verifier fails.",
+      "evidence": "npm error Missing script: test",
+      "source": "Stage 2 independent backend build verification"
+    }
+  ]
+}

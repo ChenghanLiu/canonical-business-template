@@ -1,0 +1,55 @@
+{
+  "backendBuild": {
+    "backendKind": "NODE",
+    "buildStatus": "PASS",
+    "commands": [
+      {
+        "command": [
+          "npm",
+          "install",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "name": "npm-install",
+        "result": {
+          "durationSeconds": 0.59,
+          "exitCode": 0,
+          "status": "PASS",
+          "stderr": "",
+          "stdout": "\nup to date in 306ms\n"
+        }
+      },
+      {
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "name": "npm-build",
+        "result": {
+          "durationSeconds": 0.197,
+          "exitCode": 0,
+          "status": "PASS",
+          "stderr": "",
+          "stdout": "\n> acceptance-backend@1.0.0 build\n> node --check server.cjs\n\n"
+        }
+      }
+    ],
+    "dependencyInstallStatus": "PASS",
+    "detectedBuildSystem": "NPM",
+    "durationSeconds": 0.788,
+    "status": "PASS",
+    "syntaxValidationStatus": "NOT_RUN"
+  },
+  "customerTests": {
+    "count": 0,
+    "status": "NOT_PRESENT"
+  },
+  "frontendBuild": {
+    "durationSeconds": 0.273,
+    "exitCode": 0,
+    "status": "PASS",
+    "stderr": "",
+    "stdout": "\n> acceptance-frontend@1.0.0 build\n> node --check server.cjs\n\n"
+  }
+}

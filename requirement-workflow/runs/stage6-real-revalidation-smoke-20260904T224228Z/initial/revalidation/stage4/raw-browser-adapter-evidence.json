@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "results": [
+    {
+      "obligationId": "ACC-UI",
+      "status": "FAIL",
+      "failureOwner": "CUSTOMER_CODE",
+      "actualResult": "Before=0; after action and reload=2",
+      "browser": {
+        "launched": true
+      },
+      "pageLoads": [
+        {
+          "url": "http://127.0.0.1:55000"
+        }
+      ],
+      "actions": [
+        {
+          "name": "Increase",
+          "time": 1788561772461
+        }
+      ],
+      "browserEvidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/ui.json"
+      ],
+      "screenshotRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/desktop.png"
+      ],
+      "networkEvidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/network.json"
+      ],
+      "consoleEvidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/console.json"
+      ],
+      "readBackEvidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/readback.json"
+      ],
+      "networkEvents": [
+        {
+          "url": "http://127.0.0.1:55000/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55000/api/counter",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55000/api/counter",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55000/api/counter",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55000/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55000/api/counter",
+          "status": 200
+        }
+      ],
+      "consoleEvents": [],
+      "evidence": {
+        "readBack": {
+          "count": "2"
+        }
+      }
+    }
+  ],
+  "runEvidence": {
+    "browser": {
+      "launched": true
+    },
+    "networkEvents": [
+      {
+        "url": "http://127.0.0.1:55000/",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:55000/api/counter",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:55000/api/counter",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:55000/api/counter",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:55000/",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:55000/api/counter",
+        "status": 200
+      }
+    ],
+    "consoleEvents": []
+  }
+}

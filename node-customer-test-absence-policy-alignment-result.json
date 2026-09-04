@@ -1,0 +1,131 @@
+{
+  "task": "ALIGN_NODE_CUSTOMER_TEST_ABSENCE_WITH_GENERIC_BUILD_VERIFICATION_POLICY",
+  "status": "COMPLETE",
+  "nodeNoTestScriptStatus": "NOT_PRESENT",
+  "nodeDefaultPlaceholderStatus": "NOT_PRESENT",
+  "nodePassingTestStatus": "PASS",
+  "nodeFailingTestStatus": "FAIL",
+  "dependencyFailureStatus": "FAIL",
+  "buildFailureStatus": "FAIL",
+  "runtimeFailureStatus": "FAIL",
+  "backendCanPassWithoutCustomerTests": true,
+  "pythonPolicy": {
+    "unchanged": true,
+    "absentCustomerTests": "NOT_PRESENT",
+    "backendMayPassWithoutTests": true,
+    "verification": "Existing dependency installation and compileall; declared pytest executes when tests are present."
+  },
+  "mavenPolicy": {
+    "unchanged": true,
+    "backendMayPassWithoutTests": true,
+    "verification": "Existing mvn test exit status; zero discovered tests need not fail. The customer-test aggregate records the successful Maven command as PASS/count=1, not discovered test count or NOT_PRESENT."
+  },
+  "nodePolicy": {
+    "detectionUnchanged": true,
+    "dependencyInstall": "npm ci with package-lock.json or npm-shrinkwrap.json; otherwise npm install; --no-audit --no-fund",
+    "build": "npm run build when declared; otherwise node --check on .js/.mjs/.cjs files, excluding dependencies/cache/git/coverage and symlinks",
+    "noBuildOrCheckableSource": "UNSUPPORTED_BUILD_SYSTEM",
+    "absentCustomerTests": "NOT_PRESENT",
+    "defaultPlaceholderExactMatch": "echo \"Error: no test specified\" && exit 1",
+    "declaredCustomerTests": "npm test, once in the independent customer-tests phase, with no forced test-runner arguments",
+    "malformedOrEmptyDeclaredScript": "FAIL",
+    "newTestStatusModel": false
+  },
+  "crossStackPolicyConsistent": true,
+  "canonicalFindingRegression": "PASS",
+  "fullRegressionStatus": "PASS",
+  "regression": {
+    "focusedNode": {
+      "tests": 24,
+      "passed": 24,
+      "durationSeconds": 6.003
+    },
+    "canonicalFindingHandoff": {
+      "tests": 23,
+      "status": "PASS"
+    },
+    "backendVerifier": {
+      "tests": 11,
+      "status": "PASS",
+      "pythonAndMavenUnchanged": true
+    },
+    "stages": {
+      "stage1": 16,
+      "stage2": 101,
+      "stage3": 19,
+      "stage4": 24,
+      "stage5": 20,
+      "stage6": 20,
+      "stage7": 31
+    },
+    "full": {
+      "tests": 231,
+      "passed": 230,
+      "errors": 0,
+      "failures": 0,
+      "skipped": [
+        [
+          "test_live_fresh_restore_runtime_and_reachability (requirement-workflow.blackbox.delivery.tests.test_portable_delivery.PortableDeliveryTests)",
+          "bounded live delivery smoke is opt-in"
+        ]
+      ],
+      "status": "PASS",
+      "durationSeconds": 42.404
+    },
+    "initialFullRun": {
+      "status": "FAIL",
+      "tests": 231,
+      "failures": 1,
+      "reason": "The preexisting Stage-7 isolated Node build fixture contained only a test script and no source/build script.",
+      "resolution": "Added actual JavaScript source and dependency/syntax assertions to that fixture. No production delivery change."
+    },
+    "runtimeEvidence": "Deterministic Docker-command failure mock through the unchanged real runtime verifier; no live Docker runtime was started."
+  },
+  "additionalVerification": {
+    "mvnTest": {
+      "status": "PASS",
+      "tests": 26
+    },
+    "mvnPackage": {
+      "status": "PASS",
+      "tests": 26
+    },
+    "frontendBuild": "PASS",
+    "pythonSyntax": {
+      "status": "PASS",
+      "files": 37
+    },
+    "nodeSyntax": "PASS; real .js/.mjs/.cjs fixtures and freshly built frontend bundle",
+    "gitDiffCheck": "PASS",
+    "gitFsckFull": "PASS"
+  },
+  "scope": {
+    "productionFilesChanged": [
+      "requirement-workflow/blackbox/generation/provider/boundary.py"
+    ],
+    "existingTestFilesChanged": [
+      "requirement-workflow/blackbox/generation/tests/test_backend_build_verifier.py",
+      "requirement-workflow/blackbox/delivery/tests/test_portable_delivery.py"
+    ],
+    "newTestFiles": [
+      "requirement-workflow/blackbox/generation/tests/test_node_test_policy.py"
+    ],
+    "masterPromptChanged": false,
+    "canonicalFindingContractChanged": false,
+    "stage6RoutingChanged": false,
+    "stage6SyntheticRevalidatorChanged": false,
+    "r3CustomerChanged": false,
+    "r3HistoricalEvidenceChanged": false,
+    "r3RunFilesCompared": 11,
+    "r3CustomerSourceFilesCompared": 21,
+    "hashComparisonExcludes": "dependency, build and cache outputs; .git",
+    "benchmarkRestarted": false,
+    "codexInvoked": false,
+    "repairExecuted": false,
+    "customerSpecificProductionRulesAdded": 0,
+    "nodeSpecificRepairSemanticsAdded": false
+  },
+  "knownRemainingDefect": "Stage 6 Synthetic Revalidator = OPEN",
+  "fullRepairRealRevalidationClosedLoopProven": false,
+  "recommendedNextAction": "REPLACE_STAGE6_SYNTHETIC_REVALIDATOR_WITH_REAL_ACCEPTANCE_REVALIDATION"
+}

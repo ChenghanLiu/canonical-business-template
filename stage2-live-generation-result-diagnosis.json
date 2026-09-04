@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "task": "FIX_BLACK_BOX_AGENTIC_V1_LIVE_CODEX_GENERATION_RESULT_EMISSION_AND_CAPTURE",
+  "originalFailureClassification": "E_CODEX_CLI_OUTPUT_CAPTURE_BEHAVIOR_DIFFERS_FROM_ASSUMED_BEHAVIOR",
+  "secondaryFailureClassifications": [
+    "A_PROMPT_DID_NOT_MAKE_ARTIFACT_EMISSION_SUFFICIENTLY_EXPLICIT",
+    "C_PROVIDER_WORKING_DIRECTORY_OUTPUT_PATH_CONTRACT_WAS_NOT_EXPLICIT"
+  ],
+  "previousLiveSmoke": {
+    "runId": "stage2-live-smoke-20260902174239",
+    "expectedResultPath": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/stage2-live-smoke-20260902174239/customer/generation-result.json",
+    "observedResultPath": "",
+    "providerCwd": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/stage2-live-smoke-20260902174239/customer",
+    "customerWorkspaceFilesObserved": 0,
+    "codexExitStatus": "not preserved by pre-fix boundary",
+    "stdoutSummary": "not preserved by pre-fix boundary",
+    "stderrSummary": "not preserved by pre-fix boundary"
+  },
+  "closureLiveSmoke": {
+    "runId": "stage21-live-smoke-20260902193348",
+    "expectedResultPath": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/stage21-live-smoke-20260902193348/customer/generation-result.json",
+    "observedResultPath": "",
+    "providerCwd": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/stage21-live-smoke-20260902193348/customer",
+    "codexExitStatus": 2,
+    "stdoutSummary": "",
+    "stderrSummary": "error: unexpected argument '--ask-for-approval' found",
+    "resultSettleSeconds": 2.0,
+    "wrongPathResultEvidence": ""
+  },
+  "rootCause": "The provider invocation placed the global Codex CLI option --ask-for-approval after the exec subcommand. The installed CLI rejects that mode before agent execution, so no customer source or generation-result.json can be emitted. The Stage 2 prompt also lacked an explicit absolute canonical result path, which made result emission too easy to miss even when the provider command succeeds.",
+  "implementedFix": {
+    "canonicalResultPath": "computed before prompt compilation as <approved customer root>/<run-id>/customer/generation-result.json",
+    "promptEmissionContract": "compiled prompt now embeds the exact absolute result path, customer workspace, valid JSON-only instruction, final-step write instruction, and visible compiledGenerationPromptHash",
+    "providerCapture": "boundary checks only the deterministic canonical result path after Codex returns and records wrong-path evidence without recursively searching",
+    "schemaValidation": "boundary validates required fields, enums, hash shape, customerWorkspace identity, prompt hash identity, and self-grading rejection",
+    "settleCheck": "boundary performs a bounded 2 second filesystem-settle check for the canonical result path",
+    "cliMode": "Codex provider command now places global options before exec: codex --ask-for-approval never --sandbox danger-full-access exec --cd <workspace> --skip-git-repo-check -"
+  },
+  "frameworkSynthesizesMissingGenerationResult": false,
+  "recursiveWorkspaceSearchForResult": false,
+  "businessAcceptanceExecuted": false
+}

@@ -1,0 +1,182 @@
+{
+  "task": "FIX_STAGE2_TO_STAGE6_CANONICAL_FINDING_HANDOFF",
+  "taskType": "BOUNDED_GENERIC_CLOSED_LOOP_INTEGRATION_FIX",
+  "status": "PASS",
+  "canonicalContractLocation": "requirement-workflow/blackbox/findings.py",
+  "canonicalContractVersion": "black-box-finding-v1",
+  "canonicalModelCount": 1,
+  "canonicalCore": [
+    "findingId",
+    "stage",
+    "failureOwner",
+    "expectedResult",
+    "actualResult",
+    "evidenceRefs"
+  ],
+  "canonicalOptionalContext": [
+    "obligationId",
+    "sourceRequirementIds",
+    "evidence"
+  ],
+  "stage2ProducerLocation": "requirement-workflow/blackbox/generation/provider/boundary.py:stage2_findings",
+  "stage6ConsumerLocation": "requirement-workflow/blackbox/repair/bounded_repair.py:load_findings,route_findings,evidence_bundle",
+  "stage2ProducerImplemented": true,
+  "preAcceptanceWithoutObligationSupported": true,
+  "stage2BuildFailureRoutesToStage6": true,
+  "stage2RuntimeFailureRoutesToStage6": true,
+  "stage3Compatible": true,
+  "stage4Compatible": true,
+  "stage5Compatible": true,
+  "customerRoutingStatus": "PASS",
+  "nonCustomerRoutingStatus": "PASS_ZERO_ROUNDS",
+  "evidencePreservationStatus": "PASS",
+  "evidenceReferenceFormat": "Absolute evidence artifact path plus JSON Pointer fragment; full check logs remain in stage2-generation-result.json. No customer-specific interpretation.",
+  "malformedFindingStatus": "FRAMEWORK_FINDING_CONTRACT_ERROR_BEFORE_PROVIDER",
+  "aliasAcceptance": false,
+  "identity": "stage2:<check-key>, stable across repeated verification and distinct for backendBuild/frontendBuild/customerTests/runtimeStartup",
+  "handoffIntegrationStatus": "PASS",
+  "integrationScope": "Synthetic generation provider plus real Stage-2 executor/check dispatch with deterministic command failure -> emitted persisted canonical findings -> Stage-6 loader/router/bundle. Stops before Codex repair; does not use default revalidation for success.",
+  "regressionStatus": "PASS",
+  "regressions": {
+    "newFocusedFindingHandoff": {
+      "tests": 23,
+      "passed": 23
+    },
+    "stage1": {
+      "tests": 16,
+      "passed": 16
+    },
+    "stage2": {
+      "tests": 77,
+      "passed": 77,
+      "includesNewHandoffTests": 23
+    },
+    "stage3": {
+      "tests": 19,
+      "passed": 19
+    },
+    "stage4": {
+      "tests": 24,
+      "passed": 24
+    },
+    "stage5": {
+      "tests": 20,
+      "passed": 20
+    },
+    "stage6": {
+      "tests": 20,
+      "passed": 20
+    },
+    "stage7": {
+      "tests": 31,
+      "passed": 30,
+      "skipped": 1
+    },
+    "fullStage1Through7": {
+      "tests": 207,
+      "passed": 206,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "durationSeconds": 44.43,
+      "skipReason": "Existing opt-in Stage-7 live fresh-restore runtime/reachability smoke; RUN_STAGE7_LIVE_SMOKE was not enabled."
+    },
+    "pythonSyntax": {
+      "status": "PASS",
+      "files": 36,
+      "method": "compile(source, filename, 'exec')"
+    },
+    "nodeSyntax": {
+      "status": "PASS",
+      "command": "node --check frontend/dist/assets/index-CRR0xrCq.js",
+      "scope": "Generated framework frontend bundle; no Node source changed."
+    },
+    "mavenTest": {
+      "status": "PASS",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0
+    },
+    "mavenPackage": {
+      "status": "PASS",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0
+    },
+    "frontendBuild": {
+      "status": "PASS",
+      "command": "npm run build",
+      "checks": [
+        "vue-tsc --noEmit",
+        "vite build"
+      ]
+    },
+    "gitDiffCheck": "PASS",
+    "gitFsckFull": "PASS",
+    "changedPythonWhitespace": "PASS"
+  },
+  "scope": {
+    "nodeMissingTestPolicyChanged": false,
+    "stage6SyntheticDefaultRevalidatorChanged": false,
+    "generationPromptChanged": false,
+    "r3CustomerModified": false,
+    "r3FindingsRewritten": false,
+    "benchmarkRestarted": false,
+    "realCodexInvocations": 0,
+    "liveRepairInvocations": 0,
+    "compatibilityAliasesAdded": false,
+    "secondFindingSchemaAdded": false,
+    "fakeObligationIdsAdded": false,
+    "domainSpecificProductionRulesAdded": 0,
+    "nodeSpecificRepairSemanticsAdded": false,
+    "newDslAdded": false
+  },
+  "immutableVerification": {
+    "historicalR3FilesChecked": 11,
+    "customerSourceFilesChecked": 21,
+    "r3ChangedFiles": [],
+    "customerChangedFiles": [],
+    "protectedFunctionChanges": [],
+    "protectedFunctions": [
+      "verify_python_backend",
+      "verify_backend_build",
+      "run_customer_tests",
+      "verify_runtime_startup",
+      "default_revalidator"
+    ],
+    "modifiedExistingFiles": [
+      "requirement-workflow/blackbox/generation/provider/boundary.py",
+      "requirement-workflow/blackbox/repair/bounded_repair.py",
+      "requirement-workflow/blackbox/repair/tests/test_bounded_repair.py"
+    ],
+    "newImplementationAndTestFiles": [
+      "requirement-workflow/blackbox/findings.py",
+      "requirement-workflow/blackbox/generation/tests/test_finding_handoff.py"
+    ]
+  },
+  "changedProductionFileHashes": [
+    {
+      "path": "requirement-workflow/blackbox/generation/provider/boundary.py",
+      "before": "dd3ad66edc681c4154ba8a412337514c8217aceaac1c55a366caf8dba854e7ae",
+      "after": "2f00b127c9bd45fb0a5afd5442e42b10250ef75b2d97c5282433b66a8d830d7f"
+    },
+    {
+      "path": "requirement-workflow/blackbox/repair/bounded_repair.py",
+      "before": "57137ec06cc575a0faab99e957ffc533c10cb4f3fcd4de0330f7db83a94baa34",
+      "after": "975e802e3868366ff383d8d50c1fe75bc69260bada05ba4614762afc2d9803e0"
+    },
+    {
+      "path": "requirement-workflow/blackbox/findings.py",
+      "after": "7f8d0c52815a53e30d135b3ae102b13f5648047f409d9068f8083617005fae39"
+    }
+  ],
+  "knownRemainingDefects": {
+    "nodeMissingTestPolicy": "OPEN",
+    "stage6SyntheticRevalidator": "OPEN"
+  },
+  "canonicalFindingHandoffDefect": "CLOSED",
+  "generationBuildFindingRouting": "PROVEN_DETERMINISTIC_INTEGRATION",
+  "realStage6AcceptanceRevalidation": "NOT_PROVEN_IN_THIS_TASK",
+  "recommendedNextAction": "ALIGN_NODE_CUSTOMER_TEST_ABSENCE_WITH_GENERIC_BUILD_VERIFICATION_POLICY",
+  "subsequentKnownDependency": "REPLACE_STAGE6_SYNTHETIC_REVALIDATOR_WITH_REAL_ACCEPTANCE_REVALIDATION"
+}

@@ -1,0 +1,232 @@
+{
+  "backendProbe": {
+    "httpStatus": 200,
+    "status": "PASS",
+    "url": "http://127.0.0.1:55001/health"
+  },
+  "cleanup": {
+    "durationSeconds": 10.662,
+    "exitCode": 0,
+    "status": "PASS",
+    "stderr": " Container bb_acceptance_c9b01cb632224ffd9dc4-backend-1  Stopping\n Container bb_acceptance_c9b01cb632224ffd9dc4-frontend-1  Stopping\n Container bb_acceptance_c9b01cb632224ffd9dc4-backend-1  Stopped\n Container bb_acceptance_c9b01cb632224ffd9dc4-backend-1  Removing\n Container bb_acceptance_c9b01cb632224ffd9dc4-frontend-1  Stopped\n Container bb_acceptance_c9b01cb632224ffd9dc4-frontend-1  Removing\n Container bb_acceptance_c9b01cb632224ffd9dc4-backend-1  Removed\n Container bb_acceptance_c9b01cb632224ffd9dc4-frontend-1  Removed\n Network bb_acceptance_c9b01cb632224ffd9dc4_default  Removing\n Network bb_acceptance_c9b01cb632224ffd9dc4_default  Removed\n",
+    "stdout": ""
+  },
+  "commands": [
+    {
+      "command": [
+        "docker",
+        "info",
+        "--format",
+        "{{.ServerVersion}}"
+      ],
+      "result": {
+        "durationSeconds": 0.732,
+        "exitCode": 0,
+        "status": "PASS",
+        "stderr": "",
+        "stdout": "28.3.3\n"
+      }
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "bb_acceptance_c9b01cb632224ffd9dc4",
+        "-f",
+        "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/stage6-real-revalidation-smoke-20260904T224228Z/.blackbox-validation-52_pcdja/customer/docker-compose.yml",
+        "config",
+        "--format",
+        "json"
+      ],
+      "result": {
+        "durationSeconds": 0.127,
+        "exitCode": 0,
+        "status": "PASS",
+        "stderr": "",
+        "stdout": "{\n  \"name\": \"bb_acceptance_c9b01cb632224ffd9dc4\",\n  \"networks\": {\n    \"default\": {\n      \"name\": \"bb_acceptance_c9b01cb632224ffd9dc4_default\",\n      \"ipam\": {}\n    }\n  },\n  \"services\": {\n    \"backend\": {\n      \"build\": {\n        \"context\": \"/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/stage6-real-revalidation-smoke-20260904T224228Z/.blackbox-validation-52_pcdja/customer/backend\",\n        \"dockerfile\": \"Dockerfile\"\n      },\n      \"command\": null,\n      \"entrypoint\": null,\n      \"networks\": {\n        \"default\": null\n      }\n    },\n    \"frontend\": {\n      \"build\": {\n        \"context\": \"/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/stage6-real-revalidation-smoke-20260904T224228Z/.blackbox-validation-52_pcdja/customer/frontend\",\n        \"dockerfile\": \"Dockerfile\"\n      },\n      \"command\": null,\n      \"entrypoint\": null,\n      \"environment\": {\n        \"BACKEND_URL\": \"http://backend:8080\"\n      },\n      \"networks\": {\n        \"default\": null\n      }\n    }\n  }\n}"
+      }
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "bb_acceptance_c9b01cb632224ffd9dc4",
+        "-f",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/runtime/owned-compose.json",
+        "up",
+        "-d",
+        "--build",
+        "--force-recreate",
+        "--renew-anon-volumes"
+      ],
+      "result": {
+        "durationSeconds": 2.631,
+        "exitCode": 0,
+        "status": "PASS",
+        "stderr": " bb_acceptance_c9b01cb632224ffd9dc4-backend  Built\n bb_acceptance_c9b01cb632224ffd9dc4-frontend  Built\n Network bb_acceptance_c9b01cb632224ffd9dc4_default  Creating\n Network bb_acceptance_c9b01cb632224ffd9dc4_default  Created\n Container bb_acceptance_c9b01cb632224ffd9dc4-frontend-1  Creating\n Container bb_acceptance_c9b01cb632224ffd9dc4-backend-1  Creating\n Container bb_acceptance_c9b01cb632224ffd9dc4-backend-1  Created\n Container bb_acceptance_c9b01cb632224ffd9dc4-frontend-1  Created\n Container bb_acceptance_c9b01cb632224ffd9dc4-frontend-1  Starting\n Container bb_acceptance_c9b01cb632224ffd9dc4-backend-1  Starting\n Container bb_acceptance_c9b01cb632224ffd9dc4-frontend-1  Started\n Container bb_acceptance_c9b01cb632224ffd9dc4-backend-1  Started\n",
+        "stdout": "#1 [internal] load local bake definitions\n#1 reading from stdin 1.58kB done\n#1 DONE 0.0s\n\n#2 [frontend internal] load build definition from Dockerfile\n#2 transferring dockerfile: 106B done\n#2 DONE 0.0s\n\n#3 [backend internal] load build definition from Dockerfile\n#3 transferring dockerfile: 106B done\n#3 DONE 0.0s\n\n#4 [frontend internal] load metadata for docker.io/library/node:22-alpine\n#4 DONE 0.4s\n\n#5 [backend internal] load .dockerignore\n#5 transferring context: 53B done\n#5 DONE 0.0s\n\n#6 [frontend internal] load .dockerignore\n#6 transferring context: 53B done\n#6 DONE 0.0s\n\n#7 [backend internal] load build context\n#7 transferring context: 1.56kB done\n#7 DONE 0.0s\n\n#8 [frontend internal] load build context\n#8 transferring context: 2.46kB done\n#8 DONE 0.0s\n\n#9 [frontend 1/3] FROM docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32\n#9 resolve docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 0.0s done\n#9 DONE 0.0s\n\n#10 [backend 2/3] WORKDIR /app\n#10 CACHED\n\n#11 [frontend 3/3] COPY . .\n#11 DONE 0.0s\n\n#12 [backend 3/3] COPY . .\n#12 DONE 0.0s\n\n#13 [backend] exporting to image\n#13 exporting layers 0.0s done\n#13 exporting manifest sha256:6059af13bdf632daceb3f931c7161cfaa84e9c03f1811ee5652e1ca6ebc1aa30\n#13 exporting manifest sha256:6059af13bdf632daceb3f931c7161cfaa84e9c03f1811ee5652e1ca6ebc1aa30 done\n#13 exporting config sha256:6a82ee106ad3ac7206365ca8d0d4114a85dddf00a2f1933cc8f9fdea2fb5431e done\n#13 exporting attestation manifest sha256:229947b784e91ffe0dc44915c1812c9c3c71adb370de1c2605226fd982fa9760 0.0s done\n#13 exporting manifest list sha256:fa403ee16bf4baadf3137ca091dab643d2f1225760b2a45ed6c0c69102b95fac done\n#13 naming to docker.io/library/bb_acceptance_c9b01cb632224ffd9dc4-backend:latest done\n#13 unpacking to docker.io/library/bb_acceptance_c9b01cb632224ffd9dc4-backend:latest 0.0s done\n#13 DONE 0.1s\n\n#14 [frontend] exporting to image\n#14 exporting layers 0.0s done\n#14 exporting manifest sha256:6db3864baa43b424621dcb99c839d3d02037465a4bfcae59a0271a94f2280ff5 done\n#14 exporting config sha256:e0606682402f0afc544dfd0217b1e1c4809faa6096c96c6b1cc7edc5fdac9954 done\n#14 exporting attestation manifest sha256:8fdef367447b4258427e9f132b4ffefa7cf0965366961bdeb0138a0b731a2107 0.0s done\n#14 exporting manifest list sha256:905adbe69f85c5a0370fb1d7ba9da5edf5a2558d0498bf353ea055f08752b12a done\n#14 naming to docker.io/library/bb_acceptance_c9b01cb632224ffd9dc4-frontend:latest done\n#14 unpacking to docker.io/library/bb_acceptance_c9b01cb632224ffd9dc4-frontend:latest 0.0s done\n#14 DONE 0.1s\n\n#15 [frontend] resolving provenance for metadata file\n#15 DONE 0.0s\n\n#16 [backend] resolving provenance for metadata file\n#16 DONE 0.0s\n"
+      }
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "bb_acceptance_c9b01cb632224ffd9dc4",
+        "-f",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/runtime/owned-compose.json",
+        "ps",
+        "-q",
+        "backend"
+      ],
+      "result": {
+        "durationSeconds": 0.127,
+        "exitCode": 0,
+        "status": "PASS",
+        "stderr": "",
+        "stdout": "e5f48eb4282b1b3813217f69b08d692758f7593a4529005d0ae4522e1954d4c3\n"
+      }
+    },
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "e5f48eb4282b1b3813217f69b08d692758f7593a4529005d0ae4522e1954d4c3"
+      ],
+      "result": {
+        "durationSeconds": 0.031,
+        "exitCode": 0,
+        "status": "PASS",
+        "stderr": "",
+        "stdout": "[\n    {\n        \"Id\": \"e5f48eb4282b1b3813217f69b08d692758f7593a4529005d0ae4522e1954d4c3\",\n        \"Created\": \"2026-09-04T22:42:49.402495092Z\",\n        \"Path\": \"docker-entrypoint.sh\",\n        \"Args\": [\n            \"node\",\n            \"server.cjs\"\n        ],\n        \"State\": {\n            \"Status\": \"running\",\n            \"Running\": true,\n            \"Paused\": false,\n            \"Restarting\": false,\n            \"OOMKilled\": false,\n            \"Dead\": false,\n            \"Pid\": 3520,\n            \"ExitCode\": 0,\n            \"Error\": \"\",\n            \"StartedAt\": \"2026-09-04T22:42:49.524232384Z\",\n            \"FinishedAt\": \"0001-01-01T00:00:00Z\"\n        },\n        \"Image\": \"sha256:fa403ee16bf4baadf3137ca091dab643d2f1225760b2a45ed6c0c69102b95fac\",\n        \"ResolvConfPath\": \"/var/lib/docker/containers/e5f48eb4282b1b3813217f69b08d692758f7593a4529005d0ae4522e1954d4c3/resolv.conf\",\n        \"HostnamePath\": \"/var/lib/docker/containers/e5f48eb4282b1b3813217f69b08d692758f7593a4529005d0ae4522e1954d4c3/hostname\",\n        \"HostsPath\": \"/var/lib/docker/containers/e5f48eb4282b1b3813217f69b08d692758f7593a4529005d0ae4522e1954d4c3/hosts\",\n        \"LogPath\": \"/var/lib/docker/containers/e5f48eb4282b1b3813217f69b08d692758f7593a4529005d0ae4522e1954d4c3/e5f48eb4282b1b3813217f69b08d692758f7593a4529005d0ae4522e1954d4c3-json.log\",\n        \"Name\": \"/bb_acceptance_c9b01cb632224ffd9dc4-backend-1\",\n        \"RestartCount\": 0,\n        \"Driver\": \"overlayfs\",\n        \"Platform\": \"linux\",\n        \"MountLabel\": \"\",\n        \"ProcessLabel\": \"\",\n        \"AppArmorProfile\": \"\",\n        \"ExecIDs\": null,\n        \"HostConfig\": {\n            \"Binds\": null,\n            \"ContainerIDFile\": \"\",\n            \"LogConfig\": {\n                \"Type\": \"json-file\",\n                \"Config\": {}\n            },\n            \"NetworkMode\": \"bb_acceptance_c9b01cb632224ffd9dc4_default\",\n            \"PortBindings\": {\n                \"8080/tcp\": [\n                    {\n                        \"HostIp\": \"127.0.0.1\",\n                        \"HostPort\": \"0\"\n                    }\n                ]\n            },\n            \"RestartPolicy\": {\n                \"Name\": \"no\",\n                \"MaximumRetryCount\": 0\n            },\n            \"AutoRemove\": false,\n            \"VolumeDriver\": \"\",\n            \"VolumesFrom\": null,\n            \"ConsoleSize\": [\n                0,\n                0\n            ],\n            \"CapAdd\": null,\n            \"CapDrop\": null,\n            \"CgroupnsMode\": \"private\",\n            \"Dns\": null,\n            \"DnsOptions\": null,\n            \"DnsSearch\": null,\n            \"ExtraHosts\": [],\n            \"GroupAdd\": null,\n            \"IpcMode\": \"private\",\n            \"Cgroup\": \"\",\n            \"Links\": null,\n            \"OomScoreAdj\": 0,\n            \"PidMode\": \"\",\n            \"Privileged\": false,\n            \"PublishAllPorts\": false,\n            \"ReadonlyRootfs\": false,\n            \"SecurityOpt\": null,\n            \"UTSMode\": \"\",\n            \"UsernsMode\": \"\",\n            \"ShmSize\": 67108864,\n            \"Runtime\": \"runc\",\n            \"Isolation\": \"\",\n            \"CpuShares\": 0,\n            \"Memory\": 0,\n            \"NanoCpus\": 0,\n            \"CgroupParent\": \"\",\n            \"BlkioWeight\": 0,\n            \"BlkioWeightDevice\": null,\n            \"BlkioDeviceReadBps\": null,\n            \"BlkioDeviceWriteBps\": null,\n            \"BlkioDeviceReadIOps\": null,\n            \"BlkioDeviceWriteIOps\": null,\n            \"CpuPeriod\": 0,\n            \"CpuQuota\": 0,\n            \"CpuRealtimePeriod\": 0,\n            \"CpuRealtimeRuntime\": 0,\n            \"CpusetCpus\": \"\",\n            \"CpusetMems\": \"\",\n            \"Devices\": null,\n            \"DeviceCgroupRules\": null,\n            \"DeviceRequests\": null,\n            \"MemoryReservation\": 0,\n            \"MemorySwap\": 0,\n            \"MemorySwappiness\": null,\n            \"OomKillDisable\": null,\n            \"PidsLimit\": null,\n            \"Ulimits\": null,\n            \"CpuCount\": 0,\n            \"CpuPercent\": 0,\n            \"IOMaximumIOps\": 0,\n            \"IOMaximumBandwidth\": 0,\n            \"MaskedPaths\": [\n                \"/proc/asound\",\n                \"/proc/acpi\",\n                \"/proc/interrupts\",\n                \"/proc/kcore\",\n                \"/proc/keys\",\n                \"/proc/latency_stats\",\n                \"/proc/timer_list\",\n                \"/proc/timer_stats\",\n                \"/proc/sched_debug\",\n                \"/proc/scsi\",\n                \"/sys/firmware\",\n                \"/sys/devices/virtual/powercap\"\n            ],\n            \"ReadonlyPaths\": [\n                \"/proc/bus\",\n                \"/proc/fs\",\n                \"/proc/irq\",\n                \"/proc/sys\",\n                \"/proc/sysrq-trigger\"\n            ]\n        },\n        \"GraphDriver\": {\n            \"Data\": null,\n            \"Name\": \"overlayfs\"\n        },\n        \"Mounts\": [],\n        \"Config\": {\n            \"Hostname\": \"e5f48eb4282b\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": true,\n            \"AttachStderr\": true,\n            \"ExposedPorts\": {\n                \"8080/tcp\": {}\n            },\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": [\n                \"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"NODE_VERSION=22.23.2\",\n                \"YARN_VERSION=1.22.22\"\n            ],\n            \"Cmd\": [\n                \"node\",\n                \"server.cjs\"\n            ],\n            \"Image\": \"bb_acceptance_c9b01cb632224ffd9dc4-backend\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"/app\",\n            \"Entrypoint\": [\n                \"docker-entrypoint.sh\"\n            ],\n            \"OnBuild\": null,\n            \"Labels\": {\n                \"blackbox.acceptance.identity\": \"bb_acceptance_c9b01cb632224ffd9dc4\",\n                \"com.docker.compose.config-hash\": \"973d780759f4fd6cea0ab5ff3fcf064674ad277387acf41363048df4fe548252\",\n                \"com.docker.compose.container-number\": \"1\",\n                \"com.docker.compose.depends_on\": \"\",\n                \"com.docker.compose.image\": \"sha256:fa403ee16bf4baadf3137ca091dab643d2f1225760b2a45ed6c0c69102b95fac\",\n                \"com.docker.compose.oneoff\": \"False\",\n                \"com.docker.compose.project\": \"bb_acceptance_c9b01cb632224ffd9dc4\",\n                \"com.docker.compose.project.config_files\": \"/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/runtime/owned-compose.json\",\n                \"com.docker.compose.project.working_dir\": \"/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/runtime\",\n                \"com.docker.compose.service\": \"backend\",\n                \"com.docker.compose.version\": \"2.39.2\"\n            }\n        },\n        \"NetworkSettings\": {\n            \"Bridge\": \"\",\n            \"SandboxID\": \"180a0d9db2840241f1a2670d4ed5aff2d1ba846a32d7bb53fd98e1f3ead1d6b0\",\n            \"SandboxKey\": \"/var/run/docker/netns/180a0d9db284\",\n            \"Ports\": {\n                \"8080/tcp\": [\n                    {\n                        \"HostIp\": \"127.0.0.1\",\n                        \"HostPort\": \"55001\"\n                    }\n                ]\n            },\n            \"HairpinMode\": false,\n            \"LinkLocalIPv6Address\": \"\",\n            \"LinkLocalIPv6PrefixLen\": 0,\n            \"SecondaryIPAddresses\": null,\n            \"SecondaryIPv6Addresses\": null,\n            \"EndpointID\": \"\",\n            \"Gateway\": \"\",\n            \"GlobalIPv6Address\": \"\",\n            \"GlobalIPv6PrefixLen\": 0,\n            \"IPAddress\": \"\",\n            \"IPPrefixLen\": 0,\n            \"IPv6Gateway\": \"\",\n            \"MacAddress\": \"\",\n            \"Networks\": {\n                \"bb_acceptance_c9b01cb632224ffd9dc4_default\": {\n                    \"IPAMConfig\": null,\n                    \"Links\": null,\n                    \"Aliases\": [\n                        \"bb_acceptance_c9b01cb632224ffd9dc4-backend-1\",\n                        \"backend\"\n                    ],\n                    \"MacAddress\": \"1a:10:55:42:7c:ee\",\n                    \"DriverOpts\": null,\n                    \"GwPriority\": 0,\n                    \"NetworkID\": \"b33d192d58d1f7aca963c811b0819652813a9520d98fc0636e73f8b99705bf35\",\n                    \"EndpointID\": \"df0384989bf2415bf59b981590b362a7a43c080dc265ac1c07213e8f09a37522\",\n                    \"Gateway\": \"192.168.96.1\",\n                    \"IPAddress\": \"192.168.96.3\",\n                    \"IPPrefixLen\": 20,\n                    \"IPv6Gateway\": \"\",\n                    \"GlobalIPv6Address\": \"\",\n                    \"GlobalIPv6PrefixLen\": 0,\n                    \"DNSNames\": [\n                        \"bb_acceptance_c9b01cb632224ffd9dc4-backend-1\",\n                        \"backend\",\n                        \"e5f48eb4282b\"\n                    ]\n                }\n            }\n        },\n        \"ImageManifestDescriptor\": {\n            \"mediaType\": \"application/vnd.oci.image.manifest.v1+json\",\n            \"digest\": \"sha256:6059af13bdf632daceb3f931c7161cfaa84e9c03f1811ee5652e1ca6ebc1aa30\",\n            \"size\": 1429,\n            \"platform\": {\n                \"architecture\": \"arm64\",\n                \"os\": \"linux\"\n            }\n        }\n    }\n]\n"
+      }
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "bb_acceptance_c9b01cb632224ffd9dc4",
+        "-f",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/runtime/owned-compose.json",
+        "port",
+        "backend",
+        "8080"
+      ],
+      "result": {
+        "durationSeconds": 0.127,
+        "exitCode": 0,
+        "status": "PASS",
+        "stderr": "",
+        "stdout": "127.0.0.1:55001\n"
+      }
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "bb_acceptance_c9b01cb632224ffd9dc4",
+        "-f",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/runtime/owned-compose.json",
+        "ps",
+        "-q",
+        "frontend"
+      ],
+      "result": {
+        "durationSeconds": 0.181,
+        "exitCode": 0,
+        "status": "PASS",
+        "stderr": "",
+        "stdout": "be5dc3112b4a23a1bab6cdebb2870bd5d4a13426a56c2523ccba3af34714bb67\n"
+      }
+    },
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "be5dc3112b4a23a1bab6cdebb2870bd5d4a13426a56c2523ccba3af34714bb67"
+      ],
+      "result": {
+        "durationSeconds": 0.026,
+        "exitCode": 0,
+        "status": "PASS",
+        "stderr": "",
+        "stdout": "[\n    {\n        \"Id\": \"be5dc3112b4a23a1bab6cdebb2870bd5d4a13426a56c2523ccba3af34714bb67\",\n        \"Created\": \"2026-09-04T22:42:49.404472675Z\",\n        \"Path\": \"docker-entrypoint.sh\",\n        \"Args\": [\n            \"node\",\n            \"server.cjs\"\n        ],\n        \"State\": {\n            \"Status\": \"running\",\n            \"Running\": true,\n            \"Paused\": false,\n            \"Restarting\": false,\n            \"OOMKilled\": false,\n            \"Dead\": false,\n            \"Pid\": 3521,\n            \"ExitCode\": 0,\n            \"Error\": \"\",\n            \"StartedAt\": \"2026-09-04T22:42:49.524993175Z\",\n            \"FinishedAt\": \"0001-01-01T00:00:00Z\"\n        },\n        \"Image\": \"sha256:905adbe69f85c5a0370fb1d7ba9da5edf5a2558d0498bf353ea055f08752b12a\",\n        \"ResolvConfPath\": \"/var/lib/docker/containers/be5dc3112b4a23a1bab6cdebb2870bd5d4a13426a56c2523ccba3af34714bb67/resolv.conf\",\n        \"HostnamePath\": \"/var/lib/docker/containers/be5dc3112b4a23a1bab6cdebb2870bd5d4a13426a56c2523ccba3af34714bb67/hostname\",\n        \"HostsPath\": \"/var/lib/docker/containers/be5dc3112b4a23a1bab6cdebb2870bd5d4a13426a56c2523ccba3af34714bb67/hosts\",\n        \"LogPath\": \"/var/lib/docker/containers/be5dc3112b4a23a1bab6cdebb2870bd5d4a13426a56c2523ccba3af34714bb67/be5dc3112b4a23a1bab6cdebb2870bd5d4a13426a56c2523ccba3af34714bb67-json.log\",\n        \"Name\": \"/bb_acceptance_c9b01cb632224ffd9dc4-frontend-1\",\n        \"RestartCount\": 0,\n        \"Driver\": \"overlayfs\",\n        \"Platform\": \"linux\",\n        \"MountLabel\": \"\",\n        \"ProcessLabel\": \"\",\n        \"AppArmorProfile\": \"\",\n        \"ExecIDs\": null,\n        \"HostConfig\": {\n            \"Binds\": null,\n            \"ContainerIDFile\": \"\",\n            \"LogConfig\": {\n                \"Type\": \"json-file\",\n                \"Config\": {}\n            },\n            \"NetworkMode\": \"bb_acceptance_c9b01cb632224ffd9dc4_default\",\n            \"PortBindings\": {\n                \"8081/tcp\": [\n                    {\n                        \"HostIp\": \"127.0.0.1\",\n                        \"HostPort\": \"0\"\n                    }\n                ]\n            },\n            \"RestartPolicy\": {\n                \"Name\": \"no\",\n                \"MaximumRetryCount\": 0\n            },\n            \"AutoRemove\": false,\n            \"VolumeDriver\": \"\",\n            \"VolumesFrom\": null,\n            \"ConsoleSize\": [\n                0,\n                0\n            ],\n            \"CapAdd\": null,\n            \"CapDrop\": null,\n            \"CgroupnsMode\": \"private\",\n            \"Dns\": null,\n            \"DnsOptions\": null,\n            \"DnsSearch\": null,\n            \"ExtraHosts\": [],\n            \"GroupAdd\": null,\n            \"IpcMode\": \"private\",\n            \"Cgroup\": \"\",\n            \"Links\": null,\n            \"OomScoreAdj\": 0,\n            \"PidMode\": \"\",\n            \"Privileged\": false,\n            \"PublishAllPorts\": false,\n            \"ReadonlyRootfs\": false,\n            \"SecurityOpt\": null,\n            \"UTSMode\": \"\",\n            \"UsernsMode\": \"\",\n            \"ShmSize\": 67108864,\n            \"Runtime\": \"runc\",\n            \"Isolation\": \"\",\n            \"CpuShares\": 0,\n            \"Memory\": 0,\n            \"NanoCpus\": 0,\n            \"CgroupParent\": \"\",\n            \"BlkioWeight\": 0,\n            \"BlkioWeightDevice\": null,\n            \"BlkioDeviceReadBps\": null,\n            \"BlkioDeviceWriteBps\": null,\n            \"BlkioDeviceReadIOps\": null,\n            \"BlkioDeviceWriteIOps\": null,\n            \"CpuPeriod\": 0,\n            \"CpuQuota\": 0,\n            \"CpuRealtimePeriod\": 0,\n            \"CpuRealtimeRuntime\": 0,\n            \"CpusetCpus\": \"\",\n            \"CpusetMems\": \"\",\n            \"Devices\": null,\n            \"DeviceCgroupRules\": null,\n            \"DeviceRequests\": null,\n            \"MemoryReservation\": 0,\n            \"MemorySwap\": 0,\n            \"MemorySwappiness\": null,\n            \"OomKillDisable\": null,\n            \"PidsLimit\": null,\n            \"Ulimits\": null,\n            \"CpuCount\": 0,\n            \"CpuPercent\": 0,\n            \"IOMaximumIOps\": 0,\n            \"IOMaximumBandwidth\": 0,\n            \"MaskedPaths\": [\n                \"/proc/asound\",\n                \"/proc/acpi\",\n                \"/proc/interrupts\",\n                \"/proc/kcore\",\n                \"/proc/keys\",\n                \"/proc/latency_stats\",\n                \"/proc/timer_list\",\n                \"/proc/timer_stats\",\n                \"/proc/sched_debug\",\n                \"/proc/scsi\",\n                \"/sys/firmware\",\n                \"/sys/devices/virtual/powercap\"\n            ],\n            \"ReadonlyPaths\": [\n                \"/proc/bus\",\n                \"/proc/fs\",\n                \"/proc/irq\",\n                \"/proc/sys\",\n                \"/proc/sysrq-trigger\"\n            ]\n        },\n        \"GraphDriver\": {\n            \"Data\": null,\n            \"Name\": \"overlayfs\"\n        },\n        \"Mounts\": [],\n        \"Config\": {\n            \"Hostname\": \"be5dc3112b4a\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": true,\n            \"AttachStderr\": true,\n            \"ExposedPorts\": {\n                \"8081/tcp\": {}\n            },\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": [\n                \"BACKEND_URL=http://backend:8080\",\n                \"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"NODE_VERSION=22.23.2\",\n                \"YARN_VERSION=1.22.22\"\n            ],\n            \"Cmd\": [\n                \"node\",\n                \"server.cjs\"\n            ],\n            \"Image\": \"bb_acceptance_c9b01cb632224ffd9dc4-frontend\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"/app\",\n            \"Entrypoint\": [\n                \"docker-entrypoint.sh\"\n            ],\n            \"OnBuild\": null,\n            \"Labels\": {\n                \"blackbox.acceptance.identity\": \"bb_acceptance_c9b01cb632224ffd9dc4\",\n                \"com.docker.compose.config-hash\": \"90cc170428f9ec81ee14c2aae440d69f7a03bd9b8fa73ba3417948b5ffa314aa\",\n                \"com.docker.compose.container-number\": \"1\",\n                \"com.docker.compose.depends_on\": \"\",\n                \"com.docker.compose.image\": \"sha256:905adbe69f85c5a0370fb1d7ba9da5edf5a2558d0498bf353ea055f08752b12a\",\n                \"com.docker.compose.oneoff\": \"False\",\n                \"com.docker.compose.project\": \"bb_acceptance_c9b01cb632224ffd9dc4\",\n                \"com.docker.compose.project.config_files\": \"/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/runtime/owned-compose.json\",\n                \"com.docker.compose.project.working_dir\": \"/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/runtime\",\n                \"com.docker.compose.service\": \"frontend\",\n                \"com.docker.compose.version\": \"2.39.2\"\n            }\n        },\n        \"NetworkSettings\": {\n            \"Bridge\": \"\",\n            \"SandboxID\": \"93d79f09d27ff9acb47fb88da9841a3d95a8689ca5aee4c10d58759c02727b3e\",\n            \"SandboxKey\": \"/var/run/docker/netns/93d79f09d27f\",\n            \"Ports\": {\n                \"8081/tcp\": [\n                    {\n                        \"HostIp\": \"127.0.0.1\",\n                        \"HostPort\": \"55000\"\n                    }\n                ]\n            },\n            \"HairpinMode\": false,\n            \"LinkLocalIPv6Address\": \"\",\n            \"LinkLocalIPv6PrefixLen\": 0,\n            \"SecondaryIPAddresses\": null,\n            \"SecondaryIPv6Addresses\": null,\n            \"EndpointID\": \"\",\n            \"Gateway\": \"\",\n            \"GlobalIPv6Address\": \"\",\n            \"GlobalIPv6PrefixLen\": 0,\n            \"IPAddress\": \"\",\n            \"IPPrefixLen\": 0,\n            \"IPv6Gateway\": \"\",\n            \"MacAddress\": \"\",\n            \"Networks\": {\n                \"bb_acceptance_c9b01cb632224ffd9dc4_default\": {\n                    \"IPAMConfig\": null,\n                    \"Links\": null,\n                    \"Aliases\": [\n                        \"bb_acceptance_c9b01cb632224ffd9dc4-frontend-1\",\n                        \"frontend\"\n                    ],\n                    \"MacAddress\": \"2e:c7:8d:df:1b:2f\",\n                    \"DriverOpts\": null,\n                    \"GwPriority\": 0,\n                    \"NetworkID\": \"b33d192d58d1f7aca963c811b0819652813a9520d98fc0636e73f8b99705bf35\",\n                    \"EndpointID\": \"310ba6592036212f65d3455e17d1f436116c138f5fe5591ce51cb2c2a795d63b\",\n                    \"Gateway\": \"192.168.96.1\",\n                    \"IPAddress\": \"192.168.96.2\",\n                    \"IPPrefixLen\": 20,\n                    \"IPv6Gateway\": \"\",\n                    \"GlobalIPv6Address\": \"\",\n                    \"GlobalIPv6PrefixLen\": 0,\n                    \"DNSNames\": [\n                        \"bb_acceptance_c9b01cb632224ffd9dc4-frontend-1\",\n                        \"frontend\",\n                        \"be5dc3112b4a\"\n                    ]\n                }\n            }\n        },\n        \"ImageManifestDescriptor\": {\n            \"mediaType\": \"application/vnd.oci.image.manifest.v1+json\",\n            \"digest\": \"sha256:6db3864baa43b424621dcb99c839d3d02037465a4bfcae59a0271a94f2280ff5\",\n            \"size\": 1430,\n            \"platform\": {\n                \"architecture\": \"arm64\",\n                \"os\": \"linux\"\n            }\n        }\n    }\n]\n"
+      }
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "bb_acceptance_c9b01cb632224ffd9dc4",
+        "-f",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/runtime/owned-compose.json",
+        "port",
+        "frontend",
+        "8081"
+      ],
+      "result": {
+        "durationSeconds": 0.141,
+        "exitCode": 0,
+        "status": "PASS",
+        "stderr": "",
+        "stdout": "127.0.0.1:55000\n"
+      }
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "bb_acceptance_c9b01cb632224ffd9dc4",
+        "-f",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/runtime/owned-compose.json",
+        "logs",
+        "--no-color"
+      ],
+      "result": {
+        "durationSeconds": 0.159,
+        "exitCode": 0,
+        "status": "PASS",
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "bb_acceptance_c9b01cb632224ffd9dc4",
+        "-f",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/runtime/owned-compose.json",
+        "down",
+        "-v",
+        "--remove-orphans"
+      ],
+      "result": {
+        "durationSeconds": 10.662,
+        "exitCode": 0,
+        "status": "PASS",
+        "stderr": " Container bb_acceptance_c9b01cb632224ffd9dc4-backend-1  Stopping\n Container bb_acceptance_c9b01cb632224ffd9dc4-frontend-1  Stopping\n Container bb_acceptance_c9b01cb632224ffd9dc4-backend-1  Stopped\n Container bb_acceptance_c9b01cb632224ffd9dc4-backend-1  Removing\n Container bb_acceptance_c9b01cb632224ffd9dc4-frontend-1  Stopped\n Container bb_acceptance_c9b01cb632224ffd9dc4-frontend-1  Removing\n Container bb_acceptance_c9b01cb632224ffd9dc4-backend-1  Removed\n Container bb_acceptance_c9b01cb632224ffd9dc4-frontend-1  Removed\n Network bb_acceptance_c9b01cb632224ffd9dc4_default  Removing\n Network bb_acceptance_c9b01cb632224ffd9dc4_default  Removed\n",
+        "stdout": ""
+      }
+    }
+  ],
+  "durationSeconds": 4.203,
+  "frontendProbe": {
+    "httpStatus": 200,
+    "status": "PASS",
+    "url": "http://127.0.0.1:55000/"
+  },
+  "identity": "bb_acceptance_c9b01cb632224ffd9dc4",
+  "status": "PASS",
+  "urls": {
+    "backend": "http://127.0.0.1:55001",
+    "frontend": "http://127.0.0.1:55000"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "acceptancePlanHash": "2cfb0fa56ed9567ca9d754da0dbdcc1b087028dfe13a8cc1ea69ecfa15782019",
+  "adapterExecution": {
+    "durationSeconds": 0.291,
+    "evidencePath": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage3/raw-adapter-evidence.json",
+    "exitCode": 0,
+    "status": "PASS",
+    "stderr": "",
+    "stdout": ""
+  },
+  "adapterHash": "82cd23147e00b579c7253c91b41027b72256679b56ce741655e7ad161b8395a3",
+  "adapterManifestPath": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/stage6-real-revalidation-smoke-20260904T224228Z/acceptance/api.json",
+  "backendAcceptanceVersion": "black-box-backend-acceptance-v1",
+  "backendBaseUrl": "http://127.0.0.1:55001",
+  "businessAcceptanceStage": "BACKEND_API_ONLY",
+  "coverageMatrixHash": "48f060b30690bc745747b30bc386752bc227d23055d6f52d753d7644b207ca42",
+  "customerFunctionalSourceChanges": 0,
+  "customerSourceHash": "9745ce76a6a7f2ac1660452c6b6091e50061d07dc693aaaa989a1503f80a8f92",
+  "durationSeconds": 0.298,
+  "firstShotMetrics": {
+    "backendObligationsFailedFirstShot": 1,
+    "backendObligationsPassedFirstShot": 0
+  },
+  "frameworkChanges": 0,
+  "freezeManifestHash": "1e07d2381e0275e9203d83ebdc87afb470ff1642988741b805f8f032107e2b33",
+  "frozenTruthChanges": 0,
+  "obligationResults": [
+    {
+      "actualResult": "Before={'count': 0}; post={'count': 2}; read-back={'count': 2}",
+      "durationSeconds": 0,
+      "evidence": {
+        "readBack": {
+          "count": 2
+        }
+      },
+      "expectedResult": "One increment changes zero to one and reads back one.",
+      "failureOwner": "CUSTOMER_CODE",
+      "findings": [],
+      "httpInteractions": [
+        {
+          "id": "1",
+          "method": "GET",
+          "path": "/counter",
+          "responseBody": {
+            "count": 0
+          },
+          "status": 200
+        },
+        {
+          "id": "2",
+          "method": "POST",
+          "path": "/counter",
+          "responseBody": {
+            "count": 2
+          },
+          "status": 200
+        },
+        {
+          "id": "3",
+          "method": "GET",
+          "path": "/counter",
+          "responseBody": {
+            "count": 2
+          },
+          "status": 200
+        }
+      ],
+      "obligationId": "ACC-API",
+      "sourceRequirementIds": [
+        "REQ-API"
+      ],
+      "status": "FAIL"
+    }
+  ],
+  "schemaVersion": 1,
+  "status": "FAIL",
+  "summary": {
+    "requiredBackendObligationsBlocked": 0,
+    "requiredBackendObligationsExecutable": 1,
+    "requiredBackendObligationsExecuted": 1,
+    "requiredBackendObligationsFailed": 1,
+    "requiredBackendObligationsPassed": 0,
+    "requiredBackendObligationsPlanned": 1,
+    "requiredBackendObligationsUnaccounted": 0
+  }
+}

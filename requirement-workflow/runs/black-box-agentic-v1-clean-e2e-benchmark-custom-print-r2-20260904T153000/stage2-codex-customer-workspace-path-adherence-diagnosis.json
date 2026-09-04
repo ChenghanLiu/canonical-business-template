@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "black-box-agentic-v1-clean-e2e-benchmark-custom-print-r2-20260904T153000",
+  "status": "COMPLETE",
+  "intendedCustomerRoot": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers",
+  "intendedCustomerWorkspace": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/clean-e2e-custom-print-r2-20260904T153000/customer",
+  "intendedResultPath": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/clean-e2e-custom-print-r2-20260904T153000/customer/generation-result.json",
+  "providerCwd": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/clean-e2e-custom-print-r2-20260904T153000/customer",
+  "providerCwdEvidenceLevel": "EXACT_SESSION_METADATA_AND_CODE",
+  "normalizedCodexCommand": "codex --ask-for-approval never --sandbox danger-full-access exec --cd /Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/clean-e2e-custom-print-r2-20260904T153000/customer --skip-git-repo-check -",
+  "commandSemantics": {
+    "workingDirectory": "subprocess cwd and codex exec --cd both select the intended customer workspace",
+    "sandbox": "danger-full-access permits writes outside the selected working root",
+    "approvals": "never",
+    "promptInput": "stdin, selected by final '-' argument",
+    "resultBehavior": "textual prompt instruction plus framework post-run load from one canonical absolute path"
+  },
+  "actualOutputRoots": [
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/clean-e2e-custom-print-r2-20260904T153000/customer",
+      "scope": "approved partial output",
+      "files": 4
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-custom-print-r2-20260904T153000/customer",
+      "scope": "unapproved primary output under Developer parent",
+      "files": 14
+    }
+  ],
+  "actualResultPath": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-custom-print-r2-20260904T153000/customer/generation-result.json",
+  "firstPathDivergence": {
+    "sessionJsonlLine": 56,
+    "sessionOrdinal": 55,
+    "tool": "apply_patch",
+    "artifact": "backend/src/index.js",
+    "expectedPath": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/clean-e2e-custom-print-r2-20260904T153000/customer/backend/src/index.js",
+    "actualPath": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-custom-print-r2-20260904T153000/customer/backend/src/index.js",
+    "pathMutation": "the model-generated absolute path omitted '-customers/clean-e2e-'",
+    "precedingWrites": "docker-compose.yml, backend/package.json, backend/src/db.js, and backend/src/auth.js used the correct approved root"
+  },
+  "rootCauseClassification": [
+    "L_SANDBOX_WRITE_ROOT_CONFIGURATION_DOES_NOT_CONFINE_CODEX",
+    "M_MODEL_GENERATED_ABSOLUTE_PATH_TRANSCRIPTION_DIVERGENCE"
+  ],
+  "classesRejected": {
+    "A_CODEX_CWD_NOT_CUSTOMER_WORKSPACE": false,
+    "B_CODEX_CLI_WORKDIR_ARGUMENT_MISSING": false,
+    "C_CODEX_CLI_WORKDIR_ARGUMENT_WRONG": false,
+    "D_GLOBAL_OPTION_ORDER_OR_CLI_SEMANTICS": false,
+    "E_COMPILED_PROMPT_CONTAINS_WRONG_WORKSPACE": false,
+    "F_PROMPT_CONTAINS_MULTIPLE_CONFLICTING_PATHS": false,
+    "H_PROVIDER_LAUNCHES_FROM_FRAMEWORK_REPO": false,
+    "I_CUSTOMER_WORKSPACE_CREATED_BUT_NOT_USED_AS_CODEX_CWD": false,
+    "J_RELATIVE_PATHS_FROM_UNEXPECTED_DIRECTORY": false
+  },
+  "boundaryMode": "DETECTED_AFTER_WRITE",
+  "promptPathCorrect": true,
+  "technicalWorkdirCorrect": true,
+  "technicalCustomerWriteBoundaryEnforced": false,
+  "resultPathAuthority": "FRAMEWORK_CANONICAL_POST_RUN_LOOKUP_AND_IDENTITY_VALIDATION",
+  "customerSourcePathAuthority": "UNCONFINED_AGENT_TOOL_WRITES_WITH_APPROVED_CWD_ONLY",
+  "stage21Assessment": "Canonical result lookup was deterministic, but generated source placement remained dependent on agent path compliance. The narrow wrong-path check only examines the run parent and did not discover this arbitrary Developer sibling.",
+  "proactiveConfinementAvailable": {
+    "available": true,
+    "installedCliMechanism": "--sandbox workspace-write with the exact --cd root and no --add-dir",
+    "currentConfigurationUsesMechanism": false,
+    "evidence": "codex 0.153.0 local help describes workspace-write and --cd as the primary working root; danger-full-access explicitly removes filesystem confinement"
+  },
+  "recommendedMinimalFix": "FIX_STAGE2_CODEX_CUSTOMER_WORKSPACE_TECHNICAL_CONFINEMENT: invoke Codex with workspace-write, retain both subprocess cwd and --cd at the exact approved customer workspace, provide no additional writable directory, fail pre-invocation if resolved roots differ, and retain canonical post-run identity validation.",
+  "confidence": "HIGH",
+  "evidenceRefs": [
+    "requirement-workflow/blackbox/generation/provider/boundary.py",
+    "requirement-workflow/blackbox/generation/executor.py",
+    "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r2-20260904T153000/stage2/compiled-generation-prompt.md",
+    "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r2-20260904T153000/stage2/generation-prompt-manifest.json",
+    "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/clean-e2e-custom-print-r2-20260904T153000/stage2-generation-result.json",
+    "/Users/liuchenghan/.codex/sessions/2026/09/04/rollout-2026-09-04T15-39-24-01a06dee-d760-7201-bb14-f4c53e7df99f.jsonl",
+    "/Users/liuchenghan/Developer/canonical-workflow-blackbox-custom-print-r2-20260904T153000/customer/generation-result.json",
+    "local codex --help and codex exec --help for version 0.153.0"
+  ],
+  "immutability": {
+    "frameworkFilesChanged": 0,
+    "customerFilesChanged": 0,
+    "codexAgentInvocations": 0,
+    "benchmarkAttempts": 0,
+    "approvedCustomerTreeHash": "81098c4f857fc5f5149d759c8de1df2728ea4e6c6da2279fba50fa8655961292",
+    "misplacedCustomerTreeHash": "4df7ad78c2fca4b010d4c3584c5a7a0745bb22b7f5e7f6449e01c3499f7c3677"
+  }
+}

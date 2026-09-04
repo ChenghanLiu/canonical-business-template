@@ -1,0 +1,116 @@
+{
+  "findingContractVersion": "black-box-finding-v1",
+  "priorRepairHistory": [],
+  "repairVersion": "black-box-bounded-repair-v1",
+  "repairableFindings": [
+    {
+      "actualResult": "Before={'count': 0}; post={'count': 2}; read-back={'count': 2}",
+      "evidence": {
+        "actualResult": "Before={'count': 0}; post={'count': 2}; read-back={'count': 2}",
+        "durationSeconds": 0,
+        "evidence": {
+          "readBack": {
+            "count": 2
+          }
+        },
+        "expectedResult": "One increment changes zero to one and reads back one.",
+        "failureOwner": "CUSTOMER_CODE",
+        "findings": [],
+        "httpInteractions": [
+          {
+            "id": "1",
+            "method": "GET",
+            "path": "/counter",
+            "responseBody": {
+              "count": 0
+            },
+            "status": 200
+          },
+          {
+            "id": "2",
+            "method": "POST",
+            "path": "/counter",
+            "responseBody": {
+              "count": 2
+            },
+            "status": 200
+          },
+          {
+            "id": "3",
+            "method": "GET",
+            "path": "/counter",
+            "responseBody": {
+              "count": 2
+            },
+            "status": 200
+          }
+        ],
+        "obligationId": "ACC-API",
+        "sourceRequirementIds": [
+          "REQ-API"
+        ],
+        "status": "FAIL"
+      },
+      "evidenceRefs": [],
+      "expectedResult": "One increment changes zero to one and reads back one.",
+      "failureOwner": "CUSTOMER_CODE",
+      "findingId": "stage3:ACC-API",
+      "obligationId": "ACC-API",
+      "sourceRequirementIds": [
+        "REQ-API"
+      ],
+      "stage": "STAGE_3_BACKEND_API"
+    },
+    {
+      "actualResult": "Before=0; after action and reload=2",
+      "evidence": {
+        "actualResult": "Before=0; after action and reload=2",
+        "browserEvidenceRefs": [
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/ui.json"
+        ],
+        "consoleEvidenceRefs": [
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/console.json"
+        ],
+        "durationSeconds": 0,
+        "evidence": {
+          "readBack": {
+            "count": "2"
+          }
+        },
+        "expectedResult": "Increase changes zero to one and browser reload still shows one.",
+        "failureOwner": "CUSTOMER_CODE",
+        "findings": [],
+        "networkEvidenceRefs": [
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/network.json"
+        ],
+        "obligationId": "ACC-UI",
+        "readBackEvidenceRefs": [
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/readback.json"
+        ],
+        "screenshotRefs": [
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/desktop.png"
+        ],
+        "sourceRequirementIds": [
+          "REQ-UI"
+        ],
+        "status": "FAIL"
+      },
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/ui.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/desktop.png",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/network.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/console.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/readback.json"
+      ],
+      "expectedResult": "Increase changes zero to one and browser reload still shows one.",
+      "failureOwner": "CUSTOMER_CODE",
+      "findingId": "stage4:ACC-UI",
+      "obligationId": "ACC-UI",
+      "sourceRequirementIds": [
+        "REQ-UI"
+      ],
+      "stage": "STAGE_4_BROWSER_E2E"
+    }
+  ],
+  "schemaVersion": 1
+}

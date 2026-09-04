@@ -1,0 +1,40 @@
+schema:
+  id: black-box-acceptance-plan-v1
+  version: 1
+  purpose: "Business-oriented WHAT-to-prove acceptance plan for Black-Box Agentic V1."
+  requiredTopLevel:
+    - schemaVersion
+    - acceptancePlanVersion
+    - principle
+    - source
+    - sourceRequirements
+    - acceptanceObligations
+    - ambiguities
+    - coverageSummary
+    - status
+    - qualityGate
+  controlledValues:
+    status:
+      - PASS
+      - FAIL
+      - NEEDS_REQUIREMENT_CLARIFICATION
+    evidenceRequirements:
+      - BACKEND_API
+      - BROWSER
+      - PERSISTENCE
+      - AUTHORIZATION
+      - VISUAL
+      - NEGATIVE_BEHAVIOR
+    criticality:
+      - REQUIRED
+      - OPTIONAL
+      - DOCUMENTARY
+  forbiddenCanonicalFields:
+    - responsePath
+    - collectionPath
+    - controllerPath
+    - runtimeRoleEnum
+    - javaClassName
+    - dtoName
+    - frontendComponent
+    - databaseTable

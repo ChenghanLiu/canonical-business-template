@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Counter</title>
+<style>body{margin:0;font:18px system-ui;color:#202124;background:#fff}header{padding:20px 24px;border-bottom:1px solid #ddd}main{max-width:600px;margin:40px auto;padding:24px}h1{font-size:28px}output{display:block;font-size:48px;min-height:70px;color:#116649}button{font:inherit;padding:12px 24px;background:#116649;color:white;border:0;border-radius:4px;cursor:pointer}button:disabled{opacity:.6}</style></head>
+<body><header>Operations</header><main><h1>Counter</h1><output id="count" aria-live="polite">...</output><button type="button">Increase</button></main>
+<script>
+const count = document.querySelector('#count');
+const button = document.querySelector('button');
+async function refresh() { count.textContent = (await (await fetch('/api/counter')).json()).count; }
+button.addEventListener('click', async () => { button.disabled = true; try { await fetch('/api/counter', {method:'POST'}); await refresh(); } finally { button.disabled = false; } });
+refresh();
+</script></body></html>

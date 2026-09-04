@@ -1,0 +1,142 @@
+{
+  "task": "REPLACE_STAGE6_SYNTHETIC_REVALIDATOR_WITH_REAL_ACCEPTANCE_REVALIDATION",
+  "status": "COMPLETE",
+  "productionRevalidatorType": "REAL_ACCEPTANCE_REVALIDATION",
+  "syntheticDefaultRemoved": true,
+  "failClosedWithoutRealDependencies": true,
+  "buildRevalidationIntegrated": true,
+  "runtimeRecreateIntegrated": true,
+  "stage3Integrated": true,
+  "stateIsolationIntegrated": true,
+  "stage4Integrated": true,
+  "stage5Integrated": true,
+  "canonicalFindingOutput": true,
+  "sourceHashVerified": true,
+  "acceptanceImmutabilityVerified": true,
+  "regressionDetectionVerified": true,
+  "oneRoundConvergenceTest": "PASS",
+  "twoRoundConvergenceTest": "PASS",
+  "budgetExhaustionTest": "PASS",
+  "liveRepairSmokeStatus": "PASS",
+  "fullRegressionStatus": "PASS",
+  "focusedTests": {
+    "tests": 26,
+    "status": "PASS",
+    "durationSeconds": 56.022
+  },
+  "fullRegression": {
+    "tests": 257,
+    "passed": 256,
+    "errors": 0,
+    "failures": 0,
+    "skipped": [
+      [
+        "test_live_fresh_restore_runtime_and_reachability (requirement-workflow.blackbox.delivery.tests.test_portable_delivery.PortableDeliveryTests)",
+        "bounded live delivery smoke is opt-in"
+      ]
+    ],
+    "status": "PASS",
+    "durationSeconds": 99.901
+  },
+  "stageTestCounts": {
+    "stage1": 16,
+    "stage2": 101,
+    "stage3": 19,
+    "stage4": 24,
+    "stage5": 20,
+    "stage6": 46,
+    "stage7": 31
+  },
+  "additionalVerification": {
+    "mavenTest": {
+      "status": "PASS",
+      "tests": 26
+    },
+    "mavenPackage": {
+      "status": "PASS",
+      "tests": 26
+    },
+    "frontendBuild": "PASS",
+    "pythonSyntax": {
+      "status": "PASS",
+      "files": 45
+    },
+    "nodeSyntax": "PASS",
+    "gitDiffCheck": "PASS",
+    "gitFsckFull": "PASS"
+  },
+  "repairBudget": {
+    "maximumRounds": 2,
+    "thirdRoundAllowed": false,
+    "nonCustomerFailureTriggersAnotherRound": false
+  },
+  "liveSmoke": {
+    "attempts": 1,
+    "runId": "stage6-real-revalidation-smoke-20260904T224228Z",
+    "initialAcceptance": "FAIL",
+    "initialCustomerOwnedFindings": 2,
+    "repairRounds": 1,
+    "changedFiles": [
+      "backend/server.cjs"
+    ],
+    "initialSourceHash": "94c29fc78dd95ce1619949596f6ced00eeb5f295f153286a3101046e95191718",
+    "repairedSourceHash": "e76285679b7a3e2984098c56ce7cdaea032c76b30524e0970993c3dba6b76d4c",
+    "revalidatedSourceHash": "e76285679b7a3e2984098c56ce7cdaea032c76b30524e0970993c3dba6b76d4c",
+    "build": "PASS",
+    "runtime": "PASS",
+    "stage3": "PASS",
+    "stage4": "PASS",
+    "stage5": "PASS",
+    "finalAcceptance": "PASS",
+    "runtimeCleanup": "PASS",
+    "codexDurationSeconds": 15.341,
+    "totalDurationSeconds": 55.651,
+    "frameworkMutations": 0,
+    "acceptanceMutations": 0,
+    "manualCustomerSourceEdits": 0,
+    "evidencePath": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/stage6-live-real-repair-revalidation-smoke-result.json"
+  },
+  "scope": {
+    "existingFilesChanged": [
+      "requirement-workflow/blackbox/browser_acceptance/browser_acceptance.py",
+      "requirement-workflow/blackbox/repair/bounded_repair.py",
+      "requirement-workflow/blackbox/repair/tests/test_bounded_repair.py",
+      "requirement-workflow/blackbox/visual_qa/visual_qa.py"
+    ],
+    "newFiles": [
+      "requirement-workflow/blackbox/acceptance_findings.py",
+      "requirement-workflow/blackbox/acceptance_revalidation.py",
+      "requirement-workflow/blackbox/acceptance_runtime.py",
+      "requirement-workflow/blackbox/repair/tests/revalidation_fixture.py",
+      "requirement-workflow/blackbox/repair/tests/run_live_revalidation_smoke.py",
+      "requirement-workflow/blackbox/repair/tests/test_real_revalidation.py",
+      "requirement-workflow/blackbox/repair/tests/fixtures/api-adapter.py",
+      "requirement-workflow/blackbox/repair/tests/fixtures/browser-adapter.cjs",
+      "requirement-workflow/blackbox/repair/tests/fixtures/counter-backend.cjs",
+      "requirement-workflow/blackbox/repair/tests/fixtures/counter-frontend.cjs",
+      "requirement-workflow/blackbox/repair/tests/fixtures/counter.html",
+      "requirement-workflow/blackbox/repair/tests/fixtures/reset.py"
+    ],
+    "canonicalFindingContractChanged": false,
+    "nodePolicyChanged": false,
+    "masterPromptChanged": false,
+    "stage1SemanticsChanged": false,
+    "stage7BehaviorChanged": false,
+    "r3CustomerChanged": false,
+    "r3HistoricalEvidenceChanged": false,
+    "r3RunFilesCompared": 11,
+    "r3CustomerFilesCompared": 21,
+    "domainSpecificProductionRulesAdded": 0,
+    "duplicateValidationEnginesAdded": false,
+    "businessRuntimeDslAdded": false,
+    "customerSourceSemanticScannerAdded": false,
+    "frameworkComplexity": "MEDIUM"
+  },
+  "limits": [
+    "Controlled Node full-stack smoke, not the R4 business benchmark.",
+    "Owned Docker Compose service/port context is required; shared/privileged runtime configurations fail closed.",
+    "Build verification runs in an isolated copy; generated dependency/build outputs have a separately recorded hash.",
+    "Zero-findings routing preserves the existing zero-repair path; it does not replace upstream initial business validation."
+  ],
+  "recommendedNextAction": "RUN_BLACK_BOX_AGENTIC_V1_CLEAN_END_TO_END_BENCHMARK_CUSTOM_PRINT_R4"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "bb_acceptance_c9b01cb632224ffd9dc4",
+  "networks": {
+    "default": {
+      "name": "bb_acceptance_c9b01cb632224ffd9dc4_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "backend": {
+      "build": {
+        "context": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/stage6-real-revalidation-smoke-20260904T224228Z/.blackbox-validation-52_pcdja/customer/backend",
+        "dockerfile": "Dockerfile"
+      },
+      "command": null,
+      "entrypoint": null,
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "target": 8080,
+          "published": "0",
+          "host_ip": "127.0.0.1",
+          "protocol": "tcp"
+        }
+      ],
+      "image": "bb_acceptance_c9b01cb632224ffd9dc4-backend",
+      "labels": {
+        "blackbox.acceptance.identity": "bb_acceptance_c9b01cb632224ffd9dc4"
+      }
+    },
+    "frontend": {
+      "build": {
+        "context": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/stage6-real-revalidation-smoke-20260904T224228Z/.blackbox-validation-52_pcdja/customer/frontend",
+        "dockerfile": "Dockerfile"
+      },
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "BACKEND_URL": "http://backend:8080"
+      },
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "target": 8081,
+          "published": "0",
+          "host_ip": "127.0.0.1",
+          "protocol": "tcp"
+        }
+      ],
+      "image": "bb_acceptance_c9b01cb632224ffd9dc4-frontend",
+      "labels": {
+        "blackbox.acceptance.identity": "bb_acceptance_c9b01cb632224ffd9dc4"
+      }
+    }
+  }
+}

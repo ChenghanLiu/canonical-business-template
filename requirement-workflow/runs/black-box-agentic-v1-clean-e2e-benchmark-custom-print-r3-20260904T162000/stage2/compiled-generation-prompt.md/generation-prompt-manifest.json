@@ -1,0 +1,66 @@
+{
+  "compiledPromptPath": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r3-20260904T162000/stage2/compiled-generation-prompt.md/compiled-generation-prompt.md",
+  "hashes": {
+    "acceptancePlanHash": "99f4c9bf71703ef0cb978ef86f061d8244e468bfddce456b62de0649fffd58f7",
+    "compiledGenerationPromptFileHash": "bb4929c01dcd99e5c7ab4253e1f9813b1c2cb2e9edf727476eb1d5f86d76f93c",
+    "compiledGenerationPromptHash": "ceec9e79c05ab0173ce3d154901da88d71809cbd731a84da88250aa034b987e7",
+    "coverageMatrixHash": "f5a15e6fca861eb621f9a09896ec6ff6a4aa7b6735a4b01ceed4d9d4b392b579",
+    "masterPromptSourceHash": "61b1cd8b84a033bef111b1265d3a1632c4c1450f6bdc8230389879a1f6a1f724",
+    "requirementsHash": "f98c79c2d229472e5150804286e94fbf74c07f78f637463c079142e9455af444",
+    "uiDesignBriefHash": "4a797083eabb8f9c15c3b4d8c60211a9e811e9f18751ab9e37260dea7e6eb8e4"
+  },
+  "inputs": {
+    "acceptancePlanPath": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r3-20260904T162000/stage1/black-box-acceptance-plan-v1.json",
+    "coverageMatrixPath": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r3-20260904T162000/stage1/requirement-coverage-matrix.json",
+    "humanUiDesignBriefPath": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r3-20260904T162000/stage2/compiled-generation-prompt.md/ui-design-brief.md",
+    "requirementsPath": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r3-20260904T162000/requirements/custom-print-production-requirements-r2.md",
+    "uiDesignBriefPath": "requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r3-20260904T162000/stage2/compiled-generation-prompt.md/ui-design-brief.json"
+  },
+  "promptCompilerVersion": "black-box-generation-prompt-compiler-v1",
+  "promptModules": [
+    {
+      "hash": "ae05b35c34b0e664bb69b35584e8747c14d8797f4547382d86e470657add065a",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompts/master-generation-prompt-v1.md",
+      "title": "Master Generation Prompt",
+      "version": "master-generation-prompt-v1"
+    },
+    {
+      "hash": "cfa7feaba4ddb88057d25e312c4a6c71e10a1df064adda58d4602b649eebe294",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompts/engineering-standards-v1.md",
+      "title": "Engineering Standards",
+      "version": "engineering-standards-v1"
+    },
+    {
+      "hash": "3d95572f75193b5b3ad5f9fd2dd0c44649435b3e6205815244341f8077c515ae",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompts/generation-discipline-v1.md",
+      "title": "Generation Discipline",
+      "version": "generation-discipline-v1"
+    },
+    {
+      "hash": "3e2958f14a81d415fd21f3692966f464932376d4956121d1fa1b3a3d9b7a1789",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompts/ui-quality-contract-v1.md",
+      "title": "Canonical UI Quality Contract",
+      "version": "ui-quality-contract-v1"
+    },
+    {
+      "hash": "4fa3213ce8b7055109d219a34a02e07427d78fb360971722c0e5cc4ae53bc67c",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompts/customer-completeness-rules-v1.md",
+      "title": "Customer Completeness Rules",
+      "version": "customer-completeness-rules-v1"
+    },
+    {
+      "hash": "91529740b5c80a050eb9c52a56ae37e512403b06d3f67b73f308d0dd2a31db6f",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompts/security-workspace-rules-v1.md",
+      "title": "Security And Workspace Rules",
+      "version": "security-workspace-rules-v1"
+    }
+  ],
+  "schemaVersion": 1,
+  "versions": {
+    "EngineeringStandardsVersion": "engineering-standards-v1",
+    "GenerationDisciplineVersion": "generation-discipline-v1",
+    "MasterPromptVersion": "master-generation-prompt-v1",
+    "PromptCompilerVersion": "black-box-generation-prompt-compiler-v1",
+    "UIQualityContractVersion": "ui-quality-contract-v1"
+  }
+}

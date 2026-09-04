@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Black-Box Agentic Stage 2 Generation Result V1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "status",
+    "customerWorkspace",
+    "compiledPromptHash",
+    "backendBuild",
+    "frontendBuild",
+    "customerTests",
+    "runtimeStartup",
+    "generatedFilesSummary",
+    "unresolvedGenerationIssues"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "status": { "enum": ["GENERATED", "FAILED"] },
+    "customerWorkspace": { "type": "string" },
+    "compiledPromptHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "backendBuild": { "enum": ["PASS", "FAIL", "NOT_PRESENT"] },
+    "frontendBuild": { "enum": ["PASS", "FAIL", "NOT_PRESENT"] },
+    "customerTests": {
+      "type": "object",
+      "required": ["status", "count"],
+      "properties": {
+        "status": { "enum": ["PASS", "FAIL", "NOT_PRESENT"] },
+        "count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "runtimeStartup": { "enum": ["PASS", "FAIL", "NOT_RUN"] },
+    "generatedFilesSummary": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "unresolvedGenerationIssues": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": { "type": "string" }
+  },
+  "not": {
+    "anyOf": [
+      { "required": ["requirementsPassed"] },
+      { "required": ["acceptancePassed"] },
+      { "required": ["businessValidation"] },
+      { "required": ["canonicalAcceptance"] },
+      { "required": ["acceptanceResults"] }
+    ]
+  }
+}

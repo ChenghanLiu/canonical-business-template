@@ -1,0 +1,173 @@
+{
+  "pages": [
+    {
+      "blank": false,
+      "document": {
+        "scrollWidth": 1440
+      },
+      "elements": [
+        {
+          "name": "Increase",
+          "criticality": "CRITICAL",
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "left": 420,
+            "top": 266.5,
+            "right": 536.015625,
+            "bottom": 311.5,
+            "width": 116.015625,
+            "height": 45,
+            "visibleRatio": 1
+          }
+        }
+      ],
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/",
+      "networkEvents": [
+        {
+          "url": "http://127.0.0.1:55002/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55002/api/counter",
+          "status": 200
+        }
+      ],
+      "consoleEvents": [],
+      "pageErrors": []
+    },
+    {
+      "blank": false,
+      "document": {
+        "scrollWidth": 1024
+      },
+      "elements": [
+        {
+          "name": "Increase",
+          "criticality": "CRITICAL",
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "left": 212,
+            "top": 266.5,
+            "right": 328.015625,
+            "bottom": 311.5,
+            "width": 116.015625,
+            "height": 45,
+            "visibleRatio": 1
+          }
+        }
+      ],
+      "viewport": {
+        "name": "medium",
+        "width": 1024,
+        "height": 768
+      },
+      "route": "/",
+      "networkEvents": [
+        {
+          "url": "http://127.0.0.1:55002/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55002/api/counter",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55002/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55002/api/counter",
+          "status": 200
+        }
+      ],
+      "consoleEvents": [],
+      "pageErrors": []
+    },
+    {
+      "blank": false,
+      "document": {
+        "scrollWidth": 390
+      },
+      "elements": [
+        {
+          "name": "Increase",
+          "criticality": "CRITICAL",
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "left": 24,
+            "top": 266.5,
+            "right": 140.015625,
+            "bottom": 311.5,
+            "width": 116.015625,
+            "height": 45,
+            "visibleRatio": 1
+          }
+        }
+      ],
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "route": "/",
+      "networkEvents": [
+        {
+          "url": "http://127.0.0.1:55002/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55002/api/counter",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55002/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55002/api/counter",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55002/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:55002/api/counter",
+          "status": 200
+        }
+      ],
+      "consoleEvents": [],
+      "pageErrors": []
+    }
+  ],
+  "viewportSet": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "medium",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "screenshotRefs": [
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/repair/round-1/revalidation/stage5/desktop.png",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/repair/round-1/revalidation/stage5/medium.png",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/repair/round-1/revalidation/stage5/mobile.png"
+  ]
+}

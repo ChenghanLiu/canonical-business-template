@@ -1,0 +1,42 @@
+{
+  "accessibilityPriorities": [
+    "accessible control names",
+    "keyboard-reachable primary workflows",
+    "visible validation feedback"
+  ],
+  "antiTemplateCloneGuidance": "Share canonical quality foundations, but vary information architecture and page composition to fit this domain.",
+  "audience": "business users and administrators",
+  "compositionFingerprint": {
+    "chartProminence": "low unless analytics are required",
+    "detailInteraction": "context panel or dedicated detail page based on workflow depth",
+    "heroType": "domain media or none, depending on product need",
+    "homepageType": "action queue organized by urgency, owner, and state",
+    "kpiArrangement": "only when real operational metrics exist",
+    "layoutDensity": "compact",
+    "navigationType": "QUEUE_NAV",
+    "primaryWorkspaceType": "queue plus decision context workspace",
+    "tableProminence": "high"
+  },
+  "dashboardStrategy": "show operational facts only when backed by generated data or persisted state",
+  "domain": "scheduling operations",
+  "domainRationale": "The composition follows the dominant workflow signals in the raw requirements and frozen obligations.",
+  "homepageComposition": "action queue organized by urgency, owner, and state",
+  "informationDensity": "compact",
+  "interactionStyle": "review, approve, reject, and audit with clear feedback",
+  "localization": "use customer requirement language consistently; avoid mixed locale labels",
+  "mediaIntensity": "medium",
+  "navigationModel": "QUEUE_NAV",
+  "notableScreens": [
+    "primary workflow workspace",
+    "role-aware sign-in or account surface",
+    "approval queue",
+    "creation or submission form",
+    "detail/read-back view",
+    "responsive user-facing workflow"
+  ],
+  "primaryWorkspacePattern": "queue plus decision context workspace",
+  "schemaVersion": 1,
+  "uiDesignBriefHash": "4a797083eabb8f9c15c3b4d8c60211a9e811e9f18751ab9e37260dea7e6eb8e4",
+  "uiDesignBriefVersion": "black-box-ui-design-brief-v1",
+  "visualDirection": "polished operational interface with domain-specific hierarchy"
+}

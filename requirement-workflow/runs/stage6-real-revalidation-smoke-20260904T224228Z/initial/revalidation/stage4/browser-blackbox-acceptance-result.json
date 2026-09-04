@@ -1,0 +1,94 @@
+{
+  "acceptancePlanHash": "2cfb0fa56ed9567ca9d754da0dbdcc1b087028dfe13a8cc1ea69ecfa15782019",
+  "backendBaseUrl": "http://127.0.0.1:55001",
+  "browserAcceptanceVersion": "black-box-browser-acceptance-v1",
+  "browserAdapterHash": "82cd23147e00b579c7253c91b41027b72256679b56ce741655e7ad161b8395a3",
+  "browserAdapterManifestPath": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/stage6-real-revalidation-smoke-20260904T224228Z/acceptance/browser.json",
+  "businessAcceptanceStage": "BROWSER_E2E_ONLY",
+  "coverageMatrixHash": "48f060b30690bc745747b30bc386752bc227d23055d6f52d753d7644b207ca42",
+  "customerFunctionalSourceChanges": 0,
+  "customerSourceHash": "9745ce76a6a7f2ac1660452c6b6091e50061d07dc693aaaa989a1503f80a8f92",
+  "durationSeconds": 1.82,
+  "frameworkChanges": 0,
+  "freezeManifestHash": "1e07d2381e0275e9203d83ebdc87afb470ff1642988741b805f8f032107e2b33",
+  "frontendBaseUrl": "http://127.0.0.1:55000",
+  "frozenTruthChanges": 0,
+  "obligationResults": [
+    {
+      "actualResult": "Before=0; after action and reload=2",
+      "browserEvidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/ui.json"
+      ],
+      "consoleEvidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/console.json"
+      ],
+      "durationSeconds": 0,
+      "evidence": {
+        "readBack": {
+          "count": "2"
+        }
+      },
+      "expectedResult": "Increase changes zero to one and browser reload still shows one.",
+      "failureOwner": "CUSTOMER_CODE",
+      "findings": [],
+      "networkEvidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/network.json"
+      ],
+      "obligationId": "ACC-UI",
+      "readBackEvidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/readback.json"
+      ],
+      "screenshotRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/initial/revalidation/stage4/desktop.png"
+      ],
+      "sourceRequirementIds": [
+        "REQ-UI"
+      ],
+      "status": "FAIL"
+    }
+  ],
+  "schemaVersion": 1,
+  "stateIsolation": {
+    "buildArtifactReuse": true,
+    "cleanStateVerification": "PASS",
+    "durationSeconds": 0.429,
+    "resetAction": "executed",
+    "schemaVersion": 1,
+    "stage3RuntimeIdentity": "bb_acceptance_c9b01cb632224ffd9dc4",
+    "stage4RuntimeIdentity": "bb_acceptance_c9b01cb632224ffd9dc4",
+    "status": "PASS",
+    "steps": [
+      {
+        "commandProvided": true,
+        "durationSeconds": 0.217,
+        "exitCode": 0,
+        "name": "resetCommand",
+        "status": "PASS",
+        "stderr": "",
+        "stdout": ""
+      },
+      {
+        "commandProvided": true,
+        "durationSeconds": 0.212,
+        "exitCode": 0,
+        "name": "cleanStateCheckCommand",
+        "status": "PASS",
+        "stderr": "",
+        "stdout": "Clean state verified for bb_acceptance_c9b01cb632224ffd9dc4\n"
+      }
+    ],
+    "teardownAction": "not-provided"
+  },
+  "status": "FAIL",
+  "summary": {
+    "criticalConsoleErrors": 0,
+    "criticalNetworkErrors": 0,
+    "requiredBrowserObligationsBlocked": 0,
+    "requiredBrowserObligationsExecutable": 1,
+    "requiredBrowserObligationsExecuted": 1,
+    "requiredBrowserObligationsFailed": 1,
+    "requiredBrowserObligationsPassed": 0,
+    "requiredBrowserObligationsPlanned": 1,
+    "requiredBrowserObligationsUnaccounted": 0
+  }
+}
