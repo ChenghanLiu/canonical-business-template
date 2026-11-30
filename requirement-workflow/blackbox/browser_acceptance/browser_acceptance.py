@@ -2,7 +2,6 @@
 """Execute browser black-box acceptance against a running customer application."""
 
 import argparse
-import hashlib
 import json
 import os
 import subprocess
@@ -15,13 +14,17 @@ if str(BLACKBOX_DIR) not in sys.path:
     sys.path.insert(0, str(BLACKBOX_DIR))
 
 from freeze import data_hash, file_hash
+from evidence import select_obligations
+from adapter_runtime import is_binding, binding_errors, execute_binding, ExecutionContext
+from generation.provider.boundary import tree_hash as source_tree_hash
+from browser_diagnostics import critical_console_errors as console_diagnostics
+from browser_diagnostics import critical_network_errors as network_diagnostics
 
 
 BROWSER_ACCEPTANCE_VERSION = "black-box-browser-acceptance-v1"
 RESULT_STATUSES = {"PASS", "FAIL", "BLOCKED"}
-FAILURE_OWNERS = {"CUSTOMER_CODE", "BROWSER_ADAPTER", "FRAMEWORK", "ENVIRONMENT", ""}
+FAILURE_OWNERS = {"CUSTOMER_CODE", "BROWSER_ADAPTER", "ACCEPTANCE_BINDING", "FRAMEWORK", "ENVIRONMENT", ""}
 SENSITIVE_KEYS = {"authorization", "token", "access_token", "password", "secret", "cookie", "set-cookie", "api_key"}
-CRITICAL_CONSOLE_TYPES = {"error"}
 
 
 class BrowserAcceptanceError(RuntimeError):
@@ -38,19 +41,7 @@ def realpath(path):
 
 def tree_hash(root):
     root = realpath(root)
-    digest = hashlib.sha256()
-    ignored = {".git", "node_modules", "target", "dist", "build", ".DS_Store", "__pycache__"}
-    if not root.exists():
-        return ""
-    for path in sorted(root.rglob("*")):
-        if any(part in ignored for part in path.parts):
-            continue
-        if path.is_file() and not path.is_symlink():
-            digest.update(path.relative_to(root).as_posix().encode("utf-8"))
-            digest.update(b"\0")
-            digest.update(hashlib.sha256(path.read_bytes()).hexdigest().encode("ascii"))
-            digest.update(b"\0")
-    return digest.hexdigest()
+    return source_tree_hash(root) if root.exists() else ""
 
 
 def snapshot_files(paths):
@@ -124,13 +115,7 @@ def run_command(command, cwd, env=None, timeout_seconds=120):
 
 
 def select_browser_obligations(plan, required_only=True):
-    selected = []
-    for obligation in plan.get("acceptanceObligations") or []:
-        if required_only and obligation.get("criticality") != "REQUIRED":
-            continue
-        if "BROWSER" in set(obligation.get("evidenceRequirements") or []):
-            selected.append(obligation)
-    return selected
+    return select_obligations(plan, "BROWSER", required_only)
 
 
 def validate_adapter_manifest(manifest, selected_obligations):
@@ -140,7 +125,9 @@ def validate_adapter_manifest(manifest, selected_obligations):
     command = manifest.get("command")
     if manifest.get("schemaVersion") != 1:
         findings.append("schemaVersion must be 1")
-    if not isinstance(command, list) or not command:
+    if is_binding(manifest):
+        findings.extend(binding_errors(manifest))
+    elif not isinstance(command, list) or not command:
         findings.append("command must be a non-empty list")
     invalid = sorted(covered - selected_ids)
     if invalid:
@@ -167,7 +154,7 @@ def load_adapter_manifest(path, selected_obligations):
     return manifest
 
 
-def run_state_isolation(manifest_path, output_dir, timeout_seconds=120, runtime_env=None):
+def run_state_isolation(manifest_path, output_dir, timeout_seconds=120, runtime_env=None, runtime_context=None, plan=None):
     output_dir = realpath(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     if not manifest_path:
@@ -188,6 +175,15 @@ def run_state_isolation(manifest_path, output_dir, timeout_seconds=120, runtime_
     started = time.time()
     manifest_path = realpath(manifest_path)
     manifest = read_json(manifest_path)
+    if is_binding(manifest):
+        context = runtime_context or ExecutionContext.from_env(runtime_env)
+        dest = output_dir / "state-isolation-evidence.json"
+        execution = execute_binding(manifest, manifest_path.parent, "reset", plan or {}, dest, context, timeout_seconds)
+        evidence = read_json(dest) if execution["status"] == "PASS" else execution
+        evidence.setdefault("durationSeconds", execution["durationSeconds"])
+        evidence.setdefault("failedStep", "reset/cleanState")
+        dest.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        return evidence
     cwd = realpath(manifest.get("cwd") or manifest_path.parent)
     env = os.environ.copy()
     env.update({str(key): str(value) for key, value in (manifest.get("env") or {}).items()})
@@ -216,15 +212,42 @@ def run_state_isolation(manifest_path, output_dir, timeout_seconds=120, runtime_
         "durationSeconds": round(time.time() - started, 3),
         "steps": steps,
     }
+    if status != "PASS":
+        failed_step = next((item for item in steps if item["status"] != "PASS"), None)
+        evidence.update(state_isolation_failure(failed_step))
     (output_dir / "state-isolation-evidence.json").write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return evidence
 
 
-def execute_adapter(manifest, adapter_dir, evidence_output_path, plan_path, frontend_base_url, backend_base_url, output_dir, timeout_seconds=180):
+def state_isolation_failure(step):
+    failure = {"failureOwner": "FRAMEWORK", "actualResult": "Fresh browser runtime state could not be established.", "failedStep": step["name"] if step else "cleanStateCheckCommand"}
+    if not step:
+        return failure
+    if step["status"] == "TIMEOUT":
+        return dict(failure, failureOwner="ENVIRONMENT", actualResult="State isolation command timed out: " + step["name"])
+    # Only an executed, failing command can supply a structured failure owner.
+    if step["status"] != "FAIL" or not step.get("exitCode"):
+        return failure
+    try:
+        value = json.loads(step.get("stdout", ""))
+    except (ValueError, TypeError):
+        return failure
+    if (isinstance(value, dict) and isinstance(value.get("status"), str) and value["status"] in {"FAIL", "BLOCKED"}
+            and isinstance(value.get("failureOwner"), str) and value["failureOwner"] in FAILURE_OWNERS - {""}
+            and isinstance(value.get("actualResult"), str) and value["actualResult"].strip()):
+        failure.update(failureOwner=value["failureOwner"], actualResult=bounded_text(value["actualResult"]))
+    return failure
+
+
+def execute_adapter(manifest, adapter_dir, evidence_output_path, plan_path, frontend_base_url, backend_base_url, output_dir, timeout_seconds=180, runtime_env=None, runtime_context=None):
+    if is_binding(manifest):
+        context = runtime_context or ExecutionContext.from_env(dict(runtime_env or {}, BACKEND_BASE_URL=backend_base_url, FRONTEND_BASE_URL=frontend_base_url))
+        return execute_binding(manifest, adapter_dir, "browser", read_json(plan_path), evidence_output_path, context, timeout_seconds)
     adapter_dir = realpath(adapter_dir)
     evidence_output_path = realpath(evidence_output_path)
     evidence_output_path.parent.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
+    env.update(runtime_env or {})
     env.update(
         {
             "FRONTEND_BASE_URL": frontend_base_url,
@@ -256,23 +279,12 @@ def load_adapter_evidence(path):
 
 
 def critical_network_errors(result, run_evidence):
-    errors = []
-    for item in (run_evidence.get("networkEvents") or []) + (result.get("networkEvents") or []):
-        status = item.get("status")
-        failed = item.get("failed")
-        if failed or (isinstance(status, int) and status >= 500):
-            errors.append(item)
-    return errors
+    return network_diagnostics({"networkEvents": (run_evidence.get("networkEvents") or []) + (result.get("networkEvents") or [])})
 
 
 def critical_console_errors(result, run_evidence):
-    errors = []
-    ignored = [str(item) for item in (run_evidence.get("ignoredConsoleErrorSubstrings") or []) + (result.get("ignoredConsoleErrorSubstrings") or [])]
-    for item in (run_evidence.get("consoleEvents") or []) + (result.get("consoleEvents") or []):
-        text = str(item.get("text", ""))
-        if str(item.get("type", "")).lower() in CRITICAL_CONSOLE_TYPES and not any(pattern in text for pattern in ignored):
-            errors.append(item)
-    return errors
+    return console_diagnostics({key: (run_evidence.get(key) or []) + (result.get(key) or [])
+        for key in ("networkEvents", "consoleEvents", "ignoredConsoleErrorSubstrings")})
 
 
 def has_browser_proof(result, run_evidence):
@@ -316,6 +328,12 @@ def has_authorization(result):
 
 
 def validate_result_for_obligation(result, obligation, run_evidence):
+    if "caseReceipt" in result:
+        from case_receipt import read_judgment
+        return read_judgment(result, obligation)
+    # Version-1 command evidence is retained for historical compatibility only.
+    if "BROWSER" not in (obligation.get("evidenceRequirements") or []):
+        raise BrowserAcceptanceError("Browser acceptance requires a frozen BROWSER obligation.")
     findings = []
     status = result.get("status")
     if result.get("obligationId") != obligation.get("obligationId"):
@@ -395,6 +413,8 @@ def aggregate_results(selected_obligations, adapter_evidence):
                     "obligationId": oid,
                     "sourceRequirementIds": obligation.get("sourceRequirementIds") or [],
                     "status": "BLOCKED",
+                    "executionState": "BLOCKED_DEPENDENCY",
+                    "judgmentState": "UNVERIFIED",
                     "failureOwner": "BROWSER_ADAPTER",
                     "findings": ["required browser obligation unaccounted"],
                     "expectedResult": obligation.get("expectedResult"),
@@ -414,7 +434,7 @@ def aggregate_results(selected_obligations, adapter_evidence):
     summary = {
         "requiredBrowserObligationsPlanned": len(selected_obligations),
         "requiredBrowserObligationsExecutable": len([oid for oid in by_id if oid in selected_ids]),
-        "requiredBrowserObligationsExecuted": len([item for item in results if item.get("browserEvidenceRefs") or item.get("screenshotRefs")]),
+        "requiredBrowserObligationsExecuted": sum(item.get("executionState") == "EXECUTED" if "executionState" in item else bool(item.get("browserEvidenceRefs") or item.get("screenshotRefs")) for item in results),
         "requiredBrowserObligationsPassed": len([item for item in results if item["status"] == "PASS"]),
         "requiredBrowserObligationsFailed": len([item for item in results if item["status"] == "FAIL"]),
         "requiredBrowserObligationsBlocked": len([item for item in results if item["status"] == "BLOCKED"]),
@@ -432,7 +452,7 @@ def aggregate_results(selected_obligations, adapter_evidence):
     return top, summary, results
 
 
-def run_browser_acceptance(plan_path, coverage_matrix_path, freeze_manifest_path, customer_workspace, adapter_manifest_path, output_dir, frontend_base_url, backend_base_url, state_isolation_manifest_path=None, framework_root=None, timeout_seconds=180, runtime_env=None):
+def run_browser_acceptance(plan_path, coverage_matrix_path, freeze_manifest_path, customer_workspace, adapter_manifest_path, output_dir, frontend_base_url, backend_base_url, state_isolation_manifest_path=None, framework_root=None, timeout_seconds=180, runtime_env=None, runtime_context=None):
     started = time.time()
     plan_path = realpath(plan_path)
     coverage_matrix_path = realpath(coverage_matrix_path)
@@ -451,22 +471,24 @@ def run_browser_acceptance(plan_path, coverage_matrix_path, freeze_manifest_path
     manifest = load_adapter_manifest(adapter_manifest_path, selected)
     adapter_before = tree_hash(adapter_dir)
 
-    state_evidence = run_state_isolation(state_isolation_manifest_path, output_dir, timeout_seconds=timeout_seconds, runtime_env=runtime_env)
+    runtime_env = dict(runtime_env or {}, CUSTOMER_WORKSPACE=str(customer_workspace))
+    state_evidence = run_state_isolation(state_isolation_manifest_path, output_dir, timeout_seconds=timeout_seconds, runtime_env=runtime_env, runtime_context=runtime_context, plan=plan)
     if state_evidence["status"] != "PASS":
         adapter_evidence = {"schemaVersion": 1, "results": [], "runEvidence": {}}
         top_status, summary, results = aggregate_results(selected, adapter_evidence)
         for item in results:
-            item["failureOwner"] = "FRAMEWORK"
-            item["actualResult"] = "Fresh browser runtime state could not be established."
+            item["failureOwner"] = state_evidence.get("failureOwner", "FRAMEWORK")
+            item["actualResult"] = state_evidence.get("actualResult", "Fresh browser runtime state could not be established.")
+            item["evidence"] = {"stateIsolation": {"status": "FAIL", "failedStep": state_evidence.get("failedStep"), "evidenceRef": str(output_dir / "state-isolation-evidence.json")}}
     else:
         evidence_path = output_dir / "raw-browser-adapter-evidence.json"
-        execution = execute_adapter(manifest, adapter_dir, evidence_path, plan_path, frontend_base_url, backend_base_url, output_dir, timeout_seconds)
+        execution = execute_adapter(manifest, adapter_dir, evidence_path, plan_path, frontend_base_url, backend_base_url, output_dir, timeout_seconds, runtime_env=runtime_env, runtime_context=runtime_context)
         if execution["status"] != "PASS":
             adapter_evidence = {"schemaVersion": 1, "results": [], "runEvidence": {}}
             top_status, summary, results = aggregate_results(selected, adapter_evidence)
             for item in results:
-                item["failureOwner"] = "BROWSER_ADAPTER" if execution["status"] != "TIMEOUT" else "ENVIRONMENT"
-                item["actualResult"] = "Browser adapter execution did not complete successfully."
+                item["failureOwner"] = execution.get("failureOwner") or ("BROWSER_ADAPTER" if execution["status"] != "TIMEOUT" else "ENVIRONMENT")
+                item["actualResult"] = execution.get("actualResult") or "Browser adapter execution did not complete successfully."
         else:
             adapter_evidence = load_adapter_evidence(evidence_path)
             top_status, summary, results = aggregate_results(selected, adapter_evidence)

@@ -1,0 +1,25 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: ${APP_NAME:demo-application}
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/demo?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:demo}
+    password: ${SPRING_DATASOURCE_PASSWORD:demo-local-only}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+app:
+  jwt-secret: ${JWT_SECRET:DemoOnlyChangeThisSecretBeforeAnyPublicDeployment123}
+  jwt-expiration-minutes: 1440
+  registration-enabled: ${REGISTRATION_ENABLED:false}
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

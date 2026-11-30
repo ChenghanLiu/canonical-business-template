@@ -2,7 +2,6 @@
 """Execute backend/API black-box acceptance against a running customer backend."""
 
 import argparse
-import hashlib
 import json
 import os
 import subprocess
@@ -15,10 +14,12 @@ if str(BLACKBOX_DIR) not in sys.path:
     sys.path.insert(0, str(BLACKBOX_DIR))
 
 from freeze import data_hash, file_hash
+from evidence import select_obligations
+from adapter_runtime import is_binding, binding_errors, execute_binding, ExecutionContext
+from generation.provider.boundary import tree_hash as source_tree_hash
 
 
 BACKEND_ACCEPTANCE_VERSION = "black-box-backend-acceptance-v1"
-BACKEND_EVIDENCE_TYPES = {"BACKEND_API", "PERSISTENCE", "AUTHORIZATION", "NEGATIVE_BEHAVIOR"}
 RESULT_STATUSES = {"PASS", "FAIL", "BLOCKED"}
 FAILURE_OWNERS = {"CUSTOMER_CODE", "ACCEPTANCE_ADAPTER", "FRAMEWORK", "ENVIRONMENT", "CUSTOMER_RUNTIME", ""}
 SENSITIVE_KEYS = {"authorization", "token", "access_token", "password", "secret", "cookie", "set-cookie", "api_key"}
@@ -38,19 +39,7 @@ def realpath(path):
 
 def tree_hash(root):
     root = realpath(root)
-    digest = hashlib.sha256()
-    ignored = {".git", "node_modules", "target", "dist", "build", ".DS_Store", "__pycache__"}
-    if not root.exists():
-        return ""
-    for path in sorted(root.rglob("*")):
-        if any(part in ignored for part in path.parts):
-            continue
-        if path.is_file() and not path.is_symlink():
-            digest.update(path.relative_to(root).as_posix().encode("utf-8"))
-            digest.update(b"\0")
-            digest.update(hashlib.sha256(path.read_bytes()).hexdigest().encode("ascii"))
-            digest.update(b"\0")
-    return digest.hexdigest()
+    return source_tree_hash(root) if root.exists() else ""
 
 
 def snapshot_files(paths):
@@ -68,14 +57,7 @@ def verify_snapshot(snapshot, label):
 
 
 def select_backend_obligations(plan, required_only=True):
-    selected = []
-    for obligation in plan.get("acceptanceObligations") or []:
-        if required_only and obligation.get("criticality") != "REQUIRED":
-            continue
-        evidence = set(obligation.get("evidenceRequirements") or [])
-        if evidence.intersection(BACKEND_EVIDENCE_TYPES) or obligation.get("sideEffects"):
-            selected.append(obligation)
-    return selected
+    return select_obligations(plan, "BACKEND_API", required_only)
 
 
 def required_evidence_strength(obligation):
@@ -120,7 +102,9 @@ def validate_adapter_manifest(manifest, selected_obligations):
     command = manifest.get("command")
     if manifest.get("schemaVersion") != 1:
         findings.append("schemaVersion must be 1")
-    if not isinstance(command, list) or not command:
+    if is_binding(manifest):
+        findings.extend(binding_errors(manifest))
+    elif not isinstance(command, list) or not command:
         findings.append("command must be a non-empty list")
     invalid = sorted(covered - selected_ids)
     if invalid:
@@ -139,11 +123,15 @@ def load_adapter_manifest(path, selected_obligations):
     return manifest
 
 
-def execute_adapter(manifest, adapter_dir, evidence_output_path, plan_path, backend_base_url, timeout_seconds=180):
+def execute_adapter(manifest, adapter_dir, evidence_output_path, plan_path, backend_base_url, timeout_seconds=180, runtime_env=None, runtime_context=None):
+    if is_binding(manifest):
+        context = runtime_context or ExecutionContext.from_env(dict(runtime_env or {}, BACKEND_BASE_URL=backend_base_url))
+        return execute_binding(manifest, adapter_dir, "backend", read_json(plan_path), evidence_output_path, context, timeout_seconds)
     adapter_dir = realpath(adapter_dir)
     evidence_output_path = realpath(evidence_output_path)
     evidence_output_path.parent.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
+    env.update(runtime_env or {})
     env.update(
         {
             "BACKEND_BASE_URL": backend_base_url,
@@ -207,16 +195,12 @@ def has_read_back(result):
 
 def has_authorization(result):
     evidence = result.get("evidence") or {}
-    if evidence.get("authorization"):
-        return True
-    return any(item.get("status", 0) in {401, 403} for item in result.get("httpInteractions") or [])
+    return bool(evidence.get("authorization"))
 
 
 def has_negative(result):
     evidence = result.get("evidence") or {}
-    if evidence.get("negative"):
-        return True
-    return any(int(item.get("status", 0)) >= 400 for item in result.get("httpInteractions") or [])
+    return bool(evidence.get("negative"))
 
 
 def has_side_effect(result):
@@ -225,6 +209,12 @@ def has_side_effect(result):
 
 
 def validate_result_for_obligation(result, obligation):
+    if "caseReceipt" in result:
+        from case_receipt import read_judgment
+        return read_judgment(result, obligation)
+    # Version-1 command evidence is retained for historical compatibility only.
+    if "BACKEND_API" not in (obligation.get("evidenceRequirements") or []):
+        raise BackendAcceptanceError("Backend evidence cannot prove an obligation without frozen BACKEND_API modality.")
     findings = []
     status = result.get("status")
     if result.get("obligationId") != obligation.get("obligationId"):
@@ -257,7 +247,7 @@ def validate_result_for_obligation(result, obligation):
             "failureOwner": "ACCEPTANCE_ADAPTER" if status == "PASS" else result.get("failureOwner") or "ACCEPTANCE_ADAPTER",
             "findings": findings,
             "expectedResult": obligation.get("expectedResult"),
-            "actualResult": result.get("actualResult") or "; ".join(findings),
+            "actualResult": ("Adapter evidence invalid: " + "; ".join(findings)) if status == "PASS" else result.get("actualResult") or "; ".join(findings),
             "httpInteractions": result.get("httpInteractions") or [],
             "evidence": result.get("evidence") or {},
             "durationSeconds": result.get("durationSeconds", 0),
@@ -287,6 +277,8 @@ def aggregate_results(selected_obligations, adapter_evidence):
                     "obligationId": oid,
                     "sourceRequirementIds": obligation.get("sourceRequirementIds") or [],
                     "status": "BLOCKED",
+                    "executionState": "BLOCKED_DEPENDENCY",
+                    "judgmentState": "UNVERIFIED",
                     "failureOwner": "ACCEPTANCE_ADAPTER",
                     "findings": ["required backend obligation unaccounted"],
                     "expectedResult": obligation.get("expectedResult"),
@@ -301,7 +293,7 @@ def aggregate_results(selected_obligations, adapter_evidence):
     summary = {
         "requiredBackendObligationsPlanned": len(selected_obligations),
         "requiredBackendObligationsExecutable": len([oid for oid in by_id if oid in {item["obligationId"] for item in selected_obligations}]),
-        "requiredBackendObligationsExecuted": len([item for item in results if item.get("httpInteractions")]),
+        "requiredBackendObligationsExecuted": sum(item.get("executionState") == "EXECUTED" if "executionState" in item else bool(item.get("httpInteractions")) for item in results),
         "requiredBackendObligationsPassed": len([item for item in results if item["status"] == "PASS"]),
         "requiredBackendObligationsFailed": len([item for item in results if item["status"] == "FAIL"]),
         "requiredBackendObligationsBlocked": len([item for item in results if item["status"] == "BLOCKED"]),
@@ -321,7 +313,7 @@ def adapter_hash(adapter_dir):
     return tree_hash(adapter_dir)
 
 
-def run_backend_acceptance(plan_path, coverage_matrix_path, freeze_manifest_path, customer_workspace, adapter_manifest_path, output_dir, backend_base_url, framework_root=None, timeout_seconds=180):
+def run_backend_acceptance(plan_path, coverage_matrix_path, freeze_manifest_path, customer_workspace, adapter_manifest_path, output_dir, backend_base_url, framework_root=None, timeout_seconds=180, runtime_env=None, runtime_context=None):
     started = time.time()
     plan_path = realpath(plan_path)
     coverage_matrix_path = realpath(coverage_matrix_path)
@@ -341,7 +333,9 @@ def run_backend_acceptance(plan_path, coverage_matrix_path, freeze_manifest_path
     adapter_before = adapter_hash(adapter_dir)
 
     evidence_path = output_dir / "raw-adapter-evidence.json"
-    execution = execute_adapter(manifest, adapter_dir, evidence_path, plan_path, backend_base_url, timeout_seconds)
+    runtime_env = dict(runtime_env or {}, CUSTOMER_WORKSPACE=str(customer_workspace))
+    runtime_env = dict(runtime_env or {}, CUSTOMER_WORKSPACE=str(customer_workspace))
+    execution = execute_adapter(manifest, adapter_dir, evidence_path, plan_path, backend_base_url, timeout_seconds, runtime_env=runtime_env, runtime_context=runtime_context)
     verify_snapshot(frozen_snapshot, "frozen acceptance truth")
     customer_after = tree_hash(customer_workspace)
     framework_after = tree_hash(framework_root) if framework_root else framework_before
@@ -354,8 +348,8 @@ def run_backend_acceptance(plan_path, coverage_matrix_path, freeze_manifest_path
         adapter_evidence = {"schemaVersion": 1, "results": []}
         top_status, summary, results = aggregate_results(selected, adapter_evidence)
         for item in results:
-            item["failureOwner"] = "ACCEPTANCE_ADAPTER" if execution["status"] != "TIMEOUT" else "ENVIRONMENT"
-            item["actualResult"] = "Adapter execution did not complete successfully."
+            item["failureOwner"] = execution.get("failureOwner") or ("ACCEPTANCE_ADAPTER" if execution["status"] != "TIMEOUT" else "ENVIRONMENT")
+            item["actualResult"] = execution.get("actualResult") or "Adapter execution did not complete successfully."
     else:
         adapter_evidence = load_adapter_evidence(evidence_path)
         top_status, summary, results = aggregate_results(selected, adapter_evidence)

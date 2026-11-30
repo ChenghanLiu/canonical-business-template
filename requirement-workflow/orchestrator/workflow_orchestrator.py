@@ -26,6 +26,11 @@ try:
 except ImportError:  # pragma: no cover
     yaml = None
 
+BLACKBOX_PATH = Path(__file__).resolve().parents[1] / "blackbox"
+if str(BLACKBOX_PATH) not in sys.path:
+    sys.path.insert(0, str(BLACKBOX_PATH))
+from completion_first import capability_graph, hard_stop_record
+
 
 ORCHESTRATOR_VERSION = "1.0"
 WORKFLOW_STATUSES = {
@@ -259,6 +264,8 @@ class WorkflowOrchestrator:
             "environmentBlocks": [],
             "manualBypassCount": 0,
             "giantFallbackCount": 0,
+            "capabilityGraph": capability_graph(),
+            "pipelineExecution": "PENDING",
             "p8Status": "NOT_RUN",
             "deliveryArchive": "",
             "journal": [],
@@ -601,6 +608,12 @@ class WorkflowOrchestrator:
 
     def fail(self, status, reason):
         self.state["workflowStatus"] = status
+        self.state["pipelineExecution"] = "COMPLETE" if status != "INCOMPLETE_UNSAFE" else "INCOMPLETE"
+        if status in {"BLOCKED_ENVIRONMENT", "FAILED", "UPSTREAM_REVIEW_REQUIRED"}:
+            self.state.setdefault("hardStops", []).append(hard_stop_record(
+                "orchestrator:%s" % status.lower(), "ORCHESTRATOR", "workflow_continuation", reason,
+                ["remaining phases"], ["independent evidence branches"],
+            ))
         self.record(None, None, status, None, reason, {})
         self.write_result(status, reason)
         return self.state
@@ -795,6 +808,10 @@ class WorkflowOrchestrator:
             "p8Status": self.state.get("p8Status", "NOT_RUN"),
             "deliveryArchive": self.state.get("deliveryArchive", ""),
             "workflowStatus": final_status,
+            "pipelineExecution": self.state.get("pipelineExecution", "COMPLETE"),
+            "qualityResult": final_status,
+            "capabilityGraph": self.state.get("capabilityGraph", {}),
+            "hardStops": self.state.get("hardStops", []),
             "nextAction": self.next_action(final_status),
             "reason": reason,
             "workflowResumable": True,
@@ -859,6 +876,9 @@ def write_report(root, result):
         "Final Delivery Archive = %s" % (result.get("deliveryArchive") or "NONE"),
         "Workflow Resumable = %s" % ("YES" if result.get("workflowResumable") else "NO"),
         "Final Workflow Status = %s" % result.get("workflowStatus", "FAILED"),
+        "Pipeline Execution = %s" % result.get("pipelineExecution", "UNKNOWN"),
+        "Quality Result = %s" % result.get("qualityResult", result.get("workflowStatus", "UNKNOWN")),
+        "Capability Graph = dependency-aware",
         "",
         "## Architecture",
         "",

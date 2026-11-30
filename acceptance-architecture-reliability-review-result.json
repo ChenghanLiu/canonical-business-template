@@ -1,0 +1,641 @@
+{
+  "schemaVersion": 1,
+  "task": "DIAGNOSE_STAGE3_ACCEPTANCE_ARCHITECTURE_AND_RECOMMEND_RELIABILITY_REDESIGN",
+  "mode": "FORENSIC_DIAGNOSIS_PLUS_ARCHITECTURAL_RECOMMENDATION",
+  "status": "COMPLETE",
+  "reviewedRunId": "asset-borrowing-canonical-e2e-20260908T061017Z",
+  "currentPrimaryFailure": "Executed behavior is rejected by incompatible evidence contracts; independent browser/visual acceptance is then suppressed.",
+  "immediateRootCause": "Positive authorization lacks an API evidence producer; scoped nested bootstrap HTTP is not recognized; unchanged-state preservation is required to emit rejection evidence.",
+  "deeperArchitecturalCause": "Fragmented evidence, assertion, completeness, owner and scheduling authorities; repair ownership is used as a stage execution dependency.",
+  "localOrDesignProblem": "MIXED",
+  "checkerIsAiDriven": false,
+  "checkerAiCaveat": "Runtime judgment is deterministic. Semantic obligations and frozen business assertions are AI-authored, so deterministic execution does not imply independent or complete oracle semantics.",
+  "authorizationEvidenceRequirementOrigin": "Model sets observation.authorization=true; observability.observation_evidence deterministically maps AUTHORIZATION; plan freeze makes it authoritative. Schema validates type/actor, not role policy.",
+  "authorizationEvidenceProducer": "Fixed host adapter_runner.cjs emits API authorization from 401/403; no positive API authorization producer exists. UI has observeUI('authorization'); legacy adapters can supply arbitrary truthy evidence.",
+  "authorizationProducerOwnership": "FRAGMENTED_BETWEEN_SEMANTIC_ANNOTATION_HOST_SERIALIZER_AND_NATIVE_CHECKER",
+  "authorizationCanonicalContract": {
+    "positive": "Truthy evidence.authorization OR any top-level 401/403; no allow-specific actor/action receipt check.",
+    "negative": "Same authorization predicate; separate negative predicate accepts truthy evidence.negative or status>=400. Correct target denial and absence of effects depend on frozen callback assertions."
+  },
+  "authorizationRootCauseGroups": [
+    {
+      "id": "G1",
+      "primaryClassification": "EVIDENCE_PRODUCER_INCOMPLETE",
+      "contributingClassification": "CHECKER_REQUIREMENT_WRONG",
+      "count": 12,
+      "description": "All 12 successful positive/scoped-role cases have only HTTP 200; host serializer emits authorization only for denial-shaped responses.",
+      "obligations": [
+        "ACC-007",
+        "ACC-023",
+        "ACC-025",
+        "ACC-028",
+        "ACC-029",
+        "ACC-034",
+        "ACC-036",
+        "ACC-038",
+        "ACC-058",
+        "ACC-062",
+        "ACC-063",
+        "ACC-064"
+      ]
+    }
+  ],
+  "authorizationRootCauseGroupCount": 1,
+  "authorizationBlockerRows": [
+    {
+      "obligationId": "ACC-007",
+      "requirementId": "REQ-003",
+      "authorizationType": "POSITIVE_ALLOW",
+      "behaviorExecuted": true,
+      "httpCount": 92,
+      "httpStatuses": [
+        200
+      ],
+      "readbackCount": 46,
+      "identityReadCount": 0,
+      "loginActors": [
+        "employee1",
+        "manager",
+        "admin"
+      ],
+      "actorIdentity": "Login body username/role asserted by frozen callback; host session flow establishes association. No explicit actor/session ID in each serialized HTTP record.",
+      "expectedExtraEvidence": "Truthy evidence.authorization or any top-level 401/403",
+      "rootCauseGroup": "G1",
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_HOST_AND_CHECKER_CONTRACT"
+    },
+    {
+      "obligationId": "ACC-023",
+      "requirementId": "REQ-010",
+      "authorizationType": "SCOPED_READ_WITH_EXCLUSION",
+      "behaviorExecuted": true,
+      "httpCount": 58,
+      "httpStatuses": [
+        200
+      ],
+      "readbackCount": 29,
+      "identityReadCount": 4,
+      "loginActors": [
+        "employee1",
+        "employee2",
+        "employee3",
+        "employee4",
+        "admin"
+      ],
+      "actorIdentity": "Login body username/role asserted by frozen callback; host session flow establishes association. No explicit actor/session ID in each serialized HTTP record.",
+      "expectedExtraEvidence": "Truthy evidence.authorization or any top-level 401/403",
+      "rootCauseGroup": "G1",
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_HOST_AND_CHECKER_CONTRACT"
+    },
+    {
+      "obligationId": "ACC-025",
+      "requirementId": "REQ-011",
+      "authorizationType": "POSITIVE_OWN_DETAIL",
+      "behaviorExecuted": true,
+      "httpCount": 32,
+      "httpStatuses": [
+        200
+      ],
+      "readbackCount": 16,
+      "identityReadCount": 0,
+      "loginActors": [
+        "employee1",
+        "employee2",
+        "employee3",
+        "employee4"
+      ],
+      "actorIdentity": "Login body username/role asserted by frozen callback; host session flow establishes association. No explicit actor/session ID in each serialized HTTP record.",
+      "expectedExtraEvidence": "Truthy evidence.authorization or any top-level 401/403",
+      "rootCauseGroup": "G1",
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_HOST_AND_CHECKER_CONTRACT"
+    },
+    {
+      "obligationId": "ACC-028",
+      "requirementId": "REQ-012",
+      "authorizationType": "POSITIVE_MANAGEMENT_READ",
+      "behaviorExecuted": true,
+      "httpCount": 30,
+      "httpStatuses": [
+        200
+      ],
+      "readbackCount": 15,
+      "identityReadCount": 2,
+      "loginActors": [
+        "manager",
+        "admin"
+      ],
+      "actorIdentity": "Login body username/role asserted by frozen callback; host session flow establishes association. No explicit actor/session ID in each serialized HTTP record.",
+      "expectedExtraEvidence": "Truthy evidence.authorization or any top-level 401/403",
+      "rootCauseGroup": "G1",
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_HOST_AND_CHECKER_CONTRACT"
+    },
+    {
+      "obligationId": "ACC-029",
+      "requirementId": "REQ-013",
+      "authorizationType": "POSITIVE_APPROVE",
+      "behaviorExecuted": true,
+      "httpCount": 112,
+      "httpStatuses": [
+        200
+      ],
+      "readbackCount": 48,
+      "identityReadCount": 2,
+      "loginActors": [
+        "manager",
+        "admin",
+        "employee1",
+        "employee2"
+      ],
+      "actorIdentity": "Login body username/role asserted by frozen callback; host session flow establishes association. No explicit actor/session ID in each serialized HTTP record.",
+      "expectedExtraEvidence": "Truthy evidence.authorization or any top-level 401/403",
+      "rootCauseGroup": "G1",
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_HOST_AND_CHECKER_CONTRACT"
+    },
+    {
+      "obligationId": "ACC-034",
+      "requirementId": "REQ-015",
+      "authorizationType": "POSITIVE_BUSINESS_REJECT_OPERATION",
+      "behaviorExecuted": true,
+      "httpCount": 114,
+      "httpStatuses": [
+        200
+      ],
+      "readbackCount": 50,
+      "identityReadCount": 4,
+      "loginActors": [
+        "manager",
+        "admin",
+        "employee1",
+        "employee2"
+      ],
+      "actorIdentity": "Login body username/role asserted by frozen callback; host session flow establishes association. No explicit actor/session ID in each serialized HTTP record.",
+      "expectedExtraEvidence": "Truthy evidence.authorization or any top-level 401/403",
+      "rootCauseGroup": "G1",
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_HOST_AND_CHECKER_CONTRACT"
+    },
+    {
+      "obligationId": "ACC-036",
+      "requirementId": "REQ-016",
+      "authorizationType": "POSITIVE_ISSUE",
+      "behaviorExecuted": true,
+      "httpCount": 95,
+      "httpStatuses": [
+        200
+      ],
+      "readbackCount": 42,
+      "identityReadCount": 4,
+      "loginActors": [
+        "manager",
+        "admin",
+        "employee1"
+      ],
+      "actorIdentity": "Login body username/role asserted by frozen callback; host session flow establishes association. No explicit actor/session ID in each serialized HTTP record.",
+      "expectedExtraEvidence": "Truthy evidence.authorization or any top-level 401/403",
+      "rootCauseGroup": "G1",
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_HOST_AND_CHECKER_CONTRACT"
+    },
+    {
+      "obligationId": "ACC-038",
+      "requirementId": "REQ-017",
+      "authorizationType": "POSITIVE_RETURN",
+      "behaviorExecuted": true,
+      "httpCount": 152,
+      "httpStatuses": [
+        200
+      ],
+      "readbackCount": 69,
+      "identityReadCount": 7,
+      "loginActors": [
+        "manager",
+        "admin",
+        "employee1"
+      ],
+      "actorIdentity": "Login body username/role asserted by frozen callback; host session flow establishes association. No explicit actor/session ID in each serialized HTTP record.",
+      "expectedExtraEvidence": "Truthy evidence.authorization or any top-level 401/403",
+      "rootCauseGroup": "G1",
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_HOST_AND_CHECKER_CONTRACT"
+    },
+    {
+      "obligationId": "ACC-058",
+      "requirementId": "REQ-023",
+      "authorizationType": "POSITIVE_ASSET_MAINTENANCE",
+      "behaviorExecuted": true,
+      "httpCount": 35,
+      "httpStatuses": [
+        200
+      ],
+      "readbackCount": 14,
+      "identityReadCount": 0,
+      "loginActors": [
+        "admin",
+        "employee1"
+      ],
+      "actorIdentity": "Login body username/role asserted by frozen callback; host session flow establishes association. No explicit actor/session ID in each serialized HTTP record.",
+      "expectedExtraEvidence": "Truthy evidence.authorization or any top-level 401/403",
+      "rootCauseGroup": "G1",
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_HOST_AND_CHECKER_CONTRACT"
+    },
+    {
+      "obligationId": "ACC-062",
+      "requirementId": "REQ-025",
+      "authorizationType": "SCOPED_DASHBOARD_COUNTS",
+      "behaviorExecuted": true,
+      "httpCount": 48,
+      "httpStatuses": [
+        200
+      ],
+      "readbackCount": 24,
+      "identityReadCount": 0,
+      "loginActors": [
+        "employee1",
+        "employee2",
+        "employee3",
+        "employee4",
+        "admin"
+      ],
+      "actorIdentity": "Login body username/role asserted by frozen callback; host session flow establishes association. No explicit actor/session ID in each serialized HTTP record.",
+      "expectedExtraEvidence": "Truthy evidence.authorization or any top-level 401/403",
+      "rootCauseGroup": "G1",
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_HOST_AND_CHECKER_CONTRACT"
+    },
+    {
+      "obligationId": "ACC-063",
+      "requirementId": "REQ-025",
+      "authorizationType": "SCOPED_RECENT_RECORDS",
+      "behaviorExecuted": true,
+      "httpCount": 48,
+      "httpStatuses": [
+        200
+      ],
+      "readbackCount": 24,
+      "identityReadCount": 0,
+      "loginActors": [
+        "employee1",
+        "employee2",
+        "employee3",
+        "employee4",
+        "admin"
+      ],
+      "actorIdentity": "Login body username/role asserted by frozen callback; host session flow establishes association. No explicit actor/session ID in each serialized HTTP record.",
+      "expectedExtraEvidence": "Truthy evidence.authorization or any top-level 401/403",
+      "rootCauseGroup": "G1",
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_HOST_AND_CHECKER_CONTRACT"
+    },
+    {
+      "obligationId": "ACC-064",
+      "requirementId": "REQ-025",
+      "authorizationType": "MANAGEMENT_DASHBOARD_COUNTS",
+      "behaviorExecuted": true,
+      "httpCount": 24,
+      "httpStatuses": [
+        200
+      ],
+      "readbackCount": 12,
+      "identityReadCount": 0,
+      "loginActors": [
+        "manager",
+        "admin"
+      ],
+      "actorIdentity": "Login body username/role asserted by frozen callback; host session flow establishes association. No explicit actor/session ID in each serialized HTTP record.",
+      "expectedExtraEvidence": "Truthy evidence.authorization or any top-level 401/403",
+      "rootCauseGroup": "G1",
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_HOST_AND_CHECKER_CONTRACT"
+    }
+  ],
+  "authorizationHttpInteractions": 840,
+  "acc007": {
+    "rawRequirement": "登录用户可按资产名称或资产编号搜索资产目录，并按分类和当前状态筛选；组合条件只返回同时匹配的资产，清空条件后恢复完整可见目录。",
+    "resolutionId": "RES-001",
+    "resolutionMode": "AUTONOMOUS",
+    "resolutionConfidence": "MEDIUM",
+    "expectedResult": "各角色均可读取全部资产的目录及详情，资产范围包括可借用、已预留、已借出、维修中和已停用资产。",
+    "modality": "BACKEND_API",
+    "behavior": "PROPERTY",
+    "evidenceRequirements": [
+      "BACKEND_API",
+      "AUTHORIZATION"
+    ],
+    "negativeCase": false,
+    "httpInteractions": 92,
+    "loginRequests": 46,
+    "catalogRequests": 4,
+    "detailRequests": 42,
+    "allStatus200": true,
+    "readBackRecords": 46,
+    "explicitMeRequests": 0,
+    "customerAssertedRoles": [
+      "EMPLOYEE",
+      "MANAGER",
+      "ADMIN"
+    ],
+    "baseUrl": "http://127.0.0.1:52997",
+    "resultEvidenceKeys": [
+      "capabilityResolution",
+      "readBack"
+    ],
+    "checkerDecision": "Missing authorization evidence",
+    "nativeStatus": "BLOCKED",
+    "nativeOwner": "ACCEPTANCE_ADAPTER",
+    "notMissingBehavior": true,
+    "notReclassified": true
+  },
+  "realHttpRootCause": "EVIDENCE_ROUTING_LOSS_AT_COMPLETENESS_CONSUMER: legitimate nested bootstrap HTTP remains on disk but top-level-only interaction_count ignores it.",
+  "realHttpBlockers": [
+    {
+      "obligationId": "ACC-070",
+      "topLevelHttpCount": 0,
+      "bootstrapReceiptHttpCountEach": 20,
+      "bootstrapReceiptCount": 1,
+      "bootstrapGetCountEach": 10,
+      "bootstrapLoginCountEach": 10,
+      "bindingExecuted": true,
+      "evidenceAvailable": true,
+      "dependencyPreventedExecution": false,
+      "usefulDemoObligation": true,
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_EVIDENCE_NORMALIZATION"
+    },
+    {
+      "obligationId": "ACC-071",
+      "topLevelHttpCount": 0,
+      "bootstrapReceiptHttpCountEach": 20,
+      "bootstrapReceiptCount": 1,
+      "bootstrapGetCountEach": 10,
+      "bootstrapLoginCountEach": 10,
+      "bindingExecuted": true,
+      "evidenceAvailable": true,
+      "dependencyPreventedExecution": false,
+      "usefulDemoObligation": true,
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_EVIDENCE_NORMALIZATION"
+    },
+    {
+      "obligationId": "ACC-072",
+      "topLevelHttpCount": 0,
+      "bootstrapReceiptHttpCountEach": 20,
+      "bootstrapReceiptCount": 1,
+      "bootstrapGetCountEach": 10,
+      "bootstrapLoginCountEach": 10,
+      "bindingExecuted": true,
+      "evidenceAvailable": true,
+      "dependencyPreventedExecution": false,
+      "usefulDemoObligation": true,
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_EVIDENCE_NORMALIZATION"
+    },
+    {
+      "obligationId": "ACC-073",
+      "topLevelHttpCount": 0,
+      "bootstrapReceiptHttpCountEach": 20,
+      "bootstrapReceiptCount": 2,
+      "bootstrapGetCountEach": 10,
+      "bootstrapLoginCountEach": 10,
+      "bindingExecuted": true,
+      "evidenceAvailable": true,
+      "dependencyPreventedExecution": false,
+      "usefulDemoObligation": true,
+      "nativeOwner": "ACCEPTANCE_ADAPTER",
+      "correctiveOwner": "FRAMEWORK_EVIDENCE_NORMALIZATION"
+    }
+  ],
+  "bootstrapScopes": [
+    {
+      "runtime": "bb_acceptance_fbca083b34874aa1b805",
+      "scope": "05ed43977c2143a189a1f799a13903a4"
+    },
+    {
+      "runtime": "bb_acceptance_1dad783323884c1faba6",
+      "scope": "b858a0efff024946831d49320c963d2c"
+    }
+  ],
+  "negativeBehaviorRootCause": "CHECKER_REQUIREMENT_WRONG: generic negative flag is interpreted as requiring error evidence even for an unchanged-state/restart preservation property.",
+  "acc074": {
+    "requirementId": "REQ-029",
+    "frozenPredicate": "普通重启不重复插入种子数据，用户修改保持保留。",
+    "httpInteractions": 15,
+    "httpStatuses": [
+      200
+    ],
+    "readbackEntries": 8,
+    "assetsBefore": 15,
+    "assetsAfter": 15,
+    "applicationsBefore": 8,
+    "applicationsAfter": 8,
+    "assetSnapshotsEqual": true,
+    "applicationSnapshotsEqual": true,
+    "savedNameRetained": "重启后保留的中文修改",
+    "restartExecutedInHistoricalRun": true,
+    "scope": "b4db4a44bb674a8db5629c38cf020b52",
+    "nativeStatus": "BLOCKED",
+    "notReclassified": true
+  },
+  "stage4GateRootCause": "RealAcceptanceRevalidator returns on any accumulated finding outside REPAIRABLE_OWNERS after Stage 3, before reset/browser; similar gate before visual.",
+  "browserObligationsTrulyDependent": 0,
+  "browserObligationsIndependent": 31,
+  "browserObligationsUnclear": 0,
+  "browserIndependentObligationIds": [
+    "ACC-002",
+    "ACC-003",
+    "ACC-005",
+    "ACC-006",
+    "ACC-008",
+    "ACC-010",
+    "ACC-011",
+    "ACC-013",
+    "ACC-014",
+    "ACC-017",
+    "ACC-019",
+    "ACC-020",
+    "ACC-024",
+    "ACC-030",
+    "ACC-033",
+    "ACC-037",
+    "ACC-044",
+    "ACC-051",
+    "ACC-054",
+    "ACC-055",
+    "ACC-061",
+    "ACC-065",
+    "ACC-066",
+    "ACC-067",
+    "ACC-068",
+    "ACC-075",
+    "ACC-076",
+    "ACC-077",
+    "ACC-078",
+    "ACC-079",
+    "ACC-080"
+  ],
+  "browserDependencyAssessmentBasis": "Plan preconditions plus frozen callback/setup dependencies, not live execution. Independent of Stage 3 verdict does not mean independent of backend or guaranteed PASS.",
+  "completionFirstViolation": true,
+  "currentGateViolation": "YES",
+  "overallCompletionFirstImplementation": "PARTIAL",
+  "checkerComplexityAssessment": "HIGH: repeated completeness validation, wrapper verdict rewrite, modality-specific presence rules and coarse stage gates create incompatible authorities.",
+  "acceptanceAdapterResponsibilityAssessment": "TOO_MUCH_GENERIC_GLUE: author maps domain interfaces and writes business assertions, but also reconstructs role evidence, lifecycle consumption, side-effect and negative-proof scaffolding.",
+  "acceptanceAdapterOwnsTooMuchGenericLogic": true,
+  "redundantAcceptanceLayersExist": true,
+  "stageLevelGatesTooStrong": true,
+  "evidenceCompletenessActsAsExecutionGate": true,
+  "repairAssessment": {
+    "customerBoundaryAndBudgetProtected": true,
+    "earlyCustomerRecoveryDemonstrated": true,
+    "bindingFailuresConsumeCustomerBudget": false,
+    "mixedOwnersCurrentlyVetoRepair": true,
+    "hostValidationCustomerObservationsStranded": 3,
+    "maxCustomerRoundsRetained": 2
+  },
+  "patchHellRisk": "HIGH",
+  "frameworkModificationRecommended": true,
+  "partialRedesignRecommended": true,
+  "majorRedesignRecommended": false,
+  "fullRewriteRecommended": false,
+  "recommendedArchitectureDirection": "OPTION_B_BOUNDED_BEHAVIOR_FIRST_ACCEPTANCE_REDESIGN",
+  "primaryReason": "Preserve working generation/runtime/delivery while eliminating repeated false-block mechanisms and continuing safe independent behavior with truthful confidence.",
+  "architectureOptions": [
+    {
+      "id": "A",
+      "name": "MINIMUM_CORRECTION",
+      "selected": false,
+      "mechanism": "Add evidence bridges and remove owner returns",
+      "residualRisk": "High remaining cross-layer coupling",
+      "migrationDifficulty": "LOW_MEDIUM",
+      "regressionRisk": "MEDIUM"
+    },
+    {
+      "id": "B",
+      "name": "BOUNDED_BEHAVIOR_FIRST_ACCEPTANCE_REDESIGN",
+      "selected": true,
+      "mechanism": "One normalized case receipt and judgment policy, capability prerequisites instead of stage verdict gates",
+      "migrationDifficulty": "MEDIUM",
+      "regressionRisk": "MEDIUM_HIGH",
+      "historicalCompatibility": "Immutable legacy evidence/verdicts retained; versioned engine for new lineages"
+    },
+    {
+      "id": "C",
+      "name": "LARGER_UNIFIED_VALIDATION_REARCHITECTURE",
+      "selected": false,
+      "mechanism": "Replace stage-centric acceptance with a general scenario graph",
+      "migrationDifficulty": "HIGH",
+      "regressionRisk": "HIGH",
+      "reasonNotSelected": "Working generation/runtime/delivery do not justify broader rewrite or new workflow DSL"
+    }
+  ],
+  "conceptsToRemove": [
+    "blanket stage nonrepairable-owner returns",
+    "mixed-owner customer repair veto",
+    "duplicate completeness verdict rewriting",
+    "error-status-only authorization/negative proof shortcuts",
+    "separate broad pre-freeze business acceptance authority"
+  ],
+  "conceptsToConsolidate": [
+    "direct and producer-derived observation representation",
+    "API/browser evidence judgment",
+    "owner/finding classification",
+    "host readiness and acceptance finding lifecycle",
+    "acceptance dependency scheduling"
+  ],
+  "newConceptsRequired": [
+    "normalized case receipt",
+    "orthogonal execution and judgment state"
+  ],
+  "targetFlow": "Frozen business predicate -> technical binding -> real execution -> normalized scoped receipt -> deterministic judgment -> independent continuation / bounded repair -> delivery with findings",
+  "executionStates": [
+    "EXECUTED",
+    "BLOCKED_DEPENDENCY",
+    "FRAMEWORK_ERROR"
+  ],
+  "judgmentStates": [
+    "PASS",
+    "FAIL",
+    "UNVERIFIED"
+  ],
+  "degradedUsage": "Aggregate useful artifact/confidence status, not a substitute for business PASS",
+  "expectedPatchHellRiskAfterRecommendation": "MEDIUM",
+  "expectedImprovementMeasured": false,
+  "protectedInvariants": [
+    "requirements traceability",
+    "assumptions freeze before generation",
+    "one-shot generation plus bounded repair",
+    "real API/browser execution",
+    "no synthetic PASS",
+    "stable hooks",
+    "max two repair rounds",
+    "frozen acceptance truth",
+    "critical authorization/negative predicates",
+    "completion-first safe execution",
+    "delivery with findings",
+    "fresh restore and source identity"
+  ],
+  "securityPolicy": "Missing essential authorization evidence prevents authorization PASS, but not independent safe checks. Require intended authenticated subject, target operation, correct denial and no prohibited disclosure/effects; unrelated errors do not count.",
+  "recommendedOptimizationTarget": "STABLE_USABLE_DEMO_COMPLETION",
+  "perfectAcceptanceRequiredForUsefulDemo": false,
+  "failuresMustRemainTruthfullyReported": true,
+  "realExecutionPreferredWhenSafe": true,
+  "recommendedPrimaryMetrics": [
+    "presentable runnable artifact delivered and freshly restored per approved attempt",
+    "core demo workflow execution reach",
+    "API execution reach",
+    "browser execution reach",
+    "runnable artifact rate",
+    "verified customer repair recovery rate",
+    "independently adjudicated false-block rate"
+  ],
+  "supportingMetrics": [
+    "generation success rate",
+    "delivery production rate",
+    "fresh restore pass rate",
+    "visual view reach",
+    "full acceptance rate",
+    "framework-caused unreached branches",
+    "unresolved severe authorization/core-workflow findings",
+    "repair budget",
+    "wall-clock duration"
+  ],
+  "recommendedNextEngineeringPhase": "IMPLEMENT_BOUNDED_BEHAVIOR_FIRST_ACCEPTANCE_REDESIGN",
+  "recommendedNextLiveMeasurementAfterEngineering": "RUN_SINGLE_SYSTEM_CANONICAL_RELIABILITY_E2E",
+  "recommendationImplemented": false,
+  "frameworkChanged": false,
+  "frameworkFunctionalChanges": 0,
+  "acceptanceTruthChanged": false,
+  "historicalCustomerBindingChanges": 0,
+  "newBenchmarkStarted": false,
+  "customerAcceptanceRerun": false,
+  "stage4ExecutedDuringReview": false,
+  "testsRerun": false,
+  "preservation": {
+    "repositoryBefore": {
+      "files": 12510,
+      "sha256": "a559db566dc55410f13652d88900e6826cdae7f2f9a206f7fb65161c7c8ad8ff"
+    },
+    "repositoryAfter": {
+      "files": 12510,
+      "sha256": "a559db566dc55410f13652d88900e6826cdae7f2f9a206f7fb65161c7c8ad8ff"
+    },
+    "repositoryUnchanged": true,
+    "fingerprintExcludesOnlyRequestedNewReports": true,
+    "customerSourceHash": "faa10cb2879001e219a256ecc8f4aee4e395200c6eb78d44b204d5faaf8d59ac",
+    "customerMatchesHistoricalSource": true
+  },
+  "evidence": {
+    "runRoot": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution",
+    "plan": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution/stage1/black-box-acceptance-plan-v1.json",
+    "resolution": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution/stage1/requirements-resolution.json",
+    "semanticCompilation": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution/stage1/semantic-compilation/semantic-compilation.json",
+    "binding": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution/bindings/source/bindings.cjs",
+    "apiResult": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution/initial-acceptance/revalidation/stage3/backend-blackbox-acceptance-result.json",
+    "revalidation": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution/initial-acceptance/revalidation/acceptance-revalidation-result.json",
+    "hostValidation": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution/bindings/host-freeze/host-binding-validation.json",
+    "report": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/BLACK_BOX_AGENTIC_V1_ACCEPTANCE_ARCHITECTURE_RELIABILITY_REVIEW.md"
+  }
+}

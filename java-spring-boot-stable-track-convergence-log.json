@@ -1,0 +1,103 @@
+{
+  "benchmarksExecuted": 5,
+  "consolidationCount": 0,
+  "externalCapacityInterruption": true,
+  "finalRegressionPassedCount": 340,
+  "finalRegressionSkippedCount": 1,
+  "frameworkFixCount": 2,
+  "iterations": [
+    {
+      "benchmarkId": "java-spring-boot-stable-track-benchmark-a3-20260905T044406Z",
+      "diagnosisSummary": "The shared Maven verifier stopped at test; clean validation removed target and never produced the package required by the documented runtime-test lifecycle.",
+      "domain": "Community Theatre Volunteer Shift Desk",
+      "filesChanged": [
+        "requirement-workflow/blackbox/generation/provider/boundary.py",
+        "requirement-workflow/blackbox/generation/tests/test_backend_build_verifier.py",
+        "requirement-workflow/blackbox/generation/tests/test_maven_runtime_ready.py",
+        "requirement-workflow/blackbox/generation/tests/fixtures/maven-runtime-ready"
+      ],
+      "firstBlocker": "REAL_REVALIDATION_MAVEN_PACKAGE_PREREQUISITE_MISSING",
+      "frameworkFix": "Use mvn clean package in the existing shared backend build boundary; all existing consumers inherit current-source packaging.",
+      "genericFrameworkDefect": true,
+      "historicalEvidenceOnly": true,
+      "nextBenchmarkId": "java-spring-boot-stable-track-benchmark-a4-20260905T053400Z",
+      "outcome": "BLOCKED_FRAMEWORK",
+      "owner": "FRAMEWORK",
+      "regressionCount": 330
+    },
+    {
+      "benchmarkId": "java-spring-boot-stable-track-benchmark-a4-20260905T053400Z",
+      "diagnosisSummary": "Adapter generation hit the account usage limit after Stage 2 passed. Current account usage after user resume reports general capacity available. Partial adapters preserved without retry.",
+      "domain": "Workshop Tool Loan Desk",
+      "filesChanged": [],
+      "firstBlocker": "CODEX_ADAPTER_GENERATION_USAGE_LIMIT",
+      "frameworkFix": null,
+      "genericFrameworkDefect": false,
+      "nextBenchmarkId": "java-spring-boot-stable-track-benchmark-a5-20260905T060000Z",
+      "outcome": "BLOCKED_ENVIRONMENT",
+      "owner": "ENVIRONMENT",
+      "regressionCount": 330
+    },
+    {
+      "benchmarkId": "java-spring-boot-stable-track-benchmark-a5-20260905T060000Z",
+      "diagnosisSummary": "Frozen adapter reloads before async collection and treats a successful logout 204 followed by navigation cancellation as customer failure. Unchanged customer succeeds with response-linked observation. No frozen-adapter regeneration path exists; preserve A5 and start fresh.",
+      "domain": "Neighborhood Parcel Collection Desk",
+      "filesChanged": [],
+      "firstBlocker": "BROWSER_ADAPTER_PREMATURE_RELOAD_AND_204_ABORT_MISCLASSIFICATION",
+      "frameworkFix": null,
+      "genericFrameworkDefect": false,
+      "nextBenchmarkId": "java-spring-boot-stable-track-benchmark-a6-20260905T063200Z",
+      "outcome": "BLOCKED_ACCEPTANCE_ADAPTER",
+      "owner": "ACCEPTANCE_ADAPTER",
+      "regressionCount": 330
+    },
+    {
+      "benchmarkId": "java-spring-boot-stable-track-benchmark-a6-20260905T063200Z",
+      "diagnosisSummary": "Generated adapter misclassifies successful HTTP 204 with observed functional completion because callback timestamp ordering differs from its assumption. No actual customer assertion failed. Frozen adapter remains unchanged; no framework correction justified.",
+      "domain": "Community Equipment Fault Desk",
+      "filesChanged": [],
+      "firstBlocker": "BROWSER_ADAPTER_NO_BODY_RESPONSE_CALLBACK_ORDERING",
+      "frameworkFix": null,
+      "genericFrameworkDefect": false,
+      "nextBenchmarkId": "java-spring-boot-stable-track-benchmark-a7-20260905T065600Z",
+      "outcome": "BLOCKED_ACCEPTANCE_ADAPTER",
+      "owner": "BROWSER_ADAPTER",
+      "regressionCount": 330
+    },
+    {
+      "benchmarkId": "java-spring-boot-stable-track-benchmark-a7-20260905T065600Z",
+      "diagnosisSummary": "Credential regex mistakes a Java request-read expression and the line after an empty properties password for hardcoded secrets. Accepted source is valid; scanner correction must occur only after this closure.",
+      "domain": "Community Workshop Practice Journal",
+      "filesChanged": [
+        "requirement-workflow/blackbox/delivery/portable_delivery.py",
+        "requirement-workflow/blackbox/delivery/tests/test_credential_hygiene.py",
+        "requirement-workflow/blackbox/delivery/tests/test_portable_delivery.py"
+      ],
+      "firstBlocker": "DELIVERY_CREDENTIAL_SCAN_EXPRESSION_AND_MULTILINE_FALSE_POSITIVE",
+      "frameworkFix": "Keep credential assignment extraction on one line; scan source literals rather than expressions and distinguish reference-only configuration from stored secrets.",
+      "genericFrameworkDefect": true,
+      "nextBenchmarkId": "java-spring-boot-stable-track-benchmark-a8-20260905T072800Z",
+      "outcome": "BLOCKED_FRAMEWORK",
+      "owner": "FRAMEWORK",
+      "regressionCount": 340
+    },
+    {
+      "benchmarkId": "java-spring-boot-stable-track-benchmark-a8-20260905T072800Z",
+      "domain": "Community Library Acquisition Desk",
+      "outcome": "PASS",
+      "firstBlocker": null,
+      "owner": null,
+      "genericFrameworkDefect": false,
+      "diagnosisSummary": "Fresh requirements, generation, frozen adapters, real API/browser/visual acceptance, portable delivery and fresh restore all passed. No repair needed.",
+      "frameworkFix": null,
+      "filesChanged": [],
+      "regressionCount": 340,
+      "nextBenchmarkId": null
+    }
+  ],
+  "status": "PASS",
+  "task": "AUTONOMOUSLY_CONVERGE_BLACK_BOX_AGENTIC_V1_JAVA_SPRING_BOOT_STABLE_TRACK_TO_PASS",
+  "userResumeMessages": 1,
+  "finalBenchmarkId": "java-spring-boot-stable-track-benchmark-a8-20260905T072800Z",
+  "finalReport": "BLACK_BOX_AGENTIC_V1_JAVA_SPRING_BOOT_STABLE_TRACK_AUTONOMOUS_CONVERGENCE_REPORT.md"
+}

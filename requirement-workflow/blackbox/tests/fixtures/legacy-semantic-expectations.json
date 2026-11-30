@@ -1,0 +1,1061 @@
+{
+  "Staff can create a service request.": {
+    "obligations": [
+      {
+        "actor": "staff can",
+        "sourceQuote": "Staff can create a service request.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Staff can create a service request.",
+          "predicate": "Staff can create a service request.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Staff can update the request status.": {
+    "obligations": [
+      {
+        "actor": "staff can",
+        "sourceQuote": "Staff can update the request status.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Staff can update the request status.",
+          "predicate": "Staff can update the request status.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Staff can delete a draft request.": {
+    "obligations": [
+      {
+        "actor": "staff can",
+        "sourceQuote": "Staff can delete a draft request.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Staff can delete a draft request.",
+          "predicate": "Staff can delete a draft request.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "The system should handle requests appropriately.": {
+    "obligations": [],
+    "ambiguities": [
+      {
+        "sourceQuote": "The system should handle requests appropriately.",
+        "issue": "Requirement is too ambiguous to define a stable acceptance oracle.",
+        "impact": "Stage 1 cannot freeze an executable-ready acceptance obligation without clarification."
+      }
+    ]
+  },
+  "Employee can create a request.": {
+    "obligations": [
+      {
+        "actor": "employee can",
+        "sourceQuote": "Employee can create a request.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Employee can create a request.",
+          "predicate": "Employee can create a request.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Employee can submit the request.": {
+    "obligations": [
+      {
+        "actor": "employee can",
+        "sourceQuote": "Employee can submit the request.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Employee can submit the request.",
+          "predicate": "Employee can submit the request.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Manager can approve submitted request.": {
+    "obligations": [
+      {
+        "actor": "manager can",
+        "sourceQuote": "Manager can approve submitted request.",
+        "preconditions": [
+          "related business item is submitted"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Manager can approve submitted request.",
+          "predicate": "Manager can approve submitted request.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Administrator can fulfill approved request and resource quantity decreases by requested quantity.": {
+    "obligations": [
+      {
+        "actor": "administrator",
+        "sourceQuote": "Administrator can fulfill approved request and resource quantity decreases by requested quantity.",
+        "preconditions": [
+          "related business item is approved"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Administrator can fulfill approved request and resource quantity decreases by requested quantity.",
+          "predicate": "Administrator can fulfill approved request and resource quantity decreases by requested quantity.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": [
+          "resource quantity decreases by requested quantity."
+        ]
+      }
+    ],
+    "ambiguities": []
+  },
+  "Customer can submit a booking request from the homepage.": {
+    "obligations": [
+      {
+        "actor": "customer can",
+        "sourceQuote": "Customer can submit a booking request from the homepage.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BROWSER",
+          "trigger": "Customer can submit a booking request from the homepage.",
+          "predicate": "Customer can submit a booking request from the homepage.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "The homepage must provide a responsive visual layout with a clear cover image area.": {
+    "obligations": [
+      {
+        "actor": "the homepage",
+        "sourceQuote": "The homepage must provide a responsive visual layout with a clear cover image area.",
+        "preconditions": [],
+        "observation": {
+          "kind": "VISUAL",
+          "trigger": "The homepage must provide a responsive visual layout with a clear cover image area.",
+          "predicate": "The homepage must provide a responsive visual layout with a clear cover image area.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Employee can submit request for 3 items before 5 PM and request state becomes SUBMITTED.": {
+    "obligations": [
+      {
+        "actor": "employee can",
+        "sourceQuote": "Employee can submit request for 3 items before 5 PM and request state becomes SUBMITTED.",
+        "preconditions": [
+          "related business item is submitted"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Employee can submit request for 3 items before 5 PM and request state becomes SUBMITTED.",
+          "predicate": "Employee can submit request for 3 items before 5 PM and request state becomes SUBMITTED.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Administrator cannot fulfill approved request when resource quantity is insufficient.": {
+    "obligations": [
+      {
+        "actor": "administrator",
+        "sourceQuote": "Administrator cannot fulfill approved request when resource quantity is insufficient.",
+        "preconditions": [
+          "related business item is approved",
+          "required resource is insufficient"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Administrator cannot fulfill approved request when resource quantity is insufficient.",
+          "predicate": "Administrator cannot fulfill approved request when resource quantity is insufficient.",
+          "persistence": true,
+          "authorization": false,
+          "negativeCaseType": "INSUFFICIENT_RESOURCE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Unauthorized user cannot approve submitted request.": {
+    "obligations": [
+      {
+        "actor": "unauthorized user cannot",
+        "sourceQuote": "Unauthorized user cannot approve submitted request.",
+        "preconditions": [
+          "related business item is submitted",
+          "actor lacks permission for the action"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Unauthorized user cannot approve submitted request.",
+          "predicate": "Unauthorized user cannot approve submitted request.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "UNAUTHORIZED_ACTION"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Users must view an unclipped layout at 430 and 1280 pixels.": {
+    "obligations": [
+      {
+        "actor": "users must",
+        "sourceQuote": "Users must view an unclipped layout at 430 and 1280 pixels.",
+        "preconditions": [],
+        "observation": {
+          "kind": "VISUAL",
+          "trigger": "Users must view an unclipped layout at 430 and 1280 pixels.",
+          "predicate": "Users must view an unclipped layout at 430 and 1280 pixels.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Editors must view a responsive layout with readable labels and explicit loading states.": {
+    "obligations": [
+      {
+        "actor": "editors must",
+        "sourceQuote": "Editors must view a responsive layout with readable labels and explicit loading states.",
+        "preconditions": [],
+        "observation": {
+          "kind": "VISUAL",
+          "trigger": "Editors must view a responsive layout with readable labels and explicit loading states.",
+          "predicate": "Editors must view a responsive layout with readable labels and explicit loading states.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Controls must remain without overlap at a narrow viewport.": {
+    "obligations": [
+      {
+        "actor": "controls",
+        "sourceQuote": "Controls must remain without overlap at a narrow viewport.",
+        "preconditions": [],
+        "observation": {
+          "kind": "VISUAL",
+          "trigger": "Controls must remain without overlap at a narrow viewport.",
+          "predicate": "Controls must remain without overlap at a narrow viewport.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Member and Staff must view labels and controls.": {
+    "obligations": [
+      {
+        "actor": "member and staff must",
+        "sourceQuote": "Member and Staff must view labels and controls.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BROWSER",
+          "trigger": "Member and Staff must view labels and controls.",
+          "predicate": "Member and Staff must view labels and controls.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Staff must reject an invalid API request.": {
+    "obligations": [
+      {
+        "actor": "staff",
+        "sourceQuote": "Staff must reject an invalid API request.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Staff must reject an invalid API request.",
+          "predicate": "Staff must reject an invalid API request.",
+          "persistence": true,
+          "authorization": false,
+          "negativeCaseType": "INVALID_INPUT_OR_TRANSITION"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Auditor must reject an invalid API request.": {
+    "obligations": [
+      {
+        "actor": "auditor",
+        "sourceQuote": "Auditor must reject an invalid API request.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Auditor must reject an invalid API request.",
+          "predicate": "Auditor must reject an invalid API request.",
+          "persistence": true,
+          "authorization": false,
+          "negativeCaseType": "INVALID_INPUT_OR_TRANSITION"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Member must reject an invalid API request.": {
+    "obligations": [
+      {
+        "actor": "member",
+        "sourceQuote": "Member must reject an invalid API request.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Member must reject an invalid API request.",
+          "predicate": "Member must reject an invalid API request.",
+          "persistence": true,
+          "authorization": false,
+          "negativeCaseType": "INVALID_INPUT_OR_TRANSITION"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "System must reject an invalid API request.": {
+    "obligations": [
+      {
+        "actor": "system",
+        "sourceQuote": "System must reject an invalid API request.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "System must reject an invalid API request.",
+          "predicate": "System must reject an invalid API request.",
+          "persistence": true,
+          "authorization": false,
+          "negativeCaseType": "INVALID_INPUT_OR_TRANSITION"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Members must not see approval controls.": {
+    "obligations": [
+      {
+        "actor": "members",
+        "sourceQuote": "Members must not see approval controls.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BROWSER",
+          "trigger": "Members must not see approval controls.",
+          "predicate": "Members must not see approval controls.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NEGATIVE_BEHAVIOR"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "System must persist records.": {
+    "obligations": [
+      {
+        "actor": "system",
+        "sourceQuote": "System must persist records.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "System must persist records.",
+          "predicate": "System must persist records.",
+          "persistence": true,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "A request must be rejected when reserved intervals overlap.": {
+    "obligations": [
+      {
+        "actor": "a request",
+        "sourceQuote": "A request must be rejected when reserved intervals overlap.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "A request must be rejected when reserved intervals overlap.",
+          "predicate": "A request must be rejected when reserved intervals overlap.",
+          "persistence": true,
+          "authorization": false,
+          "negativeCaseType": "NEGATIVE_BEHAVIOR"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Reservations must remain without overlap.": {
+    "obligations": [],
+    "ambiguities": [
+      {
+        "sourceQuote": "Reservations must remain without overlap.",
+        "issue": "Observation modality is unresolved for: Reservations must remain without overlap.",
+        "impact": "Clarify the observable predicate or separate cross-layer outcomes before freeze."
+      }
+    ]
+  },
+  "Unauthorized users cannot approve requests and must not see approval controls.": {
+    "obligations": [
+      {
+        "actor": "unauthorized users cannot",
+        "sourceQuote": "Unauthorized users cannot approve requests and must not see approval controls.",
+        "preconditions": [
+          "actor lacks permission for the action"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Unauthorized users cannot approve requests",
+          "predicate": "Unauthorized users cannot approve requests",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "UNAUTHORIZED_ACTION"
+        },
+        "sideEffects": []
+      },
+      {
+        "actor": "unauthorized users",
+        "sourceQuote": "Unauthorized users cannot approve requests and must not see approval controls.",
+        "preconditions": [
+          "actor lacks permission for the action"
+        ],
+        "observation": {
+          "kind": "BROWSER",
+          "trigger": "Unauthorized users must not see approval controls.",
+          "predicate": "Unauthorized users must not see approval controls.",
+          "persistence": false,
+          "authorization": true,
+          "negativeCaseType": "UNAUTHORIZED_ACTION"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "System must reject invalid HTTP requests.": {
+    "obligations": [
+      {
+        "actor": "system",
+        "sourceQuote": "System must reject invalid HTTP requests.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "System must reject invalid HTTP requests.",
+          "predicate": "System must reject invalid HTTP requests.",
+          "persistence": true,
+          "authorization": false,
+          "negativeCaseType": "INVALID_INPUT_OR_TRANSITION"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "System must reject unauthorized approval, and Members must not see its control.": {
+    "obligations": [
+      {
+        "actor": "system",
+        "sourceQuote": "System must reject unauthorized approval, and Members must not see its control.",
+        "preconditions": [
+          "actor lacks permission for the action"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "System must reject unauthorized approval",
+          "predicate": "System must reject unauthorized approval",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "UNAUTHORIZED_ACTION"
+        },
+        "sideEffects": []
+      },
+      {
+        "actor": "members",
+        "sourceQuote": "System must reject unauthorized approval, and Members must not see its control.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BROWSER",
+          "trigger": "Members must not see its control.",
+          "predicate": "Members must not see its control.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NEGATIVE_BEHAVIOR"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "System must reject unauthorized approval; Members must not see its control.": {
+    "obligations": [
+      {
+        "actor": "system",
+        "sourceQuote": "System must reject unauthorized approval; Members must not see its control.",
+        "preconditions": [
+          "actor lacks permission for the action"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "System must reject unauthorized approval",
+          "predicate": "System must reject unauthorized approval",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "UNAUTHORIZED_ACTION"
+        },
+        "sideEffects": []
+      },
+      {
+        "actor": "members",
+        "sourceQuote": "System must reject unauthorized approval; Members must not see its control.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BROWSER",
+          "trigger": "Members must not see its control.",
+          "predicate": "Members must not see its control.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NEGATIVE_BEHAVIOR"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "System must reject unauthorized approval. Members must not see its control.": {
+    "obligations": [
+      {
+        "actor": "system",
+        "sourceQuote": "System must reject unauthorized approval. Members must not see its control.",
+        "preconditions": [
+          "actor lacks permission for the action"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "System must reject unauthorized approval.",
+          "predicate": "System must reject unauthorized approval.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "UNAUTHORIZED_ACTION"
+        },
+        "sideEffects": []
+      },
+      {
+        "actor": "members",
+        "sourceQuote": "System must reject unauthorized approval. Members must not see its control.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BROWSER",
+          "trigger": "Members must not see its control.",
+          "predicate": "Members must not see its control.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NEGATIVE_BEHAVIOR"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Members must see only permitted controls.": {
+    "obligations": [
+      {
+        "actor": "members",
+        "sourceQuote": "Members must see only permitted controls.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BROWSER",
+          "trigger": "Members must see only permitted controls.",
+          "predicate": "Members must see only permitted controls.",
+          "persistence": false,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "System must persist a record. Members must see the saved record. Pages must remain without clipped labels.": {
+    "obligations": [
+      {
+        "actor": "system",
+        "sourceQuote": "System must persist a record. Members must see the saved record. Pages must remain without clipped labels.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "System must persist a record.",
+          "predicate": "System must persist a record.",
+          "persistence": true,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      },
+      {
+        "actor": "members",
+        "sourceQuote": "System must persist a record. Members must see the saved record. Pages must remain without clipped labels.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BROWSER",
+          "trigger": "Members must see the saved record.",
+          "predicate": "Members must see the saved record.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      },
+      {
+        "actor": "pages",
+        "sourceQuote": "System must persist a record. Members must see the saved record. Pages must remain without clipped labels.",
+        "preconditions": [],
+        "observation": {
+          "kind": "VISUAL",
+          "trigger": "Pages must remain without clipped labels.",
+          "predicate": "Pages must remain without clipped labels.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Pages must remain without clipped labels.": {
+    "obligations": [
+      {
+        "actor": "pages",
+        "sourceQuote": "Pages must remain without clipped labels.",
+        "preconditions": [],
+        "observation": {
+          "kind": "VISUAL",
+          "trigger": "Pages must remain without clipped labels.",
+          "predicate": "Pages must remain without clipped labels.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Staff can create a record and must frobnicate its quux.": {
+    "obligations": [
+      {
+        "actor": "staff can",
+        "sourceQuote": "Staff can create a record and must frobnicate its quux.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Staff can create a record",
+          "predicate": "Staff can create a record",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": [
+      {
+        "sourceQuote": "Staff can create a record and must frobnicate its quux.",
+        "issue": "Observation modality is unresolved for: Staff must frobnicate its quux.",
+        "impact": "Clarify the observable predicate or separate cross-layer outcomes before freeze."
+      }
+    ]
+  },
+  "Members must view a responsive layout with explicit loading states.": {
+    "obligations": [
+      {
+        "actor": "members must",
+        "sourceQuote": "Members must view a responsive layout with explicit loading states.",
+        "preconditions": [],
+        "observation": {
+          "kind": "VISUAL",
+          "trigger": "Members must view a responsive layout with explicit loading states.",
+          "predicate": "Members must view a responsive layout with explicit loading states.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Unauthorized users cannot approve submitted requests.": {
+    "obligations": [
+      {
+        "actor": "unauthorized users cannot",
+        "sourceQuote": "Unauthorized users cannot approve submitted requests.",
+        "preconditions": [
+          "related business item is submitted",
+          "actor lacks permission for the action"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Unauthorized users cannot approve submitted requests.",
+          "predicate": "Unauthorized users cannot approve submitted requests.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "UNAUTHORIZED_ACTION"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Staff can update a request status to APPROVED.": {
+    "obligations": [
+      {
+        "actor": "staff can",
+        "sourceQuote": "Staff can update a request status to APPROVED.",
+        "preconditions": [
+          "related business item is approved"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Staff can update a request status to APPROVED.",
+          "predicate": "Staff can update a request status to APPROVED.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "System must persist records across a process restart.": {
+    "obligations": [
+      {
+        "actor": "system",
+        "sourceQuote": "System must persist records across a process restart.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "System must persist records across a process restart.",
+          "predicate": "System must persist records across a process restart.",
+          "persistence": true,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Members must navigate to the served work screen.": {
+    "obligations": [
+      {
+        "actor": "members",
+        "sourceQuote": "Members must navigate to the served work screen.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BROWSER",
+          "trigger": "Members must navigate to the served work screen.",
+          "predicate": "Members must navigate to the served work screen.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "The form must reject invalid values.": {
+    "obligations": [
+      {
+        "actor": "the form",
+        "sourceQuote": "The form must reject invalid values.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BROWSER",
+          "trigger": "The form must reject invalid values.",
+          "predicate": "The form must reject invalid values.",
+          "persistence": true,
+          "authorization": false,
+          "negativeCaseType": "INVALID_INPUT_OR_TRANSITION"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Pages must remain without clipped controls at a width of 410 pixels.": {
+    "obligations": [
+      {
+        "actor": "pages",
+        "sourceQuote": "Pages must remain without clipped controls at a width of 410 pixels.",
+        "preconditions": [],
+        "observation": {
+          "kind": "VISUAL",
+          "trigger": "Pages must remain without clipped controls at a width of 410 pixels.",
+          "predicate": "Pages must remain without clipped controls at a width of 410 pixels.",
+          "persistence": false,
+          "authorization": false,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "System must reject unauthorized API requests.": {
+    "obligations": [
+      {
+        "actor": "system",
+        "sourceQuote": "System must reject unauthorized API requests.",
+        "preconditions": [
+          "actor lacks permission for the action"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "System must reject unauthorized API requests.",
+          "predicate": "System must reject unauthorized API requests.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "UNAUTHORIZED_ACTION"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Member can submit a request through the served form.": {
+    "obligations": [
+      {
+        "actor": "member can",
+        "sourceQuote": "Member can submit a request through the served form.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BROWSER",
+          "trigger": "Member can submit a request through the served form.",
+          "predicate": "Member can submit a request through the served form.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "System must frobnicate the quux.": {
+    "obligations": [],
+    "ambiguities": [
+      {
+        "sourceQuote": "System must frobnicate the quux.",
+        "issue": "Observation modality is unresolved for: System must frobnicate the quux.",
+        "impact": "Clarify the observable predicate or separate cross-layer outcomes before freeze."
+      }
+    ]
+  },
+  "Members must frobnicate the layout.": {
+    "obligations": [],
+    "ambiguities": [
+      {
+        "sourceQuote": "Members must frobnicate the layout.",
+        "issue": "Observation modality is unresolved for: Members must frobnicate the layout.",
+        "impact": "Clarify the observable predicate or separate cross-layer outcomes before freeze."
+      }
+    ]
+  },
+  "Pages remain usable at mobile width.": {
+    "obligations": [],
+    "ambiguities": [
+      {
+        "sourceQuote": "Pages remain usable at mobile width.",
+        "issue": "Required source requirement lacks an externally testable business action.",
+        "impact": "No atomic acceptance obligation can be safely inferred."
+      }
+    ]
+  },
+  "Staff must create a record with values visible on the screen.": {
+    "obligations": [],
+    "ambiguities": [
+      {
+        "sourceQuote": "Staff must create a record with values visible on the screen.",
+        "issue": "Observation modality is unresolved for: Staff must create a record with values visible on the screen.",
+        "impact": "Clarify the observable predicate or separate cross-layer outcomes before freeze."
+      }
+    ]
+  },
+  "Employee can submit a request.": {
+    "obligations": [
+      {
+        "actor": "employee can",
+        "sourceQuote": "Employee can submit a request.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Employee can submit a request.",
+          "predicate": "Employee can submit a request.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Manager can approve submitted request and inventory quantity decreases.": {
+    "obligations": [
+      {
+        "actor": "manager can",
+        "sourceQuote": "Manager can approve submitted request and inventory quantity decreases.",
+        "preconditions": [
+          "related business item is submitted"
+        ],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Manager can approve submitted request and inventory quantity decreases.",
+          "predicate": "Manager can approve submitted request and inventory quantity decreases.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": [
+          "inventory quantity decreases."
+        ]
+      }
+    ],
+    "ambiguities": []
+  },
+  "Admin can delete invalid requests.": {
+    "obligations": [
+      {
+        "actor": "admin can",
+        "sourceQuote": "Admin can delete invalid requests.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Admin can delete invalid requests.",
+          "predicate": "Admin can delete invalid requests.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "INVALID_INPUT_OR_TRANSITION"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Patient can book appointment.": {
+    "obligations": [
+      {
+        "actor": "patient",
+        "sourceQuote": "Patient can book appointment.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Patient can book appointment.",
+          "predicate": "Patient can book appointment.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  },
+  "Staff can update inventory quantity.": {
+    "obligations": [
+      {
+        "actor": "staff can",
+        "sourceQuote": "Staff can update inventory quantity.",
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "trigger": "Staff can update inventory quantity.",
+          "predicate": "Staff can update inventory quantity.",
+          "persistence": true,
+          "authorization": true,
+          "negativeCaseType": "NONE"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": []
+  }
+}

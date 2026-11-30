@@ -1,0 +1,17 @@
+{
+  "target": "COHERENT_FRAMEWORK + HIGH_PROBABILITY_USABLE_DEMO_OUTPUT",
+  "cohort": 6,
+  "predecessor": "coherent-demo-rooms-20260908T135629Z, closed after frozen-plan reset handoff and missing repair receipt defects",
+  "requirementsOrigin": "Agent-authored, implementation-authorized fresh measurement documents, not independently human-reviewed customer submissions",
+  "systems": ["hiring", "lending", "translation"],
+  "frameworkFreeze": "One unchanged framework identity across all three systems after the full health gate",
+  "customerRepairMaximumPerSystem": 2,
+  "wholeAppGenerationsPerLineage": 1,
+  "coreFlowSourceRequirements": {
+    "hiring": {"applicant-submit": [4, 6, 7, 8], "shortlist-schedule": [9, 11, 12], "interviewer-completion": [13, 14, 15], "offer-response": [16, 17], "withdrawal-conflict": [10, 12], "privacy-and-history": [2, 3, 7, 13, 15, 18, 19]},
+    "lending": {"request-approval": [6, 7, 8, 9], "checkout-return": [13, 14], "maintenance": [14, 15, 16], "cancel-release": [8, 11, 12], "availability-limits": [7, 9, 10, 16], "privacy-history": [2, 3, 8, 17, 18, 19]},
+    "translation": {"quote-accept": [4, 5, 6, 7, 8], "assignment-capacity": [9, 10, 11, 19], "translate-review-revise": [12, 13, 14, 15], "delivery": [15, 16], "cancel-release": [10, 17], "privacy-history": [2, 3, 12, 16, 18, 20]}
+  },
+  "truthPolicy": "Preserve all frozen obligations, source identities and execution evidence. Report initial and final source-bound acceptance separately. No synthetic PASS, manual customer edits or oracle edits. Demo usefulness requires actual core workflow execution, not merely startup.",
+  "frameworkDefectPolicy": "Preserve affected lineages, correct generic defects between lineages, run full regression and establish a new clean freeze. Never normalize material framework contradictions as customer imperfections."
+}

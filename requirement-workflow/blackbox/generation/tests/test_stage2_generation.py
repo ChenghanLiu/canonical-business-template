@@ -5,6 +5,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 
@@ -27,6 +28,7 @@ prompt_compiler = load_module("stage2_prompt_compiler", BLACKBOX / "generation" 
 ui_brief = load_module("stage2_ui_brief", BLACKBOX / "generation" / "ui_brief.py")
 boundary = load_module("stage2_boundary", BLACKBOX / "generation" / "provider" / "boundary.py")
 freeze = load_module("stage2_freeze", BLACKBOX / "freeze.py")
+from generation.tests.contract_fixture import write_canonical, compose_config
 
 
 class FakeProvider:
@@ -37,6 +39,7 @@ class FakeProvider:
 
     def run(self, prompt_path, customer_workspace, timeout_seconds):
         prompt_hash = extract_prompt_hash(prompt_path)
+        write_canonical(customer_workspace)
         if self.mutate:
             self.mutate(prompt_path, customer_workspace)
         payload = {
@@ -76,6 +79,7 @@ class DelayedResultProvider:
 
         def write_later():
             time.sleep(0.2)
+            write_canonical(customer_workspace)
             Path(customer_workspace, "generation-result.json").write_text(json.dumps(valid_result(customer_workspace, prompt_hash)), encoding="utf-8")
 
         threading.Thread(target=write_later).start()
@@ -107,6 +111,12 @@ def valid_result(customer_workspace, prompt_hash):
 
 class Stage2GenerationTests(unittest.TestCase):
     def setUp(self):
+        sys.path.insert(0, str(BLACKBOX / "tests"))
+        from semantic_fixture import use_recorded_semantics
+        use_recorded_semantics(self)
+        compose = patch.object(boundary, "run_command", side_effect=compose_config)
+        compose.start()
+        self.addCleanup(compose.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.tmp_path = Path(self.tmp.name)
         self.requirements = self.tmp_path / "requirements.md"
@@ -319,6 +329,40 @@ class Stage2GenerationTests(unittest.TestCase):
         result = boundary.execute_stage2_generation(ROOT, compiled["promptPath"], compiled["manifestPath"], [self.requirements, self.plan_path, self.matrix_path], "run-provider-fail", FakeProvider(status="FAIL"), 3, self.tmp_path / "customers")
         self.assertEqual("FAIL", result["status"])
 
+    def test_demo_content_and_asset_contract_is_compiled_without_seed_dsl(self):
+        text = self.compile_prompt()["promptText"]
+        for term in ['coherent fictional demo content', 'multiple meaningful valid workflow states', 'idempotent', 'demo-only', 'clean reset', 'AI-generated', 'demo-assets-manifest.json', 'contentHash', 'localPath']:
+            self.assertIn(term, text)
+        self.assertNotIn('if library:', text)
+        self.assertNotIn('demo-content-manifest.json', text)
+        self.assertIn('never substitute for dynamically tested CRUD', text)
+
+    def test_stage2_localizes_pending_assets_before_independent_build(self):
+        from unittest.mock import patch
+        from generation import demo_assets
+        from generation.tests.demo_asset_fixture import write_manifest, png_bytes
+        compiled = self.compile_prompt()
+        self.patch_verifiers('PASS', 'PASS', 'PASS')
+        def build(workspace):
+            self.assertEqual('PASS', demo_assets.check_assets(workspace)['status'])
+            return {'status': 'PASS'}
+        with patch.object(demo_assets, 'download', return_value=(png_bytes(), 'image/png')), patch.object(boundary, 'verify_backend_build', side_effect=build) as built:
+            result = boundary.execute_stage2_generation(ROOT, compiled['promptPath'], compiled['manifestPath'], [self.requirements, self.plan_path, self.matrix_path], 'asset-source', FakeProvider(mutate=lambda prompt, workspace: write_manifest(workspace)), 3, self.tmp_path / 'customers')
+        self.assertEqual('PASS_TO_BLACK_BOX_VALIDATION', result['status'])
+        self.assertEqual(1, result['demoAssets']['acquiredCount'])
+        built.assert_called_once()
+
+    def test_invalid_asset_blocks_build_and_uses_canonical_customer_finding(self):
+        from unittest.mock import patch
+        from generation.tests.demo_asset_fixture import write_manifest, asset_entry
+        compiled = self.compile_prompt()
+        with patch.object(boundary, 'verify_backend_build') as built:
+            result = boundary.execute_stage2_generation(ROOT, compiled['promptPath'], compiled['manifestPath'], [self.requirements, self.plan_path, self.matrix_path], 'invalid-asset', FakeProvider(mutate=lambda prompt, workspace: write_manifest(workspace, [asset_entry(origin='AI_GENERATED')])), 3, self.tmp_path / 'customers')
+        self.assertEqual('FAIL', result['status'])
+        built.assert_not_called()
+        self.assertEqual('stage2:demoAssets', result['findings'][0]['findingId'])
+        self.assertEqual('CUSTOMER_CODE', result['findings'][0]['failureOwner'])
+
     def test_timeout_provider_does_not_pass(self):
         compiled = self.compile_prompt()
         self.patch_verifiers("PASS", "PASS", "PASS")
@@ -386,10 +430,16 @@ class Stage2GenerationTests(unittest.TestCase):
 
     def patch_verifiers(self, backend_status, frontend_status, runtime_status):
         boundary.verify_backend_build = lambda customer_workspace: {"status": backend_status, "durationSeconds": 0}
-        boundary.verify_frontend_build = lambda customer_workspace: {"status": frontend_status, "durationSeconds": 0}
-        boundary.run_customer_tests = lambda customer_workspace: {"status": "PASS", "count": 1}
-        boundary.verify_runtime_startup = lambda customer_workspace, run_id, timeout_seconds=180: {
+        boundary.verify_frontend_build = lambda customer_workspace, required=True, **kwargs: {
+            "verificationVersion": boundary.FRONTEND_VERIFICATION_VERSION,
+            "frontendExists": True, "frontendRequired": required, "frontendKind": "NPM",
+            "buildStepApplicable": True, "buildStatus": frontend_status,
+            "status": frontend_status, "durationSeconds": 0,
+        }
+        boundary.run_customer_tests = lambda customer_workspace, **kwargs: {"status": "PASS", "count": 1}
+        boundary.verify_runtime_startup = lambda customer_workspace, run_id, timeout_seconds=180, **kwargs: {
             "status": runtime_status,
+            "demoAssets": {"status": runtime_status},
             "backendReachable": runtime_status == "PASS",
             "frontendReachable": runtime_status == "PASS",
             "durationSeconds": 0,

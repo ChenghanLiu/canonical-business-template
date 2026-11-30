@@ -7,13 +7,13 @@ FINDING_CONTRACT_VERSION = "black-box-finding-v1"
 REPAIRABLE_OWNERS = frozenset({"CUSTOMER_CODE", "CUSTOMER_UI"})
 FAILURE_OWNERS = REPAIRABLE_OWNERS | frozenset({
     "ACCEPTANCE_ADAPTER", "BROWSER_ADAPTER", "FRAMEWORK", "ENVIRONMENT",
-    "CUSTOMER_RUNTIME", "DELIVERY",
+    "CUSTOMER_RUNTIME", "DELIVERY", "PROVIDER", "ACCEPTANCE_BINDING",
 })
 CORE_FIELDS = frozenset({
     "findingId", "stage", "failureOwner", "expectedResult", "actualResult",
     "evidenceRefs",
 })
-CONTEXT_FIELDS = frozenset({"obligationId", "sourceRequirementIds", "evidence"})
+CONTEXT_FIELDS = frozenset({"obligationId", "sourceRequirementIds", "evidence", "repairable"})
 
 
 class FindingContractError(ValueError):
@@ -51,6 +51,8 @@ def validate_finding(finding):
             _invalid("%s must be a non-empty string" % field)
     if finding["failureOwner"] not in FAILURE_OWNERS:
         _invalid("unknown failureOwner: %s" % finding["failureOwner"])
+    if "repairable" in finding and type(finding["repairable"]) is not bool:
+        _invalid("repairable must be a boolean")
     _string_list(finding["evidenceRefs"], "evidenceRefs")
     if "obligationId" in finding and finding["obligationId"] is not None:
         if not isinstance(finding["obligationId"], str) or not finding["obligationId"].strip():
@@ -82,7 +84,7 @@ def validate_findings(findings):
 
 def make_finding(finding_id, stage, failure_owner, expected_result, actual_result,
                  evidence_refs=None, evidence=None, obligation_id=None,
-                 source_requirement_ids=None):
+                 source_requirement_ids=None, repairable=None):
     finding = {
         "findingId": finding_id,
         "stage": stage,
@@ -93,9 +95,16 @@ def make_finding(finding_id, stage, failure_owner, expected_result, actual_resul
     }
     if evidence is not None:
         finding["evidence"] = evidence
+    if repairable is not None:
+        finding["repairable"] = repairable
     if obligation_id is not None:
         finding["obligationId"] = obligation_id
     if source_requirement_ids is not None:
         finding["sourceRequirementIds"] = source_requirement_ids
     validate_finding(finding)
     return json.loads(json.dumps(finding))
+
+
+def is_repairable(finding):
+    validate_finding(finding)
+    return finding["failureOwner"] in REPAIRABLE_OWNERS and finding.get("repairable", True)

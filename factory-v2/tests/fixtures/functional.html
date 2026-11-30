@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Functional floor fixture</title></head>
+<body><nav id="nav"></nav><h1 data-testid="heading">Items</h1>
+<section id="controls"><button data-testid="create">Create</button><button data-testid="edit">Edit</button><button data-testid="delete">Delete</button></section>
+<output data-testid="result"></output><script>
+const query = new URLSearchParams(location.search);
+const role = query.get('role') || 'USER';
+document.querySelector('#nav').innerHTML = `<button data-testid="nav-${role}">${role}</button><button data-testid="nav-account">Account</button>`;
+if (query.has('leak')) document.querySelector('#nav').innerHTML += `<button data-testid="nav-${role === 'USER' ? 'ADMIN' : 'USER'}">Wrong role</button>`;
+if (query.has('readonly')) document.querySelector('#controls').remove();
+document.querySelector('[data-testid=create]')?.addEventListener('click', async () => {
+  const response = await fetch('/api/items', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name:'browser'})});
+  const data = await response.json();
+  document.querySelector('[data-testid=result]').textContent = data.name;
+});
+</script></body></html>

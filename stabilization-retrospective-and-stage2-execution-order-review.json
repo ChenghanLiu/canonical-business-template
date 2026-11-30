@@ -1,0 +1,850 @@
+{
+  "schemaVersion": 1,
+  "task": "STABILIZATION_RETROSPECTIVE_AND_STAGE2_EXECUTION_ORDER_REVIEW",
+  "status": "RETROSPECTIVE_COMPLETE",
+  "completedAt": "2026-09-06T09:13:32.513625+00:00",
+  "activeRepository": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+  "scope": "READ_ONLY_DIAGNOSIS_AND_DESIGN",
+  "customerGenerationStabilityAssessment": {
+    "primaryBottleneck": false,
+    "assessment": "RELATIVELY_STABLE_ENGINEERING_GENERATION_NOT_FULL_FUNCTIONAL_STABILITY",
+    "population": "B6-B14",
+    "stage1Pass": "9/9",
+    "completedWholeAppInvocations": "9/9",
+    "schemaIdentityValidGenerationArtifacts": "9/9",
+    "independentJavaMavenBackendBuildPasses": 7,
+    "independentNpmFrontendBuildPasses": 7,
+    "independentCustomerTestSetPasses": 7,
+    "buildChecksNotRunLineages": [
+      "B6",
+      "B14"
+    ],
+    "composeStartupPasses": 7,
+    "composePsDoesNotProveHttp": true,
+    "laterActualHttpAndLocalAssetHashPassLineages": [
+      "B8",
+      "B9",
+      "B11",
+      "B12"
+    ],
+    "richDemoRuntimeEvidence": "B9: four accounts, three venues, three equipment records, twelve bookings across five states.",
+    "fullRichChinesePassesObserved": 0,
+    "a8NarrowerFullPass": true,
+    "limitations": [
+      "B14 local generator tests are not independent Stage 2 proof.",
+      "A8 has two roles and no web assets/preloaded business records.",
+      "Actual customer clipping B9 and reset defect B13 remain valid.",
+      "No-manual-edit claims are historical receipt claims, not a new customer hash audit."
+    ]
+  },
+  "acceptanceInfrastructureStabilityAssessment": {
+    "primaryBottleneck": true,
+    "assessment": "DOMINANT_RECURRING_CLOSURE_RISK_NOT_PRODUCT_GRADE_PROVEN",
+    "unstableContracts": [
+      "adapter generation/readiness",
+      "host harness",
+      "session/fixture setup",
+      "reset",
+      "restart endpoints",
+      "evidence serialization",
+      "ownership propagation",
+      "validation workspace identity"
+    ],
+    "latestRecordedRegression": {
+      "passed": 424,
+      "skipped": 1,
+      "gateChecks": 15,
+      "rerunInThisReview": false
+    },
+    "revalidationAssessment": "Generic real fixture repair passes; rich Chinese repaired customer closure not proven."
+  },
+  "lineages": [
+    {
+      "lineage": "A8",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z",
+      "stageReached": "STAGE_7_FRESH_RESTORE_PASS",
+      "firstBlockerFamily": null,
+      "firstBlocker": "NONE",
+      "diagnosedOwner": null,
+      "secondaryFamilies": [],
+      "fix": "No blocker; 28/28 required acceptance and delivery/restore passed.",
+      "fixWasGeneric": null,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "No comparable rich Chinese full PASS observed.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/benchmark-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/stage1/stage1-execution-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/stage2/stage2-generation-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/adapter-generation/invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/initial-validation-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/stage7-delivery-result.json"
+      ],
+      "generationInvocationStatus": "PASS",
+      "canonicalResultError": "",
+      "backendBuildStatus": "PASS",
+      "frontendBuildStatus": "PASS",
+      "customerTestCommandStatus": "PASS"
+    },
+    {
+      "lineage": "B",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b-rich-demo-chinese-20260905T183356Z",
+      "stageReached": "STAGE_1_BLOCKED",
+      "firstBlockerFamily": "REQUIREMENT_COMPILATION",
+      "firstBlocker": "FRAMEWORK_STAGE1_ZH_CN_OBSERVABILITY_UNSUPPORTED",
+      "diagnosedOwner": "FRAMEWORK",
+      "secondaryFamilies": [],
+      "fix": "Generic multilingual semantic compilation and frozen routing.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "Stage 1 family recurred B2/B4/B5; exact English-centric defect not shown recurring.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b-rich-demo-chinese-20260905T183356Z/first-blocker.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b-rich-demo-chinese-20260905T183356Z/stage1/stage1-execution-result.json"
+      ],
+      "generationInvocationStatus": "NOT_REACHED",
+      "canonicalResultError": null,
+      "backendBuildStatus": "NOT_REACHED",
+      "frontendBuildStatus": "NOT_REACHED",
+      "customerTestCommandStatus": "NOT_REACHED"
+    },
+    {
+      "lineage": "B2",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b2-rich-demo-chinese-20260905T190500Z",
+      "stageReached": "STAGE_1_CLARIFICATION",
+      "firstBlockerFamily": "REQUIREMENT_COMPILATION",
+      "firstBlocker": "REQ_027_UNDEFINED_KEY_CONTROLS",
+      "diagnosedOwner": "SOURCE_REQUIREMENTS",
+      "secondaryFamilies": [
+        "ACCEPTANCE_IR"
+      ],
+      "fix": "Fresh clarified requirements and autonomous assumptions; generic coherent decomposition policy, not a domain rule.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "IR family recurred B4/B5; 242-candidate expansion absent B6-B14.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b2-rich-demo-chinese-20260905T190500Z/first-blocker.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b2-rich-demo-chinese-20260905T190500Z/stage1/stage1-execution-result.json"
+      ],
+      "generationInvocationStatus": "NOT_REACHED",
+      "canonicalResultError": null,
+      "backendBuildStatus": "NOT_REACHED",
+      "frontendBuildStatus": "NOT_REACHED",
+      "customerTestCommandStatus": "NOT_REACHED"
+    },
+    {
+      "lineage": "B3",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b3-rich-demo-chinese-20260905T170000Z",
+      "stageReached": "REQUIREMENT_RESOLUTION_INVOCATION_PASS_ARTIFACT_MISSING",
+      "firstBlockerFamily": "PROVIDER_OUTPUT",
+      "firstBlocker": "VALID_STRUCTURED_STDOUT_NOT_MATERIALIZED",
+      "diagnosedOwner": "FRAMEWORK",
+      "secondaryFamilies": [],
+      "fix": "Schema-validated single-document stdout materialization; invalid JSON, schema errors and conflicts fail closed.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "Exact output-materialization defect not observed later.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b3-rich-demo-chinese-20260905T170000Z/stage1/requirements-resolution-invocation.json"
+      ],
+      "generationInvocationStatus": "NOT_REACHED",
+      "canonicalResultError": null,
+      "backendBuildStatus": "NOT_REACHED",
+      "frontendBuildStatus": "NOT_REACHED",
+      "customerTestCommandStatus": "NOT_REACHED",
+      "conflictingSummaryNote": "Older root summary says NOT_REACHED; actual run has successful semantic resolution stdout but no canonical resolution artifact."
+    },
+    {
+      "lineage": "B4",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b4-rich-demo-chinese-20260905T213804Z",
+      "stageReached": "STAGE_1_SEMANTIC_VALIDATION",
+      "firstBlockerFamily": "REQUIREMENT_COMPILATION",
+      "firstBlocker": "SEMANTIC_MACHINE_KEY_IDENTITY_CONTRACT_MISMATCH",
+      "diagnosedOwner": "FRAMEWORK",
+      "secondaryFamilies": [
+        "ACCEPTANCE_IR"
+      ],
+      "fix": "Shared strict ASCII machine-key producer/validator contract; Chinese prose retained.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "IR family recurred B5, not the exact key defect.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b4-rich-demo-chinese-20260905T213804Z/lineage-closure.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b4-rich-demo-chinese-20260905T213804Z/stage1-exception.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b4-rich-demo-chinese-20260905T213804Z/stage1/requirements-resolution-invocation.json"
+      ],
+      "generationInvocationStatus": "NOT_REACHED",
+      "canonicalResultError": null,
+      "backendBuildStatus": "NOT_REACHED",
+      "frontendBuildStatus": "NOT_REACHED",
+      "customerTestCommandStatus": "NOT_REACHED"
+    },
+    {
+      "lineage": "B5",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b5-rich-demo-chinese-20260905T215231Z",
+      "stageReached": "STAGE_1_SEMANTIC_VALIDATION",
+      "firstBlockerFamily": "ACCEPTANCE_IR",
+      "firstBlocker": "PROPERTY_OBLIGATIONS_REQUIRED_ACTION_ACTORS",
+      "diagnosedOwner": "FRAMEWORK",
+      "secondaryFamilies": [],
+      "fix": "ACTION/PROPERTY distinction; actions and authorization still require actors; legitimate properties may omit them.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "Exact failure absent in nine subsequent Stage 1 PASS results.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b5-rich-demo-chinese-20260905T215231Z/lineage-closure.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b5-rich-demo-chinese-20260905T215231Z/stage1-exception.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b5-rich-demo-chinese-20260905T215231Z/stage1/requirements-resolution-invocation.json"
+      ],
+      "generationInvocationStatus": "NOT_REACHED",
+      "canonicalResultError": null,
+      "backendBuildStatus": "NOT_REACHED",
+      "frontendBuildStatus": "NOT_REACHED",
+      "customerTestCommandStatus": "NOT_REACHED"
+    },
+    {
+      "lineage": "B6",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b6-rich-demo-chinese-20260906T040830Z",
+      "stageReached": "STAGE_2_ASSET_ACQUISITION",
+      "firstBlockerFamily": "ENVIRONMENT",
+      "firstBlocker": "ASSET_ACQUISITION_HOST_TLS_TRUST_UNCONFIGURED",
+      "diagnosedOwner": "ENVIRONMENT",
+      "secondaryFamilies": [
+        "ASSET_PIPELINE"
+      ],
+      "fix": "Configure trusted host CA through SSL_CERT_FILE; no TLS bypass.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "Asset family B7/B14; B14 is HTTP 429, not repeated TLS failure.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b6-rich-demo-chinese-20260906T040830Z/lineage-closure.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b6-rich-demo-chinese-20260906T040830Z/first-blocker.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b6-rich-demo-chinese-20260906T040830Z/stage1/stage1-execution-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b6-rich-demo-chinese-20260906T040830Z/stage1/requirements-resolution-invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b6-rich-demo-chinese-20260906T040830Z/stage2/stage2-generation-result.json"
+      ],
+      "generationInvocationStatus": "PASS",
+      "canonicalResultError": "",
+      "backendBuildStatus": "NOT_RUN",
+      "frontendBuildStatus": "NOT_RUN",
+      "customerTestCommandStatus": "NOT_RUN"
+    },
+    {
+      "lineage": "B7",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b7-rich-demo-chinese-20260906T042313Z",
+      "stageReached": "ACCEPTANCE_RUNTIME_ASSET_SERVING",
+      "firstBlockerFamily": "ASSET_PIPELINE",
+      "firstBlocker": "PUBLIC_ASSET_MODE_0600_CAUSED_NGINX_403",
+      "diagnosedOwner": "FRAMEWORK",
+      "secondaryFamilies": [],
+      "fix": "Generic atomic public publication with mode 0644; real non-root nginx control.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "Acquisition family B14; later served bytes pass. One repair invoked before reclassification, no completed revalidation.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b7-rich-demo-chinese-20260906T042313Z/lineage-closure.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b7-rich-demo-chinese-20260906T042313Z/first-blocker.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b7-rich-demo-chinese-20260906T042313Z/stage1/stage1-execution-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b7-rich-demo-chinese-20260906T042313Z/stage1/requirements-resolution-invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b7-rich-demo-chinese-20260906T042313Z/stage2/stage2-generation-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b7-rich-demo-chinese-20260906T042313Z/adapter-generation/invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b7-rich-demo-chinese-20260906T042313Z/initial-validation-result.json"
+      ],
+      "generationInvocationStatus": "PASS",
+      "canonicalResultError": "",
+      "backendBuildStatus": "PASS",
+      "frontendBuildStatus": "PASS",
+      "customerTestCommandStatus": "PASS"
+    },
+    {
+      "lineage": "B8",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b8-rich-demo-chinese-20260906T045458Z",
+      "stageReached": "STAGE_3_PARTIAL",
+      "firstBlockerFamily": "ACCEPTANCE_ADAPTER",
+      "firstBlocker": "ADAPTER_HOST_PYTHON_VERSION_MISMATCH",
+      "diagnosedOwner": "ACCEPTANCE_ADAPTER",
+      "secondaryFamilies": [
+        "ENVIRONMENT"
+      ],
+      "fix": "Bind provisioned modern Python/Pillow/CA instead of unqualified Python 3.6.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "Host/authoring family B10; adapter mechanics B9-B13.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b8-rich-demo-chinese-20260906T045458Z/lineage-closure.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b8-rich-demo-chinese-20260906T045458Z/first-blocker.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b8-rich-demo-chinese-20260906T045458Z/stage1/stage1-execution-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b8-rich-demo-chinese-20260906T045458Z/stage1/requirements-resolution-invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b8-rich-demo-chinese-20260906T045458Z/stage2/stage2-generation-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b8-rich-demo-chinese-20260906T045458Z/adapter-generation/invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b8-rich-demo-chinese-20260906T045458Z/initial-validation-result.json"
+      ],
+      "generationInvocationStatus": "PASS",
+      "canonicalResultError": "",
+      "backendBuildStatus": "PASS",
+      "frontendBuildStatus": "PASS",
+      "customerTestCommandStatus": "PASS"
+    },
+    {
+      "lineage": "B9",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b9-rich-demo-chinese-20260906T052653Z",
+      "stageReached": "STAGE_5_COLLECTOR_BLOCKED",
+      "firstBlockerFamily": "ACCEPTANCE_ADAPTER",
+      "firstBlocker": "LOGGED_OUT_OBSERVER_AND_SHARED_SESSION_CASCADE",
+      "diagnosedOwner": "ACCEPTANCE_ADAPTER",
+      "secondaryFamilies": [
+        "CUSTOMER"
+      ],
+      "fix": "Case-local sessions, separate authorized observer, actual accessible-name binding and synthetic browser fixture.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "State setup recurred B11; real customer clipping retained, not reclassified away.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b9-rich-demo-chinese-20260906T052653Z/lineage-closure.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b9-rich-demo-chinese-20260906T052653Z/first-blocker.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b9-rich-demo-chinese-20260906T052653Z/stage1/stage1-execution-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b9-rich-demo-chinese-20260906T052653Z/stage1/requirements-resolution-invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b9-rich-demo-chinese-20260906T052653Z/stage2/stage2-generation-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b9-rich-demo-chinese-20260906T052653Z/adapter-generation/invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b9-rich-demo-chinese-20260906T052653Z/initial-validation-result.json"
+      ],
+      "generationInvocationStatus": "PASS",
+      "canonicalResultError": "",
+      "backendBuildStatus": "PASS",
+      "frontendBuildStatus": "PASS",
+      "customerTestCommandStatus": "PASS"
+    },
+    {
+      "lineage": "B10",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b10-rich-demo-chinese-20260906T060909Z",
+      "stageReached": "ADAPTER_READINESS_BLOCKED",
+      "firstBlockerFamily": "ACCEPTANCE_ADAPTER",
+      "firstBlocker": "BROWSER_HARNESS_EXECUTED_INSIDE_CONFINED_AUTHORING",
+      "diagnosedOwner": "ACCEPTANCE_ADAPTER",
+      "secondaryFamilies": [
+        "ENVIRONMENT"
+      ],
+      "fix": "Generate complete artifacts in authoring; run browser-dependent synthetic checks unchanged on host before freeze.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "Creation/readiness contract recurred B13.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b10-rich-demo-chinese-20260906T060909Z/lineage-closure.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b10-rich-demo-chinese-20260906T060909Z/first-blocker.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b10-rich-demo-chinese-20260906T060909Z/stage1/stage1-execution-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b10-rich-demo-chinese-20260906T060909Z/stage1/requirements-resolution-invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b10-rich-demo-chinese-20260906T060909Z/stage2/stage2-generation-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b10-rich-demo-chinese-20260906T060909Z/adapter-generation/invocation.json"
+      ],
+      "generationInvocationStatus": "PASS",
+      "canonicalResultError": "",
+      "backendBuildStatus": "PASS",
+      "frontendBuildStatus": "PASS",
+      "customerTestCommandStatus": "PASS"
+    },
+    {
+      "lineage": "B11",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b11-rich-demo-chinese-20260906T063529Z",
+      "stageReached": "STAGE_3_PARTIAL_RESTART_BLOCKED",
+      "firstBlockerFamily": "ACCEPTANCE_ADAPTER",
+      "firstBlocker": "ACC_051_REPLAYED_CONFIRMATION_ON_CONFIRMED_FIXTURE",
+      "diagnosedOwner": "ACCEPTANCE_ADAPTER",
+      "secondaryFamilies": [
+        "RUNTIME_ORCHESTRATION"
+      ],
+      "fix": "Current-state-aware fixture guidance; independently fix owned runtime ephemeral endpoint drift using stable loopback ports.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "B12 restart checks passed; lifecycle/context family recurred B13.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b11-rich-demo-chinese-20260906T063529Z/lineage-closure.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b11-rich-demo-chinese-20260906T063529Z/first-blocker.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b11-rich-demo-chinese-20260906T063529Z/stage1/stage1-execution-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b11-rich-demo-chinese-20260906T063529Z/stage1/requirements-resolution-invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b11-rich-demo-chinese-20260906T063529Z/stage2/stage2-generation-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b11-rich-demo-chinese-20260906T063529Z/adapter-generation/invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b11-rich-demo-chinese-20260906T063529Z/initial-validation-result.json"
+      ],
+      "generationInvocationStatus": "PASS",
+      "canonicalResultError": "",
+      "backendBuildStatus": "PASS",
+      "frontendBuildStatus": "PASS",
+      "customerTestCommandStatus": "PASS",
+      "terminalRuntimeBlocker": {
+        "nativeReason": "Owned backend did not become healthy.",
+        "nativeOwner": "ACCEPTANCE_ADAPTER",
+        "diagnosedOwner": "FRAMEWORK",
+        "cause": "Port 0 was reallocated on restart while adapter URLs retained old endpoints."
+      }
+    },
+    {
+      "lineage": "B12",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b12-rich-demo-chinese-20260906T071246Z",
+      "stageReached": "STAGE_3_PARTIAL",
+      "firstBlockerFamily": "EVIDENCE_SERIALIZATION",
+      "firstBlocker": "ACC_033_ACC_045_MISSING_SIDE_EFFECT_OBSERVATIONS",
+      "diagnosedOwner": "ACCEPTANCE_ADAPTER",
+      "secondaryFamilies": [
+        "ACCEPTANCE_ADAPTER"
+      ],
+      "fix": "Generated serializer round-trip against native validator; improve generic invalid-PASS diagnostic without relaxing evidence.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "No later complete customer acceptance proves exact omission eliminated.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b12-rich-demo-chinese-20260906T071246Z/lineage-closure.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b12-rich-demo-chinese-20260906T071246Z/first-blocker.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b12-rich-demo-chinese-20260906T071246Z/stage1/stage1-execution-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b12-rich-demo-chinese-20260906T071246Z/stage1/requirements-resolution-invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b12-rich-demo-chinese-20260906T071246Z/stage2/stage2-generation-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b12-rich-demo-chinese-20260906T071246Z/adapter-generation/invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b12-rich-demo-chinese-20260906T071246Z/initial-validation-result.json"
+      ],
+      "generationInvocationStatus": "PASS",
+      "canonicalResultError": "",
+      "backendBuildStatus": "PASS",
+      "frontendBuildStatus": "PASS",
+      "customerTestCommandStatus": "PASS"
+    },
+    {
+      "lineage": "B13",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b13-rich-demo-chinese-20260906T075150Z",
+      "stageReached": "ADAPTER_READINESS_BLOCKED",
+      "firstBlockerFamily": "ACCEPTANCE_ADAPTER",
+      "firstBlocker": "ARTIFACT_CREATION_CONFLATED_WITH_PENDING_HOST_READINESS",
+      "diagnosedOwner": "ACCEPTANCE_ADAPTER",
+      "secondaryFamilies": [
+        "CUSTOMER",
+        "RUNTIME_ORCHESTRATION"
+      ],
+      "fix": "Separate creation/readiness; preserve valid reset failure ownership and supply authoritative workspace/runtime identity.",
+      "fixWasGeneric": true,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "Real fixture repair/revalidation passes; B14 stopped before customer-lineage confirmation.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b13-rich-demo-chinese-20260906T075150Z/lineage-closure.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b13-rich-demo-chinese-20260906T075150Z/first-blocker.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b13-rich-demo-chinese-20260906T075150Z/stage1/stage1-execution-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b13-rich-demo-chinese-20260906T075150Z/stage1/requirements-resolution-invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b13-rich-demo-chinese-20260906T075150Z/stage2/stage2-generation-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b13-rich-demo-chinese-20260906T075150Z/adapter-generation/invocation.json"
+      ],
+      "generationInvocationStatus": "PASS",
+      "canonicalResultError": "",
+      "backendBuildStatus": "PASS",
+      "frontendBuildStatus": "PASS",
+      "customerTestCommandStatus": "PASS",
+      "secondaryCustomerDefect": "Reset command rejects valid framework-owned runtime project name due to customer-specific prefix restriction.",
+      "secondaryFrameworkDefects": [
+        "Reset failures were all classified FRAMEWORK, preventing customer repair.",
+        "Authoritative validation workspace/runtime identity was not supplied consistently."
+      ]
+    },
+    {
+      "lineage": "B14",
+      "runDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b14-rich-demo-chinese-20260906T083258Z",
+      "stageReached": "STAGE_2_ASSET_ACQUISITION",
+      "firstBlockerFamily": "ENVIRONMENT",
+      "firstBlocker": "HTTP_429_WEB_ASSET_ACQUISITION",
+      "diagnosedOwner": "ENVIRONMENT",
+      "secondaryFamilies": [
+        "ASSET_PIPELINE"
+      ],
+      "fix": "No fix or retry in the closed lineage.",
+      "fixWasGeneric": null,
+      "genericityNote": "Reusable correction may be provisioning, run orchestration, authoring contract or production code; not all changed production.",
+      "recurrenceAssessment": "Latest inspected lineage; no successor executed.",
+      "evidenceRefs": [
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b14-rich-demo-chinese-20260906T083258Z/lineage-closure.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b14-rich-demo-chinese-20260906T083258Z/first-blocker.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b14-rich-demo-chinese-20260906T083258Z/stage1/stage1-execution-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b14-rich-demo-chinese-20260906T083258Z/stage1/requirements-resolution-invocation.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b14-rich-demo-chinese-20260906T083258Z/stage2/stage2-generation-result.json",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b14-rich-demo-chinese-20260906T083258Z/rich-chinese-java-spring-boot-b14-final-result.json"
+      ],
+      "generationInvocationStatus": "PASS",
+      "canonicalResultError": "",
+      "backendBuildStatus": "NOT_RUN",
+      "frontendBuildStatus": "NOT_RUN",
+      "customerTestCommandStatus": "NOT_RUN"
+    }
+  ],
+  "repeatedBlockerFamilies": [
+    {
+      "cluster": "adapter authoring",
+      "lineages": [
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12",
+        "B13"
+      ],
+      "contract": "Generated plumbing and artifact readiness versus executable evidence."
+    },
+    {
+      "cluster": "host versus sandbox",
+      "lineages": [
+        "B8",
+        "B10",
+        "B13"
+      ],
+      "contract": "Provisioned host interpreter/browser versus confined authoring phase."
+    },
+    {
+      "cluster": "runtime endpoint/lifecycle ownership",
+      "lineages": [
+        "B11",
+        "B13"
+      ],
+      "contract": "Authoritative stable endpoints, workspace and failure owner."
+    },
+    {
+      "cluster": "reset-state semantics",
+      "lineages": [
+        "B9",
+        "B11",
+        "B13"
+      ],
+      "contract": "Legal business state setup versus deterministic command ownership."
+    },
+    {
+      "cluster": "evidence serialization",
+      "lineages": [
+        "B12"
+      ],
+      "relatedLineages": [
+        "B3"
+      ],
+      "contract": "Native consumer and canonical producer agreement."
+    },
+    {
+      "cluster": "asset serving/acquisition",
+      "lineages": [
+        "B6",
+        "B7",
+        "B14"
+      ],
+      "contract": "Trust, retrieval, public permissions and served-byte identity."
+    },
+    {
+      "cluster": "Stage 1 acceptance IR",
+      "lineages": [
+        "B",
+        "B2",
+        "B4",
+        "B5"
+      ],
+      "contract": "Language, decomposition, machine identity and property/action actors."
+    }
+  ],
+  "stage2CurrentExecutionOrder": {
+    "shape": "EARLY_ASSET_GATE_THEN_SERIAL_PARTIAL_COLLECT_ALL",
+    "steps": [
+      "workspace/prompt/input validation",
+      "single provider invocation",
+      "framework/input immutability",
+      "exact canonical result schema/identity validation",
+      "check_assets",
+      "backend build",
+      "frontend build",
+      "customer tests",
+      "compose up --build",
+      "compose ps",
+      "compose down -v",
+      "aggregate"
+    ],
+    "assetFailureEffect": "backend/frontend/tests/runtime NOT_RUN",
+    "backendReturnedFailureStopsLaterCalls": false,
+    "unexpectedExceptionsMayAbort": true,
+    "mavenCommands": [
+      "mvn clean package",
+      "mvn test"
+    ],
+    "realHttpProbesPresent": false,
+    "reachableFlagsDerivedFromComposePs": true,
+    "localAssetServingPresent": false,
+    "cleanupIncludedInPassPredicate": false,
+    "genericAggregateAllowsRuntimeNotRun": true,
+    "laterOwnedAcceptanceRuntimeHasActualHttpAndAssetChecks": true,
+    "technicalRuntimeBindingsBeforeAdapterAvailabilityNeedExplicitIntegration": true
+  },
+  "assetAcquisitionBlocksIndependentEngineeringEvidence": true,
+  "b14": {
+    "terminalStatus": "BLOCKED_ENVIRONMENT",
+    "nativeStage2Status": "FAIL",
+    "firstBlocker": "HTTP 429 WEB ASSET ACQUISITION",
+    "owner": "ENVIRONMENT",
+    "independentEngineeringEvidenceHidden": true,
+    "independentBackendFrontendTestsRuntime": "NOT_RUN",
+    "exactFailedUrl": null,
+    "retryAfter": null,
+    "serverSideCauseKnown": false,
+    "bothDeclaredProviders": "Wikimedia Commons",
+    "retriedOrReopenedDuringReview": false
+  },
+  "boundedCollectAllRecommended": true,
+  "collectionPolicy": {
+    "safetyBoundariesRemainFailFast": true,
+    "requiredAssetsRemainStrict": true,
+    "noPromotionAfterRequiredAssetFailure": true,
+    "parallelExecutionRequired": false,
+    "principle": "Collect safely obtainable independent evidence; skip only actual dependent or unsafe checks.",
+    "sourceMutationAndBuildRacesForbidden": true,
+    "minimalGraph": [
+      "safe canonical source -> backend package/JUnit",
+      "safe source/asset declaration -> acquisition -> byte/hash/provenance",
+      "safe source -> frontend build/tests with conditional asset dependency",
+      "safe runtime bindings + deployables -> owned startup -> separate HTTP probes",
+      "frontend runtime + validated bytes -> local asset serving",
+      "all evidence + verified owned cleanup -> strict aggregate"
+    ],
+    "dependencyCaveat": "Some customer builds/tests import or assert assets; retain cause rather than classifying cascade as a new customer defect."
+  },
+  "assetRetryPolicyRecommendation": {
+    "recommended": true,
+    "implementedByThisTask": false,
+    "maxTotalRequestsPerAsset": 3,
+    "maxRetriesPerAsset": 2,
+    "perAttemptSeconds": 15,
+    "overallBatchSeconds": 60,
+    "eligible": [
+      "HTTP 429",
+      "selected transient service errors such as 503",
+      "transient network failure"
+    ],
+    "honorRetryAfterSecondsAndHttpDate": true,
+    "delayBeyondRemainingBudget": "STOP_OR_DEFER_NOT_EARLY_RETRY",
+    "withoutUsableRetryAfter": "Bounded exponential backoff and jitter; initial about 1s then 2s; per-origin cooldown.",
+    "neverRetryAsTransient": [
+      "unsafe URL",
+      "malformed image",
+      "license policy violation",
+      "TLS trust failure",
+      "401",
+      "403",
+      "ordinary 404"
+    ],
+    "exhaustionOwner": "ENVIRONMENT",
+    "recordAttemptsAndPartialFacts": true,
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc6585.html#section-4",
+      "https://www.rfc-editor.org/rfc/rfc9110.html#name-retry-after"
+    ]
+  },
+  "assetFallbackRecommendation": {
+    "recommended": true,
+    "conditional": true,
+    "alreadyImplemented": false,
+    "currentProvidersGeneric": true,
+    "currentSourcesPerAsset": 1,
+    "policy": "Preapproved exact legitimate mirrors or alternatives allowed by frozen semantic intent; no arbitrary scraping.",
+    "bytePinnedAssetsRequireSameBytes": true,
+    "actualSourceLicenseCreditHashRecorded": true,
+    "acceptanceTruthMutationAllowed": false,
+    "deferredFromImmediateNextPhase": true
+  },
+  "assetCacheRecommendation": {
+    "recommended": true,
+    "conditional": true,
+    "alreadyImplemented": false,
+    "currentCache": "Per-call exact-URL deduplication only.",
+    "policy": "Bounded public-only content-addressed dependency cache outside customer and history roots.",
+    "identity": [
+      "SHA-256",
+      "source URL",
+      "license metadata fingerprint",
+      "validation policy version"
+    ],
+    "controls": [
+      "trusted writer/read-only consumers",
+      "copy and revalidate, no mutable hardlinks",
+      "original retrievedAt plus new cacheHit/materializedAt receipt",
+      "explicit frozen cache policy",
+      "capacity/LRU/review expiry",
+      "license and cache-control compliance",
+      "cache-cold campaign case"
+    ],
+    "exclusions": [
+      "customer/private data",
+      "credentials/session responses",
+      "failed downloads",
+      "429 responses",
+      "historical customer artifact reuse"
+    ],
+    "preservesFreshCustomerAndAcceptance": true,
+    "provesLiveProviderAvailability": false,
+    "deferredFromImmediateNextPhase": true
+  },
+  "adapterSimplificationRecommended": true,
+  "deterministicRunnerExpansionRecommended": true,
+  "adapterTarget": {
+    "architecture": "Versioned deterministic transport/evidence helpers around thin generated customer adapters.",
+    "newUiBusinessDslRecommended": false,
+    "deterministic": [
+      "session/context lifetime",
+      "HTTP/browser transport and traces",
+      "serialization",
+      "screenshots/network/console mechanics",
+      "bounded reset/restart execution",
+      "ports/runtime identity",
+      "delivery/restore and source chain"
+    ],
+    "generatedAppSpecific": [
+      "routes/selectors",
+      "login semantics",
+      "business transitions and assertions",
+      "readback meaning",
+      "legal reset content"
+    ],
+    "freezeAndNativeConsumerValidationPreserved": true
+  },
+  "timingReview": {
+    "stage1": {
+      "observationCount": 9,
+      "totalSeconds": 1558.069,
+      "medianSeconds": 141.351,
+      "minimumSeconds": 129.161,
+      "maximumSeconds": 298.051
+    },
+    "wholeAppGeneration": {
+      "observationCount": 9,
+      "totalSeconds": 5193.809,
+      "medianSeconds": 558.266,
+      "minimumSeconds": 483.858,
+      "maximumSeconds": 701.163
+    },
+    "adapterGeneration": {
+      "observationCount": 7,
+      "totalSeconds": 5580.663,
+      "medianSeconds": 789.603,
+      "minimumSeconds": 550.849,
+      "maximumSeconds": 1114.961
+    },
+    "initialRevalidation": {
+      "observationCount": 5,
+      "totalSeconds": 588.45,
+      "medianSeconds": 116.075,
+      "minimumSeconds": 28.573,
+      "maximumSeconds": 194.517
+    },
+    "stage2NonGenerationSeconds": 324.154,
+    "recordedGreenFullGates": {
+      "count": 9,
+      "totalSeconds": 1333.697,
+      "medianSeconds": 136.393,
+      "scope": "Captured receipts only; not all campaign regressions."
+    },
+    "recordedFailedPartialGateSeconds": 69.016,
+    "knownB6ThroughB14PhaseSeconds": 13245.145,
+    "a8DeliveryOperationSeconds": 23.845,
+    "a8RequirementsThroughAcceptanceSeconds": 1111.412,
+    "a8RequirementsThroughDeliverySeconds": 1144.065,
+    "b14ThroughBlockerSeconds": 748.373,
+    "b14ThroughReportingSeconds": 956.296,
+    "tokenCost": null,
+    "dollarCost": null,
+    "limitations": [
+      "Do not double count Stage 3/4/5 inside initial revalidation.",
+      "Known phase sum is not total human campaign elapsed time.",
+      "Diagnosis, pauses, some repair and older failed attempts are not uniformly timed.",
+      "CustomerTests.count counts commands, not individual JUnit cases."
+    ]
+  },
+  "topFiveBottlenecks": [
+    {
+      "rank": 1,
+      "priority": "P0",
+      "symptom": "Asset failure hides independent checks; ps mislabeled HTTP.",
+      "rootCause": "False prerequisite and incomplete runtime evidence contract.",
+      "expectedBenefit": "More useful evidence per generated lineage.",
+      "architecturalRisk": "Unsafe continuation or misclassified dependencies."
+    },
+    {
+      "rank": 2,
+      "priority": "P0",
+      "symptom": "Expensive adapters repeatedly fail on mechanics.",
+      "rootCause": "Generated sessions/fixtures/serializers duplicate contracts.",
+      "expectedBenefit": "Reduce authoring time and cascades.",
+      "architecturalRisk": "Domain logic hidden in a new DSL."
+    },
+    {
+      "rank": 3,
+      "priority": "P1",
+      "symptom": "Host/runtime/reset/workspace drift.",
+      "rootCause": "Non-hermetic execution and non-authoritative lifecycle context.",
+      "expectedBenefit": "Stable restart and correct repair ownership.",
+      "architecturalRisk": "Parallel runtime abstractions."
+    },
+    {
+      "rank": 4,
+      "priority": "P1",
+      "symptom": "One-provider asset concentration and repeated downloads.",
+      "rootCause": "No bounded transient retry/fallback/shared public dependency reuse.",
+      "expectedBenefit": "Fewer transient blockers and better acquisition diagnosis.",
+      "architecturalRisk": "Stale provenance, hidden state, substitutions or poisoning."
+    },
+    {
+      "rank": 5,
+      "priority": "P1",
+      "symptom": "IR/output/readiness drift and inconsistent summaries.",
+      "rootCause": "Too many independently editable producer/consumer contracts.",
+      "expectedBenefit": "Earlier contract failures and reproducible accounting.",
+      "architecturalRisk": "Adding another metadata layer instead of consolidation."
+    }
+  ],
+  "recommendedNextPhase": "STAGE_2_BOUNDED_EVIDENCE_COLLECTION_AND_ASSET_RESILIENCE",
+  "nextPhaseRequiresSeparateAuthorization": true,
+  "immediateBenchmarkRecommended": false,
+  "productGradeStabilityGate": {
+    "consecutiveFreshSystems": 5,
+    "minimumDomains": 3,
+    "minimumRichChineseSystems": 2,
+    "requireStateCapacityConcurrencyHeavyCase": true,
+    "frameworkRevisionAndRuntimeContractsFrozenAcrossCampaign": true,
+    "frameworkChanges": 0,
+    "manualInterventions": 0,
+    "manualCustomerSourceEdits": 0,
+    "acceptanceTruthMutations": 0,
+    "maximumStage6CustomerRepairRounds": 2,
+    "requiredAcceptancePercent": 100,
+    "requiredStages": [
+      "STAGE_3_PASS",
+      "STAGE_4_PASS",
+      "STAGE_5_PASS",
+      "PORTABLE_DELIVERY_PASS",
+      "FRESH_RESTORE_PASS"
+    ],
+    "requireAcceptedSourceBootstrapLocalAssetsAndCleanup": true,
+    "minimumCacheColdAcquisitionCases": 1,
+    "terminalFrameworkAdapterOrEnvironmentBlockerResetsStreak": true,
+    "predefinedSuccessfulAutomaticRetryAllowed": true,
+    "statisticalSlaClaim": false
+  },
+  "frameworkDevelopmentModeRecommendation": "Fault injection and bounded maximal evidence; preserve/close lineages before generic fixes; focused/full regressions; no truth weakening.",
+  "customerDemoModeRecommendation": "Frozen framework/runtime; identical strict gates; predefined bounded environment resilience and at most two real customer repairs; no framework patching in run.",
+  "rigorPreserved": {
+    "immutableAcceptance": true,
+    "independentValidation": true,
+    "boundedRepair": true,
+    "portableDelivery": true,
+    "freshRestore": true
+  },
+  "verification": {
+    "protectedExistingFileCount": 2103,
+    "protectedExistingFilesUnchanged": true,
+    "baselinePath": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stabilization-retrospective-20260906T090233Z/read-only-baseline.json",
+    "baselineSha256": "31ddbc40d3947080b552edcd0eb097fb320fbb6354e91cf5d2e1056643386ece",
+    "reportPath": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/BLACK_BOX_AGENTIC_V1_STABILIZATION_RETROSPECTIVE_AND_STAGE2_EXECUTION_ORDER_REVIEW.md",
+    "reportSha256": "554c7e4e2e9699cafbbe5dfe300f7c031b33d29a4451464f85ceb3c0c059ecfa",
+    "frameworkProductionChanges": 0,
+    "testChanges": 0,
+    "historicalEvidenceChanges": 0,
+    "customerSourceEdits": 0,
+    "acceptanceTruthEdits": 0,
+    "newBenchmarks": 0,
+    "buildsOrRegressionsExecuted": 0,
+    "customerRuntimesStarted": 0,
+    "customerWorkspacesRehashed": false,
+    "localReportEvidenceLinksExist": true
+  }
+}

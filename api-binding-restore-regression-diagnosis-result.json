@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "task": "DIAGNOSE_AND_HARDEN_ACCEPTANCE_BINDING_RESTORE_ISOLATION_AND_FINAL_REGRESSION_ENVIRONMENT",
+  "status": "INCOMPLETE",
+  "historicalSmokeId": "single-system-canonical-runner-training-smoke-20260907T125510Z",
+  "historicalApiAcceptance": {
+    "pass": 18,
+    "fail": 1,
+    "blocked": 14
+  },
+  "blockedApiCases": 14,
+  "primaryBindingDefects": 2,
+  "primaryBindingDefectCountMeaning": "Root families, not affected case count",
+  "primaryBindingDefectCases": 9,
+  "cascadeBindingBlocks": 0,
+  "customerOwnedApiFailures": 0,
+  "customerOwnedApiFailuresMeaning": "Proven customer failures among the 15 inspected non-PASS results; does not certify unexecuted business behavior",
+  "frameworkOwnedApiFailures": 6,
+  "frameworkOwnedApiFailureBreakdown": {
+    "historicalBlocked": 5,
+    "historicalFail": 1
+  },
+  "apiBindingCommonRootCause": false,
+  "apiBindingRootCauseLayer": "OTHER",
+  "rootFamilies": [
+    {
+      "name": "PREMATURE_TARGET_LOOKUP",
+      "owner": "FRAMEWORK",
+      "blockedCases": [
+        "ACC-004",
+        "ACC-005",
+        "ACC-009",
+        "ACC-020",
+        "ACC-022"
+      ],
+      "historicalFailCase": "ACC-008",
+      "genericRuntimeFixImplemented": true
+    },
+    {
+      "name": "EXACT_NESTED_SELECT_LABEL",
+      "owner": "ACCEPTANCE_BINDING",
+      "cases": [
+        "ACC-006",
+        "ACC-014",
+        "ACC-016",
+        "ACC-024"
+      ],
+      "authoringGuidanceHardened": true
+    },
+    {
+      "name": "UNSUPPORTED_EVIDENCE_CAPABILITY",
+      "owner": "ACCEPTANCE_BINDING",
+      "upstreamLimitation": "Degraded API-only frozen routing",
+      "cases": [
+        "ACC-028",
+        "ACC-030",
+        "ACC-031",
+        "ACC-032",
+        "ACC-033"
+      ],
+      "structurallyResolved": false
+    }
+  ],
+  "apiBindingGenericFixImplemented": true,
+  "apiBindingAllBlockerFamiliesResolved": false,
+  "apiBindingFixScope": "Bounded host attachment wait and technical-authority authoring guidance, not routing redesign",
+  "domainSpecificBindingRulesAdded": 0,
+  "chineseSpecificBindingRulesAdded": 0,
+  "stage6RepairRounds": 1,
+  "stage6RepairTrigger": "stage2:runtimeStartup: Cannot bind one source-built backend Compose service.",
+  "stage6RepairFilesChanged": [
+    "Dockerfile",
+    "backend/Dockerfile",
+    "docker-compose.yml"
+  ],
+  "stage6BindingDefectsConsumedBudget": false,
+  "stage6MaximumRepairRounds": 2,
+  "stage6RecordedRegressions": 0,
+  "stage6BusinessRegressionBaselineAvailable": false,
+  "restoreFixedPortAssumptionRemoved": true,
+  "restoreDynamicPortResolutionImplemented": true,
+  "restoreRuntimeUrlAuthority": "OWNED_DOCKER_COMPOSE_PORT",
+  "restoreHistoricalUrlAuthoritiesUsed": false,
+  "restoreDeclaredProbePathsPreserved": true,
+  "restore8080OccupiedRegressionPassed": false,
+  "restoreConcurrentRegressionPassed": false,
+  "restoreLiveExecution": {
+    "status": "BLOCKED",
+    "failureOwner": "ENVIRONMENT",
+    "command": [
+      "docker",
+      "info",
+      "--format",
+      "{{.ServerVersion}}"
+    ],
+    "timeoutSeconds": 15,
+    "runtimeStarted": false
+  },
+  "restoreContractTestsPassed": 6,
+  "restoreLiveGateVerdict": "FAIL_TO_PROVE",
+  "pythonRegressionFailureClass": "ENVIRONMENT_TOOLCHAIN",
+  "pythonRegressionRootCause": "Reproduced ENOSPC during venv ensurepip under both Python 3.6.8 and managed 3.12.14; exact historical child stderr was not retained.",
+  "pythonHistoricalRootCauseDirectlyProven": false,
+  "environmentFailureReproduced": true,
+  "authoritativeTestPython": "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "observedChildPython": "/usr/local/bin/python3",
+  "pythonRuntimeSelectionFixRequired": false,
+  "pythonGenericFixImplemented": false,
+  "pythonTestDiagnosticImproved": true,
+  "stableHookArchitectureChanged": false,
+  "canonicalRunnerChanged": false,
+  "completionFirstPolicyChanged": false,
+  "acceptanceTruthChanged": false,
+  "historicalSmokeChanged": false,
+  "historicalCustomerSourceChanged": false,
+  "historicalBindingsChanged": false,
+  "historicalRestoreChanged": false,
+  "newBenchmarkStarted": false,
+  "regressionPassed": 586,
+  "regressionFailed": 0,
+  "regressionErrors": 0,
+  "regressionSkipped": 1,
+  "regressionInvoked": 587,
+  "regressionAllNonOptInPassed": true,
+  "newTestSkips": 0,
+  "newTestsAdded": 12,
+  "focusedBindingRuntimePassed": 37,
+  "focusedRepairOwnershipPassed": 1,
+  "health": {
+    "mavenTest": "PASS",
+    "mavenTestCount": 26,
+    "mavenPackage": "PASS",
+    "mavenPackageTestCount": 26,
+    "frontendBuild": "PASS",
+    "pythonSyntax": "PASS",
+    "nodeSyntax": "PASS",
+    "gitDiffCheck": "PASS",
+    "gitFsckFull": "PASS"
+  },
+  "historicalSnapshotMatches": true,
+  "allThreeWorkstreamsComplete": false,
+  "firstOutstandingBlockingOwner": "ENVIRONMENT",
+  "remainingBlockers": [
+    "Docker daemon preflight timed out; real occupied-8080/concurrent restore unproven",
+    "Five frozen API obligations require unavailable evidence capabilities; generic routing limitation remains unresolved"
+  ],
+  "recommendedNextAction": "RESTORE_ENVIRONMENT_AND_COMPLETE_EXISTING_BOUNDED_HARDENING_VERIFICATION",
+  "nextLiveSmokeRecommended": false,
+  "evidence": {
+    "caseLedger": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/binding-restore-hardening-20260907/blocked-case-forensics.json",
+    "pythonReproduction": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/binding-restore-hardening-20260907/python-reproduction.json",
+    "earlierVerification": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/binding-restore-hardening-20260907/verification-result.json",
+    "finalVerification": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/binding-restore-hardening-20260907/final/verification-result.json",
+    "historicalBefore": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/binding-restore-hardening-20260907/historical-before.json",
+    "historicalAfter": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/binding-restore-hardening-20260907/historical-after.json"
+  }
+}

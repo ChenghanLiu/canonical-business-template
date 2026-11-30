@@ -56,6 +56,9 @@ class RealRevalidationTests(unittest.TestCase):
         baseline = initial if isinstance(initial, dict) else None
         if baseline is not None:
             initial = baseline["findings"]
+        else:
+            baseline = dict(sourceHash=repair.tree_hash(self.customer), sourceHashVerified=True,
+                            findings=self.initial if initial is None else initial)
         with patch.object(validation, "OwnedAcceptanceRuntime", runtime):
             result = repair.run_bounded_repair(self.customer, self.initial if initial is None else initial, self.root / "repair", customer_root=self.root, provider=provider, framework_root=self.framework, revalidation_context=self.context, max_rounds=max_rounds, initial_validation_result=baseline)
         return result, provider
@@ -74,11 +77,33 @@ class RealRevalidationTests(unittest.TestCase):
         self.assertEqual("PASS", result["status"])
         self.assertEqual([], provider.calls)
 
-    def test_missing_frozen_visual_dependency_blocks_construction(self):
+    def test_validation_snapshot_excludes_maven_cache_and_retains_project_configuration(self):
+        cache = self.customer / '.m2/repository/example/library.jar'
+        cache.parent.mkdir(parents=True)
+        cache.write_bytes(b'dependency')
+        config = self.customer / '.mvn/maven.config'
+        config.parent.mkdir()
+        config.write_text('-Dfixture=true\n')
+        backend_build = validation.boundary.verify_backend_build
+
+        def build(snapshot, *args, **kwargs):
+            self.assertFalse((snapshot / '.m2').exists())
+            self.assertEqual(config.read_text(), (snapshot / '.mvn/maven.config').read_text())
+            self.assertEqual(validation.boundary.tree_hash(self.customer), validation.boundary.tree_hash(snapshot))
+            return backend_build(snapshot, *args, **kwargs)
+
+        with patch.object(validation.boundary, 'verify_backend_build', side_effect=build) as verify:
+            result = self.real(good=True)(self.customer, self.root / 'initial')
+        verify.assert_called_once()
+        self.assertEqual('PASS', result['status'], result.get('findings'))
+        self.assertTrue(result['sourceHashVerified'])
+
+    def test_missing_visual_dependency_does_not_veto_customer_repair(self):
         (self.context.parent / "visual-rules.json").unlink()
         result, provider = self.run_rounds([fix])
         self.assertEqual("BLOCKED", result["status"])
-        self.assertEqual([], provider.calls)
+        self.assertEqual(1, len(provider.calls))
+        self.assertEqual('PASS', result['rounds'][0]['revalidation']['stage4']['status'])
 
     def test_freeze_identity_mismatch_is_rejected(self):
         write_json(self.context.parent / "plan.json", {"status": "PASS"})
@@ -87,8 +112,10 @@ class RealRevalidationTests(unittest.TestCase):
 
     def test_missing_reset_cannot_use_stage4_optional_success_path(self):
         write_json(self.context.parent / "state.json", {})
-        with self.assertRaises(validation.RevalidationError):
-            self.real()
+        result = self.real(good=True)(self.customer, self.root / 'initial')
+        self.assertEqual('BLOCKED', result['stage4']['status'])
+        self.assertEqual('PASS', result['stage3']['status'])
+        self.assertEqual('PASS', result['stage5']['status'])
 
     def test_one_round_default_path_real_convergence_and_spies(self):
         initial = self.real()(self.customer, self.root / "initial")
@@ -119,6 +146,51 @@ class RealRevalidationTests(unittest.TestCase):
         self.assertIn("read-back", provider.calls[1])
         identities = [row["revalidation"]["runtime"]["identity"] for row in result["rounds"]]
         self.assertEqual(2, len(set(identities)))
+
+    def test_customer_reset_defect_reaches_real_repair_without_unexecuted_browser_pass(self):
+        fix(self.customer)
+        (self.customer / "reset-native.py").write_text("raise SystemExit(1)\n")
+        adapter = self.context.parent / "native-reset-wrapper.py"
+        adapter.write_text('''import json, os, pathlib, subprocess, sys
+source = pathlib.Path(os.environ["CUSTOMER_WORKSPACE"])
+assert source.name == "customer" and source.parent.name.startswith(".blackbox-validation-")
+result = subprocess.run([sys.executable, "-B", str(source / "reset-native.py")], capture_output=True, text=True)
+if result.returncode:
+    print(json.dumps({"status": "FAIL", "failureOwner": "CUSTOMER_CODE", "actualResult": "Native reset rejected owned runtime identity."}))
+    raise SystemExit(result.returncode)
+subprocess.run([sys.executable, "-B", "reset.py", "reset"], check=True)
+''')
+        state = json.loads((self.context.parent / "state.json").read_text())
+        state["resetCommand"] = [sys.executable, "-B", adapter.name]
+        write_json(self.context.parent / "state.json", state)
+        revalidator = self.real()
+        frozen = dict(revalidator.protected)
+        with patch.object(validation.api, "execute_adapter", wraps=validation.api.execute_adapter) as api_execute, patch.object(validation.browser, "execute_adapter", wraps=validation.browser.execute_adapter) as execute, patch.object(validation.visual, "run_visual_qa", wraps=validation.visual.run_visual_qa) as visual:
+            initial = revalidator(self.customer, self.root / "initial")
+        self.assertEqual(initial["validationWorkspace"], api_execute.call_args.kwargs["runtime_env"]["CUSTOMER_WORKSPACE"])
+        self.assertEqual(initial["runtime"]["identity"], api_execute.call_args.kwargs["runtime_env"]["RUNTIME_IDENTITY"])
+        execute.assert_not_called()
+        visual.assert_called_once()
+        self.assertEqual("FAIL", initial["status"])
+        self.assertEqual("PASS", initial["stage3"]["status"])
+        self.assertEqual("BLOCKED", initial["stage4"]["status"])
+        self.assertEqual('PASS', initial['stage5']['status'])
+        self.assertNotEqual(initial['runtime']['identity'], initial['visualRuntime']['identity'])
+        self.assertEqual({"CUSTOMER_CODE"}, {f["failureOwner"] for f in initial["findings"]})
+        self.assertEqual("PASS", initial["runtimeCleanup"]["status"])
+        self.assertEqual(0, initial["stage4"]["summary"]["requiredBrowserObligationsExecuted"])
+        def fix_reset(customer):
+            (customer / "reset-native.py").write_text("raise SystemExit(0)\n")
+        with patch.object(validation.visual, "run_visual_qa", wraps=validation.visual.run_visual_qa) as visual:
+            result, provider = self.run_rounds([fix_reset], initial)
+        self.assertEqual("PASS", result["status"])
+        self.assertEqual(1, len(provider.calls))
+        final = result["rounds"][0]["revalidation"]
+        for key in ["build", "runtime", "stage3", "stage4", "stage5", "runtimeCleanup"]:
+            self.assertEqual("PASS", final[key]["status"], key)
+        self.assertEqual(final["validationWorkspace"], visual.call_args.kwargs["runtime_env"]["CUSTOMER_WORKSPACE"])
+        self.assertEqual(frozen, validation.fingerprints(revalidator.protected_paths))
+        self.assertTrue(all(p.poll() is not None for runtime in LocalRuntime.instances for p in runtime.processes))
 
     def test_budget_exhaustion_ignores_fixed_claim_and_never_runs_three(self):
         result, provider = self.run_rounds([unchanged, unchanged, fix])
@@ -153,7 +225,7 @@ class RealRevalidationTests(unittest.TestCase):
     def test_runtime_regression_blocks_later_stages(self):
         class BrokenRuntime(LocalRuntime):
             def start(self):
-                raise RuntimeFailure("Customer process exits immediately.")
+                raise RuntimeFailure("Customer process exits immediately.", "CUSTOMER_CODE")
         result, _ = self.run_rounds([fix], runtime=BrokenRuntime, max_rounds=1)
         self.assertEqual("REPAIR_BUDGET_EXHAUSTED", result["status"])
         self.assertEqual("FAIL", result["rounds"][0]["revalidation"]["runtime"]["status"])
@@ -200,7 +272,7 @@ class RealRevalidationTests(unittest.TestCase):
         real = validation.api.run_backend_acceptance
         def mutate(*args, **kwargs):
             result = real(*args, **kwargs)
-            (self.context.parent / "visual-rules.json").write_text('{}')
+            (self.context.parent / "visual-rules.json").write_text('{"responsiveRequired": true}')
             return result
         with patch.object(validation.api, "run_backend_acceptance", side_effect=mutate):
             result = revalidator(self.customer, self.root / "initial")
@@ -236,6 +308,21 @@ class RealRevalidationTests(unittest.TestCase):
     def test_real_default_is_owned_docker_runtime(self):
         self.assertIs(OwnedAcceptanceRuntime, validation.RealAcceptanceRevalidator(self.context, self.framework).runtime_factory)
 
+    def test_initial_and_post_repair_share_frozen_routing_without_reclassification(self):
+        import observability
+        with patch.object(observability, "observation_modalities", side_effect=AssertionError("post-freeze classification")):
+            initial = self.real()(self.customer, self.root / "initial")
+            with patch.object(validation.visual, "run_visual_qa", wraps=validation.visual.run_visual_qa) as stage5:
+                repaired, _ = self.run_rounds([fix], initial)
+        self.assertEqual("PASS", repaired["status"])
+        final = repaired["rounds"][0]["revalidation"]
+        for stage in ["stage3", "stage4"]:
+            self.assertEqual(initial[stage]["acceptancePlanHash"], final[stage]["acceptancePlanHash"])
+            self.assertEqual([x["obligationId"] for x in initial[stage]["obligationResults"]], [x["obligationId"] for x in final[stage]["obligationResults"]])
+        for key in ["acceptancePlanHash", "requiredVisualObligationIds", "visualApplicability"]:
+            self.assertEqual(initial["stage5"]["visualQa"][key], final["stage5"]["visualQa"][key])
+        self.assertEqual((self.context.parent / "plan.json").resolve(), stage5.call_args[1]["plan_path"])
+
     def test_unsafe_runtime_bind_mount_is_rejected(self):
         runtime = OwnedAcceptanceRuntime(self.customer, self.root / "runtime", {"backendService": "backend", "backendPort": 8080, "frontendService": "frontend", "frontendPort": 8081}, 1)
         configuration = {"services": {"backend": {"volumes": [{"type": "bind", "source": "/tmp", "target": "/outside"}]}}}
@@ -250,7 +337,7 @@ class RealRevalidationTests(unittest.TestCase):
             commands.append(args)
             stdout = 'owned-id'
             if 'inspect' in args:
-                stdout = json.dumps([{"Config": {"Labels": {"blackbox.acceptance.identity": runtime.identity}}}])
+                stdout = json.dumps([{"Config": {"Labels": {"blackbox.acceptance.identity": runtime.identity}}, "State": {"Running": True}}])
             if 'port' in args:
                 stdout = '127.0.0.1:12345'
             return {"status": "PASS", "stdout": stdout}
@@ -260,6 +347,37 @@ class RealRevalidationTests(unittest.TestCase):
         self.assertTrue(any('--force-recreate' in command for command in commands))
         self.assertTrue(any('down' in command and runtime.identity in command for command in commands))
         self.assertFalse(any('prune' in command for command in commands))
+
+    def test_owned_runtime_pins_distinct_loopback_ports_for_restart(self):
+        import socket
+        runtime = OwnedAcceptanceRuntime(self.customer, self.root / "runtime", {"backendService": "backend", "backendPort": 8080, "frontendService": "frontend", "frontendPort": 8081}, 1)
+        configuration = {"services": {name: {"build": {"context": str(self.customer)}, "ports": [{"published": "8080"}]} for name in ["backend", "frontend"]}}
+        with patch.object(runtime, "daemon"), patch.object(runtime, "command", return_value={"status": "PASS", "stdout": json.dumps(configuration)}):
+            runtime.prepare()
+        configured = json.loads(runtime.compose.read_text())
+        ports = []
+        for name, target in [("backend", 8080), ("frontend", 8081)]:
+            bindings = configured["services"][name]["ports"]
+            self.assertEqual(1, len(bindings))
+            binding = bindings[0]
+            self.assertEqual("127.0.0.1", binding["host_ip"])
+            self.assertEqual(target, binding["target"])
+            self.assertEqual("tcp", binding["protocol"])
+            port = int(binding["published"])
+            self.assertGreater(port, 0)
+            ports.append(port)
+            with socket.socket() as released:
+                released.bind(("127.0.0.1", port))
+        self.assertEqual(2, len(set(ports)))
+
+    def test_owned_runtime_port_allocation_failure_is_environment_blocker(self):
+        runtime = OwnedAcceptanceRuntime(self.customer, self.root / "runtime", {"backendService": "backend", "backendPort": 8080, "frontendService": "frontend", "frontendPort": 8081}, 1)
+        configuration = {"services": {name: {"build": {"context": str(self.customer)}} for name in ["backend", "frontend"]}}
+        with patch.object(runtime, "daemon"), patch.object(runtime, "command", return_value={"status": "PASS", "stdout": json.dumps(configuration)}), patch("acceptance_runtime.socket.socket", side_effect=OSError("no socket available")):
+            with self.assertRaises(RuntimeFailure) as caught:
+                runtime.prepare()
+        self.assertEqual("ENVIRONMENT", caught.exception.owner)
+        self.assertFalse(runtime.compose.exists())
 
     def test_wrong_container_identity_is_rejected(self):
         runtime = OwnedAcceptanceRuntime(self.customer, self.root / "runtime", {"backendService": "backend", "backendPort": 8080, "frontendService": "frontend", "frontendPort": 8081}, 1)

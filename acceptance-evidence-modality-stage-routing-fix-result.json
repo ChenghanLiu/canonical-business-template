@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "task": "FIX_ACCEPTANCE_EVIDENCE_MODALITY_AND_STAGE_ROUTING_CONTRACT",
+  "status": "COMPLETE",
+  "repository": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+  "authoritativeRoutingField": "AcceptancePlan.acceptanceObligations[].evidenceRequirements",
+  "backendDefaultRemoved": true,
+  "evidenceStrengthRoutingRemoved": true,
+  "stage1AtomicityBehavior": {
+    "representation": "HYBRID",
+    "crossLayer": "Split independently stated modal predicates into atomic obligations with original source requirement provenance and complete atomic expected results.",
+    "multiModal": "Preserve BROWSER + VISUAL for rendered visual facts, with Stage 4 per-obligation accounting and the existing Stage 5 objective quality gate.",
+    "unsupported": "Unresolved predicates or observation boundaries block Stage 1 instead of choosing a fallback stage."
+  },
+  "multiModalSupport": {
+    "preserved": true,
+    "modalities": [
+      "BACKEND_API",
+      "BROWSER",
+      "VISUAL"
+    ],
+    "strengths": [
+      "PERSISTENCE",
+      "AUTHORIZATION",
+      "NEGATIVE_BEHAVIOR"
+    ],
+    "newDsl": false,
+    "visualRequiresBrowserAccounting": true
+  },
+  "stage3UsesFrozenModalityOnly": true,
+  "stage4UsesFrozenModalityOnly": true,
+  "stage5UsesFrozenModality": true,
+  "duplicateRoutingStateRemovedOrDerived": {
+    "status": true,
+    "derivedVisualRule": "responsiveRequired = bool(required obligations explicitly containing VISUAL)",
+    "legacyRuleFile": "May assert the identical derived boolean only; contradictory, non-boolean or unknown values fail closed.",
+    "coverageAndSummary": "Derived from the same evidenceRequirements field; not stage selection inputs."
+  },
+  "unknownObservabilityFailsClosed": true,
+  "initialRevalidationRoutingConsistent": true,
+  "a2FailureRegressionStatus": "PASS",
+  "fullRegressionStatus": "PASS",
+  "verification": {
+    "focusedRoutingTests": {
+      "status": "PASS",
+      "tests": 30
+    },
+    "initialRevalidationRoutingTest": "repair/tests/test_real_revalidation.py::RealRevalidationTests.test_initial_and_post_repair_share_frozen_routing_without_reclassification",
+    "fullStage1Through7": {
+      "groups": {
+        "stage1": {
+          "status": "PASS",
+          "testsRun": 46,
+          "passed": 46,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skipReasons": [],
+          "durationSeconds": 0.07,
+          "modules": [
+            "tests/test_acceptance_plan_stage1.py",
+            "tests/test_evidence_routing_contract.py"
+          ]
+        },
+        "stage2": {
+          "status": "PASS",
+          "testsRun": 140,
+          "passed": 140,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skipReasons": [],
+          "durationSeconds": 44.468,
+          "modules": [
+            "generation/tests/test_backend_build_verifier.py",
+            "generation/tests/test_codex_confinement.py",
+            "generation/tests/test_finding_handoff.py",
+            "generation/tests/test_frontend_integration.py",
+            "generation/tests/test_frontend_verification.py",
+            "generation/tests/test_node_test_policy.py",
+            "generation/tests/test_provider_model.py",
+            "generation/tests/test_stage2_generation.py"
+          ]
+        },
+        "stage3": {
+          "status": "PASS",
+          "testsRun": 19,
+          "passed": 19,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skipReasons": [],
+          "durationSeconds": 1.377,
+          "modules": [
+            "backend_acceptance/tests/test_backend_acceptance.py"
+          ]
+        },
+        "stage4": {
+          "status": "PASS",
+          "testsRun": 24,
+          "passed": 24,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skipReasons": [],
+          "durationSeconds": 1.522,
+          "modules": [
+            "browser_acceptance/tests/test_browser_acceptance.py"
+          ]
+        },
+        "stage5": {
+          "status": "PASS",
+          "testsRun": 20,
+          "passed": 20,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skipReasons": [],
+          "durationSeconds": 0.162,
+          "modules": [
+            "ui_diversity/tests/test_ui_diversity.py",
+            "visual_qa/tests/test_visual_qa.py"
+          ]
+        },
+        "stage6": {
+          "status": "PASS",
+          "testsRun": 47,
+          "passed": 47,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skipReasons": [],
+          "durationSeconds": 57.997,
+          "modules": [
+            "repair/tests/test_bounded_repair.py",
+            "repair/tests/test_real_revalidation.py"
+          ]
+        },
+        "stage7": {
+          "status": "PASS",
+          "testsRun": 31,
+          "passed": 30,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1,
+          "skipReasons": [
+            "bounded live delivery smoke is opt-in"
+          ],
+          "durationSeconds": 5.49,
+          "modules": [
+            "delivery/tests/test_portable_delivery.py"
+          ]
+        }
+      },
+      "status": "PASS",
+      "durationSeconds": 111.331,
+      "liveCodexInvocations": 0,
+      "liveBenchmarkAttempts": 0,
+      "testsRun": 327,
+      "passed": 326,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "mavenTest": {
+      "command": "mvn test",
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend",
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "durationSeconds": 11.19
+    },
+    "mavenPackage": {
+      "command": "mvn package",
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend",
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "durationSeconds": 11.173,
+      "artifact": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend/target/canonical-business-template-0.1.0.jar"
+    },
+    "frontendBuild": {
+      "command": "npm run build",
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend",
+      "status": "PASS",
+      "exitCode": 0,
+      "warning": "Vite large-chunk warning; build successful."
+    },
+    "pythonSyntax": {
+      "status": "PASS",
+      "files": 53
+    },
+    "nodeSyntax": {
+      "status": "PASS",
+      "files": 5
+    },
+    "gitDiffCheck": {
+      "status": "PASS",
+      "exitCode": 0
+    },
+    "gitFsckFull": {
+      "status": "PASS",
+      "exitCode": 0
+    },
+    "fullRegressionHarness": "import importlib.util,json,os,sys,time,unittest\nfrom pathlib import Path\nroot=Path.cwd()\nblackbox=root/\"requirement-workflow/blackbox\"\nsys.path.insert(0,str(blackbox))\nos.environ[\"NODE_PATH\"]=\"/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules\"\nos.environ[\"RUN_STAGE7_LIVE_SMOKE\"]=\"0\"\nos.environ[\"PYTHONDONTWRITEBYTECODE\"]=\"1\"\ngroups={\"stage1\":[\"tests\"],\"stage2\":[\"generation/tests\"],\"stage3\":[\"backend_acceptance/tests\"],\"stage4\":[\"browser_acceptance/tests\"],\"stage5\":[\"visual_qa/tests\",\"ui_diversity/tests\"],\"stage6\":[\"repair/tests\"],\"stage7\":[\"delivery/tests\"]}\nsummary={\"groups\":{}}\nstart=time.monotonic()\nfor group,folders in groups.items():\n files=sorted(p for folder in folders for p in (blackbox/folder).glob(\"test_*.py\"))\n suite=unittest.TestSuite()\n for i,path in enumerate(files):\n  spec=importlib.util.spec_from_file_location(\"routing_regression_\"+group+\"_\"+str(i),str(path))\n  module=importlib.util.module_from_spec(spec)\n  spec.loader.exec_module(module)\n  suite.addTests(unittest.defaultTestLoader.loadTestsFromModule(module))\n tick=time.monotonic()\n result=unittest.TextTestRunner(verbosity=1).run(suite)\n item={\"status\":\"PASS\" if result.wasSuccessful() else \"FAIL\",\"testsRun\":result.testsRun,\"passed\":result.testsRun-len(result.failures)-len(result.errors)-len(result.skipped),\"failures\":len(result.failures),\"errors\":len(result.errors),\"skipped\":len(result.skipped),\"skipReasons\":[why for test,why in result.skipped],\"durationSeconds\":round(time.monotonic()-tick,3),\"modules\":[str(p.relative_to(blackbox)) for p in files]}\n summary[\"groups\"][group]=item\n print(\"STAGE_RESULT \"+json.dumps({group:item}),flush=True)\nsummary.update({\"status\":\"PASS\" if all(x[\"status\"]==\"PASS\" for x in summary[\"groups\"].values()) else \"FAIL\",\"durationSeconds\":round(time.monotonic()-start,3),\"liveCodexInvocations\":0,\"liveBenchmarkAttempts\":0})\nfor key in [\"testsRun\",\"passed\",\"failures\",\"errors\",\"skipped\"]: summary[key]=sum(x[key] for x in summary[\"groups\"].values())\nprint(\"FULL_RESULT \"+json.dumps(summary),flush=True)\nsys.exit(0 if summary[\"status\"]==\"PASS\" else 1)\n"
+  },
+  "preservation": {
+    "beforeCapturedAt": "2026-09-05T04:22:25.391474+00:00",
+    "afterCapturedAt": "2026-09-05T04:34:32.356671+00:00",
+    "a2Run": {
+      "before": {
+        "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z",
+        "fileCount": 37,
+        "treeHash": "f6729ad777454034fccb1bae805b17c788fa2659d1872c39503f6e27f3cda43b"
+      },
+      "after": {
+        "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z",
+        "fileCount": 37,
+        "treeHash": "f6729ad777454034fccb1bae805b17c788fa2659d1872c39503f6e27f3cda43b"
+      },
+      "unchanged": true
+    },
+    "a2CustomerAndAdapters": {
+      "before": {
+        "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z",
+        "fileCount": 25004,
+        "treeHash": "7b9ef3cc4831dd9a107f890d50cd41fa8b744a6f035d4dc41445e8f8b9def428"
+      },
+      "after": {
+        "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z",
+        "fileCount": 25004,
+        "treeHash": "7b9ef3cc4831dd9a107f890d50cd41fa8b744a6f035d4dc41445e8f8b9def428"
+      },
+      "unchanged": true
+    },
+    "hashMethod": "SHA256 over sorted relative file path, NUL, SHA256(file bytes), NUL; regular non-symlink files only.",
+    "treeHashExclusions": [
+      ".git",
+      "node_modules",
+      "target",
+      "dist",
+      "build",
+      "__pycache__",
+      ".venv",
+      ".DS_Store"
+    ],
+    "protectedFileHashesBefore": {
+      "requirement-workflow/blackbox/generation/provider/boundary.py": "70c90fc509df3e38c9d930dbb34c59a2c06ac7149ea21ed95d75b0059ca9ec2e",
+      "requirement-workflow/blackbox/generation/prompt_compiler.py": "e3ac86b55952af5bcb767903a39016c74165083d0304ad63d00a677831485687",
+      "BLACK_BOX_AGENTIC_V1_STAGE1_STAGE3_EVIDENCE_ROUTING_CONTRACT_DIAGNOSIS_REPORT.md": "b8d1cb8da9b5d60cb30103b014bda74737f258b7edcb02b1cd01dff227d63c18",
+      "stage1-stage3-evidence-routing-contract-diagnosis.json": "f7a6d8e009109945fa96962cffe149f9fc00dad89a37e680b8ddf70cce944200",
+      "BLACK_BOX_AGENTIC_V1_GENERAL_CODEX_SWITCH_AND_JAVA_SPRING_BOOT_BENCHMARK_A2_REPORT.md": "b8ef7f663b884602db8ac6aac69b1ed83e131de2400f60c3b0d0729b1e95ca9d",
+      "requirement-workflow/blackbox/generation/prompts/master-generation-prompt-v1.md": "ae05b35c34b0e664bb69b35584e8747c14d8797f4547382d86e470657add065a",
+      "requirement-workflow/blackbox/generation/prompts/generation-discipline-v1.md": "3d95572f75193b5b3ad5f9fd2dd0c44649435b3e6205815244341f8077c515ae",
+      "requirement-workflow/blackbox/generation/prompts/ui-quality-contract-v1.md": "3e2958f14a81d415fd21f3692966f464932376d4956121d1fa1b3a3d9b7a1789",
+      "requirement-workflow/blackbox/generation/prompts/customer-completeness-rules-v1.md": "4fa3213ce8b7055109d219a34a02e07427d78fb360971722c0e5cc4ae53bc67c",
+      "requirement-workflow/blackbox/generation/prompts/security-workspace-rules-v1.md": "91529740b5c80a050eb9c52a56ae37e512403b06d3f67b73f308d0dd2a31db6f",
+      "requirement-workflow/blackbox/generation/prompts/engineering-standards-v1.md": "cfa7feaba4ddb88057d25e312c4a6c71e10a1df064adda58d4602b649eebe294"
+    },
+    "protectedFileHashesAfter": {
+      "requirement-workflow/blackbox/generation/provider/boundary.py": "70c90fc509df3e38c9d930dbb34c59a2c06ac7149ea21ed95d75b0059ca9ec2e",
+      "requirement-workflow/blackbox/generation/prompt_compiler.py": "e3ac86b55952af5bcb767903a39016c74165083d0304ad63d00a677831485687",
+      "BLACK_BOX_AGENTIC_V1_STAGE1_STAGE3_EVIDENCE_ROUTING_CONTRACT_DIAGNOSIS_REPORT.md": "b8d1cb8da9b5d60cb30103b014bda74737f258b7edcb02b1cd01dff227d63c18",
+      "stage1-stage3-evidence-routing-contract-diagnosis.json": "f7a6d8e009109945fa96962cffe149f9fc00dad89a37e680b8ddf70cce944200",
+      "BLACK_BOX_AGENTIC_V1_GENERAL_CODEX_SWITCH_AND_JAVA_SPRING_BOOT_BENCHMARK_A2_REPORT.md": "b8ef7f663b884602db8ac6aac69b1ed83e131de2400f60c3b0d0729b1e95ca9d",
+      "requirement-workflow/blackbox/generation/prompts/master-generation-prompt-v1.md": "ae05b35c34b0e664bb69b35584e8747c14d8797f4547382d86e470657add065a",
+      "requirement-workflow/blackbox/generation/prompts/generation-discipline-v1.md": "3d95572f75193b5b3ad5f9fd2dd0c44649435b3e6205815244341f8077c515ae",
+      "requirement-workflow/blackbox/generation/prompts/ui-quality-contract-v1.md": "3e2958f14a81d415fd21f3692966f464932376d4956121d1fa1b3a3d9b7a1789",
+      "requirement-workflow/blackbox/generation/prompts/customer-completeness-rules-v1.md": "4fa3213ce8b7055109d219a34a02e07427d78fb360971722c0e5cc4ae53bc67c",
+      "requirement-workflow/blackbox/generation/prompts/security-workspace-rules-v1.md": "91529740b5c80a050eb9c52a56ae37e512403b06d3f67b73f308d0dd2a31db6f",
+      "requirement-workflow/blackbox/generation/prompts/engineering-standards-v1.md": "cfa7feaba4ddb88057d25e312c4a6c71e10a1df064adda58d4602b649eebe294"
+    },
+    "protectedFileHashesUnchanged": true,
+    "preexistingWorktreeChangesPreserved": true
+  },
+  "scope": {
+    "liveCodexInvocations": 0,
+    "benchmarkAttempts": 0,
+    "a2Resumed": false,
+    "a2FrozenArtifactsModified": false,
+    "a2CustomerModified": false,
+    "providerConfigurationModified": false,
+    "customerMasterPromptModified": false,
+    "javaStableTrackModified": false,
+    "domainSpecificRulesAdded": 0,
+    "canonicalFindingModelModified": false,
+    "stage7RoutingModified": false
+  },
+  "limitations": [
+    "The deterministic compiler recognizes bounded positive observation predicates, not unrestricted natural language. Unsupported or unresolved wording requires clarification before freeze.",
+    "Stage 5 remains a global objective quality gate, not a new per-obligation executor; required VISUAL obligations retain BROWSER accounting.",
+    "The preexisting opt-in Stage 7 live delivery smoke was skipped; no live customer generation or customer benchmark was run.",
+    "Historical A2 remains unchanged and blocked evidence. This fix does not prove historical A2 HTTP reachability or end-to-end business acceptance."
+  ],
+  "metrics": {
+    "Frozen Acceptance Evidence Contract Is Routing Source Of Truth": "YES",
+    "Stage 1 Unconditional BACKEND_API Assignment Removed": "YES",
+    "Stage 3 Evidence-Strength Routing Removed": "YES",
+    "Unknown Evidence Modality Defaults To Backend": "NO",
+    "Unknown Observability Fails Closed": "YES",
+    "Stage 3 Selects Only Frozen Backend/API Obligations": "YES",
+    "Stage 4 Selects Frozen Browser Obligations": "YES",
+    "Stage 5 Uses Frozen Visual Applicability": "YES",
+    "Acceptance Adapters Reclassify Requirements": "NO",
+    "Atomic Obligation Compilation Preserved/Improved": "YES",
+    "Composite Cross-Layer Behavior Representation": "HYBRID",
+    "Fake Backend Evidence Required For UI Behavior": "NO",
+    "Initial Validation Routing = Post-Repair Revalidation Routing": "YES",
+    "Duplicate Independently Mutable Routing Truth": "NO",
+    "Stage Selection Is Derived From Frozen Evidence Contract": "YES",
+    "Backend-Only Evidence May Prove Responsive UI": "NO",
+    "Browser/Visual Requirements Remain Required": "YES",
+    "Acceptance Criteria Weakened": "NO",
+    "API Adapter Fail-Closed Behavior Preserved": "YES",
+    "Ceramics-Specific Rules Added": 0,
+    "Ceramics-Specific Routing Rules Added": 0,
+    "Responsive Keyword Special Case Added": "NO",
+    "Mobile Keyword Special Case Added": "NO",
+    "API Adapter Exception Added": "NO",
+    "New Business DSL Added": "NO",
+    "Stage-Specific Finding Model Added": "NO",
+    "Provider Model Configuration Changed": "NO",
+    "Customer Generation Master Prompt Changed": "NO",
+    "A2 Customer Changed": "NO",
+    "A2 Frozen Acceptance Changed": "NO",
+    "A2 Historical Evidence Changed": "NO",
+    "Benchmark Restarted": "NO",
+    "Codex Agent Invocations": 0,
+    "Pure Backend Routing Test": "PASS",
+    "Pure Browser Routing Test": "PASS",
+    "Pure Visual Routing Test": "PASS",
+    "Evidence Strength Does Not Route Test": "PASS",
+    "Composite Requirement Routing Test": "PASS",
+    "Unknown Observability Fail-Closed Test": "PASS",
+    "A2 Failure-Family Regression": "PASS",
+    "Initial/Revalidation Routing Consistency Test": "PASS",
+    "Full Stage 1–7 Regression": "PASS",
+    "Maven Tests/Package": "PASS",
+    "Frontend Build": "PASS",
+    "Python Syntax Validation": "PASS",
+    "Node Syntax Validation": "PASS",
+    "git diff --check": "PASS",
+    "git fsck --full": "PASS"
+  },
+  "nextAction": "RUN_BLACK_BOX_AGENTIC_V1_JAVA_SPRING_BOOT_STABLE_TRACK_BENCHMARK_A3",
+  "nextActionExecuted": false,
+  "verdict": "ACCEPTANCE EVIDENCE MODALITY AND STAGE ROUTING CONTRACT FIX COMPLETE"
+}

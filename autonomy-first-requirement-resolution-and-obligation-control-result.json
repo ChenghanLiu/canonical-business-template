@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "task": "IMPLEMENT_AUTONOMY_FIRST_REQUIREMENT_RESOLUTION_AND_RUN_CHINESE_RICH_DEMO_B3",
+  "status": "BLOCKED",
+  "phaseA": {
+    "status": "PASS",
+    "resolver": "requirements-resolution-v1",
+    "method": "generic model semantic reasoning via configured Codex provider",
+    "rawRequirementsPreserved": true,
+    "structuredDecisionFields": ["resolutionId", "sourceRequirementId", "originalText", "ambiguity", "chosenInterpretation", "rationale", "confidence", "resolutionMode", "resolvedRequirementText", "supportingSourceRequirementIds"],
+    "humanRequiredForConsequentialMissingTruth": true,
+    "frozenPropagation": ["acceptance-plan", "compiled-generation-prompt", "repair-prompt"]
+  },
+  "phaseB": {
+    "status": "PASS",
+    "historicalB2Preserved": true,
+    "historicalCause": "MODEL_PARAMETERIZED_ROLE_STATE_SCREEN_VIEWPORT_VARIANTS; REQ-027 contained 54 layout observations",
+    "genericControls": ["semanticKey unique per business-observable fact", "BUSINESS_OBSERVABLE fact kind", "no role/state/screen/viewport/evidence-modality multiplication"],
+    "hardCapAdded": false,
+    "domainOrLanguageRulesAdded": false
+  },
+  "verification": {
+    "stage1Tests": "PASS: 70 tests",
+    "mavenTest": "PASS: 26 tests",
+    "mavenPackage": "PASS",
+    "frontendBuild": "PASS",
+    "gitFsck": "PASS",
+    "gitDiffCheck": "PASS",
+    "fullGenerationRegression": "FAIL: 2 static frontend integration assertions"
+  },
+  "firstBlocker": {
+    "owner": "FRAMEWORK_REGRESSION",
+    "id": "STATIC_FRONTEND_INTEGRATION_STAGE4_STATUS_MISMATCH",
+    "detail": "The static fixture's browser adapter is reported BLOCKED where two established integration tests require the intentional FAIL outcome."
+  },
+  "b3": {
+    "status": "NOT_REACHED",
+    "benchmarkRunCreated": false,
+    "customerWorkspaceCreated": false,
+    "codexGenerationInvocations": 0,
+    "frameworkFunctionalChangesDuringBenchmark": 0,
+    "manualCustomerSourceEdits": 0,
+    "manualAcceptanceOracleEdits": 0
+  },
+  "recommendedNextAction": "RESOLVE_STATIC_FRONTEND_INTEGRATION_STAGE4_STATUS_MISMATCH"
+}

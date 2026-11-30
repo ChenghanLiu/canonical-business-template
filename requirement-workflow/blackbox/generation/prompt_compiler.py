@@ -11,7 +11,10 @@ if str(BLACKBOX_DIR) not in sys.path:
     sys.path.insert(0, str(BLACKBOX_DIR))
 
 from freeze import data_hash, file_hash
+from acceptance_hooks import assign_hooks, GENERATION_RULES
 from generation.ui_brief import generate_ui_design_brief, write_ui_brief
+from generation.contract import contract_identity, contract_prompt
+from workspace_config import CUSTOMER_ROOT, FORBIDDEN_DESKTOP_REPO
 
 
 PROMPT_COMPILER_VERSION = "black-box-generation-prompt-compiler-v1"
@@ -36,7 +39,9 @@ PROMPT_MODULES = [
 REQUIRED_SECTION_TITLES = [
     "Mission / Customer System Objective",
     "Raw Requirements",
+    "Resolved Requirements Revision",
     "Frozen Acceptance Obligations",
+    "Stable Acceptance Hooks",
     "Requirement Coverage Matrix",
     "Engineering Standards",
     "Generation Discipline",
@@ -44,6 +49,7 @@ REQUIRED_SECTION_TITLES = [
     "Project UI Design Brief",
     "Security / Workspace Constraints",
     "Technical / Runtime Constraints",
+    "Canonical Application Generation Contract",
     "Completion Checklist",
     "Structured Generation Result Instructions",
 ]
@@ -101,12 +107,13 @@ def build_compiled_prompt(raw_requirements, acceptance_plan, coverage_matrix, ui
         "UIQualityContractVersion": UI_QUALITY_CONTRACT_VERSION,
         "GenerationDisciplineVersion": GENERATION_DISCIPLINE_VERSION,
         "PromptCompilerVersion": PROMPT_COMPILER_VERSION,
+        "GenerationContractVersion": contract_identity()["version"],
     }
     workspace_constraints = workspace_constraints or {
-        "approvedCustomerRoot": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers",
+        "approvedCustomerRoot": str(CUSTOMER_ROOT),
         "customerWorkspace": "provided by Stage 2 executor",
         "canonicalGenerationResultPath": "provided by Stage 2 executor",
-        "forbiddenPaths": ["/Users/liuchenghan/Desktop/canonical-business-template"],
+        "forbiddenPaths": [str(FORBIDDEN_DESKTOP_REPO)],
         "frameworkMutationAllowed": False,
         "frozenInputMutationAllowed": False,
     }
@@ -119,7 +126,11 @@ def build_compiled_prompt(raw_requirements, acceptance_plan, coverage_matrix, ui
     sections = [
         ("Mission / Customer System Objective", module_by_title["Master Generation Prompt"]["content"]),
         ("Raw Requirements", raw_requirements.strip()),
+        ("Resolved Requirements Revision", stable_json(acceptance_plan.get("requirementsResolution") or {
+            "status": "NO_MATERIAL_RESOLUTIONS", "requirements": acceptance_plan.get("sourceRequirements") or []
+        })),
         ("Frozen Acceptance Obligations", stable_json(acceptance_plan)),
+        ("Stable Acceptance Hooks", GENERATION_RULES + "\n" + stable_json({"contract": assign_hooks(acceptance_plan), "contractHash": data_hash(assign_hooks(acceptance_plan))})),
         ("Requirement Coverage Matrix", stable_json(coverage_matrix)),
         ("Engineering Standards", module_by_title["Engineering Standards"]["content"]),
         ("Generation Discipline", module_by_title["Generation Discipline"]["content"] + "\n\n" + module_by_title["Customer Completeness Rules"]["content"]),
@@ -127,6 +138,7 @@ def build_compiled_prompt(raw_requirements, acceptance_plan, coverage_matrix, ui
         ("Project UI Design Brief", stable_json(ui_brief)),
         ("Security / Workspace Constraints", module_by_title["Security And Workspace Rules"]["content"] + "\n\n" + stable_json(workspace_constraints)),
         ("Technical / Runtime Constraints", stable_json(technical_constraints)),
+        ("Canonical Application Generation Contract", contract_prompt()),
         ("Completion Checklist", completion_checklist()),
         ("Structured Generation Result Instructions", structured_result_instructions(workspace_constraints)),
     ]
@@ -162,6 +174,8 @@ def completion_checklist():
             "- No required workflow is mock-only or frontend-only.",
             "- No obvious TODOs, placeholders, fake controls, or fake success messages remain.",
             "- Runtime startup configuration exists.",
+            "- Useful coherent demo content has deterministic/idempotent native bootstrap and documented reset/demo users where applicable.",
+            "- External images, if useful, follow the real-web-only provenance/localization contract; no AI imagery, fake URLs or remote-only required assets.",
         ]
     )
 
@@ -238,6 +252,8 @@ def compile_generation_prompt(requirements_path, acceptance_plan_path, coverage_
         "schemaVersion": 1,
         "promptCompilerVersion": PROMPT_COMPILER_VERSION,
         "versions": versions,
+        "acceptanceHooks": assign_hooks(acceptance_plan),
+        "generationContract": contract_identity(),
         "inputs": {
             "requirementsPath": str(requirements_path),
             "acceptancePlanPath": str(acceptance_plan_path),

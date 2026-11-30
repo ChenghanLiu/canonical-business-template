@@ -94,6 +94,8 @@ def generate_ui_design_brief(raw_requirements, acceptance_plan):
         "dashboardStrategy": "show operational facts only when backed by generated data or persisted state",
         "interactionStyle": interaction,
         "mediaIntensity": "medium" if re.search(r"image|photo|cover|gallery|upload|media", blob) else "low",
+        "demoContentGuidance": "Use coherent native customer seed data, role demo accounts and valid state diversity when meaningful; deterministic, idempotent and compatible with documented acceptance reset. Honor explicit empty-state requirements.",
+        "demoAssetPolicy": "Coding agent decides where imagery adds value. Only legitimate real web images with provenance and local packaging; AI-generated images and required hotlinks prohibited. Icons, initials and data-driven charts allowed. No mandatory imagery or fixed page composition.",
         "localization": "use customer requirement language consistently; avoid mixed locale labels",
         "accessibilityPriorities": ["accessible control names", "keyboard-reachable primary workflows", "visible validation feedback"],
         "domainRationale": "The composition follows the dominant workflow signals in the raw requirements and frozen obligations.",
@@ -146,6 +148,8 @@ def write_ui_brief(output_dir, raw_requirements, acceptance_plan):
         "- `primaryWorkspacePattern`: %s" % brief["primaryWorkspacePattern"],
         "- `homepageComposition`: %s" % brief["homepageComposition"],
         "- `interactionStyle`: %s" % brief["interactionStyle"],
+        "- `demoContentGuidance`: %s" % brief["demoContentGuidance"],
+        "- `demoAssetPolicy`: %s" % brief["demoAssetPolicy"],
         "- `antiTemplateCloneGuidance`: %s" % brief["antiTemplateCloneGuidance"],
     ]
     human.write_text("\n".join(lines) + "\n", encoding="utf-8")

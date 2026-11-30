@@ -1,21 +1,15 @@
 """Business-oriented Acceptance Plan models for Black-Box Agentic V1."""
 
 from dataclasses import asdict, dataclass, field
-from typing import Dict, List
+from typing import Dict, List, Optional, Union
+
+from evidence import EVIDENCE_MODALITIES, EVIDENCE_STRENGTHS
 
 
 ACCEPTANCE_PLAN_VERSION = "black-box-acceptance-plan-v1"
 STATUS_PASS = "PASS"
-STATUS_NEEDS_CLARIFICATION = "NEEDS_REQUIREMENT_CLARIFICATION"
 STATUS_FAIL = "FAIL"
-EVIDENCE_REQUIREMENTS = {
-    "BACKEND_API",
-    "BROWSER",
-    "PERSISTENCE",
-    "AUTHORIZATION",
-    "VISUAL",
-    "NEGATIVE_BEHAVIOR",
-}
+EVIDENCE_REQUIREMENTS = EVIDENCE_MODALITIES | EVIDENCE_STRENGTHS
 CRITICALITIES = {"REQUIRED", "OPTIONAL", "DOCUMENTARY"}
 FORBIDDEN_PLAN_FIELDS = {
     "responsePath",
@@ -45,6 +39,8 @@ class SourceRequirement:
     text: str
     classification: str
     provenance: SourceProvenance
+    resolvedText: str = ""
+    resolutionIds: List[str] = field(default_factory=list)
 
 
 @dataclass
@@ -52,7 +48,7 @@ class AcceptanceObligation:
     obligationId: str
     sourceRequirementIds: List[str]
     title: str
-    actor: str
+    actor: Optional[Union[str, dict]]
     preconditions: List[str]
     action: str
     expectedResult: str
@@ -62,6 +58,11 @@ class AcceptanceObligation:
     negativeCaseType: str = ""
     sideEffects: List[str] = field(default_factory=list)
     ambiguityRefs: List[str] = field(default_factory=list)
+    observableBehavior: dict = field(default_factory=dict)
+    sourceQuote: str = ""
+    sourceQuotes: Dict[str, str] = field(default_factory=dict)
+    semanticKey: str = ""
+    resolutionIds: List[str] = field(default_factory=list)
 
 
 @dataclass
@@ -70,7 +71,8 @@ class Ambiguity:
     sourceRequirementId: str
     issue: str
     impact: str
-    blocking: bool = True
+    blocking: bool = False
+    sourceQuote: str = ""
 
 
 def to_plain(value):

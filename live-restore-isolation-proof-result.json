@@ -1,0 +1,240 @@
+{
+  "task": "RERUN_LIVE_RESTORE_ISOLATION_PROOFS_AFTER_DOCKER_RECOVERY",
+  "proofRunId": "live-restore-isolation-20260908T055322Z",
+  "status": "INCOMPLETE",
+  "dockerDaemonResponsive": true,
+  "dockerInfoPassed": true,
+  "dockerPsPassed": true,
+  "basicContainerSmokePassed": true,
+  "composeResponsive": true,
+  "freeDiskSpace": {
+    "preflightBytes": 23848939520,
+    "finalBytes": 22796472320
+  },
+  "occupied8080Confirmed": true,
+  "controlled8080ListenerCreated": false,
+  "occupied8080RestorePassed": false,
+  "occupied8080ProofStatus": "BLOCKED_ENVIRONMENT",
+  "restoreUnderPreExisting8080OccupancyPassed": true,
+  "concurrentRestorePassed": true,
+  "originalRuntimeIndependencePassed": true,
+  "cleanupOwnershipIsolationPassed": true,
+  "fixedHostPortDependencyObserved": false,
+  "freshRestoreRequiresHostPort8080": false,
+  "restoreRuntimeAuthority": "RUN_OWNED_RUNTIME_CONTEXT",
+  "productionUrlAuthorityField": [
+    "OWNED_DOCKER_COMPOSE_PORT"
+  ],
+  "runtimeAuthorityChecks": [
+    {
+      "fixture": "A",
+      "layer": "backend",
+      "url": "http://127.0.0.1:55002",
+      "dockerComposeResolutions": [
+        "127.0.0.1:55002"
+      ],
+      "dockerInspectBindings": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55002"
+        }
+      ],
+      "runtimeProbe": {
+        "status": "PASS",
+        "url": "http://127.0.0.1:55002/",
+        "httpStatus": 200
+      },
+      "passed": true
+    },
+    {
+      "fixture": "A",
+      "layer": "frontend",
+      "url": "http://127.0.0.1:55000",
+      "dockerComposeResolutions": [
+        "127.0.0.1:55000"
+      ],
+      "dockerInspectBindings": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55000"
+        }
+      ],
+      "runtimeProbe": {
+        "status": "PASS",
+        "url": "http://127.0.0.1:55000/",
+        "httpStatus": 200
+      },
+      "passed": true
+    },
+    {
+      "fixture": "B",
+      "layer": "backend",
+      "url": "http://127.0.0.1:55001",
+      "dockerComposeResolutions": [
+        "127.0.0.1:55001"
+      ],
+      "dockerInspectBindings": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55001"
+        }
+      ],
+      "runtimeProbe": {
+        "status": "PASS",
+        "url": "http://127.0.0.1:55001/",
+        "httpStatus": 200
+      },
+      "passed": true
+    },
+    {
+      "fixture": "B",
+      "layer": "frontend",
+      "url": "http://127.0.0.1:55003",
+      "dockerComposeResolutions": [
+        "127.0.0.1:55003"
+      ],
+      "dockerInspectBindings": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55003"
+        }
+      ],
+      "runtimeProbe": {
+        "status": "PASS",
+        "url": "http://127.0.0.1:55003/",
+        "httpStatus": 200
+      },
+      "passed": true
+    }
+  ],
+  "frameworkChanged": false,
+  "frameworkFunctionalChanges": 0,
+  "historicalEvidenceChanged": false,
+  "newCustomerBenchmarkStarted": false,
+  "globalDockerPruneUsed": false,
+  "fullRegressionPassed": true,
+  "regressionPassed": 625,
+  "regressionSkipped": 1,
+  "mavenTestsPassed": true,
+  "mavenPackagePassed": true,
+  "frontendBuildPassed": true,
+  "syntaxChecksPassed": true,
+  "gitDiffCheckPassed": true,
+  "gitFsckPassed": true,
+  "unrelatedResourcePreservation": {
+    "containers": {
+      "beforeCount": 45,
+      "afterCount": 45,
+      "removed": [],
+      "added": [],
+      "changed": []
+    },
+    "networks": {
+      "beforeCount": 23,
+      "afterCount": 23,
+      "removed": [],
+      "added": [],
+      "changed": []
+    },
+    "volumes": {
+      "beforeCount": 44,
+      "afterCount": 44,
+      "removed": [],
+      "added": [],
+      "changed": []
+    }
+  },
+  "runtimeContexts": [
+    {
+      "authority": "RUN_OWNED_RUNTIME_CONTEXT",
+      "project": "bb_acceptance_0a2a9c5b39cc47c9bc55",
+      "evidenceScopeId": "34b6dc539b5042a19a5a1cf95a44329e",
+      "workspace": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/live-restore-isolation-20260908T055322Z/restored-a",
+      "urls": {
+        "backend": "http://127.0.0.1:55002",
+        "frontend": "http://127.0.0.1:55000"
+      },
+      "config": {
+        "backendService": "backend",
+        "backendPort": 80,
+        "frontendService": "frontend",
+        "frontendPort": 80,
+        "composeFile": "docker-compose.yml",
+        "backendHealthPath": "/",
+        "frontendHealthPath": "/"
+      }
+    },
+    {
+      "authority": "RUN_OWNED_RUNTIME_CONTEXT",
+      "project": "bb_acceptance_1ef55c8ced2546aba5d8",
+      "evidenceScopeId": "76d92c3ecbc5447884badb9c18e1e0d6",
+      "workspace": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/live-restore-isolation-20260908T055322Z/restored-b",
+      "urls": {
+        "backend": "http://127.0.0.1:55001",
+        "frontend": "http://127.0.0.1:55003"
+      },
+      "config": {
+        "backendService": "backend",
+        "backendPort": 80,
+        "frontendService": "frontend",
+        "frontendPort": 80,
+        "composeFile": "docker-compose.yml",
+        "backendHealthPath": "/",
+        "frontendHealthPath": "/"
+      }
+    }
+  ],
+  "proofs": [
+    {
+      "proofId": "live-restore-isolation-20260908T055322Z/P1",
+      "name": "occupied host port 8080",
+      "status": "BLOCKED_ENVIRONMENT",
+      "evidence": [
+        "proof-start.json",
+        "live-evidence.json",
+        "observation-A.json",
+        "observation-B.json"
+      ]
+    },
+    {
+      "proofId": "live-restore-isolation-20260908T055322Z/P2",
+      "name": "concurrent restore isolation",
+      "status": "PASS",
+      "evidence": [
+        "observation-A.json",
+        "observation-B.json"
+      ]
+    },
+    {
+      "proofId": "live-restore-isolation-20260908T055322Z/P3",
+      "name": "original runtime independence",
+      "status": "PASS",
+      "evidence": [
+        "live-evidence.json",
+        "fixture-source-integrity.json",
+        "owned-compose-A.json",
+        "owned-compose-B.json"
+      ]
+    },
+    {
+      "proofId": "live-restore-isolation-20260908T055322Z/P4",
+      "name": "ownership-scoped cleanup",
+      "status": "PASS",
+      "evidence": [
+        "docker-before.json",
+        "live-evidence.json",
+        "docker-final.json"
+      ]
+    }
+  ],
+  "liveProofDurationSeconds": 7.775545835494995,
+  "firstBlockingOwner": "ENVIRONMENT",
+  "firstBlocker": {
+    "failureOwner": "ENVIRONMENT",
+    "error": "[Errno 48] Address already in use",
+    "reason": "Cannot bind a proof-owned listener without disturbing an unrelated port owner."
+  },
+  "nextAction": "Make host port 8080 available without disrupting unrelated work, then rerun only the controlled occupied-8080 restore proof.",
+  "evidenceDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/live-restore-isolation-20260908T055322Z",
+  "assessedAt": 1788847326.207226
+}

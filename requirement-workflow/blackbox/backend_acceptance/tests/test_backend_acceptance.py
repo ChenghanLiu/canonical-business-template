@@ -287,6 +287,14 @@ class BackendAcceptanceStage3Tests(unittest.TestCase):
         self.assertEqual("FAIL", top)
         self.assertIn("missing authorization evidence", results[0]["findings"])
 
+    def test_legacy_error_status_cannot_invent_authorization_or_negative_proof(self):
+        for status in [401, 403, 500]:
+            raw = result_for("ACC-003", interactions=[http_interaction("unrelated", status=status)])
+            checked = backend_acceptance.validate_result_for_obligation(raw, self.selected[2])
+            self.assertNotEqual("PASS", checked["status"])
+            self.assertIn("missing authorization evidence", checked["findings"])
+            self.assertIn("missing negative behavior evidence", checked["findings"])
+
     def test_negative_pass_requires_negative_behavior_evidence(self):
         bad = result_for("ACC-004", interactions=[http_interaction("h1", status=200)], evidence={"normalizedFacts": [{"sourceInteraction": "h1"}]})
         top, _, results = backend_acceptance.aggregate_results([self.selected[3]], {"schemaVersion": 1, "results": [bad]})
@@ -298,6 +306,48 @@ class BackendAcceptanceStage3Tests(unittest.TestCase):
         top, _, results = backend_acceptance.aggregate_results([self.selected[1]], {"schemaVersion": 1, "results": [bad]})
         self.assertEqual("FAIL", top)
         self.assertIn("missing cross-entity side-effect evidence", results[0]["findings"])
+
+    def test_invalid_pass_surfaces_contract_rejection_not_success_claim(self):
+        raw = result_for("ACC-002", evidence={"readBack": ["h1"]})
+        raw["actualResult"] = "All explicit subcases passed with real HTTP assertions"
+        original = json.dumps(raw, sort_keys=True)
+        checked = backend_acceptance.validate_result_for_obligation(raw, self.selected[1])
+        self.assertEqual("FAIL", checked["status"])
+        self.assertEqual("ACCEPTANCE_ADAPTER", checked["failureOwner"])
+        self.assertEqual("Adapter evidence invalid: missing cross-entity side-effect evidence", checked["actualResult"])
+        self.assertEqual(original, json.dumps(raw, sort_keys=True))
+
+    def test_unchanged_state_side_effect_requires_explicit_observations(self):
+        obligation = dict(self.selected[1], sideEffects=["Record remains unchanged after rejection"], negativeCase=True)
+        interactions = [http_interaction("before", body={"state": "FINAL"}), http_interaction("denied", method="POST", status=409), http_interaction("after", body={"state": "FINAL"})]
+        raw = result_for("ACC-002", interactions=interactions, evidence={"readBack": ["before", "after"], "negative": {"sourceInteraction": "denied"}})
+        checked = backend_acceptance.validate_result_for_obligation(raw, obligation)
+        self.assertEqual("FAIL", checked["status"])
+        self.assertIn("missing cross-entity side-effect evidence", checked["findings"])
+        for field in ["sideEffects", "crossEntity"]:
+            with self.subTest(field=field):
+                evidence = dict(raw["evidence"], **{field: [{"beforeInteraction": "before", "afterInteraction": "after", "before": {"state": "FINAL"}, "after": {"state": "FINAL"}, "assertionPassed": True}]})
+                valid = backend_acceptance.validate_result_for_obligation(dict(raw, evidence=evidence), obligation)
+                self.assertEqual("PASS", valid["status"])
+
+    def test_combined_strengths_retain_side_effect_and_fact_reference_gates(self):
+        obligation = dict(self.selected[1], evidenceRequirements=["BACKEND_API", "PERSISTENCE", "AUTHORIZATION", "NEGATIVE_BEHAVIOR"])
+        evidence = {"readBack": ["h1"], "authorization": ["denied"], "negative": ["denied"], "sideEffects": [{"sourceInteraction": "h1", "value": {"count": 2}}], "normalizedFacts": [{"sourceInteraction": "h1", "value": {"count": 2}}]}
+        raw = result_for("ACC-002", interactions=[http_interaction("h1"), http_interaction("denied", method="POST", status=403)], evidence=evidence)
+        self.assertEqual({"HTTP", "READ_BACK", "AUTHORIZATION", "NEGATIVE", "SIDE_EFFECT"}, backend_acceptance.required_evidence_strength(obligation))
+        self.assertEqual("PASS", backend_acceptance.validate_result_for_obligation(raw, obligation)["status"])
+        missing = dict(evidence, sideEffects=[])
+        self.assertEqual("FAIL", backend_acceptance.validate_result_for_obligation(dict(raw, evidence=missing), obligation)["status"])
+        broken = dict(evidence, normalizedFacts=[{"sourceInteraction": "absent"}])
+        self.assertIn("normalized fact references missing HTTP evidence", backend_acceptance.validate_result_for_obligation(dict(raw, evidence=broken), obligation)["findings"])
+
+    def test_customer_failure_diagnostic_is_not_replaced_by_contract_message(self):
+        raw = result_for("ACC-002", status="FAIL", owner="CUSTOMER_CODE", evidence={})
+        raw["actualResult"] = "Observed saved record changed despite rejected action"
+        checked = backend_acceptance.validate_result_for_obligation(raw, self.selected[1])
+        self.assertEqual("FAIL", checked["status"])
+        self.assertEqual("CUSTOMER_CODE", checked["failureOwner"])
+        self.assertEqual(raw["actualResult"], checked["actualResult"])
 
     def test_unaccounted_required_backend_obligation_is_blocked(self):
         top, summary, results = backend_acceptance.aggregate_results([self.selected[0]], {"schemaVersion": 1, "results": []})

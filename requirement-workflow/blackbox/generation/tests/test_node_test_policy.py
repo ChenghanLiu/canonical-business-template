@@ -245,6 +245,10 @@ class NodeTestPolicyTests(unittest.TestCase):
 
         class FixtureProvider:
             def run(self, prompt_path, workspace, timeout_seconds):
+                frontend = workspace / "frontend"
+                frontend.mkdir()
+                (frontend / "home.html").write_text('<link rel="stylesheet" href="site.css"><h1>Fixture</h1>')
+                (frontend / "site.css").write_text('body { color: black; }')
                 backend = workspace / "backend"
                 backend.mkdir()
                 (backend / "package.json").write_text(json.dumps({"scripts": scripts}), encoding="utf-8")
@@ -262,7 +266,10 @@ class NodeTestPolicyTests(unittest.TestCase):
             if cmd[0] == "docker":
                 docker_commands.append(cmd)
                 status = "FAIL" if "up" in cmd else "PASS"
-                return {"status": status, "exitCode": 1 if status == "FAIL" else 0, "stderr": "fixture startup failure" if status == "FAIL" else ""}
+                stdout = json.dumps({"services": {layer: {"build": {"context": str(Path(cwd) / layer)}, "ports": [{"target": port}]}
+                        for layer, port in [("backend", 8080), ("frontend", 8081)]}}) if "config" in cmd else ""
+                return {"status": status, "exitCode": 1 if status == "FAIL" else 0, "stdout": stdout,
+                        "stderr": "fixture startup failure" if status == "FAIL" else ""}
             return real(cmd, cwd, timeout_seconds)
 
         with patch.object(boundary, "run_command", side_effect=command), patch.object(boundary.shutil, "which", return_value="/fixture/docker"), patch.object(boundary.CodexCliProvider, "run", side_effect=AssertionError("Live generation is out of scope")), patch.object(repair.CodexRepairProvider, "repair", side_effect=AssertionError("Repair is out of scope")), patch.object(repair, "default_revalidator", side_effect=AssertionError("Synthetic revalidation is not proof")):
@@ -302,7 +309,8 @@ class NodeTestPolicyTests(unittest.TestCase):
         self.assertEqual("FAIL", result["status"])
         self.assertEqual("PASS", result["runtimeStartup"]["cleanup"]["status"])
         self.assertEqual(["stage2:runtimeStartup"], [item["findingId"] for item in route["repairable"]])
-        self.assertEqual(2, len(docker_commands))
+        self.assertEqual(1, sum("up" in cmd for cmd in docker_commands))
+        self.assertEqual(1, sum("down" in cmd for cmd in docker_commands))
         self.assertIn("down", docker_commands[-1])
 
 

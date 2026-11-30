@@ -31,6 +31,9 @@ P8 Overall Status = NOT_RUN
 Final Delivery Archive = NONE
 Workflow Resumable = YES
 Final Workflow Status = UPSTREAM_REVIEW_REQUIRED
+Pipeline Execution = COMPLETE
+Quality Result = UPSTREAM_REVIEW_REQUIRED
+Capability Graph = dependency-aware
 
 ## Architecture
 

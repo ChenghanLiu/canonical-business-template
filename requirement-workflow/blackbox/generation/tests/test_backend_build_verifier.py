@@ -137,14 +137,14 @@ class BackendBuildVerifierTests(unittest.TestCase):
         result = boundary.verify_backend_build(workspace)
         self.assertEqual("UNSUPPORTED_BUILD_SYSTEM", result["status"])
 
-    def test_maven_backend_regression_uses_mvn_test(self):
+    def test_maven_backend_regression_uses_clean_package_including_tests(self):
         workspace = self.workspace()
         (workspace / "backend" / "pom.xml").write_text("<project />\n", encoding="utf-8")
         seen = []
         boundary.run_command = lambda cmd, cwd, timeout_seconds=180: seen.append(cmd) or {"status": "PASS", "exitCode": 0, "stdout": "", "stderr": "", "durationSeconds": 0}
         result = boundary.verify_backend_build(workspace)
         self.assertEqual("PASS", result["status"])
-        self.assertEqual(["mvn", "test"], seen[0])
+        self.assertEqual(["mvn", "clean", "package"], seen[0])
         self.assertEqual("MAVEN", result["detectedBuildSystem"])
 
     def test_node_backend_regression_separates_build_and_tests(self):

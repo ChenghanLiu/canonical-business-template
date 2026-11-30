@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "campaignId": "no-change-multi-domain-stability-campaign-v1-20260906T194515Z",
+  "campaignStatus": "INCOMPLETE",
+  "systemsRequired": 3,
+  "systemsFullPass": 0,
+  "systemsBlocked": 3,
+  "newWholeAppGenerations": 0,
+  "repairRoundsTotal": 0,
+  "portableDeliveryPasses": 0,
+  "freshRestorePasses": 0,
+  "frameworkChangesDuringCampaign": 0,
+  "domainSpecificFrameworkChangesDuringCampaign": 0,
+  "manualCustomerSourceEdits": 0,
+  "manualAcceptanceEdits": 0,
+  "acceptanceTruthMutations": 0,
+  "frameworkHashBefore": "0016daf03cab2973455e0de06356b19fa31fbe53037c5a11424adf49cb86fa1c",
+  "frameworkHashAfter": "0016daf03cab2973455e0de06356b19fa31fbe53037c5a11424adf49cb86fa1c",
+  "startingRegression": "486 PASS + 1 existing skip",
+  "frameworkHealth": {
+    "dockerVersion": "PASS",
+    "dockerPs": "PASS",
+    "dockerComposeVersion": "PASS",
+    "gitDiffCheck": "PASS",
+    "gitFsck": "PASS",
+    "frameworkPythonSyntax": "PASS",
+    "backendMavenTest": "PASS",
+    "backendMavenPackage": "PASS",
+    "frontendBuild": "PASS"
+  },
+  "firstBlockingOwner": "REQUIREMENT_RESOLUTION_PROVIDER_BOUNDARY",
+  "firstBlockingSymptom": "Canonical file and structured stdout conflict.",
+  "systemResultFiles": [
+    "requirement-workflow/runs/no-change-multi-domain-stability-campaign-v1-20260906T194515Z/stability-s1-result.json",
+    "requirement-workflow/runs/no-change-multi-domain-stability-campaign-v1-20260906T194515Z/stability-s2-result.json",
+    "requirement-workflow/runs/no-change-multi-domain-stability-campaign-v1-20260906T194515Z/stability-s3-result.json"
+  ],
+  "recommendation": "Close this measurement lineage. Diagnose and fix the generic provider structured-output channel conflict between campaigns, add regression coverage, rerun the full frozen regression gate, then start a fresh no-change three-system campaign.",
+  "finalVerdict": "NO-CHANGE MULTI-DOMAIN STABILITY CAMPAIGN V1 INCOMPLETE"
+}

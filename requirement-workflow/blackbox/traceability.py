@@ -1,7 +1,7 @@
 """Traceability helpers for source requirements and acceptance obligations."""
 
 
-def build_coverage_matrix(source_requirements, obligations):
+def build_coverage_matrix(source_requirements, obligations, source_accounting=None):
     by_requirement = {item["requirementId"]: [] for item in source_requirements}
     by_obligation = {}
     for obligation in obligations:
@@ -18,7 +18,8 @@ def build_coverage_matrix(source_requirements, obligations):
     unaccounted = [
         req["requirementId"]
         for req in source_requirements
-        if req.get("classification") == "REQUIRED" and not by_requirement.get(req["requirementId"])
+        if req.get("classification") == "REQUIRED" and not by_requirement.get(req["requirementId"]) and not (
+            source_accounting and source_accounting.get(req["requirementId"], {}).get("classification") == "NON_BUSINESS_CONTEXT")
     ]
     return {
         "schemaVersion": 1,
@@ -26,4 +27,3 @@ def build_coverage_matrix(source_requirements, obligations):
         "obligationToSources": by_obligation,
         "unaccountedRequiredRequirementIds": unaccounted,
     }
-

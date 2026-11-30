@@ -1,0 +1,283 @@
+{
+  "stage1": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+    "testsRun": 137,
+    "durationSeconds": 15.837,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "stage2": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+    "testsRun": 250,
+    "durationSeconds": 175.924,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "stage3": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/backend_acceptance/tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+    "testsRun": 24,
+    "durationSeconds": 0.741,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "stage4": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/browser_acceptance/tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+    "testsRun": 28,
+    "durationSeconds": 0.439,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "stage5": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/visual_qa/tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+    "testsRun": 16,
+    "durationSeconds": 0.097,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "diversity": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/ui_diversity/tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+    "testsRun": 8,
+    "durationSeconds": 0.049,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "stage6": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/repair/tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+    "testsRun": 187,
+    "durationSeconds": 284.678,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "stage7": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+    "testsRun": 62,
+    "durationSeconds": 16.099,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "maven-test": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "mvn",
+      "test"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend",
+    "testsRun": 0,
+    "durationSeconds": 11.946,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "maven-package": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "mvn",
+      "package"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend",
+    "testsRun": 0,
+    "durationSeconds": 11.904,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend-build": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend",
+    "testsRun": 0,
+    "durationSeconds": 4.54,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "python-syntax": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-c",
+      "import ast,pathlib; [ast.parse(p.read_text(),filename=str(p)) for p in pathlib.Path('requirement-workflow/blackbox').rglob('*.py')]"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+    "testsRun": 0,
+    "durationSeconds": 0.192,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "node-syntax": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-c",
+      "import pathlib,subprocess; [subprocess.check_call(['node','--check',str(p)]) for p in pathlib.Path('requirement-workflow/blackbox').rglob('*') if p.suffix in {'.cjs','.mjs'}]"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+    "testsRun": 0,
+    "durationSeconds": 0.271,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "git-diff-check": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+    "testsRun": 0,
+    "durationSeconds": 0.121,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "git-fsck": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": [
+      "git",
+      "fsck",
+      "--full"
+    ],
+    "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+    "testsRun": 0,
+    "durationSeconds": 7.006,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

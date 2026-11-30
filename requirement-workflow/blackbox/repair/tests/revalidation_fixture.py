@@ -57,7 +57,7 @@ def create_fixture(root, good=False):
     write_json(acceptance / "browser.json", {"schemaVersion": 1, "coveredObligationIds": ["ACC-UI"], "requiresRealBrowser": True, "capturesScreenshots": True, "capturesNetwork": True, "capturesConsole": True, "command": ["node", "browser-adapter.cjs"]})
     write_json(acceptance / "state.json", {"resetCommand": [sys.executable, "-B", "reset.py", "reset"], "cleanStateCheckCommand": [sys.executable, "-B", "reset.py", "check"]})
     write_json(acceptance / "visual.json", {"command": ["node", "browser-adapter.cjs", "visual"]})
-    write_json(acceptance / "visual-rules.json", {"responsiveRequired": True})
+    write_json(acceptance / "visual-rules.json", {})
     context = {"plan": "plan.json", "coverageMatrix": "matrix.json", "freezeManifest": "freeze.json", "backendAdapter": "api.json", "browserAdapter": "browser.json", "stateIsolation": "state.json", "visualAdapter": "visual.json", "visualRules": "visual-rules.json", "timeoutSeconds": 45, "diversityRequired": False, "runtime": {"backendService": "backend", "backendPort": 8080, "frontendService": "frontend", "frontendPort": 8081, "backendHealthPath": "/health"}}
     write_json(acceptance / "context.json", context)
     return customer, acceptance / "context.json", framework
@@ -73,6 +73,9 @@ class LocalRuntime(OwnedAcceptanceRuntime):
         self.logs = []
         self.__class__.instances.append(self)
 
+    def start_command(self, layer):
+        return ["node", "server.cjs"]
+
     def start(self):
         self.output.mkdir(parents=True, exist_ok=True)
         for layer in ["backend", "frontend"]:
@@ -83,7 +86,7 @@ class LocalRuntime(OwnedAcceptanceRuntime):
             env = dict(os.environ, PORT=str(port), STATE_FILE=str(self.output / "state.json"), BACKEND_URL=self.urls["backend"])
             log = (self.output / (layer + ".log")).open("w")
             self.logs.append(log)
-            self.processes.append(subprocess.Popen(["node", "server.cjs"], cwd=str(self.workspace / layer), env=env, stdout=log, stderr=log))
+            self.processes.append(subprocess.Popen(self.start_command(layer), cwd=str(self.workspace / layer), env=env, stdout=log, stderr=log))
             self.evidence[layer + "Probe"] = self.probe(self.urls[layer] + ("/health" if layer == "backend" else "/"))
         self.evidence.update({"status": "PASS", "urls": self.urls, "pids": [p.pid for p in self.processes]})
         return self.evidence
@@ -100,3 +103,11 @@ class LocalRuntime(OwnedAcceptanceRuntime):
         for log in self.logs:
             log.close()
         return {"status": "PASS", "pids": [p.pid for p in self.processes]}
+
+    def reconcile_native_reset(self):
+        if any(p.poll() is not None for p in self.processes):
+            raise RuntimeError('Fixture owned process is absent after reset')
+        probes = {layer: self.probe(self.urls[layer] + ('/health' if layer == 'backend' else '/'))
+                  for layer in ('backend', 'frontend')}
+        return {'status': 'PASS', 'identity': self.identity, 'evidenceScopeId': self.evidence_scope_id,
+                'urls': dict(self.urls), 'probes': probes}

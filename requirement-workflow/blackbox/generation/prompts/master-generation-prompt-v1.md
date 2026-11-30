@@ -6,16 +6,9 @@ The compiled prompt is self-contained. Treat the raw requirements, frozen Accept
 
 The frozen Acceptance Plan defines what later independent black-box validation will prove. Implement every required obligation, but do not declare canonical requirement acceptance yourself.
 
-Preserve customer implementation freedom. You may choose backend structure, frontend structure, persistence models, routes, DTOs, response wrappers, components, and page composition as long as the generated system can later satisfy observable black-box validation.
+The compiled Canonical Application Generation Contract is normative for framework integration. Follow its fixed source roots, technology, build and deployment interface. Do not substitute a different repository topology.
 
-Use a small conventional deployment shape when useful:
-
-- `backend/`
-- `frontend/`
-- `docker-compose.yml`
-- `README.md`
-
-That convention is for build and startup clarity only. It is not a semantic contract for later validation.
+Preserve customer implementation freedom inside that contract: choose packages, persistence models, business routes, DTOs, response wrappers, components, and page composition to satisfy observable black-box validation. Structural preflight, engineering verification and customer acceptance are separate gates.
 
 Design for the current business domain. Reuse canonical quality foundations, but do not mechanically reproduce a demo/template layout. Unrelated domains should not all receive the same sidebar, hero, KPI strip, chart grid, and table composition unless the domain genuinely calls for it.
 

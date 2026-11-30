@@ -18,7 +18,7 @@ def file_hash(path):
 
 
 def freeze_manifest(requirements_hash, plan, coverage_matrix, status):
-    return {
+    result = {
         "schemaVersion": 1,
         "status": status,
         "requirementsHash": requirements_hash,
@@ -26,4 +26,7 @@ def freeze_manifest(requirements_hash, plan, coverage_matrix, status):
         "acceptancePlanHash": data_hash(plan),
         "coverageMatrixHash": data_hash(coverage_matrix),
     }
-
+    for key in ("resolvedRequirementsHash", "requirementsResolutionHash"):
+        if plan.get("source", {}).get(key):
+            result[key] = plan["source"][key]
+    return result

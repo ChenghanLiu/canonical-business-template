@@ -18,7 +18,7 @@ Quality requirements:
 - Responsive layouts that avoid clipping, overlap, and horizontal page overflow.
 - Localization consistency and text that fits its containers.
 - Accessible names for interactive controls and reasonable keyboard/focus behavior.
-- Media should render real assets or stable placeholders when the customer workflow needs images.
+- When imagery materially helps, render locally packaged real web assets with provenance, accessible alternatives and stable dimensions. Never use AI-generated illustrative/photo assets, fabricated URLs or required remote-only hotlinks. Omit optional unavailable imagery cleanly; normal UI icons and initials are allowed.
 - Visual finish should feel intentional rather than scaffolded.
 
 Composition remains project-specific. This contract does not mandate a sidebar, hero, KPI cards, charts, tables, or any fixed arrangement for every customer.

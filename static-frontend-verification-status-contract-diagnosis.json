@@ -1,0 +1,676 @@
+{
+  "schemaVersion": 1,
+  "task": "DIAGNOSE_BLACK_BOX_AGENTIC_V1_STATIC_FRONTEND_VERIFICATION_STATUS_CONTRACT",
+  "diagnosisStatus": "COMPLETE",
+  "r4BenchmarkId": "black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z",
+  "frontendPath": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z/customer/frontend",
+  "frontendExists": true,
+  "frontendType": "STATIC_HTML_CSS_JAVASCRIPT_SERVED_BY_NGINX",
+  "frontendFiles": [
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z/customer/frontend/Dockerfile",
+      "bytes": 205,
+      "sha256": "c9d5b7d7e5b2567e661c98793910f7f3d3e641ead5f4c541e23a4a19d988f7f1"
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z/customer/frontend/app.js",
+      "bytes": 23479,
+      "sha256": "930d1caa8d7379b68aa3c3a6dba6ad7fd64317f5c705cc30879e2fcdde971e03"
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z/customer/frontend/index.html",
+      "bytes": 2831,
+      "sha256": "51fa2f3ff7f067b14ef112db357607f5f022acbb6f641a6d35d7c17013ef64e5"
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z/customer/frontend/styles.css",
+      "bytes": 3835,
+      "sha256": "4d6f371c4dc90e96314e803608859e3b42f858898988da597c209f7d06e9893f"
+    }
+  ],
+  "buildSystemPresent": false,
+  "buildStepApplicable": false,
+  "buildApplicabilityScope": "Application source compilation/bundling only; Docker image assembly is separate and was applicable and successful in R4.",
+  "stage2Status": "NOT_PRESENT",
+  "stage2Meaning": "No frontend path OR no frontend/package.json. Producer does not distinguish absence, positive no-build applicability, and unknown classification.",
+  "stage2Result": {
+    "durationSeconds": 0,
+    "status": "NOT_PRESENT"
+  },
+  "stage2AggregateStatus": "PASS_TO_BLACK_BOX_VALIDATION",
+  "stage6StatusInterpretation": {
+    "executedInR4": false,
+    "actualR4Result": null,
+    "requiredStatus": "PASS",
+    "interpretation": "NOT_PRESENT is unverified required frontend, not an explicit proof of physical absence.",
+    "codeDerivedOutcomeAssumingValidContextAndOtherChecksPass": {
+      "buildStatus": "FAIL",
+      "topLevelStatus": "BLOCKED",
+      "failureOwner": "FRAMEWORK",
+      "message": "Required backend/frontend build was not verified."
+    },
+    "evidenceNature": "SOURCE_DERIVED; not an executed R4 Stage-6 result"
+  },
+  "stage7Semantics": {
+    "executedInR4": false,
+    "staticAssetPackagingSupported": true,
+    "runtimeCanServeStatic": true,
+    "pureStaticNoPackageDefaultVerificationSupported": false,
+    "frontendVerifier": "same verify_frontend_build",
+    "requiredFrontendStatus": "PASS",
+    "counterfactualWithReachableRuntime": "verification_passed returns false for frontend NOT_PRESENT; create_portable_delivery normally labels failed restore CUSTOMER_DELIVERY, demonstrating the contract's further propagation, not a measured R4 delivery failure"
+  },
+  "runtimeReachabilityStatus": "NOT_VERIFIED_BY_HTTP",
+  "runtimeEvidence": {
+    "composeStartup": "PASS",
+    "frontendImageBuild": "PASS",
+    "nativeFrontendReachableFlag": true,
+    "flagBasis": "Compose ps returned success; no HTTP probe",
+    "ownedCleanup": "PASS",
+    "newRuntimeInvocationsDuringDiagnosis": 0
+  },
+  "firstContractDivergence": {
+    "firstInformationLoss": {
+      "producer": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py:557",
+      "expected": "Distinguish existing static frontend from absent required frontend and unknown build system.",
+      "actual": {
+        "status": "NOT_PRESENT",
+        "durationSeconds": 0
+      }
+    },
+    "firstConsumerDivergence": {
+      "stage2": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py:711",
+      "realValidation": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/acceptance_revalidation.py:135",
+      "stage2Accepts": [
+        "PASS",
+        "NOT_PRESENT"
+      ],
+      "realValidationAccepts": [
+        "PASS"
+      ]
+    },
+    "observedR4Stop": "Benchmark verification coverage gate stopped on NOT_PRESENT for an existing required frontend; the native Stage-2 aggregate did not fail.",
+    "rejectionReason": "Downstream requires positive frontend verification evidence; compressed legacy result cannot prove no-build applicability."
+  },
+  "notPresentOverloaded": true,
+  "notPresentMeanings": {
+    "A_missingFrontend": true,
+    "B_existingButNoRecognizedNpmMetadata": true,
+    "C_buildNotApplicable": "Included among cases, but never established by current producer",
+    "D_couldNotClassify": "Included among cases, without explicit classification status",
+    "E_multipleMeanings": true
+  },
+  "primaryRootCause": "NOT_PRESENT_STATUS_OVERLOADED",
+  "secondaryRootCauses": [
+    "INITIAL_AND_REVALIDATION_CONTRACT_DRIFT",
+    "GENERIC_FRONTEND_DETECTION_AND_RESULT_UNDER_SPECIFICATION",
+    "STAGE7_SHARED_VERIFIER_CONTRACT_PROPAGATION"
+  ],
+  "rootCauseClassAssessment": {
+    "A": "PRIMARY",
+    "B": "Symptom: strict consumer rejects unverified status; fixing Stage 6 alone is unsafe.",
+    "C": "Applies as generic no-package misclassification, not an explicit static-handler bug: no static handler exists.",
+    "D": "CONFIRMED",
+    "E": "Pure-static verification is not implemented end-to-end, but this is a coverage gap against architectural freedom, not a documented static-frontend prohibition."
+  },
+  "genericFrameworkDefect": true,
+  "customPrintSpecificDefect": false,
+  "customerFunctionalDefect": false,
+  "customerFunctionalDefectQualification": "No customer business defect established by this status diagnosis; functionality and reachability were not accepted.",
+  "architecturePermitsStaticFrontend": true,
+  "currentPureStaticVerificationComplete": false,
+  "architectureConclusion": "Permitted by implementation-neutral generation/runtime/delivery architecture; npm-only independent verification is incomplete for this shape.",
+  "frontendRequiredAuthority": {
+    "r4": "Frozen required browser/UI obligations; 14 REQUIRED BROWSER obligations and explicit UI requirements.",
+    "currentStage2": "No requiredness input; fixed frontend path/package existence heuristic.",
+    "realValidation": "Requires both frontend and backend service/port coordinates and build PASS unconditionally.",
+    "stage7": "Requires frontend build PASS and backend/frontend HTTP reachability.",
+    "generationResult": "Agent-owned descriptive metadata, not authority to waive a required frontend.",
+    "recommended": "Reuse frozen generic BROWSER/UI evidence selection and existing full-stack runtime expectation; no domain wording parser or new DSL."
+  },
+  "initialVersusRevalidation": {
+    "sameLowLevelVerifier": true,
+    "sameSharedStructuredFrontendContract": false,
+    "duplicatedGatePredicates": true,
+    "neutralRealValidatorAlreadyUsedBeforeAndAfterRepair": true,
+    "clarification": "R4 exercised Stage-2 generation's initial build gate. RealAcceptanceRevalidator itself has the same policy when used for initial acceptance or after repair; the discrepancy is between entry points."
+  },
+  "statusSemanticsMap": [
+    {
+      "concept": "Frontend missing entirely",
+      "currentStage2Status": "frontendBuild.status=NOT_PRESENT; Stage 2 may still pass if other gates pass",
+      "currentStage6Meaning": "Not PASS, so build aggregate FAIL; no native finding for NOT_PRESENT; fallback FRAMEWORK blocker",
+      "actualCustomerTruth": "Required artifact absent",
+      "semanticallyCorrect": "NO: Stage 2 may silently waive a required frontend; Stage 6 cannot distinguish absence from unsupported verification"
+    },
+    {
+      "concept": "Static HTML/CSS/JS, no build metadata",
+      "currentStage2Status": "frontendBuild.status=NOT_PRESENT; no independent asset/build verification; accepted by Stage 2",
+      "currentStage6Meaning": "Required frontend verification not proven; build aggregate FAIL",
+      "actualCustomerTruth": "Frontend exists; no application compilation/bundling step; separate image build may apply",
+      "semanticallyCorrect": "NO"
+    },
+    {
+      "concept": "Npm/Vite frontend with build script",
+      "currentStage2Status": "npm install if needed, then npm run build; no actual Vite detection",
+      "currentStage6Meaning": "Consumes returned PASS/FAIL/TIMEOUT",
+      "actualCustomerTruth": "Recognized npm path; applicable declared build",
+      "semanticallyCorrect": "YES for successful/failed commands, but result lacks explicit existence/applicability"
+    },
+    {
+      "concept": "Frontend build succeeds",
+      "currentStage2Status": "frontendBuild.status=PASS",
+      "currentStage6Meaning": "Build subgate accepted if backend/tests also acceptable",
+      "actualCustomerTruth": "Build command completed; runtime/UI behavior still unproven",
+      "semanticallyCorrect": "YES within build scope"
+    },
+    {
+      "concept": "Frontend build fails",
+      "currentStage2Status": "frontendBuild.status=FAIL; Stage 2 FAIL and customer finding",
+      "currentStage6Meaning": "Build aggregate FAIL; canonical CUSTOMER_CODE finding; repair may be eligible",
+      "actualCustomerTruth": "Failed build, not missing frontend",
+      "semanticallyCorrect": "YES for ordinary command failure"
+    },
+    {
+      "concept": "Existing frontend with unknown/non-npm toolchain",
+      "currentStage2Status": "NOT_PRESENT if package.json absent",
+      "currentStage6Meaning": "Required verification not proven; FRAMEWORK block",
+      "actualCustomerTruth": "Frontend exists; build applicability unknown, not necessarily false",
+      "semanticallyCorrect": "NO"
+    },
+    {
+      "concept": "Package.json exists, build script absent",
+      "currentStage2Status": "Attempts npm run build anyway; normally FAIL",
+      "currentStage6Meaning": "Customer-owned failed build",
+      "actualCustomerTruth": "Could be incomplete npm app or no-build artifact; current verifier does not classify",
+      "semanticallyCorrect": "NO universal semantic; only command failure is established"
+    },
+    {
+      "concept": "Frontend runtime reachable",
+      "currentStage2Status": "Separate runtimeStartup PASS from Compose ps; frontendBuild status unchanged",
+      "currentStage6Meaning": "Owned runtime HTTP probe can PASS only after build gate passes",
+      "actualCustomerTruth": "Reachability is independent of compilation; R4 has no HTTP evidence",
+      "semanticallyCorrect": "NO for Stage-2 claimed reachability; distinct from the primary build-contract issue"
+    },
+    {
+      "concept": "Frontend runtime unreachable",
+      "currentStage2Status": "Compose up failure gives FAIL; successful ps can still yield PASS/true despite HTTP failure",
+      "currentStage6Meaning": "Owned runtime HTTP probe fails if reached; acceptance cannot PASS",
+      "actualCustomerTruth": "Served frontend unavailable",
+      "semanticallyCorrect": "Stage 6/7 fail closed; Stage 2 ps-only inference is insufficient"
+    }
+  ],
+  "crossFrontendMatrix": [
+    {
+      "frontendShape": "Pure static HTML/CSS/JavaScript",
+      "detection": "No static detector; no package.json returns NOT_PRESENT",
+      "buildRequired": "No application source build for directly served artifacts; container image assembly remains applicable",
+      "buildResultWhenNoBuildSystem": "NOT_PRESENT",
+      "runtimeVerification": "Compose can build/serve static assets; Stage 2 uses ps, real validation and Stage 7 use HTTP if reached",
+      "browserApplicability": "Required BROWSER obligations still require real served UI/backend evidence",
+      "currentEndToEndSupport": false
+    },
+    {
+      "frontendShape": "Npm build-script frontend, including Vite/React/Vue or another npm toolchain",
+      "detection": "frontend/package.json existence only; no framework-specific detection",
+      "buildRequired": "Current code always executes npm run build",
+      "buildResultWhenNoBuildSystem": "No package.json => NOT_PRESENT; package.json without build script => command FAIL",
+      "runtimeVerification": "Separate Compose/owned HTTP readiness",
+      "browserApplicability": "Required BROWSER obligations; build does not replace behavior",
+      "currentEndToEndSupport": "SUPPORTED_COMMAND_PATH_NOT_BLANKET_BUSINESS_PASS"
+    },
+    {
+      "frontendShape": "Static page behind a Node server with an npm build/syntax-check script",
+      "detection": "Npm path; this is how the real-revalidation fixture is recognized",
+      "buildRequired": "Declared command is executed even if it only checks server syntax",
+      "buildResultWhenNoBuildSystem": "NOT_PRESENT if package removed; not a pure-static fallback",
+      "runtimeVerification": "Node service serves assets, generic HTTP probe",
+      "browserApplicability": "Required browser obligations",
+      "currentEndToEndSupport": "NPM_CASE_NOT_A_SEPARATE_STATIC_VERIFIER"
+    },
+    {
+      "frontendShape": "Other non-npm toolchains, server-rendered UI outside frontend/, or custom layouts",
+      "detection": "No dedicated frontend verification branch found",
+      "buildRequired": "Unknown to current frontend verifier",
+      "buildResultWhenNoBuildSystem": "NOT_PRESENT; non-npm metadata is not inspected",
+      "runtimeVerification": "Runtime engine can start configured services, but frontend build gate remains unsupported",
+      "browserApplicability": "Browser runner itself is implementation-neutral with a valid adapter",
+      "currentEndToEndSupport": false
+    }
+  ],
+  "recommendedMinimalFix": {
+    "selection": "OPTION_B_PLUS_BOUNDED_OPTION_D",
+    "summary": "Separate frontend existence and build applicability in the independent verification result; share one fail-closed frontend decision across Stage 2, neutral real validation/revalidation, and Stage 7.",
+    "frontendExists": "Independent boolean, never inferred from build success alone.",
+    "buildStepApplicable": "true for a recognized required source build, false only for positively established no-build artifacts, null if unknown.",
+    "buildStatus": "Reuse PASS / FAIL / NOT_RUN for the application build phase. NOT_RUN + buildStepApplicable=false means intentionally inapplicable; NOT_RUN with applicability true/unknown never grants success.",
+    "status": "Keep existing top-level verification statuses. PASS means artifact verification and every applicable build check passed, not that browser behavior or HTTP readiness passed.",
+    "missingRequiredFrontend": "FAIL / CUSTOMER_CODE, with frontendExists=false and explicit absence evidence; do not silently accept legacy NOT_PRESENT.",
+    "staticFrontend": "frontendExists=true, buildStepApplicable=false, buildStatus=NOT_RUN; overall frontend verification can PASS only after positive generic artifact verification, never from package.json absence or index.html alone.",
+    "unrecognizedFrontend": "UNSUPPORTED_BUILD_SYSTEM / FRAMEWORK (blocked for unsupported verification), not NOT_PRESENT and not automatic static.",
+    "environment": "Preserve TIMEOUT / ENVIRONMENT_BLOCKED and owning ENVIRONMENT; downstream overall BLOCKED where appropriate.",
+    "notApplicableNeeded": "OPTIONAL",
+    "notApplicableRecommendation": "No new status is necessary with explicit applicability. A nested NOT_APPLICABLE label is optional documentation/readability, not a new top-level permission to bypass verification.",
+    "runtime": "Separate existing owned runtime and actual HTTP checks must remain gates for static and built frontends.",
+    "behavior": "Stage 4 remains authoritative for functional browser behavior and backend integration; Stage 5 and Stage 7 requirements remain unchanged.",
+    "generationResult": "Leave historical agent-owned generation-result.json and the current generation prompt/schema intact for this bounded fix; agent build claims are not independent verification truth.",
+    "scope": "Small independent-result producer and shared frontend policy used by existing consumers, plus focused tests. No new execution engine, route/asset DSL, source semantic analyzer, domain parser, or whole-pipeline redesign.",
+    "excluded": "Do not salvage R4, fabricate an npm build script, treat arbitrary no-package trees as valid static apps, or relax missing-required-frontend and runtime gates."
+  },
+  "statusModelRecommendation": {
+    "selection": "OPTION_B_PLUS_BOUNDED_OPTION_D",
+    "summary": "Separate frontend existence and build applicability in the independent verification result; share one fail-closed frontend decision across Stage 2, neutral real validation/revalidation, and Stage 7.",
+    "frontendExists": "Independent boolean, never inferred from build success alone.",
+    "buildStepApplicable": "true for a recognized required source build, false only for positively established no-build artifacts, null if unknown.",
+    "buildStatus": "Reuse PASS / FAIL / NOT_RUN for the application build phase. NOT_RUN + buildStepApplicable=false means intentionally inapplicable; NOT_RUN with applicability true/unknown never grants success.",
+    "status": "Keep existing top-level verification statuses. PASS means artifact verification and every applicable build check passed, not that browser behavior or HTTP readiness passed.",
+    "missingRequiredFrontend": "FAIL / CUSTOMER_CODE, with frontendExists=false and explicit absence evidence; do not silently accept legacy NOT_PRESENT.",
+    "staticFrontend": "frontendExists=true, buildStepApplicable=false, buildStatus=NOT_RUN; overall frontend verification can PASS only after positive generic artifact verification, never from package.json absence or index.html alone.",
+    "unrecognizedFrontend": "UNSUPPORTED_BUILD_SYSTEM / FRAMEWORK (blocked for unsupported verification), not NOT_PRESENT and not automatic static.",
+    "environment": "Preserve TIMEOUT / ENVIRONMENT_BLOCKED and owning ENVIRONMENT; downstream overall BLOCKED where appropriate.",
+    "notApplicableNeeded": "OPTIONAL",
+    "notApplicableRecommendation": "No new status is necessary with explicit applicability. A nested NOT_APPLICABLE label is optional documentation/readability, not a new top-level permission to bypass verification.",
+    "runtime": "Separate existing owned runtime and actual HTTP checks must remain gates for static and built frontends.",
+    "behavior": "Stage 4 remains authoritative for functional browser behavior and backend integration; Stage 5 and Stage 7 requirements remain unchanged.",
+    "generationResult": "Leave historical agent-owned generation-result.json and the current generation prompt/schema intact for this bounded fix; agent build claims are not independent verification truth.",
+    "scope": "Small independent-result producer and shared frontend policy used by existing consumers, plus focused tests. No new execution engine, route/asset DSL, source semantic analyzer, domain parser, or whole-pipeline redesign.",
+    "excluded": "Do not salvage R4, fabricate an npm build script, treat arbitrary no-package trees as valid static apps, or relax missing-required-frontend and runtime gates."
+  },
+  "optionAssessment": {
+    "A": "A build-substep NOT_APPLICABLE could clarify reporting, but alone cannot distinguish missing/unknown frontends and would require consumer alignment; not necessary.",
+    "B": "Necessary explicit frontendExists/build applicability dimensions; preserve verification PASS/FAIL semantics.",
+    "C": "REJECT: current producer only supplies status and duration; not enough information for a safe Stage-6-only fix.",
+    "D": "Select a narrow shared frontend result/predicate for the existing three consumers, not a new full validator."
+  },
+  "affectedLocations": [
+    {
+      "label": "producer",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py",
+      "line": 557
+    },
+    {
+      "label": "stage2Aggregation",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py",
+      "line": 711
+    },
+    {
+      "label": "canonicalFindingHandoff",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py",
+      "line": 621
+    },
+    {
+      "label": "realRevalidationAggregation",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/acceptance_revalidation.py",
+      "line": 133
+    },
+    {
+      "label": "stage7DefaultVerifier",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/portable_delivery.py",
+      "line": 305
+    },
+    {
+      "label": "stage7Aggregation",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/portable_delivery.py",
+      "line": 317
+    },
+    {
+      "label": "stage7FailureOwnership",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/portable_delivery.py",
+      "line": 419
+    },
+    {
+      "label": "generationSchema",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/schemas/generation-result-v1.schema.json",
+      "line": 24
+    },
+    {
+      "label": "runtimeSchemaValidator",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py",
+      "line": 258
+    },
+    {
+      "label": "promptResultInstructions",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompt_compiler.py",
+      "line": 198
+    }
+  ],
+  "adjacentNotPresentUses": [
+    {
+      "location": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py:531",
+      "meaning": "Node backend nested buildStatus=NOT_PRESENT for no declared build, while syntax verification and overall status may PASS; useful precedent for separating phase vs verification."
+    },
+    {
+      "location": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py:543",
+      "meaning": "Backend top-level NOT_PRESENT for actually absent backend."
+    },
+    {
+      "location": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py:441",
+      "meaning": "Python dependencyInstallStatus=NOT_PRESENT when no requirements-file install executes."
+    },
+    {
+      "location": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py:586",
+      "meaning": "Customer tests NOT_PRESENT when no declared supported test command; do not change this aligned policy."
+    }
+  ],
+  "recommendedFutureTests": [
+    {
+      "id": "A",
+      "case": "Required frontend missing entirely",
+      "expected": "Consistent FAIL with absence evidence; no silent Stage-2 pass."
+    },
+    {
+      "id": "B",
+      "case": "Positive static artifact/deployment evidence without package.json",
+      "expected": "Exists true; source-build applicability false; build NOT_RUN; independent artifact verification required."
+    },
+    {
+      "id": "C",
+      "case": "Npm/Vite build PASS",
+      "expected": "Applicable true; build PASS; same verification decision in each consumer."
+    },
+    {
+      "id": "D",
+      "case": "Npm/Vite build FAIL",
+      "expected": "Applicable true; failure preserved; canonical customer finding, no fallback to static."
+    },
+    {
+      "id": "E",
+      "case": "Static frontend reachable",
+      "expected": "Actual owned HTTP evidence passes runtime gate; browser acceptance remains separate."
+    },
+    {
+      "id": "F",
+      "case": "Static frontend unreachable despite existing files/image",
+      "expected": "Runtime cannot PASS; no static/no-build exception bypasses readiness."
+    },
+    {
+      "id": "G",
+      "case": "Same frozen inputs/source before and after repair",
+      "expected": "Identical frontend semantics across Stage 2 and neutral real validator; no invocation of repair needed merely to compare policy."
+    },
+    {
+      "id": "H",
+      "case": "Stage-7 restore of accepted npm/static sources",
+      "expected": "Same frontend contract plus independent runtime/HTTP and identity gates; missing frontend still fails."
+    },
+    {
+      "id": "I",
+      "case": "Unknown/no-package tree, empty frontend or lone placeholder index.html",
+      "expected": "Never automatic PASS or automatic not-applicable; explicit unsupported/incomplete evidence."
+    },
+    {
+      "id": "J",
+      "case": "Package metadata exists but build command absent or malformed",
+      "expected": "Positive applicability classification or explicit failure/unsupported state; no blanket static inference."
+    },
+    {
+      "id": "K",
+      "case": "Tool absent, timeout, or environment blocker",
+      "expected": "Owning environment/blocker retained; no PASS and no silent missing-artifact status."
+    }
+  ],
+  "recommendedNextAction": "FIX_STATIC_FRONTEND_BUILD_APPLICABILITY_AND_SHARED_VERIFICATION_STATUS_CONTRACT",
+  "safety": {
+    "frameworkFunctionalChanges": 0,
+    "customerChanges": 0,
+    "r4EvidenceChanges": 0,
+    "codexAgentInvocations": 0,
+    "benchmarkAttempts": 0,
+    "acceptanceCriteriaChanges": 0,
+    "testsImplemented": 0,
+    "testsRun": 0,
+    "runtimeStartups": 0,
+    "onlyNewOutputs": [
+      "static-frontend-verification-status-contract-diagnosis.json",
+      "BLACK_BOX_AGENTIC_V1_STATIC_FRONTEND_VERIFICATION_STATUS_CONTRACT_DIAGNOSIS_REPORT.md"
+    ]
+  },
+  "evidenceRefs": [
+    {
+      "label": "producer",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py",
+      "line": 557
+    },
+    {
+      "label": "stage2Aggregation",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py",
+      "line": 711
+    },
+    {
+      "label": "canonicalFindingHandoff",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py",
+      "line": 621
+    },
+    {
+      "label": "realRevalidationAggregation",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/acceptance_revalidation.py",
+      "line": 133
+    },
+    {
+      "label": "realRevalidationFinalStatus",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/acceptance_revalidation.py",
+      "line": 225
+    },
+    {
+      "label": "repairDefaultRealRevalidator",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/repair/bounded_repair.py",
+      "line": 358
+    },
+    {
+      "label": "initialRealValidationUsage",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/repair/tests/run_live_revalidation_smoke.py",
+      "line": 34
+    },
+    {
+      "label": "stage7DefaultVerifier",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/portable_delivery.py",
+      "line": 305
+    },
+    {
+      "label": "stage7Aggregation",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/portable_delivery.py",
+      "line": 317
+    },
+    {
+      "label": "stage7FailureOwnership",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/portable_delivery.py",
+      "line": 419
+    },
+    {
+      "label": "stage2Runtime",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py",
+      "line": 590
+    },
+    {
+      "label": "realRuntimeHttp",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/acceptance_runtime.py",
+      "line": 90
+    },
+    {
+      "label": "stage7Http",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/portable_delivery.py",
+      "line": 267
+    },
+    {
+      "label": "generationSchema",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/schemas/generation-result-v1.schema.json",
+      "line": 24
+    },
+    {
+      "label": "runtimeSchemaValidator",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py",
+      "line": 258
+    },
+    {
+      "label": "promptResultInstructions",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompt_compiler.py",
+      "line": 198
+    },
+    {
+      "label": "generationFreedom",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompts/master-generation-prompt-v1.md",
+      "line": 9
+    },
+    {
+      "label": "buildableDeliveryRequirement",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompts/engineering-standards-v1.md",
+      "line": 14
+    },
+    {
+      "label": "browserAuthority",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/browser_acceptance/browser_acceptance.py",
+      "line": 126
+    },
+    {
+      "label": "browserEvidenceValidation",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/browser_acceptance/browser_acceptance.py",
+      "line": 320
+    },
+    {
+      "label": "uiBriefObligations",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/ui_brief.py",
+      "line": 46
+    },
+    {
+      "label": "stage2MockedBuildTests",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/tests/test_stage2_generation.py",
+      "line": 387
+    },
+    {
+      "label": "realFixtureHasNpmBuild",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/repair/tests/revalidation_fixture.py",
+      "line": 34
+    },
+    {
+      "label": "stage7FixtureHasNpmBuild",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/tests/test_portable_delivery.py",
+      "line": 39
+    },
+    {
+      "label": "stage7LiveStaticLookingFixture",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/tests/test_portable_delivery.py",
+      "line": 287
+    },
+    {
+      "label": "priorR3NpmFrontend",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r3-20260904T163000/customer/frontend/package.json",
+      "line": 1
+    },
+    {
+      "label": "r4Report",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/BLACK_BOX_AGENTIC_V1_CUSTOM_PRINT_R4_CLEAN_END_TO_END_BENCHMARK_REPORT.md",
+      "line": 30
+    },
+    {
+      "label": "r4NativeStage2",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z/stage2/stage2-generation-result.json"
+    },
+    {
+      "label": "r4Benchmark",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z/clean-e2e-benchmark-result.json"
+    },
+    {
+      "label": "r4PriorProbe",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z/stage2/static-frontend-verification-evidence.json"
+    },
+    {
+      "label": "r4Dockerfile",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z/customer/frontend/Dockerfile",
+      "line": 1
+    },
+    {
+      "label": "r4Compose",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z/customer/docker-compose.yml",
+      "line": 1
+    },
+    {
+      "label": "r4Plan",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z/stage1/black-box-acceptance-plan-v1.json"
+    }
+  ],
+  "currentStatusVocabulary": [
+    {
+      "status": "PASS / FAIL",
+      "producer": "Actual command result; independent verification object",
+      "consumer": "Allowed agent build claims; applicable build gates consume these",
+      "assessment": "Existing"
+    },
+    {
+      "status": "NOT_PRESENT",
+      "producer": "Returned for both no frontend and no package.json",
+      "consumer": "Accepted by Stage 2; ignored by finding handoff; rejected by real revalidation/restore",
+      "assessment": "Overloaded"
+    },
+    {
+      "status": "NOT_RUN",
+      "producer": "Frontend placeholder after generation-result capture error; accepted as no finding by handoff",
+      "consumer": "Not allowed in agent frontendBuild enum; no positive applicability meaning",
+      "assessment": "Existing, but needs explicit applicability to describe deliberate build omission"
+    },
+    {
+      "status": "NOT_APPLICABLE",
+      "producer": "No production usage in the black-box verification contract found",
+      "consumer": "Not allowed by agent frontendBuild schema/validator or canonical Stage-2 finding status set",
+      "assessment": "Optional nested label, not needed with applicability=false"
+    },
+    {
+      "status": "BLOCKED",
+      "producer": "Used by acceptance/revalidation/repair/delivery aggregate layers",
+      "consumer": "Not a frontend command result or accepted Stage-2 finding input status",
+      "assessment": "Existing aggregate status, not interchangeable with a build status"
+    },
+    {
+      "status": "TIMEOUT",
+      "producer": "Possible frontend command result from run_command",
+      "consumer": "Canonical findings map to ENVIRONMENT; real validation blocks",
+      "assessment": "Existing"
+    },
+    {
+      "status": "ENVIRONMENT_BLOCKED",
+      "producer": "Shared finding contract recognizes it; other build verifiers emit it",
+      "consumer": "Frontend verifier does not itself normalize missing-tool OSError; real validator catches OSError as ENVIRONMENT",
+      "assessment": "Existing shared mechanism, not a guaranteed frontend producer result"
+    },
+    {
+      "status": "UNSUPPORTED_BUILD_SYSTEM",
+      "producer": "Recognized by shared findings/backend detection",
+      "consumer": "Frontend producer never emits it for unknown non-npm layouts",
+      "assessment": "Existing suitable unsupported-classification outcome"
+    }
+  ],
+  "immutabilityVerification": {
+    "status": "PASS",
+    "frameworkBaselineFiles": 651,
+    "r4Files": 22,
+    "customerSourceConfigResultFiles": 13,
+    "comparison": {
+      "framework": {
+        "changed": [],
+        "added": [
+          "BLACK_BOX_AGENTIC_V1_STATIC_FRONTEND_VERIFICATION_STATUS_CONTRACT_DIAGNOSIS_REPORT.md",
+          "static-frontend-verification-status-contract-diagnosis.json"
+        ]
+      },
+      "r4": {
+        "changed": [],
+        "added": []
+      },
+      "customer": {
+        "changed": [],
+        "added": []
+      }
+    },
+    "exclusions": [
+      ".git",
+      "node_modules",
+      "__pycache__",
+      "target",
+      "dist",
+      "build",
+      ".venv",
+      ".DS_Store",
+      "framework runs (R4 separately verified in full)"
+    ],
+    "sourceOrRuntimeCommandsRun": false
+  }
+}

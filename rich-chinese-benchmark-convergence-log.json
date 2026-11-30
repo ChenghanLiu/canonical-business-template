@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "objective": "AUTONOMY_FIRST_RICH_CHINESE_JAVA_SPRING_BOOT_AUTONOMOUS_CONVERGENCE",
+  "status": "BLOCKED",
+  "maximumGenericFixes": 4,
+  "frameworkFixCountDuringContinuation": 4,
+  "fixes": [
+    {
+      "id": 1,
+      "scope": "Stage 4 status regression contract",
+      "status": "PREVIOUSLY_COMPLETED",
+      "evidence": "requirement-workflow/blackbox/generation/tests/test_frontend_integration.py",
+      "description": "Missing adapter execution remains BLOCKED; executed customer assertions remain FAIL. Fixture expectations reconciled."
+    },
+    {
+      "id": 2,
+      "scope": "Playwright test/runtime provisioning",
+      "status": "PREVIOUSLY_COMPLETED",
+      "evidence": "frontend/package.json; requirement-workflow/blackbox/delivery/tests/test_demo_asset_delivery.py",
+      "description": "Declared browser dependency and fresh-restore browser/asset harness provisioning."
+    },
+    {
+      "id": 3,
+      "scope": "Structured resolver stdout materialization",
+      "status": "PREVIOUSLY_COMPLETED",
+      "evidence": "requirement-workflow/blackbox/generation/provider/boundary.py; requirement-workflow/blackbox/tests/test_requirement_resolution.py",
+      "description": "Validate single JSON stdout before materializing canonical resolution; fail closed on invalid or conflicting outputs."
+    },
+    {
+      "id": 4,
+      "scope": "Semantic machine identifier producer/validator contract",
+      "status": "PASS",
+      "evidence": "requirement-workflow/blackbox/semantic_compiler.py; requirement-workflow/blackbox/tests/test_semantic_identity.py",
+      "description": "Share strict ASCII key pattern between prompt and validator; preserve Chinese business prose. No change to acceptance predicates.",
+      "regression": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/rich-chinese-convergence-machine-key-fix-20260905T214700Z/recheck/verification-result.json"
+    }
+  ],
+  "iterations": [
+    {
+      "lineage": "java-spring-boot-stable-track-benchmark-b3-rich-demo-chinese-20260905T170000Z",
+      "outcome": "BLOCKED_CLOSED",
+      "owner": "FRAMEWORK",
+      "firstBlocker": "CANONICAL_RESOLUTION_ARTIFACT_NOT_MATERIALIZED",
+      "genericDefect": true,
+      "fix": 3,
+      "nextLineage": "java-spring-boot-stable-track-benchmark-b4-rich-demo-chinese-20260905T213804Z",
+      "preservation": "Existing historical artifacts remain unchanged."
+    },
+    {
+      "lineage": "java-spring-boot-stable-track-benchmark-b4-rich-demo-chinese-20260905T213804Z",
+      "outcome": "BLOCKED_CLOSED",
+      "owner": "FRAMEWORK",
+      "firstBlocker": "SEMANTIC_KEY_PRODUCER_VALIDATOR_CONTRACT_MISMATCH",
+      "genericDefect": true,
+      "fix": 4,
+      "closure": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b4-rich-demo-chinese-20260905T213804Z/lineage-closure.json",
+      "nextLineage": "java-spring-boot-stable-track-benchmark-b5-rich-demo-chinese-20260905T215231Z"
+    },
+    {
+      "lineage": "java-spring-boot-stable-track-benchmark-b5-rich-demo-chinese-20260905T215231Z",
+      "outcome": "BLOCKED_CLOSED",
+      "owner": "FRAMEWORK",
+      "firstBlocker": "SEMANTIC_ACTOR_PRODUCER_VALIDATOR_CONTRACT_MISMATCH",
+      "genericDefect": true,
+      "fix": null,
+      "regressionResult": "PRELINEAGE_FULL_GATE_PASS",
+      "nextLineage": null,
+      "closure": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-b5-rich-demo-chinese-20260905T215231Z/lineage-closure.json",
+      "reason": "Fifth generic correction exceeds the continuation's maximum of four."
+    }
+  ],
+  "regression": {
+    "status": "PASS",
+    "passed": 402,
+    "skipped": 1
+  },
+  "hardStop": "GENERIC_FIX_BUDGET_EXHAUSTED",
+  "nextGenericCorrectionWouldBeNumber": 5,
+  "architectureDiagnosis": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/rich-chinese-convergence-machine-key-fix-20260905T214700Z/b5-contract-diagnosis.json"
+}

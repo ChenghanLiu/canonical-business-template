@@ -1,0 +1,18 @@
+<!doctype html><html><meta charset="utf-8"><title>Controlled identity fixture</title><body><main id="app"></main><script>
+const app=document.getElementById('app');
+const token=()=>localStorage.getItem('fixture-token');
+async function send(path,method='GET',data){return fetch('/api'+path,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:data?JSON.stringify(data):undefined})}
+if(location.pathname==='/login'){
+ app.innerHTML='<input data-testid="login-username"><input data-testid="login-password" type="password"><button data-testid="login-submit">Sign in</button>';
+ document.querySelector('button').onclick=async()=>{const r=await send('/auth/login','POST',{username:document.querySelector('input').value,password:document.querySelector('input[type=password]').value});if(r.ok){localStorage.setItem('fixture-token',(await r.json()).data.token);location.href='/';}};
+}else{
+ send('/auth/me').then(async r=>{if(!r.ok){location.href='/login';return}const u=(await r.json()).data;
+  app.innerHTML='<section data-testid="account-details"></section><button data-testid="logout">Sign out</button><input data-testid="current-password" type="password"><input data-testid="new-password" type="password"><button data-testid="change-password">Change password</button>';
+  document.querySelector('section').textContent=u.email;
+  document.querySelector('[data-testid=logout]').onclick=()=>{localStorage.removeItem('fixture-token');location.href='/login'};
+  document.querySelector('[data-testid=change-password]').onclick=()=>send('/auth/password','PUT',{oldPassword:document.querySelector('[data-testid=current-password]').value,newPassword:document.querySelector('[data-testid=new-password]').value});
+  if(u.username==='admin'){const a=document.createElement('a');a.dataset.testid='nav-/users';a.href='/users';a.textContent='Users';app.append(a)}
+  if(location.pathname==='/users'){const users=(await (await send('/admin/users')).json()).data.content;const table=document.createElement('table');for(const u of users){const tr=table.insertRow();tr.insertCell().textContent=u.email}app.append(table)}
+ });
+}
+</script></body></html>

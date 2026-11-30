@@ -1,0 +1,708 @@
+{
+  "task": "RUN_SINGLE_SYSTEM_CANONICAL_RELIABILITY_E2E",
+  "runId": "expense-reimbursement-reliability-e2e-20260908T092037Z",
+  "measurementCompleted": true,
+  "e2eComplete": false,
+  "domain": "Expense reimbursement",
+  "language": "English",
+  "requirementsCount": 30,
+  "extractedSourceRecordCount": 37,
+  "contextRecordCount": 2,
+  "coreFlowRecordCount": 5,
+  "canonicalRunnerUsed": true,
+  "structuralPreflightPassed": true,
+  "frameworkOwnedArtifactManualCreation": 0,
+  "generationPassed": true,
+  "generationInvocationCount": 1,
+  "model": "gpt-6-astra",
+  "generationPassedScope": "Provider execution, canonical result identity and source materialization; engineering needed one repair.",
+  "runnableDemo": true,
+  "demoPresentable": "PARTIAL",
+  "usableDemoWithFindings": false,
+  "usableDemoQualification": "Runnable desktop walkthrough exists; full core-workflow usability is not established.",
+  "coreDemoWorkflowCount": 5,
+  "coreDemoWorkflowsPassed": 0,
+  "coreDemoWorkflows": [
+    {
+      "workflow": "Login and scoped browsing",
+      "executed": "PARTIAL_HOST_READINESS_SMOKE",
+      "finalStatus": "PARTIAL",
+      "problem": "Three roles logged in and populated lists/details rendered; complete dashboard/scoping/navigation acceptance did not execute.",
+      "repaired": false,
+      "presentable": "PARTIAL"
+    },
+    {
+      "workflow": "Employee draft to submission",
+      "executed": "NO_END_TO_END_ACCEPTANCE",
+      "finalStatus": "UNVERIFIED",
+      "problem": "New/edit forms rendered, but create/edit/submit actions were not exercised by the acceptance runner.",
+      "repaired": false,
+      "presentable": "UNVERIFIED"
+    },
+    {
+      "workflow": "Return and review",
+      "executed": "NO_END_TO_END_ACCEPTANCE",
+      "finalStatus": "UNVERIFIED",
+      "problem": "Review controls rendered; return/revise/resubmit/approve sequence was not executed.",
+      "repaired": false,
+      "presentable": "UNVERIFIED"
+    },
+    {
+      "workflow": "Forbidden operations",
+      "executed": "NO_END_TO_END_ACCEPTANCE",
+      "finalStatus": "UNVERIFIED",
+      "problem": "No Stage-3 or Stage-4 target-denial and state-preservation proof was executed.",
+      "repaired": false,
+      "presentable": "UNVERIFIED"
+    },
+    {
+      "workflow": "Reimbursement completion",
+      "executed": "NO_END_TO_END_ACCEPTANCE",
+      "finalStatus": "UNVERIFIED",
+      "problem": "Finance detail/payment controls rendered; payment and duplicate-payment protection were not executed by acceptance.",
+      "repaired": false,
+      "presentable": "UNVERIFIED"
+    }
+  ],
+  "stage2Passed": true,
+  "stage2FirstShotPassed": false,
+  "stage6Used": true,
+  "stage6Rounds": 1,
+  "customerFindingsBeforeRepair": 1,
+  "customerFindingsRecovered": 1,
+  "customerFindingsRemaining": 1,
+  "canonicalCustomerFindingsRemaining": 0,
+  "additionalObservedCustomerFindings": [
+    {
+      "owner": "CUSTOMER_DOCUMENTATION",
+      "status": "OPEN",
+      "finding": "README port discovery still names app:8080 after repair publishes frontend:80.",
+      "evidence": [
+        "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/expense-reimbursement-reliability-e2e-20260908T092037Z/customer/README.md",
+        "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/expense-reimbursement-reliability-e2e-20260908T092037Z/customer/docker-compose.yml"
+      ],
+      "scope": "Post-run read-only measurement observation, not a fabricated canonical finding or acceptance oracle."
+    }
+  ],
+  "nonCustomerFindingsConsumedRepairBudget": 0,
+  "repairOwnershipBasis": "The unchanged canonical ledger classified the incompatible generated Compose layout as CUSTOMER_CODE; the browser adapter blocker consumed no round.",
+  "apiRequired": 37,
+  "apiExecuted": 0,
+  "apiPassed": 0,
+  "apiFailed": 0,
+  "apiUnverified": 37,
+  "apiBlockedDependency": 37,
+  "apiFrameworkError": 0,
+  "browserRequired": 0,
+  "browserExecuted": 0,
+  "browserPassed": 0,
+  "browserFailed": 0,
+  "browserUnverified": 0,
+  "browserBlockedDependency": 0,
+  "browserFrameworkError": 0,
+  "stage3Reached": false,
+  "stage4Reached": false,
+  "visualReached": false,
+  "acceptanceMetricsAuthority": "External conservative reach accounting from frozen plan plus native artifact failures; no Stage-3/4 result files were created. UNVERIFIED and BLOCKED_DEPENDENCY are overlapping judgment/execution dimensions.",
+  "browserDenominatorQualification": "Zero is routing loss, not no browser business requirements and not a vacuous pass.",
+  "visualRequired": 0,
+  "visualAuthoredViews": 9,
+  "visualConfiguredViewports": 3,
+  "visualAuthoredViewViewportPairs": 27,
+  "visualExecuted": 0,
+  "visualPassed": 0,
+  "visualFailed": 0,
+  "visualUnverified": 27,
+  "visualMetricsQualification": "27 authored view/viewport evaluations not reached; no dedicated Stage-5 judgment. Frozen VISUAL obligation count is zero due to fallback.",
+  "hostReadinessChecks": [
+    {
+      "obligationId": "login-desktop",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "employeeList-desktop",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "managerList-desktop",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "financeList-desktop",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "newClaim-desktop",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "editDraft-desktop",
+      "status": "BLOCKED",
+      "failureOwner": "BROWSER_ADAPTER"
+    },
+    {
+      "obligationId": "editReturned-desktop",
+      "status": "BLOCKED",
+      "failureOwner": "BROWSER_ADAPTER"
+    },
+    {
+      "obligationId": "employeeDetail-desktop",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "reviewDetail-desktop",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "paymentDetail-desktop",
+      "status": "PASS",
+      "failureOwner": ""
+    }
+  ],
+  "hostReadinessPassed": 8,
+  "hostReadinessBlocked": 2,
+  "hostReadinessScreenshots": 136,
+  "hostReadinessActualViewports": [
+    "desktop"
+  ],
+  "hostReadinessIsNotStage4": true,
+  "semanticCompilationDegraded": true,
+  "semanticDegradationReason": "Provider omitted required observations in REQ-001; assumption notes cannot replace acceptance.",
+  "rejectedCandidateCount": 80,
+  "rejectedCandidateBrowserCount": 40,
+  "rejectedCandidateVisualCount": 2,
+  "frozenObligationCount": 37,
+  "frozenAuthorizationEvidenceCount": 0,
+  "frozenNegativeObligationCount": 0,
+  "assignedStableHooks": 0,
+  "modelInferredPrimarySelectorsForHookCoveredObligations": 0,
+  "deliveryProduced": true,
+  "deliveryVerified": false,
+  "freshRestoreExecuted": true,
+  "freshRestorePassed": true,
+  "freshRestoreScope": "Real fresh extraction, Maven build and 9 backend tests, frontend build, owned Compose startup, both HTTP probes, local/served asset hash verification and owned cleanup.",
+  "restoredFrontendTests": "NOT_RUN",
+  "restoredDedicatedDemoSmoke": "NOT_RUN",
+  "restoredDemoSmokeQualification": "Unaccepted packaging supplies an empty acceptance context to the existing restore verifier; no restored login/workflow smoke receipt exists.",
+  "frameworkCausedIndependentBranchesNotReached": 3,
+  "suppressedBranches": [
+    {
+      "stage": "STAGE_3",
+      "cause": "Shared host-freeze failure withheld API manifest and revalidation context."
+    },
+    {
+      "stage": "STAGE_4",
+      "cause": "Stage-1 fallback removed browser routing; shared host-freeze failure additionally blocked acceptance entry."
+    },
+    {
+      "stage": "STAGE_5",
+      "cause": "Shared host-freeze failure withheld visual manifest despite authored visual views and working served runtime."
+    }
+  ],
+  "frameworkFatalBlocker": false,
+  "frameworkFatalBlockerScope": "No pipeline-fatal stop: source, packaging and restore completed. Acceptance branch blockers are present.",
+  "acceptanceBlockingFrameworkDefect": true,
+  "firstFrameworkFinding": "STAGE1_FALLBACK_ERASES_EVIDENCE_MODALITIES",
+  "firstBlockingProducer": "HostBindingFreezer",
+  "firstBlockingOwner": "BROWSER_ADAPTER",
+  "primaryRemainingBottleneck": "CANONICAL_HOST_FREEZE_GLOBAL_ACCEPTANCE_SUPPRESSION",
+  "qualityResult": "FAIL_FRAMEWORK",
+  "canonicalQualityResult": "COMPLETED_WITH_FINDINGS",
+  "frameworkChanged": false,
+  "frameworkFunctionalChanges": 0,
+  "domainSpecificFrameworkChanges": 0,
+  "acceptanceTruthChanged": false,
+  "manualCustomerEdits": 0,
+  "wholeAppRegenerations": 0,
+  "syntheticPassUsed": false,
+  "aiGeneratedImages": 0,
+  "imageAcquisition": {
+    "acquiredCount": 0,
+    "acquisition": [],
+    "acquisitionPlanHash": null,
+    "assets": [
+      {
+        "byteLength": 91174,
+        "contentHash": "e1520f662f940df9cfdf31f38604efd821c50f3d847316875fc8c3819838c90f",
+        "height": 720,
+        "licenseId": "CC-BY-SA-3.0",
+        "licenseNote": "Airplane wing sky and clouds by Tobias1984, own work, 30 August 2016. Source and license inspected at https://commons.wikimedia.org/wiki/File:Airplane_wing_sky_and_clouds.jpg . Unmodified thumbnail; CSS display crop only. Attribution appears on login. Required acquisition pending: network DNS unavailable in generation sandbox. No fabricated receipt or image hash.",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "localPath": "frontend/demo-assets/travel.jpg",
+        "mimeType": "image/jpeg",
+        "origin": "WEB",
+        "publicPath": "/demo-assets/travel.jpg",
+        "required": true,
+        "retrievedAt": "2026-09-08T09:41:57Z",
+        "sourceProvider": "Wikimedia Commons",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Airplane_wing_sky_and_clouds.jpg/960px-Airplane_wing_sky_and_clouds.jpg",
+        "width": 960
+      }
+    ],
+    "downloadCount": 0,
+    "executionSafe": true,
+    "status": "PASS",
+    "totalBytes": 91174
+  },
+  "frameworkHashBefore": "006e361c36551c5d6fc5ce05d66b215fc04187dc97b4a92469940c369d03ce90",
+  "frameworkHashAfter": "006e361c36551c5d6fc5ce05d66b215fc04187dc97b4a92469940c369d03ce90",
+  "preservedExistingFiles": 12522,
+  "changedExistingFiles": [],
+  "changedExternalInputs": [],
+  "finalCustomerSourceHash": "4b7fa67c62a6c689587484949d064129a98480f0135b3f29d03a227f44dad330",
+  "packagedSourceHash": "b029afe812597d51014d2cc365b480005a3e6b18fda6f2d31d32cc05d210decc",
+  "restoredSourceHash": "b029afe812597d51014d2cc365b480005a3e6b18fda6f2d31d32cc05d210decc",
+  "acceptedSourceHash": null,
+  "finalSourceMatchesDeliveryAndRestore": true,
+  "finalDockerInventoryMatchesBefore": true,
+  "ownedRuntimeCleanup": "PASS",
+  "finalDockerInventory": {
+    "containers": {
+      "exitCode": 0,
+      "stdout": "{\"Command\":\"\\\"/docker-entrypoint.sh nginx -g 'daemon off;'\\\"\",\"CreatedAt\":\"2026-09-05 13:26:05 -0400 EDT\",\"ID\":\"fc7747882b003cf8e1d72337d5e2e918f6187018cdeb49c4921c8a8f2d255c7f\",\"Image\":\"library-desk-my-run-frontend\",\"Labels\":\"com.docker.compose.config-hash=da8b8073968b2259224dc96d320b2bf11e2c45c033175aa01b770a538da6a28e,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_started:false,com.docker.compose.image=sha256:d1a6782f09790ff51c7b1477770e5db20795d69a6a68bb6a39f4e0539069533d,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/customer/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/customer,com.docker.compose.project=library-desk-my-run,com.docker.compose.service=frontend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=127.0.0.1:,maintainer=NGINX Docker Maintainers \\u003cdocker-maint@nginx.com\\u003e\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"library-desk-my-run-frontend-1\",\"Networks\":\"library-desk-my-run_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"127.0.0.1:55042-\\u003e80/tcp\",\"RunningFor\":\"2 days ago\",\"Size\":\"81.9kB (virtual 54.3MB)\",\"State\":\"exited\",\"Status\":\"Exited (255) 4 hours ago\"}\n{\"Command\":\"\\\"java -jar app.jar\\\"\",\"CreatedAt\":\"2026-09-05 13:26:05 -0400 EDT\",\"ID\":\"186b1af7102df76b7fe9c02a396c75b7719caa02812b1c2f45a114b03921c530\",\"Image\":\"library-desk-my-run-backend\",\"Labels\":\"com.docker.compose.config-hash=f1268feca5df6b1b7588c3a1f658eff3e30849423c114e2f33d7d5a4c07960be,com.docker.compose.container-number=1,com.docker.compose.depends_on=database:service_healthy:false,com.docker.compose.image=sha256:3d3fd1516cab3f83310f7f07e40703ee47eeca43a78e1344bba78ea0ab8856eb,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/customer/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/customer,com.docker.compose.project=library-desk-my-run,com.docker.compose.service=backend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=127.0.0.1:,org.opencontainers.image.created=2026-08-17T09:04:34.463771+00:00,org.opencontainers.image.description=The Ubuntu container image maintained by Canonical\\n\\nUbuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.\\nIt is the world's most popular operating system across public clouds and OpenStack clouds.\\nIt is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.\\nFast, secure and simple, Ubuntu powers millions of PCs worldwide.\\n,org.opencontainers.image.title=ubuntu,org.opencontainers.image.version=26.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"library-desk-my-run-backend-1\",\"Networks\":\"library-desk-my-run_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"127.0.0.1:55041-\\u003e8080/tcp\",\"RunningFor\":\"2 days ago\",\"Size\":\"32.8kB (virtual 408MB)\",\"State\":\"exited\",\"Status\":\"Exited (255) 4 hours ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh postgres\\\"\",\"CreatedAt\":\"2026-09-05 13:26:05 -0400 EDT\",\"ID\":\"95ab4829914d48e0f5d28c7a60880c457fc4656cc6c4dcd1954cbf6c90470436\",\"Image\":\"postgres:16-alpine\",\"Labels\":\"com.docker.compose.config-hash=79448f4ce8d1007e0552156d55f42e8968a8330973a82c5858bdb3dc42560738,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/customer/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/customer,com.docker.compose.project=library-desk-my-run,com.docker.compose.service=database,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2\",\"LocalVolumes\":\"1\",\"Mounts\":\"library-desk-my-run_library-data\",\"Names\":\"library-desk-my-run-database-1\",\"Networks\":\"library-desk-my-run_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"5432/tcp\",\"RunningFor\":\"2 days ago\",\"Size\":\"20.5kB (virtual 297MB)\",\"State\":\"exited\",\"Status\":\"Exited (255) 4 hours ago\"}\n{\"Command\":\"\\\"/docker-entrypoint.sh nginx -g 'daemon off;'\\\"\",\"CreatedAt\":\"2026-05-02 06:27:49 -0400 EDT\",\"ID\":\"a7e118c901c391e5d7a2d8ea61679d6634aef971e637e275a078b3e33088e377\",\"Image\":\"docker.1ms.run/nginx:stable-alpine\",\"Labels\":\"com.docker.compose.config-hash=de663e09866ce39c419008301fe95908949baab5382bed0de62f1f979a1debd7,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_started:false,com.docker.compose.image=sha256:0272e4604ed93c1792f03695a033a6e8546840f86e0de20a884bb17d2c924883,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/wine-shop-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/wine-shop-system,com.docker.compose.project=wine-shop-system,com.docker.compose.service=frontend,com.docker.compose.version=2.39.2,desktop.docker.io/binds/0/Source=/Users/liuchenghan/Desktop/wine-shop-system/frontend/dist,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/usr/share/nginx/html,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/wine-shop-system/nginx.conf,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/etc/nginx/conf.d/default.conf,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=:5173,maintainer=NGINX Docker Maintainers \\u003cdocker-maint@nginx.com\\u003e\",\"LocalVolumes\":\"0\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/wine-shop-system/nginx.conf,/host_mnt/Users/liuchenghan/Desktop/wine-shop-system/frontend/dist\",\"Names\":\"wine_shop_frontend\",\"Networks\":\"wine-shop-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"4 months ago\",\"Size\":\"49.2kB (virtual 66MB)\",\"State\":\"exited\",\"Status\":\"Exited (127) 3 months ago\"}\n{\"Command\":\"\\\"/__cacert_entrypoint.sh java -jar app.jar\\\"\",\"CreatedAt\":\"2026-05-02 06:27:49 -0400 EDT\",\"ID\":\"1d121159a9fba2d2451cd402b8e366fe6db2bd45a4cd78e0a3f44fd5250f325e\",\"Image\":\"docker.1ms.run/eclipse-temurin:17-jre\",\"Labels\":\"com.docker.compose.config-hash=39a00d42b6b9b4e552c84369f599a337e86b5c0b6246468adf55748d65c05e2a,com.docker.compose.container-number=1,com.docker.compose.depends_on=mysql:service_started:false,com.docker.compose.image=sha256:07c1f0f0c3f3c714cea7a9250a8418ec329baa2cea1f77dcda2a7332ff937633,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/wine-shop-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/wine-shop-system,com.docker.compose.project=wine-shop-system,com.docker.compose.service=backend,com.docker.compose.version=2.39.2,desktop.docker.io/binds/0/Source=/Users/liuchenghan/Desktop/wine-shop-system/target/wine-shop-system-0.0.1-SNAPSHOT.jar,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/app/app.jar,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=:8080,org.opencontainers.image.version=24.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/wine-shop-system/target/wine-shop-system-0.0.1-SNAPSHOT.jar\",\"Names\":\"wine_shop_backend\",\"Networks\":\"wine-shop-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"4 months ago\",\"Size\":\"127kB (virtual 305MB)\",\"State\":\"exited\",\"Status\":\"Exited (127) 6 days ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci\\\"\",\"CreatedAt\":\"2026-05-02 06:27:49 -0400 EDT\",\"ID\":\"943bd6a9e2de5fb5ad556b913e6f8057424225eda249e6fc4cd8d0ed7981c90d\",\"Image\":\"docker.1ms.run/mysql:8.0\",\"Labels\":\"com.docker.compose.config-hash=730b07d5daf6e17c8f26c7ab7eb72d4c9c00c4e7097e0630901f5fdb7460e107,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:a3dff78d876222746a0bacc36dd7e4bf9e673c85fb7ee0d12ed25bd32c43c19b,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/wine-shop-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/wine-shop-system,com.docker.compose.project=wine-shop-system,com.docker.compose.service=mysql,com.docker.compose.version=2.39.2,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/wine-shop-system/schema.sql,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/docker-entrypoint-initdb.d/01-schema.sql,desktop.docker.io/binds/2/Source=/Users/liuchenghan/Desktop/wine-shop-system/data_init.sql,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/2/Target=/docker-entrypoint-initdb.d/02-data-init.sql,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3306\",\"LocalVolumes\":\"1\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/wine-shop-system/schema.sql,/host_mnt/Users/liuchenghan/Desktop/wine-shop-system/data_init.sql,wine-shop-system_wine_shop_mysql_data\",\"Names\":\"wine_shop_mysql\",\"Networks\":\"wine-shop-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"4 months ago\",\"Size\":\"28.7kB (virtual 833MB)\",\"State\":\"exited\",\"Status\":\"Exited (127) 6 days ago\"}\n{\"Command\":\"\\\"/docker-entrypoint.sh nginx -g 'daemon off;'\\\"\",\"CreatedAt\":\"2026-04-28 10:13:39 -0400 EDT\",\"ID\":\"8a7b35715f40755493bb08f2ec92536f260101cf18ca6415af134c789735ac15\",\"Image\":\"librarymanagementsystem-frontend\",\"Labels\":\"com.docker.compose.config-hash=c555dcbda41f5eebb34c24941ea0adc884d45dc29487dc534fb9246bfcaf684d,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_started:false,com.docker.compose.image=sha256:14e9e4dde132260d82ded34bf40c13e9f59bda745918f0a82cf0bd6fc1bcc175,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/LibraryManagementSystem/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/LibraryManagementSystem,com.docker.compose.project=librarymanagementsystem,com.docker.compose.service=frontend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=:8083,maintainer=NGINX Docker Maintainers \\u003cdocker-maint@nginx.com\\u003e\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"library-frontend\",\"Networks\":\"librarymanagementsystem_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"4 months ago\",\"Size\":\"77.8kB (virtual 69.6MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 4 months ago\"}\n{\"Command\":\"\\\"java -jar /app/app.jar\\\"\",\"CreatedAt\":\"2026-04-28 10:13:39 -0400 EDT\",\"ID\":\"c2943314296ac5219a4e27e296f0f278a06c7c7a62e4487efac236756f17b7cf\",\"Image\":\"librarymanagementsystem-backend\",\"Labels\":\"com.docker.compose.config-hash=b4c11c9ee86daa05e2db2871817317811ea4142773742694765a82d66223f61e,com.docker.compose.container-number=1,com.docker.compose.depends_on=mysql:service_healthy:false,com.docker.compose.image=sha256:0e7574566ac64400b9b0d7d93b1e889ae5e8a1cfff092709bf1225355148e28d,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/LibraryManagementSystem/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/LibraryManagementSystem,com.docker.compose.project=librarymanagementsystem,com.docker.compose.service=backend,com.docker.compose.version=2.39.2,desktop.docker.io/binds/0/Source=/Users/liuchenghan/Desktop/LibraryManagementSystem/upload,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/app/upload,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=:8080,org.opencontainers.image.version=22.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/LibraryManagementSystem/upload\",\"Names\":\"library-backend\",\"Networks\":\"librarymanagementsystem_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"4 months ago\",\"Size\":\"36.9kB (virtual 294MB)\",\"State\":\"exited\",\"Status\":\"Exited (143) 4 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --default-time-zone=+08:00 '--init-connect=SET\\\\\\\\ NAMES\\\\\\\\ utf8mb4'\\\"\",\"CreatedAt\":\"2026-04-28 10:13:39 -0400 EDT\",\"ID\":\"315bbe7ef72333eb706450a0f3524d562f61d5ff1e534b62fd78349b209955cd\",\"Image\":\"docker.1ms.run/mysql:8.0\",\"Labels\":\"com.docker.compose.config-hash=5841fbc13b585febbf36f582f6174b9486e258cca7e98ae41086d6123de82bde,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:a3dff78d876222746a0bacc36dd7e4bf9e673c85fb7ee0d12ed25bd32c43c19b,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/LibraryManagementSystem/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/LibraryManagementSystem,com.docker.compose.project=librarymanagementsystem,com.docker.compose.service=mysql,com.docker.compose.version=2.39.2,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/LibraryManagementSystem/docker/mysql-init,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/docker-entrypoint-initdb.d,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3311\",\"LocalVolumes\":\"1\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/LibraryManagementSystem/docker/mysql-init,librarymanagementsystem_mysql_data\",\"Names\":\"library-mysql\",\"Networks\":\"librarymanagementsystem_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"4 months ago\",\"Size\":\"20.5kB (virtual 833MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 4 months ago\"}\n{\"Command\":\"\\\"/docker-entrypoint.sh nginx -g 'daemon off;'\\\"\",\"CreatedAt\":\"2026-04-16 12:27:59 -0400 EDT\",\"ID\":\"2d9018bace97d264b62a4dca2cc1ee417c79993a947c75e2f3e1e89db45c2612\",\"Image\":\"nginx:stable-alpine\",\"Labels\":\"com.docker.compose.config-hash=294899d3b91210ccc89929dc77ac47f1e72ef99799a8f7d704b8c1ee37fdacbe,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_started:false,com.docker.compose.image=sha256:f60d139a69209d4340f6621fc6a50c9843702214231522a3390432f8db0ed870,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/food-retail-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/food-retail-system,com.docker.compose.project=food-retail-system,com.docker.compose.service=frontend,com.docker.compose.version=2.39.2,desktop.docker.io/binds/0/Source=/Users/liuchenghan/Desktop/food-retail-system/frontend/dist,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/usr/share/nginx/html,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=:5173,maintainer=NGINX Docker Maintainers \\u003cdocker-maint@nginx.com\\u003e\",\"LocalVolumes\":\"0\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/food-retail-system/frontend/dist\",\"Names\":\"food_retail_frontend\",\"Networks\":\"food-retail-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"4 months ago\",\"Size\":\"77.8kB (virtual 66MB)\",\"State\":\"exited\",\"Status\":\"Exited (128) 5 days ago\"}\n{\"Command\":\"\\\"/__cacert_entrypoint.sh java -jar app.jar\\\"\",\"CreatedAt\":\"2026-04-16 12:27:59 -0400 EDT\",\"ID\":\"feab6599fa5268eb7ca3f75440a06580d29ef8225f730e3b69b0a9a51e35e806\",\"Image\":\"eclipse-temurin:17-jre\",\"Labels\":\"com.docker.compose.config-hash=43f070854413ff66d7fec09d74e28e3602690d13a61086568fab4b37f3875657,com.docker.compose.container-number=1,com.docker.compose.depends_on=redis:service_started:false,mysql:service_started:false,com.docker.compose.image=sha256:723decd39195f598966f1c673f8d5d9f0f9681ab0d8ded21926471095cd01159,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/food-retail-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/food-retail-system,com.docker.compose.project=food-retail-system,com.docker.compose.service=backend,com.docker.compose.version=2.39.2,desktop.docker.io/binds/0/Source=/Users/liuchenghan/Desktop/food-retail-system/target/wine-shop-system-0.0.1-SNAPSHOT.jar,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/app/app.jar,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/food-retail-system/uploads,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/app/uploads,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=:8080,org.opencontainers.image.version=24.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/food-retail-system/uploads,/host_mnt/Users/liuchenghan/Desktop/food-retail-system/target/wine-shop-system-0.0.1-SNAPSHOT.jar\",\"Names\":\"food_retail_backend\",\"Networks\":\"food-retail-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"4 months ago\",\"Size\":\"168kB (virtual 305MB)\",\"State\":\"exited\",\"Status\":\"Exited (127) 4 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh redis-server\\\"\",\"CreatedAt\":\"2026-04-16 12:27:58 -0400 EDT\",\"ID\":\"97e6c7771f38f99ecc99d815fe52542a17d2d73b767d4a763b562090189e439c\",\"Image\":\"redis:7-alpine\",\"Labels\":\"com.docker.compose.config-hash=123a6411effdeab2c146a393c8763c8918cadfa824238cae4067a1bf6aaaec3a,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:8b81dd37ff027bec4e516d41acfbe9fe2460070dc6d4a4570a2ac5b9d59df065,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/food-retail-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/food-retail-system,com.docker.compose.project=food-retail-system,com.docker.compose.service=redis,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/6379/tcp=:6379\",\"LocalVolumes\":\"1\",\"Mounts\":\"f84ddafc1ea46beb878c9a8a9784794c6dbf7e0b834ef48dd06010289915e606\",\"Names\":\"food_retail_redis\",\"Networks\":\"food-retail-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"0.0.0.0:6379-\\u003e6379/tcp, [::]:6379-\\u003e6379/tcp\",\"RunningFor\":\"4 months ago\",\"Size\":\"4.1kB (virtual 43.8MB)\",\"State\":\"running\",\"Status\":\"Up 4 hours\"}\n{\"Command\":\"\\\"docker-entrypoint.sh --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci\\\"\",\"CreatedAt\":\"2026-04-16 12:27:58 -0400 EDT\",\"ID\":\"a9d0d78f04848fc3d0362428890245c214fc6f59d77594b20da6436a33d563db\",\"Image\":\"mysql:8.0\",\"Labels\":\"com.docker.compose.config-hash=d17bf2efa74dcea62e95a66d3a674d5e71ddbe5356d37e2414a729a5051ff884,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:64756cc92f707eb504496d774353990bcb0f6999ddf598b6ad188f2da66bd000,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/food-retail-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/food-retail-system,com.docker.compose.project=food-retail-system,com.docker.compose.service=mysql,com.docker.compose.version=2.39.2,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/food-retail-system/schema.sql,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/docker-entrypoint-initdb.d/01-schema.sql,desktop.docker.io/binds/2/Source=/Users/liuchenghan/Desktop/food-retail-system/data_init.sql,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/2/Target=/docker-entrypoint-initdb.d/02-data-init.sql,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3306\",\"LocalVolumes\":\"1\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/food-retail-system/schema.sql,/host_mnt/Users/liuchenghan/Desktop/food-retail-system/data_init.sql,food-retail-system_food_retail_mysql_data\",\"Names\":\"food_retail_mysql\",\"Networks\":\"food-retail-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"4 months ago\",\"Size\":\"28.7kB (virtual 833MB)\",\"State\":\"exited\",\"Status\":\"Exited (127) 4 months ago\"}\n{\"Command\":\"\\\"java -jar /app/app.jar\\\"\",\"CreatedAt\":\"2026-04-09 16:02:48 -0400 EDT\",\"ID\":\"791bb1a84e6d22b87fc3efd489f3dd3f6aef459d9058f21b61dce0a8496a9350\",\"Image\":\"springboot1z964a7c-app\",\"Labels\":\"com.docker.compose.config-hash=434621f03ba0340e0806c1e6889d684cde0b5cd6b9f7fb39c219a3bb90382e88,com.docker.compose.container-number=1,com.docker.compose.depends_on=mysql:service_healthy:false,com.docker.compose.image=sha256:e4b94d34c0bb8980f17c7143509d62c1c4c0bb72708318092ddbd67faf39c11c,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/springboot1z964a7c/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/springboot1z964a7c,com.docker.compose.project=springboot1z964a7c,com.docker.compose.service=app,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=:8080,org.opencontainers.image.version=24.04\",\"LocalVolumes\":\"1\",\"Mounts\":\"springboot1z964a7c_app_static\",\"Names\":\"springboot1z964a7c-app\",\"Networks\":\"springboot1z964a7c_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"77.8kB (virtual 472MB)\",\"State\":\"exited\",\"Status\":\"Exited (143) 4 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --default-time-zone=+08:00 --lower_case_table_names=1 --max_allowed_packet=256M --explicit_defaults_for_timestamp=1 --sql-mode=NO_ENGINE_SUBSTITUTION --default-authentication-plugin=mysql_native_password\\\"\",\"CreatedAt\":\"2026-04-09 16:02:48 -0400 EDT\",\"ID\":\"684bb3305f99d408ec76bbe5fc4be1b5a113a692428fcb0514bebc72f288eb2d\",\"Image\":\"mysql:8.0.36\",\"Labels\":\"com.docker.compose.config-hash=7de8419bf92e9c7b91499c100770ebe3422232d94ab02afc1ea902718a914d60,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:a532724022429812ec797c285c1b540a644c15e248579c6bfdf12a8fbaab4964,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/springboot1z964a7c/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/springboot1z964a7c,com.docker.compose.project=springboot1z964a7c,com.docker.compose.service=mysql,com.docker.compose.version=2.39.2,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/springboot1z964a7c/docker/mysql-init/01-init.sql,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/docker-entrypoint-initdb.d/01-init.sql,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3306\",\"LocalVolumes\":\"1\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/springboot1z964a7c/docker/mysql-init/01-init.sql,springboot1z964a7c_mysql_data\",\"Names\":\"springboot1z964a7c-mysql\",\"Networks\":\"springboot1z964a7c_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"24.6kB (virtual 669MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 4 months ago\"}\n{\"Command\":\"\\\"/docker-entrypoint.sh nginx -g 'daemon off;'\\\"\",\"CreatedAt\":\"2026-03-31 04:07:10 -0400 EDT\",\"ID\":\"e8b63a924b53c1a05a7799bb815dc1d8dd5ef3fd02c93de977db7c314f15a64e\",\"Image\":\"docker-frontend\",\"Labels\":\"com.docker.compose.config-hash=d531dd96e90f4744ae66b8d8f937c7a996d66b77cbf701fb04a6b74267945bb6,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_started:false,com.docker.compose.image=sha256:f44241c8d1f86a545fb54ac16539a0940e628c334bab765bf0057b376c40c89e,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/graduate-employment-management-system/docker/compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/graduate-employment-management-system/docker,com.docker.compose.project=docker,com.docker.compose.replace=employment-system-frontend,com.docker.compose.service=frontend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=:80,maintainer=NGINX Docker Maintainers \\u003cdocker-maint@nginx.com\\u003e\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"employment-system-frontend\",\"Networks\":\"docker_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"77.8kB (virtual 55.7MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 5 months ago\"}\n{\"Command\":\"\\\"java -jar /app/app.jar\\\"\",\"CreatedAt\":\"2026-03-31 04:07:10 -0400 EDT\",\"ID\":\"067221ed93395bea5257b333b7db1f38d49331261c7f5190d289f6fe1964bf18\",\"Image\":\"docker-backend\",\"Labels\":\"com.docker.compose.config-hash=9f3f6ccdffbf025b836db3a1815cba4a19a73f5c46d850258b6a84511337af94,com.docker.compose.container-number=1,com.docker.compose.depends_on=mysql:service_healthy:false,com.docker.compose.image=sha256:9ffd94b9f15583149635f88b96c349be56391791550f4dd52eb65571c5796cfc,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/graduate-employment-management-system/docker/compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/graduate-employment-management-system/docker,com.docker.compose.project=docker,com.docker.compose.replace=employment-system-backend,com.docker.compose.service=backend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=:8080,org.opencontainers.image.ref.name=ubuntu,org.opencontainers.image.version=24.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"employment-system-backend\",\"Networks\":\"docker_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"36.9kB (virtual 344MB)\",\"State\":\"exited\",\"Status\":\"Exited (143) 5 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --skip-character-set-client-handshake '--init-connect=SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci'\\\"\",\"CreatedAt\":\"2026-03-31 04:04:34 -0400 EDT\",\"ID\":\"f0e7df1913259c46742a6907e46a8bc6213e50a7cdf8c64b0ae579bcd43d5f9a\",\"Image\":\"mysql:8.0.39\",\"Labels\":\"com.docker.compose.config-hash=43ad78ef331eb2150a0a0f090ffe2745ae5a090d7eafa4c4b149f68be7444d5d,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:ccb8f749bb5e59f9f8f03bf7282c7ef27a93a1814a24f0a8a926fb4e19b7fb97,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/graduate-employment-management-system/docker/compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/graduate-employment-management-system/docker,com.docker.compose.project=docker,com.docker.compose.replace=employment-system-mysql,com.docker.compose.service=mysql,com.docker.compose.version=2.39.2,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/graduate-employment-management-system/docker/mysql-init,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/docker-entrypoint-initdb.d,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3306\",\"LocalVolumes\":\"1\",\"Mounts\":\"docker_mysql_data,/host_mnt/Users/liuchenghan/Desktop/graduate-employment-management-system/docker/mysql-init\",\"Names\":\"employment-system-mysql\",\"Networks\":\"docker_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"20.5kB (virtual 636MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 5 months ago\"}\n{\"Command\":\"\\\"/docker-entrypoint.sh nginx -g 'daemon off;'\\\"\",\"CreatedAt\":\"2026-03-28 06:53:38 -0400 EDT\",\"ID\":\"0254f317d036284cf65f9acb9663a735a46f342b48233a714a499af8cade3c48\",\"Image\":\"kaoyan-assistant-system-frontend\",\"Labels\":\"com.docker.compose.config-hash=efdabca9598f96006a31025f000e71af9b856fd88c3f6e8e6586345b418559d7,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_healthy:false,com.docker.compose.image=sha256:0a3fdee3eb0d08cf4e72bb2478b2cce4f259afbbdcb58817a4bfde78567d5c62,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/kaoyan-assistant-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/kaoyan-assistant-system,com.docker.compose.project=kaoyan-assistant-system,com.docker.compose.service=frontend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=:8081,maintainer=NGINX Docker Maintainers \\u003cdocker-maint@nginx.com\\u003e\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"kaoyan-assistant-frontend\",\"Networks\":\"kaoyan-assistant-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"77.8kB (virtual 55.7MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 5 months ago\"}\n{\"Command\":\"\\\"java -jar /app/app.jar\\\"\",\"CreatedAt\":\"2026-03-28 06:53:38 -0400 EDT\",\"ID\":\"d7e2cfef3c3094321b57aca3b6895f1c003b4f20fe8323a7ccf603aacdb79e5d\",\"Image\":\"sha256:40dc985b4e2ceda527b2c2792e4086cbc554313e282e1cd4872c042def07f61b\",\"Labels\":\"com.docker.compose.config-hash=cf4866dd8555380a417a06e855ef66c6baaeef8a89ec0dab6cf888fc8efaef3c,com.docker.compose.container-number=1,com.docker.compose.depends_on=mysql:service_healthy:false,com.docker.compose.image=sha256:40dc985b4e2ceda527b2c2792e4086cbc554313e282e1cd4872c042def07f61b,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/kaoyan-assistant-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/kaoyan-assistant-system,com.docker.compose.project=kaoyan-assistant-system,com.docker.compose.service=backend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=:18080,org.opencontainers.image.ref.name=ubuntu,org.opencontainers.image.version=22.04\",\"LocalVolumes\":\"1\",\"Mounts\":\"kaoyan-assistant-system_kaoyan_uploads\",\"Names\":\"kaoyan-assistant-backend\",\"Networks\":\"kaoyan-assistant-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"61.4kB (virtual 329MB)\",\"State\":\"exited\",\"Status\":\"Exited (143) 5 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-time-zone=+08:00\\\"\",\"CreatedAt\":\"2026-03-28 06:53:38 -0400 EDT\",\"ID\":\"a0ef56e4ff2860017e10f5618a669182230564b1269b6ac19dbf19e654102301\",\"Image\":\"mysql:8.0.39\",\"Labels\":\"com.docker.compose.config-hash=81b173279a46d7ecbbd3c4e5dcc1c6a95405b8566614d6f6fac3c5329da31ce7,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:ccb8f749bb5e59f9f8f03bf7282c7ef27a93a1814a24f0a8a926fb4e19b7fb97,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/kaoyan-assistant-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/kaoyan-assistant-system,com.docker.compose.project=kaoyan-assistant-system,com.docker.compose.service=mysql,com.docker.compose.version=2.39.2,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/kaoyan-assistant-system/docker/mysql/init,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/docker-entrypoint-initdb.d,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3307\",\"LocalVolumes\":\"1\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/kaoyan-assistant-system/docker/mysql/init,kaoyan-assistant-system_kaoyan_mysql_data\",\"Names\":\"kaoyan-assistant-mysql\",\"Networks\":\"kaoyan-assistant-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"20.5kB (virtual 636MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 5 months ago\"}\n{\"Command\":\"\\\"/bin/sh -c 'java --add-opens java.rmi/javax.rmi.ssl=ALL-UNNAMED  $JAVA_OPTS -jar kafka-ui-api.jar'\\\"\",\"CreatedAt\":\"2026-03-21 14:45:49 -0400 EDT\",\"ID\":\"7025b3d910faddf8ce6c970460c3581ab6a3a44f78dfa22354754caeb12d793e\",\"Image\":\"provectuslabs/kafka-ui:latest\",\"Labels\":\"com.docker.compose.config-hash=c5456a37713e4559f2bbc58e30596fe8bc9984a95b9f38c3788ca517e6aacbf1,com.docker.compose.container-number=1,com.docker.compose.depends_on=kafka:service_started:false,com.docker.compose.image=sha256:8f2ff02d64b0a7a2b71b6b3b3148b85f66d00ec20ad40c30bdcd415d46d31818,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/foodapp/services/promotion_service/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/foodapp/services/promotion_service,com.docker.compose.project=promotion_service,com.docker.compose.service=kafka-ui,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=:8090\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"promotion_service-kafka-ui-1\",\"Networks\":\"promotion_service_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"12.3kB (virtual 266MB)\",\"State\":\"exited\",\"Status\":\"Exited (143) 5 months ago\"}\n{\"Command\":\"\\\"/etc/confluent/docker/run\\\"\",\"CreatedAt\":\"2026-03-21 14:45:49 -0400 EDT\",\"ID\":\"6ff182d27d295d64629d71be274cc1618ac9f1771b343ad364a911175074cf49\",\"Image\":\"confluentinc/cp-kafka:7.5.0\",\"Labels\":\"architecture=aarch64,build-date=2023-08-02T16:00:59,com.docker.compose.config-hash=0a937925a599af5dc86162e7f13baeb08ff7e6b1ccb04e7832b5b9b1f306efbb,com.docker.compose.container-number=1,com.docker.compose.depends_on=zookeeper:service_started:false,com.docker.compose.image=sha256:fbbb6fa11b258a88b83f54d4f0bddfcffbf2279f99d66a843486e3da7bdfbf41,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/foodapp/services/promotion_service/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/foodapp/services/promotion_service,com.docker.compose.project=promotion_service,com.docker.compose.service=kafka,com.docker.compose.version=2.39.2,com.redhat.component=ubi8-minimal-container,com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI,description=Common base image for Confluent's Docker images.,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/9092/tcp=:9092,distribution-scope=public,io.buildah.version=1.29.0,io.confluent.docker.build.number=2,io.confluent.docker.git.id=25d6c12c2,io.confluent.docker.git.repo=confluentinc/kafka-images,io.confluent.docker=true,io.k8s.description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.,io.k8s.display-name=Red Hat Universal Base Image 8 Minimal,io.openshift.expose-services=,io.openshift.tags=minimal rhel8,maintainer=partner-support@confluent.io,name=cp-kafka,release=7.5.0,summary=Confluent platform Kafka.,url=https://access.redhat.com/containers/#/registry.access.redhat.com/ubi8-minimal/images/8.8-1037,vcs-ref=dee8029ddcc7ecbfbebb0905d2b15e134338616c,vcs-type=git,vendor=Confluent,version=25d6c12c2\",\"LocalVolumes\":\"2\",\"Mounts\":\"8e4dc3e4f414c2283b37ede954e1c255e16d54c93f7c7a61ddf4106ed03891ce,4a9ed26e19b174428f59c77970246c2550aabf3c3bc2be2b6b0f40381e049002\",\"Names\":\"promotion_service-kafka-1\",\"Networks\":\"promotion_service_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"332kB (virtual 920MB)\",\"State\":\"exited\",\"Status\":\"Exited (143) 5 months ago\"}\n{\"Command\":\"\\\"/etc/confluent/docker/run\\\"\",\"CreatedAt\":\"2026-03-21 14:45:49 -0400 EDT\",\"ID\":\"f6acddecb7fe89189ea34292d70c70f520d39e6860e5181b21109deb451ebe0b\",\"Image\":\"confluentinc/cp-zookeeper:7.5.0\",\"Labels\":\"architecture=aarch64,build-date=2023-08-02T16:00:59,com.docker.compose.config-hash=35ec1697c054c2424b71ad192f2482eb5690b0437b1367a44691be10458672ff,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:02f6c042bb9a7844382fc4cedc513a44585d8a5acae873fb9e510e3ca9dcabc6,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/foodapp/services/promotion_service/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/foodapp/services/promotion_service,com.docker.compose.project=promotion_service,com.docker.compose.service=zookeeper,com.docker.compose.version=2.39.2,com.redhat.component=ubi8-minimal-container,com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI,description=ZooKeeper is a centralized service for maintaining configuration information, naming, providing distributed synchronization, and providing group services.,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/2181/tcp=:22181,distribution-scope=public,io.buildah.version=1.29.0,io.confluent.docker.build.number=2,io.confluent.docker.git.id=25d6c12c2,io.confluent.docker.git.repo=confluentinc/kafka-images,io.confluent.docker=true,io.k8s.description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.,io.k8s.display-name=Red Hat Universal Base Image 8 Minimal,io.openshift.expose-services=,io.openshift.tags=minimal rhel8,maintainer=partner-support@confluent.io,name=cp-zookeeper,release=7.5.0,summary=ZooKeeper is a centralized service for maintaining configuration information, naming, providing distributed synchronization, and providing group services.,url=https://access.redhat.com/containers/#/registry.access.redhat.com/ubi8-minimal/images/8.8-1037,vcs-ref=dee8029ddcc7ecbfbebb0905d2b15e134338616c,vcs-type=git,vendor=Confluent,version=25d6c12c2\",\"LocalVolumes\":\"3\",\"Mounts\":\"d709d5ec8fb89cded6c17d261ecf742c3b2b216171cf4507cb3541b04bd45ec9,3175073709aa150fc99a74b2d5472fd69e84bab4ac2ecfb77dd582c759d217ba,27008f465afc311ba21482633fd17186ea13ab7dc9d021ffe7f71349d5d4c6ef\",\"Names\":\"promotion_service-zookeeper-1\",\"Networks\":\"promotion_service_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"77.8kB (virtual 920MB)\",\"State\":\"exited\",\"Status\":\"Exited (143) 5 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --default-time-zone=+08:00\\\"\",\"CreatedAt\":\"2026-03-21 07:50:45 -0400 EDT\",\"ID\":\"0f1cd50940f4b9498768cd0a02df640bfbac1a70a9083d44ab602d25d7a3d837\",\"Image\":\"docker.1ms.run/mysql:8.0\",\"Labels\":\"com.docker.compose.config-hash=f73305578f7073f71f30c95165cda472de22eb0662ca892dedc687ae30ce2e29,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:a3dff78d876222746a0bacc36dd7e4bf9e673c85fb7ee0d12ed25bd32c43c19b,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/LibraryManagementSystem/back/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/LibraryManagementSystem/back,com.docker.compose.project=back,com.docker.compose.service=mysql,com.docker.compose.version=2.39.2,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/LibraryManagementSystem/back/docker/mysql-init,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/docker-entrypoint-initdb.d,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3311\",\"LocalVolumes\":\"1\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/LibraryManagementSystem/back/docker/mysql-init,back_t178_mysql_data\",\"Names\":\"t178-mysql\",\"Networks\":\"back_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"20.5kB (virtual 833MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 5 months ago\"}\n{\"Command\":\"\\\"/docker-entrypoint.sh nginx -g 'daemon off;'\\\"\",\"CreatedAt\":\"2026-03-20 03:54:26 -0400 EDT\",\"ID\":\"de134ba9a3acd62116bf89e1fb012d0cf80ea2a9a0b6e88687f87bf7bfb06aa4\",\"Image\":\"pet-care-system-frontend\",\"Labels\":\"com.docker.compose.config-hash=3ae7353557617f9956a8e26ba1ab0f5f67a9a5790573495b4d8be8a139e31509,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_started:false,com.docker.compose.image=sha256:646ef5a026abc26bd61e8ce034d7512193b29785efe3013dbc5929d1d9d4103f,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/pet-care-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/pet-care-system,com.docker.compose.project=pet-care-system,com.docker.compose.replace=pet_system_frontend,com.docker.compose.service=frontend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=:5173,maintainer=NGINX Docker Maintainers \\u003cdocker-maint@nginx.com\\u003e\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"pet_system_frontend\",\"Networks\":\"pet-care-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"0.0.0.0:5173-\\u003e80/tcp, [::]:5173-\\u003e80/tcp\",\"RunningFor\":\"5 months ago\",\"Size\":\"81.9kB (virtual 63.7MB)\",\"State\":\"running\",\"Status\":\"Up 4 hours\"}\n{\"Command\":\"\\\"java -jar /app/app.jar\\\"\",\"CreatedAt\":\"2026-03-20 03:54:25 -0400 EDT\",\"ID\":\"83ef6e5b103c3198e7b46a00ce24617192032741d8afe27b2476350bc1c44957\",\"Image\":\"pet-care-system-backend\",\"Labels\":\"com.docker.compose.config-hash=e48756806bcf2ae440a2ca189053848b1b05a9ec4359b4ee8f9ab83d7c2ca19a,com.docker.compose.container-number=1,com.docker.compose.depends_on=mysql:service_healthy:false,com.docker.compose.image=sha256:abdaa0ec6da08d88a4fbca1aa13f8600ae17dca10df04b2bede21061d74db1ea,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/pet-care-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/pet-care-system,com.docker.compose.project=pet-care-system,com.docker.compose.replace=pet_system_backend,com.docker.compose.service=backend,com.docker.compose.version=2.39.2,desktop.docker.io/binds/0/Source=/Users/liuchenghan/Desktop/pet-care-system/uploads,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/app/uploads,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=:8080,org.opencontainers.image.ref.name=ubuntu,org.opencontainers.image.version=24.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/pet-care-system/uploads\",\"Names\":\"pet_system_backend\",\"Networks\":\"pet-care-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"0.0.0.0:8080-\\u003e8080/tcp, [::]:8080-\\u003e8080/tcp\",\"RunningFor\":\"5 months ago\",\"Size\":\"422kB (virtual 335MB)\",\"State\":\"running\",\"Status\":\"Up 4 hours\"}\n{\"Command\":\"\\\"docker-entrypoint.sh --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci\\\"\",\"CreatedAt\":\"2026-03-20 03:22:19 -0400 EDT\",\"ID\":\"1902e45d4a0b1c3b45e4e5bf3bb32435d34cbe1aceaabc637d72474c7d91bf23\",\"Image\":\"sha256:f37951fc3753a6a22d6c7bf6978c5e5fefcf6f31814d98c582524f98eae52b21\",\"Labels\":\"com.docker.compose.config-hash=d4e3afd71b0c6be6419566353bd42c3055cb88312b7f390efcca547008b03eb9,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:f37951fc3753a6a22d6c7bf6978c5e5fefcf6f31814d98c582524f98eae52b21,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/pet-care-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/pet-care-system,com.docker.compose.project=pet-care-system,com.docker.compose.service=mysql,com.docker.compose.version=2.39.2,desktop.docker.io/binds/0/Source=/Users/liuchenghan/Desktop/pet-care-system/schema.sql,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/docker-entrypoint-initdb.d/01-schema.sql,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/pet-care-system/data_init.sql,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/docker-entrypoint-initdb.d/02-data_init.sql,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3306\",\"LocalVolumes\":\"1\",\"Mounts\":\"pet-care-system_mysql_data,/host_mnt/Users/liuchenghan/Desktop/pet-care-system/schema.sql,/host_mnt/Users/liuchenghan/Desktop/pet-care-system/data_init.sql\",\"Names\":\"pet_system_mysql\",\"Networks\":\"pet-care-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"5 months ago\",\"Size\":\"24.6kB (virtual 830MB)\",\"State\":\"exited\",\"Status\":\"Exited (127) 4 months ago\"}\n{\"Command\":\"\\\"/docker-entrypoint.sh nginx -g 'daemon off;'\\\"\",\"CreatedAt\":\"2026-03-11 08:17:39 -0400 EDT\",\"ID\":\"bd75f449a402a50a25025071b161f60723b90a8fab974fd371e49881b9c18c97\",\"Image\":\"chef-o2o-system-chef-frontend\",\"Labels\":\"com.docker.compose.config-hash=a3bb3ac997b44969f8d1d1e5376eda7dce079bcc03725b5066e1ccaf869b6bc6,com.docker.compose.container-number=1,com.docker.compose.depends_on=chef-backend:service_started:false,com.docker.compose.image=sha256:9010e65f5dc1d95e5e4493d37a6dd392af8107777afc2bcde423bf01e3c3f86c,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/chef-o2o-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/chef-o2o-system,com.docker.compose.project=chef-o2o-system,com.docker.compose.service=chef-frontend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=:8080,maintainer=NGINX Docker Maintainers \\u003cdocker-maint@nginx.com\\u003e\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"chef-frontend\",\"Networks\":\"chef-o2o-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"77.8kB (virtual 55.9MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 5 months ago\"}\n{\"Command\":\"\\\"java -jar app.jar\\\"\",\"CreatedAt\":\"2026-03-11 08:17:39 -0400 EDT\",\"ID\":\"5b833d9eb315632a55ad0652dffb38d20d07368e6f43810de292bdef35573ef9\",\"Image\":\"chef-o2o-system-chef-backend\",\"Labels\":\"com.docker.compose.config-hash=677eb3700447e81376319918fd6c049caa33d95e33e85d82255aac231ac3ff63,com.docker.compose.container-number=1,com.docker.compose.depends_on=chef-mysql:service_started:false,com.docker.compose.image=sha256:9ec5a940ce543a2189a65ef679f6030c34a92f1eedda82f2277287dc3d0cb98c,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/chef-o2o-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/chef-o2o-system,com.docker.compose.project=chef-o2o-system,com.docker.compose.service=chef-backend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8082/tcp=:8082,org.opencontainers.image.ref.name=ubuntu,org.opencontainers.image.version=24.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"chef-backend\",\"Networks\":\"chef-o2o-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"73.7kB (virtual 374MB)\",\"State\":\"exited\",\"Status\":\"Exited (137) 5 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci\\\"\",\"CreatedAt\":\"2026-03-11 08:17:39 -0400 EDT\",\"ID\":\"e803f733bff79d590e65e1024d29a0129cf6c47fd75bf5735baa4f22999d758a\",\"Image\":\"sha256:f37951fc3753a6a22d6c7bf6978c5e5fefcf6f31814d98c582524f98eae52b21\",\"Labels\":\"com.docker.compose.config-hash=26e0ebceda22b1f8cb1feb3cce97117e0a5e52530bfe6c30bd4add8f10635d27,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:f37951fc3753a6a22d6c7bf6978c5e5fefcf6f31814d98c582524f98eae52b21,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/chef-o2o-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/chef-o2o-system,com.docker.compose.project=chef-o2o-system,com.docker.compose.service=chef-mysql,com.docker.compose.version=2.39.2,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/chef-o2o-system/sql/init.sql,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/docker-entrypoint-initdb.d/init.sql,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3310\",\"LocalVolumes\":\"1\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/chef-o2o-system/sql/init.sql,chef-o2o-system_chef_mysql_data\",\"Names\":\"chef-mysql\",\"Networks\":\"chef-o2o-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"28.7kB (virtual 830MB)\",\"State\":\"exited\",\"Status\":\"Exited (137) 5 months ago\"}\n{\"Command\":\"\\\"/docker-entrypoint.sh nginx -g 'daemon off;'\\\"\",\"CreatedAt\":\"2026-03-10 14:59:21 -0400 EDT\",\"ID\":\"0180d34171b5e576d199155976f43f3e33fb794f97a47172bc6ce167543f4380\",\"Image\":\"plate-management-system-tmp-frontend\",\"Labels\":\"com.docker.compose.config-hash=7d74ef8c0ef48cc13f24849b71d028d5109d817678e8429a34bda9320de71085,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_started:false,com.docker.compose.image=sha256:b1f0f5f4a65d28675cf991c0c3e87e240e92831aa21eb8f3095352c97861a161,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/plate-management-system-tmp/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/plate-management-system-tmp,com.docker.compose.project=plate-management-system-tmp,com.docker.compose.service=frontend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=:80,maintainer=NGINX Docker Maintainers \\u003cdocker-maint@nginx.com\\u003e\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"plate_frontend\",\"Networks\":\"plate-management-system-tmp_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"77.8kB (virtual 55.7MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 6 months ago\"}\n{\"Command\":\"\\\"java -jar /app/app.jar\\\"\",\"CreatedAt\":\"2026-03-10 14:59:21 -0400 EDT\",\"ID\":\"5857f606910998ef2e52c2ddb9a6db56fcbb8f61a880fb8bd649c63e9601d36e\",\"Image\":\"plate-management-system-tmp-backend\",\"Labels\":\"com.docker.compose.config-hash=95e37eda401f53da09fed294021cd388eb5583883de384b0a53684f482813010,com.docker.compose.container-number=1,com.docker.compose.depends_on=mysql:service_healthy:false,com.docker.compose.image=sha256:96b47dcc599fba48131595a3573d3c6f558b9ae187bba311888335105a7e7cfc,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/plate-management-system-tmp/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/plate-management-system-tmp,com.docker.compose.project=plate-management-system-tmp,com.docker.compose.service=backend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=:8080,org.opencontainers.image.ref.name=ubuntu,org.opencontainers.image.version=24.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"plate_backend\",\"Networks\":\"plate-management-system-tmp_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"36.9kB (virtual 363MB)\",\"State\":\"exited\",\"Status\":\"Exited (143) 6 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci\\\"\",\"CreatedAt\":\"2026-03-10 14:59:21 -0400 EDT\",\"ID\":\"3d7db515a304649553354dcd35f721335464f94b32e780b1c6bce2f586354f39\",\"Image\":\"sha256:f37951fc3753a6a22d6c7bf6978c5e5fefcf6f31814d98c582524f98eae52b21\",\"Labels\":\"com.docker.compose.config-hash=463dd0296a6b0285d52beb485bfdb666fa2fb26e4ce671207e8ffeddd6bb5d1f,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:f37951fc3753a6a22d6c7bf6978c5e5fefcf6f31814d98c582524f98eae52b21,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/plate-management-system-tmp/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/plate-management-system-tmp,com.docker.compose.project=plate-management-system-tmp,com.docker.compose.service=mysql,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3306\",\"LocalVolumes\":\"1\",\"Mounts\":\"plate-management-system-tmp_plate_mysql_data\",\"Names\":\"plate_mysql\",\"Networks\":\"plate-management-system-tmp_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"20.5kB (virtual 830MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 4 months ago\"}\n{\"Command\":\"\\\"/docker-entrypoint.sh nginx -g 'daemon off;'\\\"\",\"CreatedAt\":\"2026-03-07 06:07:07 -0500 EST\",\"ID\":\"be05b3858dd85206c6dfa26e2086f5f188f0cb0a7f1e83eefce5cab0f81978ca\",\"Image\":\"campus-visitor-access-frontend\",\"Labels\":\"com.docker.compose.config-hash=a95c58c1aef6940974722e8930e1cb14dc9e53a34914d0442bccd606676b88db,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_started:false,com.docker.compose.image=sha256:67589d9f74689a07cd06736e7d06603cfa8afc8f1d63b49ce2393a6df7bbeef1,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/campus-visitor-access/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/campus-visitor-access,com.docker.compose.project=campus-visitor-access,com.docker.compose.replace=campus_frontend,com.docker.compose.service=frontend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=:8087,maintainer=NGINX Docker Maintainers \\u003cdocker-maint@nginx.com\\u003e\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"campus_frontend\",\"Networks\":\"campus-visitor-access_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"77.8kB (virtual 82.6MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 6 months ago\"}\n{\"Command\":\"\\\"java -jar /app/app.jar\\\"\",\"CreatedAt\":\"2026-03-07 06:07:06 -0500 EST\",\"ID\":\"ead7504f7abf14c3541665463ee2d04c79bf68ea99f2ca520c173ed95f8a5919\",\"Image\":\"campus-visitor-access-backend\",\"Labels\":\"com.docker.compose.config-hash=8d6530916862cc93fa746b5b22a674dd9c79a15b161f4a571c3e65975e3a295e,com.docker.compose.container-number=1,com.docker.compose.depends_on=mysql:service_healthy:false,com.docker.compose.image=sha256:75c3d55972c3b28ccc6f0aae9666e53e602bf390c33e4b3ce168232913d4f55f,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/campus-visitor-access/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/campus-visitor-access,com.docker.compose.project=campus-visitor-access,com.docker.compose.replace=campus_backend,com.docker.compose.service=backend,com.docker.compose.version=2.39.2,desktop.docker.io/binds/0/Source=/Users/liuchenghan/Desktop/campus-visitor-access/uploads,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/app/uploads,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8081/tcp=:8081,org.opencontainers.image.ref.name=ubuntu,org.opencontainers.image.version=24.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/campus-visitor-access/uploads\",\"Names\":\"campus_backend\",\"Networks\":\"campus-visitor-access_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"69.6kB (virtual 371MB)\",\"State\":\"exited\",\"Status\":\"Exited (143) 6 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-time-zone=+08:00\\\"\",\"CreatedAt\":\"2026-03-07 05:56:11 -0500 EST\",\"ID\":\"82cac40b30147e0fe86371b8fdc38f82801037a9953cf54b3081279e6a2fd416\",\"Image\":\"sha256:f37951fc3753a6a22d6c7bf6978c5e5fefcf6f31814d98c582524f98eae52b21\",\"Labels\":\"com.docker.compose.config-hash=8bf888bf2cf3f3525baa54e6a852c615d9453f91c771812edec137ea2770045c,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:f37951fc3753a6a22d6c7bf6978c5e5fefcf6f31814d98c582524f98eae52b21,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/campus-visitor-access/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/campus-visitor-access,com.docker.compose.project=campus-visitor-access,com.docker.compose.service=mysql,com.docker.compose.version=2.39.2,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/campus-visitor-access/docker/mysql-init,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/docker-entrypoint-initdb.d,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3309\",\"LocalVolumes\":\"1\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/campus-visitor-access/docker/mysql-init,campus-visitor-access_campus_mysql_data\",\"Names\":\"campus_mysql\",\"Networks\":\"campus-visitor-access_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"20.5kB (virtual 830MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 6 months ago\"}\n{\"Command\":\"\\\"/docker-entrypoint.sh nginx -g 'daemon off;'\\\"\",\"CreatedAt\":\"2026-03-01 02:10:20 -0500 EST\",\"ID\":\"1ec264cb31a7186b2315542a1028879aa0aa06ac3f61ab15a688be4e04c720c1\",\"Image\":\"sha256:64534939b22e49449a41436af6bafbe6e9fe0aeeab82cd3c47fa6af30e30900d\",\"Labels\":\"com.docker.compose.config-hash=02e07e3202e7ecaae90901811754c0a000de9892fad8d7a17892ba8dbb8c4ac7,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_started:false,com.docker.compose.image=sha256:64534939b22e49449a41436af6bafbe6e9fe0aeeab82cd3c47fa6af30e30900d,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/lab-safety-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/lab-safety-system,com.docker.compose.project=lab-safety-system,com.docker.compose.replace=lab_safety_frontend,com.docker.compose.service=frontend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=:8083,maintainer=NGINX Docker Maintainers \\u003cdocker-maint@nginx.com\\u003e\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"lab_safety_frontend\",\"Networks\":\"lab-safety-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"77.8kB (virtual 83.1MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 6 months ago\"}\n{\"Command\":\"\\\"java -jar /app/app.jar\\\"\",\"CreatedAt\":\"2026-02-28 13:22:33 -0500 EST\",\"ID\":\"ba31e6ddbb256eb444cc8162cb305e8eb36887687a29f9d6f8a74e5b52c0aa86\",\"Image\":\"lab-safety-system-backend\",\"Labels\":\"com.docker.compose.config-hash=f47e8541bb15c51ba2bbdc60dd17e003670fbade6aa1429b3d05c46ed113e1bd,com.docker.compose.container-number=1,com.docker.compose.depends_on=mysql:service_healthy:false,com.docker.compose.image=sha256:8ac295d7d2bd62b1def8eb0838536d43e2b73a8d1c1dfcdeb515582c9cd7c30b,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/lab-safety-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/lab-safety-system,com.docker.compose.project=lab-safety-system,com.docker.compose.service=backend,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8085/tcp=:8085,org.opencontainers.image.ref.name=ubuntu,org.opencontainers.image.version=24.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"lab_safety_backend\",\"Networks\":\"lab-safety-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"106kB (virtual 372MB)\",\"State\":\"exited\",\"Status\":\"Exited (143) 6 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-time-zone=+08:00\\\"\",\"CreatedAt\":\"2026-02-28 13:16:38 -0500 EST\",\"ID\":\"58e1ae30f5b6f38371a9912845b136b255e59ea7c918818465d91b3cd6060282\",\"Image\":\"sha256:f37951fc3753a6a22d6c7bf6978c5e5fefcf6f31814d98c582524f98eae52b21\",\"Labels\":\"com.docker.compose.config-hash=00925f05baa6b3e5b5da6f03aacc53bc062f4a4b0f8fdd4ec119fc6531171e87,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:f37951fc3753a6a22d6c7bf6978c5e5fefcf6f31814d98c582524f98eae52b21,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/lab-safety-system/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/lab-safety-system,com.docker.compose.project=lab-safety-system,com.docker.compose.service=mysql,com.docker.compose.version=2.39.2,desktop.docker.io/binds/1/Source=/Users/liuchenghan/Desktop/lab-safety-system/docker/mysql-init,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/docker-entrypoint-initdb.d,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3308\",\"LocalVolumes\":\"1\",\"Mounts\":\"lab-safety-system_lab_safety_mysql_data,/host_mnt/Users/liuchenghan/Desktop/lab-safety-system/docker/mysql-init\",\"Names\":\"lab_safety_mysql\",\"Networks\":\"lab-safety-system_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"20.5kB (virtual 830MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 6 months ago\"}\n{\"Command\":\"\\\"/docker-entrypoint.sh nginx -g 'daemon off;'\\\"\",\"CreatedAt\":\"2026-02-22 06:59:34 -0500 EST\",\"ID\":\"37667511df88c708a64156cde706e43eb4002ff24485895b1f1df9c5e4bc872c\",\"Image\":\"deploy-web\",\"Labels\":\"com.docker.compose.config-hash=fcae230ca0780be19482b544cdf1785ce587e3fb945f912683952ef006eab033,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_started:false,com.docker.compose.image=sha256:01f790ebc4fbe905bf70c1fbb34e965786765052b1b9d4211a0cd5d8146cd30c,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/lab-safety-system/deploy/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/lab-safety-system/deploy,com.docker.compose.project=deploy,com.docker.compose.service=web,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=:80,maintainer=NGINX Docker Maintainers \\u003cdocker-maint@nginx.com\\u003e\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Names\":\"lab_safety_web\",\"Networks\":\"deploy_default\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\"},\"Ports\":\"\",\"RunningFor\":\"6 months ago\",\"Size\":\"77.8kB (virtual 83.3MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 6 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh postgres\\\"\",\"CreatedAt\":\"2025-12-04 01:08:12 -0500 EST\",\"ID\":\"dde09b9c770d4fd6cafd3373d2276696b333d890cde6a34b97952f75e1dc54a3\",\"Image\":\"postgres:16\",\"Labels\":\"desktop.docker.io/binds/0/Source=/Users/liuchenghan/Desktop/foodapp/services/promotion_service/replica-data,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/var/lib/postgresql/data,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5432/tcp=:5433\",\"LocalVolumes\":\"0\",\"Mounts\":\"/host_mnt/Users/liuchenghan/Desktop/foodapp/services/promotion_service/replica-data\",\"Names\":\"postgres-replica\",\"Networks\":\"bridge\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"9 months ago\",\"Size\":\"24.6kB (virtual 498MB)\",\"State\":\"exited\",\"Status\":\"Exited (1) 7 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh postgres\\\"\",\"CreatedAt\":\"2025-12-04 01:08:04 -0500 EST\",\"ID\":\"c88eaefec99ced674c3456b74eb565d8dec9521f18324703f822523c548fc28d\",\"Image\":\"postgres:16\",\"Labels\":\"com.docker.compose.config-hash=9825e9cf4556aaf0a3bd83dcbb45b59cf6958b9299a599001fd57ea513f60de8,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:63e37736c98d5df8bd8fb122910d6d1812396c4311355754fffc150efd5fe4bf,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/liuchenghan/Desktop/foodapp/services/promotion_service/docker-compose.yml,com.docker.compose.project.working_dir=/Users/liuchenghan/Desktop/foodapp/services/promotion_service,com.docker.compose.project=promotion_service,com.docker.compose.service=postgres-primary,com.docker.compose.version=2.39.2,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5432/tcp=:5432\",\"LocalVolumes\":\"1\",\"Mounts\":\"promotion_service_primary-data\",\"Names\":\"postgres-primary\",\"Networks\":\"promotion_service_foodapp-net\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"9 months ago\",\"Size\":\"32.8kB (virtual 498MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 5 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh redis-server --appendonly yes\\\"\",\"CreatedAt\":\"2025-11-14 00:55:54 -0500 EST\",\"ID\":\"6c44108fec55f94b82a3ea084a49922214101db216959064299823da84ee6b7e\",\"Image\":\"redis:latest\",\"Labels\":\"desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/6379/tcp=:6379\",\"LocalVolumes\":\"1\",\"Mounts\":\"redis-data\",\"Names\":\"redis-foodapp\",\"Networks\":\"bridge\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"9 months ago\",\"Size\":\"12.3kB (virtual 170MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 5 months ago\"}\n{\"Command\":\"\\\"docker-entrypoint.sh mysqld\\\"\",\"CreatedAt\":\"2025-11-13 18:59:51 -0500 EST\",\"ID\":\"1d6a5c4febed95f19dc084bc1cf06df01e91cfe4a3f33f70eca7cc291f02cb9a\",\"Image\":\"sha256:f37951fc3753a6a22d6c7bf6978c5e5fefcf6f31814d98c582524f98eae52b21\",\"Labels\":\"desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=:3307\",\"LocalVolumes\":\"1\",\"Mounts\":\"foodapp-data-3307\",\"Names\":\"mysql-recover\",\"Networks\":\"bridge\",\"Platform\":{\"architecture\":\"arm64\",\"os\":\"linux\",\"variant\":\"v8\"},\"Ports\":\"\",\"RunningFor\":\"9 months ago\",\"Size\":\"28.7kB (virtual 830MB)\",\"State\":\"exited\",\"Status\":\"Exited (0) 7 months ago\"}\n",
+      "stderr": ""
+    },
+    "networks": {
+      "exitCode": 0,
+      "stdout": "{\"CreatedAt\":\"2026-03-21 11:50:45.22465593 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"234e6504261e8ede5c113861c8ddec11aa26429c9e93b2d8528b34775e77d2eb\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=9cace82ca6f6a80dc472083a3c628181010d3681e6b98263b9c77e333e416dc6,com.docker.compose.network=default,com.docker.compose.project=back,com.docker.compose.version=2.39.2\",\"Name\":\"back_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-09-08 05:47:51.544069251 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"ef2359e7e780b0a14ce1244c3a7d0466da6b684d32b0809cee851b16a9505c44\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"\",\"Name\":\"bridge\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-03-07 10:56:11.503659551 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"c7d842f783a2585c45233526e48202f47395a9b54a2d5038321bfb13b1b61db3\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=16db084daa1593c0f6510e12cd55cd02a75cfbe0f5ea06da47b4e1039dd67ed2,com.docker.compose.network=default,com.docker.compose.project=campus-visitor-access,com.docker.compose.version=2.39.2\",\"Name\":\"campus-visitor-access_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-03-11 12:17:39.064942755 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"5351e478ed51cb455375e270cdef583c47d57400fe26c98b5f2ded0cedb7d150\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=48284ab74a59b2ab197b1056dbf7d5e282916bbb6026ca54f86066a28cd9ecc2,com.docker.compose.network=default,com.docker.compose.project=chef-o2o-system,com.docker.compose.version=2.39.2\",\"Name\":\"chef-o2o-system_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-08-24 06:28:30.404454882 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"28286d1b1cd9d40346dd736469051dcc03f8fe346db5e12d5c79cf1c09768bfc\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=5192dc5bd1627a20328e3608f030159fc477856e0c936a0c9e26ef2363c0f24c,com.docker.compose.network=default,com.docker.compose.project=community_fresh_grocery_v4,com.docker.compose.version=2.39.2\",\"Name\":\"community_fresh_grocery_v4_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-09-03 00:35:08.417770169 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"e76e1d96bd3d57851c0cd1f159abb2e2f35db5578e8a0b6c3dff7efe979ffd3f\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=cca21c1d4ccce60d64970f3d2fc66472a162f5db5465fc48ab794fbc0484867f,com.docker.compose.network=default,com.docker.compose.project=customer,com.docker.compose.version=2.39.2\",\"Name\":\"customer_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-08-07 23:50:48.955894427 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"4afb9c7f455a8ad09ac64b00c3c4cfb79595372ebdd9c6e5c9376b2005bbffa6\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.network=default,com.docker.compose.project=deploy,com.docker.compose.version=2.39.2,com.docker.compose.config-hash=ad6fc7a53b8e7c4198320bcf432aaa9f2679e6e991da19f8d69122553e6bf1ac\",\"Name\":\"deploy_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-03-30 14:11:28.926194961 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"a3a170f38415b58f2e82dc7e76af0afb7e4ea2c605a3d8e21edc41091d5f2d33\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.version=2.39.2,com.docker.compose.config-hash=e7869dccd0af1856c658cbabad8f131128ffb37f03d845c4244677d8b7adea0c,com.docker.compose.network=default,com.docker.compose.project=docker\",\"Name\":\"docker_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-04-16 16:27:58.734910251 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"f2d4519f90cbcc28a401c0f8a761a2276ba4b153208496afcc55f1340feeaddf\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=b67ef45f34a87ee6c404a7742dbfec248429317b43848c277fe4cc2db62621cc,com.docker.compose.network=default,com.docker.compose.project=food-retail-system,com.docker.compose.version=2.39.2\",\"Name\":\"food-retail-system_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2025-08-29 23:35:34.092857375 +0000 UTC\",\"Driver\":\"host\",\"ID\":\"8e9da7c19ded42a6f15db3c27df5cf22ca896cc9e23c57ae9e6bc552efd4e3fa\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"\",\"Name\":\"host\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-03-28 10:53:38.506265337 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"aa1cc3471382dc65be9505a0cb8511dfc6648de5117aa3eb91bf7765f7a2a2bf\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.project=kaoyan-assistant-system,com.docker.compose.version=2.39.2,com.docker.compose.config-hash=e5483c3a701a160d0ac8b4ed306783f169efb4b6da2959bfd9b89684ea89cfe2,com.docker.compose.network=default\",\"Name\":\"kaoyan-assistant-system_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-02-28 18:16:37.99704655 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"5c9837e84f8cd7c4ad66f7f431df870ef212df0eeb50157848c9d1a9809fc78c\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=3d0c3135ba6b08813011689a441a186e5d9154b6cdb126f8c8d2d0a049d11fd5,com.docker.compose.network=default,com.docker.compose.project=lab-safety-system,com.docker.compose.version=2.39.2\",\"Name\":\"lab-safety-system_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-09-05 17:26:04.818106262 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"e09c9698b5788a7c5c291377e3095f42ceca415ca62d92993461141f4ec0ae9a\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.network=default,com.docker.compose.project=library-desk-my-run,com.docker.compose.version=2.39.2,com.docker.compose.config-hash=e27bd7815a57b9021411ff4bb571c5a7441c4839a0625c69ad3f76af9ec2ba44\",\"Name\":\"library-desk-my-run_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-04-28 14:13:39.474705177 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"111bd1a0f1ee0c12672b918c5e209e169bfd895c0e4bb92a93c3923b1952b9eb\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=109c9ed12833dc0d45f7425a80ced838dfe819f711e8458239e0c51c88b6cc1d,com.docker.compose.network=default,com.docker.compose.project=librarymanagementsystem,com.docker.compose.version=2.39.2\",\"Name\":\"librarymanagementsystem_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2025-08-29 23:35:34.091237208 +0000 UTC\",\"Driver\":\"null\",\"ID\":\"4a6a131ae7368a54b3bd45f8b9c1dacc5b020fd759536c6457dbb9a3711b057e\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"\",\"Name\":\"none\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-08-21 19:57:36.610645881 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"a6bf608d8143617b3c77ea5901c674e870b5bb46da458eb7b48aa728ccf761c0\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.project=ops_template,com.docker.compose.version=2.39.2,com.docker.compose.config-hash=7813bf36884f4ac7f06f178d7e140b07137650c9ef185929a6441bd843b7b07b,com.docker.compose.network=default\",\"Name\":\"ops_template_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-03-20 07:22:19.004053675 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"92333e34ca65d663dfe36cdc2f957d30cfc9495aa434471508566aac81a49c73\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=4a676114572ff4f1221d0096b2dfbe8126ad91176255b2ac75bf6c22fe50456b,com.docker.compose.network=default,com.docker.compose.project=pet-care-system,com.docker.compose.version=2.39.2\",\"Name\":\"pet-care-system_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-08-22 04:40:25.396414676 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"e3fc3de68519c8278f1ef2a1a667bf23429c7f025ce6b866620263486b656c91\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=3baafde11357b8ef4e388d348cf3c51cc7f9d06ed7a699117c0e993657885302,com.docker.compose.network=default,com.docker.compose.project=pet_boarding_care_center,com.docker.compose.version=2.39.2\",\"Name\":\"pet_boarding_care_center_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-03-10 18:59:21.09914559 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"e0a8815ab2f7e528372ef3bae696852340aa14f91378cc0ea2425adbd5091f62\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=8cbf358160f742128149faa6204a74e7c2afb289196ec2171ef08b27423e7865,com.docker.compose.network=default,com.docker.compose.project=plate-management-system-tmp,com.docker.compose.version=2.39.2\",\"Name\":\"plate-management-system-tmp_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-03-21 18:45:49.531444216 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"a46310c84b48a39dced1d138bdb4733a4a22cb3256f079fa48f580d019df29c9\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=2fdc65bfc8cd3de4400b73f59a0b554706ae97b5e2dea54f07f67d55d59dd692,com.docker.compose.network=default,com.docker.compose.project=promotion_service,com.docker.compose.version=2.39.2\",\"Name\":\"promotion_service_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2025-12-04 06:08:04.493110208 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"84b3b403cc41faba8526fb6a52bd519d5c1ceef7cef4dceece7bdd8b8f69479c\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=2a865b045ad77d43bb4bd2bcb64c62f6f71b3425503dbfb76b5e3227e471d894,com.docker.compose.network=foodapp-net,com.docker.compose.project=promotion_service,com.docker.compose.version=2.39.2\",\"Name\":\"promotion_service_foodapp-net\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-04-09 20:02:48.252264345 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"b053a8e8b650385d01f6e5158e35d70253665e0858540b6bf81cd7aa4ee4c161\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.project=springboot1z964a7c,com.docker.compose.version=2.39.2,com.docker.compose.config-hash=9ee58ea217d2db94c2f75d2868f711ceea1756cb6a0a8950aae1aeb26b54b625,com.docker.compose.network=default\",\"Name\":\"springboot1z964a7c_default\",\"Scope\":\"local\"}\n{\"CreatedAt\":\"2026-05-02 10:27:48.942387088 +0000 UTC\",\"Driver\":\"bridge\",\"ID\":\"10580d47f49fc20785cfd46b45e6c97049403b5a3cd5a741b9211a8cd0cdd76a\",\"IPv4\":\"true\",\"IPv6\":\"false\",\"Internal\":\"false\",\"Labels\":\"com.docker.compose.config-hash=1f96c0a5cabedb78a3a9274860cd6f5f556e8334e107f7e4eca05bf77814b382,com.docker.compose.network=default,com.docker.compose.project=wine-shop-system,com.docker.compose.version=2.39.2\",\"Name\":\"wine-shop-system_default\",\"Scope\":\"local\"}\n",
+      "stderr": ""
+    },
+    "volumes": {
+      "exitCode": 0,
+      "stdout": "{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/4a9ed26e19b174428f59c77970246c2550aabf3c3bc2be2b6b0f40381e049002/_data\",\"Name\":\"4a9ed26e19b174428f59c77970246c2550aabf3c3bc2be2b6b0f40381e049002\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/05d11b64e22b74d667852602c528b49bf266571eaf9c6c97f68dca324887ab7d/_data\",\"Name\":\"05d11b64e22b74d667852602c528b49bf266571eaf9c6c97f68dca324887ab7d\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/07cb40218e59d0ab34eaa53770d69ec030c04a4e2f436e7fdc0bc652739d04e9/_data\",\"Name\":\"07cb40218e59d0ab34eaa53770d69ec030c04a4e2f436e7fdc0bc652739d04e9\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/8e4dc3e4f414c2283b37ede954e1c255e16d54c93f7c7a61ddf4106ed03891ce/_data\",\"Name\":\"8e4dc3e4f414c2283b37ede954e1c255e16d54c93f7c7a61ddf4106ed03891ce\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/14a50d50d63d49ede93aa255ff800a209f750620dd2fc40c7479996ca296e16f/_data\",\"Name\":\"14a50d50d63d49ede93aa255ff800a209f750620dd2fc40c7479996ca296e16f\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/200ce49c2e1b351aef50031fb37ec170b06e0f0fc115fdafff0568e8337f2f44/_data\",\"Name\":\"200ce49c2e1b351aef50031fb37ec170b06e0f0fc115fdafff0568e8337f2f44\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/409c7ac720720c1a3eea3fcb164734d0de5b8c77c21121c9a8508ef3c13977af/_data\",\"Name\":\"409c7ac720720c1a3eea3fcb164734d0de5b8c77c21121c9a8508ef3c13977af\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/769ad4d70efea3c22027bba16982be20b630fa2accba5032376cb7ab4ce50679/_data\",\"Name\":\"769ad4d70efea3c22027bba16982be20b630fa2accba5032376cb7ab4ce50679\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/27008f465afc311ba21482633fd17186ea13ab7dc9d021ffe7f71349d5d4c6ef/_data\",\"Name\":\"27008f465afc311ba21482633fd17186ea13ab7dc9d021ffe7f71349d5d4c6ef\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/41872c5e6a60b58a5ea43855794f17d386ec0ba718fa71ae58212c5dbe8d8689-cloned/_data\",\"Name\":\"41872c5e6a60b58a5ea43855794f17d386ec0ba718fa71ae58212c5dbe8d8689-cloned\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/3175073709aa150fc99a74b2d5472fd69e84bab4ac2ecfb77dd582c759d217ba/_data\",\"Name\":\"3175073709aa150fc99a74b2d5472fd69e84bab4ac2ecfb77dd582c759d217ba\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=57d63ed27331e6d7918fc8b89bb882fcbabf25e07fbb78cac4a2cfeccab048ff,com.docker.compose.project=agentic-acceptance-stage4-v1,com.docker.compose.version=2.39.2,com.docker.compose.volume=mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/agentic-acceptance-stage4-v1_mysql_data/_data\",\"Name\":\"agentic-acceptance-stage4-v1_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.project=agentic-acceptance-stage4-v1,com.docker.compose.version=2.39.2,com.docker.compose.volume=uploads,com.docker.compose.config-hash=5bd32440f880f1f475a09faec78b9c1d01237ac7190cd1c62d936bc5fc21db1a\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/agentic-acceptance-stage4-v1_uploads/_data\",\"Name\":\"agentic-acceptance-stage4-v1_uploads\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=8980183dd625acc1f913ab919006fc123cf921013aa819d40c01ab0fb9109be0,com.docker.compose.project=agricultural-info-management-system,com.docker.compose.version=2.39.2,com.docker.compose.volume=mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/agricultural-info-management-system_mysql_data/_data\",\"Name\":\"agricultural-info-management-system_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=42e0ab0739f9493e78f19018de8adb7906849a250a5c8aec24f6fd4d2c7006cb,com.docker.compose.project=back,com.docker.compose.version=2.39.2,com.docker.compose.volume=t178_mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/back_t178_mysql_data/_data\",\"Name\":\"back_t178_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=798d2c25ef1095d2e9a3fb8b13a19a067b9d37f26839d271ccdd96dcaa05d8c3,com.docker.compose.project=campus-visitor-access,com.docker.compose.version=2.39.2,com.docker.compose.volume=campus_mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/campus-visitor-access_campus_mysql_data/_data\",\"Name\":\"campus-visitor-access_campus_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=b9a815350148d5ae5970ba31d6fd18b67958fd02930835580f276fd7a949ba0d,com.docker.compose.project=chef-o2o-system,com.docker.compose.version=2.39.2,com.docker.compose.volume=chef_mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/chef-o2o-system_chef_mysql_data/_data\",\"Name\":\"chef-o2o-system_chef_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=e5b3a574457f5ed6b9c64378ced0fc755c2921d9ad1fd7db4febc318602e3af9,com.docker.compose.project=customer,com.docker.compose.version=2.39.2,com.docker.compose.volume=mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/customer_mysql_data/_data\",\"Name\":\"customer_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=44ed98316b559415ec5da4b4f0ed4928a4a589a92aa0216f335c0236a657c6bd,com.docker.compose.project=customer,com.docker.compose.version=2.39.2,com.docker.compose.volume=service_desk_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/customer_service_desk_data/_data\",\"Name\":\"customer_service_desk_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=d71872e8b9d2b42b6a25c3844eb00d2dc7dbcddde0bf32e5f79855644c8d657a,com.docker.compose.project=customer,com.docker.compose.version=2.39.2,com.docker.compose.volume=uploads\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/customer_uploads/_data\",\"Name\":\"customer_uploads\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/d709d5ec8fb89cded6c17d261ecf742c3b2b216171cf4507cb3541b04bd45ec9/_data\",\"Name\":\"d709d5ec8fb89cded6c17d261ecf742c3b2b216171cf4507cb3541b04bd45ec9\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/d3760805f7800b16e67a7da2f258ab2f18590b394b95a052019700866a7bf67c/_data\",\"Name\":\"d3760805f7800b16e67a7da2f258ab2f18590b394b95a052019700866a7bf67c\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.project=deploy,com.docker.compose.version=2.39.2,com.docker.compose.volume=backend_uploads,com.docker.compose.config-hash=762ce9943de5353099a2670d7aad2ace85da4305879f93a31a7f9d85e4b7b453\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/deploy_backend_uploads/_data\",\"Name\":\"deploy_backend_uploads\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.version=2.39.2,com.docker.compose.volume=lab_safety_mysql_data,com.docker.compose.config-hash=04a19b40077298833450527aafc859b884cc8405d7ab84f2cf9a5467ede93da6,com.docker.compose.project=deploy\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/deploy_lab_safety_mysql_data/_data\",\"Name\":\"deploy_lab_safety_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=9c0ce0908c1b3ca3afb9686dcb341258db884cf48dcf4b23c1c7a99cae7851be,com.docker.compose.project=deploy,com.docker.compose.version=2.39.2,com.docker.compose.volume=mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/deploy_mysql_data/_data\",\"Name\":\"deploy_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=683344fda0f97fc0cb15a81b3aed21d1390d18b776c72b937c9386264518e7c0,com.docker.compose.project=docker,com.docker.compose.version=2.39.2,com.docker.compose.volume=mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/docker_mysql_data/_data\",\"Name\":\"docker_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=2aef48769e01568b0d5be84544fb5a7fab0d646330e86005b4afb87b639c9f14,com.docker.compose.project=equipment_p4_smoke,com.docker.compose.version=2.39.2,com.docker.compose.volume=mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/equipment_p4_smoke_mysql_data/_data\",\"Name\":\"equipment_p4_smoke_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=073e2c608ba4199e5398d79a7c059eae3b7e03b1389e77c8bd177818dcfcd834,com.docker.compose.project=equipment_p4_smoke,com.docker.compose.version=2.39.2,com.docker.compose.volume=uploads\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/equipment_p4_smoke_uploads/_data\",\"Name\":\"equipment_p4_smoke_uploads\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.volume.anonymous=\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/f84ddafc1ea46beb878c9a8a9784794c6dbf7e0b834ef48dd06010289915e606/_data\",\"Name\":\"f84ddafc1ea46beb878c9a8a9784794c6dbf7e0b834ef48dd06010289915e606\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.volume=food_retail_mysql_data,com.docker.compose.config-hash=156814f46c55037f1216a01c149523d6162b0ab9a6620b16b3779642144c5348,com.docker.compose.project=food-retail-system,com.docker.compose.version=2.39.2\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/food-retail-system_food_retail_mysql_data/_data\",\"Name\":\"food-retail-system_food_retail_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/foodapp-data-3307/_data\",\"Name\":\"foodapp-data-3307\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=8f70be85ed58891ad4741cc74f3650333bbfc34c3365dca50884fe3d4e4ef423,com.docker.compose.project=kaoyan-assistant-system,com.docker.compose.version=2.39.2,com.docker.compose.volume=kaoyan_mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/kaoyan-assistant-system_kaoyan_mysql_data/_data\",\"Name\":\"kaoyan-assistant-system_kaoyan_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=23c4976643bdb9ef163f0fd57abb9961ee1e185cc54fed5a85975840ad41b4a9,com.docker.compose.project=kaoyan-assistant-system,com.docker.compose.version=2.39.2,com.docker.compose.volume=kaoyan_uploads\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/kaoyan-assistant-system_kaoyan_uploads/_data\",\"Name\":\"kaoyan-assistant-system_kaoyan_uploads\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=bcb38e11977fe0d2f979481b8091e2d5b07c6b03a927898a8a099c7a3c1e3598,com.docker.compose.project=lab-safety-system,com.docker.compose.version=2.39.2,com.docker.compose.volume=lab_safety_mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/lab-safety-system_lab_safety_mysql_data/_data\",\"Name\":\"lab-safety-system_lab_safety_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=ccb10dee6ca780e6c4c3f6837fd92f92f70cb87be95d946d1e2b02fa67b48de8,com.docker.compose.project=library-desk-my-run,com.docker.compose.version=2.39.2,com.docker.compose.volume=library-data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/library-desk-my-run_library-data/_data\",\"Name\":\"library-desk-my-run_library-data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=b12da173e6e8636aec96eddd8c50f43340fdcc222f00dbfadf10ddf59f5fcd87,com.docker.compose.project=librarymanagementsystem,com.docker.compose.version=2.39.2,com.docker.compose.volume=mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/librarymanagementsystem_mysql_data/_data\",\"Name\":\"librarymanagementsystem_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=c91299c3560c708f9671ec7ef17d37f836a3b2dedd4fd8cc227dba7618fd9a7d,com.docker.compose.project=pet-care-system,com.docker.compose.version=2.39.2,com.docker.compose.volume=mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/pet-care-system_mysql_data/_data\",\"Name\":\"pet-care-system_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=2c4aed44fe8494844c43abd004d0c61c42c25ee393fc6ae6dec00ae820c62388,com.docker.compose.project=plate-management-system-tmp,com.docker.compose.version=2.39.2,com.docker.compose.volume=plate_mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/plate-management-system-tmp_plate_mysql_data/_data\",\"Name\":\"plate-management-system-tmp_plate_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=fd4f1f7482c81968de839220113e01bfa8fd4ad62ab132cfd64bcbc5a3919f4b,com.docker.compose.project=promotion_service,com.docker.compose.version=2.39.2,com.docker.compose.volume=primary-data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/promotion_service_primary-data/_data\",\"Name\":\"promotion_service_primary-data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/redis-data/_data\",\"Name\":\"redis-data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=54197a8946c9736bfec53992b3441eeb0e125ba15c6229a58e218c50e6d6f35d,com.docker.compose.project=springboot1z964a7c,com.docker.compose.version=2.39.2,com.docker.compose.volume=app_static\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/springboot1z964a7c_app_static/_data\",\"Name\":\"springboot1z964a7c_app_static\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=0dd268f4f00b6e71b4bb6460dedfe088fdf641349bb8bae8afb69e64d38a1bd5,com.docker.compose.project=springboot1z964a7c,com.docker.compose.version=2.39.2,com.docker.compose.volume=mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/springboot1z964a7c_mysql_data/_data\",\"Name\":\"springboot1z964a7c_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.config-hash=9e15d4cff5fffe337c2dfd52e3764ebf4d3fe0557d61da33c0e749b42db63eab,com.docker.compose.project=wine-shop-system,com.docker.compose.version=2.39.2,com.docker.compose.volume=mysql_data\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/wine-shop-system_mysql_data/_data\",\"Name\":\"wine-shop-system_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"com.docker.compose.volume=wine_shop_mysql_data,com.docker.compose.config-hash=9e09e68a3275ec601910802fece3b5e2e58f7e3122988fe91daf98cb193f2821,com.docker.compose.project=wine-shop-system,com.docker.compose.version=2.39.2\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/wine-shop-system_wine_shop_mysql_data/_data\",\"Name\":\"wine-shop-system_wine_shop_mysql_data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}\n",
+      "stderr": ""
+    }
+  },
+  "fullRegressionPassed": false,
+  "regressionPassed": 655,
+  "regressionFailed": 2,
+  "regressionSkipped": 1,
+  "finalHealth": {
+    "stage1": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "testsRun": 131,
+      "durationSeconds": 2.643,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    },
+    "stage2": {
+      "status": "FAIL",
+      "exitCode": 1,
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "testsRun": 220,
+      "durationSeconds": 99.149,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": "4zod1/fixture/acceptance/matrix.json': '034b9e7284ba47f97fc3d56199b5b84992ecf31f8461c65f0a7f0711546ace40', '/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpt554zod1/fixture/acceptance/freeze.json': '1e07d2381e0275e9203d83ebdc87afb470ff1642988741b805f8f032107e2b33', '/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpt554zod1/fixture/acceptance/api.json': '1d88cda04be1432adaa8b3d5f859ceac898f4a5fa35b27e2e56fdd1b45cab679', '/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpt554zod1/fixture/acceptance/browser.json': 'd579f2e57834a015f6412b5c50b8a99f199a20e5b102d71b0f9dcda5f442d135', '/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpt554zod1/fixture/acceptance/state.json': 'ec3866b7231eb114e700015dc7fe8d3281e1479280a75574eec247fefa7c3976', '/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpt554zod1/fixture/acceptance/visual.json': '8f1b02343069e00cf6691fe800e21a7fde2a46f64e28c7e1995d32c1277aa68e', '/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpt554zod1/fixture/acceptance/visual-rules.json': 'ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356', '/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpt554zod1/fixture/acceptance': 'e9c7b588efd0c1547a3eba739a2a219928238ee03a06a2294d891aa1fdc0531b', '/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpt554zod1/fixture/acceptance/context.json': '3f52bb76e55bbadb516c93e04d555cfb195eb92a86f6be0fe9eb79f0d21a6f49'}, 'validationWorkspace': '/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpt554zod1/generated/static-fixture/.blackbox-validation-lspe5ev8/customer', 'buildOutputSourceHash': 'bcd97ff58c8cd3b1f283a768c0b6ad17e478d4082abfb05f7cb7e53be8a12cbf', 'runtimeCleanup': {'status': 'PASS', 'pids': [53589, 53619]}, 'sourceHashVerified': True, 'acceptanceImmutabilityVerified': True, 'failureOwner': None, 'durationSeconds': 2.021}, 'stage7': {'schemaVersion': 1, 'deliveryVersion': 'black-box-portable-delivery-v1', 'status': 'PASS', 'acceptedSourceHash': '86e3131949c7733dfd66b7f42f6183347324585f069b4d496e778060ba17fd9c', 'packagedSourceHash': '86e3131949c7733dfd66b7f42f6183347324585f069b4d496e778060ba17fd9c', 'restoredSourceHash': '86e3131949c7733dfd66b7f42f6183347324585f069b4d496e778060ba17fd9c', 'archiveHash': '6e17f19f04da8607444321d6e83daa4998d4ef181811d67f83c9fdad202f3b2b', 'archiveSize': 3447, 'acceptanceGate': {'status': 'PASS', 'checks': {'stage3': 'PASS', 'stage4': 'PASS', 'stage5': 'PASS'}, 'nonPass': {}}, 'acceptanceResultReferences': {}, 'traceability': {}, 'failureOwner': '', 'evidenceRefs': {'archive': '/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpt554zod1/evidence/delivery/static-fixture.zip', 'manifest': '/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpt554zod1/evidence/delivery/delivery-manifest.json', 'restoredWorkspace': '/private/var/folders/y1/dqmzk9s123vg5n8mxmfprjdm0000gn/T/tmpt554zod1/restores/static-fixture'}, 'performance': {'sourceIdentitySeconds': 0.001, 'hygieneAndContentAuditSeconds': 0.004, 'packagingSeconds': 0.002, 'archiveVerificationSeconds': 0.001, 'freshExtractionSeconds': 0.004, 'restoredBuildAndRuntimeSeconds': 0.764, 'totalDeliveryVerificationSeconds': 0.779}, 'demoAssets': {'status': 'NOT_PRESENT', 'assets': [], 'reason': 'No external demo assets declared.'}, 'secretScanStatus': 'PASS', 'pathPortabilityStatus': 'PASS', 'secretFindings': [], 'pathFindings': [], 'archiveAudit': {'status': 'PASS', 'fileCount': 12, 'includedTopLevelComponents': ['README.md', 'backend', 'docker-compose.yml', 'frontend'], 'forbiddenEntries': [], 'entryCount': 12}, 'readmeValidation': {'status': 'PASS', 'path': 'README.md', 'checks': {'prerequisitesOrSetup': True, 'startup': True, 'access': True, 'shutdown': True}}, 'restoredDemoAssets': {'status': 'NOT_PRESENT', 'assets': [], 'reason': 'No external demo assets declared.'}, 'restoredBackendBuild': {'status': 'PASS', 'backendKind': 'NODE', 'detectedBuildSystem': 'NPM', 'dependencyInstallStatus': 'PASS', 'buildStatus': 'PASS', 'syntaxValidationStatus': 'NOT_RUN', 'commands': [{'name': 'npm-install', 'command': ['npm', 'ci', '--no-audit', '--no-fund'], 'result': {'status': 'PASS', 'exitCode': 0, 'stdout': '\\nup to date in 118ms\\n', 'stderr': '', 'durationSeconds': 0.191}}, {'name': 'npm-build', 'command': ['npm', 'run', 'build'], 'result': {'status': 'PASS', 'exitCode': 0, 'stdout': '\\n> acceptance-backend@1.0.0 build\\n> node --check server.cjs\\n\\n', 'stderr': '', 'durationSeconds': 0.113}}], 'durationSeconds': 0.304}, 'restoredFrontendBuild': {'verificationVersion': 'frontend-verification-v1', 'frontendRequired': True, 'frontendExists': True, 'frontendKind': 'STATIC', 'buildStepApplicable': False, 'buildStatus': 'NOT_APPLICABLE', 'commands': [], 'htmlArtifacts': [{'path': 'index.html', 'sha256': '8d91f49161b592eed8810e537b5186534f5e84376717ef61d99a6577707d9bbb'}], 'staticAssets': [{'path': 'app.js', 'sha256': 'a04481ff4aca783a246588515c0f7dda91c3033e1afb80fd2dd9bab324a3c4ad'}, {'path': 'style.css', 'sha256': '691db2c1a747287ae26a927a48853ad5d58de9b591ced795a8d3bee38bc0d510'}], 'status': 'PASS', 'durationSeconds': 0.0}, 'restoredRuntimeStartup': {'status': 'PASS', 'identity': 'bb_acceptance_d50d13a3fee64318b401', 'commands': [], 'backendProbe': {'status': 'PASS', 'url': 'http://127.0.0.1:60825/health', 'httpStatus': 200}, 'frontendProbe': {'status': 'PASS', 'url': 'http://127.0.0.1:60828/', 'httpStatus': 200}, 'urls': {'backend': 'http://127.0.0.1:60825', 'frontend': 'http://127.0.0.1:60828'}, 'pids': [53660, 53661], 'backendReachable': True, 'frontendReachable': True, 'cleanup': {'status': 'PASS', 'pids': [53660, 53661]}}, 'backendReachable': True, 'frontendReachable': True, 'manifestValidation': {'status': 'PASS', 'errors': []}, 'durationSeconds': 0.779}, 'crossStageConsistency': True, 'noFrontendPackageRequired': True, 'durationSeconds': 3.562}\n\n----------------------------------------------------------------------\nRan 220 tests in 98.923s\n\nFAILED (failures=2)\n"
+    },
+    "stage3": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/backend_acceptance/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "testsRun": 24,
+      "durationSeconds": 0.753,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    },
+    "stage4": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/browser_acceptance/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "testsRun": 28,
+      "durationSeconds": 0.436,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    },
+    "stage5": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/visual_qa/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "testsRun": 14,
+      "durationSeconds": 0.093,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    },
+    "diversity": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/ui_diversity/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "testsRun": 8,
+      "durationSeconds": 0.049,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    },
+    "stage6": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/repair/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "testsRun": 176,
+      "durationSeconds": 260.496,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    },
+    "stage7": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "testsRun": 57,
+      "durationSeconds": 16.327,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "failureTail": ""
+    },
+    "maven-test": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "mvn",
+        "test"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend",
+      "testsRun": 0,
+      "durationSeconds": 11.703,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    },
+    "maven-package": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "mvn",
+        "package"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend",
+      "testsRun": 0,
+      "durationSeconds": 11.675,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    },
+    "frontend-build": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend",
+      "testsRun": 0,
+      "durationSeconds": 4.704,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    },
+    "python-syntax": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-c",
+        "import ast,pathlib; [ast.parse(p.read_text(),filename=str(p)) for p in pathlib.Path('requirement-workflow/blackbox').rglob('*.py')]"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "testsRun": 0,
+      "durationSeconds": 0.18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    },
+    "node-syntax": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-c",
+        "import pathlib,subprocess; [subprocess.check_call(['node','--check',str(p)]) for p in pathlib.Path('requirement-workflow/blackbox').rglob('*') if p.suffix in {'.cjs','.mjs'}]"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "testsRun": 0,
+      "durationSeconds": 0.269,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    },
+    "git-diff-check": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "testsRun": 0,
+      "durationSeconds": 0.122,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    },
+    "git-fsck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "git",
+        "fsck",
+        "--full"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "testsRun": 0,
+      "durationSeconds": 6.357,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failureTail": ""
+    }
+  },
+  "frameworkMavenTestCounts": {
+    "maven-test": 26,
+    "maven-package": 26
+  },
+  "healthReruns": 0,
+  "healthEnvironmentQualification": "The measurement health launcher exported NODE_PATH to the installed frontend/node_modules for all suites. Two generation tests assume unavailable Playwright without isolating that environment; actual browser execution contradicts their expectations. No fixture/production patch or rerun was performed.",
+  "customerWorkspace": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/expense-reimbursement-reliability-e2e-20260908T092037Z/customer",
+  "restoredWorkspace": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/restores/expense-reimbursement-reliability-e2e-20260908T092037Z",
+  "deliveryArtifact": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/execution/portable-delivery/expense-reimbursement-reliability-e2e-20260908T092037Z.zip",
+  "archiveHash": "c2f44a8e08943b339bcf1ed5202519c37d887336242f59190dac65ec3d2f75c0",
+  "startupCommand": "APP_PORT=0 docker compose -p clearledger-reliability-demo up --build -d",
+  "frontendUrlDiscovery": "docker compose -p clearledger-reliability-demo port frontend 80",
+  "backendUrlDiscovery": "Same discovered frontend origin, API prefix /api; health endpoint /api/health. The app service is internal in the delivered Compose file.",
+  "urlQualification": "All measurement runtimes are cleaned up; prior discovered URLs are evidence, not currently running services.",
+  "stage2ObservedUrls": {
+    "backend": "http://127.0.0.1:60522",
+    "frontend": "http://127.0.0.1:60523"
+  },
+  "restoredObservedUrls": {
+    "backend": "http://127.0.0.1:55006",
+    "frontend": "http://127.0.0.1:55007"
+  },
+  "restoredUrlAuthority": "OWNED_DOCKER_COMPOSE_PORT",
+  "originalRuntimeUrlsUsed": false,
+  "demoPassword": "ClearLedger-demo1!",
+  "demoAccounts": [
+    {
+      "username": "emma.demo",
+      "role": "EMPLOYEE",
+      "department": "Consulting"
+    },
+    {
+      "username": "liam.demo",
+      "role": "EMPLOYEE",
+      "department": "Consulting"
+    },
+    {
+      "username": "maya.demo",
+      "role": "EMPLOYEE",
+      "department": "Technology"
+    },
+    {
+      "username": "noah.demo",
+      "role": "EMPLOYEE",
+      "department": "Technology"
+    },
+    {
+      "username": "olivia.demo",
+      "role": "MANAGER",
+      "department": "Consulting"
+    },
+    {
+      "username": "ethan.demo",
+      "role": "MANAGER",
+      "department": "Technology"
+    },
+    {
+      "username": "sophia.demo",
+      "role": "FINANCE",
+      "department": "Consulting"
+    }
+  ],
+  "customerBackendTests": 9,
+  "customerFrontendTests": 3,
+  "canonicalWallClockSeconds": 1820.506,
+  "totalMeasurementWallClockSeconds": 2368.407,
+  "recommendedNextAction": "DIAGNOSE_CANONICAL_HOST_BINDING_FREEZE_GLOBAL_ACCEPTANCE_SUPPRESSION",
+  "evidenceHashes": {
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/requirements.md": "357d824263082950bf0980d2e81a424baccb9ebd8181ff605e8843d405b7d98c",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/configuration.json": "0e6dcfa50bfa325db297c1bd48ab2dd9b4b7348e6fd63607a8f67570ed94db8e",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/destination.json": "d2fa7ef465de893ad0afe7649e94fce9948bd8a96eccf58a72850b7d18bf982d",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/execution/structural-preflight.json": "77556b75eb49f39c5aa91b67c0f8191d259d9ef530293917eb6f8c6b6d107075",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/execution/artifact-readiness-trace.json": "7b519c7b55bfb5ef80a66e31e482a9f1a8b6c0411eb925cac69d2a98ab3cdb4d",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/execution/stage1/semantic-compilation-invocation.json": "7680e60f73846803c6352cf98bb212270ba31c81e988b9af154d803b6a38df60",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/execution/stage1/black-box-acceptance-plan-v1.json": "3886577d4891ee04f41cd9fe298749108a31e39234fdcf8e8357eb3d77939470",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/execution/generation/independent-engineering-result.json": "6a6e1faa2f5d5a8170bc3d8b2f7bee287fb724f608aeed634cb27ca262ea9a34",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/execution/repair/early-result.json": "83c5a94d4ef800a642633c6378fe71189e2604190deca30e95a99c54710b9811",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/execution/bindings/host-freeze/host-binding-validation.json": "1eb33c31b770c09484091e5f0c0739883d7b0b28534dee9a8e06f8201e906f2a",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/execution/bindings/source/bindings.cjs": "231fa4f5a9edb2aa9f259c85958db66074f91aa21209f09574ef21d6cb833f2a",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/execution/delivery/final-source-snapshot.json": "7347ef2824db7c535aa6e650805a06d413d8a98a0197512c7cf3d2c2c88237a3",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/execution/portable-delivery/portable-delivery-result.json": "cc72c6c32f1dfb3a2d137aa5e50663763e00d44253ebeb2ebc8e507e040882bc",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/execution/canonical-result.json": "6d4a21494eb10b1d20e37d0b8ff8aea5c2c1f7a268b0695e79dd077e9e0dc43d",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/integrity-after.json": "5cd366d5e34dab52825cdb04ea75bba19ff893b7979a65a42571d5c6a507b609",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/expense-reimbursement-reliability-e2e-20260908T092037Z/final-health/verification-result.json": "db9d4fc46253eff98c8e7c98483d6ec115fb0f00dcf6aeddc912fb749f1b4cb4"
+  },
+  "requiredFinalLines": [
+    "Runnable Demo Produced = YES",
+    "Core Demo Workflows = 0/5",
+    "Demo Presentable = PARTIAL",
+    "Usable Demo With Findings = NO",
+    "Stage 3 API Acceptance Reached = NO",
+    "API Execution = 0/37",
+    "API Judgment = 0 PASS / 0 FAIL / 37 UNVERIFIED / 37 BLOCKED_DEPENDENCY / 0 FRAMEWORK_ERROR",
+    "Stage 4 Browser Acceptance Reached = NO",
+    "Browser Execution = 0/0",
+    "Browser Judgment = 0 PASS / 0 FAIL / 0 UNVERIFIED / 0 BLOCKED_DEPENDENCY / 0 FRAMEWORK_ERROR",
+    "Stage 5 Visual QA Reached = NO",
+    "Stage 6 Used = YES",
+    "Stage 6 Repair Rounds = 1",
+    "Customer Findings Recovered = 1",
+    "Customer Findings Remaining = 1",
+    "Non-Customer Findings Consumed Repair Budget = 0",
+    "Delivery Produced = YES",
+    "Delivery Verified = NO",
+    "Fresh Restore Executed = YES",
+    "Fresh Restore Passed = YES",
+    "Framework-Caused Independent Acceptance Branches Not Reached = 3",
+    "Framework Fatal Blocker = NO",
+    "Domain-Specific Framework Patch Added = NO",
+    "Framework Functional Changes During E2E = 0",
+    "Acceptance Truth Mutations = 0",
+    "Manual Customer Source Edits = 0",
+    "Whole-App Regeneration Attempts = 0",
+    "Synthetic PASS Used = NO",
+    "Full Regression = FAIL",
+    "Regression Tests Passed = 655",
+    "Regression Tests Skipped = 1",
+    "Maven Tests/Package = PASS",
+    "Frontend Build = PASS",
+    "Syntax Checks = PASS",
+    "git diff --check = PASS",
+    "git fsck --full = PASS"
+  ]
+}

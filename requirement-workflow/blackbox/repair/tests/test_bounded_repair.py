@@ -6,7 +6,6 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[4]
-CUSTOMER_ROOT = Path("/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers")
 BLACKBOX = ROOT / "requirement-workflow" / "blackbox"
 REPAIR_PATH = BLACKBOX / "repair" / "bounded_repair.py"
 
@@ -108,7 +107,7 @@ class SequenceRevalidator:
 
 class BoundedRepairTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(dir=str(CUSTOMER_ROOT))
+        self.tmp = tempfile.TemporaryDirectory(prefix="stage6-test-")
         self.root = Path(self.tmp.name)
         self.customer = self.root / "customer"
         self.customer.mkdir()
@@ -122,6 +121,10 @@ class BoundedRepairTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def run_repair(self, findings, provider=None, revalidator=None, protected_paths=None, framework_root=None, max_rounds=2, initial_validation_result=None):
+        initial_validation_result = dict(initial_validation_result or {})
+        initial_validation_result.setdefault('sourceHash', repair.tree_hash(self.customer))
+        initial_validation_result.setdefault('sourceHashVerified', True)
+        initial_validation_result.setdefault('findings', findings)
         return repair.run_bounded_repair(
             self.customer,
             findings,
@@ -133,6 +136,7 @@ class BoundedRepairTests(unittest.TestCase):
             max_rounds=max_rounds,
             timeout_seconds=5,
             initial_validation_result=initial_validation_result,
+            customer_root=self.root,
         )
 
     def test_collects_backend_browser_and_visual_findings(self):
@@ -144,7 +148,7 @@ class BoundedRepairTests(unittest.TestCase):
 
     def test_routes_only_customer_owned_findings_to_repair(self):
         routed = repair.route_findings([customer_finding(), customer_finding("framework", "FRAMEWORK")])
-        self.assertEqual("BLOCKED", routed["status"])
+        self.assertEqual("REPAIR_REQUIRED", routed["status"])
         self.assertEqual(1, len(routed["repairable"]))
         self.assertEqual(1, len(routed["nonRepairable"]))
 
@@ -171,6 +175,55 @@ class BoundedRepairTests(unittest.TestCase):
         self.assertNotIn("--add-dir", command)
         self.assertNotIn("danger-full-access", command)
 
+    def test_large_evidence_and_history_are_indexed_without_losing_bundle_truth(self):
+        finding = customer_finding()
+        finding['actualResult'] = 'failure ' * 10000
+        finding['evidenceRefs'] = ['evidence/' + str(i) + '.png' for i in range(1000)]
+        finding['evidence']['largeResponse'] = 'x' * 500000
+        history = [dict(round=1, repairResult={'summary': 'first repair'}, revalidation={'response': 'z' * 500000})]
+        path = self.output / 'bundle.json'
+        bundle = repair.evidence_bundle([finding], path, history)
+        prompt = repair.compile_repair_prompt(self.customer, 2, 'hash', [finding], path,
+            self.output / 'result.json', [self.protected], history)
+        self.assertLess(len(prompt), 12000)
+        self.assertIn('/repairableFindings/0', prompt)
+        self.assertIn('/priorRepairHistory/0', prompt)
+        self.assertIn(repair.data_hash(finding), prompt)
+        self.assertIn(finding['evidenceRefs'][0], prompt)
+        self.assertNotIn(finding['evidenceRefs'][-1], prompt)
+        self.assertEqual(finding, bundle['repairableFindings'][0])
+        self.assertEqual(history, json.loads(path.read_text())['priorRepairHistory'])
+
+    def test_provider_failure_receipt_survives_missing_result_without_retry(self):
+        class FailingProvider:
+            calls = 0
+
+            def repair(self, *args):
+                self.calls += 1
+                return {'status': 'FAIL', 'exitCode': 1, 'stderr': 'provider-specific error'}
+
+        provider = FailingProvider()
+        validation = SequenceRevalidator([])
+        with self.assertRaises(repair.RepairError) as caught:
+            self.run_repair([customer_finding()], provider=provider, revalidator=validation)
+        receipt = json.loads((self.output / 'round-1/repair-invocation.json').read_text())
+        self.assertEqual('provider-specific error', receipt['stderr'])
+        self.assertEqual('PROVIDER', caught.exception.failureOwner)
+        self.assertEqual((1, 0), (provider.calls, validation.calls))
+        self.assertFalse((self.output / 'round-1/repair-result.json').exists())
+        self.assertEqual(0, repair.reserve_round(self.customer.resolve(), 2))
+
+    def test_successful_provider_without_canonical_result_is_not_customer_failure(self):
+        class NoResultProvider:
+            def repair(self, *args):
+                return {'status': 'PASS', 'exitCode': 0, 'stdout': 'no artifact'}
+
+        with self.assertRaises(repair.RepairError) as caught:
+            self.run_repair([customer_finding()], provider=NoResultProvider())
+        self.assertEqual('PROVIDER', caught.exception.failureOwner)
+        self.assertIn('canonical result', str(caught.exception))
+        self.assertTrue((self.output / 'round-1/repair-invocation.json').is_file())
+
     def test_repair_result_schema_validation(self):
         result = {"schemaVersion": 1, "round": 1, "status": "FIXED", "customerWorkspace": str(self.customer), "sourceFilesChanged": [], "summary": "", "findingsAddressed": [], "findingsNotAddressed": [], "customerLocalChecks": [], "unresolvedIssues": []}
         self.assertEqual("PASS", repair.validate_repair_result(result, 1, self.customer)["status"])
@@ -186,6 +239,7 @@ class BoundedRepairTests(unittest.TestCase):
 
     def test_environment_framework_and_adapter_findings_consume_zero_rounds(self):
         for owner in ["ENVIRONMENT", "FRAMEWORK", "ACCEPTANCE_ADAPTER"]:
+            self.output = self.root / ("repair-" + owner)
             provider = MockProvider()
             result = self.run_repair([customer_finding(owner=owner)], provider=provider)
             self.assertEqual("BLOCKED", result["status"])

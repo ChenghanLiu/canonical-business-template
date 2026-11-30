@@ -1,0 +1,390 @@
+{
+  "task": "FIX_STATIC_FRONTEND_BUILD_APPLICABILITY_AND_SHARED_VERIFICATION_STATUS_CONTRACT",
+  "status": "COMPLETE",
+  "frameworkRepository": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+  "statusContract": {
+    "version": "frontend-verification-v1",
+    "producer": "requirement-workflow/blackbox/generation/provider/boundary.py:verify_frontend_build",
+    "predicate": "requirement-workflow/blackbox/generation/provider/boundary.py:frontend_verification_passed",
+    "statuses": {
+      "NOT_PRESENT": "buildStatus means actual frontend absence. Required absence has overall status FAIL; explicit optional absence cannot pass a required gate.",
+      "NOT_APPLICABLE": "Recognized, readable, nonempty static HTML and CSS/JS artifact set has no source-build step. Overall PASS is artifact-only, never runtime/browser acceptance.",
+      "PASS": "Overall artifact/build verification succeeded. With an applicable npm build, buildStatus PASS means command succeeded.",
+      "FAIL": "Required frontend missing, malformed artifacts/metadata, or command failure.",
+      "UNSUPPORTED_BUILD_SYSTEM": "Present UNKNOWN frontend; applicability unknown; buildStatus NOT_RUN; no automatic static success.",
+      "TIMEOUT": "Command timeout; environment-owned; does not pass.",
+      "ENVIRONMENT_BLOCKED": "Unavailable executable or file I/O failure; does not pass."
+    },
+    "expectationAuthority": "Existing full-stack verification/runtime convention: all three production consumers require frontend. Frozen obligation selection remains unchanged; absence of UI obligations is not treated as optionality.",
+    "staticSignals": [
+      "No frontend/package.json",
+      "Nonempty readable root HTML or HTM file with any name",
+      "Nonempty readable CSS, JS or MJS assets",
+      "No artifact symlinks or recognized unbuilt TS/JSX/Vue/Svelte/preprocessor sources"
+    ],
+    "limitations": [
+      "Bounded detector, not universal frontend discovery.",
+      "Inline-only HTML and unsupported layouts/toolchains remain unsupported.",
+      "No source semantic parsing or behavioral validity inferred.",
+      "Stage 2 Compose-status reachability inference is unchanged; real HTTP proof is supplied by acceptance runtime and delivery."
+    ]
+  },
+  "frontendExistenceSeparated": true,
+  "buildApplicabilitySeparated": true,
+  "staticFrontendRecognized": true,
+  "missingFrontendDistinct": true,
+  "unknownFrontendDistinct": true,
+  "stage2Semantics": {
+    "verificationVersion": "frontend-verification-v1",
+    "frontendRequired": true,
+    "frontendExists": true,
+    "frontendKind": "STATIC",
+    "buildStepApplicable": false,
+    "buildStatus": "NOT_APPLICABLE",
+    "status": "PASS",
+    "htmlArtifacts": [
+      {
+        "path": "index.html",
+        "sha256": "8d91f49161b592eed8810e537b5186534f5e84376717ef61d99a6577707d9bbb"
+      }
+    ],
+    "staticAssets": [
+      {
+        "path": "app.js",
+        "sha256": "a04481ff4aca783a246588515c0f7dda91c3033e1afb80fd2dd9bab324a3c4ad"
+      },
+      {
+        "path": "style.css",
+        "sha256": "691db2c1a747287ae26a927a48853ad5d58de9b591ced795a8d3bee38bc0d510"
+      }
+    ]
+  },
+  "stage6Semantics": {
+    "verificationVersion": "frontend-verification-v1",
+    "frontendRequired": true,
+    "frontendExists": true,
+    "frontendKind": "STATIC",
+    "buildStepApplicable": false,
+    "buildStatus": "NOT_APPLICABLE",
+    "status": "PASS",
+    "htmlArtifacts": [
+      {
+        "path": "index.html",
+        "sha256": "8d91f49161b592eed8810e537b5186534f5e84376717ef61d99a6577707d9bbb"
+      }
+    ],
+    "staticAssets": [
+      {
+        "path": "app.js",
+        "sha256": "a04481ff4aca783a246588515c0f7dda91c3033e1afb80fd2dd9bab324a3c4ad"
+      },
+      {
+        "path": "style.css",
+        "sha256": "691db2c1a747287ae26a927a48853ad5d58de9b591ced795a8d3bee38bc0d510"
+      }
+    ]
+  },
+  "stage7Semantics": {
+    "verificationVersion": "frontend-verification-v1",
+    "frontendRequired": true,
+    "frontendExists": true,
+    "frontendKind": "STATIC",
+    "buildStepApplicable": false,
+    "buildStatus": "NOT_APPLICABLE",
+    "status": "PASS",
+    "htmlArtifacts": [
+      {
+        "path": "index.html",
+        "sha256": "8d91f49161b592eed8810e537b5186534f5e84376717ef61d99a6577707d9bbb"
+      }
+    ],
+    "staticAssets": [
+      {
+        "path": "app.js",
+        "sha256": "a04481ff4aca783a246588515c0f7dda91c3033e1afb80fd2dd9bab324a3c4ad"
+      },
+      {
+        "path": "style.css",
+        "sha256": "691db2c1a747287ae26a927a48853ad5d58de9b591ced795a8d3bee38bc0d510"
+      }
+    ]
+  },
+  "crossStageConsistency": "PASS",
+  "staticFrontendRuntimeRequired": true,
+  "browserAcceptancePreserved": true,
+  "fullRegressionStatus": "PASS",
+  "regression": {
+    "status": "PASS",
+    "groups": {
+      "stage1": {
+        "status": "PASS",
+        "testsRun": 16,
+        "skipped": 0,
+        "skipReasons": [],
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 0.072,
+        "modules": [
+          "tests/test_acceptance_plan_stage1.py"
+        ]
+      },
+      "stage2": {
+        "status": "PASS",
+        "testsRun": 126,
+        "skipped": 0,
+        "skipReasons": [],
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 44.974,
+        "modules": [
+          "generation/tests/test_stage2_generation.py",
+          "generation/tests/test_backend_build_verifier.py",
+          "generation/tests/test_codex_confinement.py",
+          "generation/tests/test_finding_handoff.py",
+          "generation/tests/test_node_test_policy.py",
+          "generation/tests/test_frontend_verification.py",
+          "generation/tests/test_frontend_integration.py"
+        ]
+      },
+      "stage3": {
+        "status": "PASS",
+        "testsRun": 19,
+        "skipped": 0,
+        "skipReasons": [],
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 1.373,
+        "modules": [
+          "backend_acceptance/tests/test_backend_acceptance.py"
+        ]
+      },
+      "stage4": {
+        "status": "PASS",
+        "testsRun": 24,
+        "skipped": 0,
+        "skipReasons": [],
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 1.509,
+        "modules": [
+          "browser_acceptance/tests/test_browser_acceptance.py"
+        ]
+      },
+      "stage5": {
+        "status": "PASS",
+        "testsRun": 20,
+        "skipped": 0,
+        "skipReasons": [],
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 0.163,
+        "modules": [
+          "visual_qa/tests/test_visual_qa.py",
+          "ui_diversity/tests/test_ui_diversity.py"
+        ]
+      },
+      "stage6": {
+        "status": "PASS",
+        "testsRun": 46,
+        "skipped": 0,
+        "skipReasons": [],
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 55.339,
+        "modules": [
+          "repair/tests/test_bounded_repair.py",
+          "repair/tests/test_real_revalidation.py"
+        ]
+      },
+      "stage7": {
+        "status": "PASS",
+        "testsRun": 31,
+        "skipped": 1,
+        "skipReasons": [
+          "bounded live delivery smoke is opt-in"
+        ],
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 5.75,
+        "modules": [
+          "delivery/tests/test_portable_delivery.py"
+        ]
+      }
+    },
+    "durationSeconds": 109.183,
+    "testsRun": 282,
+    "skipped": 1
+  },
+  "focusedFrontendTests": {
+    "status": "PASS",
+    "tests": 25,
+    "unit": 20,
+    "integration": 5,
+    "durationSeconds": 13.892
+  },
+  "buildVerification": {
+    "mavenTest": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 13.741,
+      "command": [
+        "mvn",
+        "test"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend",
+      "log": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/static-frontend-shared-contract-fix-smoke-20260905T022900Z/mavenTest.log"
+    },
+    "mavenPackage": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 12.574,
+      "command": [
+        "mvn",
+        "package"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend",
+      "log": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/static-frontend-shared-contract-fix-smoke-20260905T022900Z/mavenPackage.log"
+    },
+    "frontendBuild": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 4.776,
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend",
+      "log": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/static-frontend-shared-contract-fix-smoke-20260905T022900Z/frontendBuild.log"
+    }
+  },
+  "syntaxAndGit": {
+    "pythonSyntax": {
+      "status": "PASS",
+      "files": 49,
+      "durationSeconds": 0.076,
+      "method": "ast.parse; no bytecode emitted"
+    },
+    "nodeSyntax": {
+      "status": "PASS",
+      "files": 5,
+      "durationSeconds": 0.312,
+      "checks": [
+        {
+          "path": "requirement-workflow/blackbox/generation/tests/fixtures/static-frontend/app.js",
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "path": "requirement-workflow/blackbox/generation/tests/fixtures/static-server.cjs",
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "path": "requirement-workflow/blackbox/repair/tests/fixtures/browser-adapter.cjs",
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "path": "requirement-workflow/blackbox/repair/tests/fixtures/counter-backend.cjs",
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "path": "requirement-workflow/blackbox/repair/tests/fixtures/counter-frontend.cjs",
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    "gitDiffCheck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "gitFsck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "staticIntegrationSmoke": {
+    "status": "PASS",
+    "evidencePath": "requirement-workflow/runs/static-frontend-shared-contract-fix-smoke-20260905T022900Z/static-frontend-smoke-result.json",
+    "codexInvoked": false,
+    "deterministicFixture": true,
+    "runtimeMode": "NATIVE_DOCKER",
+    "durationSeconds": 45.156,
+    "fixtureRoot": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/static-frontend-contract-smoke-5df77f52b958",
+    "stage2": "PASS_TO_BLACK_BOX_VALIDATION",
+    "realRevalidation": "PASS",
+    "stage3": "PASS",
+    "stage4": "PASS",
+    "stage5": "PASS",
+    "stage7": "PASS",
+    "noFrontendPackageRequired": true,
+    "realHttpProbes": {
+      "acceptance": {
+        "backend": {
+          "httpStatus": 200,
+          "status": "PASS",
+          "url": "http://127.0.0.1:55001/health"
+        },
+        "frontend": {
+          "httpStatus": 200,
+          "status": "PASS",
+          "url": "http://127.0.0.1:55000/"
+        }
+      },
+      "restore": {
+        "backend": {
+          "httpStatus": 200,
+          "status": "PASS",
+          "url": "http://127.0.0.1:50451/health"
+        },
+        "frontend": {
+          "httpStatus": 200,
+          "status": "PASS",
+          "url": "http://127.0.0.1:50452/"
+        }
+      }
+    },
+    "cleanup": {
+      "stage2": "PASS",
+      "realRevalidation": "PASS",
+      "stage7": "PASS",
+      "unrelatedContainersPreserved": true
+    },
+    "acceptedSourceHash": "fec76d8c3195cd06c0134c6e1f40aefe6cca80dd8b23f1d7115b8f6a23ae61bb",
+    "packagedSourceHash": "fec76d8c3195cd06c0134c6e1f40aefe6cca80dd8b23f1d7115b8f6a23ae61bb",
+    "restoredSourceHash": "fec76d8c3195cd06c0134c6e1f40aefe6cca80dd8b23f1d7115b8f6a23ae61bb",
+    "customerRepairInvoked": false
+  },
+  "scope": {
+    "productionFilesModified": 3,
+    "customPrintSpecificRulesAdded": 0,
+    "staticFrontendBusinessRulesAdded": 0,
+    "frontendDslAdded": false,
+    "sourceSemanticScannerAdded": false,
+    "masterPromptChanged": false,
+    "acceptanceModelChanged": false,
+    "canonicalFindingContractChanged": false,
+    "nodeCustomerTestPolicyChanged": false,
+    "realRevalidationWeakened": false,
+    "r4CustomerChanged": false,
+    "r4EvidenceChanged": false,
+    "r4Resumed": false,
+    "benchmarkRestarted": false,
+    "codexLiveInvocations": 0
+  },
+  "immutabilityEvidence": "requirement-workflow/runs/static-frontend-shared-contract-fix-smoke-20260905T022900Z/source-scope-and-immutability.json",
+  "recommendedNextAction": "RUN_BLACK_BOX_AGENTIC_V1_CLEAN_END_TO_END_BENCHMARK_CUSTOM_PRINT_R5",
+  "nextActionExecuted": false
+}

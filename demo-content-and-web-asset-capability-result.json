@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "task": "IMPLEMENT_BLACK_BOX_AGENTIC_V1_DEMO_CONTENT_AND_WEB_ASSET_CAPABILITY",
+  "status": "PASS",
+  "capabilityImplemented": true,
+  "existingSeedCapabilityReused": true,
+  "existingAssetCapabilityReused": true,
+  "reuseQualification": "Native customer bootstrap and safe demo credentials retained. Existing black-box packaging/runtime/hash gates reused. Older canonical entity-bound media/seed runtime NOT imported; useful provenance/local-web policies retained.",
+  "demoContentContractAdded": true,
+  "coherentSeedDataRequired": true,
+  "workflowStateDiversitySupported": true,
+  "roleDemoAccountsSupported": true,
+  "deterministicBootstrapRequired": true,
+  "idempotentBootstrapRequired": true,
+  "acceptanceResetCompatibility": "PASS",
+  "webAssetAcquisitionSupported": true,
+  "aiGeneratedImagesProhibited": true,
+  "remoteHotlinkOnlyAssetsAllowed": false,
+  "localAssetPackagingRequired": true,
+  "provenanceManifestImplemented": true,
+  "assetContentHashRecorded": true,
+  "invalidAssetDetection": true,
+  "deliveryIncludesAssets": true,
+  "freshRestoreAssetVerification": "PASS",
+  "domainSpecificSeedRulesAdded": 0,
+  "domainSpecificAssetRulesAdded": 0,
+  "businessSeedDslAdded": false,
+  "imageGenerationPipelineAdded": false,
+  "customerSourceSemanticScannerAdded": false,
+  "centralFrameworkMediaRepositoryAdded": false,
+  "aiImageGenerationUsed": false,
+  "aiImageGenerationApisIntegrated": false,
+  "textToImageModelsIntegrated": false,
+  "fullRegressionPassed": true,
+  "regressionPassedCount": 373,
+  "regressionSkippedCount": 1,
+  "regressionResults": {
+    "groups": {
+      "stage1": {
+        "status": "PASS",
+        "testsRun": 46,
+        "passed": 46,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skipReasons": [],
+        "durationSeconds": 0.068
+      },
+      "stage2": {
+        "status": "PASS",
+        "testsRun": 171,
+        "passed": 171,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skipReasons": [],
+        "durationSeconds": 66.544
+      },
+      "stage3": {
+        "status": "PASS",
+        "testsRun": 19,
+        "passed": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skipReasons": [],
+        "durationSeconds": 2.662
+      },
+      "stage4": {
+        "status": "PASS",
+        "testsRun": 24,
+        "passed": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skipReasons": [],
+        "durationSeconds": 1.859
+      },
+      "stage5": {
+        "status": "PASS",
+        "testsRun": 22,
+        "passed": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skipReasons": [],
+        "durationSeconds": 0.161
+      },
+      "stage6": {
+        "status": "PASS",
+        "testsRun": 47,
+        "passed": 47,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skipReasons": [],
+        "durationSeconds": 67.136
+      },
+      "stage7": {
+        "status": "PASS",
+        "testsRun": 45,
+        "passed": 44,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "skipReasons": [
+          "bounded live delivery smoke is opt-in"
+        ],
+        "durationSeconds": 15.886
+      }
+    },
+    "status": "PASS",
+    "durationSeconds": 154.645,
+    "testsRun": 374,
+    "passed": 373,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "frameworkBuildResults": {
+    "mavenTest": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 14.17
+    },
+    "mavenPackage": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 13.256
+    },
+    "frontendBuild": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 7.25
+    },
+    "gitFsck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 5.442
+    },
+    "gitDiffCheck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.191
+    }
+  },
+  "frameworkMavenTestsPassed": 26,
+  "newRegressionTestsAdded": 33,
+  "newNativeJavaFixtureTestsPassed": 3,
+  "pythonSyntaxFilesValidated": 59,
+  "newProductionModulesAdded": 1,
+  "newProductionSchemasAdded": 1,
+  "newStandaloneSchemaFilesAdded": 0,
+  "schemaJustification": "One minimal version-1 file-provenance manifest validated in the new asset module. No demo-content manifest, seed graph or runtime business DSL.",
+  "changedProductionAndDocumentationFiles": [
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompts/customer-completeness-rules-v1.md",
+      "category": "generation-contract change",
+      "change": "Native demo content, roles, bootstrap/reset, no-AI and asset request/receipt policy."
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompts/ui-quality-contract-v1.md",
+      "category": "generation-contract change",
+      "change": "Optional local real imagery, accessible alternatives and stable dimensions."
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/ui_brief.py",
+      "category": "generation-contract change",
+      "change": "Generic demo-content guidance and asset policy; no new domain branches."
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/prompt_compiler.py",
+      "category": "generation-contract change",
+      "change": "Two completion-checklist requirements in the existing compiled prompt."
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/demo_assets.py",
+      "category": "asset-acquisition boundary",
+      "change": "One bounded HTTPS/image/provenance module with offline local serving verification."
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py",
+      "category": "validation integration",
+      "change": "Post-provider acquisition before independent builds, source hashing and existing canonical finding collection."
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/acceptance_runtime.py",
+      "category": "validation integration",
+      "change": "Existing owned runtime verifies locally served image bytes."
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/visual_qa/visual_qa.py",
+      "category": "validation integration",
+      "change": "Required images with failed browser decode yield a blocking objective finding."
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/portable_delivery.py",
+      "category": "delivery integration",
+      "change": "Offline asset validation, exclusion checks and mandatory restored local serving proof."
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/DEMO_CONTENT_AND_ASSETS.md",
+      "category": "documentation",
+      "change": "Contract, bounds, dependencies, failure handling, limits and portability."
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/README.md",
+      "category": "documentation",
+      "change": "Link to the demo-content and asset contract."
+    }
+  ],
+  "changedProductionAndDocumentationFileCount": 11,
+  "existingComponentsReused": [
+    "Existing compiled Master Prompt and module/hash pipeline",
+    "Existing UI Design Brief",
+    "Existing Codex provider confinement and canonical result capture",
+    "Native customer bootstrap and existing demo credential convention",
+    "Existing canonical finding collection and repair ownership routing",
+    "Existing owned acceptance runtime and Stage 3-to-4 reset contract",
+    "Existing objective Stage-5 browser evidence evaluation",
+    "Existing Stage-7 source packaging, archive hash chain and fresh restore"
+  ],
+  "existingComponentsReusedCount": 8,
+  "newDomainSpecificBranchesAdded": 0,
+  "a8Preservation": {
+    "status": "PASS",
+    "trees": {
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z": 186,
+      "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z": 956,
+      "/Users/liuchenghan/Developer/canonical-workflow-blackbox-deliveries/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z": 3,
+      "/Users/liuchenghan/Developer/canonical-workflow-blackbox-deliveries/fresh-restores/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z": 459
+    },
+    "allFilesHashedIncludingBuildCaches": true
+  },
+  "a8CustomerChanged": false,
+  "a8FrozenRequirementsChanged": false,
+  "a8AcceptancePlanChanged": false,
+  "a8AcceptanceAdaptersChanged": false,
+  "a8DeliveryArtifactChanged": false,
+  "a8HistoricalEvidenceChanged": false,
+  "freshRestoreProof": {
+    "controlledFixture": true,
+    "generatedCustomerBenchmark": false,
+    "nativeJavaBootstrap": true,
+    "realChromiumRendering": true,
+    "localImageNaturalWidth": 24,
+    "localRequests": 3,
+    "originalSourceUnavailable": true,
+    "acceptedEqualsRestoredSourceHash": true,
+    "sourceManifestAndSeedCodePackaged": true
+  },
+  "liveWebAssetSmoke": {
+    "status": "NOT_RUN",
+    "reason": "Optional; deterministic transport, policy and real local restore/browser tests provide the bounded capability evidence. Live public-source proof is reserved for the recommended fresh benchmark."
+  },
+  "verificationLimitations": [
+    "No new generated customer or Benchmark B was run.",
+    "Origin and reuse metadata are declared and validated; no forensic AI-origin classifier or comprehensive license/security audit.",
+    "Undeclared images are prohibited by the compiled contract, not discovered by a semantic customer-source scanner.",
+    "Native seed correctness was verified in the controlled Java fixture; future customers remain subject to independent acceptance."
+  ],
+  "developmentTestCorrection": {
+    "originalFailureLog": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/demo-content-web-assets-20260905T175400Z/test_visual_qa.log",
+    "finalPassLog": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/demo-content-web-assets-20260905T175400Z/test_visual_qa-2.log",
+    "change": "New REQUIRED_IMAGE_NOT_LOADED finding uses existing blocking CRITICAL severity; global Visual QA thresholds unchanged.",
+    "benchmarkReruns": 0
+  },
+  "newCustomerBenchmarksRun": 0,
+  "benchmarkBExecuted": false,
+  "autonomousConvergenceLoopRun": false,
+  "evidenceDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/demo-content-web-assets-20260905T175400Z",
+  "evidence": {
+    "audit": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/demo-content-web-assets-20260905T175400Z/existing-capability-audit.md",
+    "regression": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/demo-content-web-assets-20260905T175400Z/full-regression-result.json",
+    "regressionLog": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/demo-content-web-assets-20260905T175400Z/full-regression.log",
+    "build": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/demo-content-web-assets-20260905T175400Z/framework-build-health.json",
+    "fixture": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/demo-content-web-assets-20260905T175400Z/test_demo_asset_delivery.log",
+    "screenshot": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/demo-content-web-assets-20260905T175400Z/fresh-restore-fixture.png",
+    "a8": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/demo-content-web-assets-20260905T175400Z/a8-preservation-result.json",
+    "accounting": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/demo-content-web-assets-20260905T175400Z/framework-change-accounting.json",
+    "syntax": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/demo-content-web-assets-20260905T175400Z/syntax-validation.json"
+  },
+  "recommendedNextAction": "RUN_BLACK_BOX_AGENTIC_V1_JAVA_SPRING_BOOT_STABLE_TRACK_BENCHMARK_B_RICH_DEMO",
+  "requiredFinalLines": [
+    "Demo Content Capability = IMPLEMENTED",
+    "Realistic Seed Data Contract = YES",
+    "Coherent Entity Relationships Required = YES",
+    "Multiple Meaningful Workflow States Supported = YES",
+    "Role-Based Demo Accounts Supported = YES",
+    "Deterministic/Repeatable Bootstrap Required = YES",
+    "Acceptance State Isolation Preserved = YES",
+    "Web Asset Acquisition Capability = IMPLEMENTED",
+    "AI-Generated Demo Images Allowed = NO",
+    "Real Web-Sourced Images Allowed = YES",
+    "Fabricated Image URLs Allowed = NO",
+    "Required Remote-Only Hotlinks Allowed = NO",
+    "Required Web Assets Localized Into Customer Source = YES",
+    "Asset Provenance Recorded = YES",
+    "Asset Content Hash Recorded = YES",
+    "Public/Permissive Asset Sources Preferred = YES",
+    "Arbitrary Copyrighted Search-Result Scraping Recommended = NO",
+    "Private/Authenticated Asset Scraping Allowed = NO",
+    "Watermarked Stock Preview Acquisition Allowed = NO",
+    "PII Photo Scraping Allowed = NO",
+    "Demo Assets Included In Portable Delivery = YES",
+    "Seed/Bootstrap Implementation Included In Portable Delivery = YES",
+    "Fresh Restore Requires Original Asset Source URL = NO",
+    "Fresh Restore Can Serve Local Demo Assets = YES",
+    "Seed Data Can Substitute For CRUD Acceptance = NO",
+    "Seed Data Can Substitute For State-Transition Acceptance = NO",
+    "Seed Data Can Substitute For Authorization Acceptance = NO",
+    "Stage 3 Independent Acceptance Preserved = YES",
+    "Stage 4 Real Browser Acceptance Preserved = YES",
+    "Stage 5 Objective Visual QA Preserved = YES",
+    "Subjective Image Beauty Scoring Added = NO",
+    "Domain-Specific Demo Data Rules Added = 0",
+    "Domain-Specific Asset Rules Added = 0",
+    "Business Seed DSL Added = NO",
+    "Image Generation Pipeline Added = NO",
+    "Customer Source Semantic Scanner Added = NO",
+    "Central Framework Media Repository Added = NO",
+    "AI Image Generation Used By Demo Content Pipeline = NO",
+    "AI Image Generation APIs Integrated = NO",
+    "Text-To-Image Models Integrated = NO",
+    "Generated Placeholder Artwork Presented As Real Imagery = NO",
+    "A8 Customer Changed = NO",
+    "A8 Frozen Requirements Changed = NO",
+    "A8 Acceptance Plan Changed = NO",
+    "A8 Acceptance Adapters Changed = NO",
+    "A8 Delivery Artifact Changed = NO",
+    "A8 Historical Evidence Changed = NO",
+    "Demo Content Contract Test = PASS",
+    "Coherent Seed Fixture Test = PASS",
+    "Bootstrap Repeatability Test = PASS",
+    "Acceptance Reset Compatibility Test = PASS",
+    "Asset Provenance Manifest Test = PASS",
+    "AI-Generated Asset Rejection Test = PASS",
+    "Remote-Only Required Asset Rejection Test = PASS",
+    "Valid Local Web Asset Test = PASS",
+    "Invalid Image Payload Test = PASS",
+    "Missing Local Asset Test = PASS",
+    "Delivery Asset Inclusion Test = PASS",
+    "Fresh Restore Local Asset Test = PASS",
+    "Full Stage 1–7 Regression = PASS",
+    "Regression Tests Passed = 373",
+    "Regression Tests Skipped = 1",
+    "Maven Tests/Package = PASS",
+    "Frontend Build = PASS",
+    "Syntax Validation = PASS",
+    "git diff --check = PASS",
+    "git fsck --full = PASS"
+  ]
+}

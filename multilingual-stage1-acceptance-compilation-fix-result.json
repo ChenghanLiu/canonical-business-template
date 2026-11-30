@@ -1,0 +1,230 @@
+{
+  "status": "PASS",
+  "englishLexicalDependencyBefore": [
+    "compiler actor/action/negation/persistence/ambiguity word tables",
+    "observability English modal CLAUSE and verb regexes",
+    "quality reparsed action and expectedResult prose"
+  ],
+  "authoritativeCompilationMethodAfter": "MODEL_SEMANTIC_V1: one confined gpt-6-astra compilation, deterministic schema/provenance/coverage/typed-observation validation, frozen evidence enums",
+  "chineseRequirementsSupported": true,
+  "englishRequirementsPreserved": true,
+  "languageSpecificRouterAdded": false,
+  "translationSubsystemAdded": false,
+  "semanticParityTests": [
+    {
+      "case": "backend",
+      "status": "PASS",
+      "expectedKinds": [
+        "BACKEND_API"
+      ],
+      "actualKinds": [
+        [
+          "BACKEND_API",
+          "BACKEND_API",
+          "BACKEND_API"
+        ],
+        [
+          "BACKEND_API",
+          "BACKEND_API",
+          "BACKEND_API"
+        ]
+      ],
+      "ambiguity": [
+        false,
+        false
+      ]
+    },
+    {
+      "case": "browser",
+      "status": "PASS",
+      "expectedKinds": [
+        "BROWSER"
+      ],
+      "actualKinds": [
+        [
+          "BROWSER"
+        ],
+        [
+          "BROWSER"
+        ]
+      ],
+      "ambiguity": [
+        false,
+        false
+      ]
+    },
+    {
+      "case": "visual",
+      "status": "PASS",
+      "expectedKinds": [
+        "VISUAL"
+      ],
+      "actualKinds": [
+        [
+          "VISUAL"
+        ],
+        [
+          "VISUAL"
+        ]
+      ],
+      "ambiguity": [
+        false,
+        false
+      ]
+    },
+    {
+      "case": "composite",
+      "status": "PASS",
+      "expectedKinds": [
+        "BACKEND_API",
+        "BROWSER"
+      ],
+      "actualKinds": [
+        [
+          "BACKEND_API",
+          "BROWSER"
+        ],
+        [
+          "BACKEND_API",
+          "BROWSER"
+        ]
+      ],
+      "ambiguity": [
+        false,
+        false
+      ]
+    },
+    {
+      "case": "language",
+      "status": "PASS",
+      "expectedKinds": [
+        "BROWSER"
+      ],
+      "actualKinds": [
+        [
+          "BROWSER"
+        ],
+        [
+          "BROWSER"
+        ]
+      ],
+      "ambiguity": [
+        false,
+        false
+      ]
+    },
+    {
+      "case": "negative",
+      "status": "PASS",
+      "expectedKinds": [
+        "BACKEND_API"
+      ],
+      "actualKinds": [
+        [
+          "BACKEND_API"
+        ],
+        [
+          "BACKEND_API"
+        ]
+      ],
+      "ambiguity": [
+        false,
+        false
+      ]
+    },
+    {
+      "case": "ambiguity",
+      "status": "PASS",
+      "expectedKinds": [],
+      "actualKinds": [
+        [],
+        []
+      ],
+      "ambiguity": [
+        true,
+        true
+      ]
+    },
+    {
+      "case": "unknown",
+      "status": "PASS",
+      "expectedKinds": [],
+      "actualKinds": [
+        [],
+        []
+      ],
+      "ambiguity": [
+        true,
+        true
+      ]
+    }
+  ],
+  "chineseBackendRoutingTest": "PASS",
+  "chineseBrowserRoutingTest": "PASS",
+  "chineseVisualRoutingTest": "PASS",
+  "chineseCompositeTest": "PASS",
+  "chineseAmbiguityTest": "PASS",
+  "unknownChineseFailClosedTest": "PASS",
+  "fullRegressionStatus": "PASS",
+  "regressionPassed": 391,
+  "regressionSkipped": 1,
+  "frameworkBuilds": {
+    "mavenTest": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 11.798
+    },
+    "mavenPackage": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 12.886
+    },
+    "frontendBuild": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 5.075
+    },
+    "gitFsck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 3.033
+    },
+    "gitDiffCheck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.11
+    }
+  },
+  "syntax": {
+    "status": "PASS",
+    "pythonFiles": 63,
+    "historicalHashesUnchanged": true
+  },
+  "changedPaths": [
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/SEMANTIC_COMPILATION.md",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/compiler.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/tests/test_stage2_generation.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/models.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/observability.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/quality.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/semantic_compiler.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/tests/fixtures/legacy-semantic-expectations.json",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/tests/fixtures/live-multilingual-semantic-response.json",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/tests/multilingual_cases.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/tests/semantic_fixture.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/tests/test_acceptance_plan_stage1.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/tests/test_evidence_routing_contract.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/tests/test_multilingual_semantics.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/schemas/black-box-acceptance-plan-v1.schema.yaml"
+  ],
+  "historicalA8AndBUnchanged": true,
+  "evidenceDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/multilingual-stage1-fix-20260905T185500Z",
+  "liveCompilerInvocations": 2,
+  "firstLiveFixtureResult": "Preserved FAIL: overly fixed ownership atom count; visual pair not semantically equivalent; zero-quantity operation unspecified. Corrected test inputs, no framework fallback or routing relaxation.",
+  "liveCorrectedFixtureResult": "PASS: 16 sources, 18 obligations, four deliberately ambiguous/unknown sources fail closed; eight paired cases pass.",
+  "limits": [
+    "English and Simplified Chinese demonstrated, not all languages.",
+    "Structural validation does not prove arbitrary model semantic correctness or atomicity.",
+    "Existing English unit fixtures use explicit recorded expected semantics, not live model claims."
+  ]
+}

@@ -223,6 +223,10 @@ class FindingHandoffTests(unittest.TestCase):
 
         class SyntheticGenerationProvider:
             def run(self, prompt_path, workspace, timeout_seconds):
+                frontend = workspace / "frontend"
+                frontend.mkdir()
+                (frontend / "home.html").write_text('<link rel="stylesheet" href="site.css"><h1>Fixture</h1>')
+                (frontend / "site.css").write_text('body { color: black; }')
                 backend = workspace / "backend"
                 backend.mkdir()
                 (backend / "package.json").write_text('{"scripts":{"start":"node app.js"}}', encoding="utf-8")

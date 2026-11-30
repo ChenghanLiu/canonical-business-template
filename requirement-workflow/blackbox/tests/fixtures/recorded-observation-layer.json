@@ -1,0 +1,72 @@
+{
+  "derivation": {
+    "historicalRun": "customer-demo-20260927T034412Z",
+    "rawSemanticFileHash": "44cfa19ce503689f337af7a2f6df3ec21e575a4f1fe1e5553693b38195037f98",
+    "pointer": "/obligations/0",
+    "note": "Exact one-atom extract, not a fabricated live provider result."
+  },
+  "sources": [
+    {
+      "requirementId": "REQ-001",
+      "text": "系统应设置普通用户和系统管理员两类业务角色。普通用户应仅能使用普通用户端已明确要求的注册登录、个人信息、充电站与充电桩查询、预约、充电服务、个人充电记录、故障报修和公告查看能力；系统管理员应能使用系统管理员端已明确要求的用户、充电站、充电桩、预约、全部充电记录、故障报修、公告和数据统计管理能力以及其个人信息管理能力。普通用户不得获得未明确授予的管理员管理能力。",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "/Users/liuchenghan/Desktop/charging-station-requirements.md",
+        "section": "基于Spring Boot的充电桩管理系统功能点",
+        "lineStart": 3,
+        "lineEnd": 3,
+        "textHash": "e84a886cf6086d00"
+      },
+      "resolvedText": "系统应设置普通用户和系统管理员两类业务角色。普通用户应仅能使用普通用户端已明确要求的注册登录、个人信息、充电站与充电桩查询、预约、充电服务、个人充电记录、故障报修和公告查看能力；系统管理员应能使用系统管理员端已明确要求的用户、充电站、充电桩、预约、全部充电记录、故障报修、公告和数据统计管理能力以及其个人信息管理能力。普通用户不得获得未明确授予的管理员管理能力。",
+      "resolutionIds": [
+        "RES-001"
+      ]
+    }
+  ],
+  "result": {
+    "schemaVersion": 1,
+    "requirementsHash": "51714a0c87aa82bc40f0e425887092cef42ee32dc881f0ed8a5bc1e09d251b7b",
+    "obligations": [
+      {
+        "obligationId": "ACC-001",
+        "semanticKey": "SEM-role-access-boundaries",
+        "factKind": "BUSINESS_OBSERVABLE",
+        "sourceRequirementIds": [
+          "REQ-001"
+        ],
+        "sourceQuotes": {
+          "REQ-001": "系统应设置普通用户和系统管理员两类业务角色。普通用户应仅能使用普通用户端已明确要求的注册登录、个人信息、充电站与充电桩查询、预约、充电服务、个人充电记录、故障报修和公告查看能力；系统管理员应能使用系统管理员端已明确要求的用户、充电站、充电桩、预约、全部充电记录、故障报修、公告和数据统计管理能力以及其个人信息管理能力。普通用户不得获得未明确授予的管理员管理能力。"
+        },
+        "actor": {
+          "quantifier": "EACH",
+          "members": [
+            "普通用户",
+            "系统管理员"
+          ]
+        },
+        "preconditions": [],
+        "observation": {
+          "kind": "BACKEND_API",
+          "behavior": "PROPERTY",
+          "layer": "BACKEND_API",
+          "trigger": "读取各业务角色可用能力",
+          "predicate": "系统设置普通用户和系统管理员两类业务角色；普通用户仅能使用已明确要求的注册登录、个人信息、充电站与充电桩查询、预约、充电服务、个人充电记录、故障报修和公告查看能力，系统管理员能使用已明确要求的用户、充电站、充电桩、预约、全部充电记录、故障报修、公告和数据统计管理能力及个人信息管理能力；普通用户不得获得未明确授予的管理员管理能力。",
+          "persistence": false,
+          "authorization": true,
+          "negativeCaseType": "UNAUTHORIZED_ACTION"
+        },
+        "sideEffects": []
+      }
+    ],
+    "ambiguities": [],
+    "sourceAccounting": {
+      "REQ-001": {
+        "classification": "BUSINESS_OBSERVABLE",
+        "obligationIds": [
+          "ACC-001"
+        ],
+        "ambiguityIds": []
+      }
+    }
+  }
+}

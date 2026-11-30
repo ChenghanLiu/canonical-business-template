@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "task": "NORMALIZE_RESTORE_PROOF_TO_INVARIANT_AND_RUN_SINGLE_SYSTEM_CANONICAL_E2E",
+  "runId": "asset-borrowing-canonical-e2e-20260908T061017Z",
+  "verdict": "INCOMPLETE",
+  "restorePortInvariantPassed": true,
+  "restoreConcurrentIsolationPassed": true,
+  "restoreOriginalRuntimeIndependencePassed": true,
+  "restoreCleanupIsolationPassed": true,
+  "host8080OccupiedDuringProof": true,
+  "port8080OccupantOwnership": "UNRELATED",
+  "unrelatedPortOccupantModified": false,
+  "canonicalRunnerUsed": true,
+  "structuralPreflightPassed": true,
+  "frameworkOwnedArtifactManualCreation": 0,
+  "generationReached": true,
+  "wholeAppGenerationAttempts": 1,
+  "wholeAppRegenerationAttempts": 0,
+  "inspectableArtifactProduced": true,
+  "requirementsAccounted": 30,
+  "requirementsRequired": 30,
+  "frozenAcceptanceObligations": 80,
+  "backendTechnology": "Java 21 / Spring Boot 3.5.10 / Maven",
+  "database": "PostgreSQL 16",
+  "uiLanguage": "Simplified Chinese",
+  "externalDemoAssets": "NOT_PRESENT",
+  "aiGeneratedImagesUsed": 0,
+  "stage2Reached": true,
+  "stage2InitialStatus": "FAIL",
+  "stage2FinalStatus": "PASS",
+  "stage2Checks": {
+    "backendBuild": "PASS",
+    "frontendBuild": "PASS",
+    "customerTests": "PASS",
+    "runtimeStartup": "PASS",
+    "demoAssets": "NOT_PRESENT"
+  },
+  "apiAcceptanceReached": true,
+  "apiRequired": 49,
+  "apiExecutable": 49,
+  "apiExecuted": 45,
+  "apiPassed": 32,
+  "apiFailed": 0,
+  "apiBlocked": 17,
+  "apiUnaccounted": 0,
+  "apiBlockers": [
+    {
+      "obligationId": "ACC-007",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing authorization evidence"
+    },
+    {
+      "obligationId": "ACC-023",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing authorization evidence"
+    },
+    {
+      "obligationId": "ACC-025",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing authorization evidence"
+    },
+    {
+      "obligationId": "ACC-028",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing authorization evidence"
+    },
+    {
+      "obligationId": "ACC-029",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing authorization evidence"
+    },
+    {
+      "obligationId": "ACC-034",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing authorization evidence"
+    },
+    {
+      "obligationId": "ACC-036",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing authorization evidence"
+    },
+    {
+      "obligationId": "ACC-038",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing authorization evidence"
+    },
+    {
+      "obligationId": "ACC-058",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing authorization evidence"
+    },
+    {
+      "obligationId": "ACC-062",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing authorization evidence"
+    },
+    {
+      "obligationId": "ACC-063",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing authorization evidence"
+    },
+    {
+      "obligationId": "ACC-064",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing authorization evidence"
+    },
+    {
+      "obligationId": "ACC-070",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing real HTTP evidence"
+    },
+    {
+      "obligationId": "ACC-071",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing real HTTP evidence"
+    },
+    {
+      "obligationId": "ACC-072",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing real HTTP evidence"
+    },
+    {
+      "obligationId": "ACC-073",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing real HTTP evidence"
+    },
+    {
+      "obligationId": "ACC-074",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Native evidence incomplete: missing negative behavior evidence"
+    }
+  ],
+  "browserAcceptanceReached": false,
+  "browserRequired": 31,
+  "browserExecuted": 0,
+  "browserPassed": 0,
+  "browserFailed": 0,
+  "browserBlocked": 31,
+  "browserAccountingBasis": "Derived upstream NOT_REACHED; no native Stage 4 obligation results exist.",
+  "visualQaReached": false,
+  "visualQaStatus": "NOT_REACHED",
+  "modelInferredPrimarySelectorsForHookCoveredObligations": 0,
+  "selectorAuditScope": "384 recorded hook-covered actions during host binding validation; dedicated Stage 4 not reached.",
+  "stage6Used": true,
+  "stage6Rounds": 1,
+  "stage6MaximumRounds": 2,
+  "customerFindingsRecovered": 1,
+  "customerFindingsRemaining": 3,
+  "customerFindingsRemainingScope": "Unresolved CUSTOMER_CODE observations from host binding validation, not dedicated Stage 4 results.",
+  "nativePostRepairCustomerFindingsRemaining": 0,
+  "hostValidationCustomerObservations": [
+    {
+      "obligationId": "loginAndLogout-desktop",
+      "status": "FAIL",
+      "failureOwner": "CUSTOMER_CODE",
+      "actualResult": "Required hook is hidden."
+    },
+    {
+      "obligationId": "assetFeedback-desktop",
+      "status": "FAIL",
+      "failureOwner": "CUSTOMER_CODE",
+      "actualResult": "Required hook is hidden."
+    },
+    {
+      "obligationId": "approvalFailure-desktop",
+      "status": "FAIL",
+      "failureOwner": "CUSTOMER_CODE",
+      "actualResult": "明确批准失败提示"
+    }
+  ],
+  "acceptanceBindingFindingsConsumedRepairBudget": false,
+  "deliveryProduced": true,
+  "deliveryVerified": false,
+  "freshRestoreExecuted": true,
+  "freshRestorePassed": true,
+  "freshRestoreScope": "Independent build/tests and owned runtime HTTP smoke; not full business acceptance.",
+  "restoreProjectIdentity": "bb_acceptance_8e738a00aa8940319111",
+  "restoreUrls": {
+    "backend": "http://127.0.0.1:55004",
+    "frontend": "http://127.0.0.1:55005"
+  },
+  "restoreUrlAuthority": "OWNED_DOCKER_COMPOSE_PORT",
+  "restoreOriginalRuntimeUrlsUsed": false,
+  "restoreProbes": {
+    "backendProbe": {
+      "status": "PASS",
+      "url": "http://127.0.0.1:55004/",
+      "httpStatus": 200
+    },
+    "frontendProbe": {
+      "status": "PASS",
+      "url": "http://127.0.0.1:55005/",
+      "httpStatus": 200
+    }
+  },
+  "restoreCleanup": "PASS",
+  "pipelineExecution": "COMPLETE",
+  "qualityResult": "COMPLETED_WITH_FINDINGS",
+  "structuralSuccess": true,
+  "generationSuccess": true,
+  "acceptanceReachSuccess": false,
+  "strongE2eSuccess": false,
+  "fullE2eSuccess": false,
+  "primaryRemainingBottleneck": "Stage 3 evidence-completeness contract fulfillment: ACC-007 missing authorization evidence is the first of 17 ACCEPTANCE_ADAPTER blockers. The native non-repairable-owner gate prevents dedicated Stage 4/5.",
+  "firstRunFinding": "CUSTOMER_CODE: Invalid runtime configuration: Cannot bind one source-built backend Compose service. Recovered by Stage 6 round 1.",
+  "firstRemainingBlocker": {
+    "obligationId": "ACC-007",
+    "failureOwner": "ACCEPTANCE_ADAPTER",
+    "actualResult": "Native evidence incomplete: missing authorization evidence"
+  },
+  "frameworkChanged": false,
+  "frameworkFunctionalChangesDuringE2e": 0,
+  "domainSpecificFrameworkChangesDuringE2e": 0,
+  "acceptanceTruthChanged": false,
+  "manualCustomerSourceEdits": 0,
+  "historicalEvidenceModified": false,
+  "finalHealthPassed": true,
+  "finalRegressionPassed": 631,
+  "finalRegressionSkipped": 1,
+  "finalHealthChecks": {
+    "stage1": "PASS",
+    "stage2": "PASS",
+    "stage3": "PASS",
+    "stage4": "PASS",
+    "stage5": "PASS",
+    "diversity": "PASS",
+    "stage6": "PASS",
+    "stage7": "PASS",
+    "maven-test": "PASS",
+    "maven-package": "PASS",
+    "frontend-build": "PASS",
+    "python-syntax": "PASS",
+    "node-syntax": "PASS",
+    "git-diff-check": "PASS",
+    "git-fsck": "PASS"
+  },
+  "cleanupAndIntegrityAuditPassed": true,
+  "customerSourceHash": "faa10cb2879001e219a256ecc8f4aee4e395200c6eb78d44b204d5faaf8d59ac",
+  "acceptedSourceHash": null,
+  "archiveHash": "b839b9224ecb77d8b102213e4507f70722182e0f71db27c1e394bb16d87e3fec",
+  "packagedSourceHash": "115318522bfacfee03dbf167c19035d5f6a32b44771f54c9bbe91f4fdb79c52a",
+  "restoredSourceHash": "115318522bfacfee03dbf167c19035d5f6a32b44771f54c9bbe91f4fdb79c52a",
+  "archive": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution/portable-delivery/asset-borrowing-canonical-e2e-20260908T061017Z.zip",
+  "restoredWorkspace": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/restores/asset-borrowing-canonical-e2e-20260908T061017Z",
+  "customerWorkspace": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/asset-borrowing-canonical-e2e-20260908T061017Z/customer",
+  "executionRoot": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution",
+  "nativePipelineDurationSeconds": 2857.023,
+  "launcherWallClockSeconds": 2872.770810842514,
+  "launcherStartedAt": "2026-09-08T06:18:20.504576+00:00",
+  "launcherFinishedAt": "2026-09-08T07:06:13.275387+00:00",
+  "recommendedNextAction": "DIAGNOSE_STAGE3_EVIDENCE_COMPLETENESS_BLOCKER",
+  "nextActionExecuted": false,
+  "evidence": {
+    "nativeResult": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution/canonical-result.json",
+    "proof": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/normalized-port-invariant.json",
+    "integrity": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/final-integrity-audit.json",
+    "finalHealth": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/final-health/verification-result.json",
+    "bindingValidation": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution/bindings/host-freeze/host-binding-validation.json",
+    "apiAcceptance": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution/initial-acceptance/revalidation/stage3/backend-blackbox-acceptance-result.json",
+    "delivery": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/asset-borrowing-canonical-e2e-20260908T061017Z/execution/delivery/result.json"
+  }
+}

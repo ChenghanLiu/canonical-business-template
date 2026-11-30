@@ -12,6 +12,7 @@ if str(BLACKBOX_DIR) not in sys.path:
 
 from generation.prompt_compiler import compile_generation_prompt, validate_compiled_prompt
 from generation.provider.boundary import CUSTOMER_ROOT, CodexCliProvider, canonical_result_path_for_run, execute_stage2_generation, planned_customer_workspace, provider_preflight
+from workspace_config import FORBIDDEN_DESKTOP_REPO
 
 
 def main(argv=None):
@@ -34,7 +35,7 @@ def main(argv=None):
         "approvedCustomerRoot": str(customer_root),
         "customerWorkspace": str(customer_workspace),
         "canonicalGenerationResultPath": str(result_path),
-        "forbiddenPaths": ["/Users/liuchenghan/Desktop/canonical-business-template"],
+        "forbiddenPaths": [str(FORBIDDEN_DESKTOP_REPO)],
         "frameworkMutationAllowed": False,
         "frozenInputMutationAllowed": False,
         "compiledPromptMutationAllowed": False,
@@ -79,7 +80,18 @@ def main(argv=None):
         customer_root,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
-    return 0 if result["status"] == "PASS_TO_BLACK_BOX_VALIDATION" else 1
+    from generation.revalidation import continue_stage2
+    context = {"stage2": {
+        "generationContract": compiled["manifest"].get("generationContract"),
+        "acceptanceHooks": compiled["manifest"].get("acceptanceHooks"),
+        "compiledGenerationPromptHash": result["compiledGenerationPromptHash"],
+        "protectedPaths": [str(Path(p).resolve()) for p in [args.requirements, args.acceptance_plan, args.coverage_matrix, compiled["promptPath"], compiled["manifestPath"]]],
+        "timeoutSeconds": args.timeout_seconds,
+    }}
+    handoff = continue_stage2(result, Path(args.output) / "stage6", context,
+                             args.framework_root, customer_root)
+    print(json.dumps({"stage6Handoff": handoff}, ensure_ascii=False, indent=2))
+    return 0 if handoff["status"] == "PASS" else 1
 
 
 if __name__ == "__main__":

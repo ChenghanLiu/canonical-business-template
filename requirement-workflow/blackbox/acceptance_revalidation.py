@@ -8,6 +8,7 @@ from pathlib import Path
 
 from acceptance_findings import collect_findings
 from acceptance_runtime import OwnedAcceptanceRuntime, RuntimeFailure
+from adapter_runtime import ExecutionContext
 from backend_acceptance import backend_acceptance as api
 from browser_acceptance import browser_acceptance as browser
 from visual_qa import visual_qa as visual
@@ -15,6 +16,8 @@ from ui_diversity import ui_diversity as diversity
 from generation.provider import boundary
 from freeze import data_hash, file_hash
 from findings import FINDING_CONTRACT_VERSION, REPAIRABLE_OWNERS, make_finding, validate_findings
+from resume_provenance import CompletionJournal, identity
+from artifact_compatibility import PROOF_FILES, contract_hash
 
 
 class RevalidationError(RuntimeError):
@@ -31,7 +34,7 @@ def read_json(path):
 
 
 def fingerprints(paths):
-    return {str(p): boundary.tree_hash(p) if p.is_dir() else file_hash(p) for p in paths}
+    return {str(p): boundary.tree_hash(p) if p.is_dir() else file_hash(p) if p.is_file() else "MISSING" for p in paths}
 
 
 class RealAcceptanceRevalidator:
@@ -56,7 +59,7 @@ class RealAcceptanceRevalidator:
             if not path.is_absolute() and context_path:
                 path = context_path.parent / path
             path = path.resolve()
-            if not path.is_file():
+            if not path.is_file() and key in {"plan", "coverageMatrix", "freezeManifest"}:
                 raise RevalidationError("Frozen dependency does not exist: %s" % path)
             self.paths[key] = path
         self.protected_paths = list(self.paths.values())
@@ -67,6 +70,10 @@ class RealAcceptanceRevalidator:
             self.protected_paths.append(context_path)
         self.protected_paths += [Path(p).resolve() for p in self.config.get("protectedPaths", [])]
         self.protected = fingerprints(self.protected_paths)
+        recorded = self.config.get("persistedDependencyIdentity")
+        if recorded is not None and (not recorded or identity(recorded) != recorded):
+            raise RevalidationError("Persisted revalidation dependencies are stale.")
+        self.lineage = data_hash({"context": str(context_path) if context_path else self.config})
         self.timeout = self.config.get("timeoutSeconds", 180)
         if not isinstance(self.timeout, int) or not 1 <= self.timeout <= 600:
             raise RevalidationError("Revalidation timeout must be between 1 and 600 seconds.")
@@ -78,20 +85,27 @@ class RealAcceptanceRevalidator:
         freeze = read_json(self.paths["freezeManifest"])
         if freeze.get("status") != "PASS" or freeze.get("acceptancePlanHash") != data_hash(plan) or freeze.get("coverageMatrixHash") != data_hash(read_json(self.paths["coverageMatrix"])):
             raise RevalidationError("Acceptance freeze identity is invalid.")
-        api.load_adapter_manifest(self.paths["backendAdapter"], api.select_backend_obligations(plan))
-        browser.load_adapter_manifest(self.paths["browserAdapter"], browser.select_browser_obligations(plan))
-        isolation = read_json(self.paths["stateIsolation"])
-        if not isolation.get("resetCommand") or not isolation.get("cleanStateCheckCommand"):
-            raise RevalidationError("Real state isolation requires reset and clean-state verification commands.")
+        # Modality-specific readiness is evaluated at that boundary. A malformed
+        # API adapter is not a prerequisite of independent browser inspection.
 
     def verify_protected(self):
         if fingerprints(self.protected_paths) != self.protected:
             raise RevalidationError("Frozen acceptance assets changed.")
 
-    def __call__(self, customer_workspace, round_dir):
+    def __call__(self, customer_workspace, round_dir, *, resume_from=None):
         started = time.time()
         customer = Path(customer_workspace).resolve()
+        stage_contracts = {"proof": contract_hash(PROOF_FILES), "execution": contract_hash((
+            "acceptance_revalidation.py", "backend_acceptance/backend_acceptance.py", "acceptance_findings.py"))}
+        if resume_from:
+            prior = CompletionJournal(Path(resume_from) / "checkpoints", self.lineage)
+            intent = read_json(prior.folder("stage3") / "intent.json")
+            prior.require("stage3", {"sourceHash": boundary.tree_hash(customer),
+                "acceptancePlanHash": data_hash(read_json(self.paths["plan"])), "protected": self.protected,
+                "builtSourceHash": intent["dependencies"].get("builtSourceHash")}, stage_contracts)
         output = Path(round_dir).resolve() / "revalidation"
+        if resume_from and Path(resume_from).resolve() in output.parents:
+            raise RevalidationError("Continuation must not write inside historical validation evidence")
         output.mkdir(parents=True, exist_ok=False)
         result_path = output / "acceptance-revalidation-result.json"
         result = {"status": "BLOCKED", "revalidatorType": "REAL_ACCEPTANCE_REVALIDATION", "findingContractVersion": FINDING_CONTRACT_VERSION, "findings": [], "timings": {}}
@@ -99,12 +113,18 @@ class RealAcceptanceRevalidator:
             result[key] = {"status": "BLOCKED", "reason": "Prerequisite not reached.", "executed": False}
         source_hash = boundary.tree_hash(customer)
         result["sourceHash"] = source_hash
+        result["acceptancePlanHash"] = data_hash(read_json(self.paths["plan"]))
+        result["proofContractHash"] = stage_contracts["proof"]
         result["protectedArtifactHashes"] = dict(self.protected)
         framework_hash = boundary.tree_hash(self.framework_root)
+        journal = CompletionJournal(output / "checkpoints", self.lineage)
+        old = CompletionJournal(Path(resume_from) / "checkpoints", self.lineage) if resume_from else None
         runtime = None
         phase = "dependencies"
 
         def failure(key, owner, message):
+            if any(f["findingId"] == "revalidation:" + key for f in result["findings"]):
+                return
             result["findings"].append(make_finding("revalidation:" + key, "REVALIDATION", owner, "Independent %s verification passes." % key, message, evidence_refs=[str(result_path) + "#/" + key]))
             result["failureOwner"] = owner
 
@@ -115,6 +135,32 @@ class RealAcceptanceRevalidator:
             finally:
                 result["timings"][key + "Seconds"] = round(time.time() - tick, 3)
 
+        def independent(key, action):
+            self.verify_protected()
+            if boundary.tree_hash(snapshot) != built_hash:
+                raise RevalidationError("Validation source changed between acceptance capabilities.")
+            try:
+                return timed(key, action)
+            except Exception as exc:
+                owner = exc.owner if isinstance(exc, RuntimeFailure) else (
+                    "BROWSER_ADAPTER" if key != "stage3" else "ACCEPTANCE_ADAPTER") if isinstance(
+                        exc, (api.BackendAcceptanceError, browser.BrowserAcceptanceError, visual.VisualQaError, OSError, ValueError)) else "FRAMEWORK"
+                blocked = {"status": "BLOCKED", "executionState": "FRAMEWORK_ERROR" if owner == "FRAMEWORK" else "BLOCKED_DEPENDENCY",
+                           "judgmentState": "UNVERIFIED", "failureOwner": owner, "reason": str(exc), "executed": False}
+                if key in {"stage3", "stage4"}:
+                    module = api if key == "stage3" else browser
+                    select = api.select_backend_obligations if key == "stage3" else browser.select_browser_obligations
+                    _, summary, rows = module.aggregate_results(select(read_json(self.paths["plan"])), {"results": []})
+                    for index, row in enumerate(rows):
+                        row.update(failureOwner=owner, actualResult=str(exc), executionState=blocked["executionState"],
+                            evidenceFailure={"primaryFailureId": "dependency:" + key, "classification": "PRIMARY" if index == 0 else "CASCADE"})
+                    blocked.update(summary=summary, obligationResults=rows)
+                    if not rows:
+                        failure(key, owner, str(exc))
+                else:
+                    failure(key, owner, str(exc))
+                return blocked
+
         try:
             self.verify_protected()
             for protected in self.protected_paths + [output, self.framework_root]:
@@ -123,16 +169,19 @@ class RealAcceptanceRevalidator:
             boundary.assert_no_workspace_symlink_escape(customer, customer.parent)
             snapshot = Path(tempfile.mkdtemp(prefix=".blackbox-validation-", dir=str(customer.parent))) / "customer"
             result["validationWorkspace"] = str(snapshot)
-            ignored = {".git", "node_modules", "target", "dist", "build", "runs", ".DS_Store", "__pycache__"}
-            shutil.copytree(str(customer), str(snapshot), ignore=lambda folder, names: [n for n in names if n in ignored])
+            shutil.copytree(str(customer), str(snapshot), ignore=shutil.ignore_patterns(*boundary.SOURCE_EXCLUDED_PARTS))
             if boundary.tree_hash(snapshot) != source_hash:
                 raise RevalidationError("Validation snapshot does not match repaired source.")
             inputs = {p.relative_to(snapshot).as_posix(): file_hash(p) for p in boundary.list_source_files(snapshot)}
             phase = "build"
 
             def build():
-                checks = {"backendBuild": boundary.verify_backend_build(snapshot, self.timeout), "frontendBuild": boundary.verify_frontend_build(snapshot), "customerTests": boundary.run_customer_tests(snapshot)}
-                result["build"] = {"status": "PASS" if checks["backendBuild"]["status"] == "PASS" and checks["frontendBuild"]["status"] == "PASS" and checks["customerTests"]["status"] in {"PASS", "NOT_PRESENT"} else "FAIL", **checks}
+                assets = boundary.check_assets(snapshot)
+                checks = {"demoAssets": assets,
+                          "backendBuild": boundary.verify_backend_build(snapshot, self.timeout),
+                          "frontendBuild": boundary.verify_frontend_build(snapshot, assets=assets),
+                          "customerTests": boundary.run_customer_tests(snapshot)}
+                result["build"] = {"status": "PASS" if checks["backendBuild"]["status"] == "PASS" and boundary.frontend_verification_passed(checks["frontendBuild"]) and checks["customerTests"]["status"] in {"PASS", "NOT_PRESENT"} else "FAIL", **checks}
                 result["findings"].extend(boundary.stage2_findings(checks, output / "build.json"))
                 write_json(output / "build.json", checks)
                 if result["build"]["status"] != "PASS" and not result["findings"]:
@@ -150,30 +199,59 @@ class RealAcceptanceRevalidator:
             runtime = self.runtime_factory(snapshot, output / "runtime", self.config["runtime"], self.timeout)
             result["runtime"] = timed("runtimeStartup", runtime.start)
             if result["runtime"].get("status") != "PASS":
-                failure("runtime", result["runtime"].get("failureOwner", "CUSTOMER_CODE"), "Owned runtime did not become ready.")
+                failure("runtime", result["runtime"].get("failureOwner", "FRAMEWORK"), "Owned runtime did not become ready.")
                 return result
-            env = {"BACKEND_BASE_URL": runtime.urls["backend"], "FRONTEND_BASE_URL": runtime.urls["frontend"], "RUNTIME_IDENTITY": runtime.identity}
+            env = {"BACKEND_BASE_URL": runtime.urls["backend"], "FRONTEND_BASE_URL": runtime.urls["frontend"], "RUNTIME_IDENTITY": runtime.identity, "CUSTOMER_WORKSPACE": str(snapshot)}
+            runtime_context = ExecutionContext.from_runtime(runtime)
             args = [self.paths["plan"], self.paths["coverageMatrix"], self.paths["freezeManifest"], snapshot]
+            stage_dependencies = {"sourceHash": source_hash, "builtSourceHash": built_hash,
+                                  "acceptancePlanHash": result["acceptancePlanHash"], "protected": self.protected}
             phase = "stage3"
-            result["stage3"] = timed("stage3", lambda: api.run_backend_acceptance(*args, self.paths["backendAdapter"], output / "stage3", runtime.urls["backend"], timeout_seconds=self.timeout))
+            if old:
+                result["stage3"] = old.require("stage3", stage_dependencies, stage_contracts)
+                result["stage3Reuse"] = {"receipt": str(old.folder("stage3") / "commit.json"),
+                                        "policy": "Historical immutable observations; runtime/state never reused"}
+                result["timings"]["stage3Seconds"] = 0
+            else:
+                journal.begin("stage3", stage_dependencies, stage_contracts)
+                result["stage3"] = independent("stage3", lambda: api.run_backend_acceptance(*args, self.paths["backendAdapter"], output / "stage3", runtime.urls["backend"], timeout_seconds=self.timeout, runtime_env=env, runtime_context=runtime_context))
+                if result["stage3"].get("status") in {"PASS", "FAIL"}:
+                    self.verify_protected()
+                    if boundary.tree_hash(customer) != source_hash or boundary.tree_hash(snapshot) != built_hash:
+                        raise RevalidationError("Source changed before Stage 3 completion commit")
+                    journal.commit("stage3", result["stage3"], witnesses=identity([output / "stage3"]))
             result["findings"].extend(collect_findings(stage3_result=result["stage3"]))
-            if any(f["failureOwner"] not in REPAIRABLE_OWNERS for f in result["findings"]):
-                return result
             phase = "stage4"
-            result["stage4"] = timed("stage4", lambda: browser.run_browser_acceptance(*args, self.paths["browserAdapter"], output / "stage4", runtime.urls["frontend"], runtime.urls["backend"], self.paths["stateIsolation"], timeout_seconds=self.timeout, runtime_env=env))
-            result["timings"]["stateResetSeconds"] = result["stage4"]["stateIsolation"].get("durationSeconds", 0)
+            env.update(BACKEND_BASE_URL=runtime.urls["backend"], FRONTEND_BASE_URL=runtime.urls["frontend"])
+            result["stage4"] = independent("stage4", lambda: browser.run_browser_acceptance(*args, self.paths["browserAdapter"], output / "stage4", runtime.urls["frontend"], runtime.urls["backend"], self.paths["stateIsolation"], timeout_seconds=self.timeout, runtime_env=env, runtime_context=runtime_context))
+            result["timings"]["stateResetSeconds"] = result["stage4"].get("stateIsolation", {}).get("durationSeconds", 0)
             result["timings"]["stage4Seconds"] = round(max(0, result["timings"]["stage4Seconds"] - result["timings"]["stateResetSeconds"]), 3)
             result["findings"].extend(collect_findings(stage4_result=result["stage4"]))
-            if any(f["failureOwner"] not in REPAIRABLE_OWNERS for f in result["findings"]):
-                return result
             phase = "stage5"
             stage5_started = time.time()
-            qa = timed("stage5", lambda: visual.run_visual_qa(self.paths["visualAdapter"], output / "stage5", self.paths["visualRules"], self.timeout, runtime_env=env))
+
+            def inspect_visual():
+                nonlocal runtime, runtime_context
+                if result["stage4"].get("stateIsolation", {}).get("status") != "PASS":
+                    # Unsafe business reset blocks workflows on that deployment,
+                    # not inspection on a new owned deployment with fresh state.
+                    result["visualRuntimeCleanup"] = runtime.cleanup()
+                    if result["visualRuntimeCleanup"].get("status") != "PASS":
+                        raise RuntimeFailure("Cannot safely release prior owned runtime.", "ENVIRONMENT")
+                    runtime = self.runtime_factory(snapshot, output / "visual-runtime", self.config["runtime"], self.timeout)
+                    result["visualRuntime"] = runtime.start()
+                    if result["visualRuntime"].get("status") != "PASS":
+                        raise RuntimeFailure("Independent visual runtime did not become ready.", "ENVIRONMENT")
+                    runtime_context = ExecutionContext.from_runtime(runtime)
+                env.update(BACKEND_BASE_URL=runtime.urls["backend"], FRONTEND_BASE_URL=runtime.urls["frontend"], RUNTIME_IDENTITY=runtime.identity)
+                return visual.run_visual_qa(self.paths["visualAdapter"], output / "stage5", self.paths["visualRules"], self.timeout, runtime_env=env, plan_path=self.paths["plan"], runtime_context=runtime_context)
+
+            qa = independent("stage5", inspect_visual)
             result["stage5"] = {"status": qa["status"], "visualQa": qa}
             if qa["status"] == "PASS" and (not qa.get("pagesTested") or not qa.get("screenshotRefs") or any(not Path(p).is_file() for p in qa["screenshotRefs"])):
                 raise RevalidationError("Visual QA emitted no usable browser/screenshot evidence.")
-            if qa["status"] == "BLOCKED":
-                owner = "ENVIRONMENT" if qa.get("adapterExecution", {}).get("status") == "TIMEOUT" else "ACCEPTANCE_ADAPTER"
+            if qa["status"] == "BLOCKED" and not qa.get("blockingFindings"):
+                owner = qa.get("failureOwner") or qa.get("adapterExecution", {}).get("failureOwner") or ("ENVIRONMENT" if qa.get("adapterExecution", {}).get("status") == "TIMEOUT" else "ACCEPTANCE_ADAPTER")
                 failure("stage5", owner, "Visual adapter execution was blocked.")
             if self.config.get("diversityRequired"):
                 evidence_path = output / "stage5" / "diversity-evidence.json"
@@ -190,6 +268,24 @@ class RealAcceptanceRevalidator:
                     if result["stage5"]["uiDiversity"]["status"] != "PASS":
                         result["stage5"]["status"] = "FAIL"
             result["findings"].extend(collect_findings(stage5_result=result["stage5"]))
+            # A host finding is resolved only by re-executing its own frozen
+            # readiness callback, never by an unrelated visual/API PASS.
+            for path in [self.paths["browserAdapter"]]:
+                if path.is_file():
+                    manifest = read_json(path)
+                    host = manifest.get("hostValidation", {}).get("findings", [])
+                    if host:
+                        from adapter_runtime import validate_on_host
+                        current = independent("hostReadiness", lambda: validate_on_host(manifest, path.parent,
+                            read_json(self.paths["plan"]), output / "host-readiness", runtime_context, self.timeout))
+                        checks = {"host:" + c["obligationId"]: c for c in current.get("checks", [])}
+                        result["hostFindingLifecycle"] = [{"finding": f, "state":
+                            "RESOLVED" if checks.get(f["findingId"], {}).get("status") == "PASS" else
+                            "OPEN" if checks.get(f["findingId"], {}).get("status") == "FAIL" else "UNVERIFIED"} for f in host]
+                        existing = {f["findingId"] for f in result["findings"]}
+                        result["findings"].extend(f for f in current.get("findings", []) if f["findingId"] not in existing)
+                        if any(row["state"] == "UNVERIFIED" for row in result["hostFindingLifecycle"]):
+                            failure("hostReadiness", "BROWSER_ADAPTER", "Prior host finding could not be re-observed on the current source.")
             result["timings"]["stage5Seconds"] = round(time.time() - stage5_started, 3)
             return result
         except RuntimeFailure as exc:
@@ -220,6 +316,11 @@ class RealAcceptanceRevalidator:
                 failure("immutability", "FRAMEWORK", str(exc))
             if not result["findings"] and not all(result[k].get("status") == "PASS" for k in ["build", "runtime", "stage3", "stage4", "stage5"]):
                 failure("aggregation", "FRAMEWORK", "Required validation is incomplete.")
+            try:
+                from artifact_compatibility import validate_acceptance_identity
+                validate_acceptance_identity(result)
+            except Exception as exc:
+                failure("evidenceIdentity", "FRAMEWORK", str(exc))
             result["findings"] = validate_findings(result["findings"])
             owners = {item["failureOwner"] for item in result["findings"]}
             result["status"] = "BLOCKED" if owners - REPAIRABLE_OWNERS else "FAIL" if owners else "PASS"

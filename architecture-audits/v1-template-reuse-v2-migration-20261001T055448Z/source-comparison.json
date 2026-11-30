@@ -1,0 +1,2561 @@
+{
+  "method": "Same relative paths + SHA256 exact bytes; difflib line/token sequence ratios for changed focus files. Ratios are not visual quality scores.",
+  "comparisonBaseline": "CURRENT canonical source, not reconstructed historical version; subsequent canonical changes can reduce matches.",
+  "sampleLimitations": "Pet clinic snapshot predates final repairs; A8 accepted functionality is not proof of aesthetic quality; B14 is explicitly not accepted. No customer runtime executed.",
+  "sources": {
+    "canonical": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend/src",
+      "exists": true,
+      "fileCount": 69,
+      "manifestSha256": "c091e8791279eac7c347feaa01f892ed41805be10f5cb5017046f8fe98e97736",
+      "unchangedDuringComparison": true
+    },
+    "pet-clinic-copy-conversion": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/frontend/src",
+      "exists": true,
+      "fileCount": 118,
+      "manifestSha256": "82a3a7ce6243a14edc6d9657a1752b9574e11e81a1ae7288cac2e43cd5792069",
+      "unchangedDuringComparison": true
+    },
+    "a8-blackbox-accepted": {
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/customer/frontend/src",
+      "exists": true,
+      "fileCount": 3,
+      "manifestSha256": "f6a8c58ac76eae538c2e81d9a7d2e1716a8efb2a4e54636b586adefb489bea76",
+      "unchangedDuringComparison": true
+    },
+    "b14-blackbox-not-accepted": {
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-b14-rich-demo-chinese-20260906T083258Z/customer/frontend/src",
+      "exists": true,
+      "fileCount": 3,
+      "manifestSha256": "b6d1077411ea70357c7348dfd74a6df33a2a25662f456c59c786cb9b718a8a7b",
+      "unchangedDuringComparison": true
+    },
+    "factory-v2-starter": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/starter/frontend/src",
+      "exists": true,
+      "fileCount": 44,
+      "manifestSha256": "a4a260e3b5c3dcddd5245bcc97d35b8615d1dbcfbfca1444b97f8e6c5c51e5bc",
+      "unchangedDuringComparison": true
+    },
+    "factory-v2-canonical-reference": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/starter/docs/ui-reference/frontend/src",
+      "exists": true,
+      "fileCount": 12,
+      "manifestSha256": "04ef9ff73742b67e0ddc3f3693e69096ffaac3e860535ff46a554b27c660200f",
+      "unchangedDuringComparison": true
+    },
+    "factory-v2-before-finisher": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/runs/charging-gpt-61-sol-20260930T225754Z-CFE4F2BC-4DD1-4766-8AA1-63C1A72CC590/source/frontend/src",
+      "exists": true,
+      "fileCount": 42,
+      "manifestSha256": "85a26a5b6214b3916370f1473e4898c3ff4a64a3d02bdefdb7ad69f3de8b6657",
+      "unchangedDuringComparison": true
+    },
+    "factory-v2-finisher-v3-source-not-render-validated": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/runs/product-finisher-charging-v3-20261001T045233Z/source/frontend/src",
+      "exists": true,
+      "fileCount": 48,
+      "manifestSha256": "da10f3c213aedaee025664049a4743d97d8e3cca2c04599ef06ba74799356f23",
+      "unchangedDuringComparison": true
+    }
+  },
+  "manifests": {
+    "canonical": {
+      "App.vue": {
+        "sha256": "56fffeaacb61a7ea458e15c3fa552d29dd8663a9ea757502375f683b716668fd",
+        "bytes": 222
+      },
+      "api/http.ts": {
+        "sha256": "c18790fa437c992b60ec914967845742562ad1f3f3a721dde91e14bcb13dee9a",
+        "bytes": 2653
+      },
+      "appMeta.ts": {
+        "sha256": "bb4b86a76dc9cf8bd88a8eefbc8a2ff5f7cd73752da6856254f0a4f576c44be8",
+        "bytes": 205
+      },
+      "components/dashboard/DashboardChart.vue": {
+        "sha256": "a544c8d3384854744df1eb0eed5c0ad75e8f46c84ddcb5b4d3ff0f940fa769d6",
+        "bytes": 8115
+      },
+      "components/ui/AppHeader.vue": {
+        "sha256": "6ec370b5454f6c21cc8cc392486bfb2e56994ecb207a8b0029308c8ac661984d",
+        "bytes": 4157
+      },
+      "components/ui/ConfirmDialog.vue": {
+        "sha256": "37a200fb607caca860654f7ddb4b9da69d3c969ef3cea2dad9a780a6b442cf70",
+        "bytes": 697
+      },
+      "components/ui/DataTable.vue": {
+        "sha256": "049abae0ab16a97ea81eb091a82c301e08ffcd40e774008005d1bd6b75af2f18",
+        "bytes": 520
+      },
+      "components/ui/DetailSection.vue": {
+        "sha256": "84d9440cd33e3fd804360972669ae2734c7ccb666955eee9e3ccf867958438cb",
+        "bytes": 164
+      },
+      "components/ui/DrawerForm.vue": {
+        "sha256": "09e0a4422a867e6131346c728282145c5c1a08819068a17e2ee26f77b173db10",
+        "bytes": 632
+      },
+      "components/ui/EmptyState.vue": {
+        "sha256": "7b46ce5b0763cb5869694a4532ccc4a467e65328cef5e77001411761db71b10a",
+        "bytes": 313
+      },
+      "components/ui/EntityCard.vue": {
+        "sha256": "438c559b859fb0c1a00a45809cfde680b3a9c6cec7a587766f6f9dbd1d9cb324",
+        "bytes": 924
+      },
+      "components/ui/EntityMediaEditor.vue": {
+        "sha256": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0",
+        "bytes": 6272
+      },
+      "components/ui/ErrorState.vue": {
+        "sha256": "d38499629c4a981e4a77dbd7dac88b0f1f639c070b43040debc24947c204a6cd",
+        "bytes": 278
+      },
+      "components/ui/FilterBar.vue": {
+        "sha256": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+        "bytes": 1026
+      },
+      "components/ui/FormSection.vue": {
+        "sha256": "31b978b425023dcea278c4b16a5e7ee7463a8672373942a67890f6da831f4f0c",
+        "bytes": 227
+      },
+      "components/ui/HeroSection.vue": {
+        "sha256": "bda214b7b936f235243ce835e6f0a2554322b9a876b2831e9668465dbc4c3bbe",
+        "bytes": 660
+      },
+      "components/ui/ImageUploader.vue": {
+        "sha256": "e73eb9db40e14c10d60bb8d12594875b46a1ca7338d1e53f637453f9f4e48e56",
+        "bytes": 1004
+      },
+      "components/ui/LoadingState.vue": {
+        "sha256": "febbeff1667c108debfeb940f3ac0a05a24e226e90d4781cbe93e741e44ae865",
+        "bytes": 85
+      },
+      "components/ui/MediaGallery.vue": {
+        "sha256": "34574363462d8c4ac649ef10c2f72df67126e80a70ada1ab045848c60c4887c2",
+        "bytes": 1018
+      },
+      "components/ui/MediaPlaceholder.vue": {
+        "sha256": "fdd7019c256bcf9ad437f473f4a1de30587d6d79db1dd7029e62111b68dc8a5b",
+        "bytes": 318
+      },
+      "components/ui/MegaMenu.vue": {
+        "sha256": "9bb4a7e1b7d696ab2ac1dc5cbe9dba4371245af08608d271877ea79c4b182d35",
+        "bytes": 3082
+      },
+      "components/ui/MenuTrigger.vue": {
+        "sha256": "21a754a42a08e8687154f95de402b62b284bc7472495f6f6083df6c9054c750b",
+        "bytes": 447
+      },
+      "components/ui/MetricCard.vue": {
+        "sha256": "0231f1ec4c7e2b8f8b1d5bcd39c9979e03d678b869215212326f09700ff2eaa4",
+        "bytes": 240
+      },
+      "components/ui/MobileMenu.vue": {
+        "sha256": "cd2d91aaae396ce468477f7e8222b05955ef42cbea4a82cda902e4c0cd12c565",
+        "bytes": 266
+      },
+      "components/ui/PageHeader.vue": {
+        "sha256": "aa2c940b4782936722f723829e37e29e7f4eaa4fd4f5b660935556e748ddb08f",
+        "bytes": 486
+      },
+      "components/ui/PaginationBar.vue": {
+        "sha256": "053e59fce67f575ecc01a612eaec26f327cb40b72260122dd770472eb76e7480",
+        "bytes": 356
+      },
+      "components/ui/QuickActionCard.vue": {
+        "sha256": "d428c549bfb550ce9e92a2c15abd37186e6be765782538c595f4d10013ebb240",
+        "bytes": 282
+      },
+      "components/ui/SearchInput.vue": {
+        "sha256": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+        "bytes": 417
+      },
+      "components/ui/SectionHeader.vue": {
+        "sha256": "887423f26afbd841895984c46dc83a4f21ad172076b6ac623d2f9fb32c30b50b",
+        "bytes": 226
+      },
+      "components/ui/SortableMediaList.vue": {
+        "sha256": "3607a1ae6d51c68c7e4b2b0732fe41823f34bd065713f9ad02b96ca2e51f32d6",
+        "bytes": 1550
+      },
+      "components/ui/StatCard.vue": {
+        "sha256": "df51707d522c55fc407b99a17e157394543db6b8c5d008f1e3eae48680646f3d",
+        "bytes": 239
+      },
+      "components/ui/StatusBadge.vue": {
+        "sha256": "d038fe9394a731b2751c9e4aba033cb5098d1bac375d6469db886f128e64d108",
+        "bytes": 342
+      },
+      "components/ui/WorkflowTimeline.vue": {
+        "sha256": "eb475741951dd9c6cfd1b3f7cc4e1e086e0a4d73f0d8b56968d633622f2697ba",
+        "bytes": 389
+      },
+      "config/demoContent.ts": {
+        "sha256": "a130d97d8ebcd47430c78128e6eb285e9b1123964873be334ff2a6b514bc05e0",
+        "bytes": 6594
+      },
+      "config/generatedRolePolicy.ts": {
+        "sha256": "edcc1d12c35ee3d070b4f68177af7d5a57739fd59001d9b222a5664bf2274052",
+        "bytes": 793
+      },
+      "config/moduleConfig.ts": {
+        "sha256": "dc5e12667bb7db66808b075f6094b0cec92e71f7b4b8e7402a0321946736d16d",
+        "bytes": 473
+      },
+      "config/surfacePolicy.ts": {
+        "sha256": "564db978718960596bee781316a8090fd200d8168d07dc1c42bf0df020eac025",
+        "bytes": 3630
+      },
+      "config/terminology.ts": {
+        "sha256": "95709fbb60a5f709467e2e89b1e527067ff938ea4bb2b4fa7e2890644db8f689",
+        "bytes": 1936
+      },
+      "config/uiDna.ts": {
+        "sha256": "1f26d2fd395d05e1c757bb058b4c90f041b9957a399317f6659d8c4e3b31e155",
+        "bytes": 15684
+      },
+      "config/uiProfile.ts": {
+        "sha256": "c74699ee0665ee85de0a0918f69570931cfcd8f2391b1206c5aed84e684e4f9e",
+        "bytes": 24
+      },
+      "layouts/AdminLayout.vue": {
+        "sha256": "9ac8a32187e28c3f0262ee9e8cb53c42c9e8d6e604d7442aa7f501175f107991",
+        "bytes": 246
+      },
+      "layouts/PublicLayout.vue": {
+        "sha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+        "bytes": 243
+      },
+      "locales/en-US.ts": {
+        "sha256": "bd0543db2febe086e8d5725b2901804133dc85056b526d2f73c8fcaa5b74855b",
+        "bytes": 19105
+      },
+      "locales/index.ts": {
+        "sha256": "1ac3cc4109cd36e0b0738e75f453e186bd42cc2aed69d95cff420e23fc2838ec",
+        "bytes": 2079
+      },
+      "locales/zh-CN.ts": {
+        "sha256": "370eccbc69edd7e1c9760512aeab802336e445aa65c3cd6938f6fc9221b46beb",
+        "bytes": 18299
+      },
+      "main.ts": {
+        "sha256": "371817d8f7d98341d969b33f7fdc7c40683b593318994dc784aee048415a8b0a",
+        "bytes": 693
+      },
+      "router/index.ts": {
+        "sha256": "158eae48ca13dadd43a9fa95ba700f80ec60b19b1f9779cbc7aa2f5eca876783",
+        "bytes": 5892
+      },
+      "stores/auth.ts": {
+        "sha256": "f661f2360bd770e9fe9c0e08327bbc5f554f7dd56835b8f309c682c5f5315a12",
+        "bytes": 1247
+      },
+      "styles.css": {
+        "sha256": "e92ecd0eab33ebaf9ed23eb012d65cfa7781a78775dc467fd887c2c66677b337",
+        "bytes": 33339
+      },
+      "utils/media.ts": {
+        "sha256": "bae9afaa3bb3c0c914e14bba6bc2e1e6ac70e863fcb922ad0a21e8a98fc726e8",
+        "bytes": 1796
+      },
+      "utils/presentation.ts": {
+        "sha256": "5954bdbdc645ec6b6959669ed63146cb8edba8f233a1768442649a22d868a47c",
+        "bytes": 3546
+      },
+      "views/AccessDeniedView.vue": {
+        "sha256": "ac6474a7da14674936ff66f123be7591d64233d6763fc9b8186fac12ffd4b178",
+        "bytes": 503
+      },
+      "views/BlueprintPageView.vue": {
+        "sha256": "712a18721f758b7b1f8f042370f5e2fc456483434d8eb714bd4c9ca5475e8c1a",
+        "bytes": 1237
+      },
+      "views/HomeView.vue": {
+        "sha256": "ada6a95737eb3b2596b5b39c513241f6a009918b96d1597acc02131210b5aa94",
+        "bytes": 12561
+      },
+      "views/LoginView.vue": {
+        "sha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+        "bytes": 4301
+      },
+      "views/admin/AdminTableView.vue": {
+        "sha256": "02d836b4bb9024738c6681a4025232106ac057ed56b79e8705b65224832cc78e",
+        "bytes": 18067
+      },
+      "views/admin/DashboardView.vue": {
+        "sha256": "5e44661d5844c28b787a4e33938b8ff183978b0e94a3f72a0268577a5d14c804",
+        "bytes": 13509
+      },
+      "views/admin/MediaAdminView.vue": {
+        "sha256": "2495f829e300b552659a0a3f53e2914448eef93f142065c82a031c619367b351",
+        "bytes": 4834
+      },
+      "views/admin/ReviewAdminView.vue": {
+        "sha256": "7f9b4982d044158c01fbd30acc7c59e8030684ce2d548d1e01589a6a246b1c24",
+        "bytes": 5210
+      },
+      "views/admin/RoleMatrixView.vue": {
+        "sha256": "307425f7a2a7b06abc28585e61c41c9a96ab142e98d20f23b09aadf81f983ca5",
+        "bytes": 1971
+      },
+      "views/dev/UIShowcaseView.vue": {
+        "sha256": "71809d458b089c8226323511ec55d3affb67d46bca0ca2924806b3ab72e6ec80",
+        "bytes": 10807
+      },
+      "views/user/AccountCenterView.vue": {
+        "sha256": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720",
+        "bytes": 9824
+      },
+      "views/user/FeedbackView.vue": {
+        "sha256": "2df3988d17ef0db6450e64d607b9998142525870bef37f1284687611b36beb49",
+        "bytes": 3787
+      },
+      "views/user/ForumView.vue": {
+        "sha256": "0076bd600a225c54051c00c5d9a971f1b765ba6e5912026cd6209c2b8b8f2865",
+        "bytes": 5315
+      },
+      "views/user/NotificationsView.vue": {
+        "sha256": "9c595648f8b207e2d476a75d7b90414ef24b391f0b6cda9b6962d6c793d54964",
+        "bytes": 1517
+      },
+      "views/user/ResourceDetailView.vue": {
+        "sha256": "a2ead9629667a4c4aca7ca55dc7860334bb00922ce253b5f7c2f24f10c119810",
+        "bytes": 11230
+      },
+      "views/user/ResourcesView.vue": {
+        "sha256": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+        "bytes": 4769
+      },
+      "views/user/ReviewsView.vue": {
+        "sha256": "5ef41a3575729e686874fae6a906f6cd90e93a245b9b29575be4cdd7e693be08",
+        "bytes": 5430
+      },
+      "views/user/TaskWorkspaceView.vue": {
+        "sha256": "50bb586bb0c2a364e7122c217c1002fd710cca149e0d369017c0869a806004ec",
+        "bytes": 3491
+      }
+    },
+    "pet-clinic-copy-conversion": {
+      "App.vue": {
+        "sha256": "56fffeaacb61a7ea458e15c3fa552d29dd8663a9ea757502375f683b716668fd",
+        "bytes": 222
+      },
+      "api/http.ts": {
+        "sha256": "c18790fa437c992b60ec914967845742562ad1f3f3a721dde91e14bcb13dee9a",
+        "bytes": 2653
+      },
+      "appMeta.ts": {
+        "sha256": "bbaff743201ab9daf8b87aa62a10e127be1566d237726b3aa415ecc5a71e6bf7",
+        "bytes": 291
+      },
+      "components/dashboard/DashboardChart.vue": {
+        "sha256": "b53e01addcaaef3b7e2e2f5c46d21037050b884fa08f063d5260abbb37f66045",
+        "bytes": 7971
+      },
+      "components/ui/AppHeader.vue": {
+        "sha256": "634b4e089c6a09326a881db8e4ae245a7d3d076b31d9e9d97e1ada6ce6623987",
+        "bytes": 3671
+      },
+      "components/ui/ConfirmDialog.vue": {
+        "sha256": "37a200fb607caca860654f7ddb4b9da69d3c969ef3cea2dad9a780a6b442cf70",
+        "bytes": 697
+      },
+      "components/ui/DataTable.vue": {
+        "sha256": "049abae0ab16a97ea81eb091a82c301e08ffcd40e774008005d1bd6b75af2f18",
+        "bytes": 520
+      },
+      "components/ui/DetailSection.vue": {
+        "sha256": "84d9440cd33e3fd804360972669ae2734c7ccb666955eee9e3ccf867958438cb",
+        "bytes": 164
+      },
+      "components/ui/DrawerForm.vue": {
+        "sha256": "09e0a4422a867e6131346c728282145c5c1a08819068a17e2ee26f77b173db10",
+        "bytes": 632
+      },
+      "components/ui/EmptyState.vue": {
+        "sha256": "7b46ce5b0763cb5869694a4532ccc4a467e65328cef5e77001411761db71b10a",
+        "bytes": 313
+      },
+      "components/ui/EntityCard.vue": {
+        "sha256": "438c559b859fb0c1a00a45809cfde680b3a9c6cec7a587766f6f9dbd1d9cb324",
+        "bytes": 924
+      },
+      "components/ui/EntityMediaEditor.vue": {
+        "sha256": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0",
+        "bytes": 6272
+      },
+      "components/ui/ErrorState.vue": {
+        "sha256": "d38499629c4a981e4a77dbd7dac88b0f1f639c070b43040debc24947c204a6cd",
+        "bytes": 278
+      },
+      "components/ui/FilterBar.vue": {
+        "sha256": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+        "bytes": 1026
+      },
+      "components/ui/FormSection.vue": {
+        "sha256": "31b978b425023dcea278c4b16a5e7ee7463a8672373942a67890f6da831f4f0c",
+        "bytes": 227
+      },
+      "components/ui/HeroSection.vue": {
+        "sha256": "bda214b7b936f235243ce835e6f0a2554322b9a876b2831e9668465dbc4c3bbe",
+        "bytes": 660
+      },
+      "components/ui/ImageUploader.vue": {
+        "sha256": "e73eb9db40e14c10d60bb8d12594875b46a1ca7338d1e53f637453f9f4e48e56",
+        "bytes": 1004
+      },
+      "components/ui/LoadingState.vue": {
+        "sha256": "febbeff1667c108debfeb940f3ac0a05a24e226e90d4781cbe93e741e44ae865",
+        "bytes": 85
+      },
+      "components/ui/MediaGallery.vue": {
+        "sha256": "34574363462d8c4ac649ef10c2f72df67126e80a70ada1ab045848c60c4887c2",
+        "bytes": 1018
+      },
+      "components/ui/MediaPlaceholder.vue": {
+        "sha256": "fdd7019c256bcf9ad437f473f4a1de30587d6d79db1dd7029e62111b68dc8a5b",
+        "bytes": 318
+      },
+      "components/ui/MegaMenu.vue": {
+        "sha256": "9bb4a7e1b7d696ab2ac1dc5cbe9dba4371245af08608d271877ea79c4b182d35",
+        "bytes": 3082
+      },
+      "components/ui/MenuTrigger.vue": {
+        "sha256": "21a754a42a08e8687154f95de402b62b284bc7472495f6f6083df6c9054c750b",
+        "bytes": 447
+      },
+      "components/ui/MetricCard.vue": {
+        "sha256": "0231f1ec4c7e2b8f8b1d5bcd39c9979e03d678b869215212326f09700ff2eaa4",
+        "bytes": 240
+      },
+      "components/ui/MobileMenu.vue": {
+        "sha256": "cd2d91aaae396ce468477f7e8222b05955ef42cbea4a82cda902e4c0cd12c565",
+        "bytes": 266
+      },
+      "components/ui/PageHeader.vue": {
+        "sha256": "aa2c940b4782936722f723829e37e29e7f4eaa4fd4f5b660935556e748ddb08f",
+        "bytes": 486
+      },
+      "components/ui/PaginationBar.vue": {
+        "sha256": "053e59fce67f575ecc01a612eaec26f327cb40b72260122dd770472eb76e7480",
+        "bytes": 356
+      },
+      "components/ui/QuickActionCard.vue": {
+        "sha256": "d428c549bfb550ce9e92a2c15abd37186e6be765782538c595f4d10013ebb240",
+        "bytes": 282
+      },
+      "components/ui/SearchInput.vue": {
+        "sha256": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+        "bytes": 417
+      },
+      "components/ui/SectionHeader.vue": {
+        "sha256": "887423f26afbd841895984c46dc83a4f21ad172076b6ac623d2f9fb32c30b50b",
+        "bytes": 226
+      },
+      "components/ui/SortableMediaList.vue": {
+        "sha256": "3607a1ae6d51c68c7e4b2b0732fe41823f34bd065713f9ad02b96ca2e51f32d6",
+        "bytes": 1550
+      },
+      "components/ui/StatCard.vue": {
+        "sha256": "df51707d522c55fc407b99a17e157394543db6b8c5d008f1e3eae48680646f3d",
+        "bytes": 239
+      },
+      "components/ui/StatusBadge.vue": {
+        "sha256": "d038fe9394a731b2751c9e4aba033cb5098d1bac375d6469db886f128e64d108",
+        "bytes": 342
+      },
+      "components/ui/WorkflowTimeline.vue": {
+        "sha256": "eb475741951dd9c6cfd1b3f7cc4e1e086e0a4d73f0d8b56968d633622f2697ba",
+        "bytes": 389
+      },
+      "config/demoContent.ts": {
+        "sha256": "a130d97d8ebcd47430c78128e6eb285e9b1123964873be334ff2a6b514bc05e0",
+        "bytes": 6594
+      },
+      "config/generatedRolePolicy.ts": {
+        "sha256": "8f769a0272c34ea20bd630a479381f209f427733704240d3b8981733624b560f",
+        "bytes": 1584
+      },
+      "config/moduleConfig.ts": {
+        "sha256": "dc5e12667bb7db66808b075f6094b0cec92e71f7b4b8e7402a0321946736d16d",
+        "bytes": 473
+      },
+      "config/surfacePolicy.ts": {
+        "sha256": "564db978718960596bee781316a8090fd200d8168d07dc1c42bf0df020eac025",
+        "bytes": 3630
+      },
+      "config/terminology.ts": {
+        "sha256": "95709fbb60a5f709467e2e89b1e527067ff938ea4bb2b4fa7e2890644db8f689",
+        "bytes": 1936
+      },
+      "config/uiDna.ts": {
+        "sha256": "1f26d2fd395d05e1c757bb058b4c90f041b9957a399317f6659d8c4e3b31e155",
+        "bytes": 15684
+      },
+      "config/uiProfile.ts": {
+        "sha256": "c74699ee0665ee85de0a0918f69570931cfcd8f2391b1206c5aed84e684e4f9e",
+        "bytes": 24
+      },
+      "customer/CustomerRequirementsReservationDetailDetail.vue": {
+        "sha256": "b167cc40e53c755d9e25e24a27e049aeb1ff08668d18d272e52da33bae17207d",
+        "bytes": 588
+      },
+      "customer/CustomerRequirementsReservationDetailForm.vue": {
+        "sha256": "96625fcb72d15b32eb4573fd19419f082545293172cb47fd2d81bfed73cb5014",
+        "bytes": 611
+      },
+      "customer/PetDetail.vue": {
+        "sha256": "85915dcb1b4ad35b414690373cc938685ea992c6ebe39d14cdc0d545a07d1a47",
+        "bytes": 486
+      },
+      "customer/PetForm.vue": {
+        "sha256": "9bf7310cbd96c0c85663bf50f87187ade356886896a9c2fc3ca1e36e285c29c1",
+        "bytes": 509
+      },
+      "customer/PetList.vue": {
+        "sha256": "cca528861c4a360a5bffb562d1d20402fd42c461d3be4fce1524441f1fa753a8",
+        "bytes": 524
+      },
+      "customer/PetSelector.vue": {
+        "sha256": "ed873d2d11a99ec83fe83e050e2c2b0ff8fbc19139a477a94af92414824171ee",
+        "bytes": 582
+      },
+      "customer/PetSupReqFunc002Detail.vue": {
+        "sha256": "fbad2e36b331adeef410e0df7e731965856e52b48be07759f45b2108761cba62",
+        "bytes": 515
+      },
+      "customer/PetSupReqFunc002Form.vue": {
+        "sha256": "27e99ef1923430ca9af8d23c480edafe288d8d5efec44683987ffa6d6e3b993b",
+        "bytes": 538
+      },
+      "customer/PetSupReqFunc002List.vue": {
+        "sha256": "394e1781318de745dc6a7dcab64dc8ecc2bee41502d692b7f851f51809db564e",
+        "bytes": 553
+      },
+      "customer/PetSupReqFunc002Selector.vue": {
+        "sha256": "7d074447fdcd1530b7b3816e97ee7711f8e6dc57129fe3696af72f198d6ee5df",
+        "bytes": 611
+      },
+      "customer/PetSupReqFunc003Detail.vue": {
+        "sha256": "d1f269571208dbe675b72567453c0bb86258cd5f6e16229af1f9f60734dfcaf5",
+        "bytes": 515
+      },
+      "customer/PetSupReqFunc003Form.vue": {
+        "sha256": "3bcf0b6bf43bdd25d2749b305c45745e687ddd59496268957be9d16338076910",
+        "bytes": 538
+      },
+      "customer/PetSupReqFunc003List.vue": {
+        "sha256": "90a137ffe7dbb0229a3430e4619a97d8f4a6abdf2fe9613376ca181b26d570a7",
+        "bytes": 553
+      },
+      "customer/PetSupReqFunc003Selector.vue": {
+        "sha256": "07e71e9598bbb579d56edcdc9f457c642370ef3c3bcbaec9e5273544f11ffd12",
+        "bytes": 611
+      },
+      "customer/PetSupReqFunc004Detail.vue": {
+        "sha256": "42a884b7d5865ca536d3b55fec98d95ba8df1f487438bd778bc1a6e2bbbab681",
+        "bytes": 515
+      },
+      "customer/PetSupReqFunc004Form.vue": {
+        "sha256": "37beeb381da5b4139fd533c6422c8da85b3369e8f0e8da4261c7255311a549dd",
+        "bytes": 538
+      },
+      "customer/PetSupReqFunc004List.vue": {
+        "sha256": "b43d4e0da7e52fb2f67855e88d20328c430e46d2069b5d2ed9d65252fe95a416",
+        "bytes": 553
+      },
+      "customer/PetSupReqFunc004Selector.vue": {
+        "sha256": "2f365697acc84154c5b325a20cb98699199c967a7a620376f3a9f549661fd88c",
+        "bytes": 611
+      },
+      "customer/PetSupReqFunc005Detail.vue": {
+        "sha256": "8d63eaa09683103d7d13e30b2ecb2bf0e0775c9e6d230a0c4776328844019fe4",
+        "bytes": 515
+      },
+      "customer/PetSupReqFunc005Form.vue": {
+        "sha256": "befe1aba49c294b8f90eae5f5f4333a061fbf6745b4d317bb59b1710e718fa48",
+        "bytes": 538
+      },
+      "customer/PetSupReqFunc005List.vue": {
+        "sha256": "a3b464031b15ec85f8e69b05866a2e776219daba9bff20e08f8bde30be8ebe6c",
+        "bytes": 553
+      },
+      "customer/PetSupReqFunc005Selector.vue": {
+        "sha256": "c3cd17a3eb017117f29646e140a2d6088c36a1e2f3277c3a17cde21e24aae97f",
+        "bytes": 611
+      },
+      "customer/PetSupReqFunc006Detail.vue": {
+        "sha256": "e9bc961b0ee73583af0d20adfcdce8571313a890687359df452bcc5c89983364",
+        "bytes": 515
+      },
+      "customer/PetSupReqFunc006Form.vue": {
+        "sha256": "e58b8c886bd5663e8f1c2c52610855a55c030c9e34fb3d0713d0e015f9f476c0",
+        "bytes": 538
+      },
+      "customer/PetSupReqFunc006List.vue": {
+        "sha256": "7ad19c8b793f7c2cc48e82d40c50c7ce1d7b19acb8bf8525be4d1186d130c5f1",
+        "bytes": 553
+      },
+      "customer/PetSupReqFunc006Selector.vue": {
+        "sha256": "60bdd9cb095bbce2648c1b75eb9e1541df5a6b981bd3dceb1b8cdf50869bffb0",
+        "bytes": 611
+      },
+      "customer/PetSupReqFunc007Detail.vue": {
+        "sha256": "aa0e86cd7914939ee486a4c11567b2c3035df0ce59bb3bb2d228a59c0805e6dd",
+        "bytes": 515
+      },
+      "customer/PetSupReqFunc007Form.vue": {
+        "sha256": "c02461579368f1ba4df4d9591319630ffc150bc011d26942d845cb2da6dd54a0",
+        "bytes": 538
+      },
+      "customer/PetSupReqFunc007List.vue": {
+        "sha256": "517fb0e18cd4dee656e7ac2da0bf2a6b7c48fb5df9f56d687741d285b30aa90a",
+        "bytes": 553
+      },
+      "customer/PetSupReqFunc007Selector.vue": {
+        "sha256": "3f7b2a016250e5dadf6f364f1de013379eebf50e890329d7614cf9ce177ec8b7",
+        "bytes": 611
+      },
+      "customer/PetSupReqFunc008Detail.vue": {
+        "sha256": "5fb4e6a97fbe40397bcfb4bafb630c05d18983c9ca3005fce8c5f0ff9ac2b3bf",
+        "bytes": 515
+      },
+      "customer/PetSupReqFunc008Form.vue": {
+        "sha256": "e8c4463edae0edffc21f610f20074a7ad7628c2cc7cc26edc3afba88630e3028",
+        "bytes": 538
+      },
+      "customer/PetSupReqFunc008List.vue": {
+        "sha256": "0461578f0cbcda90e53dae25c2a659a9f0cb1d07a347f15d3bfc5c3cff817951",
+        "bytes": 553
+      },
+      "customer/PetSupReqFunc008Selector.vue": {
+        "sha256": "f249d7c54ff80afdc2cb0496c715a56ef25962cdef8fcb19e4250afcaf1dc2f2",
+        "bytes": 611
+      },
+      "customer/PetSupReqFunc009Detail.vue": {
+        "sha256": "086f309bbed649393401fa3ca3e6a2c446240a962f812a119057991765447f9c",
+        "bytes": 515
+      },
+      "customer/PetSupReqFunc009Form.vue": {
+        "sha256": "9c8a639db7d1b689e9fabbc8086c9fafcd18803fff8b253586bb146d73df07d3",
+        "bytes": 538
+      },
+      "customer/PetSupReqFunc009List.vue": {
+        "sha256": "741179451780343b184e68f977bdb1a55ba00db65cd0d412e345abb46e6f5bef",
+        "bytes": 553
+      },
+      "customer/PetSupReqFunc009Selector.vue": {
+        "sha256": "ee60b273c80cb0805c1b8d6a76a2353446df7834b2fe3d23a01fde661fea8fbc",
+        "bytes": 611
+      },
+      "customer/PetSupReqFunc010Detail.vue": {
+        "sha256": "915621e9bcad13f035b719886d41b797750bbbd68cf886d2db9732b797411f01",
+        "bytes": 515
+      },
+      "customer/PetSupReqFunc010Form.vue": {
+        "sha256": "e6628dce18da10d91401cbfb74dbbd60a98a260480dd4438ed77c3523241defb",
+        "bytes": 538
+      },
+      "customer/PetSupReqFunc010List.vue": {
+        "sha256": "e393ab4af8c7a2a5aaad68c84f21482dcdfa992953bb191d2312699e3403606e",
+        "bytes": 553
+      },
+      "customer/PetSupReqFunc010Selector.vue": {
+        "sha256": "0b699084fcae4c0c7d5a2d8bac3bb0c7a7f324a9581131dfb1862b1973fd3577",
+        "bytes": 611
+      },
+      "customer/PetSupReqFunc012Detail.vue": {
+        "sha256": "7eab32daa29bbaed5835777e80609e92c15095203415a8177a0d8e27be0221fd",
+        "bytes": 515
+      },
+      "customer/PetSupReqFunc012Form.vue": {
+        "sha256": "fd1811007c2442139938ca34f4893d2d6b2e717f1433b85c1a6ce97e7b45bfb1",
+        "bytes": 538
+      },
+      "customer/PetSupReqFunc012List.vue": {
+        "sha256": "6abe61a13528157ba5a85a19734c92983a3e75216f36fb8b530053e0a4cd7496",
+        "bytes": 553
+      },
+      "customer/PetSupReqFunc012Selector.vue": {
+        "sha256": "49be863de38c5a5e123af1539982cdfe76bbff50180e4d69a7da625595e03fb6",
+        "bytes": 611
+      },
+      "customer/PetSupReqFunc014Detail.vue": {
+        "sha256": "138f0e2b35e8c271ef6159de4e1001a7e1d89e34705b71ba3281f789d356aa76",
+        "bytes": 515
+      },
+      "customer/PetSupReqFunc014Form.vue": {
+        "sha256": "6d808825ddcae361d494055decec2dab1f55bfaca59e534e74591eaa4e551fa8",
+        "bytes": 538
+      },
+      "customer/PetSupReqFunc014List.vue": {
+        "sha256": "33868fc46d65f9c3bd04f4eb522ff637583ff7455e19ae9a46c05c8164831be4",
+        "bytes": 553
+      },
+      "customer/PetSupReqFunc014Selector.vue": {
+        "sha256": "85ea0fa4110ea87c548d434e6dc1cf9c22ce418a2eee4d4e777ca3c7553b1f29",
+        "bytes": 611
+      },
+      "layouts/AdminLayout.vue": {
+        "sha256": "9ac8a32187e28c3f0262ee9e8cb53c42c9e8d6e604d7442aa7f501175f107991",
+        "bytes": 246
+      },
+      "layouts/PublicLayout.vue": {
+        "sha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+        "bytes": 243
+      },
+      "locales/en-US.ts": {
+        "sha256": "b62ab2b9f54688233005f162dd8b47586756c08ccf19298ca55d4643788c472a",
+        "bytes": 19122
+      },
+      "locales/index.ts": {
+        "sha256": "1ac3cc4109cd36e0b0738e75f453e186bd42cc2aed69d95cff420e23fc2838ec",
+        "bytes": 2079
+      },
+      "locales/zh-CN.ts": {
+        "sha256": "ea77370e3c3e780d869bbb3adb75000ba1dfd88c1a20b19c65c86c20f015afdb",
+        "bytes": 18263
+      },
+      "main.ts": {
+        "sha256": "371817d8f7d98341d969b33f7fdc7c40683b593318994dc784aee048415a8b0a",
+        "bytes": 693
+      },
+      "router/index.ts": {
+        "sha256": "b86d026e27f075940179b8230132b69796090af5c10aacda21ac986417983e0c",
+        "bytes": 5743
+      },
+      "stores/auth.ts": {
+        "sha256": "f661f2360bd770e9fe9c0e08327bbc5f554f7dd56835b8f309c682c5f5315a12",
+        "bytes": 1247
+      },
+      "styles.css": {
+        "sha256": "68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694",
+        "bytes": 31963
+      },
+      "utils/media.ts": {
+        "sha256": "bae9afaa3bb3c0c914e14bba6bc2e1e6ac70e863fcb922ad0a21e8a98fc726e8",
+        "bytes": 1796
+      },
+      "utils/presentation.ts": {
+        "sha256": "5954bdbdc645ec6b6959669ed63146cb8edba8f233a1768442649a22d868a47c",
+        "bytes": 3546
+      },
+      "views/AccessDeniedView.vue": {
+        "sha256": "ac6474a7da14674936ff66f123be7591d64233d6763fc9b8186fac12ffd4b178",
+        "bytes": 503
+      },
+      "views/HomeView.vue": {
+        "sha256": "ada6a95737eb3b2596b5b39c513241f6a009918b96d1597acc02131210b5aa94",
+        "bytes": 12561
+      },
+      "views/LoginView.vue": {
+        "sha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+        "bytes": 4301
+      },
+      "views/admin/AdminTableView.vue": {
+        "sha256": "02d836b4bb9024738c6681a4025232106ac057ed56b79e8705b65224832cc78e",
+        "bytes": 18067
+      },
+      "views/admin/DashboardView.vue": {
+        "sha256": "5e44661d5844c28b787a4e33938b8ff183978b0e94a3f72a0268577a5d14c804",
+        "bytes": 13509
+      },
+      "views/admin/MediaAdminView.vue": {
+        "sha256": "2495f829e300b552659a0a3f53e2914448eef93f142065c82a031c619367b351",
+        "bytes": 4834
+      },
+      "views/admin/ReviewAdminView.vue": {
+        "sha256": "7f9b4982d044158c01fbd30acc7c59e8030684ce2d548d1e01589a6a246b1c24",
+        "bytes": 5210
+      },
+      "views/admin/RoleMatrixView.vue": {
+        "sha256": "307425f7a2a7b06abc28585e61c41c9a96ab142e98d20f23b09aadf81f983ca5",
+        "bytes": 1971
+      },
+      "views/dev/UIShowcaseView.vue": {
+        "sha256": "71809d458b089c8226323511ec55d3affb67d46bca0ca2924806b3ab72e6ec80",
+        "bytes": 10807
+      },
+      "views/user/AccountCenterView.vue": {
+        "sha256": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720",
+        "bytes": 9824
+      },
+      "views/user/FeedbackView.vue": {
+        "sha256": "2df3988d17ef0db6450e64d607b9998142525870bef37f1284687611b36beb49",
+        "bytes": 3787
+      },
+      "views/user/ForumView.vue": {
+        "sha256": "0076bd600a225c54051c00c5d9a971f1b765ba6e5912026cd6209c2b8b8f2865",
+        "bytes": 5315
+      },
+      "views/user/NotificationsView.vue": {
+        "sha256": "9c595648f8b207e2d476a75d7b90414ef24b391f0b6cda9b6962d6c793d54964",
+        "bytes": 1517
+      },
+      "views/user/ResourceDetailView.vue": {
+        "sha256": "a2ead9629667a4c4aca7ca55dc7860334bb00922ce253b5f7c2f24f10c119810",
+        "bytes": 11230
+      },
+      "views/user/ResourcesView.vue": {
+        "sha256": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+        "bytes": 4769
+      },
+      "views/user/ReviewsView.vue": {
+        "sha256": "5ef41a3575729e686874fae6a906f6cd90e93a245b9b29575be4cdd7e693be08",
+        "bytes": 5430
+      },
+      "views/user/TaskWorkspaceView.vue": {
+        "sha256": "50bb586bb0c2a364e7122c217c1002fd710cca149e0d369017c0869a806004ec",
+        "bytes": 3491
+      }
+    },
+    "a8-blackbox-accepted": {
+      "main.js": {
+        "sha256": "8660836bdd366f30e65ed1dc3c9df95b14e54ff932248e54374be0c0f10f72d7",
+        "bytes": 16883
+      },
+      "style.css": {
+        "sha256": "10ad197a754ddf0646a9643dfac30212d67b17edd57231a4d61ff8c78841ab37",
+        "bytes": 10772
+      },
+      "validation.js": {
+        "sha256": "b40e1a06f7cfdd436d830539a76a83e1f8f1f588874f659023c711079bd0ba65",
+        "bytes": 407
+      }
+    },
+    "b14-blackbox-not-accepted": {
+      "app.js": {
+        "sha256": "e3915b3e6e0bdef7f3ad8bfc1541b373c424dfc5abae2e76ba5ba6f7f824ca4f",
+        "bytes": 18642
+      },
+      "index.html": {
+        "sha256": "4fce301ed50eedc8a4f809a6481bfa93cea4e49162bd6fd319e0403fa8419784",
+        "bytes": 325
+      },
+      "style.css": {
+        "sha256": "959d114263139972a198a8602d23f1c9eef53bb606f52853b8569ec9e65cbdd4",
+        "bytes": 10278
+      }
+    },
+    "factory-v2-starter": {
+      "App.vue": {
+        "sha256": "51aa88af1efacc8189f3cb8e5d1491af4f40997466c8036a8933246dd443380d",
+        "bytes": 37
+      },
+      "api/http.ts": {
+        "sha256": "c18790fa437c992b60ec914967845742562ad1f3f3a721dde91e14bcb13dee9a",
+        "bytes": 2653
+      },
+      "appMeta.ts": {
+        "sha256": "f8897e44bf862b9c8e9af90bb69b09fd4b3963e592a91e44726efff720bb0ca6",
+        "bytes": 78
+      },
+      "components/dashboard/DashboardChart.vue": {
+        "sha256": "a544c8d3384854744df1eb0eed5c0ad75e8f46c84ddcb5b4d3ff0f940fa769d6",
+        "bytes": 8115
+      },
+      "components/ui/AppHeader.vue": {
+        "sha256": "a49e5b0e8e2ccf51cb336521a47e85632df92baf9df41809b150c84605507ad1",
+        "bytes": 1129
+      },
+      "components/ui/ConfirmDialog.vue": {
+        "sha256": "37a200fb607caca860654f7ddb4b9da69d3c969ef3cea2dad9a780a6b442cf70",
+        "bytes": 697
+      },
+      "components/ui/ContextHero.vue": {
+        "sha256": "7245a7f6f43b7983dbe3afe02b7155fed5bc7060346a479fa3b2ae9a1eaca47f",
+        "bytes": 2172
+      },
+      "components/ui/DataTable.vue": {
+        "sha256": "e8887f28313ad8aeb3e0e8c979cdae753cfd8b453d473a306840ec480f258971",
+        "bytes": 521
+      },
+      "components/ui/DetailSection.vue": {
+        "sha256": "84d9440cd33e3fd804360972669ae2734c7ccb666955eee9e3ccf867958438cb",
+        "bytes": 164
+      },
+      "components/ui/DrawerForm.vue": {
+        "sha256": "09e0a4422a867e6131346c728282145c5c1a08819068a17e2ee26f77b173db10",
+        "bytes": 632
+      },
+      "components/ui/EmptyState.vue": {
+        "sha256": "7b46ce5b0763cb5869694a4532ccc4a467e65328cef5e77001411761db71b10a",
+        "bytes": 313
+      },
+      "components/ui/EntityImage.vue": {
+        "sha256": "5840c821cd6613996edd2da3b1b4eacea0cdf248aea2c60a546f0032472c52c4",
+        "bytes": 1988
+      },
+      "components/ui/ErrorState.vue": {
+        "sha256": "d38499629c4a981e4a77dbd7dac88b0f1f639c070b43040debc24947c204a6cd",
+        "bytes": 278
+      },
+      "components/ui/FilterBar.vue": {
+        "sha256": "ac4263357b3694ffa67fd62c7bd617687941c9c135b2adf79d0e0996da4c853e",
+        "bytes": 481
+      },
+      "components/ui/FormSection.vue": {
+        "sha256": "31b978b425023dcea278c4b16a5e7ee7463a8672373942a67890f6da831f4f0c",
+        "bytes": 227
+      },
+      "components/ui/LoadingState.vue": {
+        "sha256": "febbeff1667c108debfeb940f3ac0a05a24e226e90d4781cbe93e741e44ae865",
+        "bytes": 85
+      },
+      "components/ui/MediaPlaceholder.vue": {
+        "sha256": "fdd7019c256bcf9ad437f473f4a1de30587d6d79db1dd7029e62111b68dc8a5b",
+        "bytes": 318
+      },
+      "components/ui/MegaMenu.vue": {
+        "sha256": "521ccea928d1ce3baaa72ab641527c6d39fb40101b4ebae2da11aa38e21eed13",
+        "bytes": 2980
+      },
+      "components/ui/MenuTrigger.vue": {
+        "sha256": "21a754a42a08e8687154f95de402b62b284bc7472495f6f6083df6c9054c750b",
+        "bytes": 447
+      },
+      "components/ui/MetricCard.vue": {
+        "sha256": "0231f1ec4c7e2b8f8b1d5bcd39c9979e03d678b869215212326f09700ff2eaa4",
+        "bytes": 240
+      },
+      "components/ui/MobileMenu.vue": {
+        "sha256": "cd2d91aaae396ce468477f7e8222b05955ef42cbea4a82cda902e4c0cd12c565",
+        "bytes": 266
+      },
+      "components/ui/OperationalHero.vue": {
+        "sha256": "e8406707d41c25fd205db3302a32b58c5a72ddddbd7ac68cea8d3ad8021d4758",
+        "bytes": 2895
+      },
+      "components/ui/PageHeader.vue": {
+        "sha256": "aa2c940b4782936722f723829e37e29e7f4eaa4fd4f5b660935556e748ddb08f",
+        "bytes": 486
+      },
+      "components/ui/PaginationBar.vue": {
+        "sha256": "053e59fce67f575ecc01a612eaec26f327cb40b72260122dd770472eb76e7480",
+        "bytes": 356
+      },
+      "components/ui/ProductHero.vue": {
+        "sha256": "c0a1a4f8c5cb39897004579dc0f9310257fce16b6d28482b9072be41a5660a16",
+        "bytes": 5957
+      },
+      "components/ui/QuickActionCard.vue": {
+        "sha256": "d428c549bfb550ce9e92a2c15abd37186e6be765782538c595f4d10013ebb240",
+        "bytes": 282
+      },
+      "components/ui/SearchInput.vue": {
+        "sha256": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+        "bytes": 417
+      },
+      "components/ui/SectionHeader.vue": {
+        "sha256": "887423f26afbd841895984c46dc83a4f21ad172076b6ac623d2f9fb32c30b50b",
+        "bytes": 226
+      },
+      "components/ui/StatCard.vue": {
+        "sha256": "df51707d522c55fc407b99a17e157394543db6b8c5d008f1e3eae48680646f3d",
+        "bytes": 239
+      },
+      "components/ui/StatusBadge.vue": {
+        "sha256": "f4378a75d529f1e04f252d1fa7fcf65744d30440d9c429cbdc687e6a194944ca",
+        "bytes": 252
+      },
+      "components/ui/WorkflowTimeline.vue": {
+        "sha256": "eb475741951dd9c6cfd1b3f7cc4e1e086e0a4d73f0d8b56968d633622f2697ba",
+        "bytes": 389
+      },
+      "config/navigation.ts": {
+        "sha256": "06f64506208e313108607a7f6a6364a391b12dcfe762a30f0c0420bfb511717d",
+        "bytes": 145
+      },
+      "config/uiDna.ts": {
+        "sha256": "2728752e83ed8ca1c8847543dd8d8c0e546d66d4027932d577bd51e5508abfe8",
+        "bytes": 3967
+      },
+      "layouts/PublicLayout.vue": {
+        "sha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+        "bytes": 243
+      },
+      "locales/index.ts": {
+        "sha256": "8894b6e1fb9eff390961979692ffef4b76e1694e43a018f17e95b3a2a68c45a5",
+        "bytes": 1790
+      },
+      "main.ts": {
+        "sha256": "c8830601bbaf2f0b1329736c8c7871ba4dbf5db75e93f90f59fc7e1845e3b53b",
+        "bytes": 649
+      },
+      "presentation/entity-media.ts": {
+        "sha256": "fb1dbf65fcbf4518f9312ac6ed0ba2516b49733ae08d9a2a3eaf0811f4070eea",
+        "bytes": 1717
+      },
+      "router/index.ts": {
+        "sha256": "6e1a1f1b58fe4b6243c302f568e08cb1a915f4acc0167a2772281aabdb9e7d21",
+        "bytes": 927
+      },
+      "stores/auth.ts": {
+        "sha256": "f661f2360bd770e9fe9c0e08327bbc5f554f7dd56835b8f309c682c5f5315a12",
+        "bytes": 1247
+      },
+      "styles.css": {
+        "sha256": "a9936e1c258fe8b8c0e04626f5649031e668cff779f6ab2b2be90772575b266d",
+        "bytes": 33552
+      },
+      "utils/presentation.ts": {
+        "sha256": "9b1eba205aa3e20a2b912855b6724c45fec45d344c83f5a3ec4e19eff5740c8a",
+        "bytes": 463
+      },
+      "views/AccountView.vue": {
+        "sha256": "291a4c1cd4919c70e7892528c6cbf55f04fe0aa96ab30c334fcd4ba8c216f33e",
+        "bytes": 3107
+      },
+      "views/LoginView.vue": {
+        "sha256": "1c087043a3ab83e1d7e3afdbc6f3ad0179667fed3d0bae19a2cfe85eaea6f29c",
+        "bytes": 1258
+      },
+      "views/UsersView.vue": {
+        "sha256": "603d17f54bae3ee335cab620f8d069f8803adae89e109f3cefd4525a3742593e",
+        "bytes": 1345
+      }
+    },
+    "factory-v2-canonical-reference": {
+      "layouts/AdminLayout.vue": {
+        "sha256": "9ac8a32187e28c3f0262ee9e8cb53c42c9e8d6e604d7442aa7f501175f107991",
+        "bytes": 246
+      },
+      "layouts/PublicLayout.vue": {
+        "sha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+        "bytes": 243
+      },
+      "views/HomeView.vue": {
+        "sha256": "ada6a95737eb3b2596b5b39c513241f6a009918b96d1597acc02131210b5aa94",
+        "bytes": 12561
+      },
+      "views/LoginView.vue": {
+        "sha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+        "bytes": 4301
+      },
+      "views/admin/AdminTableView.vue": {
+        "sha256": "02d836b4bb9024738c6681a4025232106ac057ed56b79e8705b65224832cc78e",
+        "bytes": 18067
+      },
+      "views/admin/DashboardView.vue": {
+        "sha256": "5e44661d5844c28b787a4e33938b8ff183978b0e94a3f72a0268577a5d14c804",
+        "bytes": 13509
+      },
+      "views/admin/MediaAdminView.vue": {
+        "sha256": "2495f829e300b552659a0a3f53e2914448eef93f142065c82a031c619367b351",
+        "bytes": 4834
+      },
+      "views/admin/ReviewAdminView.vue": {
+        "sha256": "7f9b4982d044158c01fbd30acc7c59e8030684ce2d548d1e01589a6a246b1c24",
+        "bytes": 5210
+      },
+      "views/user/AccountCenterView.vue": {
+        "sha256": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720",
+        "bytes": 9824
+      },
+      "views/user/ResourceDetailView.vue": {
+        "sha256": "a2ead9629667a4c4aca7ca55dc7860334bb00922ce253b5f7c2f24f10c119810",
+        "bytes": 11230
+      },
+      "views/user/ResourcesView.vue": {
+        "sha256": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+        "bytes": 4769
+      },
+      "views/user/TaskWorkspaceView.vue": {
+        "sha256": "50bb586bb0c2a364e7122c217c1002fd710cca149e0d369017c0869a806004ec",
+        "bytes": 3491
+      }
+    },
+    "factory-v2-before-finisher": {
+      "App.vue": {
+        "sha256": "51aa88af1efacc8189f3cb8e5d1491af4f40997466c8036a8933246dd443380d",
+        "bytes": 37
+      },
+      "api/http.ts": {
+        "sha256": "bd7a91fdd053229053ee38c3a4407727c1a7effff5d9a2077c4e46bea8afa419",
+        "bytes": 2991
+      },
+      "appMeta.ts": {
+        "sha256": "c5c7ec27f7af135fe7f12b30f8368072cddca9ce5221d545094c078fc113ae86",
+        "bytes": 60
+      },
+      "components/dashboard/DashboardChart.vue": {
+        "sha256": "a544c8d3384854744df1eb0eed5c0ad75e8f46c84ddcb5b4d3ff0f940fa769d6",
+        "bytes": 8115
+      },
+      "components/ui/AppHeader.vue": {
+        "sha256": "9124c6ed9fe71d270edcc0fa2434ea155218f5caf7f313f17b6ba13266beafdb",
+        "bytes": 1234
+      },
+      "components/ui/ConfirmDialog.vue": {
+        "sha256": "37a200fb607caca860654f7ddb4b9da69d3c969ef3cea2dad9a780a6b442cf70",
+        "bytes": 697
+      },
+      "components/ui/DataTable.vue": {
+        "sha256": "8a6d8dc154295523009b8c44e11ff0ea7140078a7d1f8299c934fc61aa1869c4",
+        "bytes": 970
+      },
+      "components/ui/DetailSection.vue": {
+        "sha256": "84d9440cd33e3fd804360972669ae2734c7ccb666955eee9e3ccf867958438cb",
+        "bytes": 164
+      },
+      "components/ui/DrawerForm.vue": {
+        "sha256": "09e0a4422a867e6131346c728282145c5c1a08819068a17e2ee26f77b173db10",
+        "bytes": 632
+      },
+      "components/ui/EmptyState.vue": {
+        "sha256": "7b46ce5b0763cb5869694a4532ccc4a467e65328cef5e77001411761db71b10a",
+        "bytes": 313
+      },
+      "components/ui/ErrorState.vue": {
+        "sha256": "d38499629c4a981e4a77dbd7dac88b0f1f639c070b43040debc24947c204a6cd",
+        "bytes": 278
+      },
+      "components/ui/FilterBar.vue": {
+        "sha256": "a8d7d7601c04490b5c68e436c0c5811c7e36e464779c7fb6a7874383d25384e1",
+        "bytes": 534
+      },
+      "components/ui/FormSection.vue": {
+        "sha256": "31b978b425023dcea278c4b16a5e7ee7463a8672373942a67890f6da831f4f0c",
+        "bytes": 227
+      },
+      "components/ui/LoadingState.vue": {
+        "sha256": "febbeff1667c108debfeb940f3ac0a05a24e226e90d4781cbe93e741e44ae865",
+        "bytes": 85
+      },
+      "components/ui/MediaPlaceholder.vue": {
+        "sha256": "fdd7019c256bcf9ad437f473f4a1de30587d6d79db1dd7029e62111b68dc8a5b",
+        "bytes": 318
+      },
+      "components/ui/MegaMenu.vue": {
+        "sha256": "9dc982c6d2e6db6f0e1aa7dd3da6aa8b341267e084c79cffe407c28a70bf3ac6",
+        "bytes": 3053
+      },
+      "components/ui/MenuTrigger.vue": {
+        "sha256": "21a754a42a08e8687154f95de402b62b284bc7472495f6f6083df6c9054c750b",
+        "bytes": 447
+      },
+      "components/ui/MetricCard.vue": {
+        "sha256": "0231f1ec4c7e2b8f8b1d5bcd39c9979e03d678b869215212326f09700ff2eaa4",
+        "bytes": 240
+      },
+      "components/ui/MobileMenu.vue": {
+        "sha256": "cd2d91aaae396ce468477f7e8222b05955ef42cbea4a82cda902e4c0cd12c565",
+        "bytes": 266
+      },
+      "components/ui/PageHeader.vue": {
+        "sha256": "f653a56643708e262ee697c9f10d7c2d46f30ed933981623f7d75d8b4d3aa23f",
+        "bytes": 514
+      },
+      "components/ui/PaginationBar.vue": {
+        "sha256": "053e59fce67f575ecc01a612eaec26f327cb40b72260122dd770472eb76e7480",
+        "bytes": 356
+      },
+      "components/ui/QuickActionCard.vue": {
+        "sha256": "d428c549bfb550ce9e92a2c15abd37186e6be765782538c595f4d10013ebb240",
+        "bytes": 282
+      },
+      "components/ui/SearchInput.vue": {
+        "sha256": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+        "bytes": 417
+      },
+      "components/ui/SectionHeader.vue": {
+        "sha256": "887423f26afbd841895984c46dc83a4f21ad172076b6ac623d2f9fb32c30b50b",
+        "bytes": 226
+      },
+      "components/ui/StatCard.vue": {
+        "sha256": "df51707d522c55fc407b99a17e157394543db6b8c5d008f1e3eae48680646f3d",
+        "bytes": 239
+      },
+      "components/ui/StatusBadge.vue": {
+        "sha256": "f4378a75d529f1e04f252d1fa7fcf65744d30440d9c429cbdc687e6a194944ca",
+        "bytes": 252
+      },
+      "components/ui/WorkflowTimeline.vue": {
+        "sha256": "eb475741951dd9c6cfd1b3f7cc4e1e086e0a4d73f0d8b56968d633622f2697ba",
+        "bytes": 389
+      },
+      "config/charging.ts": {
+        "sha256": "9ff2d86b34b2e352374a7287c4e0548883d1c487ab1eda6c3ce27f8f06f9e303",
+        "bytes": 1307
+      },
+      "config/navigation.ts": {
+        "sha256": "1b7b9373d73ee1d51b2715d827e9b6224e61a6bd6c08ea9d50e5da58e013781e",
+        "bytes": 1028
+      },
+      "config/uiDna.ts": {
+        "sha256": "2728752e83ed8ca1c8847543dd8d8c0e546d66d4027932d577bd51e5508abfe8",
+        "bytes": 3967
+      },
+      "layouts/PublicLayout.vue": {
+        "sha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+        "bytes": 243
+      },
+      "locales/index.ts": {
+        "sha256": "7e957ca7b4049e985e2a99c14e1fe52c0ed94ee758642092a3d7212b06115b0c",
+        "bytes": 1744
+      },
+      "main.ts": {
+        "sha256": "c8830601bbaf2f0b1329736c8c7871ba4dbf5db75e93f90f59fc7e1845e3b53b",
+        "bytes": 649
+      },
+      "router/index.ts": {
+        "sha256": "049718917f27bf73cf306782ece7b2833ad7f2ed1deb4e87589dd48c4cc2ae45",
+        "bytes": 1469
+      },
+      "stores/auth.ts": {
+        "sha256": "19d66c6b7528319f72b3abf3d911ee5b68a0ffe56bdff7446726e0ede6cb9989",
+        "bytes": 1264
+      },
+      "styles.css": {
+        "sha256": "7c1e5b17be53f9656a25d81a1d4f516a92620b7a6a60dfb9d7585be2f7e7101d",
+        "bytes": 33930
+      },
+      "utils/presentation.ts": {
+        "sha256": "d5a783e9b157f62fda176f2f4c2944c73b357f4a3bf8f74c3d37d9d5fcd3ccc6",
+        "bytes": 463
+      },
+      "views/AccountView.vue": {
+        "sha256": "7b264bde604527aa2368d3077ed6d04d2f5f24be389bb81c86a9baae268f1f5e",
+        "bytes": 3477
+      },
+      "views/CatalogView.vue": {
+        "sha256": "cb0bc0471fb7576a655b9e00c0fafd6a5bc95f9c16f61ef5d27ac0a05dd23f64",
+        "bytes": 5023
+      },
+      "views/DashboardView.vue": {
+        "sha256": "f1dcb981ea874feb98b3b5b5bf961dd183b9656edeed6e10671486e1737c25fa",
+        "bytes": 4250
+      },
+      "views/LoginView.vue": {
+        "sha256": "a94ee8311ecd69aec8464d3918b4ce7871214fefc3912c86dd7046da344e4437",
+        "bytes": 1961
+      },
+      "views/ManagementView.vue": {
+        "sha256": "0980b2601eebbb320fb37348cf5341d3b9673f0d9a02a996a83f2f51c89f3e09",
+        "bytes": 7575
+      }
+    },
+    "factory-v2-finisher-v3-source-not-render-validated": {
+      "App.vue": {
+        "sha256": "51aa88af1efacc8189f3cb8e5d1491af4f40997466c8036a8933246dd443380d",
+        "bytes": 37
+      },
+      "api/http.ts": {
+        "sha256": "bd7a91fdd053229053ee38c3a4407727c1a7effff5d9a2077c4e46bea8afa419",
+        "bytes": 2991
+      },
+      "appMeta.ts": {
+        "sha256": "c5c7ec27f7af135fe7f12b30f8368072cddca9ce5221d545094c078fc113ae86",
+        "bytes": 60
+      },
+      "components/dashboard/DashboardChart.vue": {
+        "sha256": "a544c8d3384854744df1eb0eed5c0ad75e8f46c84ddcb5b4d3ff0f940fa769d6",
+        "bytes": 8115
+      },
+      "components/ui/AppHeader.vue": {
+        "sha256": "9124c6ed9fe71d270edcc0fa2434ea155218f5caf7f313f17b6ba13266beafdb",
+        "bytes": 1234
+      },
+      "components/ui/ConfirmDialog.vue": {
+        "sha256": "37a200fb607caca860654f7ddb4b9da69d3c969ef3cea2dad9a780a6b442cf70",
+        "bytes": 697
+      },
+      "components/ui/ContextHero.vue": {
+        "sha256": "7245a7f6f43b7983dbe3afe02b7155fed5bc7060346a479fa3b2ae9a1eaca47f",
+        "bytes": 2172
+      },
+      "components/ui/DataTable.vue": {
+        "sha256": "9b9cc23ac8a3be4fd593f51fef5433c74fc9a9e5aa869745d80740688ccc04a9",
+        "bytes": 1079
+      },
+      "components/ui/DetailSection.vue": {
+        "sha256": "84d9440cd33e3fd804360972669ae2734c7ccb666955eee9e3ccf867958438cb",
+        "bytes": 164
+      },
+      "components/ui/DrawerForm.vue": {
+        "sha256": "09e0a4422a867e6131346c728282145c5c1a08819068a17e2ee26f77b173db10",
+        "bytes": 632
+      },
+      "components/ui/EmptyState.vue": {
+        "sha256": "7b46ce5b0763cb5869694a4532ccc4a467e65328cef5e77001411761db71b10a",
+        "bytes": 313
+      },
+      "components/ui/EntityImage.vue": {
+        "sha256": "5840c821cd6613996edd2da3b1b4eacea0cdf248aea2c60a546f0032472c52c4",
+        "bytes": 1988
+      },
+      "components/ui/ErrorState.vue": {
+        "sha256": "d38499629c4a981e4a77dbd7dac88b0f1f639c070b43040debc24947c204a6cd",
+        "bytes": 278
+      },
+      "components/ui/FilterBar.vue": {
+        "sha256": "a8d7d7601c04490b5c68e436c0c5811c7e36e464779c7fb6a7874383d25384e1",
+        "bytes": 534
+      },
+      "components/ui/FormSection.vue": {
+        "sha256": "31b978b425023dcea278c4b16a5e7ee7463a8672373942a67890f6da831f4f0c",
+        "bytes": 227
+      },
+      "components/ui/LoadingState.vue": {
+        "sha256": "febbeff1667c108debfeb940f3ac0a05a24e226e90d4781cbe93e741e44ae865",
+        "bytes": 85
+      },
+      "components/ui/MediaCredit.vue": {
+        "sha256": "d7bfc84b89f563bacead124b3975cdc172cd89aa51671db53e424efdedcffa08",
+        "bytes": 924
+      },
+      "components/ui/MediaPlaceholder.vue": {
+        "sha256": "fdd7019c256bcf9ad437f473f4a1de30587d6d79db1dd7029e62111b68dc8a5b",
+        "bytes": 318
+      },
+      "components/ui/MegaMenu.vue": {
+        "sha256": "9dc982c6d2e6db6f0e1aa7dd3da6aa8b341267e084c79cffe407c28a70bf3ac6",
+        "bytes": 3053
+      },
+      "components/ui/MenuTrigger.vue": {
+        "sha256": "21a754a42a08e8687154f95de402b62b284bc7472495f6f6083df6c9054c750b",
+        "bytes": 447
+      },
+      "components/ui/MetricCard.vue": {
+        "sha256": "0231f1ec4c7e2b8f8b1d5bcd39c9979e03d678b869215212326f09700ff2eaa4",
+        "bytes": 240
+      },
+      "components/ui/MobileMenu.vue": {
+        "sha256": "cd2d91aaae396ce468477f7e8222b05955ef42cbea4a82cda902e4c0cd12c565",
+        "bytes": 266
+      },
+      "components/ui/OperationalHero.vue": {
+        "sha256": "e8406707d41c25fd205db3302a32b58c5a72ddddbd7ac68cea8d3ad8021d4758",
+        "bytes": 2895
+      },
+      "components/ui/PageHeader.vue": {
+        "sha256": "f653a56643708e262ee697c9f10d7c2d46f30ed933981623f7d75d8b4d3aa23f",
+        "bytes": 514
+      },
+      "components/ui/PaginationBar.vue": {
+        "sha256": "053e59fce67f575ecc01a612eaec26f327cb40b72260122dd770472eb76e7480",
+        "bytes": 356
+      },
+      "components/ui/ProductHero.vue": {
+        "sha256": "c0a1a4f8c5cb39897004579dc0f9310257fce16b6d28482b9072be41a5660a16",
+        "bytes": 5957
+      },
+      "components/ui/QuickActionCard.vue": {
+        "sha256": "d428c549bfb550ce9e92a2c15abd37186e6be765782538c595f4d10013ebb240",
+        "bytes": 282
+      },
+      "components/ui/SearchInput.vue": {
+        "sha256": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+        "bytes": 417
+      },
+      "components/ui/SectionHeader.vue": {
+        "sha256": "887423f26afbd841895984c46dc83a4f21ad172076b6ac623d2f9fb32c30b50b",
+        "bytes": 226
+      },
+      "components/ui/StatCard.vue": {
+        "sha256": "df51707d522c55fc407b99a17e157394543db6b8c5d008f1e3eae48680646f3d",
+        "bytes": 239
+      },
+      "components/ui/StatusBadge.vue": {
+        "sha256": "f4378a75d529f1e04f252d1fa7fcf65744d30440d9c429cbdc687e6a194944ca",
+        "bytes": 252
+      },
+      "components/ui/WorkflowTimeline.vue": {
+        "sha256": "eb475741951dd9c6cfd1b3f7cc4e1e086e0a4d73f0d8b56968d633622f2697ba",
+        "bytes": 389
+      },
+      "config/charging.ts": {
+        "sha256": "9ff2d86b34b2e352374a7287c4e0548883d1c487ab1eda6c3ce27f8f06f9e303",
+        "bytes": 1307
+      },
+      "config/navigation.ts": {
+        "sha256": "1b7b9373d73ee1d51b2715d827e9b6224e61a6bd6c08ea9d50e5da58e013781e",
+        "bytes": 1028
+      },
+      "config/uiDna.ts": {
+        "sha256": "2728752e83ed8ca1c8847543dd8d8c0e546d66d4027932d577bd51e5508abfe8",
+        "bytes": 3967
+      },
+      "layouts/PublicLayout.vue": {
+        "sha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+        "bytes": 243
+      },
+      "locales/index.ts": {
+        "sha256": "7e957ca7b4049e985e2a99c14e1fe52c0ed94ee758642092a3d7212b06115b0c",
+        "bytes": 1744
+      },
+      "main.ts": {
+        "sha256": "c8830601bbaf2f0b1329736c8c7871ba4dbf5db75e93f90f59fc7e1845e3b53b",
+        "bytes": 649
+      },
+      "presentation/entity-media.ts": {
+        "sha256": "50f44c3dd7e22c61b6706c91492bbe2f735335cc1e2477a93136a39923f1957c",
+        "bytes": 2168
+      },
+      "router/index.ts": {
+        "sha256": "049718917f27bf73cf306782ece7b2833ad7f2ed1deb4e87589dd48c4cc2ae45",
+        "bytes": 1469
+      },
+      "stores/auth.ts": {
+        "sha256": "19d66c6b7528319f72b3abf3d911ee5b68a0ffe56bdff7446726e0ede6cb9989",
+        "bytes": 1264
+      },
+      "styles.css": {
+        "sha256": "088238a51016e61f71e55c10b32ee299cecc2b52bc6793171b69629b9a0e16c6",
+        "bytes": 39463
+      },
+      "utils/presentation.ts": {
+        "sha256": "44b4411cf4e018e8cc33a3119023e9b20c0b152249410e78d7a48ef458125c28",
+        "bytes": 575
+      },
+      "views/AccountView.vue": {
+        "sha256": "7b264bde604527aa2368d3077ed6d04d2f5f24be389bb81c86a9baae268f1f5e",
+        "bytes": 3477
+      },
+      "views/CatalogView.vue": {
+        "sha256": "7035e7d12073c006507647e1e039c25f5039a3566e1b03fd81a1b7dc69350780",
+        "bytes": 5998
+      },
+      "views/DashboardView.vue": {
+        "sha256": "768972cc7da499ffee5f5cd665dfe2902fb013e9f5dbc7f3be775dbb5b965e9b",
+        "bytes": 5079
+      },
+      "views/LoginView.vue": {
+        "sha256": "5078d4f05b894eb73b3702ed363155b7c0c27042f6741cb17108d9dad25594af",
+        "bytes": 2804
+      },
+      "views/ManagementView.vue": {
+        "sha256": "8291feb8abc2fdee996b0557c2848a4a5f91b5b7c40dff6623b2b9b555b58a5d",
+        "bytes": 8994
+      }
+    }
+  },
+  "comparisons": {
+    "pet-clinic-copy-conversion": {
+      "sourceFiles": 118,
+      "sharedPaths": 68,
+      "identicalPaths": 60,
+      "identicalPathNames": [
+        "App.vue",
+        "api/http.ts",
+        "components/ui/ConfirmDialog.vue",
+        "components/ui/DataTable.vue",
+        "components/ui/DetailSection.vue",
+        "components/ui/DrawerForm.vue",
+        "components/ui/EmptyState.vue",
+        "components/ui/EntityCard.vue",
+        "components/ui/EntityMediaEditor.vue",
+        "components/ui/ErrorState.vue",
+        "components/ui/FilterBar.vue",
+        "components/ui/FormSection.vue",
+        "components/ui/HeroSection.vue",
+        "components/ui/ImageUploader.vue",
+        "components/ui/LoadingState.vue",
+        "components/ui/MediaGallery.vue",
+        "components/ui/MediaPlaceholder.vue",
+        "components/ui/MegaMenu.vue",
+        "components/ui/MenuTrigger.vue",
+        "components/ui/MetricCard.vue",
+        "components/ui/MobileMenu.vue",
+        "components/ui/PageHeader.vue",
+        "components/ui/PaginationBar.vue",
+        "components/ui/QuickActionCard.vue",
+        "components/ui/SearchInput.vue",
+        "components/ui/SectionHeader.vue",
+        "components/ui/SortableMediaList.vue",
+        "components/ui/StatCard.vue",
+        "components/ui/StatusBadge.vue",
+        "components/ui/WorkflowTimeline.vue",
+        "config/demoContent.ts",
+        "config/moduleConfig.ts",
+        "config/surfacePolicy.ts",
+        "config/terminology.ts",
+        "config/uiDna.ts",
+        "config/uiProfile.ts",
+        "layouts/AdminLayout.vue",
+        "layouts/PublicLayout.vue",
+        "locales/index.ts",
+        "main.ts",
+        "stores/auth.ts",
+        "utils/media.ts",
+        "utils/presentation.ts",
+        "views/AccessDeniedView.vue",
+        "views/HomeView.vue",
+        "views/LoginView.vue",
+        "views/admin/AdminTableView.vue",
+        "views/admin/DashboardView.vue",
+        "views/admin/MediaAdminView.vue",
+        "views/admin/ReviewAdminView.vue",
+        "views/admin/RoleMatrixView.vue",
+        "views/dev/UIShowcaseView.vue",
+        "views/user/AccountCenterView.vue",
+        "views/user/FeedbackView.vue",
+        "views/user/ForumView.vue",
+        "views/user/NotificationsView.vue",
+        "views/user/ResourceDetailView.vue",
+        "views/user/ResourcesView.vue",
+        "views/user/ReviewsView.vue",
+        "views/user/TaskWorkspaceView.vue"
+      ],
+      "sampleOnlyPaths": [
+        "customer/CustomerRequirementsReservationDetailDetail.vue",
+        "customer/CustomerRequirementsReservationDetailForm.vue",
+        "customer/PetDetail.vue",
+        "customer/PetForm.vue",
+        "customer/PetList.vue",
+        "customer/PetSelector.vue",
+        "customer/PetSupReqFunc002Detail.vue",
+        "customer/PetSupReqFunc002Form.vue",
+        "customer/PetSupReqFunc002List.vue",
+        "customer/PetSupReqFunc002Selector.vue",
+        "customer/PetSupReqFunc003Detail.vue",
+        "customer/PetSupReqFunc003Form.vue",
+        "customer/PetSupReqFunc003List.vue",
+        "customer/PetSupReqFunc003Selector.vue",
+        "customer/PetSupReqFunc004Detail.vue",
+        "customer/PetSupReqFunc004Form.vue",
+        "customer/PetSupReqFunc004List.vue",
+        "customer/PetSupReqFunc004Selector.vue",
+        "customer/PetSupReqFunc005Detail.vue",
+        "customer/PetSupReqFunc005Form.vue",
+        "customer/PetSupReqFunc005List.vue",
+        "customer/PetSupReqFunc005Selector.vue",
+        "customer/PetSupReqFunc006Detail.vue",
+        "customer/PetSupReqFunc006Form.vue",
+        "customer/PetSupReqFunc006List.vue",
+        "customer/PetSupReqFunc006Selector.vue",
+        "customer/PetSupReqFunc007Detail.vue",
+        "customer/PetSupReqFunc007Form.vue",
+        "customer/PetSupReqFunc007List.vue",
+        "customer/PetSupReqFunc007Selector.vue",
+        "customer/PetSupReqFunc008Detail.vue",
+        "customer/PetSupReqFunc008Form.vue",
+        "customer/PetSupReqFunc008List.vue",
+        "customer/PetSupReqFunc008Selector.vue",
+        "customer/PetSupReqFunc009Detail.vue",
+        "customer/PetSupReqFunc009Form.vue",
+        "customer/PetSupReqFunc009List.vue",
+        "customer/PetSupReqFunc009Selector.vue",
+        "customer/PetSupReqFunc010Detail.vue",
+        "customer/PetSupReqFunc010Form.vue",
+        "customer/PetSupReqFunc010List.vue",
+        "customer/PetSupReqFunc010Selector.vue",
+        "customer/PetSupReqFunc012Detail.vue",
+        "customer/PetSupReqFunc012Form.vue",
+        "customer/PetSupReqFunc012List.vue",
+        "customer/PetSupReqFunc012Selector.vue",
+        "customer/PetSupReqFunc014Detail.vue",
+        "customer/PetSupReqFunc014Form.vue",
+        "customer/PetSupReqFunc014List.vue",
+        "customer/PetSupReqFunc014Selector.vue"
+      ],
+      "canonicalOnlyPaths": [
+        "views/BlueprintPageView.vue"
+      ],
+      "focus": {
+        "styles.css": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.9346,
+          "whitespaceTokenSequenceRatio": 0.9709,
+          "canonicalSha256": "e92ecd0eab33ebaf9ed23eb012d65cfa7781a78775dc467fd887c2c66677b337",
+          "sampleSha256": "68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694"
+        },
+        "config/uiDna.ts": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "1f26d2fd395d05e1c757bb058b4c90f041b9957a399317f6659d8c4e3b31e155",
+          "sampleSha256": "1f26d2fd395d05e1c757bb058b4c90f041b9957a399317f6659d8c4e3b31e155"
+        },
+        "layouts/PublicLayout.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+          "sampleSha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0"
+        },
+        "layouts/AdminLayout.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "9ac8a32187e28c3f0262ee9e8cb53c42c9e8d6e604d7442aa7f501175f107991",
+          "sampleSha256": "9ac8a32187e28c3f0262ee9e8cb53c42c9e8d6e604d7442aa7f501175f107991"
+        },
+        "components/ui/AppHeader.vue": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.9265,
+          "whitespaceTokenSequenceRatio": 0.9171,
+          "canonicalSha256": "6ec370b5454f6c21cc8cc392486bfb2e56994ecb207a8b0029308c8ac661984d",
+          "sampleSha256": "634b4e089c6a09326a881db8e4ae245a7d3d076b31d9e9d97e1ada6ce6623987"
+        },
+        "components/ui/HeroSection.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "bda214b7b936f235243ce835e6f0a2554322b9a876b2831e9668465dbc4c3bbe",
+          "sampleSha256": "bda214b7b936f235243ce835e6f0a2554322b9a876b2831e9668465dbc4c3bbe"
+        },
+        "components/ui/MegaMenu.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "9bb4a7e1b7d696ab2ac1dc5cbe9dba4371245af08608d271877ea79c4b182d35",
+          "sampleSha256": "9bb4a7e1b7d696ab2ac1dc5cbe9dba4371245af08608d271877ea79c4b182d35"
+        },
+        "views/HomeView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "ada6a95737eb3b2596b5b39c513241f6a009918b96d1597acc02131210b5aa94",
+          "sampleSha256": "ada6a95737eb3b2596b5b39c513241f6a009918b96d1597acc02131210b5aa94"
+        },
+        "views/user/ResourcesView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+          "sampleSha256": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693"
+        },
+        "views/user/ResourceDetailView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "a2ead9629667a4c4aca7ca55dc7860334bb00922ce253b5f7c2f24f10c119810",
+          "sampleSha256": "a2ead9629667a4c4aca7ca55dc7860334bb00922ce253b5f7c2f24f10c119810"
+        },
+        "views/user/FeedbackView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "2df3988d17ef0db6450e64d607b9998142525870bef37f1284687611b36beb49",
+          "sampleSha256": "2df3988d17ef0db6450e64d607b9998142525870bef37f1284687611b36beb49"
+        },
+        "views/user/TaskWorkspaceView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "50bb586bb0c2a364e7122c217c1002fd710cca149e0d369017c0869a806004ec",
+          "sampleSha256": "50bb586bb0c2a364e7122c217c1002fd710cca149e0d369017c0869a806004ec"
+        },
+        "views/admin/DashboardView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "5e44661d5844c28b787a4e33938b8ff183978b0e94a3f72a0268577a5d14c804",
+          "sampleSha256": "5e44661d5844c28b787a4e33938b8ff183978b0e94a3f72a0268577a5d14c804"
+        },
+        "views/admin/AdminTableView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "02d836b4bb9024738c6681a4025232106ac057ed56b79e8705b65224832cc78e",
+          "sampleSha256": "02d836b4bb9024738c6681a4025232106ac057ed56b79e8705b65224832cc78e"
+        },
+        "views/LoginView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+          "sampleSha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa"
+        }
+      }
+    },
+    "a8-blackbox-accepted": {
+      "sourceFiles": 3,
+      "sharedPaths": 0,
+      "identicalPaths": 0,
+      "identicalPathNames": [],
+      "sampleOnlyPaths": [
+        "main.js",
+        "style.css",
+        "validation.js"
+      ],
+      "canonicalOnlyPaths": [
+        "App.vue",
+        "api/http.ts",
+        "appMeta.ts",
+        "components/dashboard/DashboardChart.vue",
+        "components/ui/AppHeader.vue",
+        "components/ui/ConfirmDialog.vue",
+        "components/ui/DataTable.vue",
+        "components/ui/DetailSection.vue",
+        "components/ui/DrawerForm.vue",
+        "components/ui/EmptyState.vue",
+        "components/ui/EntityCard.vue",
+        "components/ui/EntityMediaEditor.vue",
+        "components/ui/ErrorState.vue",
+        "components/ui/FilterBar.vue",
+        "components/ui/FormSection.vue",
+        "components/ui/HeroSection.vue",
+        "components/ui/ImageUploader.vue",
+        "components/ui/LoadingState.vue",
+        "components/ui/MediaGallery.vue",
+        "components/ui/MediaPlaceholder.vue",
+        "components/ui/MegaMenu.vue",
+        "components/ui/MenuTrigger.vue",
+        "components/ui/MetricCard.vue",
+        "components/ui/MobileMenu.vue",
+        "components/ui/PageHeader.vue",
+        "components/ui/PaginationBar.vue",
+        "components/ui/QuickActionCard.vue",
+        "components/ui/SearchInput.vue",
+        "components/ui/SectionHeader.vue",
+        "components/ui/SortableMediaList.vue",
+        "components/ui/StatCard.vue",
+        "components/ui/StatusBadge.vue",
+        "components/ui/WorkflowTimeline.vue",
+        "config/demoContent.ts",
+        "config/generatedRolePolicy.ts",
+        "config/moduleConfig.ts",
+        "config/surfacePolicy.ts",
+        "config/terminology.ts",
+        "config/uiDna.ts",
+        "config/uiProfile.ts",
+        "layouts/AdminLayout.vue",
+        "layouts/PublicLayout.vue",
+        "locales/en-US.ts",
+        "locales/index.ts",
+        "locales/zh-CN.ts",
+        "main.ts",
+        "router/index.ts",
+        "stores/auth.ts",
+        "styles.css",
+        "utils/media.ts",
+        "utils/presentation.ts",
+        "views/AccessDeniedView.vue",
+        "views/BlueprintPageView.vue",
+        "views/HomeView.vue",
+        "views/LoginView.vue",
+        "views/admin/AdminTableView.vue",
+        "views/admin/DashboardView.vue",
+        "views/admin/MediaAdminView.vue",
+        "views/admin/ReviewAdminView.vue",
+        "views/admin/RoleMatrixView.vue",
+        "views/dev/UIShowcaseView.vue",
+        "views/user/AccountCenterView.vue",
+        "views/user/FeedbackView.vue",
+        "views/user/ForumView.vue",
+        "views/user/NotificationsView.vue",
+        "views/user/ResourceDetailView.vue",
+        "views/user/ResourcesView.vue",
+        "views/user/ReviewsView.vue",
+        "views/user/TaskWorkspaceView.vue"
+      ],
+      "focus": {
+        "styles.css": {
+          "present": false
+        },
+        "config/uiDna.ts": {
+          "present": false
+        },
+        "layouts/PublicLayout.vue": {
+          "present": false
+        },
+        "layouts/AdminLayout.vue": {
+          "present": false
+        },
+        "components/ui/AppHeader.vue": {
+          "present": false
+        },
+        "components/ui/HeroSection.vue": {
+          "present": false
+        },
+        "components/ui/MegaMenu.vue": {
+          "present": false
+        },
+        "views/HomeView.vue": {
+          "present": false
+        },
+        "views/user/ResourcesView.vue": {
+          "present": false
+        },
+        "views/user/ResourceDetailView.vue": {
+          "present": false
+        },
+        "views/user/FeedbackView.vue": {
+          "present": false
+        },
+        "views/user/TaskWorkspaceView.vue": {
+          "present": false
+        },
+        "views/admin/DashboardView.vue": {
+          "present": false
+        },
+        "views/admin/AdminTableView.vue": {
+          "present": false
+        },
+        "views/LoginView.vue": {
+          "present": false
+        }
+      }
+    },
+    "b14-blackbox-not-accepted": {
+      "sourceFiles": 3,
+      "sharedPaths": 0,
+      "identicalPaths": 0,
+      "identicalPathNames": [],
+      "sampleOnlyPaths": [
+        "app.js",
+        "index.html",
+        "style.css"
+      ],
+      "canonicalOnlyPaths": [
+        "App.vue",
+        "api/http.ts",
+        "appMeta.ts",
+        "components/dashboard/DashboardChart.vue",
+        "components/ui/AppHeader.vue",
+        "components/ui/ConfirmDialog.vue",
+        "components/ui/DataTable.vue",
+        "components/ui/DetailSection.vue",
+        "components/ui/DrawerForm.vue",
+        "components/ui/EmptyState.vue",
+        "components/ui/EntityCard.vue",
+        "components/ui/EntityMediaEditor.vue",
+        "components/ui/ErrorState.vue",
+        "components/ui/FilterBar.vue",
+        "components/ui/FormSection.vue",
+        "components/ui/HeroSection.vue",
+        "components/ui/ImageUploader.vue",
+        "components/ui/LoadingState.vue",
+        "components/ui/MediaGallery.vue",
+        "components/ui/MediaPlaceholder.vue",
+        "components/ui/MegaMenu.vue",
+        "components/ui/MenuTrigger.vue",
+        "components/ui/MetricCard.vue",
+        "components/ui/MobileMenu.vue",
+        "components/ui/PageHeader.vue",
+        "components/ui/PaginationBar.vue",
+        "components/ui/QuickActionCard.vue",
+        "components/ui/SearchInput.vue",
+        "components/ui/SectionHeader.vue",
+        "components/ui/SortableMediaList.vue",
+        "components/ui/StatCard.vue",
+        "components/ui/StatusBadge.vue",
+        "components/ui/WorkflowTimeline.vue",
+        "config/demoContent.ts",
+        "config/generatedRolePolicy.ts",
+        "config/moduleConfig.ts",
+        "config/surfacePolicy.ts",
+        "config/terminology.ts",
+        "config/uiDna.ts",
+        "config/uiProfile.ts",
+        "layouts/AdminLayout.vue",
+        "layouts/PublicLayout.vue",
+        "locales/en-US.ts",
+        "locales/index.ts",
+        "locales/zh-CN.ts",
+        "main.ts",
+        "router/index.ts",
+        "stores/auth.ts",
+        "styles.css",
+        "utils/media.ts",
+        "utils/presentation.ts",
+        "views/AccessDeniedView.vue",
+        "views/BlueprintPageView.vue",
+        "views/HomeView.vue",
+        "views/LoginView.vue",
+        "views/admin/AdminTableView.vue",
+        "views/admin/DashboardView.vue",
+        "views/admin/MediaAdminView.vue",
+        "views/admin/ReviewAdminView.vue",
+        "views/admin/RoleMatrixView.vue",
+        "views/dev/UIShowcaseView.vue",
+        "views/user/AccountCenterView.vue",
+        "views/user/FeedbackView.vue",
+        "views/user/ForumView.vue",
+        "views/user/NotificationsView.vue",
+        "views/user/ResourceDetailView.vue",
+        "views/user/ResourcesView.vue",
+        "views/user/ReviewsView.vue",
+        "views/user/TaskWorkspaceView.vue"
+      ],
+      "focus": {
+        "styles.css": {
+          "present": false
+        },
+        "config/uiDna.ts": {
+          "present": false
+        },
+        "layouts/PublicLayout.vue": {
+          "present": false
+        },
+        "layouts/AdminLayout.vue": {
+          "present": false
+        },
+        "components/ui/AppHeader.vue": {
+          "present": false
+        },
+        "components/ui/HeroSection.vue": {
+          "present": false
+        },
+        "components/ui/MegaMenu.vue": {
+          "present": false
+        },
+        "views/HomeView.vue": {
+          "present": false
+        },
+        "views/user/ResourcesView.vue": {
+          "present": false
+        },
+        "views/user/ResourceDetailView.vue": {
+          "present": false
+        },
+        "views/user/FeedbackView.vue": {
+          "present": false
+        },
+        "views/user/TaskWorkspaceView.vue": {
+          "present": false
+        },
+        "views/admin/DashboardView.vue": {
+          "present": false
+        },
+        "views/admin/AdminTableView.vue": {
+          "present": false
+        },
+        "views/LoginView.vue": {
+          "present": false
+        }
+      }
+    },
+    "factory-v2-starter": {
+      "sourceFiles": 44,
+      "sharedPaths": 36,
+      "identicalPaths": 22,
+      "identicalPathNames": [
+        "api/http.ts",
+        "components/dashboard/DashboardChart.vue",
+        "components/ui/ConfirmDialog.vue",
+        "components/ui/DetailSection.vue",
+        "components/ui/DrawerForm.vue",
+        "components/ui/EmptyState.vue",
+        "components/ui/ErrorState.vue",
+        "components/ui/FormSection.vue",
+        "components/ui/LoadingState.vue",
+        "components/ui/MediaPlaceholder.vue",
+        "components/ui/MenuTrigger.vue",
+        "components/ui/MetricCard.vue",
+        "components/ui/MobileMenu.vue",
+        "components/ui/PageHeader.vue",
+        "components/ui/PaginationBar.vue",
+        "components/ui/QuickActionCard.vue",
+        "components/ui/SearchInput.vue",
+        "components/ui/SectionHeader.vue",
+        "components/ui/StatCard.vue",
+        "components/ui/WorkflowTimeline.vue",
+        "layouts/PublicLayout.vue",
+        "stores/auth.ts"
+      ],
+      "sampleOnlyPaths": [
+        "components/ui/ContextHero.vue",
+        "components/ui/EntityImage.vue",
+        "components/ui/OperationalHero.vue",
+        "components/ui/ProductHero.vue",
+        "config/navigation.ts",
+        "presentation/entity-media.ts",
+        "views/AccountView.vue",
+        "views/UsersView.vue"
+      ],
+      "canonicalOnlyPaths": [
+        "components/ui/EntityCard.vue",
+        "components/ui/EntityMediaEditor.vue",
+        "components/ui/HeroSection.vue",
+        "components/ui/ImageUploader.vue",
+        "components/ui/MediaGallery.vue",
+        "components/ui/SortableMediaList.vue",
+        "config/demoContent.ts",
+        "config/generatedRolePolicy.ts",
+        "config/moduleConfig.ts",
+        "config/surfacePolicy.ts",
+        "config/terminology.ts",
+        "config/uiProfile.ts",
+        "layouts/AdminLayout.vue",
+        "locales/en-US.ts",
+        "locales/zh-CN.ts",
+        "utils/media.ts",
+        "views/AccessDeniedView.vue",
+        "views/BlueprintPageView.vue",
+        "views/HomeView.vue",
+        "views/admin/AdminTableView.vue",
+        "views/admin/DashboardView.vue",
+        "views/admin/MediaAdminView.vue",
+        "views/admin/ReviewAdminView.vue",
+        "views/admin/RoleMatrixView.vue",
+        "views/dev/UIShowcaseView.vue",
+        "views/user/AccountCenterView.vue",
+        "views/user/FeedbackView.vue",
+        "views/user/ForumView.vue",
+        "views/user/NotificationsView.vue",
+        "views/user/ResourceDetailView.vue",
+        "views/user/ResourcesView.vue",
+        "views/user/ReviewsView.vue",
+        "views/user/TaskWorkspaceView.vue"
+      ],
+      "focus": {
+        "styles.css": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.9728,
+          "whitespaceTokenSequenceRatio": 0.9914,
+          "canonicalSha256": "e92ecd0eab33ebaf9ed23eb012d65cfa7781a78775dc467fd887c2c66677b337",
+          "sampleSha256": "a9936e1c258fe8b8c0e04626f5649031e668cff779f6ab2b2be90772575b266d"
+        },
+        "config/uiDna.ts": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.4024,
+          "whitespaceTokenSequenceRatio": 0.3386,
+          "canonicalSha256": "1f26d2fd395d05e1c757bb058b4c90f041b9957a399317f6659d8c4e3b31e155",
+          "sampleSha256": "2728752e83ed8ca1c8847543dd8d8c0e546d66d4027932d577bd51e5508abfe8"
+        },
+        "layouts/PublicLayout.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+          "sampleSha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0"
+        },
+        "layouts/AdminLayout.vue": {
+          "present": false
+        },
+        "components/ui/AppHeader.vue": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.3093,
+          "whitespaceTokenSequenceRatio": 0.3565,
+          "canonicalSha256": "6ec370b5454f6c21cc8cc392486bfb2e56994ecb207a8b0029308c8ac661984d",
+          "sampleSha256": "a49e5b0e8e2ccf51cb336521a47e85632df92baf9df41809b150c84605507ad1"
+        },
+        "components/ui/HeroSection.vue": {
+          "present": false
+        },
+        "components/ui/MegaMenu.vue": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.9371,
+          "whitespaceTokenSequenceRatio": 0.9556,
+          "canonicalSha256": "9bb4a7e1b7d696ab2ac1dc5cbe9dba4371245af08608d271877ea79c4b182d35",
+          "sampleSha256": "521ccea928d1ce3baaa72ab641527c6d39fb40101b4ebae2da11aa38e21eed13"
+        },
+        "views/HomeView.vue": {
+          "present": false
+        },
+        "views/user/ResourcesView.vue": {
+          "present": false
+        },
+        "views/user/ResourceDetailView.vue": {
+          "present": false
+        },
+        "views/user/FeedbackView.vue": {
+          "present": false
+        },
+        "views/user/TaskWorkspaceView.vue": {
+          "present": false
+        },
+        "views/admin/DashboardView.vue": {
+          "present": false
+        },
+        "views/admin/AdminTableView.vue": {
+          "present": false
+        },
+        "views/LoginView.vue": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.1212,
+          "whitespaceTokenSequenceRatio": 0.2949,
+          "canonicalSha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+          "sampleSha256": "1c087043a3ab83e1d7e3afdbc6f3ad0179667fed3d0bae19a2cfe85eaea6f29c"
+        }
+      }
+    },
+    "factory-v2-canonical-reference": {
+      "sourceFiles": 12,
+      "sharedPaths": 12,
+      "identicalPaths": 12,
+      "identicalPathNames": [
+        "layouts/AdminLayout.vue",
+        "layouts/PublicLayout.vue",
+        "views/HomeView.vue",
+        "views/LoginView.vue",
+        "views/admin/AdminTableView.vue",
+        "views/admin/DashboardView.vue",
+        "views/admin/MediaAdminView.vue",
+        "views/admin/ReviewAdminView.vue",
+        "views/user/AccountCenterView.vue",
+        "views/user/ResourceDetailView.vue",
+        "views/user/ResourcesView.vue",
+        "views/user/TaskWorkspaceView.vue"
+      ],
+      "sampleOnlyPaths": [],
+      "canonicalOnlyPaths": [
+        "App.vue",
+        "api/http.ts",
+        "appMeta.ts",
+        "components/dashboard/DashboardChart.vue",
+        "components/ui/AppHeader.vue",
+        "components/ui/ConfirmDialog.vue",
+        "components/ui/DataTable.vue",
+        "components/ui/DetailSection.vue",
+        "components/ui/DrawerForm.vue",
+        "components/ui/EmptyState.vue",
+        "components/ui/EntityCard.vue",
+        "components/ui/EntityMediaEditor.vue",
+        "components/ui/ErrorState.vue",
+        "components/ui/FilterBar.vue",
+        "components/ui/FormSection.vue",
+        "components/ui/HeroSection.vue",
+        "components/ui/ImageUploader.vue",
+        "components/ui/LoadingState.vue",
+        "components/ui/MediaGallery.vue",
+        "components/ui/MediaPlaceholder.vue",
+        "components/ui/MegaMenu.vue",
+        "components/ui/MenuTrigger.vue",
+        "components/ui/MetricCard.vue",
+        "components/ui/MobileMenu.vue",
+        "components/ui/PageHeader.vue",
+        "components/ui/PaginationBar.vue",
+        "components/ui/QuickActionCard.vue",
+        "components/ui/SearchInput.vue",
+        "components/ui/SectionHeader.vue",
+        "components/ui/SortableMediaList.vue",
+        "components/ui/StatCard.vue",
+        "components/ui/StatusBadge.vue",
+        "components/ui/WorkflowTimeline.vue",
+        "config/demoContent.ts",
+        "config/generatedRolePolicy.ts",
+        "config/moduleConfig.ts",
+        "config/surfacePolicy.ts",
+        "config/terminology.ts",
+        "config/uiDna.ts",
+        "config/uiProfile.ts",
+        "locales/en-US.ts",
+        "locales/index.ts",
+        "locales/zh-CN.ts",
+        "main.ts",
+        "router/index.ts",
+        "stores/auth.ts",
+        "styles.css",
+        "utils/media.ts",
+        "utils/presentation.ts",
+        "views/AccessDeniedView.vue",
+        "views/BlueprintPageView.vue",
+        "views/admin/RoleMatrixView.vue",
+        "views/dev/UIShowcaseView.vue",
+        "views/user/FeedbackView.vue",
+        "views/user/ForumView.vue",
+        "views/user/NotificationsView.vue",
+        "views/user/ReviewsView.vue"
+      ],
+      "focus": {
+        "styles.css": {
+          "present": false
+        },
+        "config/uiDna.ts": {
+          "present": false
+        },
+        "layouts/PublicLayout.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+          "sampleSha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0"
+        },
+        "layouts/AdminLayout.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "9ac8a32187e28c3f0262ee9e8cb53c42c9e8d6e604d7442aa7f501175f107991",
+          "sampleSha256": "9ac8a32187e28c3f0262ee9e8cb53c42c9e8d6e604d7442aa7f501175f107991"
+        },
+        "components/ui/AppHeader.vue": {
+          "present": false
+        },
+        "components/ui/HeroSection.vue": {
+          "present": false
+        },
+        "components/ui/MegaMenu.vue": {
+          "present": false
+        },
+        "views/HomeView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "ada6a95737eb3b2596b5b39c513241f6a009918b96d1597acc02131210b5aa94",
+          "sampleSha256": "ada6a95737eb3b2596b5b39c513241f6a009918b96d1597acc02131210b5aa94"
+        },
+        "views/user/ResourcesView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+          "sampleSha256": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693"
+        },
+        "views/user/ResourceDetailView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "a2ead9629667a4c4aca7ca55dc7860334bb00922ce253b5f7c2f24f10c119810",
+          "sampleSha256": "a2ead9629667a4c4aca7ca55dc7860334bb00922ce253b5f7c2f24f10c119810"
+        },
+        "views/user/FeedbackView.vue": {
+          "present": false
+        },
+        "views/user/TaskWorkspaceView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "50bb586bb0c2a364e7122c217c1002fd710cca149e0d369017c0869a806004ec",
+          "sampleSha256": "50bb586bb0c2a364e7122c217c1002fd710cca149e0d369017c0869a806004ec"
+        },
+        "views/admin/DashboardView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "5e44661d5844c28b787a4e33938b8ff183978b0e94a3f72a0268577a5d14c804",
+          "sampleSha256": "5e44661d5844c28b787a4e33938b8ff183978b0e94a3f72a0268577a5d14c804"
+        },
+        "views/admin/AdminTableView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "02d836b4bb9024738c6681a4025232106ac057ed56b79e8705b65224832cc78e",
+          "sampleSha256": "02d836b4bb9024738c6681a4025232106ac057ed56b79e8705b65224832cc78e"
+        },
+        "views/LoginView.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+          "sampleSha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa"
+        }
+      }
+    },
+    "factory-v2-before-finisher": {
+      "sourceFiles": 42,
+      "sharedPaths": 36,
+      "identicalPaths": 19,
+      "identicalPathNames": [
+        "components/dashboard/DashboardChart.vue",
+        "components/ui/ConfirmDialog.vue",
+        "components/ui/DetailSection.vue",
+        "components/ui/DrawerForm.vue",
+        "components/ui/EmptyState.vue",
+        "components/ui/ErrorState.vue",
+        "components/ui/FormSection.vue",
+        "components/ui/LoadingState.vue",
+        "components/ui/MediaPlaceholder.vue",
+        "components/ui/MenuTrigger.vue",
+        "components/ui/MetricCard.vue",
+        "components/ui/MobileMenu.vue",
+        "components/ui/PaginationBar.vue",
+        "components/ui/QuickActionCard.vue",
+        "components/ui/SearchInput.vue",
+        "components/ui/SectionHeader.vue",
+        "components/ui/StatCard.vue",
+        "components/ui/WorkflowTimeline.vue",
+        "layouts/PublicLayout.vue"
+      ],
+      "sampleOnlyPaths": [
+        "config/charging.ts",
+        "config/navigation.ts",
+        "views/AccountView.vue",
+        "views/CatalogView.vue",
+        "views/DashboardView.vue",
+        "views/ManagementView.vue"
+      ],
+      "canonicalOnlyPaths": [
+        "components/ui/EntityCard.vue",
+        "components/ui/EntityMediaEditor.vue",
+        "components/ui/HeroSection.vue",
+        "components/ui/ImageUploader.vue",
+        "components/ui/MediaGallery.vue",
+        "components/ui/SortableMediaList.vue",
+        "config/demoContent.ts",
+        "config/generatedRolePolicy.ts",
+        "config/moduleConfig.ts",
+        "config/surfacePolicy.ts",
+        "config/terminology.ts",
+        "config/uiProfile.ts",
+        "layouts/AdminLayout.vue",
+        "locales/en-US.ts",
+        "locales/zh-CN.ts",
+        "utils/media.ts",
+        "views/AccessDeniedView.vue",
+        "views/BlueprintPageView.vue",
+        "views/HomeView.vue",
+        "views/admin/AdminTableView.vue",
+        "views/admin/DashboardView.vue",
+        "views/admin/MediaAdminView.vue",
+        "views/admin/ReviewAdminView.vue",
+        "views/admin/RoleMatrixView.vue",
+        "views/dev/UIShowcaseView.vue",
+        "views/user/AccountCenterView.vue",
+        "views/user/FeedbackView.vue",
+        "views/user/ForumView.vue",
+        "views/user/NotificationsView.vue",
+        "views/user/ResourceDetailView.vue",
+        "views/user/ResourcesView.vue",
+        "views/user/ReviewsView.vue",
+        "views/user/TaskWorkspaceView.vue"
+      ],
+      "focus": {
+        "styles.css": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.9624,
+          "whitespaceTokenSequenceRatio": 0.986,
+          "canonicalSha256": "e92ecd0eab33ebaf9ed23eb012d65cfa7781a78775dc467fd887c2c66677b337",
+          "sampleSha256": "7c1e5b17be53f9656a25d81a1d4f516a92620b7a6a60dfb9d7585be2f7e7101d"
+        },
+        "config/uiDna.ts": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.4024,
+          "whitespaceTokenSequenceRatio": 0.3386,
+          "canonicalSha256": "1f26d2fd395d05e1c757bb058b4c90f041b9957a399317f6659d8c4e3b31e155",
+          "sampleSha256": "2728752e83ed8ca1c8847543dd8d8c0e546d66d4027932d577bd51e5508abfe8"
+        },
+        "layouts/PublicLayout.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+          "sampleSha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0"
+        },
+        "layouts/AdminLayout.vue": {
+          "present": false
+        },
+        "components/ui/AppHeader.vue": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.3061,
+          "whitespaceTokenSequenceRatio": 0.3492,
+          "canonicalSha256": "6ec370b5454f6c21cc8cc392486bfb2e56994ecb207a8b0029308c8ac661984d",
+          "sampleSha256": "9124c6ed9fe71d270edcc0fa2434ea155218f5caf7f313f17b6ba13266beafdb"
+        },
+        "components/ui/HeroSection.vue": {
+          "present": false
+        },
+        "components/ui/MegaMenu.vue": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.9371,
+          "whitespaceTokenSequenceRatio": 0.9561,
+          "canonicalSha256": "9bb4a7e1b7d696ab2ac1dc5cbe9dba4371245af08608d271877ea79c4b182d35",
+          "sampleSha256": "9dc982c6d2e6db6f0e1aa7dd3da6aa8b341267e084c79cffe407c28a70bf3ac6"
+        },
+        "views/HomeView.vue": {
+          "present": false
+        },
+        "views/user/ResourcesView.vue": {
+          "present": false
+        },
+        "views/user/ResourceDetailView.vue": {
+          "present": false
+        },
+        "views/user/FeedbackView.vue": {
+          "present": false
+        },
+        "views/user/TaskWorkspaceView.vue": {
+          "present": false
+        },
+        "views/admin/DashboardView.vue": {
+          "present": false
+        },
+        "views/admin/AdminTableView.vue": {
+          "present": false
+        },
+        "views/LoginView.vue": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.1111,
+          "whitespaceTokenSequenceRatio": 0.1967,
+          "canonicalSha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+          "sampleSha256": "a94ee8311ecd69aec8464d3918b4ce7871214fefc3912c86dd7046da344e4437"
+        }
+      }
+    },
+    "factory-v2-finisher-v3-source-not-render-validated": {
+      "sourceFiles": 48,
+      "sharedPaths": 36,
+      "identicalPaths": 19,
+      "identicalPathNames": [
+        "components/dashboard/DashboardChart.vue",
+        "components/ui/ConfirmDialog.vue",
+        "components/ui/DetailSection.vue",
+        "components/ui/DrawerForm.vue",
+        "components/ui/EmptyState.vue",
+        "components/ui/ErrorState.vue",
+        "components/ui/FormSection.vue",
+        "components/ui/LoadingState.vue",
+        "components/ui/MediaPlaceholder.vue",
+        "components/ui/MenuTrigger.vue",
+        "components/ui/MetricCard.vue",
+        "components/ui/MobileMenu.vue",
+        "components/ui/PaginationBar.vue",
+        "components/ui/QuickActionCard.vue",
+        "components/ui/SearchInput.vue",
+        "components/ui/SectionHeader.vue",
+        "components/ui/StatCard.vue",
+        "components/ui/WorkflowTimeline.vue",
+        "layouts/PublicLayout.vue"
+      ],
+      "sampleOnlyPaths": [
+        "components/ui/ContextHero.vue",
+        "components/ui/EntityImage.vue",
+        "components/ui/MediaCredit.vue",
+        "components/ui/OperationalHero.vue",
+        "components/ui/ProductHero.vue",
+        "config/charging.ts",
+        "config/navigation.ts",
+        "presentation/entity-media.ts",
+        "views/AccountView.vue",
+        "views/CatalogView.vue",
+        "views/DashboardView.vue",
+        "views/ManagementView.vue"
+      ],
+      "canonicalOnlyPaths": [
+        "components/ui/EntityCard.vue",
+        "components/ui/EntityMediaEditor.vue",
+        "components/ui/HeroSection.vue",
+        "components/ui/ImageUploader.vue",
+        "components/ui/MediaGallery.vue",
+        "components/ui/SortableMediaList.vue",
+        "config/demoContent.ts",
+        "config/generatedRolePolicy.ts",
+        "config/moduleConfig.ts",
+        "config/surfacePolicy.ts",
+        "config/terminology.ts",
+        "config/uiProfile.ts",
+        "layouts/AdminLayout.vue",
+        "locales/en-US.ts",
+        "locales/zh-CN.ts",
+        "utils/media.ts",
+        "views/AccessDeniedView.vue",
+        "views/BlueprintPageView.vue",
+        "views/HomeView.vue",
+        "views/admin/AdminTableView.vue",
+        "views/admin/DashboardView.vue",
+        "views/admin/MediaAdminView.vue",
+        "views/admin/ReviewAdminView.vue",
+        "views/admin/RoleMatrixView.vue",
+        "views/dev/UIShowcaseView.vue",
+        "views/user/AccountCenterView.vue",
+        "views/user/FeedbackView.vue",
+        "views/user/ForumView.vue",
+        "views/user/NotificationsView.vue",
+        "views/user/ResourceDetailView.vue",
+        "views/user/ResourcesView.vue",
+        "views/user/ReviewsView.vue",
+        "views/user/TaskWorkspaceView.vue"
+      ],
+      "focus": {
+        "styles.css": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.8764,
+          "whitespaceTokenSequenceRatio": 0.9184,
+          "canonicalSha256": "e92ecd0eab33ebaf9ed23eb012d65cfa7781a78775dc467fd887c2c66677b337",
+          "sampleSha256": "088238a51016e61f71e55c10b32ee299cecc2b52bc6793171b69629b9a0e16c6"
+        },
+        "config/uiDna.ts": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.4024,
+          "whitespaceTokenSequenceRatio": 0.3386,
+          "canonicalSha256": "1f26d2fd395d05e1c757bb058b4c90f041b9957a399317f6659d8c4e3b31e155",
+          "sampleSha256": "2728752e83ed8ca1c8847543dd8d8c0e546d66d4027932d577bd51e5508abfe8"
+        },
+        "layouts/PublicLayout.vue": {
+          "present": true,
+          "byteIdentical": true,
+          "lineSequenceRatio": 1.0,
+          "whitespaceTokenSequenceRatio": 1.0,
+          "canonicalSha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+          "sampleSha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0"
+        },
+        "layouts/AdminLayout.vue": {
+          "present": false
+        },
+        "components/ui/AppHeader.vue": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.3061,
+          "whitespaceTokenSequenceRatio": 0.3492,
+          "canonicalSha256": "6ec370b5454f6c21cc8cc392486bfb2e56994ecb207a8b0029308c8ac661984d",
+          "sampleSha256": "9124c6ed9fe71d270edcc0fa2434ea155218f5caf7f313f17b6ba13266beafdb"
+        },
+        "components/ui/HeroSection.vue": {
+          "present": false
+        },
+        "components/ui/MegaMenu.vue": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.9371,
+          "whitespaceTokenSequenceRatio": 0.9561,
+          "canonicalSha256": "9bb4a7e1b7d696ab2ac1dc5cbe9dba4371245af08608d271877ea79c4b182d35",
+          "sampleSha256": "9dc982c6d2e6db6f0e1aa7dd3da6aa8b341267e084c79cffe407c28a70bf3ac6"
+        },
+        "views/HomeView.vue": {
+          "present": false
+        },
+        "views/user/ResourcesView.vue": {
+          "present": false
+        },
+        "views/user/ResourceDetailView.vue": {
+          "present": false
+        },
+        "views/user/FeedbackView.vue": {
+          "present": false
+        },
+        "views/user/TaskWorkspaceView.vue": {
+          "present": false
+        },
+        "views/admin/DashboardView.vue": {
+          "present": false
+        },
+        "views/admin/AdminTableView.vue": {
+          "present": false
+        },
+        "views/LoginView.vue": {
+          "present": true,
+          "byteIdentical": false,
+          "lineSequenceRatio": 0.1087,
+          "whitespaceTokenSequenceRatio": 0.1854,
+          "canonicalSha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+          "sampleSha256": "5078d4f05b894eb73b3702ed363155b7c0c27042f6741cb17108d9dad25594af"
+        }
+      }
+    }
+  }
+}

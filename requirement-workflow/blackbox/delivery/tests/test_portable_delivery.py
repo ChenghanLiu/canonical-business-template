@@ -8,7 +8,6 @@ import zipfile
 from pathlib import Path
 
 
-CUSTOMER_ROOT = Path("/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers")
 MODULE_PATH = Path(__file__).resolve().parents[1] / "portable_delivery.py"
 SPEC = importlib.util.spec_from_file_location("portable_delivery_impl", MODULE_PATH)
 delivery = importlib.util.module_from_spec(SPEC)
@@ -27,18 +26,23 @@ def accepted_results(stage6=False):
     return result
 
 
+def passing_frontend():
+    return {"verificationVersion": delivery.FRONTEND_VERIFICATION_VERSION,
+            "frontendExists": True, "frontendRequired": True, "frontendKind": "NPM",
+            "buildStepApplicable": True, "buildStatus": "PASS", "status": "PASS"}
+
+
 def passing_verifier(restored, run_id, runtime):
     return {
         "backendBuild": {"status": "PASS", "workspace": str(restored)},
-        "frontendBuild": {"status": "PASS"},
+        "frontendBuild": passing_frontend(),
         "runtime": {"status": "PASS", "backendReachable": True, "frontendReachable": True},
     }
 
 
 class PortableDeliveryTests(unittest.TestCase):
     def setUp(self):
-        CUSTOMER_ROOT.mkdir(parents=True, exist_ok=True)
-        self.customer_tmp = tempfile.TemporaryDirectory(prefix="stage7-test-", dir=str(CUSTOMER_ROOT))
+        self.customer_tmp = tempfile.TemporaryDirectory(prefix="stage7-test-")
         self.customer = Path(self.customer_tmp.name) / "customer"
         self.customer.mkdir()
         (self.customer / "backend").mkdir()
@@ -61,7 +65,7 @@ class PortableDeliveryTests(unittest.TestCase):
         accepted_hash = accepted_hash or delivery.functional_source_hash(self.customer)
         return delivery.create_portable_delivery(
             self.customer, accepted_hash, results or accepted_results(), self.base / "output",
-            self.base / "restores", {}, verifier, run_id=run_id,
+            self.base / "restores", {}, verifier, run_id=run_id, customer_root=Path(self.customer_tmp.name),
         )
 
     def test_acceptance_gate_requires_stage3_stage4_stage5_pass(self):
@@ -129,6 +133,14 @@ class PortableDeliveryTests(unittest.TestCase):
         (self.customer / ".env.example").write_text("API_KEY=your-api-key\nPASSWORD=change-me\n")
         self.assertEqual("PASS", self.run_delivery()["status"])
 
+    def test_dynamic_credentials_and_empty_config_do_not_block_delivery(self):
+        (self.customer / "backend" / "Auth.java").write_text('String password = request.get("password");\n')
+        (self.customer / "backend" / "application.properties").write_text("db.password=\napplication.mode=create-drop\n")
+        result = self.run_delivery()
+        self.assertEqual("PASS", result["status"])
+        self.assertEqual([], result["secretFindings"])
+        self.assertEqual(result["acceptedSourceHash"], result["restoredSourceHash"])
+
     def test_real_env_file_is_excluded(self):
         (self.customer / ".env").write_text("TOKEN=not-packaged\n")
         result = self.run_delivery()
@@ -192,18 +204,18 @@ class PortableDeliveryTests(unittest.TestCase):
 
     def test_missing_runtime_file_fails_restored_verification(self):
         def verifier(restored, run_id, runtime):
-            return {"backendBuild": {"status": "PASS"}, "frontendBuild": {"status": "PASS"}, "runtime": {"status": "FAIL", "backendReachable": False, "frontendReachable": False}}
+            return {"backendBuild": {"status": "PASS"}, "frontendBuild": passing_frontend(), "runtime": {"status": "FAIL", "backendReachable": False, "frontendReachable": False}}
         result = self.run_delivery(verifier=verifier)
         self.assertEqual("FAIL", result["status"])
 
     def test_repair_result_or_verifier_claim_alone_does_not_grant_pass(self):
         def verifier(restored, run_id, runtime):
-            return {"backendBuild": {"status": "PASS"}, "frontendBuild": {"status": "PASS"}, "runtime": {"status": "PASS", "backendReachable": False, "frontendReachable": True}}
+            return {"backendBuild": {"status": "PASS"}, "frontendBuild": passing_frontend(), "runtime": {"status": "PASS", "backendReachable": False, "frontendReachable": True}}
         self.assertEqual("FAIL", self.run_delivery(verifier=verifier)["status"])
 
     def test_environment_block_is_owned_by_environment(self):
         def verifier(restored, run_id, runtime):
-            return {"backendBuild": {"status": "PASS"}, "frontendBuild": {"status": "PASS"}, "runtime": {"status": "BLOCKED", "backendReachable": False, "frontendReachable": False}}
+            return {"backendBuild": {"status": "PASS"}, "frontendBuild": passing_frontend(), "runtime": {"status": "BLOCKED", "backendReachable": False, "frontendReachable": False}}
         result = self.run_delivery(verifier=verifier)
         self.assertEqual("BLOCKED", result["status"])
         self.assertEqual("ENVIRONMENT", result["failureOwner"])
@@ -231,7 +243,8 @@ class PortableDeliveryTests(unittest.TestCase):
             backend.mkdir()
             (backend / "requirements.txt").write_text("", encoding="utf-8")
             (backend / "app.py").write_text("print('python build')\n", encoding="utf-8")
-            self.assertEqual("PASS", delivery.verify_backend_build(workspace, timeout_seconds=120)["status"])
+            result = delivery.verify_backend_build(workspace, timeout_seconds=120)
+            self.assertEqual("PASS", result["status"], result)
 
     def test_isolated_maven_backend_build_executes(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -314,6 +327,7 @@ class PortableDeliveryTests(unittest.TestCase):
             self.base / "live-output", self.base / "live-restores",
             {"backendUrl": "http://127.0.0.1:%s/" % backend_port, "frontendUrl": "http://127.0.0.1:%s/" % frontend_port},
             run_id="live-fixture",
+            customer_root=Path(self.customer_tmp.name),
         )
         self.assertEqual("PASS", result["status"])
         self.assertTrue(result["backendReachable"])

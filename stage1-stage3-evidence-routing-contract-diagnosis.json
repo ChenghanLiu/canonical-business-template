@@ -1,0 +1,1216 @@
+{
+  "schemaVersion": 1,
+  "task": "DIAGNOSE_BLACK_BOX_AGENTIC_V1_STAGE1_STAGE3_EVIDENCE_ROUTING_CONTRACT",
+  "mode": "READ_ONLY_DIAGNOSIS",
+  "status": "COMPLETE",
+  "activeRepository": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+  "a2BenchmarkId": "java-spring-boot-stable-track-benchmark-a2-20260905T031546Z",
+  "conflictingObligationIds": [
+    "ACC-020",
+    "ACC-002",
+    "ACC-018"
+  ],
+  "primaryConflictingObligationId": "ACC-020",
+  "sourceRequirementIds": [
+    "REQ-020",
+    "REQ-002",
+    "REQ-018"
+  ],
+  "requirementTexts": {
+    "REQ-002": "Member and Staff must logout from the browser and lose access to protected data until another successful login, including after refreshing the browser.",
+    "REQ-018": "Member and Staff must see explicit browser navigation destinations after login: MEMBER sees Firing Programs and My Requests, while STAFF sees Firing Programs and Work Queue. Only STAFF sees program creation, editing, and deletion controls and request status-transition controls. Only MEMBER sees request submission and own-request cancellation controls, with cancellation available only for QUEUED requests. Both roles see Logout, and navigation must reach the corresponding served business screen.",
+    "REQ-020": "Member and Staff must view a responsive UI at desktop 1440x900, medium 1024x768, and mobile 390x844 viewports without page-level horizontal overflow, clipped form labels, overlapping primary controls, or hidden primary actions. Catalog and request screens must show explicit loading, empty-result, and request-error states, and validation failures must display readable field-level messages without discarding the entered piece label."
+  },
+  "obligationTexts": {
+    "ACC-002": {
+      "title": "Member and Staff must logout from the browser and lose access to protected data until anot...",
+      "action": "Member and Staff must logout from the browser and lose access to protected data until another successful login, including after refreshing the browser.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement."
+    },
+    "ACC-018": {
+      "title": "Member and Staff must see explicit browser navigation destinations after login: MEMBER see...",
+      "action": "Member and Staff must see explicit browser navigation destinations after login: MEMBER sees Firing Programs and My Requests, while STAFF sees Firing Programs and Work Queue. Only STAFF sees program creation, editing, and deletion controls and request status-transition controls. Only MEMBER sees request submission and own-request cancellation controls, with cancellation available only for QUEUED requests. Both roles see Logout, and navigation must reach the corresponding served business screen.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement."
+    },
+    "ACC-020": {
+      "title": "Member and Staff must view a responsive UI at desktop 1440x900, medium 1024x768, and mobil...",
+      "action": "Member and Staff must view a responsive UI at desktop 1440x900, medium 1024x768, and mobile 390x844 viewports without page-level horizontal overflow, clipped form labels, overlapping primary controls, or hidden primary actions. Catalog and request screens must show explicit loading, empty-result, and request-error states, and validation failures must display readable field-level messages without discarding the entered piece label.",
+      "expectedResult": "The user-facing experience presents the required UI behavior with acceptable visual quality."
+    }
+  },
+  "frozenEvidenceRequirements": {
+    "ACC-002": [
+      "BACKEND_API",
+      "BROWSER"
+    ],
+    "ACC-018": [
+      "BACKEND_API",
+      "BROWSER",
+      "PERSISTENCE",
+      "AUTHORIZATION"
+    ],
+    "ACC-020": [
+      "BACKEND_API",
+      "BROWSER",
+      "PERSISTENCE",
+      "VISUAL"
+    ]
+  },
+  "frozenObligations": [
+    {
+      "obligationId": "ACC-002",
+      "sourceRequirementIds": [
+        "REQ-002"
+      ],
+      "title": "Member and Staff must logout from the browser and lose access to protected data until anot...",
+      "actor": "member and staff",
+      "preconditions": [],
+      "action": "Member and Staff must logout from the browser and lose access to protected data until another successful login, including after refreshing the browser.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-018",
+      "sourceRequirementIds": [
+        "REQ-018"
+      ],
+      "title": "Member and Staff must see explicit browser navigation destinations after login: MEMBER see...",
+      "actor": "member and staff",
+      "preconditions": [],
+      "action": "Member and Staff must see explicit browser navigation destinations after login: MEMBER sees Firing Programs and My Requests, while STAFF sees Firing Programs and Work Queue. Only STAFF sees program creation, editing, and deletion controls and request status-transition controls. Only MEMBER sees request submission and own-request cancellation controls, with cancellation available only for QUEUED requests. Both roles see Logout, and navigation must reach the corresponding served business screen.",
+      "expectedResult": "The requested business action succeeds and the observable business state matches the requirement.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "AUTHORIZATION"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    },
+    {
+      "obligationId": "ACC-020",
+      "sourceRequirementIds": [
+        "REQ-020"
+      ],
+      "title": "Member and Staff must view a responsive UI at desktop 1440x900, medium 1024x768, and mobil...",
+      "actor": "member and staff must",
+      "preconditions": [],
+      "action": "Member and Staff must view a responsive UI at desktop 1440x900, medium 1024x768, and mobile 390x844 viewports without page-level horizontal overflow, clipped form labels, overlapping primary controls, or hidden primary actions. Catalog and request screens must show explicit loading, empty-result, and request-error states, and validation failures must display readable field-level messages without discarding the entered piece label.",
+      "expectedResult": "The user-facing experience presents the required UI behavior with acceptable visual quality.",
+      "evidenceRequirements": [
+        "BACKEND_API",
+        "BROWSER",
+        "PERSISTENCE",
+        "VISUAL"
+      ],
+      "criticality": "REQUIRED",
+      "negativeCase": false,
+      "negativeCaseType": "",
+      "sideEffects": [],
+      "ambiguityRefs": []
+    }
+  ],
+  "sourceRequirements": [
+    {
+      "requirementId": "REQ-002",
+      "text": "Member and Staff must logout from the browser and lose access to protected data until another successful login, including after refreshing the browser.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/requirements/ceramics-studio-firing-queue-requirements.md",
+        "section": "Accounts",
+        "lineStart": 6,
+        "lineEnd": 6,
+        "textHash": "6ca136cf59dcfd9c"
+      }
+    },
+    {
+      "requirementId": "REQ-018",
+      "text": "Member and Staff must see explicit browser navigation destinations after login: MEMBER sees Firing Programs and My Requests, while STAFF sees Firing Programs and Work Queue. Only STAFF sees program creation, editing, and deletion controls and request status-transition controls. Only MEMBER sees request submission and own-request cancellation controls, with cancellation available only for QUEUED requests. Both roles see Logout, and navigation must reach the corresponding served business screen.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/requirements/ceramics-studio-firing-queue-requirements.md",
+        "section": "Access, Navigation, And Persistence",
+        "lineStart": 31,
+        "lineEnd": 31,
+        "textHash": "17dd18e31f0f7f47"
+      }
+    },
+    {
+      "requirementId": "REQ-020",
+      "text": "Member and Staff must view a responsive UI at desktop 1440x900, medium 1024x768, and mobile 390x844 viewports without page-level horizontal overflow, clipped form labels, overlapping primary controls, or hidden primary actions. Catalog and request screens must show explicit loading, empty-result, and request-error states, and validation failures must display readable field-level messages without discarding the entered piece label.",
+      "classification": "REQUIRED",
+      "provenance": {
+        "sourceDocument": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/requirements/ceramics-studio-firing-queue-requirements.md",
+        "section": "Browser Presentation",
+        "lineStart": 36,
+        "lineEnd": 36,
+        "textHash": "a36a9389c6e47ad9"
+      }
+    }
+  ],
+  "coverageMatrixEntries": {
+    "REQ-002": [
+      {
+        "obligationId": "ACC-002",
+        "evidenceRequirements": [
+          "BACKEND_API",
+          "BROWSER"
+        ],
+        "criticality": "REQUIRED"
+      }
+    ],
+    "REQ-018": [
+      {
+        "obligationId": "ACC-018",
+        "evidenceRequirements": [
+          "BACKEND_API",
+          "BROWSER",
+          "PERSISTENCE",
+          "AUTHORIZATION"
+        ],
+        "criticality": "REQUIRED"
+      }
+    ],
+    "REQ-020": [
+      {
+        "obligationId": "ACC-020",
+        "evidenceRequirements": [
+          "BACKEND_API",
+          "BROWSER",
+          "PERSISTENCE",
+          "VISUAL"
+        ],
+        "criticality": "REQUIRED"
+      }
+    ]
+  },
+  "freeze": {
+    "schemaVersion": 1,
+    "status": "PASS",
+    "requirementsHash": "ffe0f3914d420f00c86150c57620f53d48d4373efe675fc0565e2d08d5ff30e0",
+    "acceptancePlanVersion": "black-box-acceptance-plan-v1",
+    "acceptancePlanHash": "a97bb09c7412be6d72e3a7a5a4aeb86cb546108d15ea4ef39cb776cec7e450ea",
+    "coverageMatrixHash": "623d4d89df5bd3a51f7ace3b6331b68958bc6052643225ad75712b30744c3402"
+  },
+  "historicalStage1Accounting": {
+    "acceptanceObligationCount": 20,
+    "ambiguityCount": 0,
+    "authorizationEvidenceCount": 12,
+    "backendApiEvidenceCount": 20,
+    "backendObligationCount": 20,
+    "browserEvidenceCount": 19,
+    "browserObligationCount": 19,
+    "negativeObligationCount": 6,
+    "persistenceEvidenceCount": 17,
+    "requiredSourceRequirementCount": 20,
+    "sourceRequirementCount": 20,
+    "unaccountedRequiredRequirementCount": 0,
+    "visualEvidenceCount": 1
+  },
+  "routingModel": "D: multiple evidenceRequirements plus derived Stage-3/4 selectors; additionally independent Stage-5 visual scope/rules. Not production stage booleans.",
+  "routingSchemaFields": [
+    {
+      "field": "acceptanceObligations[].evidenceRequirements",
+      "producer": "compiler.evidence_for -> compile_obligations",
+      "consumer": "Stage 3/4 selectors and validators; coverage; UI brief",
+      "required": "Required dataclass argument and nonempty executable obligation quality check",
+      "authority": "Primary declared evidence list",
+      "frozen": "YES: acceptancePlanHash",
+      "notes": "Mixed observation tokens BACKEND_API/BROWSER/VISUAL and strength tokens PERSISTENCE/AUTHORIZATION/NEGATIVE_BEHAVIOR. No ALL/ANY or modality-specific expected outcome."
+    },
+    {
+      "field": "acceptanceObligations[].criticality",
+      "producer": "SourceRequirement.classification -> compiler",
+      "consumer": "Stage 3/4 required_only selectors; quality",
+      "required": "Dataclass default REQUIRED; quality requires valid value",
+      "authority": "Authoritative required/optional participation",
+      "frozen": "YES",
+      "notes": "Required-only default excludes OPTIONAL and DOCUMENTARY."
+    },
+    {
+      "field": "acceptanceObligations[].sideEffects",
+      "producer": "compiler.side_effects",
+      "consumer": "Stage 3 selector independently ORs nonempty list; evidence strength; quality",
+      "required": "Optional, default []",
+      "authority": "Frozen semantic content and additional effective Stage-3 routing input",
+      "frozen": "YES",
+      "notes": "Nonempty sideEffects alone selects Stage 3 even without BACKEND_API."
+    },
+    {
+      "field": "acceptanceObligations[].negativeCase",
+      "producer": "compiler.is_negative",
+      "consumer": "Stage 3/4 evidence validation; quality",
+      "required": "Optional, default false",
+      "authority": "Evidence-strength input, not independent selector",
+      "frozen": "YES",
+      "notes": "Quality requires NEGATIVE_BEHAVIOR when true."
+    },
+    {
+      "field": "acceptanceObligations[].negativeCaseType",
+      "producer": "compiler.negative_type",
+      "consumer": "Descriptive negative type; adapters",
+      "required": "Optional, default empty",
+      "authority": "Metadata, not stage selector",
+      "frozen": "YES",
+      "notes": "No direct stage routing branch."
+    },
+    {
+      "field": "acceptanceObligations[].actor / action / expectedResult / preconditions",
+      "producer": "compiler.detect_actor / fragments / generic expected text / preconditions_for",
+      "consumer": "Pre-freeze evidence_for uses actor/action; adapters implement actions; result validators carry expectedResult",
+      "required": "Dataclass constructor fields; quality explicitly checks nonempty REQUIRED expectedResult",
+      "authority": "Frozen behavior truth; NOT post-freeze NLP selector inputs",
+      "frozen": "YES",
+      "notes": "Compiler actor/text heuristics classify before freeze; Stage 3/4 do not classify their text."
+    },
+    {
+      "field": "acceptanceObligations[].obligationId / sourceRequirementIds",
+      "producer": "compiler.stable_id and source mapping",
+      "consumer": "Manifest exact-ID checks, stage result accounting, canonical findings, coverage",
+      "required": "Required and validated",
+      "authority": "Identity/provenance",
+      "frozen": "YES",
+      "notes": "Multiple obligation IDs may point to one requirement, enabling atomic split without new DSL."
+    },
+    {
+      "field": "sourceRequirements[].classification / text / provenance",
+      "producer": "extract_source_requirements",
+      "consumer": "compiler and coverage quality",
+      "required": "Constructor fields",
+      "authority": "Raw requirement authority and source trace",
+      "frozen": "YES",
+      "notes": "One non-heading line per source requirement; ordinary and/periods do not split obligations."
+    },
+    {
+      "field": "ambiguities[].blocking / acceptanceObligations[].ambiguityRefs",
+      "producer": "compiler ambiguity checks / dataclass default",
+      "consumer": "quality gate uses blocking ambiguities; ambiguityRefs defaults []",
+      "required": "blocking default true; ambiguityRefs optional",
+      "authority": "Freeze gate, not evidence classifier",
+      "frozen": "YES",
+      "notes": "Unknown actionable semantics can bypass current narrow ambiguity checks."
+    },
+    {
+      "field": "sourceToObligations[requirementId][].evidenceRequirements / criticality",
+      "producer": "build_coverage_matrix",
+      "consumer": "Reporting joins by obligation ID; freeze hash",
+      "required": "Emitted by compiler",
+      "authority": "Derived COPY, not independent selector",
+      "frozen": "YES: coverageMatrixHash",
+      "notes": "A2 copy equals plan exactly. Revalidator verifies each hash, not semantic equality of arbitrary independently supplied matrix."
+    },
+    {
+      "field": "coverageSummary.*EvidenceCount / stage1 accounting backendObligationCount / browserObligationCount",
+      "producer": "build_summary / benchmark selectors",
+      "consumer": "Reporting",
+      "required": "Derived output",
+      "authority": "Counts, not routing authority",
+      "frozen": "Plan summary YES; auxiliary accounting is historical output",
+      "notes": "Do not confuse evidence count or plan-accounting PASS with executed business PASS."
+    },
+    {
+      "field": "acceptancePlanHash / coverageMatrixHash / requirementsHash / status",
+      "producer": "freeze_manifest",
+      "consumer": "RealAcceptanceRevalidator checks PASS and canonical plan/matrix hashes",
+      "required": "Emitted; revalidator requires valid plan/matrix identity",
+      "authority": "Integrity, not semantic validity",
+      "frozen": "Manifest retained as protected artifact",
+      "notes": "Individual Stage 3/4 runners snapshot supplied inputs for mutation; shared revalidator checks supplied freeze identity."
+    },
+    {
+      "field": "api.json / browser.json coveredObligationIds",
+      "producer": "Customer-specific adapter generator",
+      "consumer": "Manifest validators against deterministic selected IDs",
+      "required": "All and only selected required IDs must be covered",
+      "authority": "Derived executable coverage claim, cannot override selection",
+      "frozen": "Not Stage-1 frozen; fingerprint-protected when real context initializes",
+      "notes": "A2 both match. Omission/extras fail manifest validation; hardcoded executable cases can still be missing and get BLOCKED."
+    },
+    {
+      "field": "visual-rules.json responsiveRequired",
+      "producer": "Run-local adapter-generation prompt/package",
+      "consumer": "evaluate_page catastrophic mobile severity branch",
+      "required": "Optional; defaults false",
+      "authority": "Independent visual requirement-strength input, not derived from frozen plan by production runner",
+      "frozen": "Not Stage-1 frozen; protected at context initialization",
+      "notes": "Overlaps visual applicability policy. Can disagree with requirement/plan without plan hash changing; not observed as A2 mismatch (A2 true)."
+    },
+    {
+      "field": "visual.json command / visual evidence pages[] / viewportSet / screenshotRefs",
+      "producer": "Generated visual adapter and real collector",
+      "consumer": "run_visual_qa / evaluate_visual_evidence / revalidator screenshot gate",
+      "required": "Command required; revalidator requires pages and existing screenshots for PASS",
+      "authority": "Independent executed visual scope",
+      "frozen": "Adapter protected later; evidence is runtime output",
+      "notes": "No selected visual obligation IDs, no frozen VISUAL filter, no required-viewport/obligation completeness join."
+    },
+    {
+      "field": "context.json visualAdapter / visualRules / diversityRequired / diversityAdapter",
+      "producer": "Generated acceptance context",
+      "consumer": "RealAcceptanceRevalidator",
+      "required": "visual paths required; diversityRequired optional; diversityAdapter conditional",
+      "authority": "Stage-5 execution/configuration authority outside Stage-1 plan",
+      "frozen": "Protected at real context initialization",
+      "notes": "A2 diversityRequired false; no cross-domain claim."
+    },
+    {
+      "field": "ui_design_brief local visual_required / auth_required / browser_required",
+      "producer": "generate_ui_design_brief",
+      "consumer": "UI brief generation only",
+      "required": "Derived locals",
+      "authority": "Not persisted independent stage flags",
+      "frozen": "Brief separately hashed as generation input",
+      "notes": "No backendRequired/browserRequired/visualRequired fields in actual obligation model; conceptual docs differ."
+    }
+  ],
+  "routingAuthority": {
+    "stage1": "Compiler deterministically assigns evidenceRequirements before hash freeze. No LLM or model-assisted acceptance-plan compiler.",
+    "stage3": "REQUIRED and (evidenceRequirements intersects BACKEND_API,PERSISTENCE,AUTHORIZATION,NEGATIVE_BEHAVIOR OR sideEffects nonempty)",
+    "stage4": "REQUIRED and BROWSER in evidenceRequirements",
+    "stage5": "No plan/obligation selector. Evaluate adapter-produced pages using separately supplied visualRules; real revalidator runs Stage 5 globally.",
+    "singleFrozenAuthorityAcrossAllStages": false,
+    "conceptualBooleansInDocsNotProduction": true
+  },
+  "stage3SelectionReason": "ACC-020 REQUIRED list contains BACKEND_API and PERSISTENCE, either sufficient at lines 75-76. All 20 A2 obligations selected. No text reclassification. After removing only BACKEND_API, PERSISTENCE still selects ACC-020.",
+  "stage4SelectionReason": "ACC-020, ACC-002, ACC-018 are REQUIRED with BROWSER. 19 A2 obligations selected; only ACC-019 excluded.",
+  "stage5Coverage": {
+    "selectionFromFrozenVisualObligations": false,
+    "planParameter": false,
+    "perObligationAccounting": false,
+    "scopeSource": "visual.cjs pages/VIEWPORTS and visual-rules.json responsiveRequired=true",
+    "executed": false,
+    "status": "NOT_REACHED",
+    "standaloneEvaluatorCanMissEmptyEvidence": true,
+    "sharedRevalidatorRejectsEmptyOrMissingScreenshots": true,
+    "sharedRevalidatorChecksAllRequiredVisualObligations": false
+  },
+  "apiAdapterDecision": {
+    "defect": false,
+    "verdictScope": "Correctness of refusing impossible backend-only proof, not a complete audit or live validation of adapter code.",
+    "decision": "Explicit FRAMEWORK/BLOCKED branches for ACC-002, ACC-018, ACC-020; not runtime-emitted outcomes.",
+    "correctlyRefusedImpossibleProof": true,
+    "executed": false,
+    "backendProofOfWholeACC020": false,
+    "relatedLogoutHasLegitimateBackendComponent": true
+  },
+  "browserAdapterCoverage": {
+    "status": "PARTIAL",
+    "executed": false,
+    "capabilityForFullACC020": true,
+    "implementationPresent": true,
+    "entry": "browser.cjs tasks[20] -> presentation(); layoutAssertion(); browser-support.cjs capture/dom",
+    "checks": [
+      "Exact three viewports for login and both-role catalog/list/form/detail geometry",
+      "Real initially empty catalog/request states and filtered empty results",
+      "Delay real HTTP delivery to observe loading",
+      "Abort real request, assert error feedback and retry recovery",
+      "Validation feedback and retained input at every viewport"
+    ],
+    "limitations": [
+      "Intentional request failure is explicitly BLOCKED because current Stage-4 critical_network_errors marks every failed request critical. No PASS demonstrated.",
+      "Generated source presence is not proof of execution, completeness at runtime, or correctness of all adapter assertions."
+    ],
+    "relatedCoverage": {
+      "ACC-002": "Real Logout, protected navigation and reload, login screen, same-browser-session API 401, then login again.",
+      "ACC-018": "Exact role navigation destinations, permitted/forbidden workflow controls, cancellation-state visibility; served-page navigation and readback."
+    }
+  },
+  "visualCoverage": {
+    "status": "PARTIAL",
+    "executed": false,
+    "canProveFullACC020": false,
+    "canObserveGeometry": true,
+    "entry": "visual.cjs plus browser-support.cjs DOM rectangles/screenshots, generic evaluate_page",
+    "checks": [
+      "Three required viewport sizes",
+      "Both roles, login/catalog/queue/form/detail pages",
+      "Overflow, clipping, overlap, required visibility, labels, blank/crashed UI",
+      "Validation messages and retained input (adapter asserts these incidentally)"
+    ],
+    "limits": [
+      "No frozen visual-obligation coverage map or per-obligation PASS aggregation.",
+      "Visual collector does not exercise all loading, empty and request-error conditions; cannot replace Stage 4.",
+      "Generic overflow is IMPORTANT unless horizontalOverflowAffectsCriticalAction; responsiveRequired only changes catastrophic-mobile severity. Generic Stage-5 PASS alone is not strict no-overflow proof.",
+      "Standalone evaluator does not enforce required pages/viewports. Shared revalidator checks nonempty pages and existing screenshots, not obligation-complete coverage."
+    ]
+  },
+  "atomicSplittingSupported": {
+    "status": "PARTIAL",
+    "schemaOneRequirementToManyObligations": true,
+    "actualSplitter": "Only then/and then/semicolon delimiters; not independent observability, ordinary and, or periods.",
+    "conflictAtomic": false,
+    "compositeSplitCorrectly": false,
+    "recommendation": "ATOMIC_SPLIT",
+    "reason": "Existing sourceRequirementIds, obligationResults, canonical findings and repair identity already fit separate observable facts."
+  },
+  "multiModalEvidenceSupported": {
+    "status": "PARTIAL",
+    "listRepresentation": true,
+    "backendBrowserGlobalAnd": true,
+    "perObligationCrossModalityReducer": false,
+    "explicitAllAnyField": false,
+    "visualObligationJoin": false,
+    "wholeObligationExpectedResultShared": true,
+    "explanation": "Each selected stage must independently account for the same complete obligation; overall real validation and delivery require all stage statuses PASS. This is stage-level AND, not a complete per-fact/per-modality ALL/ANY evidence algebra."
+  },
+  "duplicateRoutingState": {
+    "present": true,
+    "scope": "Independent visual applicability/strength and scope, not competing backendRequired booleans.",
+    "independentBackendBoolean": false,
+    "coverageMatrixCopyDerived": true,
+    "a2MatrixPlanDrift": false,
+    "a2ManifestSelectionDrift": false,
+    "a2CausedByDuplicateDrift": false,
+    "independentVisualRule": "responsiveRequired defaults false outside frozen plan; same evidence can PASS/FAIL by changing only this rule.",
+    "mutableAfterStage1FreezeBeforeContextProtection": true,
+    "protectedAfterRealContextInitialization": true,
+    "conclusion": "Do not describe A2 as a duplicated backend flag or post-freeze NLP bug. Distinguish an invalid frozen assignment from later visual-scope drift risk."
+  },
+  "backendFallbackPresent": true,
+  "backendFallbackImplementation": "compiler.evidence_for line 174: evidence = [\"BACKEND_API\"] for EVERY compiled obligation.",
+  "backendFallbackRationale": "No semantic justification or explanatory comment is present. Observable design is a baseline plus additive evidence-strength markers; why the original author chose it is not evidenced.",
+  "postFreezeReclassificationPresent": {
+    "stage3": false,
+    "stage4": false,
+    "stage5": false,
+    "stage5NotConsumingPlanRatherThanReclassifying": true,
+    "adapterImplementsFrozenTextButDoesNotOwnRouting": true,
+    "uiBriefDesignTextInferenceIsNotStageRouting": true
+  },
+  "firstContractDivergence": {
+    "file": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/compiler.py",
+    "line": 174,
+    "symbol": "evidence_for",
+    "description": "First incorrect routing assignment is unconditional BACKEND_API applied to a browser/visual obligation, called at 224 and frozen at 371.",
+    "earlierStructuralDefect": "split_actions at 167/207 leaves ACC-020 geometry, UI states, feedback and input retention in a single obligation; semantically meaningful decomposition is not enforced.",
+    "notFirstDivergence": "Stage-3 selection, adapter refusal and frozen hash checks expose/preserve the error; they did not create the initial false BACKEND_API assignment."
+  },
+  "primaryRootCause": "BACKEND_EVIDENCE_DEFAULT_FALLBACK_TOO_BROAD",
+  "secondaryRootCauses": [
+    {
+      "code": "STAGE1_EVIDENCE_MODALITY_MISCLASSIFICATION",
+      "role": "A2 manifestation; PERSISTENCE also inferred from presentation state/status words."
+    },
+    {
+      "code": "COMPOSITE_REQUIREMENT_NOT_ATOMICALLY_SPLIT",
+      "role": "Whole UI behaviors and related cross-layer logout remain one result with generic expected text."
+    },
+    {
+      "code": "STAGE3_SELECTION_IGNORES_FROZEN_EVIDENCE_SEMANTICS",
+      "role": "Strength markers/sideEffects are used as backend modality; browser-strength cases independently reproduce."
+    },
+    {
+      "code": "MISSING_EVIDENCE_MODALITY_SEMANTIC_VALIDATION",
+      "role": "Quality checks token validity/shape, not observable boundary."
+    },
+    {
+      "code": "STAGE5_VISUAL_SCOPE_NOT_BOUND_TO_FROZEN_OBLIGATIONS",
+      "role": "Secondary contract completeness/drift risk, not A2 earliest blocker."
+    }
+  ],
+  "rejectedPrimaryCauses": [
+    "Provider/model failure",
+    "Customer Java/domain defect",
+    "API adapter refusal defect",
+    "Post-freeze natural-language routing",
+    "Drift between A2 plan and coverage copy"
+  ],
+  "recommendedMinimalFix": {
+    "task": "FIX_ACCEPTANCE_EVIDENCE_MODALITY_AND_STAGE_ROUTING_CONTRACT",
+    "representation": "ATOMIC_SPLIT",
+    "scope": [
+      "Keep frozen Acceptance Plan as sole obligation routing authority; use existing evidenceRequirements vocabulary with an explicit distinction between observation modality and proof strength, not independent editable stage flags.",
+      "Split independently observable outcomes with source provenance and concrete expected results before freeze. Reject unresolved atomization/classification using existing NEEDS_REQUIREMENT_CLARIFICATION/FAIL gates rather than inventing facts.",
+      "Remove unconditional BACKEND_API default; never route an unknown observation to another catch-all stage.",
+      "Make Stage 3 select explicit BACKEND_API only, Stage 4 explicit BROWSER, and bind required VISUAL scope/accounting to frozen visual obligations. Strength markers constrain proof within selected paths; they do not choose paths.",
+      "Use bounded generic pre-freeze consistency validation for recognized observation kinds and assigned modality, including cross-layer mismatches; unrecognized semantics fail closed. No keyword exception list or giant semantic engine.",
+      "Keep all original requirement facts and strict thresholds. Browser functional checks remain required even when visual checks pass; baseline global visual quality checks may remain additive.",
+      "Derive manifest covered IDs and visual applicability from frozen truth. Verify them before execution; protect the same assets for initial acceptance and Stage-6 real revalidation.",
+      "Retain canonical finding schema and existing Stage-7 all-PASS gate; no Stage-7 routing redesign is demonstrated necessary."
+    ],
+    "notImplemented": true,
+    "noA2Salvage": true,
+    "futureIntegration": "Only after the bounded fix is deterministically proven, a fresh Stage-1 Java lineage such as A3 can supply integration proof. Not a second next-action recommendation and not started here."
+  },
+  "futureRegressionRequirements": [
+    "Pure API authorization -> BACKEND_API only (appropriate strength markers allowed), regardless of user/staff actor words.",
+    "Persistence/state transition -> BACKEND_API plus read-back strength.",
+    "Browser navigation/control visibility -> BROWSER, no backend selection from authorization strength.",
+    "Synthetic viewport/clipping requirement -> explicit VISUAL and/or BROWSER observation path as defined by the corrected contract; no API catch-all.",
+    "Cross-layer approval rejection and hidden control -> distinct atoms with separate expected outcomes and complete original source coverage.",
+    "Stage 3 excludes BROWSER-only obligations even with PERSISTENCE/AUTHORIZATION/NEGATIVE_BEHAVIOR or side-effect metadata; invalid contradictory input fails closed.",
+    "Stage 4 cannot PASS a browser obligation using only API evidence; missing DOM/actions/screenshots stays blocked/failed.",
+    "Stage 5 cannot satisfy HTTP/business semantics and must account for every required visual atom/page/viewport; generic quality PASS is not missing coverage proof.",
+    "Unknown actionable semantics fail NEEDS_REQUIREMENT_CLARIFICATION or FAIL; never default backend/browser/visual.",
+    "Initial validation and real Stage-6 revalidation call identical selector/accounting implementation with frozen adapters and oracle hashes.",
+    "Coverage mirrors/manifest IDs/visual applicability are deterministic derivatives; contradictory scope or missing evidence fails before PASS.",
+    "Global acceptance remains all required obligations/stages PASS, with canonical finding identity and unchanged repair accounting."
+  ],
+  "diagnosisConfidence": "HIGH",
+  "confidenceBasis": "Current production code, exact frozen A2 records, generated executable adapters and deterministic in-memory reproductions agree. No runtime acceptance result is claimed.",
+  "scopeLimits": {
+    "httpReachability": "NOT_PROVEN, separate from routing; no runtime probing performed.",
+    "providerMigration": "CLOSED, not reopened.",
+    "customerBusinessCorrectness": "NOT_PROVEN; engineering checks passing and zero findings before Stage 3 do not prove business acceptance.",
+    "stages3Through7": "NOT_REACHED in A2 and not invoked in this diagnosis."
+  },
+  "evidenceRefs": [
+    {
+      "id": "E01",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/BLACK_BOX_AGENTIC_V1_GENERAL_CODEX_SWITCH_AND_JAVA_SPRING_BOOT_BENCHMARK_A2_REPORT.md",
+      "description": "Historical first blocker, engineering results, and stages not reached"
+    },
+    {
+      "id": "E02",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/requirements/ceramics-studio-firing-queue-requirements.md",
+      "line": 36,
+      "description": "REQ-020; related REQ-002 line 6 and REQ-018 line 31"
+    },
+    {
+      "id": "E03",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/stage1/black-box-acceptance-plan-v1.json",
+      "description": "acceptanceObligations ACC-002, ACC-018, ACC-020 and sourceRequirements"
+    },
+    {
+      "id": "E04",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/stage1/requirement-coverage-matrix.json",
+      "description": "sourceToObligations and obligationToSources"
+    },
+    {
+      "id": "E05",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/stage1/acceptance-plan-freeze-manifest.json",
+      "description": "Frozen canonical-object hashes and PASS"
+    },
+    {
+      "id": "E06",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/compiler.py",
+      "line": 167,
+      "description": "split_actions; evidence_for line 173/default line 174; compile line 192; expected result line 245"
+    },
+    {
+      "id": "E07",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/models.py",
+      "line": 50,
+      "description": "Actual AcceptanceObligation dataclass; evidenceRequirements list line 59"
+    },
+    {
+      "id": "E08",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/schemas/black-box-acceptance-plan-v1.schema.yaml",
+      "line": 21,
+      "description": "Documented controlled evidence values, not a second runtime classifier"
+    },
+    {
+      "id": "E09",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/quality.py",
+      "line": 28,
+      "description": "Structural quality gate; evidence checks line 49; no observation-semantic validation"
+    },
+    {
+      "id": "E10",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/traceability.py",
+      "line": 4,
+      "description": "Derived coverage copies, not stage-selection authority"
+    },
+    {
+      "id": "E11",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/freeze.py",
+      "line": 22,
+      "description": "Canonical plan/matrix hash freeze"
+    },
+    {
+      "id": "E12",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/backend_acceptance/backend_acceptance.py",
+      "line": 70,
+      "description": "Stage-3 selector, strength 81, manifest 116, executor 142, validator 227, aggregate 279, runner 324"
+    },
+    {
+      "id": "E13",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/browser_acceptance/browser_acceptance.py",
+      "line": 126,
+      "description": "Stage-4 selector, manifest 136, executor 223, fault check 258, validator 318, aggregate 386, runner 435"
+    },
+    {
+      "id": "E14",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/visual_qa/visual_qa.py",
+      "line": 118,
+      "description": "Page geometry evaluator, independent responsiveRequired at 170, aggregation 177, runner 206"
+    },
+    {
+      "id": "E15",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/acceptance_revalidation.py",
+      "line": 37,
+      "description": "Shared initial/repair implementation; protection 48-89; stages 156-192; AND aggregation 221"
+    },
+    {
+      "id": "E16",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/repair/bounded_repair.py",
+      "line": 358,
+      "description": "Default real revalidator reused by Stage 6"
+    },
+    {
+      "id": "E17",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/acceptance_findings.py",
+      "line": 6,
+      "description": "Canonical findings preserve obligation/source IDs for Stage 3/4; visual items only if collector supplies IDs"
+    },
+    {
+      "id": "E18",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/portable_delivery.py",
+      "line": 131,
+      "description": "Stage-status all-PASS gate; no independent obligation routing"
+    },
+    {
+      "id": "E19",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/adapter-generation/prompt.md",
+      "description": "Frozen 20 backend/19 browser accounting and impossible-proof BLOCKED instruction"
+    },
+    {
+      "id": "E20",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/api.cjs",
+      "line": 14,
+      "description": "ACC-002 backend checks and explicit refusal; ACC-018 line 30; ACC-020 line 32"
+    },
+    {
+      "id": "E21",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/browser.cjs",
+      "line": 25,
+      "description": "Logout and refresh; ACC-018 line 41; ACC-020 presentation 44-54; launcher 56"
+    },
+    {
+      "id": "E22",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/browser-support.cjs",
+      "line": 3,
+      "description": "Three viewports; actual network/console collection; DOM geometry and screenshots lines 11-17"
+    },
+    {
+      "id": "E23",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/visual.cjs",
+      "line": 13,
+      "description": "Actual browser viewport/role/route collection and validation feedback; no frozen obligation-ID coverage"
+    },
+    {
+      "id": "E24",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/visual-rules.json",
+      "line": 2,
+      "description": "Independently provided responsiveRequired true"
+    },
+    {
+      "id": "E25",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/adapter-generation-result.json",
+      "description": "Generated explicit blockers; acceptanceExecuted false; manifest validation; inspected contract hashes"
+    },
+    {
+      "id": "E26",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/obligation-map.json",
+      "description": "Generated coverage document and explicit limitations; not production routing authority"
+    },
+    {
+      "id": "E27",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/context.json",
+      "description": "Frozen paths, runtime coordinates, diversityRequired false; does not fix visual applicability to plan"
+    },
+    {
+      "id": "E28",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/first-blocker.json",
+      "description": "Historical static contract-inspection blocker, not executed Stage-3 result"
+    },
+    {
+      "id": "E29",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/tests/test_acceptance_plan_stage1.py",
+      "line": 70,
+      "description": "Existing browser/visual test checks presence, not absence of spurious backend evidence"
+    },
+    {
+      "id": "E30",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/backend_acceptance/tests/test_backend_acceptance.py",
+      "line": 101,
+      "description": "UI fixture BROWSER,VISUAL avoids cross-strength selector collision"
+    },
+    {
+      "id": "E31",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/browser_acceptance/tests/test_browser_acceptance.py",
+      "line": 68,
+      "description": "Browser fixtures use PERSISTENCE/AUTHORIZATION/NEGATIVE_BEHAVIOR"
+    },
+    {
+      "id": "E32",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/repair/tests/revalidation_fixture.py",
+      "line": 48,
+      "description": "Hand-authored API/UI obligations do not exercise compiler modality assignment"
+    },
+    {
+      "id": "E33",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/ui_brief.py",
+      "line": 46,
+      "description": "Derived visual/auth/browser locals and design text; no stage routing flags"
+    },
+    {
+      "id": "E34",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/BLACK_BOX_AGENTIC_V1_ACCEPTANCE_MODEL.md",
+      "line": 3,
+      "description": "Intended atomic-obligation/frozen-plan trust boundary; conceptual booleans not actual model"
+    },
+    {
+      "id": "E35",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/stage1/accounting.json",
+      "description": "20 source/20 obligations, 20 backend, 19 browser, 1 visual, no ambiguity"
+    },
+    {
+      "id": "E36",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/api.json",
+      "description": "Declared backend coveredObligationIds exactly match selector"
+    },
+    {
+      "id": "E37",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/browser.json",
+      "description": "Declared browser coveredObligationIds exactly match selector"
+    },
+    {
+      "id": "E38",
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/visual.json",
+      "description": "Command manifest, no coveredObligationIds"
+    },
+    {
+      "id": "E39",
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/immutability-and-cleanup-result.json",
+      "description": "Historical A2 preservation audit"
+    }
+  ],
+  "readOnlyProbeResults": {
+    "mode": "READ_ONLY_IN_MEMORY_NO_RUNNER_EXECUTION",
+    "a2RecompilePlanIdentical": true,
+    "a2RecompileMatrixIdentical": true,
+    "freezePlanHashMatches": true,
+    "freezeMatrixHashMatches": true,
+    "derivedMatrixMatches": true,
+    "backendSelected": [
+      "ACC-001",
+      "ACC-002",
+      "ACC-003",
+      "ACC-004",
+      "ACC-005",
+      "ACC-006",
+      "ACC-007",
+      "ACC-008",
+      "ACC-009",
+      "ACC-010",
+      "ACC-011",
+      "ACC-012",
+      "ACC-013",
+      "ACC-014",
+      "ACC-015",
+      "ACC-016",
+      "ACC-017",
+      "ACC-018",
+      "ACC-019",
+      "ACC-020"
+    ],
+    "browserSelected": [
+      "ACC-001",
+      "ACC-002",
+      "ACC-003",
+      "ACC-004",
+      "ACC-005",
+      "ACC-006",
+      "ACC-007",
+      "ACC-008",
+      "ACC-009",
+      "ACC-010",
+      "ACC-011",
+      "ACC-012",
+      "ACC-013",
+      "ACC-014",
+      "ACC-015",
+      "ACC-016",
+      "ACC-017",
+      "ACC-018",
+      "ACC-020"
+    ],
+    "currentQuality": {
+      "status": "PASS",
+      "findings": []
+    },
+    "manifestsAgree": {
+      "backend": true,
+      "browser": true
+    },
+    "syntheticCompilerProbes": [
+      {
+        "text": "System must reject unauthorized HTTP approval requests with 403.",
+        "obligations": [
+          {
+            "action": "System must reject unauthorized HTTP approval requests with 403.",
+            "evidenceRequirements": [
+              "BACKEND_API",
+              "PERSISTENCE",
+              "AUTHORIZATION",
+              "NEGATIVE_BEHAVIOR"
+            ]
+          }
+        ],
+        "quality": {
+          "status": "PASS",
+          "findings": []
+        }
+      },
+      {
+        "text": "System must persist the approved state across restart.",
+        "obligations": [
+          {
+            "action": "System must persist the approved state across restart.",
+            "evidenceRequirements": [
+              "BACKEND_API",
+              "PERSISTENCE"
+            ]
+          }
+        ],
+        "quality": {
+          "status": "PASS",
+          "findings": []
+        }
+      },
+      {
+        "text": "Member must see only their permitted browser navigation controls.",
+        "obligations": [
+          {
+            "action": "Member must see only their permitted browser navigation controls.",
+            "evidenceRequirements": [
+              "BACKEND_API",
+              "BROWSER",
+              "AUTHORIZATION"
+            ]
+          }
+        ],
+        "quality": {
+          "status": "PASS",
+          "findings": []
+        }
+      },
+      {
+        "text": "Member must view forms at 400 pixels without clipped labels.",
+        "obligations": [
+          {
+            "action": "Member must view forms at 400 pixels without clipped labels.",
+            "evidenceRequirements": [
+              "BACKEND_API",
+              "BROWSER"
+            ]
+          }
+        ],
+        "quality": {
+          "status": "PASS",
+          "findings": []
+        }
+      },
+      {
+        "text": "Staff-only approval must be rejected for members, and members must not see the approval control.",
+        "obligations": [
+          {
+            "action": "Staff-only approval must be rejected for members, and members must not see the approval control.",
+            "evidenceRequirements": [
+              "BACKEND_API",
+              "BROWSER",
+              "PERSISTENCE",
+              "AUTHORIZATION",
+              "NEGATIVE_BEHAVIOR"
+            ]
+          }
+        ],
+        "quality": {
+          "status": "PASS",
+          "findings": []
+        }
+      },
+      {
+        "text": "System must frobnicate the quux.",
+        "obligations": [
+          {
+            "action": "System must frobnicate the quux.",
+            "evidenceRequirements": [
+              "BACKEND_API"
+            ]
+          }
+        ],
+        "quality": {
+          "status": "PASS",
+          "findings": []
+        }
+      },
+      {
+        "text": "Pages remain usable at mobile width without clipped controls.",
+        "obligations": [],
+        "quality": {
+          "status": "NEEDS_REQUIREMENT_CLARIFICATION",
+          "findings": [
+            {
+              "code": "UNACCOUNTED_REQUIRED_REQUIREMENT",
+              "requirementId": "REQ-SYN"
+            },
+            {
+              "code": "BLOCKING_AMBIGUITY",
+              "ambiguityId": "AMB-001",
+              "sourceRequirementId": "REQ-SYN"
+            }
+          ]
+        }
+      },
+      {
+        "text": "Member must view a responsive layout with explicit loading states.",
+        "obligations": [
+          {
+            "action": "Member must view a responsive layout with explicit loading states.",
+            "evidenceRequirements": [
+              "BACKEND_API",
+              "BROWSER",
+              "PERSISTENCE",
+              "VISUAL"
+            ]
+          }
+        ],
+        "quality": {
+          "status": "PASS",
+          "findings": []
+        }
+      }
+    ],
+    "splitProbe": {
+      "Staff must reject unauthorized approval, and members must not see its control.": [
+        "Staff must reject unauthorized approval, and members must not see its control."
+      ],
+      "Staff must reject unauthorized approval; members must not see its control.": [
+        "Staff must reject unauthorized approval",
+        "members must not see its control."
+      ],
+      "Staff must reject unauthorized approval. Members must not see its control.": [
+        "Staff must reject unauthorized approval. Members must not see its control."
+      ]
+    },
+    "selectorProbes": [
+      {
+        "evidenceRequirements": [
+          "BROWSER"
+        ],
+        "sideEffects": [],
+        "stage3": false,
+        "stage4": true
+      },
+      {
+        "evidenceRequirements": [
+          "BROWSER",
+          "PERSISTENCE"
+        ],
+        "sideEffects": [],
+        "stage3": true,
+        "stage4": true
+      },
+      {
+        "evidenceRequirements": [
+          "BROWSER",
+          "AUTHORIZATION"
+        ],
+        "sideEffects": [],
+        "stage3": true,
+        "stage4": true
+      },
+      {
+        "evidenceRequirements": [
+          "BROWSER",
+          "NEGATIVE_BEHAVIOR"
+        ],
+        "sideEffects": [],
+        "stage3": true,
+        "stage4": true
+      },
+      {
+        "evidenceRequirements": [
+          "BROWSER",
+          "VISUAL"
+        ],
+        "sideEffects": [],
+        "stage3": false,
+        "stage4": true
+      },
+      {
+        "evidenceRequirements": [
+          "VISUAL"
+        ],
+        "sideEffects": [],
+        "stage3": false,
+        "stage4": false
+      },
+      {
+        "evidenceRequirements": [
+          "BROWSER"
+        ],
+        "sideEffects": [
+          "some effect"
+        ],
+        "stage3": true,
+        "stage4": true
+      }
+    ],
+    "semanticValidationProbes": [
+      {
+        "action": "Required controls have no clipping at a 400 pixel viewport.",
+        "evidenceRequirements": [
+          "BACKEND_API"
+        ],
+        "quality": {
+          "status": "PASS",
+          "findings": []
+        }
+      },
+      {
+        "action": "Unauthorized HTTP approval receives 403 and changes no record.",
+        "evidenceRequirements": [
+          "VISUAL"
+        ],
+        "quality": {
+          "status": "PASS",
+          "findings": []
+        }
+      }
+    ],
+    "independentVisualRuleProbe": {
+      "False": "PASS",
+      "True": "FAIL"
+    },
+    "readOnlyEvidenceHashes": {
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/requirements/ceramics-studio-firing-queue-requirements.md": "ffe0f3914d420f00c86150c57620f53d48d4373efe675fc0565e2d08d5ff30e0",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/stage1/black-box-acceptance-plan-v1.json": "c5da8b2b00ba61b063d99590edfe52a16a0fc282dff6f58fdde09b116cb510fb",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/stage1/requirement-coverage-matrix.json": "c9671b809e34fd15199319b939c9e2faef37208bda6b4a38a77b27ec30ff2d36",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/stage1/acceptance-plan-freeze-manifest.json": "e03642a596069439bf3cef0514c4f6a114d465e4a9289d743faf58c330c7fd5f",
+      "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/api.cjs": "a6e37fcfa45ad0162d76ee2bf27c1c93e9b369233f2463753d7a5149c2287535",
+      "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/browser.cjs": "abb40fd8792ab7e8627e2b08732aa3489328af5caf2fefd4a266740c47dbb926",
+      "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z/acceptance-adapters/visual.cjs": "e07ebb9868de0f9e1c4fdc8e670fafea5c089773ddbcd54e883dcadbc4bb9550"
+    }
+  },
+  "requiredFinalLines": {
+    "Conflicting Obligation ID(s)": "ACC-020 (primary); ACC-002, ACC-018 (related)",
+    "Source Requirement ID(s)": "REQ-020 (primary); REQ-002, REQ-018 (related)",
+    "Frozen Evidence Requirement(s)": "ACC-020=[BACKEND_API,BROWSER,PERSISTENCE,VISUAL]; ACC-002=[BACKEND_API,BROWSER]; ACC-018=[BACKEND_API,BROWSER,PERSISTENCE,AUTHORIZATION]",
+    "Stage 3 Selected Obligation": "YES",
+    "Backend Evidence Can Truthfully Prove Obligation": "NO",
+    "Browser Evidence Can Truthfully Prove Obligation": "YES",
+    "Visual Evidence Can Truthfully Prove Obligation": "NO",
+    "Evidence Routing Authority": "PARTIAL: frozen plan evidenceRequirements/criticality/sideEffects for Stage 3/4; independent adapter scope and visualRules for Stage 5",
+    "Stage 1 Routing Frozen": "YES",
+    "Stage 3 Reclassifies Frozen Obligation Text": "NO",
+    "Stage 4 Reclassifies Frozen Obligation Text": "NO",
+    "Stage 5 Reclassifies Frozen Obligation Text": "NO",
+    "Duplicate Independently Mutable Routing State": "YES",
+    "Backend Fallback Present": "YES",
+    "Unknown/Unclassified Obligation Defaults To Backend": "YES",
+    "Frozen Evidence Contract Is Single Source Of Truth": "NO",
+    "Stage Selection Flags Are Derived From Frozen Evidence": "PARTIAL",
+    "Conflicting Obligation Is Atomic": "NO",
+    "Composite Requirement Was Split Correctly": "NO",
+    "Atomic Requirement Splitting Supported": "PARTIAL",
+    "Multi-Modal Evidence Supported": "PARTIAL",
+    "Recommended Representation For Composite Cross-Layer Behavior": "ATOMIC_SPLIT",
+    "A2 API Adapter Defect": "NO",
+    "API Adapter Correctly Refused Impossible Backend Proof": "YES",
+    "Browser Adapter Can Cover Conflicting Behavior": "PARTIAL",
+    "Visual QA Can Cover Conflicting Behavior": "PARTIAL",
+    "Acceptance Adapters Should Reclassify Frozen Requirements": "NO",
+    "First Contract Divergence": "compiler.py:174 unconditionally inserts BACKEND_API before freeze; incomplete splitting at 167/207 precedes this",
+    "Primary Root Cause": "BACKEND_EVIDENCE_DEFAULT_FALLBACK_TOO_BROAD",
+    "Secondary Root Cause(s)": "STAGE1_EVIDENCE_MODALITY_MISCLASSIFICATION; COMPOSITE_REQUIREMENT_NOT_ATOMICALLY_SPLIT; STAGE3_SELECTION_IGNORES_FROZEN_EVIDENCE_SEMANTICS; missing semantic guard; unbound Stage-5 coverage",
+    "Generic Framework Defect": "YES",
+    "Customer/Domain-Specific Defect": "NO",
+    "Provider/Model Defect": "NO",
+    "Backend/API Evidence Limited To Backend-Observable Behavior": "NO",
+    "Browser Evidence Limited To Browser-Observable Behavior": "YES",
+    "Visual Evidence Limited To Visual/Layout-Observable Behavior": "YES",
+    "Evidence Modality Semantic Validation Exists": "NO",
+    "Initial Validation Routing And Stage 6 Revalidation Routing Share Same Contract": "YES",
+    "Routing Can Drift After Acceptance Freeze": "YES",
+    "Duplicate Routing State Can Produce Contradictions": "YES",
+    "Ceramics-Specific Rules Proposed": "0",
+    "Responsive Keyword Special Case Proposed": "NO",
+    "Mobile Keyword Special Case Proposed": "NO",
+    "API Adapter Exception Proposed": "NO",
+    "Stage 3 Special-Case Exclusion Proposed": "NO",
+    "New Business DSL Proposed": "NO",
+    "New Stage-Specific Finding Model Proposed": "NO",
+    "Framework Functional Changes During Diagnosis": "0",
+    "Customer Source Changes During Diagnosis": "0",
+    "Frozen Acceptance Changes During Diagnosis": "0",
+    "Acceptance Adapter Changes During Diagnosis": "0",
+    "Codex Agent Invocations During Diagnosis": "0",
+    "Benchmark Attempts During Diagnosis": "0",
+    "A2 Historical Evidence Mutated": "NO",
+    "Evidence Routing Diagnosis Confidence": "HIGH"
+  },
+  "safety": {
+    "frameworkFunctionalChanges": 0,
+    "customerSourceChanges": 0,
+    "frozenAcceptanceChanges": 0,
+    "acceptanceAdapterChanges": 0,
+    "codexAgentInvocations": 0,
+    "benchmarkAttempts": 0,
+    "a2HistoricalEvidenceMutated": false,
+    "onlyRequestedOutputsCreated": true
+  },
+  "immutability": {
+    "baseline": {
+      "capturedAt": "2026-09-05T04:06:05.990742+00:00",
+      "repository": {
+        "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "fileCount": 671,
+        "treeHash": "f00b788aff728331f7a4f119dfd2176a3fe723d9097c1dfc97252426a7348333"
+      },
+      "a2Run": {
+        "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z",
+        "fileCount": 37,
+        "treeHash": "f6729ad777454034fccb1bae805b17c788fa2659d1872c39503f6e27f3cda43b"
+      },
+      "a2CustomerAndAdapters": {
+        "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z",
+        "fileCount": 25004,
+        "treeHash": "7b9ef3cc4831dd9a107f890d50cd41fa8b744a6f035d4dc41445e8f8b9def428"
+      },
+      "outputFilesAlreadyExist": {
+        "stage1-stage3-evidence-routing-contract-diagnosis.json": false,
+        "BLACK_BOX_AGENTIC_V1_STAGE1_STAGE3_EVIDENCE_ROUTING_CONTRACT_DIAGNOSIS_REPORT.md": false
+      }
+    },
+    "final": {
+      "capturedAt": "2026-09-05T04:15:09.918794+00:00",
+      "repository": {
+        "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "fileCount": 671,
+        "treeHash": "f00b788aff728331f7a4f119dfd2176a3fe723d9097c1dfc97252426a7348333"
+      },
+      "a2Run": {
+        "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z",
+        "fileCount": 37,
+        "treeHash": "f6729ad777454034fccb1bae805b17c788fa2659d1872c39503f6e27f3cda43b"
+      },
+      "a2CustomerAndAdapters": {
+        "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a2-20260905T031546Z",
+        "fileCount": 25004,
+        "treeHash": "7b9ef3cc4831dd9a107f890d50cd41fa8b744a6f035d4dc41445e8f8b9def428"
+      },
+      "outputFilesAlreadyExist": {
+        "BLACK_BOX_AGENTIC_V1_STAGE1_STAGE3_EVIDENCE_ROUTING_CONTRACT_DIAGNOSIS_REPORT.md": true,
+        "stage1-stage3-evidence-routing-contract-diagnosis.json": true
+      }
+    },
+    "verified": true,
+    "scope": "Regular non-symlink files; excluded .git,node_modules,target,dist,build,__pycache__,.venv,.DS_Store. Repository snapshot additionally excludes runs and the two requested output artifacts; A2 run is hashed separately. Source inputs, frozen plans, adapter code and historical A2 outputs are included. Not a claim to hash ignored build/dependency artifacts.",
+    "gitDiffCheck": "PASS"
+  }
+}

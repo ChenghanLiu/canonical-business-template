@@ -1,0 +1,300 @@
+{
+  "finalStatus": "PASS",
+  "benchmarksExecuted": 5,
+  "benchmarkIds": [
+    "java-spring-boot-stable-track-benchmark-a4-20260905T053400Z",
+    "java-spring-boot-stable-track-benchmark-a5-20260905T060000Z",
+    "java-spring-boot-stable-track-benchmark-a6-20260905T063200Z",
+    "java-spring-boot-stable-track-benchmark-a7-20260905T065600Z",
+    "java-spring-boot-stable-track-benchmark-a8-20260905T072800Z"
+  ],
+  "frameworkFixCount": 2,
+  "blockerHistory": [
+    {
+      "benchmarkId": "java-spring-boot-stable-track-benchmark-a3-20260905T044406Z",
+      "diagnosisSummary": "The shared Maven verifier stopped at test; clean validation removed target and never produced the package required by the documented runtime-test lifecycle.",
+      "domain": "Community Theatre Volunteer Shift Desk",
+      "filesChanged": [
+        "requirement-workflow/blackbox/generation/provider/boundary.py",
+        "requirement-workflow/blackbox/generation/tests/test_backend_build_verifier.py",
+        "requirement-workflow/blackbox/generation/tests/test_maven_runtime_ready.py",
+        "requirement-workflow/blackbox/generation/tests/fixtures/maven-runtime-ready"
+      ],
+      "firstBlocker": "REAL_REVALIDATION_MAVEN_PACKAGE_PREREQUISITE_MISSING",
+      "frameworkFix": "Use mvn clean package in the existing shared backend build boundary; all existing consumers inherit current-source packaging.",
+      "genericFrameworkDefect": true,
+      "historicalEvidenceOnly": true,
+      "nextBenchmarkId": "java-spring-boot-stable-track-benchmark-a4-20260905T053400Z",
+      "outcome": "BLOCKED_FRAMEWORK",
+      "owner": "FRAMEWORK",
+      "regressionCount": 330
+    },
+    {
+      "benchmarkId": "java-spring-boot-stable-track-benchmark-a4-20260905T053400Z",
+      "diagnosisSummary": "Adapter generation hit the account usage limit after Stage 2 passed. Current account usage after user resume reports general capacity available. Partial adapters preserved without retry.",
+      "domain": "Workshop Tool Loan Desk",
+      "filesChanged": [],
+      "firstBlocker": "CODEX_ADAPTER_GENERATION_USAGE_LIMIT",
+      "frameworkFix": null,
+      "genericFrameworkDefect": false,
+      "nextBenchmarkId": "java-spring-boot-stable-track-benchmark-a5-20260905T060000Z",
+      "outcome": "BLOCKED_ENVIRONMENT",
+      "owner": "ENVIRONMENT",
+      "regressionCount": 330
+    },
+    {
+      "benchmarkId": "java-spring-boot-stable-track-benchmark-a5-20260905T060000Z",
+      "diagnosisSummary": "Frozen adapter reloads before async collection and treats a successful logout 204 followed by navigation cancellation as customer failure. Unchanged customer succeeds with response-linked observation. No frozen-adapter regeneration path exists; preserve A5 and start fresh.",
+      "domain": "Neighborhood Parcel Collection Desk",
+      "filesChanged": [],
+      "firstBlocker": "BROWSER_ADAPTER_PREMATURE_RELOAD_AND_204_ABORT_MISCLASSIFICATION",
+      "frameworkFix": null,
+      "genericFrameworkDefect": false,
+      "nextBenchmarkId": "java-spring-boot-stable-track-benchmark-a6-20260905T063200Z",
+      "outcome": "BLOCKED_ACCEPTANCE_ADAPTER",
+      "owner": "ACCEPTANCE_ADAPTER",
+      "regressionCount": 330
+    },
+    {
+      "benchmarkId": "java-spring-boot-stable-track-benchmark-a6-20260905T063200Z",
+      "diagnosisSummary": "Generated adapter misclassifies successful HTTP 204 with observed functional completion because callback timestamp ordering differs from its assumption. No actual customer assertion failed. Frozen adapter remains unchanged; no framework correction justified.",
+      "domain": "Community Equipment Fault Desk",
+      "filesChanged": [],
+      "firstBlocker": "BROWSER_ADAPTER_NO_BODY_RESPONSE_CALLBACK_ORDERING",
+      "frameworkFix": null,
+      "genericFrameworkDefect": false,
+      "nextBenchmarkId": "java-spring-boot-stable-track-benchmark-a7-20260905T065600Z",
+      "outcome": "BLOCKED_ACCEPTANCE_ADAPTER",
+      "owner": "BROWSER_ADAPTER",
+      "regressionCount": 330
+    },
+    {
+      "benchmarkId": "java-spring-boot-stable-track-benchmark-a7-20260905T065600Z",
+      "diagnosisSummary": "Credential regex mistakes a Java request-read expression and the line after an empty properties password for hardcoded secrets. Accepted source is valid; scanner correction must occur only after this closure.",
+      "domain": "Community Workshop Practice Journal",
+      "filesChanged": [
+        "requirement-workflow/blackbox/delivery/portable_delivery.py",
+        "requirement-workflow/blackbox/delivery/tests/test_credential_hygiene.py",
+        "requirement-workflow/blackbox/delivery/tests/test_portable_delivery.py"
+      ],
+      "firstBlocker": "DELIVERY_CREDENTIAL_SCAN_EXPRESSION_AND_MULTILINE_FALSE_POSITIVE",
+      "frameworkFix": "Keep credential assignment extraction on one line; scan source literals rather than expressions and distinguish reference-only configuration from stored secrets.",
+      "genericFrameworkDefect": true,
+      "nextBenchmarkId": "java-spring-boot-stable-track-benchmark-a8-20260905T072800Z",
+      "outcome": "BLOCKED_FRAMEWORK",
+      "owner": "FRAMEWORK",
+      "regressionCount": 340
+    }
+  ],
+  "consolidationCount": 0,
+  "finalRegressionPassedCount": 340,
+  "finalRegressionSkippedCount": 1,
+  "finalBenchmarkId": "java-spring-boot-stable-track-benchmark-a8-20260905T072800Z",
+  "finalDomain": "Community Library Acquisition Desk",
+  "finalGeneratedStack": {
+    "backend": "Java 21 / Spring Boot 3.3.9 / Maven",
+    "frontend": "Vite 6.4.1 / vanilla JavaScript",
+    "database": "PostgreSQL 16",
+    "runtime": "Docker Compose"
+  },
+  "finalFirstPassAcceptance": {
+    "status": "PASS",
+    "passed": 28,
+    "required": 28,
+    "percent": 100,
+    "unaccounted": 0
+  },
+  "finalRepairRounds": 0,
+  "finalAutomaticallyResolvedFindings": 0,
+  "finalAcceptance": {
+    "status": "PASS",
+    "passed": 28,
+    "required": 28,
+    "percent": 100,
+    "unaccounted": 0
+  },
+  "finalDelivery": "PASS",
+  "finalFreshRestore": "PASS",
+  "finalFrameworkChanges": 0,
+  "finalDomainSpecificChanges": 0,
+  "finalManualCustomerEdits": 0,
+  "finalManualAcceptanceEdits": 0,
+  "finalAcceptanceMutations": 0,
+  "finalRequirementsToAcceptanceSeconds": 1111.412,
+  "finalRequirementsToDeliverySeconds": 1144.065,
+  "finalTimingDefinition": "From Stage-1 execution startedAt to acceptedAt and delivery completedAt, respectively. Includes orchestration gaps; excludes earlier lineages, framework stabilization and final report writing.",
+  "finalTimeline": {
+    "requirementsEnteredStage1": "2026-09-05T07:29:47.432652+00:00",
+    "acceptedAt": "2026-09-05T07:48:18.845004+00:00",
+    "deliveryCompletedAt": "2026-09-05T07:48:51.498093+00:00",
+    "benchmarkClosedAt": "2026-09-05T07:49:18.994658+00:00"
+  },
+  "finalTimings": {
+    "stage2": {
+      "backendBuildSeconds": 6.935,
+      "codexGenerationSeconds": 508.881,
+      "frontendBuildSeconds": 2.578,
+      "resultEmissionCaptureSeconds": 0,
+      "runtimeStartupSeconds": 40.416,
+      "totalStage2Seconds": 565.42
+    },
+    "adapterGenerationSeconds": 439.555,
+    "initialValidationSeconds": 64.581,
+    "validation": {
+      "buildSeconds": 15.379,
+      "runtimeStartupSeconds": 14.37,
+      "stage3Seconds": 3.996,
+      "stage4Seconds": 14.372,
+      "stage5Seconds": 11.017,
+      "stateResetSeconds": 2.638
+    },
+    "repairCodexSeconds": 0,
+    "repairRevalidationSeconds": 0,
+    "deliveryVerificationSeconds": 23.845
+  },
+  "finalCustomerTests": {
+    "status": "PASS",
+    "uniqueBackendJUnitTests": 6,
+    "uniqueFrontendNodeTests": 2,
+    "uniqueTotal": 8,
+    "nativeCommandGroups": 2,
+    "note": "Repeated Maven lifecycle executions are not additional unique tests. Customer tests support but do not replace independent acceptance."
+  },
+  "finalVisualQa": {
+    "status": "PASS",
+    "screenshots": 48,
+    "viewports": [
+      {
+        "height": 900,
+        "name": "desktop",
+        "width": 1440
+      },
+      {
+        "height": 768,
+        "name": "medium",
+        "width": 1024
+      },
+      {
+        "height": 844,
+        "name": "mobile",
+        "width": 390
+      },
+      {
+        "height": 900,
+        "name": "required-1280",
+        "width": 1280
+      }
+    ],
+    "criticalFindings": 0,
+    "importantFindings": 0,
+    "cosmeticFindings": 0
+  },
+  "finalBackendAcceptance": {
+    "status": "PASS",
+    "passed": 18,
+    "required": 18
+  },
+  "finalBrowserAcceptance": {
+    "status": "PASS",
+    "passed": 10,
+    "required": 10,
+    "criticalConsoleErrors": 0,
+    "criticalNetworkErrors": 0
+  },
+  "finalGeneration": {
+    "model": "gpt-6-astra",
+    "initialWholeAppGenerations": 1,
+    "adapterGenerations": 1,
+    "compiledMasterPromptUsed": true,
+    "canonicalResultStatus": "VALID",
+    "generationResultSchemaIdentityValidation": "PASS",
+    "initialGeneratorRuntimeSelfReview": "UNVERIFIED_SANDBOX_PERMISSION_LIMIT",
+    "independentEngineeringVerification": "PASS"
+  },
+  "finalSourceIdentity": {
+    "generationSourceHash": "630b4ee4baf47d5bf0f2b53bc14dbf96c77df825fe1902470350464ffcc20427",
+    "acceptedSourceHash": "630b4ee4baf47d5bf0f2b53bc14dbf96c77df825fe1902470350464ffcc20427",
+    "acceptedFunctionalSourceHash": "665da4ae40354a430fe4d2b4667a32b5b672fe2651dbd18530c3b90261f6f13a",
+    "packagedSourceHash": "665da4ae40354a430fe4d2b4667a32b5b672fe2651dbd18530c3b90261f6f13a",
+    "restoredSourceHash": "665da4ae40354a430fe4d2b4667a32b5b672fe2651dbd18530c3b90261f6f13a",
+    "archiveHash": "b7c5448d5e0e7de551771bceb468dd76cebd48b8d70e6d399c509b4507a883f2",
+    "manifestValidation": "PASS"
+  },
+  "finalDeliveryArtifacts": {
+    "archive": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-deliveries/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z.zip",
+    "manifest": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-deliveries/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/delivery-manifest.json",
+    "restoredWorkspace": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-deliveries/fresh-restores/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z"
+  },
+  "finalRestoreVerification": {
+    "backend": {
+      "status": "PASS",
+      "durationSeconds": 6.607,
+      "detectedBuildSystem": "MAVEN"
+    },
+    "frontend": {
+      "status": "PASS",
+      "durationSeconds": 2.234
+    },
+    "runtime": {
+      "identity": "bb_acceptance_384f65c901194938ad44",
+      "status": "PASS",
+      "backendProbe": {
+        "httpStatus": 200,
+        "status": "PASS",
+        "url": "http://127.0.0.1:55039/api/health"
+      },
+      "frontendProbe": {
+        "httpStatus": 200,
+        "status": "PASS",
+        "url": "http://127.0.0.1:55040/api/health"
+      }
+    },
+    "cleanup": "PASS",
+    "scope": "Fresh archive extraction, independent Maven clean package, frontend build, owned Docker startup, real backend and frontend-service HTTP /api/health probes, identity checks and cleanup. Full business acceptance was performed before packaging, not replayed on restore."
+  },
+  "finalOwnedCleanup": {
+    "bb_acceptance_384f65c901194938ad44": {
+      "containers": "ABSENT",
+      "networks": "ABSENT",
+      "volumes": "ABSENT"
+    },
+    "bb_acceptance_ecbe0279590f4744b31c": {
+      "containers": "ABSENT",
+      "networks": "ABSENT",
+      "volumes": "ABSENT"
+    },
+    "bb_stage2_85933_javaspringbootstabletrac": {
+      "containers": "ABSENT",
+      "networks": "ABSENT",
+      "volumes": "ABSENT"
+    }
+  },
+  "historicalTreesVerified": 25,
+  "humanInterventionBetweenBenchmarkIterations": 1,
+  "humanInterventionDuringFinalBenchmark": 0,
+  "externalCapacityInterruption": true,
+  "autonomyQualification": "One user resume followed the real A4 account usage-limit interruption. How account capacity recovered is unknown; no credit redemption or purchase was performed by this agent. The resumed convergence and final A8 benchmark proceeded without customer/oracle edits or further user decisions.",
+  "sparkInvocations": 0,
+  "automaticSparkFallback": false,
+  "successfulOutOfRootProjectSourceWrites": 0,
+  "customerGenerationMasterPromptWeakened": false,
+  "acceptanceCriteriaWeakened": false,
+  "repairBudgetIncreased": false,
+  "domainSpecificProductionRulesAdded": 0,
+  "businessRuntimeDslAdded": false,
+  "customerSourceSemanticScannerAdded": false,
+  "syntheticAcceptancePassAdded": false,
+  "newLiveJavaRepairProof": false,
+  "priorSeparateStage6LiveProof": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage6-real-revalidation-smoke-20260904T224228Z/stage6-live-real-repair-revalidation-smoke-result.json",
+  "crossDomainGeneralizationProven": false,
+  "benchmarkBExecuted": false,
+  "benchmarksRunAfterFirstFullPass": 0,
+  "evidence": {
+    "benchmarkRun": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z",
+    "closure": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/immutability-and-cleanup-result.json",
+    "regressions": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-stable-autonomous-convergence-20260905T052800Z/fix-2/full-regression-result.json",
+    "builds": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-stable-autonomous-convergence-20260905T052800Z/fix-2/framework-build-health.json",
+    "convergenceLog": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/java-spring-boot-stable-track-convergence-log.json"
+  },
+  "recommendedNextAction": "NONE_WITHIN_THIS_TASK_STOP_AFTER_FIRST_CLEAN_PASS"
+}

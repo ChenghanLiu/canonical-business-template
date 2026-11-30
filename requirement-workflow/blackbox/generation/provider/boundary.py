@@ -4,6 +4,8 @@
 import hashlib
 import json
 import os
+import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -16,15 +18,18 @@ BLACKBOX_DIR = Path(__file__).resolve().parents[2]
 if str(BLACKBOX_DIR) not in sys.path:
     sys.path.insert(0, str(BLACKBOX_DIR))
 
-from freeze import file_hash
+from freeze import canonical_json, file_hash
+from generation.demo_assets import check_assets
+from generation.contract import structural_preflight, validate_prompt_contract, CONTRACT
+from input_attribution import attribute_process_failure
 from findings import FINDING_CONTRACT_VERSION, FindingContractError, combine_evidence_refs, make_finding, validate_findings
+from workspace_config import CUSTOMER_ROOT, FORBIDDEN_DESKTOP_REPO, customer_root_safe
 
 
-CUSTOMER_ROOT = Path("/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers")
-FORBIDDEN_DESKTOP_REPO = Path("/Users/liuchenghan/Desktop/canonical-business-template")
 PROVIDER = "CODEX_CLI"
 AUTH_MODE = "CODEX_MANAGED_CHATGPT_AUTH"
 CODEX_CUSTOMER_SANDBOX = "workspace-write"
+DEFAULT_CODEX_MODEL = "gpt-5.6-terra"
 SELF_GRADING_FIELDS = {
     "requirementsPassed",
     "acceptancePassed",
@@ -39,6 +44,10 @@ class BoundaryError(RuntimeError):
 
 
 class ResultCaptureError(BoundaryError):
+    pass
+
+
+class StructuredOutputMaterializationError(BoundaryError):
     pass
 
 
@@ -85,11 +94,33 @@ def assert_no_workspace_symlink_escape(workspace, customer_root=CUSTOMER_ROOT):
     return workspace_real
 
 
+def configured_codex_model():
+    model = os.environ.get("CODEX_MODEL", DEFAULT_CODEX_MODEL)
+    if not isinstance(model, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}", model):
+        raise BoundaryError("Invalid CODEX_MODEL: expected one nonempty model identifier.")
+    if "spark" in model.lower():
+        raise BoundaryError("CODEX_MODEL must select a general model; Spark is not supported by this workflow.")
+    catalog = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "models_cache.json"
+    if catalog.exists():
+        try:
+            payload = json.loads(catalog.read_text(encoding="utf-8"))
+            models = payload["models"]
+            if not isinstance(models, list) or not models or any(not isinstance(item, dict) or not isinstance(item.get("slug"), str) for item in models):
+                raise ValueError("models must be a nonempty list of model entries")
+            supported = {item["slug"] for item in models if item.get("visibility") == "list"}
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise BoundaryError("Cannot validate CODEX_MODEL against the installed Codex model catalog: %s" % exc) from exc
+        if model not in supported:
+            raise BoundaryError("Unsupported CODEX_MODEL %r in the installed Codex model catalog; no fallback will be attempted." % model)
+    # Without a cached catalog, the CLI remains the model-availability authority.
+    return model
+
+
 def confined_codex_command(customer_workspace):
     workspace = realpath(customer_workspace)
     return [
         "codex", "--ask-for-approval", "never", "--sandbox", CODEX_CUSTOMER_SANDBOX,
-        "exec", "--cd", str(workspace), "--skip-git-repo-check", "-",
+        "exec", "--model", configured_codex_model(), "--cd", str(workspace), "--skip-git-repo-check", "-",
     ]
 
 
@@ -141,12 +172,21 @@ def canonical_result_path_for_run(run_id, customer_root=CUSTOMER_ROOT):
     return canonical_result_path_for_workspace(planned_customer_workspace(run_id, customer_root), customer_root)
 
 
+SOURCE_EXCLUDED_PARTS = frozenset({
+    ".git", ".m2", "node_modules", "target", "dist", "build", "runs", ".DS_Store", "__pycache__",
+})
+SOURCE_EXCLUDED_PATH_SUFFIXES = frozenset({(".idea", "workspace.xml")})
+
+
 def list_source_files(root):
     root = realpath(root)
-    ignored = {".git", "node_modules", "target", "dist", "build", "runs", ".DS_Store", "__pycache__"}
     files = []
     for path in root.rglob("*"):
-        if any(part in ignored for part in path.parts):
+        relative = path.relative_to(root)
+        if any(part in SOURCE_EXCLUDED_PARTS for part in relative.parts):
+            continue
+        # IDE session state is mutable metadata, unlike shared build/run settings.
+        if any(relative.parts[-len(suffix):] == suffix for suffix in SOURCE_EXCLUDED_PATH_SUFFIXES):
             continue
         if path.is_file() and not path.is_symlink():
             files.append(path)
@@ -188,8 +228,9 @@ def provider_preflight():
         "openAiApiKeyRequired": False,
         "codexCliInstalled": bool(codex_path),
         "codexPath": codex_path or "",
+        "configuredModel": configured_codex_model(),
         "managedAuthAssumed": bool(codex_path),
-        "customerRootSafe": str(realpath(CUSTOMER_ROOT)).startswith("/Users/liuchenghan/Developer/"),
+        "customerRootSafe": customer_root_safe(),
         "dockerInstalled": bool(shutil.which("docker")),
         "npmInstalled": bool(shutil.which("npm")),
         "mavenInstalled": bool(shutil.which("mvn")),
@@ -205,34 +246,13 @@ class CodexCliProvider:
         return confined_codex_command(customer_workspace)
 
     def run(self, prompt_path, customer_workspace, timeout_seconds):
-        prompt = Path(prompt_path).read_text(encoding="utf-8")
         cmd = self.command(customer_workspace)
         validate_codex_confinement(
             cmd, customer_workspace, customer_workspace, self.customer_root,
             canonical_result_path_for_workspace(customer_workspace, self.customer_root), self.framework_root,
         )
-        started = time.time()
-        try:
-            completed = subprocess.run(
-                cmd,
-                input=prompt,
-                cwd=str(customer_workspace),
-                universal_newlines=True,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                timeout=timeout_seconds,
-            )
-            return {
-                "status": "PASS" if completed.returncode == 0 else "FAIL",
-                "exitCode": completed.returncode,
-                "stdout": completed.stdout,
-                "stderr": completed.stderr,
-                "durationSeconds": round(time.time() - started, 3),
-            }
-        except subprocess.TimeoutExpired as exc:
-            return {"status": "TIMEOUT", "exitCode": None, "stdout": exc.stdout or "", "stderr": exc.stderr or "", "durationSeconds": round(time.time() - started, 3)}
-        except KeyboardInterrupt:
-            return {"status": "INTERRUPTED", "exitCode": None, "stdout": "", "stderr": "interrupted", "durationSeconds": round(time.time() - started, 3)}
+        from generation.provider.availability import run
+        return run(cmd, prompt_path, customer_workspace, timeout_seconds, self.framework_root)
 
 
 def wait_for_result_path(path, settle_seconds=2.0, interval_seconds=0.1):
@@ -243,6 +263,56 @@ def wait_for_result_path(path, settle_seconds=2.0, interval_seconds=0.1):
             return {"found": True, "settleSeconds": round(max(0, settle_seconds - (deadline - time.time())), 3)}
         time.sleep(interval_seconds)
     return {"found": path.exists(), "settleSeconds": settle_seconds}
+
+
+def materialize_structured_stdout(invocation, canonical_path, validator):
+    """Materialize one structured provider channel without treating logs as data.
+
+    File-producing prompts make the canonical file authoritative. A complete,
+    schema-valid JSON stdout document is accepted as a redundant confirmation;
+    a different complete JSON document remains a fail-closed conflict. Ordinary
+    CLI narration/logs are not a second semantic producer.
+    """
+    path = Path(canonical_path)
+    if path.exists():
+        if path.is_symlink() or not path.is_file():
+            raise StructuredOutputMaterializationError("Canonical structured artifact is unsafe.")
+        existing = path.read_text(encoding="utf-8")
+        try:
+            existing_value = json.loads(existing, object_pairs_hook=lambda pairs: dict(pairs))
+            validator(existing_value)
+        except (TypeError, ValueError, json.JSONDecodeError) as exc:
+            raise StructuredOutputMaterializationError("Existing canonical structured artifact is invalid.") from exc
+        except Exception as exc:
+            raise StructuredOutputMaterializationError("Existing canonical structured artifact fails validation: %s" % exc) from exc
+        stdout = invocation.get("stdout") or ""
+        if stdout.strip():
+            try:
+                stdout_value = json.loads(stdout.strip(), object_pairs_hook=lambda pairs: dict(pairs))
+            except (TypeError, ValueError, json.JSONDecodeError):
+                stdout_value = None
+            if stdout_value is not None:
+                try:
+                    validator(stdout_value)
+                except Exception as exc:
+                    raise StructuredOutputMaterializationError("Structured stdout fails validation: %s" % exc) from exc
+                if canonical_json(existing_value) != canonical_json(stdout_value):
+                    raise StructuredOutputMaterializationError("Canonical file and structured stdout conflict.")
+                return {"materialized": False, "source": "FILE_AND_IDENTICAL_STDOUT"}
+        return {"materialized": False, "source": "FILE", "stdoutTreatedAsLogs": bool(stdout.strip())}
+    stdout = invocation.get("stdout")
+    if not isinstance(stdout, str) or not stdout.strip():
+        raise StructuredOutputMaterializationError("Canonical structured artifact is missing and provider stdout is empty.")
+    try:
+        value = json.loads(stdout.strip(), object_pairs_hook=lambda pairs: dict(pairs))
+    except (TypeError, ValueError) as exc:
+        raise StructuredOutputMaterializationError("Provider stdout is not one valid JSON document.") from exc
+    try:
+        validator(value)
+    except Exception as exc:
+        raise StructuredOutputMaterializationError("Provider stdout fails structured artifact validation: %s" % exc) from exc
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return {"materialized": True, "source": "STDOUT"}
 
 
 def validate_generation_result_schema(result):
@@ -300,6 +370,21 @@ def load_generation_result(result_path, expected_customer_workspace=None, expect
     return result
 
 
+def command_output_text(value):
+    """TimeoutExpired carries bytes even when subprocess was opened in text mode."""
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, bytes):
+        try:
+            return value.decode("utf-8", errors="strict")
+        except UnicodeDecodeError as exc:
+            raise BoundaryError("Command output is not UTF-8 text (byteLength=%s, sha256=%s)" %
+                                (len(value), hashlib.sha256(value).hexdigest())) from exc
+    raise BoundaryError("Unsupported command output type: " + type(value).__name__)
+
+
 def run_command(cmd, cwd, timeout_seconds=180):
     started = time.time()
     try:
@@ -307,13 +392,14 @@ def run_command(cmd, cwd, timeout_seconds=180):
             cmd,
             cwd=str(cwd),
             universal_newlines=True,
+            encoding="utf-8",
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             timeout=timeout_seconds,
         )
         return {"status": "PASS" if completed.returncode == 0 else "FAIL", "exitCode": completed.returncode, "stdout": completed.stdout, "stderr": completed.stderr, "durationSeconds": round(time.time() - started, 3)}
     except subprocess.TimeoutExpired as exc:
-        return {"status": "TIMEOUT", "exitCode": None, "stdout": exc.stdout or "", "stderr": exc.stderr or "", "durationSeconds": round(time.time() - started, 3)}
+        return {"status": "TIMEOUT", "exitCode": None, "stdout": command_output_text(exc.stdout), "stderr": command_output_text(exc.stderr), "durationSeconds": round(time.time() - started, 3)}
 
 
 def detect_backend_kind(backend):
@@ -481,6 +567,23 @@ def node_script(scripts, name):
     return command
 
 
+def asset_independent_frontend_build(build, assets):
+    """Return a local code-build command when only the explicit asset gate is blocked."""
+    if (not isinstance(assets, dict) or assets.get("status") != "DEGRADED"
+            or assets.get("failureOwner") != "ENVIRONMENT"
+            or assets.get("executionSafe") is not True
+            or ("frontendBuild" not in assets.get("blockedChecks", [])
+                and not any(item.get("required") is True for item in assets.get("unavailableAssets", [])))):
+        return None
+    parts = [part.strip() for part in build.split("&&") if part.strip()]
+    if len(parts) < 2 or "verify-assets" not in parts[0]:
+        return None
+    command = shlex.split(" && ".join(parts[1:]))
+    if not command or command[0] != "vite":
+        return None
+    return ["./node_modules/.bin/vite", *command[1:]]
+
+
 def verify_node_backend(backend, timeout_seconds=300):
     backend = Path(backend)
     started = time.time()
@@ -542,69 +645,211 @@ def verify_backend_build(customer_workspace, timeout_seconds=300):
     if not detection["backendExists"]:
         return {"status": "NOT_PRESENT", "backendKind": "NONE", "detectedBuildSystem": "NONE", "durationSeconds": 0}
     if detection["detectedBuildSystem"] == "MAVEN":
-        result = run_command(["mvn", "test"], backend, timeout_seconds)
+        # Package includes tests; clean prevents prior-source artifacts surviving
+        # initial verification, repaired-source validation, or a fresh restore.
+        result = run_command(["mvn", "clean", "package"], backend, timeout_seconds)
         result.update({"backendKind": "JAVA", "detectedBuildSystem": "MAVEN"})
-        return result
-    if detection["detectedBuildSystem"] == "NPM":
-        return verify_node_backend(backend, timeout_seconds)
-    if detection["backendKind"] == "PYTHON":
+    elif detection["detectedBuildSystem"] == "NPM":
+        result = verify_node_backend(backend, timeout_seconds)
+    elif detection["backendKind"] == "PYTHON":
         result = verify_python_backend(backend, timeout_seconds)
         result.update(detection)
-        return result
-    return {"status": "UNSUPPORTED_BUILD_SYSTEM", "backendKind": detection["backendKind"], "detectedBuildSystem": detection["detectedBuildSystem"], "durationSeconds": 0}
+    else:
+        return {"status": "UNSUPPORTED_BUILD_SYSTEM", "backendKind": detection["backendKind"], "detectedBuildSystem": detection["detectedBuildSystem"], "durationSeconds": 0}
+    return attribute_process_failure(result, check_assets(customer_workspace))
 
 
-def verify_frontend_build(customer_workspace):
+FRONTEND_VERIFICATION_VERSION = "frontend-verification-v1"
+
+
+def frontend_verification_passed(result, required=True):
+    """Artifact/build verification only; runtime and browser gates remain separate."""
+    if result.get("verificationVersion") != FRONTEND_VERIFICATION_VERSION:
+        return False
+    if result.get("frontendExists") is False:
+        return (not required and result.get("frontendRequired") is False
+                and result.get("status") == "NOT_PRESENT"
+                and result.get("buildStatus") == "NOT_PRESENT")
+    if result.get("frontendExists") is not True or result.get("status") != "PASS":
+        return False
+    if result.get("frontendKind") == "NPM":
+        return result.get("buildStepApplicable") is True and result.get("buildStatus") == "PASS"
+    if result.get("frontendKind") == "STATIC":
+        return (result.get("buildStepApplicable") is False
+                and result.get("buildStatus") == "NOT_APPLICABLE"
+                and bool(result.get("htmlArtifacts")) and bool(result.get("staticAssets")))
+    return False
+
+
+def verify_frontend_build(customer_workspace, required=True, assets=None, generation_contract=None):
     frontend = Path(customer_workspace) / "frontend"
-    if not frontend.exists() or not (frontend / "package.json").exists():
-        return {"status": "NOT_PRESENT", "durationSeconds": 0}
-    if not (frontend / "node_modules").exists():
-        install = run_command(["npm", "install"], frontend, 300)
-        if install["status"] != "PASS":
-            return install
-    return run_command(["npm", "run", "build"], frontend, 300)
+    started = time.time()
+    result = {
+        "verificationVersion": FRONTEND_VERIFICATION_VERSION,
+        "frontendRequired": required, "frontendExists": frontend.exists() or frontend.is_symlink(),
+        "frontendKind": "UNKNOWN", "buildStepApplicable": None,
+        "buildStatus": "NOT_RUN", "commands": [],
+    }
+
+    assets = assets if assets is not None else check_assets(customer_workspace)
+
+    def finish(status, reason=""):
+        result.update({"status": status, "durationSeconds": round(time.time() - started, 3)})
+        if reason:
+            result["reason"] = reason
+        return attribute_process_failure(result, assets)
+
+    def command(args):
+        outcome = run_command(args, frontend, 300)
+        result["commands"].append({"command": args, "result": command_tail(outcome)})
+        return outcome
+
+    try:
+        if not result["frontendExists"]:
+            result.update({"frontendKind": "NONE", "buildStepApplicable": False, "buildStatus": "NOT_PRESENT"})
+            return finish("FAIL" if required else "NOT_PRESENT", "Required frontend is missing." if required else "Caller explicitly does not require a frontend.")
+        if not frontend.is_dir() or frontend.is_symlink():
+            return finish("FAIL", "Frontend must be a regular source directory.")
+        if (frontend / "package.json").is_symlink():
+            return finish("FAIL", "Frontend build metadata must not be a symlink.")
+        if (frontend / "package.json").exists():
+            result.update({"frontendKind": "NPM", "buildStepApplicable": True})
+            try:
+                build = node_script(node_scripts(frontend), "build")
+            except (ValueError, IsADirectoryError) as exc:
+                result["buildStatus"] = "FAIL"
+                return finish("FAIL", "Invalid frontend build metadata: %s" % exc)
+            if build is None:
+                result["buildStatus"] = "FAIL"
+                return finish("FAIL", "Npm frontend has no declared build command.")
+            if generation_contract is not None:
+                dist = frontend / "dist"
+                if dist.is_symlink() or (dist.exists() and not dist.is_dir()):
+                    return finish("FAIL", "Production output must be a regular dist directory.")
+                if dist.exists():
+                    shutil.rmtree(dist)
+            if not (frontend / "node_modules").exists():
+                install = command(["npm", "install"])
+                if install["status"] != "PASS":
+                    return finish(install["status"], "Frontend dependency installation failed.")
+            independent = asset_independent_frontend_build(build, assets)
+            if independent:
+                result["assetGate"] = {"status": assets.get("status"), "failureOwner": assets.get("failureOwner"),
+                                        "blockedChecks": assets.get("blockedChecks", [])}
+                result["buildMode"] = "ASSET_INDEPENDENT_CODE_BUILD"
+                build = command(independent)
+            else:
+                build = command(["npm", "run", "build"])
+            result["buildStatus"] = build["status"]
+            if generation_contract is not None and build["status"] == "PASS":
+                artifact = Path(customer_workspace) / CONTRACT["frontendOutput"]
+                if not artifact.is_file() or artifact.is_symlink() or (frontend / "dist").is_symlink() or not artifact.stat().st_size:
+                    result["buildStatus"] = "FAIL"
+                    return finish("FAIL", "Declared production build did not emit " + CONTRACT["frontendOutput"])
+                result["productionArtifact"] = {"path": CONTRACT["frontendOutput"], "sha256": file_hash(artifact)}
+            return finish(build["status"])
+
+        # Recognize only ready-to-serve HTML plus CSS/JS assets, not arbitrary no-package trees.
+        html, assets, source_build_files = [], [], []
+        ignored = {".git", "node_modules", "dist", "build", "target", "__pycache__"}
+        for folder, dirs, files in os.walk(str(frontend)):
+            dirs[:] = sorted(name for name in dirs if name not in ignored)
+            for name in dirs + sorted(files):
+                path = Path(folder) / name
+                if path.is_symlink():
+                    return finish("FAIL", "Static frontend artifacts must not be symlinks.")
+            for name in sorted(files):
+                path = Path(folder) / name
+                if path.suffix.lower() in {".ts", ".tsx", ".jsx", ".vue", ".svelte", ".scss", ".sass", ".less"}:
+                    source_build_files.append(path.relative_to(frontend).as_posix())
+                if path.suffix.lower() not in {".html", ".htm", ".css", ".js", ".mjs"}:
+                    continue
+                data = path.read_bytes()
+                if not data.strip():
+                    return finish("FAIL", "Empty frontend artifact: %s" % path.relative_to(frontend))
+                artifact = {"path": path.relative_to(frontend).as_posix(), "sha256": hashlib.sha256(data).hexdigest()}
+                if path.parent == frontend and path.suffix.lower() in {".html", ".htm"}:
+                    html.append(artifact)
+                elif path.suffix.lower() in {".css", ".js", ".mjs"}:
+                    assets.append(artifact)
+        if not html or not assets or source_build_files:
+            return finish("UNSUPPORTED_BUILD_SYSTEM", "Frontend is not a recognized npm build or ready-to-serve HTML/CSS/JS artifact set.")
+        result.update({"frontendKind": "STATIC", "buildStepApplicable": False,
+                       "buildStatus": "NOT_APPLICABLE", "htmlArtifacts": html, "staticAssets": assets})
+        return finish("PASS")
+    except OSError as exc:
+        return finish("ENVIRONMENT_BLOCKED", str(exc))
 
 
-def run_customer_tests(customer_workspace):
+def run_customer_tests(customer_workspace, blocked_checks=None):
     results = []
+    blocked_checks = blocked_checks or {}
+    assets = check_assets(customer_workspace)
+    checks = {}
     for folder in [Path(customer_workspace) / "backend", Path(customer_workspace) / "frontend"]:
+        key = folder.name + "Tests"
         if not folder.exists():
             continue
+        execute = None
         if (folder / "pom.xml").exists():
-            results.append(run_command(["mvn", "test"], folder, 300))
+            execute = lambda: run_command(["mvn", "test"], folder, 300)
         elif (folder / "package.json").exists():
             try:
                 test = node_script(node_scripts(folder), "test")
             except (ValueError, OSError) as exc:
                 results.append({"status": "FAIL", "reason": "Invalid Node test metadata: %s" % exc})
+                checks[key] = results[-1]
                 continue
             if test is not None and test != NPM_NO_TEST_PLACEHOLDER:
-                results.append(run_command(["npm", "test"], folder, 300))
+                execute = lambda: run_command(["npm", "test"], folder, 300)
         elif detect_backend_kind(folder).get("backendKind") == "PYTHON" and has_python_tests(folder) and declared_pytest(folder):
-            results.append(verify_python_backend(folder, 300))
-    if not results:
+            execute = lambda: verify_python_backend(folder, 300)
+        if execute is None:
+            checks[key] = {"status": "NOT_PRESENT"}
+        elif key in blocked_checks:
+            checks[key] = skipped_check(blocked_checks[key])
+        else:
+            results.append(attribute_process_failure(engineering_check(execute), assets))
+            checks[key] = results[-1]
+    if any(item["status"] not in {"PASS", "NOT_PRESENT", "NOT_RUN"} for item in checks.values()):
+        status = "FAIL"
+    elif any(item["status"] == "NOT_RUN" for item in checks.values()):
+        status = "NOT_RUN"
+    else:
+        status = "PASS" if results else "NOT_PRESENT"
+    if status == "NOT_PRESENT":
         return {"status": "NOT_PRESENT", "count": 0}
-    return {"status": "PASS" if all(item["status"] == "PASS" for item in results) else "FAIL", "count": len(results), "results": results}
+    result = {"status": status, "count": len(results), "results": results, "checks": checks}
+    failures = [item for item in checks.values() if item["status"] not in {"PASS", "NOT_PRESENT", "NOT_RUN"}]
+    failed = next((item for item in failures if item["status"] == "FAIL"
+                   and item.get("failureOwner", "CUSTOMER_CODE") == "CUSTOMER_CODE"), next(iter(failures), None))
+    if failed:
+        result["failureOwner"] = failed.get("failureOwner", "ENVIRONMENT" if failed["status"] in {"TIMEOUT", "ENVIRONMENT_BLOCKED"} else "CUSTOMER_CODE")
+    return result
 
 
-def verify_runtime_startup(customer_workspace, run_id, timeout_seconds=180):
+def verify_runtime_startup(customer_workspace, run_id, timeout_seconds=180, assets=None):
     compose = Path(customer_workspace) / "docker-compose.yml"
-    if not compose.exists() or not shutil.which("docker"):
-        return {"status": "NOT_RUN", "backendReachable": False, "frontendReachable": False, "durationSeconds": 0}
-    project = "bb_stage2_%s_%s" % (os.getpid(), "".join(ch for ch in run_id.lower() if ch.isalnum())[:24])
-    started = time.time()
-    up = run_command(["docker", "compose", "-p", project, "up", "-d", "--build"], customer_workspace, timeout_seconds)
-    evidence = {"status": "FAIL", "composeProject": project, "backendReachable": False, "frontendReachable": False, "up": up, "durationSeconds": round(time.time() - started, 3)}
-    if up["status"] == "PASS":
-        ps = run_command(["docker", "compose", "-p", project, "ps"], customer_workspace, 60)
-        evidence["ps"] = ps
-        evidence["status"] = "PASS" if ps["status"] == "PASS" else "FAIL"
-        evidence["backendReachable"] = evidence["status"] == "PASS"
-        evidence["frontendReachable"] = evidence["status"] == "PASS"
-    down = run_command(["docker", "compose", "-p", project, "down", "-v"], customer_workspace, 120)
-    evidence["cleanup"] = down
-    evidence["durationSeconds"] = round(time.time() - started, 3)
-    return evidence
+    if not compose.exists():
+        return {"status": "NOT_RUN", "applicable": False, "backendReachable": False, "frontendReachable": False,
+                "reason": "No Compose runtime declared.", "durationSeconds": 0}
+    if not shutil.which("docker"):
+        return {"status": "ENVIRONMENT_BLOCKED", "failureOwner": "ENVIRONMENT", "reason": "Docker executable unavailable.", "durationSeconds": 0}
+    from generation.stage2_runtime import verify_runtime
+    return verify_runtime(customer_workspace, run_id, timeout_seconds,
+                          assets if assets is not None else check_assets(customer_workspace), run_command)
+
+
+def skipped_check(prerequisites):
+    return {"status": "NOT_RUN", "blockedBy": list(prerequisites),
+            "reason": "Required prerequisite did not pass.", "durationSeconds": 0}
+
+
+def engineering_check(check):
+    try:
+        return check()
+    except OSError as exc:
+        return {"status": "ENVIRONMENT_BLOCKED", "failureOwner": "ENVIRONMENT", "reason": str(exc), "durationSeconds": 0}
 
 
 def source_hash(customer_workspace):
@@ -619,9 +864,12 @@ def summarize_text(value, limit=2000):
 
 
 def stage2_findings(result, evidence_path):
-    """Emit repair findings from check outcomes, without interpreting customer code."""
+    """Preserve owned check findings, including nonrepairable unavailability."""
     findings = []
     checks = [
+        ("generationContractPreflight", "Generated source implements its frozen canonical generation contract."),
+        ("acceptanceHooks", "Generated hook declarations match the frozen implementation contract."),
+        ("demoAssets", "Declared demo images are legitimate localized assets with valid provenance."),
         ("backendBuild", "Backend build verification passes."),
         ("frontendBuild", "Frontend build verification passes."),
         ("customerTests", "Declared customer tests pass."),
@@ -634,12 +882,14 @@ def stage2_findings(result, evidence_path):
         if not isinstance(check, dict):
             raise FindingContractError("FRAMEWORK_FINDING_CONTRACT_ERROR: %s result must be an object" % key)
         status = check.get("status")
+        if key == "frontendBuild" and status == "PASS" and not frontend_verification_passed(check):
+            raise FindingContractError("FRAMEWORK_FINDING_CONTRACT_ERROR: incomplete frontend verification result")
         if status in {"PASS", "NOT_PRESENT", "NOT_RUN"}:
             continue
-        if status not in {"FAIL", "TIMEOUT", "ENVIRONMENT_BLOCKED", "UNSUPPORTED_BUILD_SYSTEM"}:
+        if status not in {"FAIL", "TIMEOUT", "ENVIRONMENT_BLOCKED", "UNSUPPORTED_BUILD_SYSTEM", "DEGRADED"}:
             raise FindingContractError("FRAMEWORK_FINDING_CONTRACT_ERROR: invalid %s check status" % key)
         default_owner = "CUSTOMER_CODE"
-        if status in {"ENVIRONMENT_BLOCKED", "TIMEOUT"}:
+        if status in {"ENVIRONMENT_BLOCKED", "TIMEOUT", "DEGRADED"}:
             default_owner = "ENVIRONMENT"
         elif status == "UNSUPPORTED_BUILD_SYSTEM":
             default_owner = "FRAMEWORK"
@@ -650,9 +900,34 @@ def stage2_findings(result, evidence_path):
         )
         findings.append(make_finding(
             "stage2:%s" % key, "STAGE_2_GENERATION", check.get("failureOwner", default_owner),
-            expected, actual.strip(), evidence_refs=refs,
+            expected, actual.strip(), evidence_refs=refs, repairable=check.get("repairable", check.get("failureOwner", default_owner) in {"CUSTOMER_CODE", "CUSTOMER_UI"}),
         ))
     return validate_findings(findings)
+
+
+def engineering_status(checks):
+    """One engineering judgment for initial generation and post-repair checks."""
+    assets, runtime = checks["demoAssets"], checks["runtimeStartup"]
+    customer_tests_ok = checks["customerTests"].get("status") in {"PASS", "NOT_PRESENT", "NOT_RUN"} or (
+        checks["customerTests"].get("status") == "DEGRADED"
+        and checks["customerTests"].get("failureOwner") == "ENVIRONMENT")
+    independent = (
+        checks.get("generationContractPreflight", {}).get("status", "NOT_PRESENT") in {"PASS", "NOT_PRESENT"}
+        and checks["acceptanceHooks"].get("status") in {"PASS", "NOT_PRESENT"}
+        and checks["backendBuild"].get("status") in {"PASS", "NOT_PRESENT"}
+        and frontend_verification_passed(checks["frontendBuild"])
+        and customer_tests_ok
+        and (runtime.get("status") == "PASS" or
+             (runtime.get("status") == "NOT_RUN" and runtime.get("applicable") is False))
+        and runtime.get("cleanup", {"status": "PASS"}).get("status") == "PASS")
+    if not independent:
+        return "FAIL"
+    if assets.get("status") == "DEGRADED" and assets.get("executionSafe") is True:
+        return "COMPLETED_WITH_FINDINGS"
+    if (assets.get("status") in {"PASS", "NOT_PRESENT"}
+            and (not assets.get("assets") or runtime.get("demoAssets", {}).get("status") == "PASS")):
+        return "PASS_TO_BLACK_BOX_VALIDATION"
+    return "FAIL"
 
 
 def execute_stage2_generation(framework_root, compiled_prompt_path, prompt_manifest_path, frozen_input_paths, run_id, provider=None, timeout_seconds=180, customer_root=CUSTOMER_ROOT):
@@ -662,6 +937,12 @@ def execute_stage2_generation(framework_root, compiled_prompt_path, prompt_manif
     compiled_prompt_path = require_existing(compiled_prompt_path, "compiled prompt")
     prompt_manifest_path = require_existing(prompt_manifest_path, "prompt manifest")
     frozen_input_paths = [require_existing(path, "frozen input") for path in frozen_input_paths]
+    prompt_manifest = json.loads(prompt_manifest_path.read_text(encoding="utf-8"))
+    generation_contract = prompt_manifest.get("generationContract")
+    try:
+        validate_prompt_contract(compiled_prompt_path.read_text(encoding="utf-8"), generation_contract)
+    except ValueError as exc:
+        raise BoundaryError(str(exc)) from exc
     customer_workspace = prepare_customer_workspace(run_id, customer_root)
     result_path = canonical_result_path_for_workspace(customer_workspace, customer_root)
 
@@ -677,8 +958,8 @@ def execute_stage2_generation(framework_root, compiled_prompt_path, prompt_manif
     framework_after = tree_hash(framework_root)
     if framework_before != framework_after:
         raise BoundaryError("framework customer-generation agent modifications = nonzero")
+    assert_no_workspace_symlink_escape(customer_workspace, customer_root)
 
-    prompt_manifest = json.loads(prompt_manifest_path.read_text(encoding="utf-8"))
     prompt_hash = prompt_manifest.get("hashes", {}).get("compiledGenerationPromptHash") or file_hash(compiled_prompt_path)
     capture_start = time.time()
     settle = wait_for_result_path(result_path)
@@ -692,30 +973,49 @@ def execute_stage2_generation(framework_root, compiled_prompt_path, prompt_manif
     wrong_path = customer_workspace.parent / "generation-result.json"
     wrong_path_evidence = str(wrong_path) if wrong_path.exists() else ""
 
-    if structured_error:
-        backend = {"status": "NOT_RUN", "reason": structured_error, "durationSeconds": 0}
-        frontend = {"status": "NOT_RUN", "reason": structured_error, "durationSeconds": 0}
-        tests = {"status": "NOT_RUN", "count": 0, "reason": structured_error}
-        runtime = {"status": "NOT_RUN", "backendReachable": False, "frontendReachable": False, "reason": structured_error, "durationSeconds": 0}
+    def verify_branch(check):
+        outcome = engineering_check(check)
+        verify_snapshot(frozen_before, "frozen inputs and prompt artifacts")
+        if tree_hash(framework_root) != framework_before:
+            raise BoundaryError("framework independent-verification modifications = nonzero")
+        assert_no_workspace_symlink_escape(customer_workspace, customer_root)
+        return outcome
+
+    structural = verify_branch(lambda: structural_preflight(customer_workspace, generation_contract, run_command)) if not structured_error else skipped_check(["structuredGenerationResult"])
+    structure_safe = structural["status"] in {"PASS", "NOT_PRESENT"}
+    assets = check_assets(customer_workspace, acquire=invocation.get("status") == "PASS") if not structured_error and structure_safe else skipped_check(["generationContractPreflight"])
+    from acceptance_hooks import check_generation_hooks
+    hooks = check_generation_hooks(customer_workspace, prompt_manifest.get("acceptanceHooks")) if not structured_error else {"status": "NOT_RUN"}
+    if structured_error or not structure_safe or assets.get("executionSafe") is False:
+        reason = structured_error or (structural.get("reason") if not structure_safe else assets.get("reason", "Demo asset validation failed."))
+        backend = {"status": "NOT_RUN", "reason": reason, "durationSeconds": 0}
+        frontend = {"status": "NOT_RUN", "reason": reason, "durationSeconds": 0}
+        tests = {"status": "NOT_RUN", "count": 0, "reason": reason}
+        runtime = {"status": "NOT_RUN", "backendReachable": False, "frontendReachable": False, "reason": reason, "durationSeconds": 0}
     else:
+        dependencies = set(assets.get("blockedChecks", []))
         build_start = time.time()
-        backend = verify_backend_build(customer_workspace)
+        backend = skipped_check(["demoAssets"]) if "backendBuild" in dependencies else verify_branch(lambda: verify_backend_build(customer_workspace))
         timings["backendBuildSeconds"] = backend.get("durationSeconds", round(time.time() - build_start, 3))
-        frontend = verify_frontend_build(customer_workspace)
+        frontend = verify_branch(lambda: verify_frontend_build(customer_workspace, assets=assets, **({"generation_contract": generation_contract} if generation_contract is not None else {})))
         timings["frontendBuildSeconds"] = frontend.get("durationSeconds", 0)
-        tests = run_customer_tests(customer_workspace)
-        runtime = verify_runtime_startup(customer_workspace, run_id, timeout_seconds)
+        test_dependencies = {key: ["demoAssets"] for key in ["backendTests", "frontendTests"] if key in dependencies}
+        if backend["status"] not in {"PASS", "NOT_PRESENT"}:
+            test_dependencies["backendTests"] = ["backendBuild"]
+        tests = verify_branch(lambda: run_customer_tests(customer_workspace, blocked_checks=test_dependencies))
+        runtime_dependencies = [key for key, value in [("backendBuild", backend), ("frontendBuild", frontend)] if value["status"] not in {"PASS", "NOT_PRESENT"}]
+        runtime = (dict(skipped_check(runtime_dependencies), backendReachable=False, frontendReachable=False)
+                   if runtime_dependencies else verify_branch(lambda: verify_runtime_startup(customer_workspace, run_id, timeout_seconds, assets=assets)))
         timings["runtimeStartupSeconds"] = runtime.get("durationSeconds", 0)
+    verify_snapshot(frozen_before, "frozen inputs and prompt artifacts")
+    if tree_hash(framework_root) != framework_before:
+        raise BoundaryError("framework independent-verification modifications = nonzero")
+    assert_no_workspace_symlink_escape(customer_workspace, customer_root)
     timings["totalStage2Seconds"] = round(time.time() - start, 3)
 
-    stage2_status = "PASS_TO_BLACK_BOX_VALIDATION" if (
-        invocation.get("status") == "PASS"
-        and not structured_error
-        and backend.get("status") in {"PASS", "NOT_PRESENT"}
-        and frontend.get("status") in {"PASS", "NOT_PRESENT"}
-        and tests.get("status") in {"PASS", "NOT_PRESENT"}
-        and runtime.get("status") in {"PASS", "NOT_RUN"}
-    ) else "FAIL"
+    stage2_status = engineering_status(dict(generationContractPreflight=structural, demoAssets=assets, acceptanceHooks=hooks,
+        backendBuild=backend, frontendBuild=frontend, customerTests=tests, runtimeStartup=runtime)
+    ) if invocation.get("status") == "PASS" and not structured_error else "FAIL"
     result = {
         "schemaVersion": 1,
         "stage": "BLACK_BOX_AGENTIC_STAGE_2_GENERATION",
@@ -724,24 +1024,32 @@ def execute_stage2_generation(framework_root, compiled_prompt_path, prompt_manif
         "authenticationMode": AUTH_MODE,
         "businessAcceptanceExecuted": False,
         "compiledGenerationPromptHash": prompt_hash,
+        "generationContract": generation_contract,
+        "generationContractPreflight": structural,
         "customerWorkspace": str(customer_workspace),
         "canonicalGenerationResultPath": str(result_path),
         "customerSourceHash": source_hash(customer_workspace),
         "invocation": {
             "status": invocation.get("status"),
+            "model": invocation.get("model"),
             "exitCode": invocation.get("exitCode"),
             "durationSeconds": invocation.get("durationSeconds"),
             "stdoutSummary": summarize_text(invocation.get("stdout")),
             "stderrSummary": summarize_text(invocation.get("stderr")),
+            **{key: invocation[key] for key in ("attempts", "attemptsExecuted", "maxAttempts", "availabilityEvidence", "retryExhausted", "humanInterventionRequired", "failureOwner") if key in invocation},
         },
         "structuredGenerationResult": structured,
         "structuredGenerationResultError": structured_error,
+        "acceptanceHooks": hooks,
         "wrongPathResultEvidence": wrong_path_evidence,
         "resultSettle": settle,
         "backendBuild": backend,
+        "demoAssets": assets,
         "frontendBuild": frontend,
         "customerTests": tests,
         "runtimeStartup": runtime,
+        "executionPolicy": "BOUNDED_DEPENDENCY_AWARE_EVIDENCE_COLLECTION",
+        "executionOrder": ["invocation", "structuredGenerationResult", "generationContractPreflight", "demoAssets", "acceptanceHooks", "backendBuild", "frontendBuild", "customerTests", "runtimeStartup"],
         "frameworkChangesDuringGeneration": 0,
         "frozenInputChangesDuringGeneration": 0,
         "timings": timings,
@@ -749,6 +1057,18 @@ def execute_stage2_generation(framework_root, compiled_prompt_path, prompt_manif
     evidence_path = customer_workspace.parent / "stage2-generation-result.json"
     result["findingContractVersion"] = FINDING_CONTRACT_VERSION
     result["findings"] = stage2_findings(result, evidence_path)
+    finding_owners = {finding["findingId"]: finding["failureOwner"] for finding in result["findings"]}
+    if invocation.get("status") != "PASS":
+        result["firstBlocker"] = {"check": "invocation", "status": invocation.get("status"), "reason": "Provider invocation did not complete successfully."}
+    elif structured_error:
+        result["firstBlocker"] = {"check": "structuredGenerationResult", "status": "FAIL", "reason": structured_error}
+    else:
+        result["firstBlocker"] = next(({"check": key, "status": result[key]["status"],
+                                       "failureOwner": finding_owners.get("stage2:" + key, result[key].get("failureOwner", "FRAMEWORK")),
+                                       "reason": summarize_text(result[key].get("reason") or result[key].get("stderr") or "Verification did not pass.", 500),
+                                       "evidenceRef": str(evidence_path) + "#/" + key} for key in result["executionOrder"][2:]
+                                      if result[key].get("status") not in {"PASS", "NOT_PRESENT", "DEGRADED"}
+                                      and not (key == "runtimeStartup" and result[key].get("applicable") is False)), None)
     evidence_path.write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return result
 

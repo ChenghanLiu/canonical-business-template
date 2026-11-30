@@ -8,6 +8,14 @@ import sys
 import time
 from pathlib import Path
 
+BLACKBOX_DIR = Path(__file__).resolve().parents[1]
+if str(BLACKBOX_DIR) not in sys.path:
+    sys.path.insert(0, str(BLACKBOX_DIR))
+
+from evidence import select_obligations
+from freeze import data_hash
+from browser_diagnostics import critical_console_errors, critical_network_errors, unavailable_asset_resources
+
 
 VISUAL_QA_VERSION = "black-box-visual-qa-v1"
 VIEWPORTS = [
@@ -16,11 +24,24 @@ VIEWPORTS = [
     {"name": "mobile", "width": 390, "height": 844},
 ]
 SEVERITY_BLOCKS = {"CRITICAL"}
-CRITICAL_CONSOLE_TYPES = {"error"}
 
 
 class VisualQaError(RuntimeError):
     pass
+
+
+def select_visual_obligations(plan, required_only=True):
+    return select_obligations(plan, "VISUAL", required_only)
+
+
+def contract_from_plan(plan, supplied=None):
+    selected = select_visual_obligations(plan)
+    contract = {"responsiveRequired": bool(selected)}
+    # Old rule files may assert the derived value, but cannot override frozen truth.
+    for key, value in (supplied or {}).items():
+        if key not in contract or type(value) is not bool or value != contract[key]:
+            raise VisualQaError("Visual rule %s contradicts or is absent from the frozen evidence contract." % key)
+    return contract
 
 
 def read_json(path):
@@ -89,34 +110,24 @@ def boxes_overlap(a, b):
 
 
 def outside_viewport(box, viewport):
-    return box.get("right", 0) > viewport["width"] or box.get("bottom", 0) > viewport["height"] or box.get("left", 0) < 0 or box.get("top", 0) < 0
+    # Scroll dimensions and fractional element bounds differ in precision.
+    # Preserve geometry with one pixel tolerance; visible-area clipping remains strict.
+    return (box.get("right", 0) > viewport["width"] + 1 or box.get("bottom", 0) > viewport["height"] + 1
+            or box.get("left", 0) < -1 or box.get("top", 0) < -1)
 
 
 def clipped(box, viewport):
     return box.get("visibleRatio", 1) < 0.9 or outside_viewport(box, viewport)
 
 
-def critical_network_errors(page):
-    errors = []
-    for item in page.get("networkEvents") or []:
-        status = item.get("status")
-        if item.get("failed") or (isinstance(status, int) and status >= 500):
-            errors.append(item)
-    return errors
+def unavailable_finding(message, viewport, route, evidence):
+    return dict(finding("RESOURCE_DEPENDENCY_UNAVAILABLE", "CRITICAL", message, viewport, route, evidence=evidence),
+                failureOwner="ENVIRONMENT", judgmentState="UNVERIFIED")
 
 
-def critical_console_errors(page):
-    errors = []
-    ignored = [str(item) for item in page.get("ignoredConsoleErrorSubstrings") or []]
-    for item in page.get("consoleEvents") or []:
-        text = str(item.get("text", ""))
-        if str(item.get("type", "")).lower() in CRITICAL_CONSOLE_TYPES and not any(pattern in text for pattern in ignored):
-            errors.append(item)
-    return errors
-
-
-def evaluate_page(page, contract=None):
+def evaluate_page(page, contract=None, unavailable_resources=None):
     contract = contract or {}
+    unavailable_resources = unavailable_resources or {}
     viewport = page.get("viewport") or {}
     viewport_name = viewport.get("name")
     route = page.get("route")
@@ -128,16 +139,37 @@ def evaluate_page(page, contract=None):
     if page.get("document", {}).get("scrollWidth", 0) > viewport.get("width", 0) + 2:
         severity = "CRITICAL" if page.get("horizontalOverflowAffectsCriticalAction") else "IMPORTANT"
         findings.append(finding("HORIZONTAL_OVERFLOW", severity, "Document scroll width exceeds viewport width.", viewport_name, route, evidence={"document": page.get("document")}))
-    if critical_network_errors(page) and page.get("requiredViewEmpty"):
-        findings.append(finding("NETWORK_BREAKS_REQUIRED_VIEW", "CRITICAL", "Failed network request left a required view empty or broken.", viewport_name, route, evidence={"network": critical_network_errors(page)}))
-    if critical_console_errors(page) and page.get("consoleErrorBreaksPage", True):
-        findings.append(finding("CONSOLE_RUNTIME_ERROR", "CRITICAL", "Critical console/runtime error captured.", viewport_name, route, evidence={"console": critical_console_errors(page)}))
+    for kind, events, affects_page, code in [
+        ("network", critical_network_errors(page), page.get("requiredViewEmpty"), "NETWORK_BREAKS_REQUIRED_VIEW"),
+        ("console", critical_console_errors(page), page.get("consoleErrorBreaksPage", True), "CONSOLE_RUNTIME_ERROR"),
+    ]:
+        if not affects_page:
+            continue
+        independent = []
+        for event in events:
+            resource = unavailable_resources.get(event.get("url") or event.get("location", {}).get("url"))
+            if resource:
+                findings.append(unavailable_finding("Resource acquisition is pending; browser failure remains observed.",
+                    viewport_name, route, {kind: event, "dependency": resource}))
+            else:
+                independent.append(event)
+        if independent:
+            findings.append(finding(code, "CRITICAL", "Critical %s error captured." % kind,
+                viewport_name, route, evidence={kind: independent}))
 
     elements = page.get("elements") or []
     for element in elements:
         severity = severity_for(element)
         box = element.get("box") or {}
         name = element.get("name") or element.get("role")
+        if element.get("role") == "img" and element.get("required", True) and element.get("visible") is not False:
+            if element.get("complete") is False or element.get("naturalWidth") == 0 or element.get("naturalHeight") == 0:
+                resource = unavailable_resources.get(element.get("src"))
+                if resource:
+                    findings.append(unavailable_finding("Required image cannot decode before its declared acquisition completes.",
+                        viewport_name, route, {"element": element, "dependency": resource}))
+                else:
+                    findings.append(finding("REQUIRED_IMAGE_NOT_LOADED", "CRITICAL", "Required image did not decode in the browser.", viewport_name, route, name, element))
         if severity in {"CRITICAL", "IMPORTANT"}:
             if element.get("visible") is False:
                 findings.append(finding("CRITICAL_ELEMENT_HIDDEN" if severity == "CRITICAL" else "IMPORTANT_ELEMENT_HIDDEN", severity, "Required element is hidden.", viewport_name, route, name, element))
@@ -174,17 +206,23 @@ def evaluate_page(page, contract=None):
     return findings
 
 
-def evaluate_visual_evidence(evidence, contract=None):
+def visual_status(blocking):
+    if any(item.get("failureOwner", "CUSTOMER_UI").startswith("CUSTOMER_") for item in blocking):
+        return "FAIL"
+    return "BLOCKED" if blocking else "PASS"
+
+
+def evaluate_visual_evidence(evidence, contract=None, unavailable_resources=None):
     contract = contract or {}
     pages = evidence.get("pages") or []
     findings = []
     for page in pages:
-        findings.extend(evaluate_page(page, contract))
+        findings.extend(evaluate_page(page, contract, unavailable_resources))
     blocking = [item for item in findings if item["severity"] in SEVERITY_BLOCKS]
     result = {
         "schemaVersion": 1,
         "visualQaVersion": VISUAL_QA_VERSION,
-        "status": "FAIL" if blocking else "PASS",
+        "status": visual_status(blocking),
         "viewportSet": evidence.get("viewportSet") or VIEWPORTS,
         "testedSystem": evidence.get("testedSystem", ""),
         "pagesTested": len(pages),
@@ -203,25 +241,54 @@ def evaluate_visual_evidence(evidence, contract=None):
     return result
 
 
-def run_visual_qa(adapter_manifest_path, output_dir, contract_path=None, timeout_seconds=180, runtime_env=None):
+def run_visual_qa(adapter_manifest_path, output_dir, contract_path=None, timeout_seconds=180, runtime_env=None, plan_path=None, runtime_context=None):
+    from adapter_runtime import is_binding, execute_binding, ExecutionContext
+    if not plan_path:
+        raise VisualQaError("Visual QA requires the frozen Acceptance Plan.")
+    plan = read_json(plan_path)
+    selected = select_visual_obligations(plan)
+    contract = contract_from_plan(plan, read_json(contract_path) if contract_path else {})
     adapter_manifest_path = Path(adapter_manifest_path).resolve()
     output_dir = Path(output_dir).resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     manifest = read_json(adapter_manifest_path)
     evidence_path = output_dir / "visual-qa-browser-evidence.json"
     command = manifest.get("command")
-    if not isinstance(command, list) or not command:
+    if not is_binding(manifest) and (not isinstance(command, list) or not command):
         raise VisualQaError("Visual QA adapter command must be a non-empty list.")
     env = dict(**os_environ(), VISUAL_QA_EVIDENCE_PATH=str(evidence_path), VISUAL_QA_OUTPUT_DIR=str(output_dir))
     env.update(runtime_env or {})
-    execution = run_command(command, adapter_manifest_path.parent, timeout_seconds, env=env)
+    env["ACCEPTANCE_PLAN_PATH"] = str(Path(plan_path).resolve())
+    if is_binding(manifest):
+        runtime_context = runtime_context or ExecutionContext.from_env(env)
+        execution = execute_binding(manifest, adapter_manifest_path.parent, "visual", plan, evidence_path, runtime_context, timeout_seconds)
+    else:
+        execution = run_command(command, adapter_manifest_path.parent, timeout_seconds, env=env)
     if execution["status"] != "PASS":
         result = {"schemaVersion": 1, "visualQaVersion": VISUAL_QA_VERSION, "status": "BLOCKED", "adapterExecution": execution, "findings": [], "blockingFindings": [], "summary": {}}
     else:
         evidence = read_json(evidence_path)
-        contract = read_json(contract_path) if contract_path else {}
-        result = evaluate_visual_evidence(evidence, contract)
+        resources = unavailable_asset_resources(runtime_context) if is_binding(manifest) else {}
+        result = evaluate_visual_evidence(evidence, contract, resources)
+        if is_binding(manifest) and evidence.get("status") in {"FAIL", "BLOCKED"}:
+            checks = [check for check in evidence.get("checks", []) if check.get("status") in {"FAIL", "BLOCKED"}] or [evidence]
+            for check in checks:
+                issue = finding("REQUIRED_VIEW_COLLECTION_FAILED", "CRITICAL", check["actualResult"])
+                issue["failureOwner"] = check.get("failureOwner") or ("BROWSER_ADAPTER" if check["status"] == "BLOCKED" else "CUSTOMER_UI")
+                result["findings"].append(issue)
+                result["blockingFindings"].append(issue)
+                result["summary"]["criticalFindings"] += 1
+            result["status"] = visual_status(result["blockingFindings"])
+        if result["status"] == "BLOCKED":
+            result["failureOwner"] = result["blockingFindings"][0]["failureOwner"]
         result["adapterExecution"] = execution
+    result["acceptancePlanHash"] = data_hash(plan)
+    if runtime_context is not None:
+        from generation.provider.boundary import tree_hash
+        result["customerSourceHash"] = tree_hash(runtime_context.workspace)
+    result["requiredVisualObligationIds"] = [item["obligationId"] for item in selected]
+    result["visualApplicability"] = contract
+    result["obligationAccountingStage"] = "STAGE_4_BROWSER_E2E"
     write_json(output_dir / "visual-qa-result.json", result)
     return result
 
@@ -236,10 +303,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence")
     parser.add_argument("--contract")
+    parser.add_argument("--acceptance-plan", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     evidence = read_json(args.evidence)
-    contract = read_json(args.contract) if args.contract else {}
+    contract = contract_from_plan(read_json(args.acceptance_plan), read_json(args.contract) if args.contract else {})
     result = evaluate_visual_evidence(evidence, contract)
     write_json(args.output, result)
     print("VISUAL_QA = %s" % result["status"])

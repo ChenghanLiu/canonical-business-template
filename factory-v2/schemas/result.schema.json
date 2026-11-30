@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Factory V2 execution summary",
+  "type": "object",
+  "required": ["status", "durationSeconds", "provider", "build", "apiSmoke", "browserSmoke", "repairRounds", "runtimeStarts", "output", "timing"],
+  "properties": {
+    "status": {"enum": ["PASS", "PARTIAL", "FAIL"]}, "durationSeconds": {"type": "number", "minimum": 0},
+    "executionStatus": {"enum": ["COMPLETED", "STOPPED", "INTERRUPTED"]},
+    "architectureStatus": {"enum": ["PASS", "FAIL", "NOT VERIFIED"]},
+    "securityStatus": {"enum": ["PASS", "FAIL", "NOT VERIFIED", "NOT APPLICABLE"]},
+    "findings": {"type": "array", "description": "Chronological observed failures/limitations, with ownership uncertainty, continuation/repair decisions and evidence references"},
+    "firstFailure": {"type": ["object", "null"]},
+    "finalBlocker": {"type": ["object", "null"]},
+    "finalReason": {"type": "string"},
+    "mediaAdvisory": {"type": "object", "description": "Best-effort media observations only; never affects acceptance, repair, execution or delivery", "required": ["status", "nonBlocking"], "properties": {"status": {"enum": ["CLEAR", "FINDINGS", "NOT VERIFIED"]}, "nonBlocking": {"const": true}}},
+    "provider": {"type": "array", "description": "Agent-supplied factual call/model/token receipts; empty when disconnected"},
+    "build": {"type": "object"}, "apiSmoke": {"type": ["object", "null"]}, "browserSmoke": {"type": ["object", "null"]},
+    "completeness": {"type": "object", "description": "Separate explicit-operation, endpoint, UI-action, workflow and role missing sets; not semantic acceptance"},
+    "architecture": {"type": "object", "description": "Independent bounded static checks for explicit customer technologies; NOT VERIFIED is not architecture proof", "required": ["ok", "status", "constraints", "checks"], "properties": {"ok": {"type": "boolean"}, "status": {"enum": ["PASS", "FAIL", "NOT VERIFIED"]}}},
+    "functionalStatus": {"enum": ["PASS", "FAIL", "NOT VERIFIED"], "description": "Native functional result, independent of bounded architecture and optional presentation verdicts"},
+    "productFinisher": {"type": "object", "properties": {"status": {"enum": ["PASS", "FAIL"]}, "providerInvocations": {"type": "integer", "minimum": 0, "maximum": 1}, "repairRounds": {"const": 0}}},
+    "screenshotGuidedUI": {"type": "object", "required": ["status", "promotion", "providerInvocations", "repairRounds"], "properties": {"status": {"enum": ["PASS", "FAIL", "BLOCKED"]}, "promotion": {"enum": ["NOT_PROMOTED", "PROMOTED", "ROLLED_BACK"]}, "providerInvocations": {"type": "integer", "minimum": 0, "maximum": 1}, "repairRounds": {"const": 0}}},
+    "repairRounds": {"type": "integer", "minimum": 0, "maximum": 2}, "runtimeStarts": {"type": "integer", "minimum": 0},
+    "output": {"type": "string"}, "timing": {"type": "object", "required": ["checklistSeconds", "builderSeconds", "buildSeconds", "runtimeStartupSeconds", "apiSmokeSeconds", "browserSmokeSeconds", "repairSeconds", "finalSmokeSeconds", "totalSeconds"]}
+  }
+}

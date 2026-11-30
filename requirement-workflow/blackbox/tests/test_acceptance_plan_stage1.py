@@ -28,6 +28,11 @@ freeze = load_module("blackbox_freeze", FREEZE_PATH)
 
 
 class BlackBoxAcceptancePlanStage1Tests(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(BLACKBOX / "tests"))
+        from semantic_fixture import use_recorded_semantics
+        use_recorded_semantics(self)
+
     def fixture(self, name):
         return BLACKBOX / "fixtures" / name
 
@@ -75,9 +80,9 @@ class BlackBoxAcceptancePlanStage1Tests(unittest.TestCase):
         self.assertNotIn("sidebar layout", plan_text)
         self.assertNotIn("KPI card grid", plan_text)
 
-    def test_ambiguous_requirement_fails_closed(self):
+    def test_provider_omitted_observations_is_technical_failure(self):
         plan, matrix = self.compile_fixture("ambiguous.md")
-        self.assertEqual("NEEDS_REQUIREMENT_CLARIFICATION", plan["status"])
+        self.assertEqual("FAIL", plan["status"])
         self.assertEqual(1, plan["coverageSummary"]["ambiguityCount"])
         self.assertEqual(["REQ-001"], matrix["unaccountedRequiredRequirementIds"])
 

@@ -1,0 +1,1723 @@
+{
+  "sources": {
+    "frontend/src/config/uiDna.ts": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend/src/config/uiDna.ts",
+      "sha256": "1f26d2fd395d05e1c757bb058b4c90f041b9957a399317f6659d8c4e3b31e155",
+      "anchors": [
+        {
+          "line": 1,
+          "text": "export type PaletteName = 'SCIENTIFIC_BLUE' | 'INDUSTRIAL_DARK' | 'OUTDOOR_ICE' | 'WARM_LIFESTYLE' | 'PREMIUM_NEUTRAL' | 'HEALTHCARE_CLEAN'"
+        },
+        {
+          "line": 2,
+          "text": "export type Personality = 'scientific' | 'institutional' | 'technical' | 'industrial' | 'outdoor' | 'premium' | 'warm' | 'editorial' | 'minimal' | 'professional' | 'service-oriented'"
+        },
+        {
+          "line": 3,
+          "text": "export type Density = 'compact' | 'medium' | 'relaxed'"
+        },
+        {
+          "line": 4,
+          "text": "export type Whitespace = 'compact' | 'medium' | 'generous'"
+        },
+        {
+          "line": 5,
+          "text": "export type Radius = 'small' | 'medium' | 'large'"
+        },
+        {
+          "line": 6,
+          "text": "export type Elevation = 'flat' | 'subtle' | 'elevated'"
+        },
+        {
+          "line": 7,
+          "text": "export type HomepageArchetype = 'INSTITUTIONAL' | 'MARKETPLACE' | 'PREMIUM_VISUAL' | 'SERVICE_FIRST' | 'EDITORIAL'"
+        },
+        {
+          "line": 8,
+          "text": "export type HeroVariant = 'FULL_BLEED_MEDIA' | 'SPLIT_MEDIA' | 'SEARCH_HERO' | 'SERVICE_HERO' | 'EDITORIAL_HERO' | 'MINIMAL_HERO'"
+        },
+        {
+          "line": 9,
+          "text": "export type HomepageSectionId = 'FEATURED_CATALOG' | 'CATEGORY_EXPLORER' | 'ANNOUNCEMENT_STRIP' | 'EDITORIAL_FEATURE' | 'MEDIA_FEATURE' | 'QUICK_ACTIONS' | 'TRUST_SIGNALS' | 'HOW_IT_WORKS' | 'POPULAR_ITEMS' | 'RECENT_ITEMS' | 'FEATURED_LOCATIONS' | 'CAPABILITY_GRID' | 'STATS_BAND' | 'CTA_BAND' | 'SEARCH_DISCOVERY' | 'CATALOG_DISCOVERY' | 'ANNOUNCEMENTS'"
+        },
+        {
+          "line": 10,
+          "text": "export type ListingArchetype = 'VISUAL_GRID' | 'SEARCH_DIRECTORY' | 'DENSE_LIST' | 'CATEGORY_EXPLORER' | 'SPLIT_LIST_DETAIL' | 'EDITORIAL_CARDS'"
+        },
+        {
+          "line": 11,
+          "text": "export type DetailArchetype = 'TECHNICAL_DETAIL' | 'PRODUCT_DETAIL' | 'SERVICE_DETAIL' | 'GALLERY_FIRST'"
+        },
+        {
+          "line": 12,
+          "text": "export type DashboardArchetype = 'EXECUTIVE' | 'OPERATIONAL' | 'PERSONAL_WORKSPACE' | 'ACCOUNT_CENTER'"
+        },
+        {
+          "line": 13,
+          "text": "export type DashboardSectionId = 'KPI_STRIP' | 'TREND_CHART' | 'COMPARISON_CHART' | 'DISTRIBUTION_CHART' | 'ACTION_QUEUE' | 'ATTENTION_REQUIRED' | 'ACTIVITY_TIMELINE' | 'QUICK_ACTIONS' | 'STATUS_DISTRIBUTION' | 'WORKLOAD_PANEL' | 'SCHEDULE_PANEL' | 'RECENT_ITEMS' | 'NOTIFICATION_FEED' | 'PROGRESS_OVERVIEW'"
+        },
+        {
+          "line": 14,
+          "text": "export type NavigationStyle = 'STANDARD_HEADER' | 'DARK_HEADER' | 'TRANSPARENT_HERO_HEADER' | 'COMPACT_APP_HEADER'"
+        },
+        {
+          "line": 15,
+          "text": "export type NavigationTone = 'light' | 'dark' | 'transparent'"
+        },
+        {
+          "line": 16,
+          "text": "export type MediaIntensity = 'none' | 'low' | 'medium' | 'high' | 'very-high'"
+        },
+        {
+          "line": 17,
+          "text": "export type AuthArchetype = 'MINIMAL' | 'SPLIT_MEDIA'"
+        },
+        {
+          "line": 18,
+          "text": "export type ListingMediaRatio = '1 / 1' | '4 / 3' | '3 / 2' | '16 / 10'"
+        },
+        {
+          "line": 19,
+          "text": "export type PresetName = 'SCIENTIFIC_INSTITUTIONAL' | 'INDUSTRIAL_SERVICE' | 'OUTDOOR_PREMIUM' | 'WARM_MARKETPLACE'"
+        },
+        {
+          "line": 21,
+          "text": "export type Palette = {"
+        },
+        {
+          "line": 44,
+          "text": "export type UiDna = {"
+        },
+        {
+          "line": 115,
+          "text": "export const uiDnaPresets: Record<PresetName, UiDna> = {"
+        },
+        {
+          "line": 176,
+          "text": "function normalizePreset(value: unknown): PresetName {"
+        },
+        {
+          "line": 178,
+          "text": "return key in uiDnaPresets ? key as PresetName : fallbackPreset"
+        },
+        {
+          "line": 183,
+          "text": "return filtered.length ? filtered : uiDnaPresets[fallbackPreset].homepage.sections"
+        },
+        {
+          "line": 187,
+          "text": "const preset = normalizePreset(import.meta.env.VITE_UI_DNA_PRESET)"
+        },
+        {
+          "line": 188,
+          "text": "const dna = uiDnaPresets[preset]"
+        },
+        {
+          "line": 192,
+          "text": "export function applyUiDna(dna: UiDna) {"
+        },
+        {
+          "line": 215,
+          "text": "export function visualVariationRisk(dna: UiDna) {"
+        },
+        {
+          "line": 216,
+          "text": "const base = uiDnaPresets[fallbackPreset]"
+        },
+        {
+          "line": 246,
+          "text": "visualVariation: visualVariationRisk(activeUiDna)"
+        },
+        {
+          "line": 249,
+          "text": "export type BrandPreset = PaletteName"
+        },
+        {
+          "line": 250,
+          "text": "export type HomeVariant = HomepageArchetype"
+        },
+        {
+          "line": 251,
+          "text": "export type ListingVariant = ListingArchetype"
+        },
+        {
+          "line": 252,
+          "text": "export type DetailVariant = DetailArchetype"
+        },
+        {
+          "line": 253,
+          "text": "export type DashboardVariant = DashboardArchetype"
+        },
+        {
+          "line": 254,
+          "text": "export type UserCenterVariant = 'ACCOUNT_CENTER'"
+        },
+        {
+          "line": 255,
+          "text": "export type UiProfile = UiDna"
+        },
+        {
+          "line": 256,
+          "text": "export const uiProfiles = uiDnaPresets"
+        },
+        {
+          "line": 258,
+          "text": "export const applyUiProfile = applyUiDna"
+        }
+      ]
+    },
+    "frontend/src/styles.css": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend/src/styles.css",
+      "sha256": "e92ecd0eab33ebaf9ed23eb012d65cfa7781a78775dc467fd887c2c66677b337",
+      "anchors": [
+        {
+          "line": 66,
+          "text": ":root[data-palette=\"INDUSTRIAL_DARK\"] {"
+        },
+        {
+          "line": 69,
+          "text": ":root[data-palette=\"OUTDOOR_ICE\"] {"
+        },
+        {
+          "line": 72,
+          "text": ":root[data-palette=\"WARM_LIFESTYLE\"] {"
+        },
+        {
+          "line": 75,
+          "text": ":root[data-palette=\"PREMIUM_NEUTRAL\"] {"
+        },
+        {
+          "line": 78,
+          "text": ":root[data-palette=\"HEALTHCARE_CLEAN\"] {"
+        },
+        {
+          "line": 82,
+          "text": ":root[data-density=\"compact\"] {"
+        },
+        {
+          "line": 88,
+          "text": ":root[data-density=\"relaxed\"] { --font-body: 400 17px/1.68 Inter, ui-sans-serif, system-ui, sans-serif; }"
+        },
+        {
+          "line": 89,
+          "text": ":root[data-whitespace=\"compact\"] { --ui-section-gap: clamp(18px, 3vw, 42px); --page-padding: clamp(14px, 3vw, 34px); }"
+        },
+        {
+          "line": 90,
+          "text": ":root[data-whitespace=\"generous\"] { --ui-section-gap: clamp(42px, 7vw, 92px); --ui-content-width: 1240px; }"
+        },
+        {
+          "line": 96,
+          "text": ":root[data-brand=\"professional\"] { --color-primary: #2454a6; --color-secondary: #1d2939; --color-accent: #64748b; --color-page: #f5f7fa; --color-subtle: #eef2f7; --radius-card: 8px; }"
+        },
+        {
+          "line": 97,
+          "text": ":root[data-brand=\"outdoor\"] { --color-primary: #0f766e; --color-secondary: #1f3a2e; --color-accent: #f59e0b; --color-page: #f3f7f4; --color-subtle: #e2efe8; --radius-card: 16px; }"
+        },
+        {
+          "line": 98,
+          "text": ":root[data-brand=\"warm\"] { --color-primary: #d97746; --color-secondary: #5c4033; --color-accent: #db6d8f; --color-page: #fff7f1; --color-subtle: #fee8d6; --radius-card: 20px; }"
+        },
+        {
+          "line": 99,
+          "text": ":root[data-brand=\"natural\"] { --color-primary: #52734d; --color-secondary: #314128; --color-accent: #9a7b4f; --color-page: #f6f7ef; --color-subtle: #e9ecd9; --radius-card: 12px; }"
+        },
+        {
+          "line": 100,
+          "text": ":root[data-brand=\"premium\"] { --color-primary: #7f1d3a; --color-secondary: #191315; --color-accent: #b08d57; --color-page: #f7f3ee; --color-subtle: #e8ded2; --radius-card: 6px; }"
+        },
+        {
+          "line": 101,
+          "text": ":root[data-brand=\"minimal\"] { --color-primary: #111827; --color-secondary: #374151; --color-accent: #06b6d4; --color-page: #f8fafc; --color-subtle: #eef2f7; --radius-card: 10px; }"
+        },
+        {
+          "line": 118,
+          "text": ":root[data-nav=\"DARK_HEADER\"] .app-header, :root[data-nav-tone=\"dark\"] .app-header {"
+        },
+        {
+          "line": 123,
+          "text": ":root[data-nav=\"TRANSPARENT_HERO_HEADER\"] .app-header {"
+        },
+        {
+          "line": 128,
+          "text": ":root[data-nav=\"COMPACT_APP_HEADER\"] .app-header { min-height: 58px; padding-block: 8px; }"
+        },
+        {
+          "line": 129,
+          "text": ":root[data-nav-tone=\"dark\"] .app-identity small, :root[data-nav=\"DARK_HEADER\"] .app-identity small, :root[data-nav=\"TRANSPARENT_HERO_HEADER\"] .app-identity small { color: color-mix(in srgb, var(--ui-header-text), transparent 26%); }"
+        },
+        {
+          "line": 168,
+          "text": ".hero-section--visual { background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary), white 80%), var(--color-surface)); }"
+        },
+        {
+          "line": 169,
+          "text": ".hero-section--portal { grid-template-columns: 1fr; }"
+        },
+        {
+          "line": 217,
+          "text": ".hero-section--FULL_BLEED_MEDIA { grid-template-columns: 1fr; min-height: clamp(390px, 72vh, 680px); align-items: end; color: var(--ui-header-text); background:"
+        },
+        {
+          "line": 221,
+          "text": ".hero-section--FULL_BLEED_MEDIA .placeholder, .hero-section--FULL_BLEED_MEDIA img { min-height: 320px; }"
+        },
+        {
+          "line": 222,
+          "text": ".hero-section--SEARCH_HERO { grid-template-columns: 1fr; text-align: center; }"
+        },
+        {
+          "line": 223,
+          "text": ".hero-section--SERVICE_HERO { grid-template-columns: .82fr 1.18fr; border-left: 8px solid var(--ui-primary); }"
+        },
+        {
+          "line": 224,
+          "text": ".hero-section--EDITORIAL_HERO { grid-template-columns: .9fr 1.1fr; background: linear-gradient(90deg, var(--ui-surface), var(--ui-hero-bg)); }"
+        },
+        {
+          "line": 225,
+          "text": ".hero-section--MINIMAL_HERO { grid-template-columns: 1fr; padding-block: clamp(24px, 4vw, 42px); box-shadow: none; border: 1px solid var(--ui-border); }"
+        },
+        {
+          "line": 226,
+          "text": ".hero-section--SPLIT_MEDIA { grid-template-columns: 1.05fr .95fr; }"
+        },
+        {
+          "line": 233,
+          "text": ".listing-shell--VISUAL_GRID .entity-grid { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }"
+        },
+        {
+          "line": 234,
+          "text": ".listing-shell--VISUAL_GRID .entity-card .placeholder, .listing-shell--VISUAL_GRID .entity-card img { aspect-ratio: var(--listing-media-ratio); }"
+        },
+        {
+          "line": 235,
+          "text": ".listing-shell--SEARCH_DIRECTORY .entity-grid { grid-template-columns: 1fr; }"
+        },
+        {
+          "line": 236,
+          "text": ".listing-shell--SEARCH_DIRECTORY .entity-card { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; }"
+        },
+        {
+          "line": 237,
+          "text": ".listing-shell--DENSE_LIST .entity-grid { grid-template-columns: 1fr; gap: 8px; }"
+        },
+        {
+          "line": 238,
+          "text": ".listing-shell--DENSE_LIST .entity-card { display: grid; grid-template-columns: 120px 1fr; border-radius: var(--radius-md); }"
+        },
+        {
+          "line": 239,
+          "text": ".listing-shell--DENSE_LIST .entity-card__body { padding: 12px; gap: 6px; }"
+        },
+        {
+          "line": 240,
+          "text": ".listing-shell--CATEGORY_EXPLORER { grid-template-columns: minmax(190px, 260px) 1fr; align-items: start; }"
+        },
+        {
+          "line": 243,
+          "text": ".listing-shell--SPLIT_LIST_DETAIL { grid-template-columns: minmax(280px, 430px) 1fr; align-items: start; }"
+        },
+        {
+          "line": 246,
+          "text": ".detail-shell--TECHNICAL_DETAIL .detail-grid { grid-template-columns: minmax(260px, 440px) 1fr; }"
+        },
+        {
+          "line": 247,
+          "text": ".detail-shell--PRODUCT_DETAIL .detail-grid { grid-template-columns: minmax(340px, .95fr) 1.05fr; }"
+        },
+        {
+          "line": 248,
+          "text": ".detail-shell--SERVICE_DETAIL .detail-grid { grid-template-columns: 1fr minmax(280px, 380px); }"
+        },
+        {
+          "line": 249,
+          "text": ".detail-shell--SERVICE_DETAIL .form-section { border-style: solid; border-left: 6px solid var(--ui-primary); }"
+        },
+        {
+          "line": 250,
+          "text": ".detail-shell--GALLERY_FIRST .detail-grid { grid-template-columns: 1fr; }"
+        },
+        {
+          "line": 251,
+          "text": ".detail-shell--GALLERY_FIRST .detail-image, .detail-shell--GALLERY_FIRST .placeholder--venue { max-height: 560px; object-fit: cover; }"
+        },
+        {
+          "line": 253,
+          "text": ".dashboard-shell--EXECUTIVE .metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }"
+        },
+        {
+          "line": 256,
+          "text": ".dashboard-shell--OPERATIONAL { grid-template-columns: minmax(0, 1.15fr) minmax(min(320px, 100%), .85fr); align-items: start; }"
+        },
+        {
+          "line": 257,
+          "text": ".dashboard-shell--PERSONAL_WORKSPACE .dashboard-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }"
+        },
+        {
+          "line": 258,
+          "text": ".dashboard-shell--ACCOUNT_CENTER .dashboard-grid { grid-template-columns: minmax(min(260px, 100%), .7fr) minmax(0, 1.3fr); }"
+        },
+        {
+          "line": 344,
+          "text": "@media (max-width: 860px) {"
+        },
+        {
+          "line": 350,
+          "text": ".mega-grid, .hero-section, .workflow-detail, .entity-card--data_list, .demo-form, .dashboard-grid, .dashboard-chart-grid, .admin-split, .toolbar-panel, .capability-grid, .stats-band, .login-page--split, .listing-shell--CATEGORY_EXPLORER, .listing-shell--SPLIT_LIST_DETAIL, .listing-shell--SEARCH_DIRECTORY .entity-card, .listing-shell--DENSE_LIST .entity-card, .detail-shell--TECHNICAL_DETAIL .detail-grid, .detail-shell--PRODUCT_DETAIL .detail-grid, .detail-shell--SERVICE_DETAIL .detail-grid, .dashboard-shell--OPERATIONAL, .dashboard-shell--PERSONAL_WORKSPACE .dashboard-grid, .dashboard-shell--ACCOUNT_CENTER .dashboard-grid { grid-template-columns: 1fr; }"
+        },
+        {
+          "line": 354,
+          "text": ".dashboard-shell--EXECUTIVE .metric-grid { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }"
+        },
+        {
+          "line": 360,
+          "text": ".hero-section--FULL_BLEED_MEDIA { min-height: 520px; }"
+        },
+        {
+          "line": 362,
+          "text": "@media (max-width: 520px) {"
+        }
+      ]
+    },
+    "frontend/src/views/HomeView.vue": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend/src/views/HomeView.vue",
+      "sha256": "ada6a95737eb3b2596b5b39c513241f6a009918b96d1597acc02131210b5aa94",
+      "anchors": [
+        {
+          "line": 32,
+          "text": "const sections = computed(() => dna.homepage.sections.filter((section) => {"
+        },
+        {
+          "line": 37,
+          "text": "const needsCatalog = computed(() => sections.value.some((section) => ['FEATURED_CATALOG', 'CATEGORY_EXPLORER', 'POPULAR_ITEMS', 'RECENT_ITEMS', 'CATALOG_DISCOVERY', 'SEARCH_DISCOVERY'].includes(section)))"
+        },
+        {
+          "line": 78,
+          "text": "MEDIA_FEATURE: 'ui-dna-section--accent'"
+        },
+        {
+          "line": 83,
+          "text": "const featured = computed(() => resources.value.slice(0, dna.homepage.archetype === 'PREMIUM_VISUAL' ? 4 : 3))"
+        },
+        {
+          "line": 122,
+          "text": "<template v-else-if=\"section === 'FEATURED_CATALOG' || section === 'POPULAR_ITEMS' || section === 'RECENT_ITEMS' || section === 'CATALOG_DISCOVERY'\">"
+        },
+        {
+          "line": 123,
+          "text": "<SectionHeader :title=\"section === 'POPULAR_ITEMS' ? t('uiDna.popularItems') : t('home.featuredCatalog')\" :description=\"t('home.featuredCatalogDescription')\" />"
+        },
+        {
+          "line": 140,
+          "text": "<template v-else-if=\"section === 'CAPABILITY_GRID' || section === 'TRUST_SIGNALS' || section === 'HOW_IT_WORKS' || section === 'FEATURED_LOCATIONS'\">"
+        },
+        {
+          "line": 164,
+          "text": "<template v-else-if=\"section === 'MEDIA_FEATURE' || section === 'CTA_BAND' || section === 'STATS_BAND'\">"
+        }
+      ]
+    },
+    "frontend/src/views/user/ResourcesView.vue": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend/src/views/user/ResourcesView.vue",
+      "sha256": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+      "anchors": [
+        {
+          "line": 27,
+          "text": "const pageSize = computed(() => dna.catalog.archetype === 'DENSE_LIST' ? 12 : dna.catalog.archetype === 'SPLIT_LIST_DETAIL' ? 8 : 9)"
+        },
+        {
+          "line": 34,
+          "text": "const res = await http.get<any, any>('/api/public/resources', { params: { ...query, page: page.value - 1, size: pageSize.value } })"
+        },
+        {
+          "line": 61,
+          "text": "<div v-else-if=\"rows.length\" class=\"listing-shell\" :class=\"`listing-shell--${dna.catalog.archetype}`\">"
+        },
+        {
+          "line": 62,
+          "text": "<aside v-if=\"dna.catalog.archetype === 'CATEGORY_EXPLORER'\" class=\"category-rail\">"
+        },
+        {
+          "line": 74,
+          "text": "<aside v-if=\"dna.catalog.archetype === 'SPLIT_LIST_DETAIL' && preview\" class=\"split-preview\">"
+        },
+        {
+          "line": 82,
+          "text": "<PaginationBar v-if=\"total > pageSize\" :page=\"page\" :total=\"total\" :size=\"pageSize\" @change=\"page = $event; load()\" />"
+        }
+      ]
+    },
+    "frontend/src/views/user/ResourceDetailView.vue": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend/src/views/user/ResourceDetailView.vue",
+      "sha256": "a2ead9629667a4c4aca7ca55dc7860334bb00922ce253b5f7c2f24f10c119810",
+      "anchors": [
+        {
+          "line": 95,
+          "text": "<section class=\"detail-shell\" :class=\"`detail-shell--${dna.detail.archetype}`\">"
+        },
+        {
+          "line": 100,
+          "text": "<div v-if=\"dna.detail.archetype === 'GALLERY_FIRST' && mediaEnabled(dna.media.detail)\" class=\"thin-card\">"
+        },
+        {
+          "line": 105,
+          "text": "<div v-if=\"dna.detail.archetype !== 'SERVICE_DETAIL' && dna.detail.archetype !== 'GALLERY_FIRST' && mediaEnabled(dna.media.detail)\" class=\"thin-card\">"
+        },
+        {
+          "line": 115,
+          "text": "<DetailSection v-if=\"dna.detail.archetype === 'SERVICE_DETAIL'\" :title=\"t('uiDna.serviceProcess')\">"
+        }
+      ]
+    },
+    "frontend/src/views/admin/DashboardView.vue": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend/src/views/admin/DashboardView.vue",
+      "sha256": "5e44661d5844c28b787a4e33938b8ff183978b0e94a3f72a0268577a5d14c804",
+      "anchors": [
+        {
+          "line": 29,
+          "text": "const archetype = computed(() => dna.dashboard.admin)"
+        },
+        {
+          "line": 30,
+          "text": "const sections = computed(() => dashboardSections[archetype.value])"
+        },
+        {
+          "line": 31,
+          "text": "const executiveCharts = computed(() => analyticsCharts.value.filter(chart => sections.value.includes(chart.sectionType)))"
+        },
+        {
+          "line": 53,
+          "text": "<section class=\"dashboard-shell\" :class=\"`dashboard-shell--${archetype}`\">"
+        },
+        {
+          "line": 58,
+          "text": "<div v-if=\"archetype === 'EXECUTIVE' && executiveCharts.length\" class=\"dashboard-chart-grid\">"
+        },
+        {
+          "line": 60,
+          "text": "v-for=\"chart in executiveCharts\""
+        },
+        {
+          "line": 67,
+          "text": "v-else-if=\"archetype === 'EXECUTIVE'\""
+        },
+        {
+          "line": 72,
+          "text": "<div v-if=\"archetype === 'OPERATIONAL' && showOperational\" class=\"dashboard-board\">"
+        },
+        {
+          "line": 91,
+          "text": "<div v-else-if=\"archetype === 'PERSONAL_WORKSPACE' && showPersonal\" class=\"dashboard-grid\">"
+        },
+        {
+          "line": 102,
+          "text": "<div v-else-if=\"archetype === 'ACCOUNT_CENTER' && showAccount\" class=\"dashboard-grid\">"
+        }
+      ]
+    },
+    "frontend/src/views/dev/UIShowcaseView.vue": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend/src/views/dev/UIShowcaseView.vue",
+      "sha256": "71809d458b089c8226323511ec55d3affb67d46bca0ca2924806b3ab72e6ec80",
+      "anchors": [
+        {
+          "line": 19,
+          "text": "import { applyUiDna, dashboardSections, palettes, uiDnaPresets, uiDnaReport, validHomepageSections, visualVariationRisk, type PresetName } from '../../config/uiDna'"
+        },
+        {
+          "line": 28,
+          "text": "const heroVariants = ['FULL_BLEED_MEDIA', 'SPLIT_MEDIA', 'SEARCH_HERO', 'SERVICE_HERO', 'EDITORIAL_HERO', 'MINIMAL_HERO']"
+        },
+        {
+          "line": 29,
+          "text": "const listingVariants = ['VISUAL_GRID', 'SEARCH_DIRECTORY', 'DENSE_LIST', 'CATEGORY_EXPLORER', 'SPLIT_LIST_DETAIL']"
+        },
+        {
+          "line": 30,
+          "text": "const detailVariants = ['TECHNICAL_DETAIL', 'PRODUCT_DETAIL', 'SERVICE_DETAIL', 'GALLERY_FIRST']"
+        },
+        {
+          "line": 31,
+          "text": "const dashboardVariants = ['EXECUTIVE', 'OPERATIONAL', 'PERSONAL_WORKSPACE', 'ACCOUNT_CENTER']"
+        },
+        {
+          "line": 87,
+          "text": "const authVariants = ["
+        },
+        {
+          "line": 91,
+          "text": "function switchPreset(key: PresetName) {"
+        },
+        {
+          "line": 93,
+          "text": "applyUiDna(uiDnaPresets[key])"
+        },
+        {
+          "line": 119,
+          "text": "<button v-for=\"(profile, key) in uiDnaPresets\" :key=\"key\" class=\"preset-chip\" :class=\"{ active: key === selectedPreset }\" @click=\"switchPreset(key as PresetName)\">"
+        },
+        {
+          "line": 197,
+          "text": "<div class=\"chart-placeholder\">{{ dashboardSections[variant as keyof typeof dashboardSections].join(' / ') }}</div>"
+        }
+      ]
+    },
+    "requirement-workflow/planner/models.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/planner/models.py",
+      "sha256": "ce89b47be27806d45fb7b3e1d7427d6825a1f0ff61817d09f4f338939ca5bd34",
+      "anchors": [
+        {
+          "line": 55,
+          "text": "class OpenAICompatiblePlanningModelClient(PlanningModelClient):"
+        },
+        {
+          "line": 85,
+          "text": "class HeuristicPlanningModelClient(PlanningModelClient):"
+        },
+        {
+          "line": 287,
+          "text": "def choose_profile(req, decisions):"
+        },
+        {
+          "line": 309,
+          "text": "def base_profile(kind):"
+        }
+      ]
+    },
+    "requirement-workflow/planner/product_planner.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/planner/product_planner.py",
+      "sha256": "daedd8fd38387c45b9def1f1cd67813a768be7429cd54f6a86c0b1948a04023f",
+      "anchors": [
+        {
+          "line": 18,
+          "text": "MAX_REPAIR_ATTEMPTS = 2"
+        },
+        {
+          "line": 42,
+          "text": "model_output = client.plan(request)"
+        },
+        {
+          "line": 49,
+          "text": "if findings and repair_attempts < MAX_REPAIR_ATTEMPTS and repairable(findings) and not validate_only:"
+        },
+        {
+          "line": 51,
+          "text": "model_output = client.repair(request, model_output, findings)"
+        },
+        {
+          "line": 55,
+          "text": "write_artifacts(output_dir, artifacts, result, client, model, decisions)"
+        },
+        {
+          "line": 79,
+          "text": "def write_artifacts(output_dir, artifacts, result, client, model, decisions):"
+        }
+      ]
+    },
+    "requirement-workflow/planner/planning_validator.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/planner/planning_validator.py",
+      "sha256": "1de62fa9cb2fc05955f02f595dbd8eb3343b54f07ba0277180333b5e46760727",
+      "anchors": [
+        {
+          "line": 53,
+          "text": "enum_checks = ["
+        },
+        {
+          "line": 54,
+          "text": "(\"preset\", \"presets\", \"UI_DNA_INVALID\"),"
+        },
+        {
+          "line": 55,
+          "text": "(\"palette\", \"palettes\", \"UI_DNA_INVALID\"),"
+        },
+        {
+          "line": 56,
+          "text": "(\"homepageArchetype\", \"homepage\", \"UI_DNA_INVALID\"),"
+        },
+        {
+          "line": 57,
+          "text": "(\"heroArchetype\", \"hero\", \"UI_DNA_INVALID\"),"
+        },
+        {
+          "line": 58,
+          "text": "(\"listingArchetype\", \"listing\", \"UI_DNA_INVALID\"),"
+        },
+        {
+          "line": 59,
+          "text": "(\"detailArchetype\", \"detail\", \"UI_DNA_INVALID\"),"
+        },
+        {
+          "line": 60,
+          "text": "(\"authArchetype\", \"auth\", \"UI_DNA_INVALID\"),"
+        },
+        {
+          "line": 61,
+          "text": "(\"mediaIntensity\", \"mediaIntensity\", \"UI_DNA_INVALID\"),"
+        },
+        {
+          "line": 63,
+          "text": "for field, enum_name, code in enum_checks:"
+        },
+        {
+          "line": 68,
+          "text": "findings.append(finding(\"UI_DNA_INVALID\", \"BLOCKING\", \"Invalid dashboard archetype: %s\" % item))"
+        },
+        {
+          "line": 138,
+          "text": "\"uiDnaValid\": not any(item[\"code\"] == \"UI_DNA_INVALID\" for item in findings),"
+        }
+      ]
+    },
+    "requirement-workflow/executor/conversion_executor.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/executor/conversion_executor.py",
+      "sha256": "3cca3b91322ee42aed3d3bdc7bc1b87e1602d7280b3c8a75ba02710bd46f50e5",
+      "anchors": [
+        {
+          "line": 60,
+          "text": "\"APPLY_UI_DNA\","
+        },
+        {
+          "line": 2277,
+          "text": "op(\"APPLY_UI_DNA\", \"config/ui-dna.yaml\", [\"product-plan.yaml\"])"
+        },
+        {
+          "line": 3570,
+          "text": "if operation[\"type\"] == \"APPLY_UI_DNA\":"
+        },
+        {
+          "line": 3572,
+          "text": "write_config(output, \"config/ui-dna.yaml\", data)"
+        },
+        {
+          "line": 3972,
+          "text": "\"APPLY_UI_DNA\": \"EXECUTION_UI_DNA_UNSUPPORTED\","
+        }
+      ]
+    },
+    "requirement-workflow/semantic-blueprint/adapter.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/semantic-blueprint/adapter.py",
+      "sha256": "929d37d8172b3ee056192ba7059b6d837bc64ca4c9d35872b1f39912cbb160e0",
+      "anchors": [
+        {
+          "line": 19,
+          "text": "P4_OPERATIONAL_UI_DNA = {"
+        },
+        {
+          "line": 39,
+          "text": "ui_dna = dict(P4_OPERATIONAL_UI_DNA)"
+        },
+        {
+          "line": 56,
+          "text": "\"uiDna\": ui_dna,"
+        },
+        {
+          "line": 131,
+          "text": "\"uiDna\": ui_dna,"
+        },
+        {
+          "line": 397,
+          "text": "ui = build_spec.get(\"uiDna\", {}) or product_plan.get(\"uiDna\", {})"
+        },
+        {
+          "line": 398,
+          "text": "if build_spec.get(\"uiDna\") != product_plan.get(\"uiDna\"):"
+        },
+        {
+          "line": 399,
+          "text": "findings.append({\"code\": \"ADAPTER_P4_UI_DNA_CONFLICT\", \"severity\": \"BLOCKING\", \"message\": \"customer-build-spec uiDna must equal product-plan uiDna.\"})"
+        },
+        {
+          "line": 406,
+          "text": "findings.append({\"code\": \"ADAPTER_P4_OPERATIONAL_UI_DNA_LITERAL\", \"severity\": \"BLOCKING\", \"message\": \"OPERATIONAL is a landing concept, not a supported P4 UI DNA enum value.\"})"
+        }
+      ]
+    },
+    "requirement-workflow/tools/validate_conversion.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/tools/validate_conversion.py",
+      "sha256": "c46a861191f7fd2a8f52c795851f15e312f8aa530f8a102e9b62816c8c2f8757",
+      "anchors": [
+        {
+          "line": 607,
+          "text": "def check_executive_chart_required(project):"
+        },
+        {
+          "line": 616,
+          "text": "executive_has_chart = bool(re.search(r\"EXECUTIVE\\s*:\\s*\\[[^\\]]*(TREND_CHART|COMPARISON_CHART|DISTRIBUTION_CHART)\", ui_text, re.S))"
+        },
+        {
+          "line": 618,
+          "text": "backend_has_grouping = \"group by\" in read_text(repositories).lower()"
+        },
+        {
+          "line": 622,
+          "text": "if not executive_has_chart:"
+        },
+        {
+          "line": 626,
+          "text": "if not backend_has_grouping:"
+        },
+        {
+          "line": 635,
+          "text": "\"executiveHasChartSection\": executive_has_chart,"
+        },
+        {
+          "line": 637,
+          "text": "\"backendGroupingQueries\": backend_has_grouping,"
+        },
+        {
+          "line": 767,
+          "text": "checks[\"executiveChartRequired\"] = check_executive_chart_required(project)"
+        }
+      ]
+    },
+    "requirement-workflow/visual-validator/visual_qa_agent.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/visual-validator/visual_qa_agent.py",
+      "sha256": "3f13afdec5bb1500522e54f407dc972a9fc8f1f46a9f17ecacc1e8d67219b7f5",
+      "anchors": [
+        {
+          "line": 58,
+          "text": "DETECTED_BY = {\"DETERMINISTIC\", \"BOUNDED_AI_ASSISTED\"}"
+        },
+        {
+          "line": 1809,
+          "text": "def check_overflow(ctx, definition):"
+        },
+        {
+          "line": 1822,
+          "text": "def check_gutters(ctx, definition):"
+        },
+        {
+          "line": 1841,
+          "text": "def check_card_media(ctx, definition):"
+        },
+        {
+          "line": 2006,
+          "text": "ctx.add_finding(\"MEDIA_SEMANTICS\", \"MEDIUM\", \"Media subject does not match intended domain\", \"A critical visible media slot appears unrelated to the planned customer subject.\", expected=semantic.get(\"expectedSubject\", \"domain-relevant media\"), actual=semantic, evidence=[evidence_item(\"SCREENSHOT\", route=page.get(\"route\"), role=page.get(\"role\"), viewport=page.get(\"viewport\"), actual=semantic)], affectedRoutes=[page.get(\"route\")], affectedRoles=[page.get(\"role\")], detectedBy=\"BOUNDED_AI_ASSISTED\", confidence=semantic.get(\"confidence\", \"MEDIUM\"))"
+        }
+      ]
+    },
+    "requirement-workflow/blackbox/generation/ui_brief.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/ui_brief.py",
+      "sha256": "c56fcdcc7f037f76885bf5efaaca22997057d96c6bc25f86f9da1b3e4847892a",
+      "anchors": [
+        {
+          "line": 46,
+          "text": "def generate_ui_design_brief(raw_requirements, acceptance_plan):"
+        },
+        {
+          "line": 104,
+          "text": "\"compositionFingerprint\": {"
+        },
+        {
+          "line": 135,
+          "text": "def write_ui_brief(output_dir, raw_requirements, acceptance_plan):"
+        },
+        {
+          "line": 167,
+          "text": "brief, machine, human = write_ui_brief(args.output, raw, plan)"
+        }
+      ]
+    },
+    "requirement-workflow/blackbox/visual_qa/visual_qa.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/visual_qa/visual_qa.py",
+      "sha256": "9dab15fe09407844b0884375d27fc9d580f4955a7fa7cce4a8700437beaf6ac5",
+      "anchors": [
+        {
+          "line": 128,
+          "text": "def evaluate_page(page, contract=None, unavailable_resources=None):"
+        },
+        {
+          "line": 244,
+          "text": "def run_visual_qa(adapter_manifest_path, output_dir, contract_path=None, timeout_seconds=180, runtime_env=None, plan_path=None, runtime_context=None):"
+        },
+        {
+          "line": 291,
+          "text": "result[\"obligationAccountingStage\"] = \"STAGE_4_BROWSER_E2E\""
+        }
+      ]
+    },
+    "requirement-workflow/blackbox/ui_diversity/ui_diversity.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/ui_diversity/ui_diversity.py",
+      "sha256": "ee24740b57eebf90b4ddb45f8cbd0ec8f7003e880f50f2a975510df0e18897a3",
+      "anchors": [
+        {
+          "line": 13,
+          "text": "DOMAIN_WORDS = {"
+        },
+        {
+          "line": 46,
+          "text": "def normalize_token(value):"
+        },
+        {
+          "line": 48,
+          "text": "normalized = [\"domain\" if piece in DOMAIN_WORDS else piece for piece in pieces]"
+        },
+        {
+          "line": 97,
+          "text": "def compare_pair(left, right):"
+        },
+        {
+          "line": 113,
+          "text": "collapse = requirements_differ and len(high) >= 6 and not workflow_difference"
+        },
+        {
+          "line": 125,
+          "text": "def evaluate_diversity(systems):"
+        }
+      ]
+    },
+    "requirement-workflow/blackbox/acceptance_revalidation.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/acceptance_revalidation.py",
+      "sha256": "c43c62ee54fe23f946b2a9dda7fc3c87ec27218912d7698e289238fb400c0f53",
+      "anchors": [
+        {
+          "line": 52,
+          "text": "if self.config.get(\"diversityRequired\"):"
+        },
+        {
+          "line": 233,
+          "text": "def inspect_visual():"
+        },
+        {
+          "line": 256,
+          "text": "if self.config.get(\"diversityRequired\"):"
+        },
+        {
+          "line": 267,
+          "text": "result[\"stage5\"][\"uiDiversity\"] = diversity.evaluate_diversity(systems)"
+        }
+      ]
+    },
+    "factory-v2/starter/frontend/src/config/uiDna.ts": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/starter/frontend/src/config/uiDna.ts",
+      "sha256": "08ed315109e72cd46725889212596c33918da0fa16608365baa69b8bb0e0c6b8",
+      "anchors": [
+        {
+          "line": 26,
+          "text": "export function applyUiDna(palette = import.meta.env.VITE_UI_PALETTE || 'OUTDOOR_ICE') {"
+        },
+        {
+          "line": 33,
+          "text": "root.dataset.navTone = 'dark'"
+        },
+        {
+          "line": 34,
+          "text": "root.dataset.density = 'medium'"
+        },
+        {
+          "line": 35,
+          "text": "root.dataset.radius = 'small'"
+        },
+        {
+          "line": 36,
+          "text": "root.dataset.elevation = 'subtle'"
+        }
+      ]
+    },
+    "factory-v2/factory/ui_floor.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/factory/ui_floor.py",
+      "sha256": "f0d97ef8fee4c852a5ed5bf53759f956aa7f1e60be9fff5ff3aaa09d8d9f82ad",
+      "anchors": [
+        {
+          "line": 23,
+          "text": "def check_ui_floor(source):"
+        }
+      ]
+    },
+    "factory-v2/factory/finishing.py": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/factory/finishing.py",
+      "sha256": "79856590254e2f15d937c05f803334a48363b23252693394263e4a1bd7f0da20",
+      "anchors": [
+        {
+          "line": 12,
+          "text": "from .ui_floor import check_ui_floor"
+        },
+        {
+          "line": 44,
+          "text": "def presentation_path(name):"
+        },
+        {
+          "line": 79,
+          "text": "result = {'status': 'FAIL', 'providerInvocations': 0, 'repairRounds': 0,"
+        },
+        {
+          "line": 119,
+          "text": "result['providerInvocations'] = 1"
+        },
+        {
+          "line": 120,
+          "text": "finisher.finish(frontend, deepcopy(accepted), requirements, inputs, result['screenshots'], evidence / 'provider')"
+        },
+        {
+          "line": 128,
+          "text": "check_ui_floor(workspace)"
+        }
+      ]
+    },
+    "factory-v2/prompts/product-finisher.md": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/prompts/product-finisher.md",
+      "sha256": "4a779993e695b8c56c1482abf41fc2f48f94ff3e3abdb6661eeee8678c8e9f96",
+      "anchors": [
+        {
+          "line": 5,
+          "text": "missing business functionality. One invocation only: no planner, critic, media agent,"
+        },
+        {
+          "line": 24,
+          "text": "You may substantially restructure frontend presentation. Functional preservation does"
+        },
+        {
+          "line": 35,
+          "text": "files may change. src/api/, src/stores/, src/router/, src/config/, packages, smoke tests,"
+        }
+      ]
+    },
+    "factory-v2/starter/frontend/src/compositions/HeroSection.vue": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/starter/frontend/src/compositions/HeroSection.vue",
+      "sha256": "ac8be60ec5d282f4dfde9357ffe9b2d6c4bf7f49fa2ec10b870e06ba5727f678",
+      "anchors": [
+        {
+          "line": 6,
+          "text": "<section class=\"hero-section hero-section--SPLIT_MEDIA\">"
+        }
+      ]
+    },
+    "factory-v2/starter/frontend/src/compositions/MediaBrowse.vue": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/starter/frontend/src/compositions/MediaBrowse.vue",
+      "sha256": "77761d145be1ac7443ea1c7383d57c5499cf7228d8f5ef0a4c3c005a1bc8be72",
+      "anchors": [
+        {
+          "line": 33,
+          "text": "<div v-else-if=\"visible.length\" class=\"listing-shell listing-shell--SEARCH_DIRECTORY\">"
+        }
+      ]
+    },
+    "factory-v2/starter/frontend/src/compositions/ProductLanding.vue": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/starter/frontend/src/compositions/ProductLanding.vue",
+      "sha256": "977a1ee1b77227cdc65ab2bdca08617676a8dab273a512333b3c68cca09a24a9",
+      "anchors": [
+        {
+          "line": 2,
+          "text": "import HeroSection from './HeroSection.vue'"
+        },
+        {
+          "line": 20,
+          "text": "sections: () => ['quick', 'featured', 'capabilities', 'announcements']"
+        },
+        {
+          "line": 26,
+          "text": "<HeroSection :title=\"title\" :description=\"description\" :eyebrow=\"eyebrow\" :cta=\"cta\" @cta=\"$emit('cta')\">"
+        },
+        {
+          "line": 28,
+          "text": "</HeroSection>"
+        },
+        {
+          "line": 32,
+          "text": "<section v-for=\"section in sections\" :key=\"section\" class=\"ui-dna-section\" :class=\"{ 'ui-dna-section--band': section === 'announcements' }\" :data-section=\"section\">"
+        },
+        {
+          "line": 34,
+          "text": "<QuickActionCard v-for=\"action in quickActions\" :key=\"action.id\" :title=\"action.title\" :description=\"action.description\" :action=\"action.action\" @click=\"$emit('action', action.id)\" />"
+        },
+        {
+          "line": 38,
+          "text": "<div v-if=\"featured.length\" class=\"entity-grid\"><EntityCard v-for=\"r in featured\" :key=\"r.id\" :entity=\"r\" @action=\"$emit('inspect', $event)\" /></div>"
+        },
+        {
+          "line": 43,
+          "text": "<div class=\"capability-grid\"><article v-for=\"item in capabilities\" :key=\"item.title\" class=\"capability-tile\"><strong>{{ item.title }}</strong><span class=\"card-meta\">{{ item.description }}</span></article></div>"
+        },
+        {
+          "line": 47,
+          "text": "<div class=\"content-grid\"><article v-for=\"item in announcements\" :key=\"item.id\" class=\"thin-card\"><strong>{{ item.title }}</strong><p>{{ item.content }}</p></article></div>"
+        }
+      ]
+    },
+    "factory-v2/starter/frontend/src/compositions/OperationalDashboard.vue": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/starter/frontend/src/compositions/OperationalDashboard.vue",
+      "sha256": "2285551ed87a371a9fef7ffb2be3e676368d4c4010e82639b8752b1343df77df",
+      "anchors": [
+        {
+          "line": 28,
+          "text": "<section class=\"dashboard-shell dashboard-shell--OPERATIONAL\">"
+        }
+      ]
+    }
+  },
+  "customerComparisons": {
+    "pet-clinic": {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/pet-clinic-materialization-v1/p7-v1.6-clean-benchmark-acceptance/archived-target-before-clean-restore-20260826T222353Z/frontend/src",
+      "files": {
+        "App.vue": {
+          "sha256": "56fffeaacb61a7ea458e15c3fa552d29dd8663a9ea757502375f683b716668fd",
+          "bytes": 222
+        },
+        "api/http.ts": {
+          "sha256": "c18790fa437c992b60ec914967845742562ad1f3f3a721dde91e14bcb13dee9a",
+          "bytes": 2653
+        },
+        "appMeta.ts": {
+          "sha256": "bbaff743201ab9daf8b87aa62a10e127be1566d237726b3aa415ecc5a71e6bf7",
+          "bytes": 291
+        },
+        "components/dashboard/DashboardChart.vue": {
+          "sha256": "b53e01addcaaef3b7e2e2f5c46d21037050b884fa08f063d5260abbb37f66045",
+          "bytes": 7971
+        },
+        "components/ui/AppHeader.vue": {
+          "sha256": "634b4e089c6a09326a881db8e4ae245a7d3d076b31d9e9d97e1ada6ce6623987",
+          "bytes": 3671
+        },
+        "components/ui/ConfirmDialog.vue": {
+          "sha256": "37a200fb607caca860654f7ddb4b9da69d3c969ef3cea2dad9a780a6b442cf70",
+          "bytes": 697
+        },
+        "components/ui/DataTable.vue": {
+          "sha256": "049abae0ab16a97ea81eb091a82c301e08ffcd40e774008005d1bd6b75af2f18",
+          "bytes": 520
+        },
+        "components/ui/DetailSection.vue": {
+          "sha256": "84d9440cd33e3fd804360972669ae2734c7ccb666955eee9e3ccf867958438cb",
+          "bytes": 164
+        },
+        "components/ui/DrawerForm.vue": {
+          "sha256": "09e0a4422a867e6131346c728282145c5c1a08819068a17e2ee26f77b173db10",
+          "bytes": 632
+        },
+        "components/ui/EmptyState.vue": {
+          "sha256": "7b46ce5b0763cb5869694a4532ccc4a467e65328cef5e77001411761db71b10a",
+          "bytes": 313
+        },
+        "components/ui/EntityCard.vue": {
+          "sha256": "438c559b859fb0c1a00a45809cfde680b3a9c6cec7a587766f6f9dbd1d9cb324",
+          "bytes": 924
+        },
+        "components/ui/EntityMediaEditor.vue": {
+          "sha256": "7c9edca6389cc77ca9b6efc0b48518217acf8a2ebdd33f0432b33e1741a6b9a0",
+          "bytes": 6272
+        },
+        "components/ui/ErrorState.vue": {
+          "sha256": "d38499629c4a981e4a77dbd7dac88b0f1f639c070b43040debc24947c204a6cd",
+          "bytes": 278
+        },
+        "components/ui/FilterBar.vue": {
+          "sha256": "d1815323218a4bdc6abae925ff768b3d981f88d86d33c92536853928f07362a8",
+          "bytes": 1026
+        },
+        "components/ui/FormSection.vue": {
+          "sha256": "31b978b425023dcea278c4b16a5e7ee7463a8672373942a67890f6da831f4f0c",
+          "bytes": 227
+        },
+        "components/ui/HeroSection.vue": {
+          "sha256": "bda214b7b936f235243ce835e6f0a2554322b9a876b2831e9668465dbc4c3bbe",
+          "bytes": 660
+        },
+        "components/ui/ImageUploader.vue": {
+          "sha256": "e73eb9db40e14c10d60bb8d12594875b46a1ca7338d1e53f637453f9f4e48e56",
+          "bytes": 1004
+        },
+        "components/ui/LoadingState.vue": {
+          "sha256": "febbeff1667c108debfeb940f3ac0a05a24e226e90d4781cbe93e741e44ae865",
+          "bytes": 85
+        },
+        "components/ui/MediaGallery.vue": {
+          "sha256": "34574363462d8c4ac649ef10c2f72df67126e80a70ada1ab045848c60c4887c2",
+          "bytes": 1018
+        },
+        "components/ui/MediaPlaceholder.vue": {
+          "sha256": "fdd7019c256bcf9ad437f473f4a1de30587d6d79db1dd7029e62111b68dc8a5b",
+          "bytes": 318
+        },
+        "components/ui/MegaMenu.vue": {
+          "sha256": "9bb4a7e1b7d696ab2ac1dc5cbe9dba4371245af08608d271877ea79c4b182d35",
+          "bytes": 3082
+        },
+        "components/ui/MenuTrigger.vue": {
+          "sha256": "21a754a42a08e8687154f95de402b62b284bc7472495f6f6083df6c9054c750b",
+          "bytes": 447
+        },
+        "components/ui/MetricCard.vue": {
+          "sha256": "0231f1ec4c7e2b8f8b1d5bcd39c9979e03d678b869215212326f09700ff2eaa4",
+          "bytes": 240
+        },
+        "components/ui/MobileMenu.vue": {
+          "sha256": "cd2d91aaae396ce468477f7e8222b05955ef42cbea4a82cda902e4c0cd12c565",
+          "bytes": 266
+        },
+        "components/ui/PageHeader.vue": {
+          "sha256": "aa2c940b4782936722f723829e37e29e7f4eaa4fd4f5b660935556e748ddb08f",
+          "bytes": 486
+        },
+        "components/ui/PaginationBar.vue": {
+          "sha256": "053e59fce67f575ecc01a612eaec26f327cb40b72260122dd770472eb76e7480",
+          "bytes": 356
+        },
+        "components/ui/QuickActionCard.vue": {
+          "sha256": "d428c549bfb550ce9e92a2c15abd37186e6be765782538c595f4d10013ebb240",
+          "bytes": 282
+        },
+        "components/ui/SearchInput.vue": {
+          "sha256": "9e52f71972c7779caaa9c372f18cff755a656dc680edecb125f8d1df26dc7970",
+          "bytes": 417
+        },
+        "components/ui/SectionHeader.vue": {
+          "sha256": "887423f26afbd841895984c46dc83a4f21ad172076b6ac623d2f9fb32c30b50b",
+          "bytes": 226
+        },
+        "components/ui/SortableMediaList.vue": {
+          "sha256": "3607a1ae6d51c68c7e4b2b0732fe41823f34bd065713f9ad02b96ca2e51f32d6",
+          "bytes": 1550
+        },
+        "components/ui/StatCard.vue": {
+          "sha256": "df51707d522c55fc407b99a17e157394543db6b8c5d008f1e3eae48680646f3d",
+          "bytes": 239
+        },
+        "components/ui/StatusBadge.vue": {
+          "sha256": "d038fe9394a731b2751c9e4aba033cb5098d1bac375d6469db886f128e64d108",
+          "bytes": 342
+        },
+        "components/ui/WorkflowTimeline.vue": {
+          "sha256": "eb475741951dd9c6cfd1b3f7cc4e1e086e0a4d73f0d8b56968d633622f2697ba",
+          "bytes": 389
+        },
+        "config/demoContent.ts": {
+          "sha256": "a130d97d8ebcd47430c78128e6eb285e9b1123964873be334ff2a6b514bc05e0",
+          "bytes": 6594
+        },
+        "config/generatedRolePolicy.ts": {
+          "sha256": "8f769a0272c34ea20bd630a479381f209f427733704240d3b8981733624b560f",
+          "bytes": 1584
+        },
+        "config/moduleConfig.ts": {
+          "sha256": "dc5e12667bb7db66808b075f6094b0cec92e71f7b4b8e7402a0321946736d16d",
+          "bytes": 473
+        },
+        "config/surfacePolicy.ts": {
+          "sha256": "564db978718960596bee781316a8090fd200d8168d07dc1c42bf0df020eac025",
+          "bytes": 3630
+        },
+        "config/terminology.ts": {
+          "sha256": "95709fbb60a5f709467e2e89b1e527067ff938ea4bb2b4fa7e2890644db8f689",
+          "bytes": 1936
+        },
+        "config/uiDna.ts": {
+          "sha256": "1f26d2fd395d05e1c757bb058b4c90f041b9957a399317f6659d8c4e3b31e155",
+          "bytes": 15684
+        },
+        "config/uiProfile.ts": {
+          "sha256": "c74699ee0665ee85de0a0918f69570931cfcd8f2391b1206c5aed84e684e4f9e",
+          "bytes": 24
+        },
+        "customer/CustomerRequirementsReservationDetailDetail.vue": {
+          "sha256": "b167cc40e53c755d9e25e24a27e049aeb1ff08668d18d272e52da33bae17207d",
+          "bytes": 588
+        },
+        "customer/CustomerRequirementsReservationDetailForm.vue": {
+          "sha256": "96625fcb72d15b32eb4573fd19419f082545293172cb47fd2d81bfed73cb5014",
+          "bytes": 611
+        },
+        "customer/PetDetail.vue": {
+          "sha256": "85915dcb1b4ad35b414690373cc938685ea992c6ebe39d14cdc0d545a07d1a47",
+          "bytes": 486
+        },
+        "customer/PetForm.vue": {
+          "sha256": "9bf7310cbd96c0c85663bf50f87187ade356886896a9c2fc3ca1e36e285c29c1",
+          "bytes": 509
+        },
+        "customer/PetList.vue": {
+          "sha256": "cca528861c4a360a5bffb562d1d20402fd42c461d3be4fce1524441f1fa753a8",
+          "bytes": 524
+        },
+        "customer/PetSelector.vue": {
+          "sha256": "ed873d2d11a99ec83fe83e050e2c2b0ff8fbc19139a477a94af92414824171ee",
+          "bytes": 582
+        },
+        "customer/PetSupReqFunc002Detail.vue": {
+          "sha256": "fbad2e36b331adeef410e0df7e731965856e52b48be07759f45b2108761cba62",
+          "bytes": 515
+        },
+        "customer/PetSupReqFunc002Form.vue": {
+          "sha256": "27e99ef1923430ca9af8d23c480edafe288d8d5efec44683987ffa6d6e3b993b",
+          "bytes": 538
+        },
+        "customer/PetSupReqFunc002List.vue": {
+          "sha256": "394e1781318de745dc6a7dcab64dc8ecc2bee41502d692b7f851f51809db564e",
+          "bytes": 553
+        },
+        "customer/PetSupReqFunc002Selector.vue": {
+          "sha256": "7d074447fdcd1530b7b3816e97ee7711f8e6dc57129fe3696af72f198d6ee5df",
+          "bytes": 611
+        },
+        "customer/PetSupReqFunc003Detail.vue": {
+          "sha256": "d1f269571208dbe675b72567453c0bb86258cd5f6e16229af1f9f60734dfcaf5",
+          "bytes": 515
+        },
+        "customer/PetSupReqFunc003Form.vue": {
+          "sha256": "3bcf0b6bf43bdd25d2749b305c45745e687ddd59496268957be9d16338076910",
+          "bytes": 538
+        },
+        "customer/PetSupReqFunc003List.vue": {
+          "sha256": "90a137ffe7dbb0229a3430e4619a97d8f4a6abdf2fe9613376ca181b26d570a7",
+          "bytes": 553
+        },
+        "customer/PetSupReqFunc003Selector.vue": {
+          "sha256": "07e71e9598bbb579d56edcdc9f457c642370ef3c3bcbaec9e5273544f11ffd12",
+          "bytes": 611
+        },
+        "customer/PetSupReqFunc004Detail.vue": {
+          "sha256": "42a884b7d5865ca536d3b55fec98d95ba8df1f487438bd778bc1a6e2bbbab681",
+          "bytes": 515
+        },
+        "customer/PetSupReqFunc004Form.vue": {
+          "sha256": "37beeb381da5b4139fd533c6422c8da85b3369e8f0e8da4261c7255311a549dd",
+          "bytes": 538
+        },
+        "customer/PetSupReqFunc004List.vue": {
+          "sha256": "b43d4e0da7e52fb2f67855e88d20328c430e46d2069b5d2ed9d65252fe95a416",
+          "bytes": 553
+        },
+        "customer/PetSupReqFunc004Selector.vue": {
+          "sha256": "2f365697acc84154c5b325a20cb98699199c967a7a620376f3a9f549661fd88c",
+          "bytes": 611
+        },
+        "customer/PetSupReqFunc005Detail.vue": {
+          "sha256": "8d63eaa09683103d7d13e30b2ecb2bf0e0775c9e6d230a0c4776328844019fe4",
+          "bytes": 515
+        },
+        "customer/PetSupReqFunc005Form.vue": {
+          "sha256": "befe1aba49c294b8f90eae5f5f4333a061fbf6745b4d317bb59b1710e718fa48",
+          "bytes": 538
+        },
+        "customer/PetSupReqFunc005List.vue": {
+          "sha256": "a3b464031b15ec85f8e69b05866a2e776219daba9bff20e08f8bde30be8ebe6c",
+          "bytes": 553
+        },
+        "customer/PetSupReqFunc005Selector.vue": {
+          "sha256": "c3cd17a3eb017117f29646e140a2d6088c36a1e2f3277c3a17cde21e24aae97f",
+          "bytes": 611
+        },
+        "customer/PetSupReqFunc006Detail.vue": {
+          "sha256": "e9bc961b0ee73583af0d20adfcdce8571313a890687359df452bcc5c89983364",
+          "bytes": 515
+        },
+        "customer/PetSupReqFunc006Form.vue": {
+          "sha256": "e58b8c886bd5663e8f1c2c52610855a55c030c9e34fb3d0713d0e015f9f476c0",
+          "bytes": 538
+        },
+        "customer/PetSupReqFunc006List.vue": {
+          "sha256": "7ad19c8b793f7c2cc48e82d40c50c7ce1d7b19acb8bf8525be4d1186d130c5f1",
+          "bytes": 553
+        },
+        "customer/PetSupReqFunc006Selector.vue": {
+          "sha256": "60bdd9cb095bbce2648c1b75eb9e1541df5a6b981bd3dceb1b8cdf50869bffb0",
+          "bytes": 611
+        },
+        "customer/PetSupReqFunc007Detail.vue": {
+          "sha256": "aa0e86cd7914939ee486a4c11567b2c3035df0ce59bb3bb2d228a59c0805e6dd",
+          "bytes": 515
+        },
+        "customer/PetSupReqFunc007Form.vue": {
+          "sha256": "c02461579368f1ba4df4d9591319630ffc150bc011d26942d845cb2da6dd54a0",
+          "bytes": 538
+        },
+        "customer/PetSupReqFunc007List.vue": {
+          "sha256": "517fb0e18cd4dee656e7ac2da0bf2a6b7c48fb5df9f56d687741d285b30aa90a",
+          "bytes": 553
+        },
+        "customer/PetSupReqFunc007Selector.vue": {
+          "sha256": "3f7b2a016250e5dadf6f364f1de013379eebf50e890329d7614cf9ce177ec8b7",
+          "bytes": 611
+        },
+        "customer/PetSupReqFunc008Detail.vue": {
+          "sha256": "5fb4e6a97fbe40397bcfb4bafb630c05d18983c9ca3005fce8c5f0ff9ac2b3bf",
+          "bytes": 515
+        },
+        "customer/PetSupReqFunc008Form.vue": {
+          "sha256": "e8c4463edae0edffc21f610f20074a7ad7628c2cc7cc26edc3afba88630e3028",
+          "bytes": 538
+        },
+        "customer/PetSupReqFunc008List.vue": {
+          "sha256": "0461578f0cbcda90e53dae25c2a659a9f0cb1d07a347f15d3bfc5c3cff817951",
+          "bytes": 553
+        },
+        "customer/PetSupReqFunc008Selector.vue": {
+          "sha256": "f249d7c54ff80afdc2cb0496c715a56ef25962cdef8fcb19e4250afcaf1dc2f2",
+          "bytes": 611
+        },
+        "customer/PetSupReqFunc009Detail.vue": {
+          "sha256": "086f309bbed649393401fa3ca3e6a2c446240a962f812a119057991765447f9c",
+          "bytes": 515
+        },
+        "customer/PetSupReqFunc009Form.vue": {
+          "sha256": "9c8a639db7d1b689e9fabbc8086c9fafcd18803fff8b253586bb146d73df07d3",
+          "bytes": 538
+        },
+        "customer/PetSupReqFunc009List.vue": {
+          "sha256": "741179451780343b184e68f977bdb1a55ba00db65cd0d412e345abb46e6f5bef",
+          "bytes": 553
+        },
+        "customer/PetSupReqFunc009Selector.vue": {
+          "sha256": "ee60b273c80cb0805c1b8d6a76a2353446df7834b2fe3d23a01fde661fea8fbc",
+          "bytes": 611
+        },
+        "customer/PetSupReqFunc010Detail.vue": {
+          "sha256": "915621e9bcad13f035b719886d41b797750bbbd68cf886d2db9732b797411f01",
+          "bytes": 515
+        },
+        "customer/PetSupReqFunc010Form.vue": {
+          "sha256": "e6628dce18da10d91401cbfb74dbbd60a98a260480dd4438ed77c3523241defb",
+          "bytes": 538
+        },
+        "customer/PetSupReqFunc010List.vue": {
+          "sha256": "e393ab4af8c7a2a5aaad68c84f21482dcdfa992953bb191d2312699e3403606e",
+          "bytes": 553
+        },
+        "customer/PetSupReqFunc010Selector.vue": {
+          "sha256": "0b699084fcae4c0c7d5a2d8bac3bb0c7a7f324a9581131dfb1862b1973fd3577",
+          "bytes": 611
+        },
+        "customer/PetSupReqFunc012Detail.vue": {
+          "sha256": "7eab32daa29bbaed5835777e80609e92c15095203415a8177a0d8e27be0221fd",
+          "bytes": 515
+        },
+        "customer/PetSupReqFunc012Form.vue": {
+          "sha256": "fd1811007c2442139938ca34f4893d2d6b2e717f1433b85c1a6ce97e7b45bfb1",
+          "bytes": 538
+        },
+        "customer/PetSupReqFunc012List.vue": {
+          "sha256": "6abe61a13528157ba5a85a19734c92983a3e75216f36fb8b530053e0a4cd7496",
+          "bytes": 553
+        },
+        "customer/PetSupReqFunc012Selector.vue": {
+          "sha256": "49be863de38c5a5e123af1539982cdfe76bbff50180e4d69a7da625595e03fb6",
+          "bytes": 611
+        },
+        "customer/PetSupReqFunc014Detail.vue": {
+          "sha256": "138f0e2b35e8c271ef6159de4e1001a7e1d89e34705b71ba3281f789d356aa76",
+          "bytes": 515
+        },
+        "customer/PetSupReqFunc014Form.vue": {
+          "sha256": "6d808825ddcae361d494055decec2dab1f55bfaca59e534e74591eaa4e551fa8",
+          "bytes": 538
+        },
+        "customer/PetSupReqFunc014List.vue": {
+          "sha256": "33868fc46d65f9c3bd04f4eb522ff637583ff7455e19ae9a46c05c8164831be4",
+          "bytes": 553
+        },
+        "customer/PetSupReqFunc014Selector.vue": {
+          "sha256": "85ea0fa4110ea87c548d434e6dc1cf9c22ce418a2eee4d4e777ca3c7553b1f29",
+          "bytes": 611
+        },
+        "layouts/AdminLayout.vue": {
+          "sha256": "9ac8a32187e28c3f0262ee9e8cb53c42c9e8d6e604d7442aa7f501175f107991",
+          "bytes": 246
+        },
+        "layouts/PublicLayout.vue": {
+          "sha256": "45e89df5adcd96864583754d2217692ec2da4a7e39048d5b4cc4a3767d1414e0",
+          "bytes": 243
+        },
+        "locales/en-US.ts": {
+          "sha256": "b62ab2b9f54688233005f162dd8b47586756c08ccf19298ca55d4643788c472a",
+          "bytes": 19122
+        },
+        "locales/index.ts": {
+          "sha256": "1ac3cc4109cd36e0b0738e75f453e186bd42cc2aed69d95cff420e23fc2838ec",
+          "bytes": 2079
+        },
+        "locales/zh-CN.ts": {
+          "sha256": "ea77370e3c3e780d869bbb3adb75000ba1dfd88c1a20b19c65c86c20f015afdb",
+          "bytes": 18263
+        },
+        "main.ts": {
+          "sha256": "371817d8f7d98341d969b33f7fdc7c40683b593318994dc784aee048415a8b0a",
+          "bytes": 693
+        },
+        "router/index.ts": {
+          "sha256": "b86d026e27f075940179b8230132b69796090af5c10aacda21ac986417983e0c",
+          "bytes": 5743
+        },
+        "stores/auth.ts": {
+          "sha256": "f661f2360bd770e9fe9c0e08327bbc5f554f7dd56835b8f309c682c5f5315a12",
+          "bytes": 1247
+        },
+        "styles.css": {
+          "sha256": "68c887358daac600efa9b711ba20d0e58de8520123aa004d4bd018ac58063694",
+          "bytes": 31963
+        },
+        "utils/media.ts": {
+          "sha256": "bae9afaa3bb3c0c914e14bba6bc2e1e6ac70e863fcb922ad0a21e8a98fc726e8",
+          "bytes": 1796
+        },
+        "utils/presentation.ts": {
+          "sha256": "5954bdbdc645ec6b6959669ed63146cb8edba8f233a1768442649a22d868a47c",
+          "bytes": 3546
+        },
+        "views/AccessDeniedView.vue": {
+          "sha256": "ac6474a7da14674936ff66f123be7591d64233d6763fc9b8186fac12ffd4b178",
+          "bytes": 503
+        },
+        "views/HomeView.vue": {
+          "sha256": "ada6a95737eb3b2596b5b39c513241f6a009918b96d1597acc02131210b5aa94",
+          "bytes": 12561
+        },
+        "views/LoginView.vue": {
+          "sha256": "a4f58d1d380ad206e55222c85ca7d6141289fbd668d9c6092217380689d04faa",
+          "bytes": 4301
+        },
+        "views/admin/AdminTableView.vue": {
+          "sha256": "02d836b4bb9024738c6681a4025232106ac057ed56b79e8705b65224832cc78e",
+          "bytes": 18067
+        },
+        "views/admin/DashboardView.vue": {
+          "sha256": "5e44661d5844c28b787a4e33938b8ff183978b0e94a3f72a0268577a5d14c804",
+          "bytes": 13509
+        },
+        "views/admin/MediaAdminView.vue": {
+          "sha256": "2495f829e300b552659a0a3f53e2914448eef93f142065c82a031c619367b351",
+          "bytes": 4834
+        },
+        "views/admin/ReviewAdminView.vue": {
+          "sha256": "7f9b4982d044158c01fbd30acc7c59e8030684ce2d548d1e01589a6a246b1c24",
+          "bytes": 5210
+        },
+        "views/admin/RoleMatrixView.vue": {
+          "sha256": "307425f7a2a7b06abc28585e61c41c9a96ab142e98d20f23b09aadf81f983ca5",
+          "bytes": 1971
+        },
+        "views/dev/UIShowcaseView.vue": {
+          "sha256": "71809d458b089c8226323511ec55d3affb67d46bca0ca2924806b3ab72e6ec80",
+          "bytes": 10807
+        },
+        "views/user/AccountCenterView.vue": {
+          "sha256": "227c3bd0b76c28a55617f7a2fb40580ad4c29f274fff88f3be99117587c47720",
+          "bytes": 9824
+        },
+        "views/user/FeedbackView.vue": {
+          "sha256": "2df3988d17ef0db6450e64d607b9998142525870bef37f1284687611b36beb49",
+          "bytes": 3787
+        },
+        "views/user/ForumView.vue": {
+          "sha256": "0076bd600a225c54051c00c5d9a971f1b765ba6e5912026cd6209c2b8b8f2865",
+          "bytes": 5315
+        },
+        "views/user/NotificationsView.vue": {
+          "sha256": "9c595648f8b207e2d476a75d7b90414ef24b391f0b6cda9b6962d6c793d54964",
+          "bytes": 1517
+        },
+        "views/user/ResourceDetailView.vue": {
+          "sha256": "a2ead9629667a4c4aca7ca55dc7860334bb00922ce253b5f7c2f24f10c119810",
+          "bytes": 11230
+        },
+        "views/user/ResourcesView.vue": {
+          "sha256": "cb6892899288e977feead0449ae8318aee9e0596af5b2f69fad26848ca9ab693",
+          "bytes": 4769
+        },
+        "views/user/ReviewsView.vue": {
+          "sha256": "5ef41a3575729e686874fae6a906f6cd90e93a245b9b29575be4cdd7e693be08",
+          "bytes": 5430
+        },
+        "views/user/TaskWorkspaceView.vue": {
+          "sha256": "50bb586bb0c2a364e7122c217c1002fd710cca149e0d369017c0869a806004ec",
+          "bytes": 3491
+        }
+      },
+      "fileCount": 118,
+      "manifestSha256": "d085f465912be5620a1c78e109a48883d572a6574dda7ba5bca16e67d7df5da1",
+      "sameRelativePathCount": 68,
+      "exactByteMatches": [
+        "App.vue",
+        "api/http.ts",
+        "components/ui/ConfirmDialog.vue",
+        "components/ui/DataTable.vue",
+        "components/ui/DetailSection.vue",
+        "components/ui/DrawerForm.vue",
+        "components/ui/EmptyState.vue",
+        "components/ui/EntityCard.vue",
+        "components/ui/EntityMediaEditor.vue",
+        "components/ui/ErrorState.vue",
+        "components/ui/FilterBar.vue",
+        "components/ui/FormSection.vue",
+        "components/ui/HeroSection.vue",
+        "components/ui/ImageUploader.vue",
+        "components/ui/LoadingState.vue",
+        "components/ui/MediaGallery.vue",
+        "components/ui/MediaPlaceholder.vue",
+        "components/ui/MegaMenu.vue",
+        "components/ui/MenuTrigger.vue",
+        "components/ui/MetricCard.vue",
+        "components/ui/MobileMenu.vue",
+        "components/ui/PageHeader.vue",
+        "components/ui/PaginationBar.vue",
+        "components/ui/QuickActionCard.vue",
+        "components/ui/SearchInput.vue",
+        "components/ui/SectionHeader.vue",
+        "components/ui/SortableMediaList.vue",
+        "components/ui/StatCard.vue",
+        "components/ui/StatusBadge.vue",
+        "components/ui/WorkflowTimeline.vue",
+        "config/demoContent.ts",
+        "config/moduleConfig.ts",
+        "config/surfacePolicy.ts",
+        "config/terminology.ts",
+        "config/uiDna.ts",
+        "config/uiProfile.ts",
+        "layouts/AdminLayout.vue",
+        "layouts/PublicLayout.vue",
+        "locales/index.ts",
+        "main.ts",
+        "stores/auth.ts",
+        "utils/media.ts",
+        "utils/presentation.ts",
+        "views/AccessDeniedView.vue",
+        "views/HomeView.vue",
+        "views/LoginView.vue",
+        "views/admin/AdminTableView.vue",
+        "views/admin/DashboardView.vue",
+        "views/admin/MediaAdminView.vue",
+        "views/admin/ReviewAdminView.vue",
+        "views/admin/RoleMatrixView.vue",
+        "views/dev/UIShowcaseView.vue",
+        "views/user/AccountCenterView.vue",
+        "views/user/FeedbackView.vue",
+        "views/user/ForumView.vue",
+        "views/user/NotificationsView.vue",
+        "views/user/ResourceDetailView.vue",
+        "views/user/ResourcesView.vue",
+        "views/user/ReviewsView.vue",
+        "views/user/TaskWorkspaceView.vue"
+      ]
+    },
+    "library": {
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/customer/frontend/src",
+      "files": {
+        "main.js": {
+          "sha256": "8660836bdd366f30e65ed1dc3c9df95b14e54ff932248e54374be0c0f10f72d7",
+          "bytes": 16883
+        },
+        "style.css": {
+          "sha256": "10ad197a754ddf0646a9643dfac30212d67b17edd57231a4d61ff8c78841ab37",
+          "bytes": 10772
+        },
+        "validation.js": {
+          "sha256": "b40e1a06f7cfdd436d830539a76a83e1f8f1f588874f659023c711079bd0ba65",
+          "bytes": 407
+        }
+      },
+      "fileCount": 3,
+      "manifestSha256": "9bac1c21590b2928f9bfa8c3e724b6b5b64eb613f28159c1610396119fbfddb6",
+      "sameRelativePathCount": 0,
+      "exactByteMatches": []
+    },
+    "room-booking": {
+      "path": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/coherent-demo-rooms-20260908T135629Z/customer/frontend/src",
+      "files": {
+        "app.js": {
+          "sha256": "f1a9ad6efdde91507735c2dff6d11a1862c6e80874b7f8c0875ecaeddcdc51c3",
+          "bytes": 29459
+        },
+        "domain.mjs": {
+          "sha256": "fc8ddb89e38b4ff3c2548c78d2d7d33d23640bec5571347a5f97859b13e8ae48",
+          "bytes": 1026
+        },
+        "hooks.mjs": {
+          "sha256": "98839df47f9cb0053b778566fe8211e19482d429e1ec7a39427ae63c5111b2c3",
+          "bytes": 2600
+        },
+        "styles.css": {
+          "sha256": "8124dbb601c663ce62aa3fc4f8c1163082403eecb5c4d595bb0fec93170776b5",
+          "bytes": 16570
+        }
+      },
+      "fileCount": 4,
+      "manifestSha256": "839ebe6a5777fb87bf7e10f99b4eec1634bd7720b346da51e1038c6dca04e1a0",
+      "sameRelativePathCount": 1,
+      "exactByteMatches": []
+    }
+  },
+  "screenshotsViewed": [
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/pet-clinic-materialization-v1/p6-v1-post-p7-revalidation/screenshots/owner-resources-1440x900.png",
+      "sha256": "ab6ded1fb55817b38ecc3caa0877096a9b6f64d352f1ce8cd3616d69339ba0d8"
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/initial-validation/revalidation/stage5/desktop-librarian-approved-detail.png",
+      "sha256": "6b1639c66a24807091c615c8a8bf0705ca4ef42b4875fe42300894de1aab8da2"
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/coherent-demo-rooms-20260908T135629Z/execution/initial-acceptance/revalidation/stage5/roomsManager-desktop-0.png",
+      "sha256": "ce26cec63ea99d18ae68a19185a6b743544994f71475131f13b41204d927712d"
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/coherent-demo-rooms-20260908T135629Z/execution/initial-acceptance/revalidation/stage5/rooms-medium-0.png",
+      "sha256": "10264a3d1ce235f2464fd682bf63c1826abb1f9ad9c15a337f5a4c10fc984c7a"
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/validation/runnable-compositions-v1/render/ProductLanding-desktop.png",
+      "sha256": "a6022f10c852baaccec2f0300a3996b0ebd11320a2b99b8625743adb61f3dc4f"
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/factory-v2/validation/runnable-compositions-v1/render/MediaBrowse-desktop.png",
+      "sha256": "25610a92aa8c6fcc510962c071bf860be42bb1f43c31ab0395d08da597344976"
+    }
+  ],
+  "historicalReceipts": {
+    "requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/benchmark-result.json": {
+      "sha256": "5ee9b0a3fec602cad11110a054be309706deaabe9f1cabfd45956b1cf910bbef",
+      "status": null,
+      "summary": null,
+      "firstFinding": null
+    },
+    "requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a8-20260905T072800Z/initial-validation/revalidation/stage5/visual-qa-result.json": {
+      "sha256": "a3111d868ab32c82440c39d169034a2b1427e51bbf39c4c1ec3857b1b16a77c0",
+      "status": "PASS",
+      "summary": {
+        "cosmeticFindings": 0,
+        "criticalFindings": 0,
+        "importantFindings": 0,
+        "screenshots": 48,
+        "viewports": 4
+      },
+      "firstFinding": null
+    },
+    "requirement-workflow/runs/coherent-demo-rooms-20260908T135629Z/execution/initial-acceptance/revalidation/stage5/visual-qa-result.json": {
+      "sha256": "7299dd1254a2e59b5c4bbd99b3f5146772b673d54be3b30934d7b1b856fe31f8",
+      "status": "FAIL",
+      "summary": {
+        "cosmeticFindings": 0,
+        "criticalFindings": 120,
+        "importantFindings": 0,
+        "screenshots": 108,
+        "viewports": 3
+      },
+      "firstFinding": {
+        "code": "CONSOLE_RUNTIME_ERROR",
+        "element": null,
+        "evidence": {
+          "console": [
+            {
+              "location": {
+                "column": 0,
+                "columnNumber": 0,
+                "line": 0,
+                "lineNumber": 0,
+                "url": "http://127.0.0.1:58233/api/auth/me"
+              },
+              "text": "Failed to load resource: the server responded with a status of 401 ()",
+              "type": "error"
+            }
+          ]
+        },
+        "message": "Critical console error captured.",
+        "route": "/login",
+        "severity": "CRITICAL",
+        "viewport": "desktop"
+      }
+    }
+  },
+  "comparisonBaseline": "Current root source, not reconstructed historical root",
+  "missingClaimedArtifacts": [
+    "reports/ui-dna/current-ui-dna.json",
+    "reports/ui-dna"
+  ]
+}

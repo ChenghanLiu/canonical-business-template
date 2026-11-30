@@ -1,0 +1,121 @@
+{
+  "task": "AUDIT_V1_CANONICAL_TEMPLATE_REUSE_AND_DESIGN_V2_MIGRATION",
+  "status": "AUDIT_DESIGN_COMPLETE",
+  "repository": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+  "gitHead": "61ba1e70dbcee90dd9b10970f645a7dbd814f721",
+  "auditDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/architecture-audits/v1-template-reuse-v2-migration-20261001T055448Z",
+  "hypothesisVerdict": "PARTIALLY SUPPORTED",
+  "earlyCopyConversionInheritance": "STRONGLY_SUPPORTED",
+  "allV1BranchesCopyCanonicalFrontend": false,
+  "aestheticCausalityProvenByThisAudit": false,
+  "factoryV2AlreadyCopiesFoundation": true,
+  "factoryV2AlreadySuppliesCompletePageReferences": true,
+  "factoryV2CanonicalReferenceFiles": 12,
+  "minimumMigration": "Runnable domain-neutral composition seeding and deliberate visual activation, using the existing Builder call",
+  "recommendedOption": "B",
+  "finisherDisposition": "OPTIONAL ONLY",
+  "nextImplementationExperiment": "IMPLEMENT_FACTORY_V2_RUNNABLE_CANONICAL_COMPOSITION_STARTER",
+  "recommendationImplemented": false,
+  "restoreV1PlannerOrSemanticPipeline": false,
+  "compositionFamilies": [
+    "Product Entry",
+    "Product Landing",
+    "Media Entity Browse",
+    "Detail / Active Work",
+    "Two-Pane Form / Records",
+    "Operational Dashboard",
+    "Management"
+  ],
+  "crossCuttingFoundation": "Global Navigation Shell / centered canvas / shared typography and rhythm / surfaces and states",
+  "historicalSamples": [
+    {
+      "sample": "pet-clinic-copy-conversion",
+      "sourceFiles": 118,
+      "sharedCanonicalPaths": 68,
+      "exactByteMatches": 60,
+      "statusLimit": "Preserved real conversion snapshot, not represented as final aesthetic acceptance"
+    },
+    {
+      "sample": "a8-blackbox-accepted",
+      "sourceFiles": 3,
+      "sharedCanonicalPaths": 0,
+      "exactByteMatches": 0,
+      "statusLimit": "Historically accepted functional benchmark, not proof of human-rated visual superiority"
+    },
+    {
+      "sample": "b14-blackbox-not-accepted",
+      "sourceFiles": 3,
+      "sharedCanonicalPaths": 0,
+      "exactByteMatches": 0,
+      "statusLimit": "Generated but blocked by asset environment prerequisite; architectural contrast only"
+    }
+  ],
+  "evidenceLimits": [
+    "Current canonical source is the comparison baseline; historical canonical revision was not reconstructed",
+    "Original service/lab/resort/grocery Desktop customer sources are absent at their recorded locations",
+    "No runtime or visual measurement was performed; source similarity is not a visual score",
+    "Latest Finisher V3 has no validated AFTER runtime rendering",
+    "TaskWorkspace uses split-grid without a matching root CSS rule; extraction must not treat intended columns as proven",
+    "V1 P4 YAML UI writes alone do not synchronize frontend TypeScript preset selection"
+  ],
+  "calls": {
+    "provider": 0,
+    "builder": 0,
+    "fixer": 0,
+    "finisher": 0,
+    "customerGeneration": 0,
+    "benchmark": 0,
+    "customerRuntime": 0,
+    "testsOrBuilds": 0,
+    "aiGeneratedImages": 0
+  },
+  "productionEdits": {
+    "customer": 0,
+    "framework": 0,
+    "v1": 0,
+    "factoryV2": 0,
+    "canonicalFrontend": 0,
+    "backend": 0,
+    "requirements": 0,
+    "historicalEvidence": 0
+  },
+  "preservation": {
+    "status": "PASS",
+    "protectedFilesBefore": 69339,
+    "protectedFilesAfter": 69339,
+    "protectedChangedPaths": [],
+    "gitIdentityUnchanged": true,
+    "trackedDiffSha256": "5f80b892dbdd8d9d1ab34d0dfc478678dd60e09b54e772119858f87a8a5daaa0",
+    "stagedDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "excludedGeneratedDirectories": [".git", ".venv", "__pycache__", "dist", "node_modules", "target", "venv"],
+    "selectedExternalFrontendManifestsUnchangedDuringComparison": true,
+    "gitDiffCheck": "PASS"
+  },
+  "requiredReportItems": 46,
+  "sourceExcerptCount": 65,
+  "auditVerification": {
+    "status": "PASS",
+    "all46ReportItemsPresent": true,
+    "createdFileInventoryMatches": true,
+    "allSourceExcerptHashesStillMatch": true,
+    "absoluteSourceLinksExist": true,
+    "comparisonMetricsMatchReport": true,
+    "auditScriptSyntax": "PASS",
+    "auditJsonParse": "PASS"
+  },
+  "auditFilesCreated": [
+    "preservation.py",
+    "preservation-before.json",
+    "preservation-after.json",
+    "preservation-result.json",
+    "compare_sources.py",
+    "source-comparison.json",
+    "SOURCE_COMPARISON.md",
+    "collect_evidence.py",
+    "source-evidence.json",
+    "EVIDENCE_INDEX.md",
+    "AUDIT_V1_CANONICAL_TEMPLATE_REUSE_AND_DESIGN_V2_MIGRATION_REPORT.md",
+    "machine-result.json"
+  ],
+  "terminalAction": "STOP"
+}

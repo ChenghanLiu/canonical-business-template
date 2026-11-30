@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "phase": "A",
+  "previousSparkDependency": {
+    "source": "User-global ~/.codex/config.toml model inherited because the shared workflow invocation omitted --model",
+    "model": "gpt-5.3-codex-spark",
+    "historicalBlocker": "Spark provider limit during acceptance-adapter generation; no quota diagnosis performed"
+  },
+  "configuredGeneralModel": "gpt-6-astra",
+  "configurationAuthority": "CODEX_MODEL with shared DEFAULT_CODEX_MODEL",
+  "effectiveSmokeModel": "gpt-6-astra",
+  "generationUsesGeneralModel": true,
+  "adapterGenerationUsesGeneralModel": true,
+  "repairUsesGeneralModel": true,
+  "pathProof": "14 focused invocation tests; live generation/adapter/repair evidence is recorded separately for A2 when reached",
+  "sparkDefaultRemoved": true,
+  "sparkAutomaticFallbackDisabled": true,
+  "automaticModelCascade": false,
+  "managedAuthPreserved": true,
+  "confinementPreserved": true,
+  "liveSmokeStatus": "PASS",
+  "liveSmokeInvocations": 1,
+  "liveSmokeDurationSeconds": 8.966,
+  "effectiveModelIsSpark": false,
+  "globalUserModelConfigChanged": false,
+  "audit": {
+    "changedExistingFrameworkFiles": [
+      "requirement-workflow/blackbox/generation/provider/boundary.py"
+    ],
+    "newFiles": [
+      "requirement-workflow/blackbox/generation/provider/README.md",
+      "requirement-workflow/blackbox/generation/tests/test_provider_model.py"
+    ],
+    "historicalUnchanged": {
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r5-20260905T021656Z": true,
+      "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r5-20260905T021656Z": true,
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/java-spring-boot-stable-track-benchmark-a-20260905T023615Z": true,
+      "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/java-spring-boot-stable-track-benchmark-a-20260905T023615Z": true,
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z": true,
+      "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r4-20260905T010101Z": true,
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r2-20260904T153000": true,
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-20260904T151500": true,
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r3-20260904T162000": true,
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r3-20260904T163000": true,
+      "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/black-box-agentic-v1-clean-e2e-benchmark-custom-print-r3-20260904T163000": true
+    },
+    "globalCodexConfigByteIdentical": false,
+    "globalConfigDeltaOnlyNativeCLIWorkspaceTrustRegistration": true,
+    "globalModelConfigUnchanged": true,
+    "agentAuthConfigEdits": 0
+  },
+  "focusedTests": {
+    "status": "PASS",
+    "testsRun": 14,
+    "passed": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "durationSeconds": 0.031
+  },
+  "regressions": {
+    "status": "PASS",
+    "groups": {
+      "stage1": {
+        "status": "PASS",
+        "testsRun": 16,
+        "passed": 16,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 0.02,
+        "modules": [
+          "tests/test_acceptance_plan_stage1.py"
+        ],
+        "skipReasons": []
+      },
+      "stage2": {
+        "status": "PASS",
+        "testsRun": 140,
+        "passed": 140,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 44.494,
+        "modules": [
+          "generation/tests/test_stage2_generation.py",
+          "generation/tests/test_backend_build_verifier.py",
+          "generation/tests/test_codex_confinement.py",
+          "generation/tests/test_finding_handoff.py",
+          "generation/tests/test_node_test_policy.py",
+          "generation/tests/test_frontend_verification.py",
+          "generation/tests/test_frontend_integration.py",
+          "generation/tests/test_provider_model.py"
+        ],
+        "skipReasons": []
+      },
+      "stage3": {
+        "status": "PASS",
+        "testsRun": 19,
+        "passed": 19,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 1.345,
+        "modules": [
+          "backend_acceptance/tests/test_backend_acceptance.py"
+        ],
+        "skipReasons": []
+      },
+      "stage4": {
+        "status": "PASS",
+        "testsRun": 24,
+        "passed": 24,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 1.491,
+        "modules": [
+          "browser_acceptance/tests/test_browser_acceptance.py"
+        ],
+        "skipReasons": []
+      },
+      "stage5": {
+        "status": "PASS",
+        "testsRun": 20,
+        "passed": 20,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 0.155,
+        "modules": [
+          "visual_qa/tests/test_visual_qa.py",
+          "ui_diversity/tests/test_ui_diversity.py"
+        ],
+        "skipReasons": []
+      },
+      "stage6": {
+        "status": "PASS",
+        "testsRun": 46,
+        "passed": 46,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 52.519,
+        "modules": [
+          "repair/tests/test_bounded_repair.py",
+          "repair/tests/test_real_revalidation.py"
+        ],
+        "skipReasons": []
+      },
+      "stage7": {
+        "status": "PASS",
+        "testsRun": 31,
+        "passed": 30,
+        "skipped": 1,
+        "failures": 0,
+        "errors": 0,
+        "durationSeconds": 5.518,
+        "modules": [
+          "delivery/tests/test_portable_delivery.py"
+        ],
+        "skipReasons": [
+          "bounded live delivery smoke is opt-in"
+        ]
+      }
+    },
+    "testsRun": 296,
+    "passed": 295,
+    "skipped": 1,
+    "durationSeconds": 105.648
+  },
+  "evidenceDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/general-codex-provider-switch-20260905T030733Z",
+  "unrelatedFrameworkSemanticsChanged": false
+}

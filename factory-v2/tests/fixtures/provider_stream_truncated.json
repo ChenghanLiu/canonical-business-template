@@ -1,0 +1,20 @@
+{
+  "provenance": "Sanitized head/tail of electronic-tendering-screenshot-guided-20261013T001931Z provider attempt-1; missing middle deliberately NOT reconstructed",
+  "captureTruncated": true,
+  "exitCode": 0,
+  "events": [
+    {"type": "thread.started", "thread_id": "fixture-thread"},
+    {"type": "turn.started"},
+    {"type": "error", "message": "Reconnecting... 2/5 (stream disconnected before completion: IO error: Broken pipe (os error 32))"},
+    {"type": "error", "message": "Reconnecting... 3/5 (stream disconnected before completion: websocket closed by server before response.completed)"},
+    {"type": "error", "message": "Reconnecting... 4/5 (stream disconnected before completion: websocket closed by server before response.completed)"},
+    {"type": "error", "message": "Reconnecting... 5/5 (stream disconnected before completion: IO error: Broken pipe (os error 32))"},
+    {"type": "item.completed", "item": {"id": "item_0", "type": "error", "message": "Falling back from WebSockets to HTTPS transport. stream disconnected before completion: IO error: Broken pipe (os error 32)"}},
+    {"type": "item.started", "item": {"id": "item_4", "type": "command_execution", "command": "sanitized inspection", "status": "in_progress"}},
+    "...[truncated]...",
+    {"type": "item.started", "item": {"id": "item_27", "type": "command_execution", "command": "sanitized syntax verification", "status": "in_progress"}},
+    {"type": "item.completed", "item": {"id": "item_27", "type": "command_execution", "command": "sanitized syntax verification", "status": "completed", "exit_code": 0}},
+    {"type": "item.completed", "item": {"id": "item_28", "type": "agent_message", "text": "Presentation changes produced; full build and independent browser screenshots not executed."}},
+    {"type": "turn.completed", "usage": {"input_tokens": 1608266, "cached_input_tokens": 1523712, "cache_write_input_tokens": 0, "output_tokens": 12001, "reasoning_output_tokens": 499}}
+  ]
+}

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Controlled test fixture</title>
+<body><h1>Counter</h1><output data-testid="value">Loading</output><button data-testid="increment">Increment</button>
+<script>
+const value = document.querySelector('output');
+async function update(method) {
+  const response = await fetch('/api/counter', { method });
+  value.textContent = String((await response.json()).value);
+}
+document.querySelector('button').onclick = () => update('POST');
+update('GET');
+</script></body></html>

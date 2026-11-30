@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "task": "IMPLEMENT_STAGE_2_BOUNDED_EVIDENCE_COLLECTION_AND_ASSET_RESILIENCE",
+  "status": "COMPLETE",
+  "completedAt": "2026-09-06T09:41:37.826273+00:00",
+  "activeRepository": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+  "stage2ExecutionModelBefore": "EARLY_ASSET_GATE_THEN_SERIAL_PARTIAL_COLLECT_ALL; compose ps mislabeled HTTP",
+  "stage2ExecutionModelAfter": "BOUNDED_DEPENDENCY_AWARE_EVIDENCE_COLLECTION",
+  "boundedCollectAllImplemented": true,
+  "requiredAssetStillStrict": true,
+  "independentEngineeringEvidencePreservedAfterAssetFailure": true,
+  "independentBranches": [
+    "backend build",
+    "frontend build",
+    "declared tests without missing asset inputs"
+  ],
+  "dependentChecks": [
+    "explicit asset build/test consumers",
+    "backend tests after backend build",
+    "coupled Compose runtime after applicable builds",
+    "HTTP after startup",
+    "asset serving after acquisition and frontend HTTP"
+  ],
+  "dependencyLimit": "Custom executable build dependencies must be declared in the acquisition plan; no source-code oracle or arbitrary script dependency inference.",
+  "unsafeMetadataAndProtectedMutationRemainFailClosed": true,
+  "retryImplemented": true,
+  "retryableStatuses": [
+    429,
+    502,
+    503,
+    504
+  ],
+  "retryableTransportErrors": [
+    "timeout",
+    "connection reset",
+    "connection abort",
+    "remote disconnect"
+  ],
+  "maxRetryAttempts": 2,
+  "maximumAcquisitionAttempts": 3,
+  "attemptBudgetScope": "Per asset across all candidates, not per provider",
+  "perAttemptDeadlineSeconds": 15,
+  "batchDeadlineSeconds": 60,
+  "retryAfterSupported": true,
+  "maximumWaitSeconds": 5,
+  "longRetryAfterBehavior": "Suppress retry, do not truncate delay and retry early",
+  "defaultBackoffSeconds": [
+    1,
+    2
+  ],
+  "infiniteRetry": false,
+  "alternateProviderFallbackImplemented": true,
+  "fallbackPolicy": "At most two predeclared distinct-host licensed mirrors; expected SHA-256 binds identical bytes; deterministic order.",
+  "arbitraryCopyrightedSearchFallback": false,
+  "failedProviderAttemptsPreserved": true,
+  "successfulProviderProvenancePreserved": true,
+  "cacheImplemented": false,
+  "cacheType": "DEFERRED",
+  "cacheHitObservable": "NOT_APPLICABLE",
+  "provenancePreservedOnCache": "NOT_APPLICABLE",
+  "cacheDeferralReason": "Trusted shared ownership, poisoning protection and byte/provenance lifecycle are outside this small acquisition-only change.",
+  "customerSourceOrAcceptanceReusedThroughCache": false,
+  "stage2ResultSchemaChanged": true,
+  "stage2ResultSchemaChangeKind": "Additive fields in existing native result; existing statuses and schemaVersion retained.",
+  "parallelStage2StatusModelAdded": false,
+  "canonicalGenerationResultSchemaChanged": false,
+  "completedPortableAssetManifestContractChanged": false,
+  "acquisitionOnlyPlan": "demo-asset-acquisition.json; SHA-256-bound pending manifest; not used by Stage 3-7 offline validation.",
+  "firstBlockerPreserved": true,
+  "firstBlockerOrder": [
+    "invocation",
+    "structuredGenerationResult",
+    "demoAssets",
+    "backendBuild",
+    "frontendBuild",
+    "customerTests",
+    "runtimeStartup"
+  ],
+  "realHttpProbesImplemented": true,
+  "httpScope": "Root HTTP 2xx-4xx transport response; no business-health claim and no followed redirects.",
+  "composePsAloneCanPassHttp": false,
+  "requiredAssetServingStillStrict": true,
+  "ownedRuntimeCleanupVerified": true,
+  "historicalB14Changed": false,
+  "historicalEvidenceChanged": false,
+  "historicalCustomerSourceChanged": false,
+  "historicalCustomerWorkspacesRehashed": false,
+  "acceptanceCriteriaChanged": false,
+  "stage3SemanticsChanged": false,
+  "stage4SemanticsChanged": false,
+  "stage5SemanticsChanged": false,
+  "stage6RepairBudgetChanged": false,
+  "stage7DeliveryContractChanged": false,
+  "benchmarkStarted": false,
+  "codexCustomerGenerationInvocations": 0,
+  "acceptanceAdapterSimplificationImplemented": false,
+  "focusedTestsPassed": true,
+  "focusedTestsCount": 31,
+  "fullRegressionPassed": true,
+  "regressionPassed": 455,
+  "regressionSkipped": 1,
+  "regressionAccountingScope": "Python Stage 1-7 including generation/provider/assets/delivery/diversity; Maven counted separately.",
+  "mavenTestsPackage": "PASS",
+  "mavenTestsPerInvocation": 26,
+  "frontendBuild": "PASS",
+  "syntaxChecks": "PASS",
+  "gitDiffCheck": "PASS",
+  "gitFsckFull": "PASS",
+  "regressionChecks": {
+    "stage1": {
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 2.224,
+      "testsRun": 83,
+      "skipped": 0
+    },
+    "stage2": {
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 70.913,
+      "testsRun": 205,
+      "skipped": 0
+    },
+    "stage3": {
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/backend_acceptance/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.766,
+      "testsRun": 23,
+      "skipped": 0
+    },
+    "stage4": {
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/browser_acceptance/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.43,
+      "testsRun": 28,
+      "skipped": 0
+    },
+    "stage5": {
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/visual_qa/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.087,
+      "testsRun": 14,
+      "skipped": 0
+    },
+    "diversity": {
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/ui_diversity/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.09,
+      "testsRun": 8,
+      "skipped": 0
+    },
+    "stage6": {
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/repair/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 48.013,
+      "testsRun": 50,
+      "skipped": 0
+    },
+    "stage7": {
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 12.465,
+      "testsRun": 45,
+      "skipped": 1
+    },
+    "maven-test": {
+      "command": [
+        "mvn",
+        "test"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 11.431,
+      "testsRun": null,
+      "skipped": 0
+    },
+    "maven-package": {
+      "command": [
+        "mvn",
+        "package"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 12.819,
+      "testsRun": null,
+      "skipped": 0
+    },
+    "frontend-build": {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 4.676,
+      "testsRun": null,
+      "skipped": 0
+    },
+    "python-syntax": {
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-c",
+        "import ast,pathlib; paths=list(pathlib.Path('requirement-workflow/blackbox').rglob('*.py')); [ast.parse(p.read_text(encoding='utf-8'), filename=str(p)) for p in paths]; print(len(paths))"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.189,
+      "testsRun": null,
+      "skipped": 0
+    },
+    "node-syntax": {
+      "command": [
+        "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-c",
+        "import pathlib,subprocess; paths=list(pathlib.Path('requirement-workflow/blackbox').rglob('*.cjs'))+list(pathlib.Path('requirement-workflow/blackbox').rglob('*.mjs')); [subprocess.check_call(['node','--check',str(p)]) for p in paths]; print(len(paths))"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.193,
+      "testsRun": null,
+      "skipped": 0
+    },
+    "git-diff-check": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 0.141,
+      "testsRun": null,
+      "skipped": 0
+    },
+    "git-fsck": {
+      "command": [
+        "git",
+        "fsck",
+        "--full"
+      ],
+      "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 1.076,
+      "testsRun": null,
+      "skipped": 0
+    }
+  },
+  "requiredTestResults": {
+    "HTTP 429 independent evidence": "PASS",
+    "transient retry recovery": "PASS",
+    "retry exhaustion": "PASS",
+    "Retry-After": "PASS",
+    "permanent 404": "PASS",
+    "invalid image payload": "PASS",
+    "provider fallback": "PASS",
+    "all providers fail": "PASS",
+    "multiple independent failures": "PASS",
+    "runtime prerequisite": "PASS",
+    "local asset serving dependency": "PASS",
+    "Stage 2 aggregation": "PASS"
+  },
+  "nativeDockerFixtureProof": {
+    "status": "PASS",
+    "cases": {
+      "persistent-429": {
+        "stage2Status": "FAIL",
+        "assetStatus": "ENVIRONMENT_BLOCKED",
+        "backendBuild": "PASS",
+        "frontendBuild": "PASS",
+        "runtimeStatus": "PASS",
+        "backendProbe": {
+          "status": "PASS",
+          "url": "http://127.0.0.1:60174/",
+          "httpStatus": 404,
+          "scope": "HTTP_REACHABILITY_ONLY"
+        },
+        "frontendProbe": {
+          "status": "PASS",
+          "url": "http://127.0.0.1:60175/",
+          "httpStatus": 200,
+          "scope": "HTTP_REACHABILITY_ONLY"
+        },
+        "servedAssets": {
+          "status": "NOT_RUN",
+          "blockedBy": [
+            "demoAssets"
+          ],
+          "reason": "Acquisition/validation prerequisite failed."
+        },
+        "cleanup": {
+          "status": "PASS",
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": " Container bb_acceptance_3c0737178e2946309ff0-backend-1  Stopping\n Container bb_acceptance_3c0737178e2946309ff0-frontend-1  Stopping\n Container bb_acceptance_3c0737178e2946309ff0-frontend-1  Stopped\n Container bb_acceptance_3c0737178e2946309ff0-frontend-1  Removing\n Container bb_acceptance_3c0737178e2946309ff0-frontend-1  Removed\n Container bb_acceptance_3c0737178e2946309ff0-backend-1  Stopped\n Container bb_acceptance_3c0737178e2946309ff0-backend-1  Removing\n Container bb_acceptance_3c0737178e2946309ff0-backend-1  Removed\n Network bb_acceptance_3c0737178e2946309ff0_default  Removing\n Network bb_acceptance_3c0737178e2946309ff0_default  Removed\n",
+          "durationSeconds": 10.476
+        },
+        "runtimeIdentity": "bb_acceptance_3c0737178e2946309ff0"
+      },
+      "localized-serving": {
+        "stage2Status": "PASS_TO_BLACK_BOX_VALIDATION",
+        "assetStatus": "PASS",
+        "backendBuild": "PASS",
+        "frontendBuild": "PASS",
+        "runtimeStatus": "PASS",
+        "backendProbe": {
+          "status": "PASS",
+          "url": "http://127.0.0.1:60188/",
+          "httpStatus": 404,
+          "scope": "HTTP_REACHABILITY_ONLY"
+        },
+        "frontendProbe": {
+          "status": "PASS",
+          "url": "http://127.0.0.1:60189/",
+          "httpStatus": 200,
+          "scope": "HTTP_REACHABILITY_ONLY"
+        },
+        "servedAssets": {
+          "status": "PASS",
+          "assets": [
+            {
+              "byteLength": 101,
+              "contentHash": "159a3305d158a1fd576e394c9b28c02e8b15da617ed62ba3ff4b8a8dfd1f63b2",
+              "height": 24,
+              "licenseId": "CC0-1.0",
+              "licenseNote": "Test-only binary; mock acquisition, not live-web provenance.",
+              "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+              "localPath": "frontend/demo-assets/photo.png",
+              "mimeType": "image/png",
+              "origin": "WEB",
+              "publicPath": "/demo-assets/photo.png",
+              "required": true,
+              "retrievedAt": "2026-09-06T09:38:33Z",
+              "sourceProvider": "Controlled unit-test transport",
+              "sourceUrl": "https://assets.example.org/sample.png",
+              "width": 24
+            }
+          ],
+          "acquiredCount": 0,
+          "downloadCount": 0,
+          "totalBytes": 101,
+          "acquisition": [],
+          "acquisitionPlanHash": null,
+          "executionSafe": true,
+          "served": [
+            {
+              "publicPath": "/demo-assets/photo.png",
+              "httpStatus": 200,
+              "contentHash": "159a3305d158a1fd576e394c9b28c02e8b15da617ed62ba3ff4b8a8dfd1f63b2"
+            }
+          ],
+          "frontendBaseUrl": "http://127.0.0.1:60189"
+        },
+        "cleanup": {
+          "status": "PASS",
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": " Container bb_acceptance_4f9f216b72b64908bc72-backend-1  Stopping\n Container bb_acceptance_4f9f216b72b64908bc72-frontend-1  Stopping\n Container bb_acceptance_4f9f216b72b64908bc72-frontend-1  Stopped\n Container bb_acceptance_4f9f216b72b64908bc72-frontend-1  Removing\n Container bb_acceptance_4f9f216b72b64908bc72-frontend-1  Removed\n Container bb_acceptance_4f9f216b72b64908bc72-backend-1  Stopped\n Container bb_acceptance_4f9f216b72b64908bc72-backend-1  Removing\n Container bb_acceptance_4f9f216b72b64908bc72-backend-1  Removed\n Network bb_acceptance_4f9f216b72b64908bc72_default  Removing\n Network bb_acceptance_4f9f216b72b64908bc72_default  Removed\n",
+          "durationSeconds": 10.582
+        },
+        "runtimeIdentity": "bb_acceptance_4f9f216b72b64908bc72"
+      }
+    },
+    "customerBenchmark": false,
+    "imageTransport": "Controlled test-only bytes/429; not live-web copyright or customer acceptance proof."
+  },
+  "productionFilesChanged": [
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py",
+      "categories": [
+        "Stage-2 orchestration",
+        "result/evidence fields"
+      ],
+      "sha256": "19b4b54eadc7f7f30ce4db1d770940ed04cb1c280aa456b509cf8d8e7696de06"
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/demo_assets.py",
+      "categories": [
+        "asset retry",
+        "asset fallback",
+        "acquisition-only request validation"
+      ],
+      "sha256": "be75f54c741d7c320c2c1bb518134cb2e428d811ae38412f27590aab0be7c323"
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/stage2_runtime.py",
+      "categories": [
+        "Stage-2 orchestration",
+        "owned runtime and HTTP evidence"
+      ],
+      "sha256": "b7fd438ef7bf271382febba353082d5e0969552da81bad8bed07862b536bc368"
+    },
+    {
+      "path": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/DEMO_CONTENT_AND_ASSETS.md",
+      "categories": [
+        "documentation"
+      ],
+      "sha256": "0cdfb683f49003214ccc3f52c705c52124f39e6e408ee9a7f7331ddee3760c6e"
+    }
+  ],
+  "testFilesChanged": [
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/tests/test_stage2_generation.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/tests/test_node_test_policy.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/tests/test_asset_resilience.py",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/tests/test_stage2_resilience.py"
+  ],
+  "preservation": {
+    "baselineFilesChecked": 2105,
+    "historicalFilesChecked": 1379,
+    "onlyExpectedExistingFilesChanged": true,
+    "changedExistingFiles": [
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/DEMO_CONTENT_AND_ASSETS.md",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/demo_assets.py",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/provider/boundary.py",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/tests/test_node_test_policy.py",
+      "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/tests/test_stage2_generation.py"
+    ],
+    "unexpectedChanges": [],
+    "ownedResourceAbsenceChecks": [
+      {
+        "command": [
+          "docker",
+          "ps",
+          "-a",
+          "--filter",
+          "label=com.docker.compose.project=bb_acceptance_3c0737178e2946309ff0",
+          "--format",
+          "{{.ID}}"
+        ],
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "docker",
+          "network",
+          "ls",
+          "--filter",
+          "label=com.docker.compose.project=bb_acceptance_3c0737178e2946309ff0",
+          "--format",
+          "{{.ID}}"
+        ],
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "docker",
+          "volume",
+          "ls",
+          "--filter",
+          "label=com.docker.compose.project=bb_acceptance_3c0737178e2946309ff0",
+          "--format",
+          "{{.Name}}"
+        ],
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "docker",
+          "ps",
+          "-a",
+          "--filter",
+          "label=com.docker.compose.project=bb_acceptance_4f9f216b72b64908bc72",
+          "--format",
+          "{{.ID}}"
+        ],
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "docker",
+          "network",
+          "ls",
+          "--filter",
+          "label=com.docker.compose.project=bb_acceptance_4f9f216b72b64908bc72",
+          "--format",
+          "{{.ID}}"
+        ],
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "docker",
+          "volume",
+          "ls",
+          "--filter",
+          "label=com.docker.compose.project=bb_acceptance_4f9f216b72b64908bc72",
+          "--format",
+          "{{.Name}}"
+        ],
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "evidenceRefs": [
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage2-resilience-20260906T092329Z/dependency-audit.md",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage2-resilience-20260906T092329Z/baseline.json",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage2-resilience-20260906T092329Z/verification-1/verification-result.json",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage2-resilience-20260906T092329Z/verification-2/verification-result.json",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage2-resilience-20260906T092329Z/focused-final/verification-result.json",
+    "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/stage2-resilience-20260906T092329Z/native-runtime-proof-final/result.json"
+  ],
+  "firstRegressionFailureResolution": "No-test absence regression corrected in production; exact legacy result shape retained; Docker startup-failure fixture now supplies valid normalized Compose and asserts scoped up/down.",
+  "recommendedNextPhase": "ACCEPTANCE_ADAPTER_ARCHITECTURE_SIMPLIFICATION",
+  "nextPhaseExecuted": false,
+  "reportPath": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/BLACK_BOX_AGENTIC_V1_STAGE2_BOUNDED_EVIDENCE_COLLECTION_AND_ASSET_RESILIENCE_REPORT.md",
+  "reportSha256": "0f1dbce71ec658b95ecf356bfad4129acd259db7395f2c205772ec2374bbfff4"
+}

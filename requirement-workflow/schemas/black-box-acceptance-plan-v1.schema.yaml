@@ -17,7 +17,6 @@ schema:
     status:
       - PASS
       - FAIL
-      - NEEDS_REQUIREMENT_CLARIFICATION
     evidenceRequirements:
       - BACKEND_API
       - BROWSER
@@ -29,6 +28,27 @@ schema:
       - REQUIRED
       - OPTIONAL
       - DOCUMENTARY
+  evidenceContract:
+    compilationMethod: MODEL_SEMANTIC_V2
+    preFreezeSemanticValidation: semantic_compiler.validate_semantic_result
+    atomicObservationFields: [kind, behavior, trigger, predicate, persistence, authorization, negativeCaseType]
+    behaviorTypes: [ACTION, PROPERTY]
+    actor: "ACTION and authorization facts require a source-backed participant. PROPERTY may use explicit null when no participant context is part of the fact. Empty strings and universal SYSTEM substitution are forbidden."
+    legacyObservation: "Archived observations without behavior retain their original nonempty actor validation; no post-freeze migration or classification."
+    observationKinds: [BACKEND_API, BROWSER, VISUAL]
+    sourceProvenance: "Exact original-language sourceQuote, known source ID, source hash and complete quote-span accounting."
+    atomicity: "One scalar primary observation per atom; independent/cross-layer predicates are compiled into separate atoms. semanticKey is globally unique and one customer-observable business fact is not multiplied by roles, states, screens, viewports, or evidence modalities."
+  requirementResolution:
+    authority: "requirementsResolution is an immutable pre-freeze semantic interpretation, preserving raw text and any material resolution decision."
+    modes: [AUTONOMOUS, HUMAN_REQUIRED]
+    humanRequired: LEGACY_NON_BLOCKING_METADATA
+    routingAuthority: acceptanceObligations[].evidenceRequirements
+    modalities: [BACKEND_API, BROWSER, VISUAL]
+    strengthOnly: [PERSISTENCE, AUTHORIZATION, NEGATIVE_BEHAVIOR]
+    unknownObservation: AUTONOMOUS_FROZEN_ASSUMPTION
+    visualAccounting: "VISUAL also requires BROWSER for per-obligation proof; Stage 5 remains an additional objective quality gate."
+    postFreezeTextClassification: forbidden
+    stage5Applicability: "Derived from required VISUAL obligations; rule files cannot override it."
   forbiddenCanonicalFields:
     - responsePath
     - collectionPath

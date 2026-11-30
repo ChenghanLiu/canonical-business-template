@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "requirementsHash": "f99859b9aebb5a98c69a1a4e2293b1dd6fc446dc87d86c0dc6b9680eb257dc51",
+  "obligations": [
+    {
+      "obligationId": "ACC-001",
+      "sourceRequirementId": "REQ-001",
+      "sourceQuote": "A member may cancel only their own pending reservation.",
+      "actor": "A member",
+      "preconditions": ["The reservation belongs to the member.", "The reservation is pending."],
+      "observation": {"kind": "BACKEND_API", "trigger": "Cancel the reservation.", "predicate": "The reservation is cancelled.", "persistence": true, "authorization": true, "negativeCaseType": "NONE"},
+      "sideEffects": []
+    },
+    {
+      "obligationId": "ACC-002",
+      "sourceRequirementId": "REQ-001",
+      "sourceQuote": "A member may cancel only their own pending reservation.",
+      "actor": "A member",
+      "preconditions": ["The reservation does not belong to the member.", "The reservation is pending."],
+      "observation": {"kind": "BACKEND_API", "trigger": "Attempt to cancel the reservation.", "predicate": "Cancellation is denied.", "persistence": true, "authorization": true, "negativeCaseType": "UNAUTHORIZED_ACTION"},
+      "sideEffects": ["The reservation is not cancelled."]
+    },
+    {
+      "obligationId": "ACC-003",
+      "sourceRequirementId": "REQ-001",
+      "sourceQuote": "A member may cancel only their own pending reservation.",
+      "actor": "A member",
+      "preconditions": ["The reservation belongs to the member.", "The reservation is not pending."],
+      "observation": {"kind": "BACKEND_API", "trigger": "Attempt to cancel the reservation.", "predicate": "Cancellation is denied.", "persistence": true, "authorization": true, "negativeCaseType": "INVALID_INPUT_OR_TRANSITION"},
+      "sideEffects": ["The attempted cancellation does not change the reservation state."]
+    },
+    {
+      "obligationId": "ACC-004",
+      "sourceRequirementId": "REQ-002",
+      "sourceQuote": "会员只能取消自己处于待处理状态的预约。",
+      "actor": "会员",
+      "preconditions": ["预约属于该会员。", "预约处于待处理状态。"],
+      "observation": {"kind": "BACKEND_API", "trigger": "取消该预约。", "predicate": "该预约被取消。", "persistence": true, "authorization": true, "negativeCaseType": "NONE"},
+      "sideEffects": []
+    },
+    {
+      "obligationId": "ACC-005",
+      "sourceRequirementId": "REQ-002",
+      "sourceQuote": "会员只能取消自己处于待处理状态的预约。",
+      "actor": "会员",
+      "preconditions": ["预约不属于该会员。", "预约处于待处理状态。"],
+      "observation": {"kind": "BACKEND_API", "trigger": "尝试取消该预约。", "predicate": "取消操作被拒绝。", "persistence": true, "authorization": true, "negativeCaseType": "UNAUTHORIZED_ACTION"},
+      "sideEffects": ["该预约未被取消。"]
+    },
+    {
+      "obligationId": "ACC-006",
+      "sourceRequirementId": "REQ-002",
+      "sourceQuote": "会员只能取消自己处于待处理状态的预约。",
+      "actor": "会员",
+      "preconditions": ["预约属于该会员。", "预约不处于待处理状态。"],
+      "observation": {"kind": "BACKEND_API", "trigger": "尝试取消该预约。", "predicate": "取消操作被拒绝。", "persistence": true, "authorization": true, "negativeCaseType": "INVALID_INPUT_OR_TRANSITION"},
+      "sideEffects": ["该取消尝试不改变预约状态。"]
+    },
+    {
+      "obligationId": "ACC-007",
+      "sourceRequirementId": "REQ-003",
+      "sourceQuote": "Members must not see confirmation controls.",
+      "actor": "Members",
+      "preconditions": [],
+      "observation": {"kind": "BROWSER", "trigger": "View the interface as a member.", "predicate": "Confirmation controls are not visible.", "persistence": false, "authorization": true, "negativeCaseType": "NEGATIVE_BEHAVIOR"},
+      "sideEffects": []
+    },
+    {
+      "obligationId": "ACC-008",
+      "sourceRequirementId": "REQ-004",
+      "sourceQuote": "普通会员不得看到确认按钮。",
+      "actor": "普通会员",
+      "preconditions": [],
+      "observation": {"kind": "BROWSER", "trigger": "以普通会员身份查看界面。", "predicate": "确认按钮不可见。", "persistence": false, "authorization": true, "negativeCaseType": "NEGATIVE_BEHAVIOR"},
+      "sideEffects": []
+    },
+    {
+      "obligationId": "ACC-009",
+      "sourceRequirementId": "REQ-005",
+      "sourceQuote": "Pages must display controls without clipping at a viewport width of 390 pixels.",
+      "actor": "Pages",
+      "preconditions": ["The viewport width is 390 pixels."],
+      "observation": {"kind": "VISUAL", "trigger": "Display the pages.", "predicate": "Controls are displayed without clipping.", "persistence": false, "authorization": false, "negativeCaseType": "NONE"},
+      "sideEffects": []
+    },
+    {
+      "obligationId": "ACC-010",
+      "sourceRequirementId": "REQ-006",
+      "sourceQuote": "页面必须在390像素的视口宽度下显示无裁切的控件。",
+      "actor": "页面",
+      "preconditions": ["视口宽度为390像素。"],
+      "observation": {"kind": "VISUAL", "trigger": "显示页面。", "predicate": "控件显示无裁切。", "persistence": false, "authorization": false, "negativeCaseType": "NONE"},
+      "sideEffects": []
+    },
+    {
+      "obligationId": "ACC-011",
+      "sourceRequirementId": "REQ-007",
+      "sourceQuote": "Ordinary members cannot confirm reservations and must not see confirmation controls.",
+      "actor": "Ordinary members",
+      "preconditions": [],
+      "observation": {"kind": "BACKEND_API", "trigger": "Attempt to confirm a reservation.", "predicate": "Confirmation is denied.", "persistence": true, "authorization": true, "negativeCaseType": "UNAUTHORIZED_ACTION"},
+      "sideEffects": ["The attempted confirmation does not change the reservation state."]
+    },
+    {
+      "obligationId": "ACC-012",
+      "sourceRequirementId": "REQ-007",
+      "sourceQuote": "Ordinary members cannot confirm reservations and must not see confirmation controls.",
+      "actor": "Ordinary members",
+      "preconditions": [],
+      "observation": {"kind": "BROWSER", "trigger": "View the interface as an ordinary member.", "predicate": "Confirmation controls are not visible.", "persistence": false, "authorization": true, "negativeCaseType": "NEGATIVE_BEHAVIOR"},
+      "sideEffects": []
+    },
+    {
+      "obligationId": "ACC-013",
+      "sourceRequirementId": "REQ-008",
+      "sourceQuote": "普通会员不能确认预约，也不能看到确认按钮。",
+      "actor": "普通会员",
+      "preconditions": [],
+      "observation": {"kind": "BACKEND_API", "trigger": "尝试确认预约。", "predicate": "确认操作被拒绝。", "persistence": true, "authorization": true, "negativeCaseType": "UNAUTHORIZED_ACTION"},
+      "sideEffects": ["该确认尝试不改变预约状态。"]
+    },
+    {
+      "obligationId": "ACC-014",
+      "sourceRequirementId": "REQ-008",
+      "sourceQuote": "普通会员不能确认预约，也不能看到确认按钮。",
+      "actor": "普通会员",
+      "preconditions": [],
+      "observation": {"kind": "BROWSER", "trigger": "以普通会员身份查看界面。", "predicate": "确认按钮不可见。", "persistence": false, "authorization": true, "negativeCaseType": "NEGATIVE_BEHAVIOR"},
+      "sideEffects": []
+    },
+    {
+      "obligationId": "ACC-015",
+      "sourceRequirementId": "REQ-009",
+      "sourceQuote": "The primary navigation must display Simplified Chinese labels.",
+      "actor": "The primary navigation",
+      "preconditions": [],
+      "observation": {"kind": "BROWSER", "trigger": "Display the primary navigation.", "predicate": "The primary navigation labels are in Simplified Chinese.", "persistence": false, "authorization": false, "negativeCaseType": "NONE"},
+      "sideEffects": []
+    },
+    {
+      "obligationId": "ACC-016",
+      "sourceRequirementId": "REQ-010",
+      "sourceQuote": "主导航必须显示简体中文标签。",
+      "actor": "主导航",
+      "preconditions": [],
+      "observation": {"kind": "BROWSER", "trigger": "显示主导航。", "predicate": "主导航标签为简体中文。", "persistence": false, "authorization": false, "negativeCaseType": "NONE"},
+      "sideEffects": []
+    },
+    {
+      "obligationId": "ACC-017",
+      "sourceRequirementId": "REQ-011",
+      "sourceQuote": "The system must reject an equipment reservation requesting zero rackets without creating the reservation.",
+      "actor": "The system",
+      "preconditions": ["The equipment reservation requests zero rackets."],
+      "observation": {"kind": "BACKEND_API", "trigger": "Receive the equipment reservation request.", "predicate": "The equipment reservation request is rejected.", "persistence": true, "authorization": false, "negativeCaseType": "INVALID_INPUT_OR_TRANSITION"},
+      "sideEffects": ["The reservation is not created."]
+    },
+    {
+      "obligationId": "ACC-018",
+      "sourceRequirementId": "REQ-012",
+      "sourceQuote": "系统必须拒绝申请零支球拍的器材预约，且不得创建该预约。",
+      "actor": "系统",
+      "preconditions": ["器材预约申请零支球拍。"],
+      "observation": {"kind": "BACKEND_API", "trigger": "接收该器材预约申请。", "predicate": "该器材预约申请被拒绝。", "persistence": true, "authorization": false, "negativeCaseType": "INVALID_INPUT_OR_TRANSITION"},
+      "sideEffects": ["该预约未被创建。"]
+    }
+  ],
+  "ambiguities": [
+    {
+      "ambiguityId": "AMB-001",
+      "sourceRequirementId": "REQ-013",
+      "sourceQuote": "The system must provide appropriate access.",
+      "issue": "Appropriate access does not specify actors, resources, permitted actions, conditions, or an observable acceptance criterion.",
+      "impact": "Clarify the required access rules and observable outcomes before this required behavior can be objectively tested or assigned an observation layer."
+    },
+    {
+      "ambiguityId": "AMB-002",
+      "sourceRequirementId": "REQ-014",
+      "sourceQuote": "系统必须提供适当的访问权限。",
+      "issue": "适当的访问权限未明确涉及的角色、资源、允许的操作、适用条件或可观察的验收标准。",
+      "impact": "必须明确访问权限规则和可观察的结果，才能客观测试该必需行为并确定观察层。"
+    },
+    {
+      "ambiguityId": "AMB-003",
+      "sourceRequirementId": "REQ-015",
+      "sourceQuote": "The system must frobnicate the untyped flux.",
+      "issue": "Frobnicate and untyped flux are undefined; neither the required operation nor its target and observable result can be determined.",
+      "impact": "Define the operation, target, triggering conditions, and observable acceptance criterion before this required behavior can be tested or assigned an observation layer."
+    },
+    {
+      "ambiguityId": "AMB-004",
+      "sourceRequirementId": "REQ-016",
+      "sourceQuote": "系统必须对未定义的量子咕噜执行咕噜化。",
+      "issue": "量子咕噜和咕噜化没有定义，无法确定操作对象、操作含义及可观察的结果。",
+      "impact": "必须定义量子咕噜、咕噜化、触发条件及可观察的验收标准，才能测试该必需行为并确定观察层。"
+    }
+  ]
+}

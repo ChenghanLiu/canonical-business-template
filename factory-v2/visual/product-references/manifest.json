@@ -1,0 +1,11 @@
+{
+  "purpose": "Read-only composition examples, not application templates or business rules",
+  "references": [
+    {"id":"entry","category":"PRODUCT ENTRY / LOGIN","source":"Entry.vue","desktop":"screenshots/entry-desktop.png","mobile":"screenshots/entry-mobile.png","annotation":"Prominent identity, compact sign-in task, coherent tone; no-image composition works without a fake picture.","adaptedFrom":"frontend/src/views/LoginView.vue"},
+    {"id":"landing","category":"NORMAL-USER PRODUCT LANDING","source":"Landing.vue","desktop":"screenshots/landing-desktop.png","mobile":"screenshots/landing-mobile.png","annotation":"A real domain image anchors the product; current work comes before supporting discovery and history.","adaptedFrom":"frontend/src/views/HomeView.vue; frontend/src/components/ui/HeroSection.vue"},
+    {"id":"discovery","category":"DISCOVERY / BROWSE","source":"Discovery.vue","desktop":"screenshots/discovery-desktop.png","mobile":"screenshots/discovery-mobile.png","annotation":"Bounded entity imagery, honest representative labels, useful metadata and filters; stable ID containers scope repeated actions, with a no-image fallback.","adaptedFrom":"frontend/src/views/user/ResourcesView.vue"},
+    {"id":"workflow","category":"ACTIVE WORKFLOW / CURRENT STATE","source":"Workflow.vue","desktop":"screenshots/workflow-desktop.png","mobile":"screenshots/workflow-mobile.png","annotation":"Selected current work leads; personal history uses readable dates and status rows, not raw IDs/ISO timestamps. No invented progress or ETA.","adaptedFrom":"frontend/src/views/user/TaskWorkspaceView.vue"},
+    {"id":"operations","category":"OPERATIONAL DASHBOARD","source":"Operations.vue","desktop":"screenshots/operations-desktop.png","annotation":"Urgent work, supporting totals and team queues have different priority; compact operational Hero, not marketing.","adaptedFrom":"frontend/src/views/admin/DashboardView.vue"},
+    {"id":"management","category":"MANAGEMENT / SETTINGS","source":"Management.vue","desktop":"screenshots/management-desktop.png","annotation":"Restrained CRUD: concise heading, compact filters, aligned rows and predictable edit controls; no decorative Banner.","adaptedFrom":"frontend/src/views/admin/AdminTableView.vue"}
+  ]
+}

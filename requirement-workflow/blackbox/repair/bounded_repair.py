@@ -2,11 +2,13 @@
 """Evidence-driven, bounded customer-source repair orchestration."""
 
 import argparse
+import fcntl
 import hashlib
 import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -18,11 +20,15 @@ PROVIDER_DIR = BLACKBOX_DIR / "generation" / "provider"
 if str(PROVIDER_DIR) not in sys.path:
     sys.path.insert(0, str(PROVIDER_DIR))
 
-from boundary import CUSTOMER_ROOT, BoundaryError, assert_safe_customer_workspace, confined_codex_command, snapshot_files, tree_hash, validate_codex_confinement, verify_snapshot
+from boundary import CUSTOMER_ROOT, BoundaryError, assert_safe_customer_workspace, confined_codex_command, list_source_files, snapshot_files, tree_hash, validate_codex_confinement, verify_snapshot
 from freeze import data_hash
 from findings import FINDING_CONTRACT_VERSION, FindingContractError, REPAIRABLE_OWNERS, combine_evidence_refs, make_finding, validate_finding, validate_findings
 from acceptance_findings import collect_findings
 from acceptance_revalidation import RealAcceptanceRevalidator, RevalidationError
+from findings import is_repairable
+from artifact_contract import write_native_summary
+from resume_provenance import CompletionJournal, identity
+from artifact_compatibility import PROOF_FILES, contract_hash
 
 
 REPAIR_VERSION = "black-box-bounded-repair-v1"
@@ -85,15 +91,11 @@ def changed_files(before, after):
 
 def source_file_hashes(root):
     root = Path(root).resolve()
-    ignored = {".git", "node_modules", "target", "dist", "build", "runs", ".DS_Store", "__pycache__"}
     hashes = {}
     if not root.exists():
         return hashes
-    for path in sorted(root.rglob("*")):
-        if any(part in ignored for part in path.parts):
-            continue
-        if path.is_file() and not path.is_symlink():
-            hashes[path.relative_to(root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+    for path in list_source_files(root):
+        hashes[path.relative_to(root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     return hashes
 
 
@@ -114,9 +116,9 @@ def load_findings(path):
 
 def route_findings(findings):
     validate_findings(findings)
-    repairable = [item for item in findings if item["failureOwner"] in REPAIRABLE_OWNERS]
-    blockers = [item for item in findings if item["failureOwner"] not in REPAIRABLE_OWNERS]
-    return {"repairable": repairable, "nonRepairable": blockers, "status": "REPAIR_REQUIRED" if repairable and not blockers else "BLOCKED" if blockers else "PASS"}
+    repairable = [item for item in findings if is_repairable(item)]
+    blockers = [item for item in findings if not is_repairable(item)]
+    return {"repairable": repairable, "nonRepairable": blockers, "status": "REPAIR_REQUIRED" if repairable else "BLOCKED" if blockers else "PASS"}
 
 
 def evidence_bundle(findings, output_path, prior_history=None):
@@ -142,6 +144,28 @@ def summarize_finding(item, evidence_limit=None):
     return summary
 
 
+def prompt_findings(findings):
+    # The immutable bundle is authoritative; the prompt is a bounded navigation index.
+    return [dict(
+        findingId=item["findingId"], failureOwner=item["failureOwner"], stage=item["stage"],
+        obligationId=item.get("obligationId"), sourceRequirementIds=item.get("sourceRequirementIds", []),
+        expectedResult=bounded(item["expectedResult"], 1200),
+        actualResult=bounded(item["actualResult"], 1200),
+        evidencePreview=bounded(json.dumps(item.get("evidence", {}), ensure_ascii=False), 600),
+        evidenceRefsPreview=[ref for ref in item["evidenceRefs"][:2] if len(ref) <= 1024],
+        evidenceRefsCount=len(item["evidenceRefs"]),
+        bundlePointer="/repairableFindings/%s" % index, findingHash=data_hash(item),
+    ) for index, item in enumerate(findings)]
+
+
+def prompt_history(history):
+    return [dict(round=item.get("round"), sourceHashBefore=item.get("sourceHashBefore"),
+                 sourceHashAfter=item.get("sourceHashAfter"), findingsRemaining=item.get("findingsRemaining"),
+                 summary=bounded(item.get("repairResult", {}).get("summary", ""), 1200),
+                 bundlePointer="/priorRepairHistory/%s" % index)
+            for index, item in enumerate(history or [])]
+
+
 def compile_repair_prompt(customer_workspace, round_number, source_hash, findings, evidence_path, repair_result_path, protected_paths, prior_history=None):
     prompt = """# %s
 
@@ -157,12 +181,13 @@ Current customer source hash: `%s`
 Rules:
 - Modify customer functional source/config only.
 - Do not edit the framework repository.
-- Do not edit raw requirements, frozen Acceptance Plan, coverage matrix, freeze manifest, backend/browser acceptance tests, Visual QA rules, UI diversity rules, or repair routing rules.
+- Do not edit raw requirements, resolved requirements, requirement-resolution decisions, frozen Acceptance Plan, coverage matrix, freeze manifest, backend/browser acceptance tests, Visual QA rules, UI diversity rules, or repair routing rules. When a protected resolution artifact exists, it is the authoritative frozen interpretation: do not reinterpret, omit, weaken, or replace it.
 - Inspect the evidence and diagnose the root cause.
 - Make the smallest coherent customer-only repair.
 - Do not hard-code ACC IDs, fixture IDs, or expected acceptance responses.
 - Do not bypass authorization, disable validation, delete failing features, hide required controls, or add wildcard bypasses solely to satisfy tests.
 - Preserve unrelated working behavior.
+- Preserve frozen acceptanceHooks/hookDeclarations and accessible control names when changing UI implementation; never rename required hooks to evade a failure.
 - Run bounded customer-local checks before returning when practical.
 - Write a structured repair result to the exact path below.
 
@@ -175,7 +200,11 @@ Protected paths:
 Evidence bundle:
 `%s`
 
-Repairable findings:
+This bundle preserves every finding, complete evidence/reference lists, and prior
+revalidation history. The index below abbreviates large text; use its JSON pointers
+to read the full evidence before diagnosis. Abbreviation never changes acceptance.
+
+Repairable findings index:
 ```json
 %s
 ```
@@ -209,8 +238,8 @@ Required repair result JSON shape:
         repair_result_path,
         "\n".join("- `%s`" % path for path in protected_paths),
         evidence_path,
-        json.dumps([summarize_finding(item, evidence_limit=2500) for item in findings], ensure_ascii=False, indent=2),
-        json.dumps(prior_history or [], ensure_ascii=False, indent=2),
+        json.dumps(prompt_findings(findings), ensure_ascii=False, indent=2),
+        json.dumps(prompt_history(prior_history), ensure_ascii=False, indent=2),
         round_number,
         customer_workspace,
     )
@@ -244,23 +273,10 @@ class CodexRepairProvider:
         return confined_codex_command(customer_workspace)
 
     def repair(self, prompt_path, customer_workspace, repair_result_path, timeout_seconds):
-        prompt = Path(prompt_path).read_text(encoding="utf-8")
         command = self.command(customer_workspace)
         validate_codex_confinement(command, customer_workspace, customer_workspace, self.customer_root, repair_result_path, self.framework_root)
-        started = time.time()
-        try:
-            completed = subprocess.run(
-                command,
-                input=prompt,
-                cwd=str(customer_workspace),
-                universal_newlines=True,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                timeout=timeout_seconds,
-            )
-            return {"status": "PASS" if completed.returncode == 0 else "FAIL", "exitCode": completed.returncode, "stdout": bounded(completed.stdout), "stderr": bounded(completed.stderr), "durationSeconds": round(time.time() - started, 3)}
-        except subprocess.TimeoutExpired as exc:
-            return {"status": "TIMEOUT", "exitCode": None, "stdout": bounded(getattr(exc, "stdout", "")), "stderr": bounded(getattr(exc, "stderr", "")), "durationSeconds": round(time.time() - started, 3)}
+        from generation.provider.availability import run
+        return run(command, prompt_path, customer_workspace, timeout_seconds, self.framework_root)
 
 
 def default_revalidator(customer_workspace, round_dir):
@@ -268,6 +284,9 @@ def default_revalidator(customer_workspace, round_dir):
 
 
 def validate_revalidation(revalidation):
+    if revalidation.get("revalidatorType") == "REAL_STAGE2_REVALIDATION":
+        valid = revalidation.get("stage2", {}).get("status") in {"PASS", "FAIL", "BLOCKED"}
+        return {"status": "PASS" if valid else "FAIL", "findings": [] if valid else ["missing Stage 2 verification"]}
     findings = []
     for key in ["build", "runtime", "stage3", "stage4", "stage5"]:
         item = revalidation.get(key)
@@ -292,7 +311,7 @@ def revalidation_status_findings(revalidation):
         if item.get("status") in {"FAIL", "BLOCKED"}:
             findings.append(make_finding(
                 "revalidation:%s" % key, "REVALIDATION",
-                item.get("failureOwner", owner), "%s revalidation passes." % key,
+                item.get("failureOwner") or "FRAMEWORK", "%s revalidation passes." % key,
                 item.get("actualResult") or message, evidence=item,
             ))
     return findings
@@ -330,10 +349,69 @@ def finding_gate(item):
 
 
 def finding_passed(item, validation):
+    if item["stage"] == "STAGE_2_GENERATION" and (validation or {}).get("stage2"):
+        return validation["stage2"].get("status") == "PASS"
     gate = (validation or {}).get(finding_gate(item), {})
     if gate.get("status") == "PASS":
         return True
     return any(row.get("obligationId") == item.get("obligationId") and row.get("status") == "PASS" for row in gate.get("obligationResults", []) if item.get("obligationId"))
+
+
+def reserve_round(customer, max_rounds, reserve=False, release=None, operation=None, complete=False):
+    """One durable budget per workspace, shared by every Stage-6 entry."""
+    customer = Path(customer).resolve()
+    path = customer.parent / (".%s-stage6-budget.json" % customer.name)
+    if path.is_symlink():
+        raise BoundaryViolation("Repair budget must not be a symlink")
+    if not reserve and not path.exists():
+        if complete or release is not None:
+            raise BoundaryViolation("Missing repair reservation; cannot complete or refund")
+        return 0
+    lock = path.with_suffix(".lock")
+    if lock.is_symlink():
+        raise BoundaryViolation("Repair budget lock must not be a symlink")
+    with lock.open("a+", encoding="utf-8") as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        raw = path.read_text() if path.exists() else ""
+        ledger = json.loads(raw) if raw else {"customerWorkspace": str(customer), "roundsUsed": 0}
+        if ledger.get("customerWorkspace") != str(customer) or type(ledger.get("roundsUsed")) is not int or not 0 <= ledger["roundsUsed"] <= MAX_REPAIR_ROUNDS:
+            raise BoundaryViolation("Invalid system repair budget identity/accounting")
+        operations = ledger.setdefault("operations", {})
+        if complete:
+            if operation not in operations:
+                raise BoundaryViolation("Unknown repair operation")
+            operations[operation]["state"] = "COMPLETE"
+        if release is not None:
+            if ledger['roundsUsed'] != release['round']:
+                raise BoundaryViolation('Concurrent repair reservation prevents safe provider refund')
+            ledger.setdefault('providerFailures', []).append(release)
+            ledger['roundsUsed'] -= 1
+            if operation in operations:
+                operations[operation]["state"] = "REFUNDED_PROVIDER_FAILURE"
+        if reserve:
+            if operation and operation in operations:
+                return operations[operation]["round"]
+            if any(row.get("state") == "RESERVED" for row in operations.values()):
+                raise BoundaryViolation("Interrupted repair operation unresolved; do not invoke provider again")
+            if ledger["roundsUsed"] >= max_rounds:
+                return None
+            ledger["roundsUsed"] += 1
+            if operation:
+                operations[operation] = {"round": ledger["roundsUsed"], "state": "RESERVED"}
+        if reserve or release is not None or complete:
+            # Lock a separate inode; atomic replacement avoids a truncated budget
+            # after a crash while keeping concurrent reservations serialized.
+            with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as temporary:
+                temporary.write(json.dumps(ledger) + "\n")
+                temporary.flush()
+                os.fsync(temporary.fileno())
+            os.replace(temporary.name, path)
+            fd = os.open(path.parent, os.O_RDONLY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+        return ledger["roundsUsed"]
 
 
 def run_bounded_repair(customer_workspace, initial_findings, output_dir, protected_paths=None, customer_root=CUSTOMER_ROOT, provider=None, revalidator=None, framework_root=None, max_rounds=MAX_REPAIR_ROUNDS, timeout_seconds=600, revalidation_context=None, initial_validation_result=None):
@@ -343,7 +421,7 @@ def run_bounded_repair(customer_workspace, initial_findings, output_dir, protect
     started = time.time()
     customer_workspace = assert_no_symlink_escape(customer_workspace, customer_root)
     output_dir = Path(output_dir).resolve()
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=False)
     provider = provider or CodexRepairProvider(customer_root, framework_root)
     protected_paths = [str(Path(path).resolve()) for path in (protected_paths or [])]
     protected = protected_snapshot(protected_paths)
@@ -353,9 +431,22 @@ def run_bounded_repair(customer_workspace, initial_findings, output_dir, protect
     route = route_findings(current_findings)
     rounds = []
     previous_validation = initial_validation_result
+    if route["repairable"]:
+        from artifact_compatibility import repair_authority_error
+        error = repair_authority_error(initial_validation_result, initial_findings, source_before)
+        if error:
+            current_findings.append(make_finding("repair:source-authority", "REVALIDATION", "FRAMEWORK",
+                "Canonical repair evidence identifies the current customer source.", error,
+                evidence={"sourceHash": source_before, "initialEvidenceProvided": initial_validation_result is not None}))
+            route = dict(route, status="BLOCKED")
     if revalidator is None and route["status"] == "REPAIR_REQUIRED":
         try:
-            revalidator = RealAcceptanceRevalidator(revalidation_context, framework_root)
+            config = read_json(revalidation_context) if isinstance(revalidation_context, (str, Path)) else revalidation_context
+            if all(f["stage"] == "STAGE_2_GENERATION" for f in route["repairable"]):
+                from generation.revalidation import Stage2Revalidator
+                revalidator = Stage2Revalidator(config, framework_root)
+            else:
+                revalidator = RealAcceptanceRevalidator(revalidation_context, framework_root)
             for path in revalidator.protected_paths:
                 if path == customer_workspace or customer_workspace in path.parents:
                     raise RevalidationError("Acceptance truth is inside the repair writable root.")
@@ -365,17 +456,41 @@ def run_bounded_repair(customer_workspace, initial_findings, output_dir, protect
             current_findings.append(make_finding("revalidation:dependencies", "REVALIDATION", "FRAMEWORK", "Frozen real revalidation dependencies are available before repair.", str(exc), evidence={"contextProvided": bool(revalidation_context)}))
             route = route_findings(current_findings)
 
-    if route["status"] == "PASS":
-        final_status = "PASS"
-    elif route["nonRepairable"]:
+    if (route["repairable"] and isinstance(revalidator, RealAcceptanceRevalidator)
+            and (initial_validation_result or {}).get("revalidatorType") == "REAL_ACCEPTANCE_REVALIDATION"):
+        initial = initial_validation_result
+        plan_hash = data_hash(read_json(revalidator.paths["plan"]))
+        if (initial.get("acceptancePlanHash") != plan_hash or initial.get("protectedArtifactHashes") != revalidator.protected
+                or initial.get("proofContractHash") != contract_hash(PROOF_FILES)):
+            current_findings.append(make_finding("repair:acceptance-authority", "REVALIDATION", "FRAMEWORK",
+                "Repair evidence matches the current frozen acceptance, binding and proof identities.",
+                "Persisted repair authority is stale or unproven.", evidence={
+                    "recordedAcceptancePlanHash": initial.get("acceptancePlanHash"), "currentAcceptancePlanHash": plan_hash,
+                    "recordedProofContractHash": initial.get("proofContractHash"), "currentProofContractHash": contract_hash(PROOF_FILES),
+                    "protectedDependenciesMatch": initial.get("protectedArtifactHashes") == revalidator.protected}))
+            route = dict(route, status="BLOCKED")
+    final_status = "BLOCKED" if revalidator is None and route["repairable"] else route["status"]
+    if any((initial_validation_result or {}).get(key) is False for key in ["sourceHashVerified", "acceptanceImmutabilityVerified"]):
+        # Evidence identity is an actual repair prerequisite, unlike the owner
+        # classification of an unrelated local finding.
         final_status = "BLOCKED"
-    else:
-        final_status = "REPAIR_REQUIRED"
 
     while final_status == "REPAIR_REQUIRED" and len(rounds) < max_rounds:
-        round_number = len(rounds) + 1
+        operation = data_hash({"output": str(output_dir), "iteration": len(rounds), "sourceHash": source_before,
+                               "initialEvidence": previous_validation})
+        operation_path = output_dir / ("operation-" + operation)
+        if operation_path.exists():
+            raise BoundaryViolation("Repair attempt already started; inspect its completion before continuation")
+        round_number = reserve_round(customer_workspace, max_rounds, reserve=True, operation=operation)
+        if round_number is None:
+            break
         round_dir = output_dir / ("round-%s" % round_number)
         round_dir.mkdir(parents=True, exist_ok=False)
+        journal = CompletionJournal(operation_path, str(customer_workspace))
+        dependencies = {"sourceBefore": source_before, "initialEvidence": data_hash(previous_validation),
+                        "protected": protected}
+        contracts = {"proof": contract_hash(PROOF_FILES), "repair": contract_hash(("repair/bounded_repair.py",))}
+        journal.begin("repair", dependencies, contracts)
         repairable = route["repairable"]
         bundle_path = round_dir / "repair-evidence-bundle.json"
         bundle = evidence_bundle(repairable, bundle_path, rounds)
@@ -392,15 +507,31 @@ def run_bounded_repair(customer_workspace, initial_findings, output_dir, protect
         verify_protected(protected)
         if isinstance(revalidator, RealAcceptanceRevalidator):
             revalidator.verify_protected()
-        repair_invocation = provider.repair(prompt_path, customer_workspace, agent_result_path, timeout_seconds)
+        invocation_path = round_dir / "repair-invocation.json"
+        try:
+            repair_invocation = provider.repair(prompt_path, customer_workspace, agent_result_path, timeout_seconds)
+        except Exception as exc:
+            write_json(invocation_path, {"status": "ERROR", "exceptionType": type(exc).__name__, "message": str(exc)})
+            raise
+        write_json(invocation_path, repair_invocation)
         verify_protected(protected)
         if isinstance(revalidator, RealAcceptanceRevalidator):
             revalidator.verify_protected()
         if framework_root and tree_hash(framework_root) != framework_before:
             raise BoundaryViolation("framework mutated by repair agent")
         assert_no_symlink_escape(customer_workspace, customer_root)
+        if repair_invocation.get("status") != "PASS":
+            if tree_hash(customer_workspace) == source_before:
+                reserve_round(customer_workspace, max_rounds, operation=operation, release={
+                    'round': round_number, 'invocation': str(invocation_path),
+                    'reason': 'Provider did not complete; no customer repair result was accepted.'})
+            error = RepairError("Repair provider did not complete successfully; see %s" % invocation_path)
+            error.failureOwner = repair_invocation.get('failureOwner') or 'PROVIDER'
+            raise error
         if not agent_result_path.exists():
-            raise RepairError("repair result missing")
+            error = RepairError("Repair provider completed without the canonical result; see %s" % invocation_path)
+            error.failureOwner = "PROVIDER"
+            raise error
         repair_result = read_json(agent_result_path)
         write_json(repair_result_path, repair_result)
         agent_result_path.unlink()
@@ -411,8 +542,21 @@ def run_bounded_repair(customer_workspace, initial_findings, output_dir, protect
         schema = validate_repair_result(repair_result, round_number, customer_workspace)
         if schema["status"] != "PASS":
             raise RepairError("repair result schema invalid: %s" % "; ".join(schema["findings"]))
-        if repair_invocation.get("status") != "PASS":
-            raise RepairError("Repair invocation did not complete successfully; acceptance is not granted.")
+        agent_source_hash, agent_files = source_after, files_after
+        from generation.revalidation import Stage2Revalidator
+        if isinstance(revalidator, Stage2Revalidator):
+            revalidator.prepare_source(customer_workspace, round_dir)
+            verify_protected(protected)
+            if framework_root and tree_hash(framework_root) != framework_before:
+                raise BoundaryViolation("Framework mutated during asset finalization")
+            files_after = source_file_hashes(customer_workspace)
+            source_after = tree_hash(customer_workspace)
+        journal.commit("repair", {"operation": operation, "round": round_number,
+            "sourceBefore": source_before, "sourceAfter": source_after, "customerWorkspace": str(customer_workspace),
+            "dependencies": dependencies, "repairResult": repair_result, "roundDirectory": str(round_dir),
+            "revalidationProtected": getattr(revalidator, "protected", {}),
+            "revalidationContextHash": data_hash(getattr(revalidator, "config", {}))},
+            witnesses=identity([invocation_path, repair_result_path]))
         try:
             revalidation = revalidator(customer_workspace, round_dir)
         except Exception as exc:
@@ -426,7 +570,7 @@ def run_bounded_repair(customer_workspace, initial_findings, output_dir, protect
         validation = validate_revalidation(revalidation)
         if validation["status"] != "PASS":
             raise RepairError("revalidation result schema invalid: %s" % "; ".join(validation["findings"]))
-        if revalidation.get("revalidatorType") == "REAL_ACCEPTANCE_REVALIDATION":
+        if revalidation.get("revalidatorType") in {"REAL_ACCEPTANCE_REVALIDATION", "REAL_STAGE2_REVALIDATION"}:
             current_findings = validate_findings(revalidation["findings"])
             if revalidation.get("sourceHash") != source_after or not revalidation.get("sourceHashVerified"):
                 raise BoundaryViolation("Revalidated source identity does not match repaired source")
@@ -437,6 +581,9 @@ def run_bounded_repair(customer_workspace, initial_findings, output_dir, protect
             current_findings.extend(revalidation_status_findings(revalidation))
         if not current_findings and revalidation.get("status") != "PASS":
             current_findings.append(make_finding("revalidation:aggregation", "REVALIDATION", "FRAMEWORK", "All required revalidation gates pass.", "Revalidation was not PASS.", evidence=revalidation))
+        current_ids = {f["findingId"] for f in current_findings}
+        current_findings.extend(f for f in route["nonRepairable"]
+                                if f["findingId"] not in current_ids and not finding_passed(f, revalidation))
         route = route_findings(current_findings)
         remaining_required = len(current_findings)
         round_record = {
@@ -446,6 +593,9 @@ def run_bounded_repair(customer_workspace, initial_findings, output_dir, protect
             "repairResult": repair_result,
             "sourceHashBefore": source_before,
             "sourceHashAfter": source_after,
+            "agentSourceHashAfter": agent_source_hash,
+            "agentSourceFilesChanged": changed_files(files_before, agent_files),
+            "hostSourceFilesChanged": changed_files(agent_files, files_after),
             "revalidatedSourceHash": revalidation.get("sourceHash"),
             "sourceFilesChanged": changed_files(files_before, files_after),
             "findingsBefore": len(repairable),
@@ -460,15 +610,12 @@ def run_bounded_repair(customer_workspace, initial_findings, output_dir, protect
         rounds.append(round_record)
         previous_validation = revalidation
         write_json(round_dir / "repair-round-result.json", round_record)
+        reserve_round(customer_workspace, max_rounds, operation=operation, complete=True)
         source_before = source_after
-        if route["status"] == "PASS":
-            final_status = "PASS"
-        elif route["nonRepairable"]:
-            final_status = "BLOCKED"
-        else:
-            final_status = "REPAIR_REQUIRED"
+        final_status = route["status"]
 
-    repair_budget_exhausted = final_status == "REPAIR_REQUIRED" and len(rounds) >= max_rounds and current_findings
+    used = reserve_round(customer_workspace, max_rounds)
+    repair_budget_exhausted = final_status == "REPAIR_REQUIRED" and used >= max_rounds and current_findings
     if repair_budget_exhausted:
         final_status = "REPAIR_BUDGET_EXHAUSTED"
     final_result = {
@@ -478,6 +625,8 @@ def run_bounded_repair(customer_workspace, initial_findings, output_dir, protect
         "initialFindings": [summarize_finding(item) for item in initial_findings or []],
         "initialRequiredFindings": len(initial_findings or []),
         "roundsExecuted": len(rounds),
+        "systemRepairRoundsUsed": used,
+        "maxRepairRounds": MAX_REPAIR_ROUNDS,
         "rounds": rounds,
         "finalRemainingFindings": [summarize_finding(item) for item in current_findings],
         "finalRequiredFindings": len(current_findings),
@@ -490,6 +639,37 @@ def run_bounded_repair(customer_workspace, initial_findings, output_dir, protect
     write_json(output_dir / "bounded-repair-result.json", final_result)
     write_human_report(output_dir / "bounded-repair-report.md", final_result)
     return final_result
+
+
+def resume_committed_revalidation(customer_workspace, operation_path, output_dir, revalidator):
+    """Resume only committed source mutation, never a provider or a repair round."""
+    customer = Path(customer_workspace).resolve()
+    journal = CompletionJournal(operation_path, str(customer))
+    intent = read_json(journal.folder("repair") / "intent.json")
+    contracts = {"proof": contract_hash(PROOF_FILES), "repair": contract_hash(("repair/bounded_repair.py",))}
+    committed = journal.require("repair", intent["dependencies"], contracts)
+    if committed["sourceAfter"] != tree_hash(customer) or committed["customerWorkspace"] != str(customer):
+        raise BoundaryViolation("Committed repaired source is stale")
+    if (identity(committed["dependencies"]["protected"]) != committed["dependencies"]["protected"]
+            or getattr(revalidator, "protected", {}) != committed["revalidationProtected"]
+            or data_hash(getattr(revalidator, "config", {})) != committed["revalidationContextHash"]):
+        raise BoundaryViolation("Committed repair acceptance/binding authority is stale")
+    output = Path(output_dir)
+    if customer == output.resolve() or customer in output.resolve().parents or Path(operation_path).resolve() in output.resolve().parents:
+        raise BoundaryViolation("Revalidation continuation needs new evidence outside source and prior repair")
+    output.mkdir(parents=True, exist_ok=False)
+    result = revalidator(customer, output)
+    from artifact_compatibility import validate_acceptance_identity
+    if validate_revalidation(result)["status"] != "PASS":
+        raise BoundaryViolation("Resumed revalidation schema is incomplete")
+    validate_acceptance_identity(result)
+    if (result.get("sourceHash") != committed["sourceAfter"] or result.get("sourceHashVerified") is not True
+            or tree_hash(customer) != committed["sourceAfter"]):
+        raise BoundaryViolation("Resumed revalidation does not identify committed repaired source")
+    write_native_summary(output / "committed-repair-revalidation.json", dict(operation=committed["operation"],
+        round=committed["round"], sourceHash=committed["sourceAfter"], revalidation=result))
+    reserve_round(customer, MAX_REPAIR_ROUNDS, operation=committed["operation"], complete=True)
+    return result
 
 
 def write_human_report(path, result):

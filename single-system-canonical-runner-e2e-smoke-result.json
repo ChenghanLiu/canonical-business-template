@@ -1,0 +1,868 @@
+{
+  "schemaVersion": 1,
+  "task": "RUN_SINGLE_SYSTEM_CANONICAL_RUNNER_E2E_SMOKE",
+  "mode": "FROZEN_FRAMEWORK_REAL_E2E_MEASUREMENT",
+  "runId": "single-system-canonical-runner-training-smoke-20260907T125510Z",
+  "domain": "企业培训课程与报名管理系统",
+  "language": "zh-CN",
+  "measurementCompleted": true,
+  "smokeVerdict": "INCOMPLETE",
+  "canonicalRunnerUsed": true,
+  "campaignSpecificProductionPlumbingUsed": false,
+  "frameworkOwnedRequiredArtifactManualCreation": 0,
+  "canonicalRunnerInvocations": 1,
+  "structuralPreflightPassed": true,
+  "inputScopeAutoMaterialized": true,
+  "generationReached": true,
+  "wholeAppGenerationInvocations": 1,
+  "wholeAppRegenerationAttempts": 0,
+  "model": "gpt-6-astra",
+  "customerSourceGenerated": true,
+  "customerInterfaceManifestAutoMaterialized": true,
+  "adapterPromptAutoMaterialized": true,
+  "frozenBindingsReached": true,
+  "stage2Reached": true,
+  "apiAcceptanceReached": true,
+  "browserAcceptanceReached": false,
+  "visualQaReached": false,
+  "realPlaywrightActionsWithinStage3": true,
+  "dedicatedCleanStateStage4Executed": false,
+  "stage6Used": true,
+  "stage6Rounds": 1,
+  "stage6Budget": 2,
+  "stage6BudgetExhausted": false,
+  "stage6RecoveredNaturalFinding": true,
+  "stage6RecoveryScope": "Native CUSTOMER_CODE runtime binding finding recovered by source-owned Dockerfile relocation; not proof of recovery for the remaining business defect.",
+  "deliveryProduced": true,
+  "deliveryVerified": false,
+  "freshRestoreExecuted": true,
+  "freshRestorePassed": false,
+  "inspectableCustomerArtifact": true,
+  "pipelineExecution": "COMPLETE",
+  "qualityResult": "COMPLETED_WITH_FINDINGS",
+  "primaryFailureOwner": "ACCEPTANCE_BINDING",
+  "nativeTerminalAcceptanceOwner": "ACCEPTANCE_ADAPTER",
+  "secondaryOwners": [
+    "CUSTOMER",
+    "ENVIRONMENT"
+  ],
+  "frameworkChanged": false,
+  "acceptanceTruthChanged": false,
+  "manualCustomerEdits": 0,
+  "aiGeneratedImages": 0,
+  "externalAssets": 0,
+  "regressionPassed": 573,
+  "regressionSkipped": 1,
+  "regressionFailed": 1,
+  "finalFullRegression": "FAIL",
+  "frameworkFunctionalChangesDuringSmoke": 0,
+  "frameworkHashStable": true,
+  "knownRequiredArtifactMissingProducer": false,
+  "knownRequiredArtifactRequiredCampaignMemory": false,
+  "postGenerationLazyMaterializationWorked": true,
+  "minimumStructuralSuccess": true,
+  "strongStage3Stage4SmokeSuccess": false,
+  "fullSmokeSuccess": false,
+  "requirements": {
+    "sourceCount": 33,
+    "accounted": 33,
+    "resolutions": 10,
+    "semanticCompilationDegraded": true,
+    "degradationReason": "Provider omitted required observations in REQ-016; assumption notes cannot replace acceptance.",
+    "requiredBackendObligations": 33,
+    "requiredBrowserObligations": 0,
+    "stableHookCount": 0,
+    "note": "Source traceability is complete, but API-only fallback does not prove browser or visual modality coverage."
+  },
+  "apiAccounting": {
+    "requiredBackendObligationsPlanned": 33,
+    "requiredBackendObligationsExecutable": 33,
+    "requiredBackendObligationsExecuted": 33,
+    "requiredBackendObligationsPassed": 18,
+    "requiredBackendObligationsFailed": 1,
+    "requiredBackendObligationsBlocked": 14,
+    "requiredBackendObligationsUnaccounted": 0
+  },
+  "obligationResults": [
+    {
+      "obligationId": "ACC-001",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-002",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-003",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-004",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-005",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-006",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-007",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-008",
+      "status": "FAIL",
+      "failureOwner": "CUSTOMER_CODE"
+    },
+    {
+      "obligationId": "ACC-009",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-010",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-011",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-012",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-013",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-014",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-015",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-016",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-017",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-018",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-019",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-020",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-021",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-022",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-023",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-024",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-025",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-026",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-027",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-028",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-029",
+      "status": "PASS",
+      "failureOwner": ""
+    },
+    {
+      "obligationId": "ACC-030",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-031",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-032",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    },
+    {
+      "obligationId": "ACC-033",
+      "status": "BLOCKED",
+      "failureOwner": "ACCEPTANCE_ADAPTER"
+    }
+  ],
+  "finalRequiredAcceptance": {
+    "passed": 18,
+    "total": 33,
+    "percentage": 54.54545454545455,
+    "status": "NOT_PASS",
+    "completeOriginalBusinessAcceptanceProven": false
+  },
+  "stage4": {
+    "status": "BLOCKED",
+    "reason": "Prerequisite not reached.",
+    "executed": false
+  },
+  "stage5": {
+    "status": "BLOCKED",
+    "reason": "Prerequisite not reached.",
+    "executed": false
+  },
+  "findings": [
+    {
+      "findingId": "stage3:ACC-004",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Selector target missing without an independent required-control witness."
+    },
+    {
+      "findingId": "stage3:ACC-005",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Selector target missing without an independent required-control witness."
+    },
+    {
+      "findingId": "stage3:ACC-006",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Selector target missing without an independent required-control witness."
+    },
+    {
+      "findingId": "stage3:ACC-008",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "CUSTOMER_CODE",
+      "actualResult": "Required control is absent from the served UI."
+    },
+    {
+      "findingId": "stage3:ACC-009",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Selector target missing without an independent required-control witness."
+    },
+    {
+      "findingId": "stage3:ACC-014",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Selector target missing without an independent required-control witness."
+    },
+    {
+      "findingId": "stage3:ACC-016",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Selector target missing without an independent required-control witness."
+    },
+    {
+      "findingId": "stage3:ACC-020",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Selector target missing without an independent required-control witness."
+    },
+    {
+      "findingId": "stage3:ACC-022",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Selector target missing without an independent required-control witness."
+    },
+    {
+      "findingId": "stage3:ACC-024",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "Selector target missing without an independent required-control witness."
+    },
+    {
+      "findingId": "stage3:ACC-028",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "ACCEPTANCE_BINDING: ACC-028 requires observation at fresh initialization completion; no customer reset/bootstrap capability is supplied."
+    },
+    {
+      "findingId": "stage3:ACC-030",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "ACCEPTANCE_BINDING: ACC-030 repeatable fresh deployment and README evidence require host lifecycle/document readback capabilities not present in this customer binding interface."
+    },
+    {
+      "findingId": "stage3:ACC-031",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "ACCEPTANCE_BINDING: ACC-031 README is not exposed by a customer HTTP route or host document-read capability. Authoring-time source inspection is not a live acceptance receipt."
+    },
+    {
+      "findingId": "stage3:ACC-032",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "ACCEPTANCE_BINDING: ACC-032 the frozen BACKEND_API case has no viewport control or Stage 5 result-read capability; mobile geometry must be evaluated by the existing objective evaluator."
+    },
+    {
+      "findingId": "stage3:ACC-033",
+      "stage": "STAGE_3_BACKEND_API",
+      "failureOwner": "ACCEPTANCE_ADAPTER",
+      "actualResult": "ACCEPTANCE_BINDING: ACC-033 asset provenance and content hashes require host source/asset evidence; served icon text alone cannot prove absence of unlicensed or AI imagery."
+    }
+  ],
+  "customerEngineering": {
+    "backend": "Java 21 / Spring Boot 3.5.10 / Maven",
+    "database": "PostgreSQL Docker; H2 file database for local mode",
+    "frontend": "Simplified Chinese native JavaScript/CSS",
+    "initialBackendBuild": "PASS",
+    "initialFrontendBuild": "PASS",
+    "customerTestCommands": 2,
+    "customerTestsPassed": 24,
+    "backendTests": 16,
+    "frontendTests": 8,
+    "initialRuntime": "FAIL",
+    "postRepairBuild": "PASS",
+    "postRepairRuntime": {
+      "status": "PASS",
+      "identity": "bb_acceptance_a9ed15be52234a1c91d3",
+      "backendReachable": true,
+      "frontendReachable": true,
+      "backendProbe": {
+        "status": "PASS",
+        "url": "http://127.0.0.1:61792/",
+        "httpStatus": 200,
+        "scope": "HTTP_REACHABILITY_ONLY"
+      },
+      "frontendProbe": {
+        "status": "PASS",
+        "url": "http://127.0.0.1:61793/",
+        "httpStatus": 200,
+        "scope": "HTTP_REACHABILITY_ONLY"
+      }
+    },
+    "demoBootstrap": "Rich seed and persistence test evidence exists; fresh-initialization acceptance ACC-028 and bootstrap/README ACC-030 remained BLOCKED.",
+    "demoData": "10 courses, 3 categories, 7 role accounts, 13 sessions and 13 linked enrollments declared in README; multiple workflow states observed by ACC-029.",
+    "assets": "No external images declared. Text/icon fallback permitted by source requirements. Provenance acquisition not applicable."
+  },
+  "repair": {
+    "early": {
+      "schemaVersion": 1,
+      "repairVersion": "black-box-bounded-repair-v1",
+      "status": "PASS",
+      "initialRequiredFindings": 1,
+      "roundsExecuted": 1,
+      "systemRepairRoundsUsed": 1,
+      "maxRepairRounds": 2,
+      "finalRequiredFindings": 0,
+      "repairBudgetExhausted": false,
+      "finalCustomerSourceHash": "601b02a1a584e0a65de29acf04f1228024893ee751b5573f3bc5ff06849aaf6a",
+      "durationSeconds": 138.588,
+      "frameworkChangesByRepairAgent": 0,
+      "acceptanceTruthChangesByRepairAgent": 0
+    },
+    "late": {
+      "schemaVersion": 1,
+      "repairVersion": "black-box-bounded-repair-v1",
+      "status": "BLOCKED",
+      "initialRequiredFindings": 15,
+      "roundsExecuted": 0,
+      "systemRepairRoundsUsed": 1,
+      "maxRepairRounds": 2,
+      "finalRequiredFindings": 15,
+      "repairBudgetExhausted": false,
+      "finalCustomerSourceHash": "601b02a1a584e0a65de29acf04f1228024893ee751b5573f3bc5ff06849aaf6a",
+      "durationSeconds": 0.252,
+      "frameworkChangesByRepairAgent": 0,
+      "acceptanceTruthChangesByRepairAgent": 0
+    },
+    "reasonNoSecondRound": "Native all-findings eligibility gate blocks when nonrepairable adapter findings coexist with the customer finding.",
+    "manualIntervention": false
+  },
+  "delivery": {
+    "status": "COMPLETED_WITH_FINDINGS",
+    "deliveryProduced": true,
+    "deliveryFullyVerified": false,
+    "acceptedSourceHash": null,
+    "sourceHash": "601b02a1a584e0a65de29acf04f1228024893ee751b5573f3bc5ff06849aaf6a",
+    "archive": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/single-system-canonical-runner-training-smoke-20260907T125510Z/execution/portable-delivery/single-system-canonical-runner-training-smoke-20260907T125510Z.zip",
+    "archiveHash": "4e9c8887f992210449103f1fbf7d9982eccd6d7e517de6cedd54c82d5b164d30",
+    "packagedSourceHash": "77af5e55786864d4ed158533dcdcb9b4ab73bb3b7661c8243f8bd99e18ad4c04",
+    "restoredSourceHash": "77af5e55786864d4ed158533dcdcb9b4ab73bb3b7661c8243f8bd99e18ad4c04",
+    "restoredWorkspace": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/restores/single-system-canonical-runner-training-smoke-20260907T125510Z",
+    "restoreEngineeringPassed": false
+  },
+  "restore": {
+    "backendBuild": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 11.006,
+      "backendKind": "JAVA",
+      "detectedBuildSystem": "MAVEN"
+    },
+    "frontendBuild": {
+      "verificationVersion": "frontend-verification-v1",
+      "frontendRequired": true,
+      "frontendExists": true,
+      "frontendKind": "NPM",
+      "buildStepApplicable": true,
+      "buildStatus": "PASS",
+      "status": "PASS",
+      "durationSeconds": 1.14
+    },
+    "runtime": {
+      "status": "FAIL",
+      "composeProject": "bb_delivery_30178_singlesystemcanonica",
+      "backendReachable": false,
+      "frontendReachable": false,
+      "durationSeconds": 18.826
+    },
+    "firstFailure": "stemcanonica-backend-1  Created\n Container bb_delivery_30178_singlesystemcanonica-frontend-1  Creating\n Container bb_delivery_30178_singlesystemcanonica-frontend-1  Created\n Container bb_delivery_30178_singlesystemcanonica-db-1  Starting\n Container bb_delivery_30178_singlesystemcanonica-db-1  Started\n Container bb_delivery_30178_singlesystemcanonica-db-1  Waiting\n Container bb_delivery_30178_singlesystemcanonica-db-1  Healthy\n Container bb_delivery_30178_singlesystemcanonica-backend-1  Starting\nError response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint bb_delivery_30178_singlesystemcanonica-backend-1 (ed51cf593b62cc00df3e059a1e506a7b5caa6c639a473d5b4183d11ada0ef770): Bind for 0.0.0.0:8080 failed: port is already allocated\n",
+    "restoredDemoBootstrapVerified": false,
+    "restoredAssets": "NOT_PRESENT",
+    "cleanup": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 2.138
+    }
+  },
+  "source": {
+    "customerWorkspace": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/single-system-canonical-runner-training-smoke-20260907T125510Z/customer",
+    "readme": "/Users/liuchenghan/Developer/canonical-workflow-blackbox-customers/single-system-canonical-runner-training-smoke-20260907T125510Z/customer/README.md",
+    "startCommand": "cp .env.example .env && docker compose up --build -d",
+    "commandExecutedByThisReport": false,
+    "frontendUrl": "http://localhost:8081",
+    "backendUrl": "http://localhost:8080",
+    "healthUrl": "http://localhost:8080/api/health",
+    "runtimeStatus": "STOPPED; all smoke-owned runtime resources cleaned. Default backend port 8080 conflicts with a pre-existing service.",
+    "demoUsers": [
+      "employee1",
+      "employee2",
+      "employee3",
+      "employee4",
+      "instructor1",
+      "instructor2",
+      "admin"
+    ],
+    "demoPassword": "demo123",
+    "passwordScope": "Fictional local demo accounts only"
+  },
+  "hashes": {
+    "frameworkBefore": "b88bab529bc3b8b7a2df35b866efe0d7a824ff5db1ca166ae3410f998ebfe75b",
+    "frameworkAfterSmoke": "b88bab529bc3b8b7a2df35b866efe0d7a824ff5db1ca166ae3410f998ebfe75b",
+    "frameworkAfterFinalHealth": "b88bab529bc3b8b7a2df35b866efe0d7a824ff5db1ca166ae3410f998ebfe75b",
+    "initialSource": "5696765965959707bc5b0b8d486598e40353440e544600f9b40c4a8d94f4da5a",
+    "postRepairSource": "601b02a1a584e0a65de29acf04f1228024893ee751b5573f3bc5ff06849aaf6a",
+    "packagedSource": "77af5e55786864d4ed158533dcdcb9b4ab73bb3b7661c8243f8bd99e18ad4c04",
+    "restoredSource": "77af5e55786864d4ed158533dcdcb9b4ab73bb3b7661c8243f8bd99e18ad4c04",
+    "archive": "4e9c8887f992210449103f1fbf7d9982eccd6d7e517de6cedd54c82d5b164d30",
+    "freeze": {
+      "schemaVersion": 1,
+      "status": "PASS",
+      "requirementsHash": "8f26ed695a04264516aa06694bd32edb165fadd90f10641fe0fe69226a997e1b",
+      "acceptancePlanVersion": "black-box-acceptance-plan-v1",
+      "acceptancePlanHash": "78869d5839b4c4e6cf76f642385c829ba10788266ce048a64d50e62766355f08",
+      "coverageMatrixHash": "a7941ee70b6ec59112c41274ab4d52fb3f39d827461ef14598d2ecdee645794d",
+      "resolvedRequirementsHash": "8c3d6a2819ff956276646ebe18c2ac2a0b582e676861d3b7fe9f9d5607c594cc",
+      "requirementsResolutionHash": "374240771f66e884aea155f099de349a183822b15f4cf8106fc8bb87ccabf467"
+    },
+    "frameworkSourceChanges": [],
+    "protectedInputsStable": true,
+    "externalInputsStable": true,
+    "monitoredHistoricalInputsUnchanged": true,
+    "measurementIntervalEndsBeforeReportPublication": true
+  },
+  "cleanup": {
+    "initial": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 1.811
+    },
+    "binding": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 3.065
+    },
+    "restore": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 2.138
+    },
+    "ownedRuntimeResourcesRemaining": [],
+    "preexistingRunningContainersPreserved": true
+  },
+  "timing": {
+    "smokeSeconds": 1851.804,
+    "nativePipelineSeconds": 1842.128,
+    "generationSeconds": 720.102,
+    "finalAuditAt": "2026-09-07T13:35:03.362216+00:00"
+  },
+  "regression": {
+    "status": "FAIL",
+    "testsRun": 575,
+    "passed": 573,
+    "failed": 1,
+    "skipped": 1,
+    "fullSuiteInvocations": 1,
+    "reruns": 0,
+    "firstFailure": {
+      "suite": "stage7",
+      "test": "test_isolated_python_backend_build_executes",
+      "file": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/tests/test_portable_delivery.py:248",
+      "expected": "PASS",
+      "actual": "ENVIRONMENT_BLOCKED",
+      "detail": "The assertion does not retain the underlying build receipt; the precise interpreter/venv failure is not established. Not fixed or rerun."
+    },
+    "suites": {
+      "stage1": {
+        "command": [
+          "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/tests",
+          "-p",
+          "test_*.py",
+          "-v"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "status": "PASS",
+        "exitCode": 0,
+        "durationSeconds": 3.388,
+        "testsRun": 131,
+        "skipped": 0
+      },
+      "stage2": {
+        "command": [
+          "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/generation/tests",
+          "-p",
+          "test_*.py",
+          "-v"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "status": "PASS",
+        "exitCode": 0,
+        "durationSeconds": 100.632,
+        "testsRun": 220,
+        "skipped": 0
+      },
+      "stage3": {
+        "command": [
+          "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/backend_acceptance/tests",
+          "-p",
+          "test_*.py",
+          "-v"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "status": "PASS",
+        "exitCode": 0,
+        "durationSeconds": 0.822,
+        "testsRun": 23,
+        "skipped": 0
+      },
+      "stage4": {
+        "command": [
+          "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/browser_acceptance/tests",
+          "-p",
+          "test_*.py",
+          "-v"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "status": "PASS",
+        "exitCode": 0,
+        "durationSeconds": 0.495,
+        "testsRun": 28,
+        "skipped": 0
+      },
+      "stage5": {
+        "command": [
+          "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/visual_qa/tests",
+          "-p",
+          "test_*.py",
+          "-v"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "status": "PASS",
+        "exitCode": 0,
+        "durationSeconds": 0.146,
+        "testsRun": 14,
+        "skipped": 0
+      },
+      "diversity": {
+        "command": [
+          "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/ui_diversity/tests",
+          "-p",
+          "test_*.py",
+          "-v"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "status": "PASS",
+        "exitCode": 0,
+        "durationSeconds": 0.074,
+        "testsRun": 8,
+        "skipped": 0
+      },
+      "stage6": {
+        "command": [
+          "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/repair/tests",
+          "-p",
+          "test_*.py",
+          "-v"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "status": "PASS",
+        "exitCode": 0,
+        "durationSeconds": 136.946,
+        "testsRun": 106,
+        "skipped": 0
+      },
+      "stage7": {
+        "command": [
+          "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/blackbox/delivery/tests",
+          "-p",
+          "test_*.py",
+          "-v"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "status": "FAIL",
+        "exitCode": 1,
+        "durationSeconds": 19.686,
+        "testsRun": 45,
+        "skipped": 1
+      }
+    }
+  },
+  "remainingHealth": {
+    "startedAt": "2026-09-07T13:33:57.094380+00:00",
+    "regressionReruns": 0,
+    "checks": {
+      "maven-test": {
+        "exitCode": 0,
+        "status": "PASS",
+        "command": [
+          "mvn",
+          "test"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend",
+        "durationSeconds": 12.242
+      },
+      "maven-package": {
+        "exitCode": 0,
+        "status": "PASS",
+        "command": [
+          "mvn",
+          "package"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/backend",
+        "durationSeconds": 12.582
+      },
+      "frontend-build": {
+        "exitCode": 0,
+        "status": "PASS",
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/frontend",
+        "durationSeconds": 5.339
+      },
+      "python-syntax": {
+        "exitCode": 0,
+        "status": "PASS",
+        "command": [
+          "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-c",
+          "import ast,pathlib; p=list(pathlib.Path('requirement-workflow/blackbox').rglob('*.py')); [ast.parse(x.read_text(),filename=str(x)) for x in p]; print(len(p))"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "durationSeconds": 0.21
+      },
+      "node-syntax": {
+        "exitCode": 0,
+        "status": "PASS",
+        "command": [
+          "/Users/liuchenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-c",
+          "import pathlib,subprocess; p=list(pathlib.Path('requirement-workflow/blackbox').rglob('*.cjs'))+list(pathlib.Path('requirement-workflow/blackbox').rglob('*.mjs')); [subprocess.check_call(['node','--check',str(x)]) for x in p]; print(len(p))"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "durationSeconds": 0.306
+      },
+      "git-diff-check": {
+        "exitCode": 0,
+        "status": "PASS",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "durationSeconds": 0.049
+      },
+      "git-fsck": {
+        "exitCode": 0,
+        "status": "PASS",
+        "command": [
+          "git",
+          "fsck",
+          "--full"
+        ],
+        "cwd": "/Users/liuchenghan/Developer/canonical-business-template-blackbox",
+        "durationSeconds": 7.44
+      }
+    },
+    "status": "PASS",
+    "completedAt": "2026-09-07T13:34:35.267390+00:00"
+  },
+  "evidence": {
+    "base": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/single-system-canonical-runner-training-smoke-20260907T125510Z",
+    "nativeTrace": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/single-system-canonical-runner-training-smoke-20260907T125510Z/execution/artifact-readiness-trace.json",
+    "lifecycleTrace": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/single-system-canonical-runner-training-smoke-20260907T125510Z/artifact-lifecycle-measurement.json",
+    "nativeResult": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/single-system-canonical-runner-training-smoke-20260907T125510Z/execution/canonical-result.json",
+    "fullRegression": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/single-system-canonical-runner-training-smoke-20260907T125510Z/final-health/verification-result.json",
+    "remainingHealth": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/single-system-canonical-runner-training-smoke-20260907T125510Z/final-health/remaining-health-result.json",
+    "postHealthAudit": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/single-system-canonical-runner-training-smoke-20260907T125510Z/post-health-audit.json",
+    "stage3ScreenshotFiles": 417,
+    "stage3EvidenceDirectory": "/Users/liuchenghan/Developer/canonical-business-template-blackbox/requirement-workflow/runs/single-system-canonical-runner-training-smoke-20260907T125510Z/execution/initial-acceptance/revalidation/stage3"
+  },
+  "recommendedNextAction": "ANALYZE_GENERATION_OR_REPAIR_QUALITY",
+  "nextActionExecuted": false,
+  "requiredFinalLines": [
+    "Canonical Runner Used = YES",
+    "Campaign-Specific Production Plumbing Used = NO",
+    "Framework-Owned Required Artifact Manual Creation = 0",
+    "Structural Artifact Preflight = PASS",
+    "INPUT_SCOPE Auto-Materialized = YES",
+    "CUSTOMER_INTERFACE_MANIFEST Auto-Materialized = YES",
+    "ADAPTER_AUTHORING_PROMPT Auto-Materialized = YES",
+    "Whole-App Generation Reached = YES",
+    "Inspectable Customer Artifact = YES",
+    "Stage 2 Reached = YES",
+    "API Acceptance Reached = YES",
+    "Browser Acceptance Reached = NO",
+    "Visual QA Reached = NO",
+    "Stage 6 Used = YES",
+    "Stage 6 Repair Rounds = 1",
+    "Delivery Produced = YES",
+    "Fresh Restore Executed = YES",
+    "Fresh Restore Passed = NO",
+    "Acceptance Truth Mutations = 0",
+    "Manual Customer Source Edits = 0",
+    "Whole-App Regeneration Attempts = 0",
+    "Framework Functional Changes During Smoke = 0",
+    "Framework Hash Stable = YES",
+    "AI-Generated Images Used = 0",
+    "Known Required Artifact Missing Producer = NO",
+    "Known Required Artifact Required Campaign Memory = NO",
+    "Post-Generation Lazy Materialization Worked = YES",
+    "V4 Missing Input-Scope Failure Recurrence = NO",
+    "V4 Missing Adapter-Prompt Failure Recurrence = NO",
+    "Pipeline Execution = COMPLETE",
+    "Quality Result = COMPLETED_WITH_FINDINGS",
+    "Primary Failure Owner = ACCEPTANCE_BINDING",
+    "Final Full Regression = FAIL",
+    "Regression Tests Passed = 573",
+    "Regression Tests Skipped = 1",
+    "Maven Tests/Package = PASS",
+    "Frontend Build = PASS",
+    "Syntax Checks = PASS",
+    "git diff --check = PASS",
+    "git fsck --full = PASS"
+  ]
+}
+

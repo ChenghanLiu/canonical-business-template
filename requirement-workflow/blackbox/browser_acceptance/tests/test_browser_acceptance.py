@@ -4,6 +4,7 @@ import tempfile
 import textwrap
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -268,6 +269,14 @@ class BrowserAcceptanceStage4Tests(unittest.TestCase):
         self.assertEqual(1, summary["requiredBrowserObligationsUnaccounted"])
         self.assertEqual("BROWSER_ADAPTER", results[0]["failureOwner"])
 
+    def test_executed_customer_browser_assertion_is_fail_and_is_distinct_from_blocked_adapter(self):
+        observed_failure = browser_result("ACC-001", status="FAIL", owner="CUSTOMER_CODE")
+        top, _, results = browser_acceptance.aggregate_results(
+            [self.selected[0]], {"schemaVersion": 1, "runEvidence": {"browser": {"launched": True}}, "results": [observed_failure]}
+        )
+        self.assertEqual("FAIL", top)
+        self.assertEqual("CUSTOMER_CODE", results[0]["failureOwner"])
+
     def test_customer_code_failure_owner_is_preserved(self):
         failure = browser_result("ACC-001", status="FAIL", owner="CUSTOMER_CODE")
         top, _, results = browser_acceptance.aggregate_results([self.selected[0]], {"schemaVersion": 1, "runEvidence": {"browser": {"launched": True}}, "results": [failure]})
@@ -325,6 +334,47 @@ class BrowserAcceptanceStage4Tests(unittest.TestCase):
         self.assertTrue((self.root / "out" / "browser-blackbox-acceptance-result.json").exists())
         self.assertTrue((self.root / "out" / "browser-acceptance-coverage.json").exists())
         self.assertTrue((self.root / "out" / "browser-blackbox-acceptance-report.md").exists())
+
+    def test_failed_reset_preserves_owner_without_executing_browser(self):
+        inputs = self.write_inputs(self.successful_adapter_script())
+        for step_name in ["resetCommand", "cleanStateCheckCommand"]:
+            for owner in ["CUSTOMER_CODE", "BROWSER_ADAPTER", "ENVIRONMENT"]:
+                with self.subTest(step=step_name, owner=owner):
+                    folder = self.root / (step_name + owner)
+                    folder.mkdir()
+                    manifest = folder / "state.json"
+                    payload = {"status": "FAIL", "failureOwner": owner, "actualResult": "Native reset rejected the owned runtime identity."}
+                    write_json(manifest, {step_name: [__import__("sys").executable, "-c", "print(%r); raise SystemExit(1)" % json.dumps(payload)]})
+                    with patch.object(browser_acceptance, "execute_adapter") as execute:
+                        result = browser_acceptance.run_browser_acceptance(*inputs[:5], output_dir=folder / "out", frontend_base_url="http://127.0.0.1:1", backend_base_url="http://127.0.0.1:2", state_isolation_manifest_path=manifest, timeout_seconds=5)
+                    execute.assert_not_called()
+                    self.assertEqual("BLOCKED", result["status"])
+                    self.assertEqual(0, result["summary"]["requiredBrowserObligationsExecuted"])
+                    self.assertEqual(0, result["summary"]["requiredBrowserObligationsPassed"])
+                    for row in result["obligationResults"]:
+                        self.assertEqual(owner, row["failureOwner"])
+                        self.assertEqual(payload["actualResult"], row["actualResult"])
+                        self.assertEqual(step_name, row["evidence"]["stateIsolation"]["failedStep"])
+
+    def test_lifecycle_failure_envelope_fails_closed(self):
+        valid = {"status": "FAIL", "failureOwner": "CUSTOMER_CODE", "actualResult": "Native reset failed."}
+        for stdout in ["broken json", "[]", json.dumps(dict(valid, status="PASS")), json.dumps(dict(valid, failureOwner="unknown")), json.dumps(dict(valid, failureOwner=[])), json.dumps(dict(valid, status=[])), json.dumps(dict(valid, actualResult="")), json.dumps(valid) + "\n{}"]:
+            with self.subTest(stdout=stdout):
+                step = {"name": "resetCommand", "status": "FAIL", "exitCode": 1, "stdout": stdout}
+                self.assertEqual("FRAMEWORK", browser_acceptance.state_isolation_failure(step)["failureOwner"])
+        step = {"name": "resetCommand", "status": "TIMEOUT", "exitCode": None, "stdout": json.dumps(valid)}
+        self.assertEqual("ENVIRONMENT", browser_acceptance.state_isolation_failure(step)["failureOwner"])
+        step.update(status="PASS", exitCode=0)
+        self.assertEqual("FRAMEWORK", browser_acceptance.state_isolation_failure(step)["failureOwner"])
+
+    def test_authoritative_customer_workspace_reaches_reset_and_browser(self):
+        inputs = self.write_inputs(self.successful_adapter_script())
+        expected = str(Path(inputs[3]).resolve())
+        with patch.object(browser_acceptance, "run_state_isolation", wraps=browser_acceptance.run_state_isolation) as reset, patch.object(browser_acceptance, "execute_adapter", wraps=browser_acceptance.execute_adapter) as execute:
+            result = browser_acceptance.run_browser_acceptance(*inputs[:5], output_dir=self.root / "out", frontend_base_url="http://127.0.0.1:1", backend_base_url="http://127.0.0.1:2", state_isolation_manifest_path=inputs[5], timeout_seconds=5, runtime_env={"CUSTOMER_WORKSPACE": "/wrong-source"})
+        self.assertEqual("PASS", result["status"])
+        self.assertEqual(expected, reset.call_args.kwargs["runtime_env"]["CUSTOMER_WORKSPACE"])
+        self.assertEqual(expected, execute.call_args.kwargs["runtime_env"]["CUSTOMER_WORKSPACE"])
 
     def test_different_routes_selectors_navigation_login_and_composition_are_adapter_concerns(self):
         a = browser_result("ACC-001")
